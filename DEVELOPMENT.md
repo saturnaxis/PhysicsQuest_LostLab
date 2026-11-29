@@ -14,12 +14,28 @@ For each new patch, run `npm version patch --no-git-tag-version`, add the padded
 - `src/physics.js`: deterministic scenarios and analytical models.
 - `src/style.css`: room, clue-object, apparatus and notebook styling.
 - `src/index.html`: shell, navigation and journal dialog.
-- `scripts/build.cjs`: dependency-free standalone HTML build.
+- `scripts/build.cjs`: dependency-free standalone HTML build. The build embeds both room and approach WebPs in the same HTML used for Pages and offline play.
 - `tests/physics.test.cjs`: numerical model regressions.
-- `tests/browser_smoke.py`, `tests/embedded_timer.py`, `tests/room_evidence.py`: optional local Playwright/Chromium tests, run after building; Chromium path is `/usr/bin/chromium`.
+- `tests/browser_smoke.py`, `tests/embedded_timer.py`, `tests/room_evidence.py`, `tests/survey_office.py`: local Playwright/Chromium tests. Run after building. Set `CHROMIUM_PATH` if Chromium is installed outside `/usr/bin/chromium`.
 
-## Handoff for the next Work session
+## Launcher room
 
-v0.0.08 is a presentation pass over v0.0.07. Preserve the physical models and current save schema (3). Room evidence is discoverable via three scene objects per puzzle; the SVG backgrounds and clue close-ups are schematic. Next: replace room illustrations with consistent pre-rendered environments, create apparatus close-ups and integrate books/papers into the room artwork. Keep all data and relationships accessible in the room and avoid redundant answer submissions. Refine the journal's handwritten appearance and print/export presentation, while keeping text readable. Local installed handwriting-style fonts are used where present; no font downloads are required. Add circular motion only after the existing four puzzles are playtested.
+The launcher uses three aligned crops of an embedded WebP. Drafting inputs use the active survey scenario. The survey datum marks the lower edge. The worksheet and capsule collision model use the centre one half-height above it. The worksheet checks the drop below the line of aim once and uses that quantity for the dial setting. The saved launch plan unlocks firing and is logged once. Previously completed launcher saves retain access.
+
+## Test Laboratory
+
+The laboratory uses three square crops of an embedded WebP. Room turns are view-only. Receipt transfers and reader state persist with the existing lab save. The bench uses the measured time directly from the accepted shot, and the station computer verifies both receipts against the accepted results before opening the launcher door.
+
+## Survey Office pilot
+
+The room image (`src/assets/survey-office.webp`) defines a fixed 3:2 frame. Desktop hotspot coordinates in `src/style.css` are percentages of that frame. The transparent buttons retain accessible names and keyboard focus indicators. The image, hotspots, beacon and latch all use the same frame at every width.
+
+The close-up uses a native dialog and reuses the survey equipment controls. Chart coordinates come from the active scenario and stay in readable HTML. Evidence uses the existing clue identifiers and journal records. The door and both indicators derive from the existing survey milestone (`done[0]` in save schema 3), so existing saves need no migration.
+
+The new browser test derives the two signed settings from the chart display and exercises wrong and correct settings, touch, keyboard focus, reload and traversal through the unlocked door.
+
+The coastal approach uses six perspective crops of one WebP. The current step is stored in schema 3, and existing in-room saves start with the route completed. The notice uses the existing journal clue identifier. Handbook equations use browser-native MathML in the offline build.
 
 Precision rules: exact heights of 4, 5 or 6 m; g = 9.81 m/s²; laboratory time and range displayed to 3 significant figures. Selected test speeds of 10.0, 10.2, 10.9 or 11.0 m/s ensure the quotient of displayed measurements rounds to the actual speed at 0.1 m/s. Both speed dials use 0.1 m/s; the helm uses 0.1°; survey travel uses 1 m. No calibration factor. Every supported parameter combination must remain solvable from displayed values. Physics assumes uniform gravity, no drag, and constant ferry velocity. Client-side state is not a secure grading mechanism. Test accessibility and workload before formal classroom use.
+
+For each revision, run the browser note contrast checks after building. They check visible note text against its computed solid background at 4.5:1 or higher. Visually review decorated paper, image-backed text, and the sticky headers at narrow widths as well.

@@ -8,9 +8,9 @@ A storm has cut off a coastal research station. The equipment is still there, bu
 
 ## Play
 
-Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline. The latest prototype is **v0.0.08**.
+Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline. The latest prototype is **v0.0.17**.
 
-Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap objects in the rooms to read their contents. Operate dials with the mouse, touch, keyboard arrow keys or adjustment buttons; typed settings are available on selected instruments. Use the room navigation to revisit earlier locations.
+Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap the path ahead to approach the station. Inspect objects as you find them. Operate dials with the mouse, touch, keyboard arrow keys or adjustment buttons; typed settings are available on selected instruments. In the Survey Office, open the chart, handbook and technician’s note to plan your alignment. Inspect the console to set the dials and pull the lever. When the receiver beacon lights, use the office door to enter the Test Laboratory. In the Test Laboratory, turn left for the flight timer and right for the speed bench. Take the printed receipts and feed both into the station computer to unlock the launcher door. At the launcher, inspect the desk and drafting table for the launch parameters and trajectory clues. File your plan, then consult it while setting the console. Follow the room exits to advance and use the back arrow to retrace your route. Turn to inspect equipment and use the digit cylinders to enter predictions and drafting calculations. Go through the rear door and down the stairs to the departure dock. Inspect the ferry clues there, then choose Ferry controls. Open Working notes from the top bar and press Enter to save each note.
 
 ## Chapter 4: The Coastal Signal Station
 
@@ -35,7 +35,7 @@ Progress is stored in your browser when local storage is available. It stays on 
 
 Investigation codes produce repeatable physical parameters, allowing students to work through the same concepts with different numerical data. The journal and exported trajectory can support a written analysis using the Problem, Model, Math, Conclusion and Verification framework. The game does not send grades or collect telemetry. Client-side records are not secure assessment evidence on their own.
 
-This is an early classroom prototype; circular motion, fully three-dimensional investigations and polished room artwork are still to come. Feedback about puzzle clarity, accessibility and scientific accuracy is welcome through [Issues](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/issues).
+This is an early classroom prototype; circular motion, fully three-dimensional investigations and immersive artwork for the remaining rooms are still to come. Feedback about puzzle clarity, accessibility and scientific accuracy is welcome through [Issues](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/issues).
 
 ## Running the source locally
 

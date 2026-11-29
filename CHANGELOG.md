@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.0.17
+
+- Fit the main play view to the window. Move the mission and progress into Field objectives and put Back below the scene.
+- Visit the departure dock before reaching the ferry controls.
+- Lock accepted coordinates and the saved launch plan.
+
+## 0.0.16
+
+- Use digit cylinders for flight-time predictions and drafting calculations.
+- Connect the rooms through their exits and add a back arrow. Left and right turns stop at the ends.
+- Add a rear river overlook, stairs to the departure dock, and three discoverable ferry clues on the dock.
+- Move Field objectives and Working notes to top-bar popups. Save each note with Enter and include it in the journal.
+
+## 0.0.15
+
+- Locate the opening centre one half-height above the surveyed lower edge. Use one vertical difference throughout the worksheet, and align the simulated receiver with that geometry.
+
+## 0.0.14
+
+- Restore contrast on note readings and give scrolling evidence headers an opaque background.
+- Explain the transition from the upper edge to the centre of the receiver, with specific feedback for an edge-targeted speed.
+- Save launch plans from sandboxed previews and check note contrast during browser regressions.
+
+## 0.0.13
+
+- Replace the launcher schematic room with a window and console, a desk with a launch memo, and a drafting table with discoverable kinematics clues.
+- Add a staged worksheet for receiver coordinates, gravity drop relative to the line of aim, and the rounded centre-aimed launch speed.
+- File one launch plan per investigation and make the Research Journal accessible from the launch console.
+
+## 0.0.12
+
+- Render three views of the Test Laboratory with a flight timer on the left, a computer ahead and a calibration bench on the right.
+- Carry the printed timer receipt to the speed bench and run the comparison. Insert both receipts in the station computer to unlock the launcher door.
+- Preserve both receipt copies in one Research Journal entry and its Markdown export.
+
+## 0.0.11
+
+- Add unreadable ink strokes to the outdoor notice and taped chart memo as visual clues.
+- Explain signed travel in the memo and identify the axis to recheck when the receiver head is aligned on only one axis.
+
+## 0.0.10
+
+- Add six forward steps along an illustrated coastal approach. Read the station notice in a popup and record it once per investigation.
+- Replace scene labels with discoverable object targets and remove journal-recorded callouts.
+- Tape a signed researcher’s note to the survey chart and typeset handbook displacement equations in offline MathML. Improve reading contrast on evidence close-ups.
+
+## 0.0.09
+
+- Rebuild the Survey Office as a first-person scene with an inspectable chart, handbook, technician’s note, alignment console and test laboratory door.
+- Open evidence and the interactive alignment console in keyboard-accessible close-ups. Record each clue once in the Research Journal.
+- Light the receiver beacon and lab door indicator after successful alignment. The restored room and door remain available on return or reload.
+- Embed the room artwork in the offline HTML and cover the survey route with keyboard, touch and persistence checks.
+
 ## 0.0.08
 
 - Explore room-local handbooks, notes, survey charts and equipment plates for the information needed to operate each apparatus.

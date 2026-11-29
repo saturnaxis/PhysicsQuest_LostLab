@@ -51,15 +51,19 @@
   function calibrationReport(s,shot,bench,time,speed) {
     return Boolean(shot?.accepted&&bench?.accepted&&near(time,shot.measuredTime,1e-9)&&near(speed,bench.speed,1e-9));
   }
-  function requiredSpeed(s) { const a=radians(s.angle); return Math.sqrt(g*s.dx*s.dx/(2*Math.cos(a)**2*(s.dx*Math.tan(a)-s.dy))); }
+  const receiverCentre = s => s.dy + s.targetHalfHeight;
+  const launchDrop = s => s.dx*Math.tan(radians(s.angle)) - receiverCentre(s);
+  function requiredSpeed(s, drop = launchDrop(s)) {
+    return Math.sqrt(g*s.dx*s.dx/(2*Math.cos(radians(s.angle))**2*drop));
+  }
   function projectile(s,dial) {
     if (!Number.isFinite(dial) || dial < 5 || dial > 40) throw new RangeError('Dial must be 5–40');
     const a=radians(s.angle), speed=dial, vx=speed*Math.cos(a), vy=speed*Math.sin(a);
     const targetTime=s.dx/vx, groundTime=2*vy/g;
     const time=Math.min(targetTime,groundTime), x=vx*time, y=Math.max(0,vy*time-g*time*time/2);
     const reached=targetTime <= groundTime+1e-9;
-    const error=reached ? y-s.dy : null;
-    const success=reached && near(y,s.dy,s.targetHalfHeight) && vy-g*time < 0;
+    const error=reached ? y-receiverCentre(s) : null;
+    const success=reached && near(y,receiverCentre(s),s.targetHalfHeight) && vy-g*time < 0;
     const samples=Array.from({length:61},(_,i)=>{const t=time*i/60;return {t,x:vx*t,y:Math.max(0,vy*t-g*t*t/2),vx,vy:vy-g*t};});
     return {speed,vx,vy,time,x,y,error,reached,success,samples};
   }
@@ -75,5 +79,5 @@
     const groundEast=east+s.current,time=s.width/north,drift=groundEast*time;
     return {heading,speed,east,north,groundEast,time,drift,success:near(drift,0,.3)};
   }
-  return {helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,requiredSpeed,projectile,ferry};
+  return {helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
 });
