@@ -316,7 +316,7 @@ if(i===1){body=`<dialog id="surveyDetail" class="survey-detail" aria-labelledby=
   <article id="clue" hidden><div id="clueText"></div></article>
   <div id="surveyInstrument" hidden>${surveyConsole()}</div>
 </dialog>`;}
-if(i===2){body=`<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(i,false)}</dialog><dialog id="labDetail" class="survey-detail" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Back to lab</button></div>${labConsole()}</dialog>`;}
+if(i===2){body=`<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(i,false)}</dialog><dialog id="labDetail" class="survey-detail" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Back to lab</button></div>${labConsole()}</dialog>${roofRoom()}`;}
 if(i===3){body=launchDetails();}
 if(i===4){body=`<dialog id="ferryEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(i,false)}</dialog><dialog id="ferryHelm" class="survey-detail" aria-label="Ferry helm"><div class="dialog-head"><h2>Ferry helm</h2><button type="button" id="closeFerryHelm" autofocus>Back to overlook</button></div>${actionConsole(i)}</dialog>`;}
 $('room').innerHTML=`<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i+1).padStart(2,'0')}</div><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1]][dockStep]:rooms[i][1]}</h2></div></div><div class="scene-frame">${i===0?approachScene():i===1?surveyScene():i===2?labScene():i===3?launchScene():ferryScene()}</div><div class="room-content${i===1?' survey-detail-host':''}">${body}<div class="next-row" id="nextRow">${i>0?`<button type="button" class="secondary room-back" id="roomBack" aria-label="${i===4&&dockStep?(dockStep===2?'Back to departure dock':'Back to rear stairs'):'Back to '+rooms[i-1][1]}">← Back</button>`:''}</div>${state.done.every(Boolean)?`<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}`:''}</div>`;
@@ -352,6 +352,7 @@ function labScene() {
   return `<div class="scene lab-scene" data-facing="${labFacing}" data-unlocked="${state.done[1]}">
     <div class="lab-art" role="img" aria-label="Test laboratory looking toward the ${labViews[labFacing][0]}"></div>
     ${labFacing===1&&state.done[1]?'<span class="lab-verified" role="status">VERIFIED</span>':''}
+    ${labFacing===1?'<button type="button" id="openRoof" class="secondary roof-route">Roof instrument deck ↗</button>':''}
     ${labViews.map(([name,id],index)=>`<button type="button" class="discovery-target lab-equipment" data-device="${id}" aria-label="Inspect ${name}" ${index===labFacing?'':'hidden'}></button>`).join('')}
     <button type="button" id="inspect" class="discovery-target lab-rig-plate" aria-label="Read test rig plate" ${labFacing===0?'':'hidden'}></button>
     ${roomEvidence(2).map((e,index)=>`<button type="button" class="discovery-target lab-prop" data-evidence="${e.id}" aria-label="Read ${e.label}" ${labFacing===index*2?'':'hidden'}></button>`).join('')}
@@ -360,8 +361,74 @@ function labScene() {
     <button type="button" class="lab-turn lab-right" data-turn="1" ${labFacing===2?'disabled':''} aria-label="Turn right">›</button>
   </div><p id="labRoomStatus" class="survey-room-status" role="status">${state.done[1]?'Launcher door unlocked.':''}</p>`;
 }
-function receiptCard(title, lines) {
-  return `<div class="lab-receipt"><strong>${title}</strong>${lines.map(line=>`<span>${esc(line)}</span>`).join('')}</div>`;
+function roofRoom() {
+  const {radius,target} = P.roofScenario(state.seed);
+  return `<dialog id="roofDialog" class="survey-detail" aria-labelledby="roofTitle">
+  <div class="dialog-head"><h2 id="roofTitle">Roof instrument deck</h2><button id="closeRoof" type="button">Return to lab</button></div>
+  <div class="roof-scene" role="group" aria-label="Roof deck overlooking the sea">
+    <button type="button" class="roof-hotspot roof-plate" data-roof="roofPlate">Specification plate</button>
+    <button type="button" class="roof-hotspot roof-control" data-roof="roofConsole">Rotor controls</button>
+    <button type="button" class="roof-hotspot roof-note" data-roof="roofNotebook">Notebook</button>
+  </div>
+  <section id="roofPlate" class="survey-evidence" hidden>
+    <h3>R-05 · Rotor calibration</h3>
+    ${readings([['Rotor radius (exact)',fmt(radius,2)+' m'],['Target centripetal acceleration',fmt(target,2)+' m/s²'],['Period resolution','0.01 s']])}
+  </section>
+  <section id="roofNotebook" class="survey-evidence" hidden>
+    <h3>Vale’s roof log</h3>
+    <p>One revolution covers a circumference. The rim speed stays constant, but its direction changes continuously. Find the period that gives the target acceleration without rounding until the final dial setting.</p>
+    <p><strong>v = 2πr/T</strong> &nbsp;·&nbsp; <strong>a<sub>c</sub> = v²/r</strong></p>
+  </section>
+  <section id="roofConsole" class="roof-instrument" aria-label="Rotor period controls" hidden>
+    <div class="roof-rotor-display" aria-hidden="true"><span id="roofRotor"></span></div>
+    ${digitReels('roofPeriod','Period setting (s)',1,2,state.roof?.period??'')}
+    <button id="runRoof" type="button">Run rotor calibration</button>
+    <p id="roofResult" role="status">${state.roof?.success?'Rotor calibrated. Result recorded in your journal.':''}</p>
+  </section></dialog>`;
+}
+function bindRoof() {
+  const dialog = $('roofDialog');
+  if ($('openRoof')) $('openRoof').onclick = () => dialog.showModal();
+  $('closeRoof').onclick = () => dialog.close();
+  for (const button of dialog.querySelectorAll('[data-roof]')) {
+    button.onclick = () => {
+      for (const panel of dialog.querySelectorAll('section')) panel.hidden = panel.id!==button.dataset.roof;
+      if (button.dataset.roof!=='roofConsole') stationAmbient.cue('paper');
+      if (button.dataset.roof==='roofPlate') {
+        const {radius,target} = P.roofScenario(state.seed);
+        record('roof-plate','R-05 · Rotor calibration',`Radius ${fmt(radius,2)} m. Target ${fmt(target,2)} m/s². Period resolution 0.01 s.`);
+      }
+    };
+  }
+  dialog.onclose = () => $('roofRotor').style.removeProperty('--rotor-period');
+  $('runRoof').onclick = () => {
+    const period = $('roofPeriod').valueAsNumber;
+    const result = $('roofResult');
+    if (!(period>0&&period<=9.99)) {
+      result.textContent = 'Set a period from 0.01 to 9.99 seconds.';
+      return;
+    }
+    const measured = P.roofRotor(P.roofScenario(state.seed),period);
+    stationAmbient.cue('lever');
+    $('roofRotor').style.setProperty('--rotor-period', `${Math.max(.5,period)}s`);
+    result.textContent = measured.success
+      ? `Rotor calibrated at ${fmt(period,2)} s. Rim acceleration: ${fmt(measured.acceleration,2)} m/s².`
+      : `Rim acceleration: ${fmt(measured.acceleration,2)} m/s². Adjust the period to reach the target.`;
+    if (!state.roof?.success && measured.success) {
+      state.roof = measured;
+      log('Experiment','Roof rotor calibration',`Period ${fmt(period,2)} s. Centripetal acceleration ${fmt(measured.acceleration,2)} m/s².`);
+    }
+  };
+}
+function labReceiptStatus(lab, kind) {
+  if (lab.report?.accepted || (kind==='timer'?lab.computerTiming:lab.computerSpeed)) return 'Read by station computer';
+  if (lab.speedTaken) return 'In hand';
+  if (kind==='timer' && lab.timingInBench) return 'In comparison bench';
+  if (kind==='timer' && lab.timingTaken) return 'In hand';
+  return 'At printer';
+}
+function receiptCard(title, lines, status='') {
+  return `<div class="lab-receipt"><strong>${title}</strong>${lines.map(line=>`<span>${esc(line)}</span>`).join('')}${status?`<small class="receipt-status">${esc(status)}</small>`:''}</div>`;
 }
 function timingLines(shot) {
   return [`Flight time: ${fmtSig(shot.measuredTime)} s`, `Landing range: ${fmtSig(shot.measuredRange)} m`];
@@ -370,6 +437,7 @@ function speedLines(bench) {
   return [`Verified speed: ${fmt(bench.speed,1)} m/s`];
 }
 function bindLabRoom() {
+  bindRoof();
   for (const button of document.querySelectorAll('[data-turn]')) {
     button.onclick = () => {
       labFacing += Number(button.dataset.turn);
@@ -423,12 +491,13 @@ function showLabDevice() {
   $('labDetail').showModal();
 }
 function labConsole(){const l=state.lab,shot=l.shot,bench=l.bench,timed=Boolean(shot?.accepted),benchReady=Boolean(l.timingInBench),calibrated=Boolean(bench?.accepted),reported=Boolean(l.report?.accepted);return `<section class="lab-console" aria-label="Calibration experiment">
-<div class="lab-stage" data-lab-panel="timer"><div class="console-heading"><h3>Flight timer</h3><span class="signal-lamp ${timed?'locked':shot?'miss':'standby'}">${timed?'TIMING VERIFIED':shot?'RETEST REQUIRED':'READY'}</span></div><p class="instrument-label">Timer preset: 3 significant figures · Automatic impact stop</p><div class="lab-instrument"><svg viewBox="0 0 540 200" role="img" aria-label="Horizontal launch test rig with a landing sensor"><rect x="4" y="4" width="532" height="192" rx="8" fill="#101c19" stroke="#65715e"/><path d="M25 157H515" stroke="#a38e66" stroke-width="4"/><path d="M45 33H96V47H45ZM57 47V157H72V47" fill="#8f8e74" stroke="#c4bd98"/><path d="M34 40V157M29 40H39M29 157H39" stroke="#c3cfb9"/><text x="27" y="106" fill="#d5ddcb" font-size="12" text-anchor="middle" transform="rotate(-90 27 106)">DROP ${s.drop} m</text><path id="labTrace" d="" fill="none" stroke="#e8ba71" stroke-width="2" stroke-dasharray="4 4"/><rect x="90" y="157" width="410" height="12" fill="#53695a"/>${Array.from({length:21},(_,i)=>`<path d="M${90+i*20} 158v${i%5===0?11:5}" stroke="#b8b9a0"/>`).join('')}<g id="labImpact" visibility="hidden"><path d="M0 148V174" stroke="#a6d8b1" stroke-width="3"/><circle cy="157" r="8" fill="none" stroke="#a6d8b1"/></g><circle id="labBall" cx="90" cy="40" r="7" fill="#f3cf87" stroke="#fff1c5"/><text x="295" y="188" text-anchor="middle" fill="#c3cfb9" font-size="12">IMPACT SENSOR RAIL</text></svg><div class="lab-displays"><div><small>Experimental clock</small><output id="labClock">${shot?fmtSig(shot.measuredTime):'0.00'} s</output></div><div><small>Landing sensor</small><output id="labRange">${shot?fmtSig(shot.measuredRange)+' m':'—'}</output></div></div></div><form id="labTimerForm" class="fields" novalidate>${digitReels('labPrediction','Predicted flight time (s)',1,3,l.prediction,timed)}<button type="button" ${timed?'disabled':''} id="labRelease">Release capsule</button></form><div id="timerFeedback" class="feedback" role="status" aria-live="polite"></div>${shot?`<p class="lab-result ${timed?'good':'bad'}">${timed?'Prediction verified.':'Prediction does not agree to three significant figures. Adjust the timer preset and repeat.'} Recorded preset: ${esc(shot.prediction)} s.</p>`:''}${timed?receiptCard('Flight timer receipt', timingLines(shot)):''}${timed&&!l.timingTaken&&!reported?'<button type="button" id="takeTiming">Take flight timer receipt</button>':''}</div>
-<div class="lab-stage" data-lab-panel="bench"><div class="console-heading"><h3>Speed calibration bench</h3><span class="signal-lamp ${calibrated?'locked':bench?'miss':'standby'}">${calibrated?'SPEED VERIFIED':benchReady?'READY':'LOCKED'}</span></div><p class="instrument-label">Comparison carriage · Speed resolution 0.1 m/s</p><div class="lab-instrument"><svg viewBox="0 0 540 104" role="img" aria-label="Speed calibration carriage and measured landing mark"><rect x="4" y="4" width="532" height="96" rx="8" fill="#101c19" stroke="#65715e"/><path d="M40 65H500" stroke="#a38e66" stroke-width="6"/><path d="M40 72H500" stroke="#65715e" stroke-width="2"/>${Array.from({length:21},(_,i)=>`<path d="M${40+i*23} 67v${i%5===0?12:6}" stroke="#c8bf9d"/>`).join('')}<g id="benchMark" visibility="${benchReady?'visible':'hidden'}" transform="translate(${40+(shot?.measuredRange||0)*23} 0)"><path d="M0 25V79" stroke="#a6d8b1" stroke-width="2" stroke-dasharray="4 3"/><text y="19" text-anchor="middle" fill="#a6d8b1" font-size="11">LANDING MARK</text></g><g id="benchCarriage" transform="translate(40 0)"><rect x="-15" y="42" width="30" height="18" rx="3" fill="#bfa26b" stroke="#f5d398"/><circle cx="-8" cy="63" r="4" fill="#c1c7af"/><circle cx="8" cy="63" r="4" fill="#c1c7af"/></g></svg><div class="lab-displays"><div><small>Measured range</small><output>${benchReady?fmtSig(shot.measuredRange)+' m':'—'}</output></div><div><small>Carriage travel</small><output id="benchRange">${bench?fmtSig(bench.predictedRange)+' m':'—'}</output></div></div></div><button type="button" id="insertTiming" ${!l.timingTaken||benchReady?'disabled':''}>${benchReady?'Timer receipt read':'Insert flight timer receipt'}</button><fieldset ${!benchReady||calibrated?'disabled':''} id="benchControls"><legend class="sr">Speed bench settings</legend><div class="bench-controls"><p>${benchReady?'Timer receipt read: '+fmtSig(shot.measuredTime)+' s.':'The carriage requires a flight timer receipt.'}</p><div class="survey-dial lab-speed-dial"><div class="dial-label">Actual speed setting</div><div id="speedWheel" class="dial-wheel" tabindex="${benchReady&&!calibrated?0:-1}" role="slider" aria-label="Actual speed setting, meters per second" aria-valuemin="0" aria-valuemax="20" aria-valuenow="${l.speed}" aria-disabled="${!benchReady||calibrated}"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="75" fill="#121b18" stroke="#91805a" stroke-width="2"/>${Array.from({length:21},(_,i)=>`<path d="M80 10v${i%5===0?11:6}" stroke="#d5c296" stroke-width="2" transform="rotate(${-135+i*13.5} 80 80)"/>`).join('')}<g fill="#e4d6b5" font-size="10" text-anchor="middle"><text x="32" y="137">0</text><text x="80" y="25">10</text><text x="128" y="137">20</text></g><g id="speedNeedle"><circle cx="80" cy="80" r="47" fill="#36453c" stroke="#a3ad93" stroke-width="3"/><path d="M80 37v22" stroke="#f4cb83" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="80" r="10" fill="#202e26" stroke="#a3ad93"/></g></svg></div><output class="dial-readout" id="speedRead">${fmt(l.speed,1)} m/s</output><div class="speed-buttons">${[-1,-.1,.1,1].map(v=>`<button type="button" data-speed-step="${v}" aria-label="${v<0?'Decrease':'Increase'} speed by ${Math.abs(v)} meters per second">${v>0?'+':'−'}${Math.abs(v)}</button>`).join('')}</div><small>Drag or use arrows (0.1); Page Up/Down (1).</small></div></div><button type="button" id="benchRun">Run speed comparison</button></fieldset>${bench?`<p class="lab-result ${calibrated?'good':'bad'}">${calibrated?'Carriage aligned with the landing mark.':!bench.timeOK?'The transferred time does not match the timer record.':'Carriage missed the landing mark. Adjust the speed setting and repeat.'}</p>`:''}${calibrated?receiptCard('Speed comparison receipt', speedLines(bench)):''}${calibrated&&!l.speedTaken&&!reported?'<button type="button" id="takeSpeed">Take speed receipt and retrieve timer receipt</button>':''}</div>
+<div class="lab-stage" data-lab-panel="timer"><div class="console-heading"><h3>Flight timer</h3><span class="signal-lamp ${timed?'locked':shot?'miss':'standby'}">${timed?'TIMING VERIFIED':shot?'RETEST REQUIRED':'READY'}</span></div><p class="instrument-label">Timer preset: 3 significant figures · Automatic impact stop</p><div class="lab-instrument"><svg viewBox="0 0 540 200" role="img" aria-label="Horizontal launch test rig with a landing sensor"><rect x="4" y="4" width="532" height="192" rx="8" fill="#101c19" stroke="#65715e"/><path d="M25 157H515" stroke="#a38e66" stroke-width="4"/><path d="M45 33H96V47H45ZM57 47V157H72V47" fill="#8f8e74" stroke="#c4bd98"/><path d="M34 40V157M29 40H39M29 157H39" stroke="#c3cfb9"/><text x="27" y="106" fill="#d5ddcb" font-size="12" text-anchor="middle" transform="rotate(-90 27 106)">DROP ${s.drop} m</text><path id="labTrace" d="" fill="none" stroke="#e8ba71" stroke-width="2" stroke-dasharray="4 4"/><rect x="90" y="157" width="410" height="12" fill="#53695a"/>${Array.from({length:21},(_,i)=>`<path d="M${90+i*20} 158v${i%5===0?11:5}" stroke="#b8b9a0"/>`).join('')}<g id="labImpact" visibility="hidden"><path d="M0 148V174" stroke="#a6d8b1" stroke-width="3"/><circle cy="157" r="8" fill="none" stroke="#a6d8b1"/></g><circle id="labBall" cx="90" cy="40" r="7" fill="#f3cf87" stroke="#fff1c5"/><text x="295" y="188" text-anchor="middle" fill="#c3cfb9" font-size="12">IMPACT SENSOR RAIL</text></svg><div class="lab-displays"><div><small>Experimental clock</small><output id="labClock">${shot?fmtSig(shot.measuredTime):'0.00'} s</output></div><div><small>Landing sensor</small><output id="labRange">${shot?fmtSig(shot.measuredRange)+' m':'—'}</output></div></div></div><form id="labTimerForm" class="fields" novalidate>${digitReels('labPrediction','Predicted flight time (s)',1,3,l.prediction,timed)}<button type="button" ${timed?'disabled':''} id="labRelease">Release capsule</button></form><div id="timerFeedback" class="feedback" role="status" aria-live="polite"></div>${shot?`<p class="lab-result ${timed?'good':'bad'}">${timed?'Prediction verified.':'Prediction does not agree to three significant figures. Adjust the timer preset and repeat.'} Recorded preset: ${esc(shot.prediction)} s.</p>`:''}${timed?receiptCard('Flight timer receipt', timingLines(shot),labReceiptStatus(l,'timer')):''}${timed&&!l.timingTaken&&!reported?'<button type="button" id="takeTiming">Take flight timer receipt</button>':''}</div>
+<div class="lab-stage" data-lab-panel="bench"><div class="console-heading"><h3>Speed calibration bench</h3><span class="signal-lamp ${calibrated?'locked':bench?'miss':'standby'}">${calibrated?'SPEED VERIFIED':benchReady?'READY':'LOCKED'}</span></div><p class="instrument-label">Comparison carriage · Speed resolution 0.1 m/s</p><div class="lab-instrument"><svg viewBox="0 0 540 104" role="img" aria-label="Speed calibration carriage and measured landing mark"><rect x="4" y="4" width="532" height="96" rx="8" fill="#101c19" stroke="#65715e"/><path d="M40 65H500" stroke="#a38e66" stroke-width="6"/><path d="M40 72H500" stroke="#65715e" stroke-width="2"/>${Array.from({length:21},(_,i)=>`<path d="M${40+i*23} 67v${i%5===0?12:6}" stroke="#c8bf9d"/>`).join('')}<g id="benchMark" visibility="${benchReady?'visible':'hidden'}" transform="translate(${40+(shot?.measuredRange||0)*23} 0)"><path d="M0 25V79" stroke="#a6d8b1" stroke-width="2" stroke-dasharray="4 3"/><text y="19" text-anchor="middle" fill="#a6d8b1" font-size="11">LANDING MARK</text></g><g id="benchCarriage" transform="translate(40 0)"><rect x="-15" y="42" width="30" height="18" rx="3" fill="#bfa26b" stroke="#f5d398"/><circle cx="-8" cy="63" r="4" fill="#c1c7af"/><circle cx="8" cy="63" r="4" fill="#c1c7af"/></g></svg><div class="lab-displays"><div><small>Measured range</small><output>${benchReady?fmtSig(shot.measuredRange)+' m':'—'}</output></div><div><small>Carriage travel</small><output id="benchRange">${bench?fmtSig(bench.predictedRange)+' m':'—'}</output></div></div></div><button type="button" id="insertTiming" ${!l.timingTaken||benchReady?'disabled':''}>${benchReady?'Timer receipt read':'Insert flight timer receipt'}</button><fieldset ${!benchReady||calibrated?'disabled':''} id="benchControls"><legend class="sr">Speed bench settings</legend><div class="bench-controls"><p>${benchReady?'Timer receipt read: '+fmtSig(shot.measuredTime)+' s.':'The carriage requires a flight timer receipt.'}</p><div class="survey-dial lab-speed-dial"><div class="dial-label">Actual speed setting</div><div id="speedWheel" class="dial-wheel" tabindex="${benchReady&&!calibrated?0:-1}" role="slider" aria-label="Actual speed setting, meters per second" aria-valuemin="0" aria-valuemax="20" aria-valuenow="${l.speed}" aria-disabled="${!benchReady||calibrated}"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="75" fill="#121b18" stroke="#91805a" stroke-width="2"/>${Array.from({length:21},(_,i)=>`<path d="M80 10v${i%5===0?11:6}" stroke="#d5c296" stroke-width="2" transform="rotate(${-135+i*13.5} 80 80)"/>`).join('')}<g fill="#e4d6b5" font-size="10" text-anchor="middle"><text x="32" y="137">0</text><text x="80" y="25">10</text><text x="128" y="137">20</text></g><g id="speedNeedle"><circle cx="80" cy="80" r="47" fill="#36453c" stroke="#a3ad93" stroke-width="3"/><path d="M80 37v22" stroke="#f4cb83" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="80" r="10" fill="#202e26" stroke="#a3ad93"/></g></svg></div><output class="dial-readout" id="speedRead">${fmt(l.speed,1)} m/s</output><div class="speed-buttons">${[-1,-.1,.1,1].map(v=>`<button type="button" data-speed-step="${v}" aria-label="${v<0?'Decrease':'Increase'} speed by ${Math.abs(v)} meters per second">${v>0?'+':'−'}${Math.abs(v)}</button>`).join('')}</div><small>Drag or use arrows (0.1); Page Up/Down (1).</small></div></div><button type="button" id="benchRun">Run speed comparison</button></fieldset>${bench?`<p class="lab-result ${calibrated?'good':'bad'}">${calibrated?'Carriage aligned with the landing mark.':!bench.timeOK?'The transferred time does not match the timer record.':'Carriage missed the landing mark. Adjust the speed setting and repeat.'}</p>`:''}${calibrated?receiptCard('Speed comparison receipt', speedLines(bench),labReceiptStatus(l,'speed')):''}${calibrated&&!l.speedTaken&&!reported?'<button type="button" id="takeSpeed">Take speed receipt and retrieve timer receipt</button>':''}</div>
 <div class="lab-stage" data-lab-panel="computer">
 <div class="console-heading"><h3>Station computer</h3><span class="signal-lamp ${reported?'locked':'standby'}">${reported?'TEST RECORD STORED':'AWAITING RECEIPTS'}</span></div>
 <div class="lab-terminal">
 <p>CALIBRATION RECEIPT READER</p>
+${l.speedTaken&&shot&&bench?`<div class="receipt-tray">${receiptCard('Flight timer receipt',timingLines(shot),labReceiptStatus(l,'timer'))}${receiptCard('Speed comparison receipt',speedLines(bench),labReceiptStatus(l,'speed'))}</div>`:''}
 <button type="button" id="computerTiming" ${!l.speedTaken||l.computerTiming||reported?'disabled':''}>${l.computerTiming||reported?'Flight timer receipt read':'Insert flight timer receipt'}</button>
 <button type="button" id="computerSpeed" ${!l.speedTaken||l.computerSpeed||reported?'disabled':''}>${l.computerSpeed||reported?'Speed receipt read':'Insert speed receipt'}</button>
 </div><p class="lab-result" role="status">${reported?'Both receipts verified. The launcher door is unlocked.':(l.computerTiming||l.computerSpeed)?'One receipt read. Waiting for the second.':'Insert both receipts to unlock the launcher door.'}</p>
@@ -638,7 +707,7 @@ function bindLaunchRoom() {
   }
   bindView();
   for (const name of ['Evidence','Draft','Control']) $('closeLaunch'+name).onclick = () => $('launch'+name).close();
-  $('readLaunchJournal').onclick = openJournal;
+  $('readLaunchJournal').onclick = () => openJournal('experiments');
   $('launchControl').addEventListener('close', () => {
     if (state.done[2]) $('next')?.focus();
   });
@@ -823,7 +892,32 @@ $('workingInput').onkeydown = event => {
 };
 $('closeObjectives').onclick = () => $('objectivesDialog').close();
 $('closeWorking').onclick = () => $('workingDialog').close();
-function openJournal(){stationAmbient.cue('paper');setupJournalHints();const entries=state.entries.map((e,j)=>`<article class="journal-entry ${e.kind==='Observation'?'evidence-entry':e.kind==='Milestone'?'milestone-entry':'trial-entry'}"><small>${String(j+1).padStart(2,'0')} / ${esc(e.kind)}</small><h3>${esc(e.title)}</h3>${e.kind==='Receipts'?Object.entries(e.data).map(([title,lines])=>receiptCard(esc(title), lines.split(' · '))).join(''):journalData(e.data)}</article>`);entries.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(state.notes||'No notes entered.')}</p></article>`);$('journalBody').innerHTML=`<div class="notebook-title"><span>Coastal signal station · Field book 04</span><h3>Investigation ${esc(state.seed)}</h3><p>${state.done.filter(Boolean).length}/4 systems restored</p></div><div class="notebook-pages">${entries.join('')}</div>`;$('exportCsv').disabled=!state.lastLaunch;$('journalDialog').showModal();}
+function openJournal(initial='evidence') {
+  stationAmbient.cue('paper');
+  setupJournalHints();
+  const sections = {evidence:[], experiments:[], notes:[]};
+  state.entries.forEach((entry,index) => {
+    const category = entry.kind==='Observation'?'evidence':'experiments';
+    const contents = entry.kind==='Receipts'
+      ? Object.entries(entry.data).map(([title,lines])=>receiptCard(esc(title),lines.split(' · '))).join('')
+      : journalData(entry.data);
+    sections[category].push(`<article class="journal-entry ${category==='evidence'?'evidence-entry':'trial-entry'}"><small>${String(index+1).padStart(2,'0')} / ${esc(entry.kind)}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
+  });
+  sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(state.notes||'No notes entered.')}</p></article>`);
+  $('journalBody').innerHTML=`<div class="notebook-title"><span>Coastal signal station · Field book 04</span><h3>Investigation ${esc(state.seed)}</h3><p>${state.done.filter(Boolean).length}/4 systems restored</p></div>${Object.entries(sections).map(([key,entries])=>`<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('')||'<p>No entries yet.</p>'}</section>`).join('')}`;
+  function select(key) {
+    for (const button of $('journalTabs').querySelectorAll('button')) {
+      const active=button.dataset.page===key;
+      button.setAttribute('aria-pressed',String(active));
+      $('journal-'+button.dataset.page).hidden=!active;
+    }
+  }
+  for (const button of $('journalTabs').querySelectorAll('button')) button.onclick=()=>select(button.dataset.page);
+  $('exportCsv').disabled=!state.lastLaunch;
+  select(typeof initial==='string'?initial:'evidence');
+  $('journalDialog').showModal();
+}
+
 
 function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 const checkpointFormat = 'lost-laboratory-checkpoint';

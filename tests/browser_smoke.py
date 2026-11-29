@@ -52,6 +52,7 @@ with sync_playwright() as p:
  page.locator('#takeSpeed').click()
  page.locator('#closeLab').click()
  page.locator('#journal').click()
+ page.get_by_role('button',name='Experiments',exact=True).click()
  joint=page.locator('.journal-entry').filter(has=page.get_by_role('heading',name='Calibration receipts',exact=True))
  assert joint.count()==1 and joint.locator('.lab-receipt').count()==2
  page.locator('#closeJournal').click()
@@ -180,7 +181,7 @@ with sync_playwright() as p:
  assert 'aim into the current' in page.locator('#workingList').inner_text()
  assert 'save the heading' in page.locator('#workingList').inner_text()
  page.locator('#closeWorking').click()
- page.locator('#journal').click();assert 'Flight timer preset' in page.locator('#journalBody').inner_text();assert 'Speed calibration bench' in page.locator('#journalBody').inner_text();assert 'Calibration receipts' in page.locator('#journalBody').inner_text();assert not errors,errors
+ page.locator('#journal').click();page.get_by_role('button',name='Experiments',exact=True).click();assert 'Flight timer preset' in page.locator('#journalBody').inner_text();assert 'Speed calibration bench' in page.locator('#journalBody').inner_text();assert 'Calibration receipts' in page.locator('#journalBody').inner_text();assert not errors,errors
  print('Full browser smoke test passed: stage locks, incorrect timing and speed, receipt transfer and computer acceptance, saved state, full chapter progression, journal and mobile width.')
  # Reproduce the reported case: the 6 m rig, 1.11 s, no inspection click.
  direct=b.new_page(reduced_motion="no-preference")

@@ -5,7 +5,7 @@ const dist=path.join(root,'dist');fs.rmSync(dist,{recursive:true,force:true});fs
 const read=name=>fs.readFileSync(path.join(root,'src',name),'utf8');
 let css=read('style.css'),physics=read('physics.js');
 let app=read('app.js').replaceAll('__VERSION__',display);
-for (const asset of ['survey-office.webp', 'station-approach.webp', 'test-lab.webp', 'launcher-room.webp', 'ferry-room.webp']) {
+for (const asset of ['survey-office.webp', 'station-approach.webp', 'test-lab.webp', 'launcher-room.webp', 'ferry-room.webp', 'roof-deck.webp']) {
   const image = fs.readFileSync(path.join(root, 'src/assets', asset)).toString('base64');
   app = app.replace('assets/'+asset, 'data:image/webp;base64,'+image);
   css = css.replaceAll('assets/'+asset, 'data:image/webp;base64,'+image);

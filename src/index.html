@@ -30,5 +30,9 @@
   <select id="hintTopic"></select>
   <button id="revealHint" type="button">Reveal concept</button>
   <ol id="hintList" aria-live="polite"></ol>
-</details><div id="journalBody"></div><div class="dialog-actions"><button id="exportMd">Export Markdown</button><button id="exportCsv">Export latest launch CSV</button></div></dialog>
+</details><div id="journalTabs" role="group" aria-label="Journal sections">
+  <button type="button" data-page="evidence" aria-controls="journal-evidence">Evidence</button>
+  <button type="button" data-page="experiments" aria-controls="journal-experiments">Experiments</button>
+  <button type="button" data-page="notes" aria-controls="journal-notes">My Notes</button>
+</div><div id="journalBody"></div><div class="dialog-actions"><button id="exportMd">Export Markdown</button><button id="exportCsv">Export latest launch CSV</button></div></dialog>
 <script src="physics.js"></script><script src="ambient.js"></script><script src="app.js"></script></body></html>

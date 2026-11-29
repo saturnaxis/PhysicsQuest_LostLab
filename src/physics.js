@@ -79,5 +79,16 @@
     const groundEast=east+s.current,time=s.width/north,drift=groundEast*time;
     return {heading,speed,east,north,groundEast,time,drift,success:near(drift,0,.3)};
   }
-  return {helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
+  function roofScenario(seed) {
+    const n = hash(seed);
+    return {radius:[1.20,1.50,1.80][n%3], target:[3.00,4.50,6.00][Math.floor(n/3)%3]};
+  }
+  function roofRotor({radius,target}, period) {
+    if (!Number.isFinite(period)||period<=0||period>9.99) throw new RangeError('Invalid rotor period');
+    const omega = 2*Math.PI/period;
+    const acceleration = omega**2*radius;
+    const expected = round(2*Math.PI*Math.sqrt(radius/target),2);
+    return {period,acceleration,success:round(period,2)===expected};
+  }
+  return {roofScenario,roofRotor,helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
 });

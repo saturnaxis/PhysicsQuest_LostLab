@@ -8,7 +8,7 @@ A storm has cut off a coastal research station. The equipment is still there, bu
 
 ## Play
 
-Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline. The latest prototype is **v0.0.24**.
+Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline. The latest prototype is **v0.0.25**.
 
 Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap the path ahead to approach the station. Inspect objects as you find them. Operate dials with the mouse, touch, keyboard arrow keys or adjustment buttons; typed settings are available on selected instruments. In the Survey Office, open the chart, handbook and technician’s note to plan your alignment. Inspect the console to set the dials and pull the lever. When the receiver beacon lights, use the office door to enter the Test Laboratory. In the Test Laboratory, turn left for the flight timer and right for the speed bench. Take the printed receipts and feed both into the station computer to unlock the launcher door. At the launcher, inspect the desk and drafting table for the launch parameters and trajectory clues. File your plan, then consult it while setting the console. Follow the room exits to advance and use the back arrow to retrace your route. Turn to inspect equipment and use the digit cylinders to enter predictions and drafting calculations. Go through the rear door and down the stairs to the departure dock. Inspect the ferry clues there, then choose Ferry controls. Open Working notes from the top bar and press Enter to save each note.
 
@@ -61,3 +61,5 @@ Open **Vale’s margin notes** in the journal for optional concept, equation, an
 Before opening a newer standalone build, choose **Upgrade → Download checkpoint**. In the new build, choose **Upgrade → Restore checkpoint** and select the JSON file. The current room and view, puzzle progress, readings, and journal resume from that file.
 
 Quiet instrument and movement cues follow the Sound settings. Doors and turns use short transitions that respect reduced-motion preferences.
+
+The laboratory opens onto the optional **Roof instrument deck**. Use the specification plate and notebook to calculate the period for uniform circular motion. The journal separates Evidence, Experiments, and My Notes.

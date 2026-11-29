@@ -16,3 +16,15 @@ test('fixed-throttle ferry heading reaches the opposite dock for 10,000 seeds',(
 test('exhaust every supported launcher, laboratory and ferry parameter combination with displayed precision',()=>{const base=P.scenario('A');let n=0;for(const dx of [24,27,30,33,36])for(const dy of [2,3,4])for(const angle of [40,45,50]){const s={...base,dx,dy,angle};const drop=P.round(P.launchDrop(s),3),speed=P.round(P.requiredSpeed(s,drop),1);assert.ok(P.projectile(s,speed).success);n++;}assert.equal(n,45);for(const drop of [4,5,6])for(const testSpeed of [10.0,10.2,10.9,11.0]){const s={...base,drop,testSpeed},r=P.horizontalTest(s,Number(Math.sqrt(2*drop/P.g).toPrecision(3))),speed=P.round(r.measuredRange/r.measuredTime,1);assert.ok(r.accepted);assert.ok(P.speedTest(s,r.measuredTime,speed).accepted);assert.equal(speed,testSpeed);}for(const current of [1.2,1.5,1.8,2.1])for(const width of [24,30,36])for(const north of [3,4,5]){const s={...base,current,width,north};assert.ok(P.helmCrossing(s,P.round(-Math.asin(current/north)*180/Math.PI,1)).success);}});
 
 test('three-significant-figure measurements reproduce the true speed without hidden digits',()=>{for(const drop of [4,5,6])for(const testSpeed of [10,10.2,10.9,11]){const s={...P.scenario('A'),drop,testSpeed};const t=Math.sqrt(2*drop/P.g),r=P.horizontalTest(s,P.sig(t));assert.equal(r.measuredTime,P.sig(t));assert.equal(r.measuredRange,P.sig(testSpeed*t));assert.ok(Math.abs(r.measuredRange/r.measuredTime-testSpeed)<.025);assert.ok(P.speedTest(s,r.measuredTime,testSpeed).accepted);assert.ok(!P.speedTest(s,r.measuredTime,testSpeed+.1).accepted);assert.ok(!P.speedTest(s,r.measuredTime,testSpeed-.1).accepted);}});
+
+test('all nine roof targets accept the nearest 0.01 s and reject a neighboring setting', () => {
+  for (const radius of [1.20,1.50,1.80]) {
+    for (const target of [3,4.5,6]) {
+      const period = P.round(2*Math.PI*Math.sqrt(radius/target),2);
+      const result = P.roofRotor({radius,target},period);
+      assert.equal(result.success,true);
+      assert.ok(Math.abs(result.acceleration-target)<.03);
+      assert.equal(P.roofRotor({radius,target},period+.01).success,false);
+    }
+  }
+});

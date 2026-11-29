@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.25
+
+- Organize the Research Journal into Evidence, Experiments, and My Notes.
+- Show where each calibration receipt is and which slips the station computer has read.
+- Add the optional Roof instrument deck and its uniform circular-motion calibration.
+
 ## 0.0.24
 
 - Add short transitions for doors, turns, and the approach, with reduced-motion support.
