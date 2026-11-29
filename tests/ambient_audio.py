@@ -1,0 +1,65 @@
+"""Verify real audio decoding and room changes with an offline file URL."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH', '/usr/bin/chromium'))
+    page = browser.new_page(offline=True, viewport={'width': 375, 'height': 680})
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.add_init_script("""{
+      window.loopLengths = [];
+      window.foleyStarts = 0;
+      const original = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function(...args) {
+        if (this.loop && this.buffer) window.loopLengths.push(this.buffer.duration);
+        else window.foleyStarts++;
+        return original.apply(this,args);
+      };
+    }""")
+    page.goto((Path(__file__).resolve().parents[1] / 'dist/index.html').as_uri())
+    page.locator('#begin').click()
+    page.wait_for_function('loopLengths.some(length => Math.abs(length-22)<0.1)')
+    for _ in range(5):
+        page.locator('#begin').click()
+    page.wait_for_function('loopLengths.some(length => Math.abs(length-24)<0.1)')
+    page.locator('#openSurvey').click()
+    page.evaluate('window.beforeDetent=foleyStarts')
+    page.locator('#wheel-dx').press('ArrowRight')
+    page.wait_for_function('foleyStarts>beforeDetent')
+    page.locator('#closeEvidence').click()
+    assert 'data:image/svg+xml' in page.locator('#inspect').evaluate('(el) => getComputedStyle(el).cursor')
+    for count, (room, duration) in enumerate([(2,17),(3,22),(4,22)], start=3):
+        page.evaluate('(room) => stationAmbient.setRoom(room, 0)', room)
+        page.wait_for_function('([count,duration]) => loopLengths.length===count && Math.abs(loopLengths.at(-1)-duration)<0.1', arg=[count,duration])
+    assert len(page.evaluate('loopLengths'))==5
+    page.locator('#ambientToggle').click()
+    assert page.locator('#ambientDialog').is_visible()
+    slider=page.get_by_role('slider',name='Volume')
+    assert slider.input_value()=='15'
+    for _ in range(3):
+        slider.press('ArrowRight')
+    assert page.locator('#ambientReading').inner_text()=='18%'
+    page.locator('#ambientMute').check()
+    page.locator('#closeAmbient').click()
+    page.reload()
+    page.locator('#ambientToggle').click()
+    assert page.evaluate('loopLengths.length')==0
+    assert page.evaluate('foleyStarts')==0
+    assert page.locator('#ambientMute').is_checked()
+    assert page.locator('#ambientVolume').input_value()=='18'
+    page.locator('#ambientMute').uncheck()
+    page.locator('#ambientVolume').press('Home')
+    assert page.locator('#ambientReading').inner_text()=='0%'
+    page.locator('#ambientVolume').press('ArrowRight')
+    page.locator('#closeAmbient').click()
+    page.wait_for_function('loopLengths.some(length => Math.abs(length-24)<0.1)')
+    assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
+    assert not errors, errors
+    reduced = browser.new_page(offline=True,reduced_motion='reduce')
+    reduced.goto((Path(__file__).resolve().parents[1] / 'dist/index.html').as_uri())
+    reduced.locator('#begin').click()
+    assert reduced.locator('.scene-approach .approach-view').evaluate('(el) => getComputedStyle(el).animationName')=='none'
+    browser.close()
+print('Offline ambience decoding, room changes, mute persistence, and mobile layout passed.')

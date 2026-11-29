@@ -8,8 +8,13 @@ let app=read('app.js').replaceAll('__VERSION__',display);
 for (const asset of ['survey-office.webp', 'station-approach.webp', 'test-lab.webp', 'launcher-room.webp', 'ferry-room.webp']) {
   const image = fs.readFileSync(path.join(root, 'src/assets', asset)).toString('base64');
   app = app.replace('assets/'+asset, 'data:image/webp;base64,'+image);
-  css = css.replace('assets/'+asset, 'data:image/webp;base64,'+image);
+  css = css.replaceAll('assets/'+asset, 'data:image/webp;base64,'+image);
 }
-const html=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>`<style>${css}</style>`).replace('<script src="physics.js"></script><script src="app.js"></script>',()=>`<script>${physics}</script><script>${app}</script>`);
+let ambient=read('ambient.js');
+for (const track of ['coastal-surf', 'window-rain', 'lab-room-tone', 'river-flow']) {
+  const asset='assets/audio/'+track+'.mp3';
+  ambient=ambient.replace(asset, 'data:audio/mpeg;base64,'+fs.readFileSync(path.join(root,'src',asset)).toString('base64'));
+}
+const html=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>`<style>${css}</style>`).replace('<script src="physics.js"></script><script src="ambient.js"></script><script src="app.js"></script>',()=>`<script>${physics}</script><script>${ambient}</script><script>${app}</script>`);
 fs.writeFileSync(path.join(dist,'index.html'),html);fs.writeFileSync(path.join(dist,'.nojekyll'),'');fs.writeFileSync(path.join(dist,'version.json'),JSON.stringify({version:display,packageVersion:pkg.version})+'\n');
 console.log(`Built standalone investigation v${display} (${Buffer.byteLength(html)} bytes)`);

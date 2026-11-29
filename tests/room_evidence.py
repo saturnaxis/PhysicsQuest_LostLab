@@ -15,7 +15,7 @@ with sync_playwright() as p:
     page.evaluate("let v=JSON.parse(localStorage.getItem('lost-laboratory-ch04-v1')); v.done=[true,true,true,true]; v.room=1; v.approach=6; localStorage.setItem('lost-laboratory-ch04-v1',JSON.stringify(v))")
     page.set_content(html)
     for i in range(1,5):
-        page.evaluate('''room => {const key='lost-laboratory-ch04-v1'; const saved=JSON.parse(localStorage.getItem(key)); saved.room=room; localStorage.setItem(key,JSON.stringify(saved));}''',i)
+        page.evaluate('''room => {const key='lost-laboratory-ch04-v1'; const saved=JSON.parse(localStorage.getItem(key)); saved.room=room; delete saved.view; localStorage.setItem(key,JSON.stringify(saved));}''',i)
         page.set_content(html)
         if i == 4:
             page.locator('#openDock').click()
@@ -47,7 +47,26 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.set_viewport_size({'width':1280,'height':1000})
     for _ in range(4): page.locator('#roomBack').click()
+    page.locator('#objectivesButton').click()
+    page.locator('#highlightHotspots').check()
+    page.locator('#closeObjectives').click()
+    assert page.locator('body').evaluate("(el) => el.classList.contains('show-hotspots')")
+    page.set_content(html)
+    assert page.locator('body').evaluate("(el) => el.classList.contains('show-hotspots')")
     page.locator('#journal').click()
+    margin = page.locator('#marginNotes')
+    assert not margin.evaluate('(el) => el.open')
+    margin.locator('summary').click()
+    page.locator('#hintTopic').select_option(label='Capsule launch')
+    reveal = page.locator('#revealHint')
+    for level in ('Concept','Equation','Substitution check'):
+        reveal.click()
+        assert page.locator('#hintList li').last.inner_text().startswith(level)
+    assert reveal.is_disabled()
+    check_note(margin)
+    page.locator('#hintTopic').select_option(label='Ferry crossing')
+    assert page.locator('#hintList li').count()==0
+    assert reveal.is_enabled()
     assert page.locator('.evidence-entry').count()==13
     assert page.locator('.working-entry').count()==1
     page.set_viewport_size({'width':390,'height':844})

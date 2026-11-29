@@ -8,7 +8,7 @@ A storm has cut off a coastal research station. The equipment is still there, bu
 
 ## Play
 
-Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline. The latest prototype is **v0.0.17**.
+Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline. The latest prototype is **v0.0.24**.
 
 Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap the path ahead to approach the station. Inspect objects as you find them. Operate dials with the mouse, touch, keyboard arrow keys or adjustment buttons; typed settings are available on selected instruments. In the Survey Office, open the chart, handbook and technician’s note to plan your alignment. Inspect the console to set the dials and pull the lever. When the receiver beacon lights, use the office door to enter the Test Laboratory. In the Test Laboratory, turn left for the flight timer and right for the speed bench. Take the printed receipts and feed both into the station computer to unlock the launcher door. At the launcher, inspect the desk and drafting table for the launch parameters and trajectory clues. File your plan, then consult it while setting the console. Follow the room exits to advance and use the back arrow to retrace your route. Turn to inspect equipment and use the digit cylinders to enter predictions and drafting calculations. Go through the rear door and down the stairs to the departure dock. Inspect the ferry clues there, then choose Ferry controls. Open Working notes from the top bar and press Enter to save each note.
 
@@ -49,3 +49,15 @@ npm start
 ```
 
 Visit http://localhost:8000. You can also open the generated `dist/index.html` directly. See [DEVELOPMENT.md](DEVELOPMENT.md) for repository deployment, releases and contributor guidance, and [CHANGELOG.md](CHANGELOG.md) for version history.
+
+Watch the capsule from the launcher window after firing. A successful shot lights the receiver beacon and opens the marked rear exit.
+
+Ambient sound starts after interaction. Sound starts at 15%. Open **Sound** to adjust the volume or mute it. See [sound credits](SOUND-ATTRIBUTION.md) for the CC0 recordings and loop edits.
+
+Watch the ferry from the river-helm window. A successful crossing lights the opposite dock and opens the closing station log with export buttons.
+
+Open **Vale’s margin notes** in the journal for optional concept, equation, and substitution hints. Enable **Highlight interactive objects** under Field objectives to mark inspectable objects.
+
+Before opening a newer standalone build, choose **Upgrade → Download checkpoint**. In the new build, choose **Upgrade → Restore checkpoint** and select the JSON file. The current room and view, puzzle progress, readings, and journal resume from that file.
+
+Quiet instrument and movement cues follow the Sound settings. Doors and turns use short transitions that respect reduced-motion preferences.

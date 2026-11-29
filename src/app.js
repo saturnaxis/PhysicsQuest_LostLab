@@ -25,15 +25,24 @@ if (!Number.isInteger(state.approach) || state.approach < 0 || state.approach > 
 }
 const allowed=i=>i===0||(i===1?state.approach===approachSteps:state.done[i-2]);
 if(!Number.isInteger(state.room)||!rooms[state.room]||!allowed(state.room))state.room=0;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{storageOK=false;}}
+function save(){
+  state.view = state.room===2?labFacing:state.room===3?launchFacing:state.room===4?dockStep:0;
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch{storageOK=false;}}
 function log(kind,title,data){state.entries.push({kind,title,data,at:new Date().toISOString()});save();}
 function record(id,title,data){if(!state.clues[id]){state.clues[id]=true;log('Observation',title,data);}}
-function finish(i){if(!state.done[i]){state.done[i]=true;log('Milestone',goals[i],'Completed');}save();updateChrome();}
+function finish(i){if(!state.done[i]){stationAmbient.cue('latch');state.done[i]=true;log('Milestone',goals[i],'Completed');}save();updateChrome();}
 function updateChrome(){ $('version').textContent='v'+VERSION; const n=state.done.filter(Boolean).length;$('progressText').textContent=`${n} / 4 systems restored`;$('progress').value=n;$('seedText').textContent=`Investigation: ${state.seed}${storageOK?'':' · session only'}`;}
-let labFacing = 1, labDevice = null;
-let launchFacing = 1;
-let dockStep = 0;
-function go(i){if(!allowed(i))return;labFacing=1;labDevice=null;launchFacing=1;dockStep=0;cancelAnimationFrame(animation);clearTimeout(labAnimation);state.room=i;save();render();$('room').focus();}
+function savedView(room,fallback) {
+  return state.room===room&&Number.isInteger(state.view)&&state.view>=0&&state.view<=2 ? state.view : fallback;
+}
+let labFacing = savedView(2,1), labDevice = null;
+let launchFacing = savedView(3,1);
+let launchFlying = false;
+let dockStep = savedView(4,0);
+function sceneEntrance(effect='arrival') {
+  document.querySelector('.scene')?.classList.add('scene-'+effect);
+}
+function go(i, view){if(!allowed(i))return;labFacing=i===2?view??1:1;labDevice=null;launchFacing=i===3?view??1:1;launchFlying=false;dockStep=i===4?view??0:0;cancelAnimationFrame(animation);clearTimeout(labAnimation);state.room=i;save();render();sceneEntrance();stationAmbient.cue('step');$('room').focus();}
 function advanceApproach() {
   if (state.approach === 0) {
     const seed = $('seedInput').value.trim().toUpperCase();
@@ -53,6 +62,8 @@ function advanceApproach() {
   else {
     save();
     render();
+    sceneEntrance('approach');
+    stationAmbient.cue('gravel');
     $('begin').focus({focusVisible:false});
   }
 }
@@ -85,6 +96,7 @@ function bindApproach() {
   if (!trigger) return;
   trigger.onclick = () => {
     record(0, 'Station notice', clue(0));
+    stationAmbient.cue('paper');
     notice.showModal();
   };
   $('closeNotice').onclick = () => notice.close();
@@ -99,12 +111,12 @@ const surveyFormulas = `<p>Both positions use the same origin. Subtract the laun
 function roomEvidence(i){return [
   [],
   [{id:'survey-manual',kind:'book',label:'Survey handbook',x:27,y:25,text:'Displacement is the change in position, not the position itself. In the common coordinate frame, Δx = x_receiver − x_launcher and Δy = y_receiver − y_launcher. +x points right; +y points up.'},{id:'survey-memo',kind:'paper',label:'Technician’s note',x:76,y:33,text:'I parked the head at the launcher mark. The dials start at zero here. For each axis, use the receiver reading minus the launcher reading. Set that signed difference in whole meters. Pull the test lever when you’re lined up.'}],
-  [{id:'lab-manual',kind:'book',label:'Motion handbook',x:27,y:25,text:'A horizontal launch has zero initial vertical velocity. With upward positive, Δy = −gt²/2. For exact drop height h, t = √(2h/g). Horizontal speed is constant: Δx = vₓt, so vₓ = Δx/t. Ignore air resistance.'},{id:'lab-memo',kind:'paper',label:'Bench procedure',x:76,y:33,text:'1. Predict flight time to 3 significant figures, then release the capsule. Read the clock and landing sensor (both 3 significant figures). 2. Take the flight timer receipt and insert it in the comparison bench. Divide measured range by measured time; set speed to the nearest 0.1 m/s and run the carriage. 3. Take the speed receipt and collect the returned timer slip. Feed both slips into the station computer. No correction factor is needed.'}],
+  [{id:'lab-manual',kind:'book',label:'Motion handbook',x:27,y:25,text:'A horizontal launch has zero initial vertical velocity. With upward positive, Δy = −gt²/2. For exact drop height h, t = √(2h/g). Horizontal speed is constant: Δx = vₓt, so vₓ = Δx/t. Ignore air resistance.'},{id:'lab-memo',kind:'paper',label:'Technician’s shift note',x:76,y:33,text:'02:10 — The storm tripped the interlock. Vale wants a fresh timing run before we reconnect the launcher. The carriage reads the timer slip, then I set its speed from landing range divided by flight time. A matching run prints a second slip and returns the first. Both go in the station computer. The dockmaster’s tide board is still out by the ferry. — E. Okafor'}],
   [{id:'launcher-manual',kind:'book',label:'Ballistics handbook',x:27,y:25,text:'Measure x from the launcher, y upward. For fixed elevation θ, x = v cos(θ)t and y = v sin(θ)t − gt²/2. Eliminate t to find y = x tan(θ) − gx²/[2v² cos²(θ)]. Use the receiver displacement from the survey plate, not its absolute coordinates.'},{id:'launcher-memo',kind:'paper',label:'Firing notice',x:76,y:33,text:'Distances and angle are exact; use g = 9.81 m/s². The speed wheel reads actual launch speed. Round to the nearest 0.1 m/s, then pull the firing lever. The receiver requires a descending arrival; its lamp confirms a hit.'}],
   [{id:'relay-manual',kind:'book',label:'Navigation handbook',x:27,y:25,text:'The velocity relative to shore is the vector sum of the boat velocity relative to water and the current. For a heading θ measured east of north, the eastward component is v_boat sin(θ) + v_current. To land directly opposite, this component must be zero; a westward heading is negative.'},{id:'relay-memo',kind:'paper',label:'Dockmaster’s note',x:76,y:33,text:'The engine speed relative to water and the eastward current are exact. Use the instrument plate to calculate the heading, rounded to the nearest 0.1°. Set the helm and engage the engine. The dock lamp confirms arrival.'}]
 ][i];}
 const roomObjectKinds=['wall','chart','plate','plate','plate'];
-function evidenceReader(i,title,html){$('clueTitle').textContent=title;$('clueText').innerHTML=html;$('clue').hidden=false;}
+function evidenceReader(i,title,html){stationAmbient.cue('paper');$('clueTitle').textContent=title;$('clueText').innerHTML=html;$('clue').hidden=false;}
 function surveyScene() {
   const restored = state.done[0];
   return `<div class="scene survey-scene" data-restored="${restored}">
@@ -128,6 +140,7 @@ function bindSurveyRoom() {
   const dialog = $('surveyDetail');
   let opener;
   function open(trigger, title, showConsole) {
+    if (!showConsole) stationAmbient.cue('paper');
     opener = trigger;
     $('surveyDetailTitle').textContent = title;
     $('surveyInstrument').hidden = !showConsole;
@@ -192,6 +205,7 @@ function bindDigitReels() {
     const cylinders = [...group.querySelectorAll('.digit-cylinder')];
     const backing = $(group.dataset.digits);
     function step(cylinder, delta) {
+      stationAmbient.cue('detent');
       cylinder.textContent = (Number(cylinder.textContent)+delta+10)%10;
       cylinder.setAttribute('aria-valuenow',cylinder.textContent);
       backing.value = [...group.querySelector('.digit-reels').children].map(node=>node.textContent).join('');
@@ -209,11 +223,57 @@ function bindDigitReels() {
 }
 function showDock(value) {
   dockStep=value;
+  save();
   render();
+  sceneEntrance();
+  stationAmbient.cue('step');
   $('room').focus();
+}
+function ferryOutcome(result) {
+  if (result.success) return 'Ferry docked. Station restored.';
+  return `Ferry landed ${fmt(Math.abs(result.drift))} m ${result.drift>0?'east':'west'} of the dock.`;
+}
+function paintFerryWindow(result, progress) {
+  const ferry = $('riverFerry');
+  if (!ferry) return;
+  const farDock = dockStep===1 ? 44 : 53;
+  const drift = 28*Math.tanh(result.drift/s.width);
+  const x = 67+(farDock-67+drift)*progress;
+  const y = 51-(dockStep===1?12:11)*progress;
+  const scale = 1-.58*progress;
+  ferry.setAttribute('transform', `translate(${x} ${y}) scale(${scale})`);
+  ferry.setAttribute('visibility','visible');
+  $('riverWake').setAttribute('visibility',progress<1?'visible':'hidden');
+}
+function stationFinale() {
+  return `<dialog id="stationFinale" class="survey-detail" aria-labelledby="stationFinaleTitle">
+    <div class="dialog-head"><h2 id="stationFinaleTitle">Station restored</h2><button id="closeFinale" type="button" autofocus>Return to station</button></div>
+    <div class="finale-view" role="img" aria-label="The receiver beacon shining through the station window"><span></span></div>
+    <div class="survey-evidence">
+      <p><strong>M. Vale · Station log</strong></p>
+      <p>The relay is answering again, and the ferry has reached the opposite dock. File the journal and the capsule’s flight data before you leave.</p>
+      <div class="dialog-actions"><button type="button" id="finaleJournal">Export journal</button><button type="button" id="finaleTrajectory" ${state.lastLaunch?'':'disabled'}>Export trajectory</button></div>
+    </div>
+  </dialog>`;
+}
+function bindFinale() {
+  $('completeJournal').onclick = () => $('stationFinale').showModal();
+  $('closeFinale').onclick = () => $('stationFinale').close();
+  $('finaleJournal').onclick = () => $('exportMd').onclick();
+  $('finaleTrajectory').onclick = () => $('exportCsv').onclick();
 }
 function ferryScene() {
   return `<div class="scene lab-scene ferry-scene" data-facing="${[0,1,2][dockStep]}"><div class="lab-art" role="img" aria-label="${['Stairs down to the river','Departure dock looking across the river','Rear ferry control overlooking the river'][dockStep]}"></div>
+    ${dockStep>0?`<svg class="launch-window-flight" viewBox="0 0 100 100" aria-hidden="true">
+      <g id="riverFerry" visibility="hidden">
+        <path id="riverWake" d="M-3 1Q0 4 3 1M-2 3Q0 5 2 3" fill="none" stroke="#dbf4ff" stroke-width=".33"/>
+        <path d="M-3 0L-2 .9H2L3 0L1.3-1H-1.3Z" fill="#152923" stroke="#e3dcb9" stroke-width=".22"/>
+        <path d="M-1.3 0v-1.7h2.6V0Z" fill="#e5d3a5"/>
+        <path d="M-.95 -1.25h1.9" stroke="#31483a" stroke-width=".38"/>
+      </g>
+      ${state.done[3]?`<circle class="station-beacon" cx="${dockStep===1?44:53}" cy="${dockStep===1?37:39}" r=".62" fill="#d3ffc8"/>`:''}
+    </svg>
+    <p id="riverOutcome" class="window-outcome" role="status">${dockStep===2&&state.lastFerry?ferryOutcome(state.lastFerry):''}</p>`:''}
     ${dockStep===1?`<button type="button" id="inspect" class="discovery-target dock-plate" aria-label="Read tide and ferry readings"></button>
       <button type="button" class="discovery-target dock-book" data-evidence="relay-manual" aria-label="Read navigation handbook"></button>
       <button type="button" class="discovery-target dock-note" data-evidence="relay-memo" aria-label="Read dockmaster’s note"></button><button type="button" id="openDock" class="secondary dock-route">Ferry controls →</button>`:
@@ -239,14 +299,13 @@ function bindFerryRoom() {
         read(evidence.id,evidence.label,esc(evidence.text),evidence.text);
     }
   }
-  if ($('completeJournal')) $('completeJournal').onclick = openJournal;
+  if (state.lastFerry && dockStep>0) paintFerryWindow(state.lastFerry,1);
 }
-function next(i){return state.done[i-1]&&i<4?`<button id="next">Through the rear door →</button>`:'';}
-function clue(i){if(i===0)return 'A storm disabled the coastal relay. The capsule launcher can restore its signal, but the survey and test laboratory must first be verified. The service ferry can then be guided back to the station.';if(i===1)return `The survey chart uses +x toward the receiver and +y upward, with all positions measured from a common origin.${readings([['Launcher x',''+s.x0+' m'],['Launcher y',''+s.y0+' m'],['Receiver x',''+s.x1+' m'],['Receiver y',''+s.y1+' m']])}`;if(i===2)return `The test rig launches a capsule horizontally from a known height. Its timer starts at release and stops automatically at impact. The test capsule speed is unknown; determine it from the measured range and time. Assume uniform gravity and negligible air resistance. Treat the drop height as exact and use three significant figures for your prediction.${readings([['Drop height (exact)',s.drop+' m'],['Gravity','9.81 m/s²']])}`;if(i===3)return `The launcher is bolted at a fixed angle. Set its speed dial to the calculated launch speed, rounded to the nearest 0.1 m/s. The angle and surveyed distances are exact. Send the capsule into the receiver on the descending part of its path.${readings([['Angle above horizontal',s.angle+'°'],['Travel to lower edge',`${s.dx} m right / ${s.dy} m up`],['Opening half-height',fmt(s.targetHalfHeight,2)+' m'],['Gravity','9.81 m/s²']])}`;return `The ferry engine runs at a fixed cruising speed relative to the water. Turn the helm into the current to reach the dock directly opposite. The heading is measured from north; west is negative. Treat both speeds as exact and round the heading to the nearest 0.1°.${readings([['Eastward current',fmt(s.current,1)+' m/s'],['Channel width',s.width+' m'],['Engine speed (relative to water)',s.north+' m/s']])}`;}
-function observation(i){return [ ['Station notice','Restore the survey, test laboratory, capsule relay and ferry.'],['Survey chart',`Launcher (${s.x0}, ${s.y0}) m; receiver (${s.x1}, ${s.y1}) m; +x toward receiver, +y up.`],['Horizontal test rig',`Drop ${s.drop} m (exact); unknown test speed; horizontal launch; g=9.81 m/s².`],['Launcher plate',`Fixed angle ${s.angle}°; receiver displacement ${s.dx} m right, ${s.dy} m up (exact); receiver half-height ${fmt(s.targetHalfHeight,2)} m; descending arrival required; g=9.81 m/s².`],['Ferry instruments',`Current ${s.current} m/s east; width ${s.width} m; fixed water-relative engine speed ${s.north} m/s; dock directly north.`]][i];}
+function clue(i){if(i===0)return 'A storm disabled the coastal relay. The capsule launcher can restore its signal, but the survey and test laboratory must first be verified. The service ferry can then be guided back to the station.';if(i===1)return `The survey chart uses +x toward the receiver and +y upward, with all positions measured from a common origin.${readings([['Launcher x',''+s.x0+' m'],['Launcher y',''+s.y0+' m'],['Receiver x',''+s.x1+' m'],['Receiver y',''+s.y1+' m']])}`;if(i===2)return `<p class="equipment-stamp">T-02 · Horizontal flight test rig</p>The test rig launches a capsule horizontally from a known height. Its timer starts at release and stops automatically at impact. The test capsule speed is unknown; determine it from the measured range and time. Assume uniform gravity and negligible air resistance. Timing preset, measured time, and landing range use three significant figures. The comparison bench sets actual speed in 0.1 m/s increments without a correction factor.${readings([['Drop height (exact)',s.drop+' m'],['Gravity','9.81 m/s²']])}`;if(i===3)return `<p class="equipment-stamp">L-03 · Launcher specifications</p>I copied the receiver displacement from Survey Plate S-04. That mark is on the opening’s lower edge. — M. Vale<br><br>The launcher is bolted at a fixed angle. Set its speed dial to the calculated launch speed, rounded to the nearest 0.1 m/s. The angle and surveyed distances are exact. Send the capsule into the receiver on the descending part of its path.${readings([['Angle above horizontal',s.angle+'°'],['Travel to lower edge',`${s.dx} m right / ${s.dy} m up`],['Opening half-height',fmt(s.targetHalfHeight,2)+' m'],['Gravity','9.81 m/s²']])}`;return `<p class="equipment-stamp">F-04 · Tide and ferry instruments</p>The ferry engine runs at a fixed cruising speed relative to the water. Turn the helm into the current to reach the dock directly opposite. The heading is measured from north; west is negative. Treat both speeds as exact and round the heading to the nearest 0.1°.${readings([['Eastward current',fmt(s.current,1)+' m/s'],['Channel width',s.width+' m'],['Engine speed (relative to water)',s.north+' m/s']])}`;}
+function observation(i){return [ ['Station notice','Restore the survey, test laboratory, capsule relay and ferry.'],['Survey chart · Plate S-04',`Launcher (${s.x0}, ${s.y0}) m; receiver (${s.x1}, ${s.y1}) m; +x toward receiver, +y up.`],['Horizontal test rig',`Drop ${s.drop} m (exact); unknown test speed; horizontal launch; g=9.81 m/s².`],['Launcher plate',`Fixed angle ${s.angle}°; receiver displacement ${s.dx} m right, ${s.dy} m up (exact); receiver half-height ${fmt(s.targetHalfHeight,2)} m; descending arrival required; g=9.81 m/s².`],['Ferry instruments',`Current ${s.current} m/s east; width ${s.width} m; fixed water-relative engine speed ${s.north} m/s; dock directly north.`]][i];}
 function cluePanel(i,revealed){return `<article class="clue evidence-reader" id="clue" ${revealed?'':'hidden'}><div class="evidence-head"><h3 id="clueTitle">${observation(i)[0]}</h3><button type="button" class="evidence-close" id="closeEvidence" aria-label="Put clue away">Put away</button></div><div id="clueText">${clue(i)}</div></article>`;}
 function feedback(message,ok=false){const el=$('feedback');if(el){el.className='feedback '+(ok?'good':'bad');el.textContent=message;}}
-function render(){updateChrome();const i=state.room, revealed=state.clues[i], complete=i>0&&state.done[i-1];let body='';
+function render(){updateChrome();stationAmbient.setRoom(state.room,dockStep);const i=state.room, revealed=state.clues[i], complete=i>0&&state.done[i-1];let body='';
 if(i===0){body=`${state.approach===0? `<label for="seedInput">Investigation code</label><input id="seedInput" maxlength="32" value="${esc(state.seed)}" autocomplete="off"><div id="feedback" class="feedback" role="status"></div>` : ''}
 <dialog id="stationNotice" class="survey-detail" aria-labelledby="stationNoticeTitle">
   <div class="dialog-head"><h2 id="stationNoticeTitle">Station notice</h2><button id="closeNotice" autofocus type="button">Back to path</button></div>
@@ -260,8 +319,9 @@ if(i===1){body=`<dialog id="surveyDetail" class="survey-detail" aria-labelledby=
 if(i===2){body=`<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(i,false)}</dialog><dialog id="labDetail" class="survey-detail" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Back to lab</button></div>${labConsole()}</dialog>`;}
 if(i===3){body=launchDetails();}
 if(i===4){body=`<dialog id="ferryEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(i,false)}</dialog><dialog id="ferryHelm" class="survey-detail" aria-label="Ferry helm"><div class="dialog-head"><h2>Ferry helm</h2><button type="button" id="closeFerryHelm" autofocus>Back to overlook</button></div>${actionConsole(i)}</dialog>`;}
-$('room').innerHTML=`<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i+1).padStart(2,'0')}</div><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1]][dockStep]:rooms[i][1]}</h2></div></div><div class="scene-frame">${i===0?approachScene():i===1?surveyScene():i===2?labScene():i===3?launchScene():ferryScene()}</div><div class="room-content${i===1?' survey-detail-host':''}">${body}<div class="next-row" id="nextRow">${i>0?`<button type="button" class="secondary room-back" id="roomBack" aria-label="${i===4&&dockStep?(dockStep===2?'Back to departure dock':'Back to rear stairs'):'Back to '+rooms[i-1][1]}">← Back</button>`:''}${i===3?next(i):''}</div>${state.done.every(Boolean)?'<div class="completion"><h3>Investigation complete</h3><p>The station is operational. Export the journal and launch data, then prepare your analytical solution and Python verification.</p><button id="completeJournal">Open research journal</button></div>':''}</div>`;
+$('room').innerHTML=`<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i+1).padStart(2,'0')}</div><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1]][dockStep]:rooms[i][1]}</h2></div></div><div class="scene-frame">${i===0?approachScene():i===1?surveyScene():i===2?labScene():i===3?launchScene():ferryScene()}</div><div class="room-content${i===1?' survey-detail-host':''}">${body}<div class="next-row" id="nextRow">${i>0?`<button type="button" class="secondary room-back" id="roomBack" aria-label="${i===4&&dockStep?(dockStep===2?'Back to departure dock':'Back to rear stairs'):'Back to '+rooms[i-1][1]}">← Back</button>`:''}</div>${state.done.every(Boolean)?`<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}`:''}</div>`;
 bindDigitReels();
+if ($('stationFinale')) bindFinale();
 if ($('roomBack')) $('roomBack').onclick = () => {
   if (i===4&&dockStep) showDock(dockStep-1);
   else go(i-1);
@@ -274,7 +334,7 @@ $('inspect').onclick=()=>{const [title,data]=observation(i);record(i,title,data)
 $('closeEvidence').onclick=()=>{$('clue').hidden=true;$('labEvidence').close();};
 for(const e of roomEvidence(i)){const b=document.querySelector(`[data-evidence="${e.id}"]`);b.onclick=()=>{record(e.id,e.label,e.text);evidenceReader(i,e.label,esc(e.text));};}
 
-if($('next'))$('next').onclick=()=>go(i+1);if($('completeJournal'))$('completeJournal').onclick=openJournal;
+if($('next'))$('next').onclick=()=>go(i+1);
 if(i===2){bindLabRoom();bindLab();showLabDevice();}
 }
 const dialLimits={dx:50,dy:12};
@@ -282,7 +342,7 @@ function surveyDial(axis,title,description){const limit=dialLimits[axis];return 
 function surveyConsole(){return `<section class="survey-console" aria-label="Survey alignment apparatus"><div class="console-heading"><div><div class="eyebrow">STATION EQUIPMENT / S-04</div><h3>Receiver alignment console</h3></div><span class="signal-lamp" id="surveyLamp" role="status"></span></div><div class="survey-machine"><svg viewBox="0 0 520 220" role="img" aria-label="Schematic of the two-axis survey positioning mechanism"><defs><pattern id="survey-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#35534a" stroke-width="1"/></pattern></defs><rect x="18" y="12" width="484" height="196" rx="7" fill="#101e1b" stroke="#74816c" stroke-width="2"/><rect x="30" y="28" width="460" height="160" fill="url(#survey-grid)"/><path d="M40 108H480M260 35V181" stroke="#a8b49b" stroke-dasharray="4 5" stroke-width="1"/><text x="45" y="101" fill="#a7bbad" font-size="10">−x</text><text x="461" y="101" fill="#a7bbad" font-size="10">+x</text><text x="266" y="42" fill="#a7bbad" font-size="10">+y</text><text x="266" y="180" fill="#a7bbad" font-size="10">−y</text><path id="surveyBeam" d="M260 108L260 108" stroke="#f2cf85" stroke-width="2" stroke-dasharray="5 4" opacity="0"/><g id="surveyHead"><path d="M0 -13V13" stroke="#728a7c" stroke-width="4"/><path d="M-12 0H12" stroke="#b9cbb3" stroke-width="2"/><circle r="10" fill="#334e40" stroke="#e8ba71" stroke-width="2"/><circle r="3" fill="#f4d09a"/></g><circle cx="260" cy="108" r="4" fill="#d8dbcb"/><text x="250" y="124" text-anchor="end" font-size="10" fill="#d8dbcb">HOME</text><text x="30" y="201" font-size="10" fill="#a7bbad">TRAVEL FROM LAUNCHER · SCHEMATIC</text></svg></div><div class="survey-controls">${surveyDial('dx','Horizontal travel','− left / + right')}${surveyDial('dy','Vertical travel','− down / + up')}<div class="survey-lever"><div class="dial-label">Test signal</div><small>Engage receiver lock</small><button id="surveyActivate" class="lever-button" type="button" aria-label="Pull alignment lever to transmit test signal"><svg viewBox="0 0 100 110" aria-hidden="true"><rect x="22" y="12" width="56" height="88" rx="10" fill="#1d2a24" stroke="#a28b61" stroke-width="2"/><rect x="43" y="21" width="14" height="65" rx="7" fill="#111b17" stroke="#5c6958"/><g id="leverArm"><path d="M50 78V35" stroke="#c5b28a" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="32" r="15" fill="#a85039" stroke="#e09a76" stroke-width="3"/></g></svg><span>Pull lever</span></button><small>Transmit only when ready</small></div></div><p class="control-hint">Drag the dials up or down, use the −/+ buttons, or focus a dial and use arrow keys. One notch moves the head 1 m.</p><div id="feedback" class="feedback" role="status" aria-live="polite"></div></section>`;}
 function updateSurvey(){const a=state.survey;for(const axis of ['dx','dy']){const v=a[axis],lim=dialLimits[axis];$('needle-'+axis).setAttribute('transform',`rotate(${v/lim*135} 80 80)`);$('read-'+axis).textContent=`${v>0?'+':''}${v} m`;$('wheel-'+axis).setAttribute('aria-valuenow',v);$('wheel-'+axis).setAttribute('aria-valuetext',`${v} meters`);document.querySelectorAll(`[data-axis="${axis}"]`).forEach(b=>b.disabled=v+Number(b.dataset.step)<-lim||v+Number(b.dataset.step)>lim);}
 const x=260+a.dx*4.25,y=108-a.dy*5.9;$('surveyHead').setAttribute('transform',`translate(${x} ${y})`);const tested=a.last&&a.last.dx===a.dx&&a.last.dy===a.dy;$('surveyBeam').setAttribute('d',`M260 108L${x} ${y}`);$('surveyBeam').setAttribute('opacity',tested?'1':'0');$('surveyBeam').setAttribute('stroke',tested&&a.last.success?'#a6d8b1':'#e8ba71');$('surveyLamp').className='signal-lamp '+(tested?(a.last.success?'locked':'miss'):'standby');$('surveyLamp').textContent=tested?(a.last.success?'RECEIVER LOCKED':'NO SIGNAL'):'STANDBY';}
-function bindSurvey(){const change=(axis,value)=>{const limit=dialLimits[axis];state.survey[axis]=Math.max(-limit,Math.min(limit,Math.round(value)));state.survey.last=null;save();updateSurvey();$('feedback').textContent='';};for(const axis of ['dx','dy']){const wheel=$('wheel-'+axis);let drag=null;wheel.addEventListener('pointerdown',e=>{if(e.button!==0)return;wheel.focus();wheel.setPointerCapture(e.pointerId);drag={id:e.pointerId,y:e.clientY,v:state.survey[axis]};});wheel.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId)change(axis,drag.v+(drag.y-e.clientY)/4);});const end=e=>{if(drag&&drag.id===e.pointerId)drag=null;};wheel.addEventListener('pointerup',end);wheel.addEventListener('pointercancel',end);wheel.addEventListener('lostpointercapture',end);wheel.onkeydown=e=>{const v=state.survey[axis];const delta={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:5,PageDown:-5}[e.key];if(delta!==undefined||e.key==='Home'||e.key==='End'){e.preventDefault();change(axis,delta!==undefined?v+delta:e.key==='Home'?-dialLimits[axis]:dialLimits[axis]);}};}document.querySelectorAll('.dial-buttons button').forEach(b=>b.onclick=()=>change(b.dataset.axis,state.survey[b.dataset.axis]+Number(b.dataset.step)));$('surveyActivate').onclick=()=>{const button=$('surveyActivate');button.classList.remove('pulled');void button.offsetWidth;button.classList.add('pulled');submit();};updateSurvey();}
+function bindSurvey(){const change=(axis,value)=>{const limit=dialLimits[axis];const next=Math.max(-limit,Math.min(limit,Math.round(value)));if(next!==state.survey[axis])stationAmbient.cue('detent');state.survey[axis]=next;state.survey.last=null;save();updateSurvey();$('feedback').textContent='';};for(const axis of ['dx','dy']){const wheel=$('wheel-'+axis);let drag=null;wheel.addEventListener('pointerdown',e=>{if(e.button!==0)return;wheel.focus();wheel.setPointerCapture(e.pointerId);drag={id:e.pointerId,y:e.clientY,v:state.survey[axis]};});wheel.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId)change(axis,drag.v+(drag.y-e.clientY)/4);});const end=e=>{if(drag&&drag.id===e.pointerId)drag=null;};wheel.addEventListener('pointerup',end);wheel.addEventListener('pointercancel',end);wheel.addEventListener('lostpointercapture',end);wheel.onkeydown=e=>{const v=state.survey[axis];const delta={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:5,PageDown:-5}[e.key];if(delta!==undefined||e.key==='Home'||e.key==='End'){e.preventDefault();change(axis,delta!==undefined?v+delta:e.key==='Home'?-dialLimits[axis]:dialLimits[axis]);}};}document.querySelectorAll('.dial-buttons button').forEach(b=>b.onclick=()=>change(b.dataset.axis,state.survey[b.dataset.axis]+Number(b.dataset.step)));$('surveyActivate').onclick=()=>{stationAmbient.cue('lever');const button=$('surveyActivate');button.classList.remove('pulled');void button.offsetWidth;button.classList.add('pulled');submit();};updateSurvey();}
 const labViews = [
   ['Flight timer', 'timer'],
   ['Station computer', 'computer'],
@@ -291,6 +351,7 @@ const labViews = [
 function labScene() {
   return `<div class="scene lab-scene" data-facing="${labFacing}" data-unlocked="${state.done[1]}">
     <div class="lab-art" role="img" aria-label="Test laboratory looking toward the ${labViews[labFacing][0]}"></div>
+    ${labFacing===1&&state.done[1]?'<span class="lab-verified" role="status">VERIFIED</span>':''}
     ${labViews.map(([name,id],index)=>`<button type="button" class="discovery-target lab-equipment" data-device="${id}" aria-label="Inspect ${name}" ${index===labFacing?'':'hidden'}></button>`).join('')}
     <button type="button" id="inspect" class="discovery-target lab-rig-plate" aria-label="Read test rig plate" ${labFacing===0?'':'hidden'}></button>
     ${roomEvidence(2).map((e,index)=>`<button type="button" class="discovery-target lab-prop" data-evidence="${e.id}" aria-label="Read ${e.label}" ${labFacing===index*2?'':'hidden'}></button>`).join('')}
@@ -312,12 +373,15 @@ function bindLabRoom() {
   for (const button of document.querySelectorAll('[data-turn]')) {
     button.onclick = () => {
       labFacing += Number(button.dataset.turn);
+      save();
       // Update the view without interrupting a trial already running on the equipment.
       const view = document.querySelector('.lab-scene');
       const replacement = document.createElement('template');
       replacement.innerHTML = labScene();
       view.replaceWith(replacement.content.firstElementChild);
       bindLabRoom();
+      sceneEntrance(Number(button.dataset.turn)>0?'turn-right':'turn-left');
+      stationAmbient.cue('step');
       document.querySelector(`[data-turn="${button.dataset.turn}"]`).focus({preventScroll:true});
     };
   }
@@ -369,14 +433,14 @@ function labConsole(){const l=state.lab,shot=l.shot,bench=l.bench,timed=Boolean(
 <button type="button" id="computerSpeed" ${!l.speedTaken||l.computerSpeed||reported?'disabled':''}>${l.computerSpeed||reported?'Speed receipt read':'Insert speed receipt'}</button>
 </div><p class="lab-result" role="status">${reported?'Both receipts verified. The launcher door is unlocked.':(l.computerTiming||l.computerSpeed)?'One receipt read. Waiting for the second.':'Insert both receipts to unlock the launcher door.'}</p>
 <div id="feedback" class="feedback" role="status"></div></div></section>`;}
-function bindLab(){const l=state.lab;let running=false;const pred=$('labPrediction'),wheel=$('speedWheel');pred.disabled=Boolean(l.shot?.accepted);pred.oninput=()=>{l.prediction=pred.value;save();};function setSpeed(v){if(running||!l.timingInBench||l.bench?.accepted)return;l.speed=P.round(Math.max(0,Math.min(20,v)),1);save();updateSpeed();}function updateSpeed(){$('speedNeedle').setAttribute('transform',`rotate(${(l.speed/20*270)-135} 80 80)`);$('speedRead').textContent=fmt(l.speed,1)+' m/s';wheel.setAttribute('aria-valuenow',l.speed);wheel.setAttribute('aria-valuetext',fmt(l.speed,1)+' meters per second');}updateSpeed();document.querySelectorAll('[data-speed-step]').forEach(b=>b.onclick=()=>setSpeed(l.speed+Number(b.dataset.speedStep)));let drag=null;wheel.onpointerdown=e=>{if(!l.timingInBench||l.bench?.accepted||running||e.button!==0)return;wheel.focus();wheel.setPointerCapture(e.pointerId);drag={id:e.pointerId,y:e.clientY,speed:l.speed};};wheel.onpointermove=e=>{if(drag?.id===e.pointerId)setSpeed(drag.speed+(drag.y-e.clientY)*.05);};wheel.onpointerup=wheel.onpointercancel=wheel.onlostpointercapture=()=>{drag=null;};wheel.onkeydown=e=>{const d={ArrowUp:.1,ArrowRight:.1,ArrowDown:-.1,ArrowLeft:-.1,PageUp:1,PageDown:-1}[e.key];if(d!==undefined||e.key==='Home'||e.key==='End'){e.preventDefault();setSpeed(d!==undefined?l.speed+d:e.key==='Home'?0:20);}};
+function bindLab(){const l=state.lab;let running=false;const pred=$('labPrediction'),wheel=$('speedWheel');pred.disabled=Boolean(l.shot?.accepted);pred.oninput=()=>{l.prediction=pred.value;save();};function setSpeed(v){if(running||!l.timingInBench||l.bench?.accepted)return;const next=P.round(Math.max(0,Math.min(20,v)),1);if(next!==l.speed)stationAmbient.cue('detent');l.speed=next;save();updateSpeed();}function updateSpeed(){$('speedNeedle').setAttribute('transform',`rotate(${(l.speed/20*270)-135} 80 80)`);$('speedRead').textContent=fmt(l.speed,1)+' m/s';wheel.setAttribute('aria-valuenow',l.speed);wheel.setAttribute('aria-valuetext',fmt(l.speed,1)+' meters per second');}updateSpeed();document.querySelectorAll('[data-speed-step]').forEach(b=>b.onclick=()=>setSpeed(l.speed+Number(b.dataset.speedStep)));let drag=null;wheel.onpointerdown=e=>{if(!l.timingInBench||l.bench?.accepted||running||e.button!==0)return;wheel.focus();wheel.setPointerCapture(e.pointerId);drag={id:e.pointerId,y:e.clientY,speed:l.speed};};wheel.onpointermove=e=>{if(drag?.id===e.pointerId)setSpeed(drag.speed+(drag.y-e.clientY)*.05);};wheel.onpointerup=wheel.onpointercancel=wheel.onlostpointercapture=()=>{drag=null;};wheel.onkeydown=e=>{const d={ArrowUp:.1,ArrowRight:.1,ArrowDown:-.1,ArrowLeft:-.1,PageUp:1,PageDown:-1}[e.key];if(d!==undefined||e.key==='Home'||e.key==='End'){e.preventDefault();setSpeed(d!==undefined?l.speed+d:e.key==='Home'?0:20);}};
 function paintShot(r,f){const x=90+r.speed*r.time*f*25,y=40+117*f*f;$('labBall').setAttribute('cx',x);$('labBall').setAttribute('cy',y);$('labTrace').setAttribute('d',`M90 40 Q${90+(x-90)/2} 40 ${x} ${y}`);$('labClock').textContent=fmtSig(f===1?r.measuredTime:r.time*f)+' s';if(f===1){$('labRange').textContent=fmtSig(r.measuredRange)+' m';$('labImpact').setAttribute('transform',`translate(${x} 0)`);$('labImpact').setAttribute('visibility','visible');}}
 function paintBench(r,f){$('benchCarriage').setAttribute('transform',`translate(${40+Math.min(20,r.predictedRange*f)*23} 0)`);$('benchRange').textContent=fmtSig(r.predictedRange*f)+' m';}
 function animate(duration,paint,done){clearTimeout(labAnimation);running=true;const start=performance.now();if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){paint(1);running=false;done();return;}function frame(){const f=Math.min(1,Math.max(0,(performance.now()-start)/duration));paint(f);if(f<1)labAnimation=setTimeout(frame,16);else{labAnimation=0;running=false;done();}}labAnimation=setTimeout(frame,16);}
 if(l.shot)paintShot(l.shot,1);if(l.bench)paintBench(l.bench,1);
-function releaseCapsule(){if(running||l.shot?.accepted)return;const status=$('timerFeedback');const prediction=pred.valueAsNumber;if(!Number.isFinite(prediction)||prediction<.001||prediction>3){status.className='feedback bad';status.textContent='Set the flight timer cylinders between 0.001 and 3 s.';document.querySelector('[data-digits="labPrediction"] button').focus();return;}const r=P.horizontalTest(s,prediction);record(2, ...observation(2));status.className='feedback';status.textContent='Capsule released. Timing flight…';$('labClock').textContent='0.00 s';$('labTrace').setAttribute('d','');$('labBall').setAttribute('cx','90');$('labBall').setAttribute('cy','40');l.prediction=pred.value;log('Prediction','Flight timer preset',{predictedTime_s:r.prediction});$('labRelease').disabled=true;$('labRelease').textContent='Timing…';pred.disabled=true;document.querySelectorAll('[data-digits="labPrediction"] button').forEach(control=>control.disabled=true);$('labRange').textContent='—';$('labImpact').setAttribute('visibility','hidden');animate(r.time*1000,f=>paintShot(r,f),()=>{l.shot=r;log('Experiment','Horizontal test shot',{predictedTime_s:r.prediction,measuredTime_s:r.measuredTime,measuredRange_m:r.measuredRange,predictionAccepted:r.accepted});render();});}
+function releaseCapsule(){if(running||l.shot?.accepted)return;const status=$('timerFeedback');const prediction=pred.valueAsNumber;if(!Number.isFinite(prediction)||prediction<.001||prediction>3){status.className='feedback bad';status.textContent='Set the flight timer cylinders between 0.001 and 3 s.';document.querySelector('[data-digits="labPrediction"] button').focus();return;}const r=P.horizontalTest(s,prediction);stationAmbient.cue('lever');record(2, ...observation(2));status.className='feedback';status.textContent='Capsule released. Timing flight…';$('labClock').textContent='0.00 s';$('labTrace').setAttribute('d','');$('labBall').setAttribute('cx','90');$('labBall').setAttribute('cy','40');l.prediction=pred.value;log('Prediction','Flight timer preset',{predictedTime_s:r.prediction});$('labRelease').disabled=true;$('labRelease').textContent='Timing…';pred.disabled=true;document.querySelectorAll('[data-digits="labPrediction"] button').forEach(control=>control.disabled=true);$('labRange').textContent='—';$('labImpact').setAttribute('visibility','hidden');animate(r.time*1000,f=>paintShot(r,f),()=>{l.shot=r;if(r.accepted)stationAmbient.cue('printer');log('Experiment','Horizontal test shot',{predictedTime_s:r.prediction,measuredTime_s:r.measuredTime,measuredRange_m:r.measuredRange,predictionAccepted:r.accepted});render();});}
 $('labRelease').onclick=releaseCapsule;$('labTimerForm').onsubmit=e=>{e.preventDefault();releaseCapsule();};pred.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();releaseCapsule();}};
-$('benchRun').onclick=()=>{if(running||!l.timingInBench||l.bench?.accepted)return;const r=P.speedTest(s,l.shot.measuredTime,l.speed);$('benchControls').disabled=true;animate(Math.min(3000,r.measuredTime*1000),f=>paintBench(r,f),()=>{l.bench=r;log('Experiment','Speed calibration bench',{transferredTime_s:r.measuredTime,speedSetting_m_s:r.speed,carriageTravel_m:P.round(r.predictedRange,3),landingMark_m:r.measuredRange,accepted:r.accepted});render();});};
+$('benchRun').onclick=()=>{if(running||!l.timingInBench||l.bench?.accepted)return;const r=P.speedTest(s,l.shot.measuredTime,l.speed);stationAmbient.cue('lever');$('benchControls').disabled=true;animate(Math.min(3000,r.measuredTime*1000),f=>paintBench(r,f),()=>{l.bench=r;if(r.accepted)stationAmbient.cue('printer');log('Experiment','Speed calibration bench',{transferredTime_s:r.measuredTime,speedSetting_m_s:r.speed,carriageTravel_m:P.round(r.predictedRange,3),landingMark_m:r.measuredRange,accepted:r.accepted});render();});};
 function updateEquipment() {
   save();
   render();
@@ -444,9 +508,51 @@ function surveyMissMessage(result) {
   return 'No return signal. For each dial, subtract the launcher reading from the receiver reading.';
 }
 const launchViews = ['Research desk','Launch window','Drafting table'];
+function launchOutcome(result) {
+  if (result.success) return {kind:'hit', text:'Capsule received. Relay restored.'};
+  if (!result.reached) return {kind:'short', text:'Capsule landed short of the receiver.'};
+  if (result.vy-P.g*result.time>=0) return {kind:'rising', text:'Capsule reached the tower while rising.'};
+  return {kind:result.error>0?'high':'low',
+    text:`Capsule passed ${fmt(Math.abs(result.error))} m ${result.error>0?'above':'below'} the opening.`};
+}
+function paintLaunchWindow(result, progress) {
+  const trace = $('windowTrace');
+  if (!trace) return;
+  const points = result.samples.slice(0, Math.floor(progress*(result.samples.length-1))+1);
+  const projected = points.map(sample=>{
+    const fraction = sample.x/s.dx;
+    return [52.5+23*fraction, 34+8*fraction-(17.3/P.receiverCentre(s))*sample.y];
+  });
+  const [x,y] = projected.at(-1);
+  trace.setAttribute('points',projected.map(point=>point.join(',')).join(' '));
+  const capsule = $('windowCapsule');
+  capsule.setAttribute('cx',x);
+  capsule.setAttribute('cy',y);
+  const outcome = progress===1 ? launchOutcome(result) : null;
+  capsule.setAttribute('visibility',outcome ? 'hidden' : 'visible');
+  const impact = $('windowImpact');
+  impact.setAttribute('transform',`translate(${x} ${y})`);
+  impact.dataset.kind = outcome?.kind ?? 'flight';
+  impact.setAttribute('visibility',outcome ? 'visible' : 'hidden');
+}
 function launchScene() {
   return `<div class="scene lab-scene launch-scene" data-facing="${launchFacing}">
     <div class="lab-art" role="img" aria-label="${launchViews[launchFacing]}"></div>
+    ${launchFacing===1?`<svg class="launch-window-flight" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><clipPath id="windowOpening"><rect x="15.4" y="12.5" width="69" height="47.6" rx="3"/></clipPath></defs>
+      <g clip-path="url(#windowOpening)">
+        <polyline id="windowTrace" fill="none" stroke="#ffdc96" stroke-width=".35" stroke-dasharray="1 .7"/>
+        <circle id="windowCapsule" r=".72" fill="#fff3c8" stroke="#674422" stroke-width=".25" visibility="hidden"/>
+        <g id="windowImpact" visibility="hidden" fill="none" stroke-width=".42">
+          <path class="window-splash" d="M-2 .6Q0 1.4 2 .6M-1 0l-.8-1.2M0 0v-1.75M1 0l.8-1.2" stroke="#ddf6ff"/>
+          <circle class="window-miss" r="1" stroke="#ffcfaa"/>
+          <circle class="window-hit" r="1.2" stroke="#d3ffc8"/>
+        </g>
+      </g>
+      ${state.done[2]?'<circle class="station-beacon" cx="75.5" cy="24.7" r=".65" fill="#d3ffc8"/>':''}
+    </svg>
+    ${state.done[2]?'<button type="button" id="next" class="launch-exit" aria-label="Through the rear door">● REAR EXIT →</button>':''}
+    <p id="windowOutcome" class="window-outcome" role="status">${state.lastLaunch?.result?launchOutcome(state.lastLaunch.result).text:''}</p>`:''}
     <button type="button" class="discovery-target launch-memo" data-launch-clue="parameters" aria-label="Read scribbled launch parameters" ${launchFacing===0?'':'hidden'}></button>
     <button type="button" class="discovery-target launch-controls" data-launch-clue="controls" aria-label="Inspect launcher console" ${launchFacing===1?'':'hidden'}></button>
     <button type="button" class="discovery-target launch-book" data-launch-clue="book" aria-label="Read kinematics notebook" ${launchFacing===2?'':'hidden'}></button>
@@ -469,7 +575,7 @@ const launchClues = {
       <mfrac><mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow>
       <mrow><mn>2</mn><msup><mrow><mo>(</mo><msub><mi>v</mi><mn>0</mn></msub><mi>cos</mi><mi>θ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac>
     </math></details>`],
-  chart: ['Receiver cross-section', `<p>The survey mark is at the lower edge of the vertical opening. Add the opening half-height to the surveyed height to locate the centre. The centre has the same horizontal coordinate as the survey mark.</p>`]
+  chart: ['Receiver cross-section', `<p>The mark on Survey Plate S-04 is at the lower edge of the vertical opening. Add the opening half-height to the surveyed height to locate the centre. The centre has the same horizontal coordinate as the survey mark.</p>`]
 };
 function launchDetails() {
   const plan = state.launchPlan?.centre !== undefined ? state.launchPlan : null;
@@ -502,11 +608,16 @@ function launchDetails() {
 }
 function bindLaunchRoom() {
   function bindView() {
+    if ($('next')) $('next').onclick = () => go(4);
+    if (launchFacing===1 && state.lastLaunch?.result) paintLaunchWindow(state.lastLaunch.result,1);
     for (const button of document.querySelectorAll('[data-launch-turn]')) {
       button.onclick = () => {
         launchFacing += Number(button.dataset.launchTurn);
+        save();
         document.querySelector('.launch-scene').outerHTML = launchScene();
         bindView();
+        sceneEntrance(Number(button.dataset.launchTurn)>0?'turn-right':'turn-left');
+        stationAmbient.cue('step');
         document.querySelector(`[data-launch-turn="${button.dataset.launchTurn}"]`).focus({preventScroll:true});
       };
     }
@@ -516,6 +627,7 @@ function bindLaunchRoom() {
         if (key==='controls') { $('launchControl').showModal(); return; }
         if (key==='sheet') { $('launchDraft').showModal(); return; }
         const [title,html] = key==='parameters' ? ['Scribbled launch parameters',clue(3)] : launchClues[key];
+        stationAmbient.cue('paper');
         $('launchTitle').textContent = title;
         $('launchClue').innerHTML = html;
         $('launchClue').classList.toggle('evidence-paper',key==='parameters'||key==='sticky');
@@ -525,8 +637,6 @@ function bindLaunchRoom() {
     }
   }
   bindView();
-  if ($("next")) $("next").onclick = () => go(4);
-  if ($("completeJournal")) $("completeJournal").onclick = openJournal;
   for (const name of ['Evidence','Draft','Control']) $('closeLaunch'+name).onclick = () => $('launch'+name).close();
   $('readLaunchJournal').onclick = openJournal;
   $('launchControl').addEventListener('close', () => {
@@ -602,12 +712,92 @@ function actionConsole(i){const c=actionSpec(i),last=i===3?state.lastLaunch?.res
 function paintAction(i,r,f=0){const host=$('actionDisplay');if(i===3){const W=520,H=220,base=190,X=x=>45+x/s.dx*405,Y=y=>base-y/(s.dx*Math.tan(s.angle*Math.PI/180)+1)*155;const points=r?r.samples.filter((_,j)=>j<=Math.floor(f*60)):[];const p=points.at(-1)||{x:0,y:0};const hit=r?.success&&f===1;host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Capsule flight from launcher to receiver tower"><rect width="520" height="220" rx="7" fill="#142a28"/><path d="M0 190H520V220H0Z" fill="#315d5c"/><path d="M0 190H80V220H0ZM450 190H520V220H450Z" fill="#746c51"/><path d="M450 190V${Y(P.receiverCentre(s))-33}H493V190Z" fill="#62766a" stroke="#a0ad91" stroke-width="2"/><rect x="448" y="${Y(P.receiverCentre(s))-6}" width="15" height="12" rx="2" fill="${hit?'#a6d8b1':'#101c19'}" stroke="#e8ba71"/><circle cx="478" cy="${Y(P.receiverCentre(s))-22}" r="5" fill="${hit?'#b5ebba':'#776f43'}"/><path d="M45 190l${Math.cos(s.angle*Math.PI/180)*34} ${-Math.sin(s.angle*Math.PI/180)*34}" stroke="#c6b086" stroke-width="10" stroke-linecap="round"/><circle cx="45" cy="190" r="8" fill="#738675"/><path d="M45 202H450" stroke="#abbba8" stroke-dasharray="4 4"/><text x="247" y="214" text-anchor="middle" fill="#d7e1d0" font-size="11">${s.dx} m to receiver</text><text x="470" y="${Y(P.receiverCentre(s))-42}" text-anchor="middle" fill="#d7e1d0" font-size="11">RECEIVER</text>${points.length?`<polyline points="${points.map(q=>`${X(q.x)},${Y(q.y)}`).join(' ')}" fill="none" stroke="#e8ba71" stroke-width="2" stroke-dasharray="4 3"/>`:''}<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="#fff1c7"/></svg>`;}else{const dx=r?r.drift:0,scale= Math.min(145/s.width,220/Math.max(Math.abs(dx),s.width)),X=x=>260+x*scale,Y=y=>185-y/s.width*145,x=X(dx*f),y=Y(s.width*f),heading=r?.heading??state.helmSetting;host.innerHTML=`<svg viewBox="0 0 520 220" role="img" aria-label="Ferry crossing map, north up and current east"><rect width="520" height="220" rx="7" fill="#315d5c"/><path d="M0 0H520V40H0ZM0 185H520V220H0Z" fill="#746c51"/>${[75,105,135,165].map(h=>`<path d="M30 ${h}h60l-9 -5m9 5l-9 5M430 ${h}h60l-9 -5m9 5l-9 5" stroke="#91b4a5" fill="none" stroke-width="1.5"/>`).join('')}<rect x="243" y="23" width="34" height="22" fill="${r?.success&&f===1?'#a6d8b1':'#b9a77d'}" stroke="#e5d2aa"/><rect x="243" y="180" width="34" height="18" fill="#b9a77d" stroke="#e5d2aa"/><path d="M260 185V40" stroke="#d7e1d0" stroke-opacity=".65" stroke-dasharray="4 5"/><text x="260" y="17" text-anchor="middle" fill="#f0e4ca" font-size="11">DESTINATION DOCK</text><text x="260" y="211" text-anchor="middle" fill="#f0e4ca" font-size="11">DEPARTURE</text><text x="18" y="57" fill="#d7e1d0" font-size="11">CURRENT → E</text><text x="500" y="57" text-anchor="end" fill="#d7e1d0" font-size="11">N ↑</text><path d="M260 185L${x} ${y}" stroke="#e8ba71" stroke-width="2" stroke-dasharray="5 4"/><g transform="translate(${x} ${y}) rotate(${heading})"><path d="M0 -13L9 3V12H-9V3Z" fill="#e0c18a" stroke="#fff1c7" stroke-width="1.5"/><rect x="-5" y="0" width="10" height="7" fill="#354b41"/></g></svg>`;}
 $('actionClock').textContent=r?fmt(r.time*f,3)+' s':'—';$('actionSignal').textContent=r&&f===1?(r.success?(i===3?'Received':'Docked'):(i===3?'No signal':'Missed dock')):'—';}
 function bindAction(i){const c=actionSpec(i),wheel=$('actionWheel'),button=$('actionRun');let running=false,drag=null;const last=()=>i===3?state.lastLaunch?.result:state.lastFerry;function update(){const v=state[c.key];$('actionNeedle').setAttribute('transform',`rotate(${(v-c.min)/(c.max-c.min)*270-135} 80 80)`);$('actionRead').textContent=i===4?(v===0?'0.0° N':fmt(Math.abs(v),1)+'° '+(v<0?'W':'E')+' of N'):fmt(v,c.digits)+' '+c.unit;wheel.setAttribute('aria-valuenow',v);wheel.setAttribute('aria-valuetext',$('actionRead').textContent);$('actionPreset').value=v.toFixed(c.digits);}
-function set(v, clearFeedback=true){if(running)return;state[c.key]=P.round(Math.max(c.min,Math.min(c.max,v)),c.digits);save();update();paintAction(i,null);$('actionLamp').className='signal-lamp standby';$('actionLamp').textContent='READY';if(clearFeedback)feedback('');}
+function set(v, clearFeedback=true){if(running)return;const next=P.round(Math.max(c.min,Math.min(c.max,v)),c.digits);if(next!==state[c.key])stationAmbient.cue('detent');state[c.key]=next;save();update();paintAction(i,null);$('actionLamp').className='signal-lamp standby';$('actionLamp').textContent='READY';if(clearFeedback)feedback('');}
 function applyPreset(clearFeedback=true){const n=$('actionPreset').valueAsNumber;if(!Number.isFinite(n)||n<c.min||n>c.max){feedback(`Set a value between ${c.min} and ${c.max}.`);return false;}set(n,clearFeedback);return true;}$('actionPreset').onchange=()=>applyPreset(false);$('actionPreset').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applyPreset();}};update();paintAction(i,last(),last()?1:0);document.querySelectorAll('[data-action-step]').forEach(b=>b.onclick=()=>set(state[c.key]+Number(b.dataset.actionStep)));wheel.onpointerdown=e=>{if(running||e.button!==0)return;wheel.focus();wheel.setPointerCapture(e.pointerId);drag={id:e.pointerId,y:e.clientY,v:state[c.key]};};wheel.onpointermove=e=>{if(drag?.id===e.pointerId)set(drag.v+(drag.y-e.clientY)*(i===3?.1:.25));};wheel.onpointerup=wheel.onpointercancel=wheel.onlostpointercapture=()=>{drag=null;};wheel.onkeydown=e=>{const d={ArrowUp:c.step,ArrowRight:c.step,ArrowDown:-c.step,ArrowLeft:-c.step,PageUp:c.coarse,PageDown:-c.coarse}[e.key];if(d!==undefined||e.key==='Home'||e.key==='End'){e.preventDefault();set(d!==undefined?state[c.key]+d:e.key==='Home'?c.min:c.max);}};
-button.onclick=()=>{if(running)return;if(i===3&&state.launchPlan?.centre===undefined&&!state.done[2]){feedback('Draft a launch plan at the table before firing.');return;}if($('actionPreset').valueAsNumber!==state[c.key]&&!applyPreset())return;const setting=state[c.key],r=i===3?P.projectile(s,setting):P.helmCrossing(s,setting);running=true;button.disabled=true;$('actionPreset').disabled=true;document.querySelectorAll('[data-action-step]').forEach(b=>b.disabled=true);wheel.setAttribute('aria-disabled','true');$('actionLamp').className='signal-lamp standby';$('actionLamp').textContent=i===3?'IN FLIGHT':'UNDERWAY';feedback('');button.classList.remove('pulled');void button.offsetWidth;button.classList.add('pulled');paintAction(i,r,0);const start=performance.now(),duration=Math.min(3500,Math.max(650,r.time*1000));function done(){running=false;labAnimation=0;if(i===3){state.lastLaunch={dial:setting,result:r};log('Experiment','Capsule launcher',{dial:setting,actualSpeed_m_s:P.round(r.speed),observedTime_s:P.round(r.time),x_m:P.round(r.x),y_m:P.round(r.y),receiverHit:r.success,accepted:r.success});}else{state.lastFerry=r;log('Experiment','Ferry crossing',{heading_deg:setting,engineSpeed_m_s:r.speed,waterEast_m_s:P.round(r.east),waterNorth_m_s:P.round(r.north),crossingTime_s:P.round(r.time),drift_m:P.round(r.drift),accepted:r.success});}const popup = i===3?'launchControl':'ferryHelm';const reopen = $(popup).open;if(r.success)finish(i-1);render();if(reopen)$(popup).showModal();const msg=i===3?(r.success?'Capsule received. Relay restored.':!r.reached?'Capsule landed short of the receiver.':r.vy-P.g*r.time>=0?'Capsule reached the tower while rising.':`Capsule passed ${fmt(Math.abs(r.error))} m ${r.error>0?'above':'below'} the opening.`):(r.success?'Ferry docked. Station restored.':`Ferry landed ${fmt(Math.abs(r.drift))} m ${r.drift>0?'east':'west'} of the dock.`);feedback(msg,r.success);}
-function tick(){const f=Math.min(1,(performance.now()-start)/duration);paintAction(i,r,f);if(f<1)labAnimation=setTimeout(tick,16);else done();}if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){paintAction(i,r,1);done();}else labAnimation=setTimeout(tick,16);};}
+button.onclick=()=>{if(running||launchFlying)return;if(i===3&&state.launchPlan?.centre===undefined&&!state.done[2]){feedback('Draft a launch plan at the table before firing.');return;}if($('actionPreset').valueAsNumber!==state[c.key]&&!applyPreset())return;const setting=state[c.key],r=i===3?P.projectile(s,setting):P.helmCrossing(s,setting);running=true;stationAmbient.cue(i===3?'launch':'lever');button.disabled=true;$('actionPreset').disabled=true;document.querySelectorAll('[data-action-step]').forEach(b=>b.disabled=true);wheel.setAttribute('aria-disabled','true');$('actionLamp').className='signal-lamp standby';$('actionLamp').textContent=i===3?'IN FLIGHT':'UNDERWAY';feedback('');button.classList.remove('pulled');void button.offsetWidth;button.classList.add('pulled');paintAction(i,r,0);
+if(i===3){
+  launchFlying=true;
+  $('launchControl').close();
+  document.querySelectorAll('[data-launch-turn], [data-launch-clue="controls"]').forEach(control=>control.disabled=true);
+  $('windowOutcome').textContent='Capsule in flight…';
+  paintLaunchWindow(r,0);
+  $('room').focus({preventScroll:true});
+} else {
+  $('ferryHelm').close();
+  $('openFerryHelm').disabled=true;
+  $('riverOutcome').textContent='Ferry underway…';
+  paintFerryWindow(r,0);
+  $('room').focus({preventScroll:true});
+}
+const start=performance.now(),duration=Math.min(3500,Math.max(650,r.time*1000));function done(){running=false;labAnimation=0;if(i===3){if(!r.reached)stationAmbient.cue('splash');launchFlying=false;state.lastLaunch={dial:setting,result:r};log('Experiment','Capsule launcher',{dial:setting,actualSpeed_m_s:P.round(r.speed),observedTime_s:P.round(r.time),x_m:P.round(r.x),y_m:P.round(r.y),receiverHit:r.success,accepted:r.success});}else{state.lastFerry=r;log('Experiment','Ferry crossing',{heading_deg:setting,engineSpeed_m_s:r.speed,waterEast_m_s:P.round(r.east),waterNorth_m_s:P.round(r.north),crossingTime_s:P.round(r.time),drift_m:P.round(r.drift),accepted:r.success});}const firstRestoration=i===4&&r.success&&!state.done.every(Boolean);
+if(r.success)finish(i-1);
+render();
+feedback(i===3?launchOutcome(r).text:ferryOutcome(r),r.success);
+if(i===3)($('next') ?? document.querySelector('.launch-controls')).focus({preventScroll:true});
+else {
+  $('openFerryHelm').focus({preventScroll:true});
+  if(firstRestoration) $('stationFinale').showModal();
+}
+}
+function tick(){const f=Math.min(1,(performance.now()-start)/duration);paintAction(i,r,f);if(i===3)paintLaunchWindow(r,f);else paintFerryWindow(r,f);if(f<1)labAnimation=setTimeout(tick,16);else done();}if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){paintAction(i,r,1);if(i===3)paintLaunchWindow(r,1);else paintFerryWindow(r,1);done();}else labAnimation=setTimeout(tick,16);};}
 function formatData(d){return typeof d==='string'?d:Object.entries(d).map(([k,v])=>`${k}: ${v===null?'not reached':v}`).join(' · ');}
 function journalData(d){if(typeof d==='string')return `<p>${esc(d)}</p>`;return `<dl>${Object.entries(d).map(([k,v])=>`<div><dt>${esc(k.replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2'))}</dt><dd>${esc(v===null?'not reached':typeof v==='boolean'?(v?'yes':'no'):v)}</dd></div>`).join('')}</dl>`;}
+const hotspotPreference = 'lost-laboratory-show-hotspots';
+const hotspotToggle = $('highlightHotspots');
+try { hotspotToggle.checked = localStorage.getItem(hotspotPreference)==='true'; } catch {}
+function updateHotspotHighlight() {
+  document.body.classList.toggle('show-hotspots',hotspotToggle.checked);
+}
+hotspotToggle.onchange = () => {
+  updateHotspotHighlight();
+  try { localStorage.setItem(hotspotPreference,String(hotspotToggle.checked)); } catch {}
+};
+updateHotspotHighlight();
+
+function marginNotes() {
+  return [
+    ['Survey alignment', 'A dial moves the head from its parked position. Compare the receiver and launcher on each axis.',
+      'Δx = x_receiver − x_launcher. Δy = y_receiver − y_launcher.',
+      `Use (${s.x1} − ${s.x0}) m for horizontal travel and (${s.y1} − ${s.y0}) m for vertical travel. Keep the signs.`],
+    ['Flight test and speed', 'A horizontal launch starts with zero vertical speed. Time the fall before using the measured range to check speed.',
+      't = √(2h/g). Then vₓ = measured range ÷ measured flight time.',
+      `Use h = ${s.drop} m and g = 9.81 m/s² in the timing equation. Enter three significant figures. Use the two readings on the timer slip to set the carriage to the nearest 0.1 m/s.`],
+    ['Capsule launch', 'The survey marks the lower edge. Use the half-height to locate the middle of the opening.',
+      'D = x tan θ − y. Then v = √[gx²/(2 cos²θ · D)]. Use the same D in both steps.',
+      `Use x = ${s.dx} m, y = (${s.dy} + ${fmt(s.targetHalfHeight,2)}) m and θ = ${s.angle}°. Set the calculator to degrees. Keep three decimal places or more in D and round the speed to 0.1 m/s.`],
+    ['Ferry crossing', 'To arrive directly opposite, the ferry’s westward velocity through the water must cancel the eastward current.',
+      'v_boat sin θ + v_current = 0. Solve for the signed angle from north.',
+      `Enter −${fmt(s.current,1)}/${s.north} into inverse sine in degrees. Keep the westward sign and round to 0.1°.`]
+  ];
+}
+function setupJournalHints() {
+  const picker = $('hintTopic');
+  const reveal = $('revealHint');
+  const list = $('hintList');
+  const notes = marginNotes();
+  let level = 0;
+  const labels = ['Concept','Equation','Substitution check'];
+  picker.innerHTML = notes.map(([name],index)=>`<option value="${index}">${esc(name)}</option>`).join('');
+  picker.value = String(Math.max(0,state.room-1));
+  function resetHints() {
+    level = 0;
+    list.replaceChildren();
+    reveal.disabled = false;
+    reveal.textContent = 'Reveal concept';
+  }
+  picker.onchange = resetHints;
+  reveal.onclick = () => {
+    if (level>=labels.length) return;
+    const hint = document.createElement('li');
+    hint.textContent = `${labels[level]} · ${notes[Number(picker.value)][level+1]}`;
+    list.append(hint);
+    level++;
+    reveal.disabled = level===labels.length;
+    reveal.textContent = reveal.disabled ? 'All hints revealed' : `Reveal ${labels[level].toLowerCase()}`;
+  };
+  $('marginNotes').open = false;
+  resetHints();
+}
 $('objectivesButton').onclick = () => {
   $('objectiveList').innerHTML = goals.map((goal,index)=>`<li>${state.done[index]?'✓ ':''}${esc(goal)}${state.done[index]?' <span class="sr">completed</span>':''}</li>`).join('');
   $('objectivesDialog').showModal();
@@ -633,9 +823,77 @@ $('workingInput').onkeydown = event => {
 };
 $('closeObjectives').onclick = () => $('objectivesDialog').close();
 $('closeWorking').onclick = () => $('workingDialog').close();
-function openJournal(){const entries=state.entries.map((e,j)=>`<article class="journal-entry ${e.kind==='Observation'?'evidence-entry':e.kind==='Milestone'?'milestone-entry':'trial-entry'}"><small>${String(j+1).padStart(2,'0')} / ${esc(e.kind)}</small><h3>${esc(e.title)}</h3>${e.kind==='Receipts'?Object.entries(e.data).map(([title,lines])=>receiptCard(esc(title), lines.split(' · '))).join(''):journalData(e.data)}</article>`);entries.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(state.notes||'No notes entered.')}</p></article>`);$('journalBody').innerHTML=`<div class="notebook-title"><span>Coastal signal station · Field book 04</span><h3>Investigation ${esc(state.seed)}</h3><p>${state.done.filter(Boolean).length}/4 systems restored</p></div><div class="notebook-pages">${entries.join('')}</div>`;$('exportCsv').disabled=!state.lastLaunch;$('journalDialog').showModal();}
+function openJournal(){stationAmbient.cue('paper');setupJournalHints();const entries=state.entries.map((e,j)=>`<article class="journal-entry ${e.kind==='Observation'?'evidence-entry':e.kind==='Milestone'?'milestone-entry':'trial-entry'}"><small>${String(j+1).padStart(2,'0')} / ${esc(e.kind)}</small><h3>${esc(e.title)}</h3>${e.kind==='Receipts'?Object.entries(e.data).map(([title,lines])=>receiptCard(esc(title), lines.split(' · '))).join(''):journalData(e.data)}</article>`);entries.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(state.notes||'No notes entered.')}</p></article>`);$('journalBody').innerHTML=`<div class="notebook-title"><span>Coastal signal station · Field book 04</span><h3>Investigation ${esc(state.seed)}</h3><p>${state.done.filter(Boolean).length}/4 systems restored</p></div><div class="notebook-pages">${entries.join('')}</div>`;$('exportCsv').disabled=!state.lastLaunch;$('journalDialog').showModal();}
 
 function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+const checkpointFormat = 'lost-laboratory-checkpoint';
+function readCheckpoint(json) {
+  const backup = JSON.parse(json);
+  const saved = backup?.investigation;
+  const object = value => value!==null && typeof value==='object' && !Array.isArray(value);
+  const number = (value,min,max) => Number.isFinite(value)&&value>=min&&value<=max;
+  if (backup?.format!==checkpointFormat || backup.version!==1 || saved?.schema!==3)
+    throw Error('This file is not a supported Lost Laboratory checkpoint.');
+  if (typeof saved.seed!=='string'||!/^[A-Z0-9_-]{1,32}$/.test(saved.seed)||
+      !Number.isInteger(saved.room)||!rooms[saved.room]||
+      !Number.isInteger(saved.approach)||!number(saved.approach,0,approachSteps)||
+      !Array.isArray(saved.done)||saved.done.length!==goals.length||saved.done.some(flag=>typeof flag!=='boolean')||
+      saved.done.some((flag,i)=>flag&&i>0&&!saved.done[i-1])||
+      (saved.room===1&&saved.approach!==approachSteps)||(saved.room>=2&&!saved.done[saved.room-2])||
+      typeof saved.notes!=='string'||!object(saved.clues)||
+      !Array.isArray(saved.entries)||saved.entries.some(entry=>!object(entry)||typeof entry.kind!=='string'||
+        typeof entry.title!=='string'||(typeof entry.data!=='string'&&!object(entry.data))||
+        (entry.kind==='Receipts'&&(!object(entry.data)||Object.values(entry.data).some(value=>typeof value!=='string'))))||
+      !object(saved.lab)||!number(saved.lab.speed,0,20)||!object(saved.survey)||
+      !number(saved.survey.dx,-50,50)||!number(saved.survey.dy,-12,12)||
+      !number(saved.launchSetting,5,40)||!number(saved.helmSetting,-60,60))
+    throw Error('This checkpoint contains invalid investigation data.');
+  const shot = saved.lastLaunch;
+  if (shot && (!object(shot.result)||!Array.isArray(shot.result.samples)||shot.result.samples.length===0||
+      shot.result.samples.some(point=>!object(point)||['t','x','y','vx','vy'].some(key=>!Number.isFinite(point[key])))))
+    throw Error('The checkpoint contains invalid launch data.');
+  if (saved.lastFerry && !Number.isFinite(saved.lastFerry.drift))
+    throw Error('The checkpoint contains invalid ferry data.');
+  return saved;
+}
+
+$('upgradeButton').onclick = () => {
+  $('upgradeStatus').textContent = '';
+  $('upgradeDialog').showModal();
+};
+$('closeUpgrade').onclick = () => $('upgradeDialog').close();
+$('exportCheckpoint').onclick = () => {
+  save();
+  const checkpoint = {format:checkpointFormat,version:1,gameVersion:VERSION,investigation:state};
+  download(`lost-laboratory-${state.seed}-checkpoint.json`,JSON.stringify(checkpoint,null,2),'application/json');
+  $('upgradeStatus').textContent = 'Checkpoint downloaded. Keep it for the next version.';
+};
+$('importCheckpoint').onchange = async event => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  input.disabled = true;
+  try {
+    const restored = readCheckpoint(await file.text());
+    if (state.entries.length || state.notes || state.approach>0) {
+      if (!confirm(`Replace the current investigation with the checkpoint for ${restored.seed}?`)) {
+        $('upgradeStatus').textContent = 'Restore cancelled. Current progress kept.';
+        return;
+      }
+    }
+    state = restored;
+    s = P.scenario(state.seed);
+    const view = savedView(state.room,undefined);
+    $('upgradeDialog').close();
+    go(state.room,view);
+  } catch (error) {
+    $('upgradeStatus').textContent = error instanceof SyntaxError ? 'This file is not valid JSON.' : error.message;
+  } finally {
+    input.value = '';
+    input.disabled = false;
+  }
+};
+
 $('exportMd').onclick=()=>{const lines=[`# Chapter 4 investigation — ${state.seed}`,`Version: ${VERSION}`,`Completed: ${state.done.filter(Boolean).length}/4`,'','## Field record',...state.entries.flatMap(e=>[`### ${e.kind}: ${e.title}`,formatData(e.data),'']),'## Working notes',state.notes,'','## Assignment write-up','### Problem','State the objective of each task.','### Model','Describe coordinate systems, assumptions and relevant laws.','### Math','Show symbolic reasoning followed by numerical calculations with units.','### Conclusion','Explain the outcome and physical reasonableness.','### Verification','Use Python to independently calculate the trajectory and compare against the exported CSV.',''];download(`ch04-${state.seed}-journal.md`,lines.join('\n'),'text/markdown');};
 $('exportCsv').onclick=()=>{if(!state.lastLaunch)return;const r=state.lastLaunch.result;download(`ch04-${state.seed}-launch.csv`,['t_s,x_m,y_m,vx_m_s,vy_m_s',...r.samples.map(p=>[p.t,p.x,p.y,p.vx,p.vy].map(v=>v.toFixed(8)).join(','))].join('\n')+'\n','text/csv');};
 save();$('journal').onclick=openJournal;$('closeJournal').onclick=()=>$('journalDialog').close();$('reset').onclick=()=>{if(confirm('Reset this investigation and clear all observations and notes?')){state=fresh(state.seed);s=P.scenario(state.seed);save();go(0);}};render();

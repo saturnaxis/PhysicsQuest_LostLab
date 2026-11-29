@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.0.24
+
+- Add short transitions for doors, turns, and the approach, with reduced-motion support.
+- Add desktop inspection and navigation cursors and quiet synthesized cues for instruments, paper, footsteps, receipts, latches, and launch splashes.
+
+## 0.0.23
+
+- Add portable checkpoint downloads and restore under Upgrade. Saved progress includes the current room and view.
+
+## 0.0.22
+
+- Add a lab shift note, stamped equipment details, and references connecting the survey, launcher, and ferry clues.
+- Add optional three-step hints in Vale’s margin notes and a persistent hotspot highlight in Field objectives.
+
+## 0.0.21
+
+- Show the verified lab monitor and door latch in the room.
+- Animate the ferry and wake in the river view, show the landing result, and keep the opposite dock lamp lit after success.
+- Add a Station restored finale with a closing log and direct journal and trajectory exports.
+
+## 0.0.20
+
+- Default ambient volume to 15%. Set volume or mute in the Sound popup, with both preferences saved.
+
+## 0.0.19
+
+- Add offline CC0 ambient loops with crossfades and a persistent sound toggle.
+- Credit Freesound recordings and document the edits in SOUND-ATTRIBUTION.md.
+
+## 0.0.18
+
+- Show the simulated capsule flight and its outcome against the launcher window.
+- Light the receiver beacon and show an in-scene rear exit after restoring the relay. Both survive reload.
+
 ## 0.0.17
 
 - Fit the main play view to the window. Move the mission and progress into Field objectives and put Back below the scene.
