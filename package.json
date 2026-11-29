@@ -1,0 +1,14 @@
+{
+  "name": "physics-quest-lost-laboratory",
+  "version": "0.0.8",
+  "private": true,
+  "description": "A browser-based University Physics investigation",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build.cjs",
+    "start": "python -m http.server 8000 --directory dist"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

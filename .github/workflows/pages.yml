@@ -1,0 +1,109 @@
+name: Deploy and release Lost Laboratory
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  queue: max
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.package.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify build
+        run: |
+          test -s dist/index.html
+          test -s dist/version.json
+          grep -Fq 'id="journalDialog"' dist/index.html
+      - name: Package versioned release
+        id: package
+        if: github.ref == 'refs/heads/main'
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [[ ! "$version" =~ ^0\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Expected 0.milestone.patch: $version" >&2
+            exit 1
+          fi
+          IFS=. read -r major milestone patch <<< "$version"
+          printf -v display '%s.%s.%02d' "$major" "$milestone" "$patch"
+          mkdir release
+          if ! awk -v version="$display" '
+            /^## / { if (matched) exit; matched = ($2 == version); next }
+            matched { print }
+            END { if (!matched) exit 1 }
+          ' CHANGELOG.md > release/notes.md || ! grep -q '[^[:space:]]' release/notes.md; then
+            echo "Add release notes for $display in CHANGELOG.md" >&2
+            exit 1
+          fi
+          (cd dist && zip -qr "../release/LostLaboratory-$display-web.zip" .)
+          echo "tag=v$display" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: lost-laboratory-release
+          path: release/
+          if-no-files-found: error
+          retention-days: 1
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+  release:
+    needs: [build, deploy]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lost-laboratory-release
+          path: release
+      - name: Publish release if version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+            echo "$RELEASE_TAG already has a release; bump package version for a new one."
+            exit 0
+          fi
+          tag_ref=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$RELEASE_TAG" \
+            --jq ".[] | select(.ref == \"refs/tags/$RELEASE_TAG\") | .ref")
+          if [[ -n "$tag_ref" ]]; then
+            tagged_sha=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+            if [[ "$tagged_sha" != "$GITHUB_SHA" ]]; then
+              echo "$RELEASE_TAG points to $tagged_sha, expected $GITHUB_SHA" >&2
+              exit 1
+            fi
+          fi
+          version=${RELEASE_TAG#v}
+          gh release create "$RELEASE_TAG" "release/LostLaboratory-$version-web.zip" \
+            --target "$GITHUB_SHA" --title "Lost Laboratory $version" --notes-file release/notes.md

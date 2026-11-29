@@ -1,0 +1,51 @@
+# Physics Quest: The Lost Laboratory
+
+**A scientific mystery for University Physics I**
+
+A storm has cut off a coastal research station. The equipment is still there, but its systems are offline and the researchers have left behind only their notebooks, survey charts and scattered instructions. Can you restore the station using physics?
+
+*The Lost Laboratory* is a first-person, point-and-click adventure for students learning classical mechanics. Explore the station, inspect clues, make predictions, operate scientific equipment and observe the results. You do not need quick reflexes, and unsuccessful experiments carry no penalty.
+
+## Play
+
+Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline. The latest prototype is **v0.0.08**.
+
+Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap objects in the rooms to read their contents. Operate dials with the mouse, touch, keyboard arrow keys or adjustment buttons; typed settings are available on selected instruments. Use the room navigation to revisit earlier locations.
+
+## Chapter 4: The Coastal Signal Station
+
+The investigation accompanies [Motion in 2D and 3D](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html) in the Introductory Physics JupyterBook (PHYS 2425).
+
+| Location | Your mission |
+| --- | --- |
+| Survey office | Restore the receiver alignment. |
+| Test laboratory | Conduct a timed experiment and verify the results. |
+| Coastal platform | Deliver a signal capsule to the receiver. |
+| Ferry control | Bring the service ferry safely to the opposite dock. |
+
+Look for handbooks, handwritten procedures, charts and equipment plates. Each room contains the physical information and relationships you need. Use the instrument's stated precision when setting a dial or entering a prediction.
+
+## Your research journal
+
+Open the journal at any time to revisit evidence, experimental results and milestones. Add your own working notes as you explore. At the end, export the journal as Markdown and the latest launcher trajectory as CSV for analysis in a Jupyter notebook. The CSV represents your latest launch, even if that launch was unsuccessful.
+
+Progress is stored in your browser when local storage is available. It stays on that device; it is not synchronized or submitted to your instructor automatically. Export your work before resetting or switching devices. For reliable offline progress, serve the game over a local web server rather than opening a file URL.
+
+## For instructors
+
+Investigation codes produce repeatable physical parameters, allowing students to work through the same concepts with different numerical data. The journal and exported trajectory can support a written analysis using the Problem, Model, Math, Conclusion and Verification framework. The game does not send grades or collect telemetry. Client-side records are not secure assessment evidence on their own.
+
+This is an early classroom prototype; circular motion, fully three-dimensional investigations and polished room artwork are still to come. Feedback about puzzle clarity, accessibility and scientific accuracy is welcome through [Issues](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/issues).
+
+## Running the source locally
+
+With Node.js 22 or newer and Python installed:
+
+```sh
+npm ci
+npm test
+npm run build
+npm start
+```
+
+Visit http://localhost:8000. You can also open the generated `dist/index.html` directly. See [DEVELOPMENT.md](DEVELOPMENT.md) for repository deployment, releases and contributor guidance, and [CHANGELOG.md](CHANGELOG.md) for version history.
