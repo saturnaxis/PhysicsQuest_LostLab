@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.0.27
+
+- Add the Field Satchel menu for objectives, hotspot highlighting, checkpoints, reset, and course notes.
+- Keep the journal, working notes, and compact sound control in the header.
+- Move ferry boarding to the wheelhouse hotspot and mark the roof route with a small brass sign.
+
+## 0.0.26
+
+- Open the Roof instrument deck as a full room with artwork-aligned hotspots, instrument close-ups, and a persistent calibrated indicator.
+- Crossfade to coastal wind and surf outdoors and return to the laboratory ambience on re-entry.
+- Add three roof calibration hints and show the optional objective separately from the four core restoration goals.
+- Restore Roof deck location and calibration in portable checkpoints while accepting older checkpoints without roof data.
+
 ## 0.0.25
 
 - Organize the Research Journal into Evidence, Experiments, and My Notes.

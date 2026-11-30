@@ -13,12 +13,14 @@ var stationAmbient = (() => {
     {track:'rain', level:.20, cutoff:4400},
     {track:'lab', level:.19, cutoff:5500},
     {track:'coast', level:.22, cutoff:3000},
-    {track:'river', level:.16, cutoff:2100}
+    {track:'river', level:.16, cutoff:2100},
+    {track:'coast', level:.30, cutoff:11000}
   ];
   const preferenceKey = 'lost-laboratory-ambient-muted';
   const volumeKey = 'lost-laboratory-ambient-volume';
   const transition = .8;
   const button = document.getElementById('ambientToggle');
+  const buttonValue = document.getElementById('ambientButtonValue');
   const dialog = document.getElementById('ambientDialog');
   const slider = document.getElementById('ambientVolume');
   const reading = document.getElementById('ambientReading');
@@ -33,7 +35,7 @@ var stationAmbient = (() => {
     if (saved !== null && Number.isInteger(Number(saved)) && Number(saved)>=0 && Number(saved)<=100) volume = Number(saved);
   } catch {}
   function updateControls() {
-    button.textContent = muted || volume===0 ? 'Sound off' : `Sound ${volume}%`;
+    buttonValue.textContent = muted || volume===0 ? 'Off' : `${volume}%`;
     slider.value = volume;
     reading.textContent = `${volume}%`;
     mute.checked = muted;
@@ -42,7 +44,7 @@ var stationAmbient = (() => {
   updateControls();
   if (!Context) {
     button.disabled = true;
-    button.textContent = 'Sound unavailable';
+    buttonValue.textContent = 'Unavailable';
     return {setRoom() {}, cue() {}, dispose() {}};
   }
 

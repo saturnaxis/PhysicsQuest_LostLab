@@ -1,3 +1,4 @@
+import json
 from os import environ
 from pathlib import Path
 from math import pi, sqrt
@@ -16,13 +17,31 @@ with sync_playwright() as p:
     }""")
     page.goto((Path(__file__).resolve().parents[1]/'dist/index.html').as_uri())
     page.locator('#openRoof').click()
-    page.get_by_role('button',name='Specification plate').click()
+    assert page.locator('.room-head h2').inner_text() == 'Roof instrument deck'
+    assert page.locator('#roofDialog').is_hidden()
+    page.locator('#satchelButton').click()
+    page.locator('#objectivesButton').click()
+    assert 'Optional: Calibrate' in page.locator('#roofObjective').inner_text()
+    page.locator('#closeObjectives').click()
+    page.locator('#closeSatchel').click()
+    page.locator('#journal').click()
+    assert page.locator('#hintTopic').input_value() == '4'
+    assert page.locator('#hintTopic option:checked').text_content() == 'Roof rotor calibration'
+    page.locator('#marginNotes summary').click()
+    for _ in range(3):
+        page.locator('#revealHint').click()
+    assert '0.01 s' in page.locator('#hintList').inner_text()
+    page.locator('#closeJournal').click()
+    page.get_by_role('button',name='Specification plate').press('Enter')
     check_note(page.locator('#roofPlate'))
     plate = page.locator('#roofPlate strong').all_inner_texts()
     radius = float(plate[0].split()[0])
     target = float(plate[1].split()[0])
-    page.get_by_role('button',name='Notebook',exact=True).click()
+    page.keyboard.press('Escape')
+    assert page.get_by_role('button',name='Specification plate').evaluate('(el) => el === document.activeElement')
+    page.get_by_role('button',name='Vale’s roof log').click()
     check_note(page.locator('#roofNotebook'))
+    page.locator('#closeRoof').click()
     page.get_by_role('button',name='Rotor controls').click()
     set_digits(page,'roofPeriod','100')
     page.locator('#runRoof').click()
@@ -33,7 +52,11 @@ with sync_playwright() as p:
     assert 'Rotor calibrated' in page.locator('#roofResult').inner_text()
     assert page.locator('#roofRotor').evaluate('(el) => getComputedStyle(el).animationName')=='none'
     page.locator('#closeRoof').click()
+    assert page.locator('#roofCalibrated').is_visible()
     page.reload()
+    page.locator('#roofCalibrated').wait_for()
+    assert page.locator('#roofCalibrated').is_visible()
+    page.get_by_role('button',name='Back to Test laboratory').click()
     page.locator('#openRoof').click()
     page.get_by_role('button',name='Rotor controls').click()
     assert 'Result recorded' in page.locator('#roofResult').inner_text()
@@ -44,5 +67,29 @@ with sync_playwright() as p:
     assert page.get_by_role('heading',name='Roof rotor calibration').is_visible()
     assert page.locator('#journal-evidence').is_hidden()
     assert '1/4 systems restored' in page.locator('#journalBody').inner_text()
+    page.locator('#closeJournal').click()
+    page.locator('#satchelButton').click()
+    page.locator('#upgradeButton').click()
+    with page.expect_download() as event:
+        page.locator('#exportCheckpoint').click()
+    checkpoint = json.loads(event.value.path().read_text())
+    assert checkpoint['investigation']['room'] == 5
+    assert checkpoint['investigation']['roof']['success'] is True
+
+    restored = browser.new_page(offline=True)
+    restored.goto(page.url)
+    restored.locator('#satchelButton').click()
+    restored.locator('#upgradeButton').click()
+    upload = restored.locator('#importCheckpoint')
+    invalid = json.loads(json.dumps(checkpoint))
+    invalid['investigation']['roof']['acceleration'] = 0
+    upload.set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':json.dumps(invalid).encode()})
+    restored.locator('#upgradeStatus').filter(has_text='invalid roof calibration').wait_for()
+    upload.set_input_files({'name':'roof.json','mimeType':'application/json','buffer':json.dumps(checkpoint).encode()})
+    restored.locator('#roofCalibrated').wait_for()
+    restored.locator('#satchelButton').click()
+    restored.locator('#objectivesButton').click()
+    assert 'rotor calibrated' in restored.locator('#roofObjective').inner_text()
+    assert '1 / 4 systems restored' in restored.locator('#progressText').inner_text()
     browser.close()
 print('Offline roof calibration, journal tabs, persistence, and reduced motion passed.')

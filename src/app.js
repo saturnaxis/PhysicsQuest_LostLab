@@ -1,14 +1,15 @@
 (function(){
 'use strict';
 const P=globalThis.LabPhysics, VERSION='__VERSION__', KEY='lost-laboratory-ch04-v1';
-const rooms=[['Arrival','Station entrance'],['Survey','Survey office'],['Calibration','Test laboratory'],['Launcher','Coastal platform'],['Relay','Ferry control']];
+const roofRoomIndex=5;
+const rooms=[['Arrival','Station entrance'],['Survey','Survey office'],['Calibration','Test laboratory'],['Launcher','Coastal platform'],['Relay','Ferry control'],['Roof','Roof instrument deck']];
 const goals=['Align survey receiver','Verify test-shot measurements','Deliver the signal capsule','Return the ferry safely'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,n=2)=>Number(v).toFixed(n);
 const fmtSig=v=>Number(v).toPrecision(3);
 const newLab=()=>({prediction:'',shot:null,speed:5,bench:null,report:null});
-const fresh=seed=>({schema:3,seed,approach:0,launchSetting:10,helmSetting:0,room:0,done:[false,false,false,false],clues:{},notes:'',entries:[],lastLaunch:null,lastFerry:null,lab:newLab(),survey:{dx:0,dy:0,last:null}});
+const fresh=seed=>({schema:3,seed,approach:0,launchSetting:10,helmSetting:0,room:0,done:[false,false,false,false],clues:{},notes:'',entries:[],lastLaunch:null,lastFerry:null,roof:null,lab:newLab(),survey:{dx:0,dy:0,last:null}});
 let storageOK=true, state;
 try { const saved=JSON.parse(localStorage.getItem(KEY)||'null'); state=saved&&typeof saved.seed==='string'&&Array.isArray(saved.done)&&saved.done.length===4&&saved.clues&&Array.isArray(saved.entries)?saved:fresh('DEMO-04'); } catch {storageOK=false;state=fresh('DEMO-04');}
 let s=P.scenario(state.seed), animation=0, labAnimation=0;
@@ -23,7 +24,13 @@ const approachSteps = 6;
 if (!Number.isInteger(state.approach) || state.approach < 0 || state.approach > approachSteps) {
   state.approach = state.room > 0 || state.done[0] ? approachSteps : 0;
 }
-const allowed=i=>i===0||(i===1?state.approach===approachSteps:state.done[i-2]);
+function canEnter(room, investigation) {
+  if (room===0) return true;
+  if (room===1) return investigation.approach===approachSteps;
+  return investigation.done[room===roofRoomIndex ? 0 : room-2];
+}
+const allowed=i=>canEnter(i,state);
+state.roof ??= null;
 if(!Number.isInteger(state.room)||!rooms[state.room]||!allowed(state.room))state.room=0;
 function save(){
   state.view = state.room===2?labFacing:state.room===3?launchFacing:state.room===4?dockStep:0;
@@ -276,7 +283,7 @@ function ferryScene() {
     <p id="riverOutcome" class="window-outcome" role="status">${dockStep===2&&state.lastFerry?ferryOutcome(state.lastFerry):''}</p>`:''}
     ${dockStep===1?`<button type="button" id="inspect" class="discovery-target dock-plate" aria-label="Read tide and ferry readings"></button>
       <button type="button" class="discovery-target dock-book" data-evidence="relay-manual" aria-label="Read navigation handbook"></button>
-      <button type="button" class="discovery-target dock-note" data-evidence="relay-memo" aria-label="Read dockmaster’s note"></button><button type="button" id="openDock" class="secondary dock-route">Ferry controls →</button>`:
+      <button type="button" class="discovery-target dock-note" data-evidence="relay-memo" aria-label="Read dockmaster’s note"></button><button type="button" id="openDock" class="discovery-target dock-board" aria-label="Board ferry controls"></button>`:
       dockStep===0?`<button type="button" id="openDock" class="discovery-target dock-stairs" aria-label="Walk down to departure dock"></button>`:
       `<button type="button" id="openFerryHelm" class="discovery-target ferry-helm" aria-label="Inspect ferry helm"></button>`}
   </div>`;
@@ -316,18 +323,20 @@ if(i===1){body=`<dialog id="surveyDetail" class="survey-detail" aria-labelledby=
   <article id="clue" hidden><div id="clueText"></div></article>
   <div id="surveyInstrument" hidden>${surveyConsole()}</div>
 </dialog>`;}
-if(i===2){body=`<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(i,false)}</dialog><dialog id="labDetail" class="survey-detail" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Back to lab</button></div>${labConsole()}</dialog>${roofRoom()}`;}
+if(i===2){body=`<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(i,false)}</dialog><dialog id="labDetail" class="survey-detail" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Back to lab</button></div>${labConsole()}</dialog>`;}
 if(i===3){body=launchDetails();}
+if(i===roofRoomIndex){body=roofDetails();}
 if(i===4){body=`<dialog id="ferryEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(i,false)}</dialog><dialog id="ferryHelm" class="survey-detail" aria-label="Ferry helm"><div class="dialog-head"><h2>Ferry helm</h2><button type="button" id="closeFerryHelm" autofocus>Back to overlook</button></div>${actionConsole(i)}</dialog>`;}
-$('room').innerHTML=`<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i+1).padStart(2,'0')}</div><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1]][dockStep]:rooms[i][1]}</h2></div></div><div class="scene-frame">${i===0?approachScene():i===1?surveyScene():i===2?labScene():i===3?launchScene():ferryScene()}</div><div class="room-content${i===1?' survey-detail-host':''}">${body}<div class="next-row" id="nextRow">${i>0?`<button type="button" class="secondary room-back" id="roomBack" aria-label="${i===4&&dockStep?(dockStep===2?'Back to departure dock':'Back to rear stairs'):'Back to '+rooms[i-1][1]}">← Back</button>`:''}</div>${state.done.every(Boolean)?`<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}`:''}</div>`;
+$('room').innerHTML=`<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i+1).padStart(2,'0')}</div><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1]][dockStep]:rooms[i][1]}</h2></div></div><div class="scene-frame">${i===0?approachScene():i===1?surveyScene():i===2?labScene():i===3?launchScene():i===roofRoomIndex?roofScene():ferryScene()}</div><div class="room-content${i===1?' survey-detail-host':''}">${body}<div class="next-row" id="nextRow">${i>0?`<button type="button" class="secondary room-back" id="roomBack" aria-label="${i===4&&dockStep?(dockStep===2?'Back to departure dock':'Back to rear stairs'):'Back to '+rooms[i===roofRoomIndex?2:i-1][1]}">← Back</button>`:''}</div>${state.done.every(Boolean)?`<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}`:''}</div>`;
 bindDigitReels();
 if ($('stationFinale')) bindFinale();
 if ($('roomBack')) $('roomBack').onclick = () => {
   if (i===4&&dockStep) showDock(dockStep-1);
-  else go(i-1);
+  else go(i===roofRoomIndex?2:i-1);
 };
 if(i===0){bindApproach();return;}
 if(i===1){bindSurveyRoom();return;}
+if(i===roofRoomIndex){bindRoof();return;}
 if(i===3){bindLaunchRoom();bindAction(3);return;}
 if(i===4){bindFerryRoom();bindAction(4);return;}
 $('inspect').onclick=()=>{const [title,data]=observation(i);record(i,title,data);evidenceReader(i,title,clue(i));};
@@ -352,7 +361,7 @@ function labScene() {
   return `<div class="scene lab-scene" data-facing="${labFacing}" data-unlocked="${state.done[1]}">
     <div class="lab-art" role="img" aria-label="Test laboratory looking toward the ${labViews[labFacing][0]}"></div>
     ${labFacing===1&&state.done[1]?'<span class="lab-verified" role="status">VERIFIED</span>':''}
-    ${labFacing===1?'<button type="button" id="openRoof" class="secondary roof-route">Roof instrument deck ↗</button>':''}
+    ${labFacing===1?'<button type="button" id="openRoof" class="discovery-target roof-route" aria-label="Go to roof instrument deck">Roof deck ↗</button>':''}
     ${labViews.map(([name,id],index)=>`<button type="button" class="discovery-target lab-equipment" data-device="${id}" aria-label="Inspect ${name}" ${index===labFacing?'':'hidden'}></button>`).join('')}
     <button type="button" id="inspect" class="discovery-target lab-rig-plate" aria-label="Read test rig plate" ${labFacing===0?'':'hidden'}></button>
     ${roomEvidence(2).map((e,index)=>`<button type="button" class="discovery-target lab-prop" data-evidence="${e.id}" aria-label="Read ${e.label}" ${labFacing===index*2?'':'hidden'}></button>`).join('')}
@@ -361,15 +370,19 @@ function labScene() {
     <button type="button" class="lab-turn lab-right" data-turn="1" ${labFacing===2?'disabled':''} aria-label="Turn right">›</button>
   </div><p id="labRoomStatus" class="survey-room-status" role="status">${state.done[1]?'Launcher door unlocked.':''}</p>`;
 }
-function roofRoom() {
+function roofScene() {
+  return `<div class="scene lab-scene roof-scene">
+    <div class="roof-art" role="img" aria-label="Roof deck overlooking the sea"></div>
+    <button type="button" class="discovery-target roof-plate" data-roof="roofPlate" data-cursor="inspect" aria-label="Specification plate" aria-haspopup="dialog"></button>
+    <button type="button" class="discovery-target roof-control" data-roof="roofConsole" data-cursor="operate" aria-label="Rotor controls" aria-haspopup="dialog"></button>
+    <button type="button" class="discovery-target roof-note" data-roof="roofNotebook" data-cursor="inspect" aria-label="Vale’s roof log" aria-haspopup="dialog"></button>
+    <span id="roofCalibrated" role="status" ${state.roof?.success?'':'hidden'}>Calibrated</span>
+  </div>`;
+}
+function roofDetails() {
   const {radius,target} = P.roofScenario(state.seed);
   return `<dialog id="roofDialog" class="survey-detail" aria-labelledby="roofTitle">
-  <div class="dialog-head"><h2 id="roofTitle">Roof instrument deck</h2><button id="closeRoof" type="button">Return to lab</button></div>
-  <div class="roof-scene" role="group" aria-label="Roof deck overlooking the sea">
-    <button type="button" class="roof-hotspot roof-plate" data-roof="roofPlate">Specification plate</button>
-    <button type="button" class="roof-hotspot roof-control" data-roof="roofConsole">Rotor controls</button>
-    <button type="button" class="roof-hotspot roof-note" data-roof="roofNotebook">Notebook</button>
-  </div>
+  <div class="dialog-head"><h2 id="roofTitle"></h2><button id="closeRoof" type="button" autofocus>Back to roof deck</button></div>
   <section id="roofPlate" class="survey-evidence" hidden>
     <h3>R-05 · Rotor calibration</h3>
     ${readings([['Rotor radius (exact)',fmt(radius,2)+' m'],['Target centripetal acceleration',fmt(target,2)+' m/s²'],['Period resolution','0.01 s']])}
@@ -388,19 +401,23 @@ function roofRoom() {
 }
 function bindRoof() {
   const dialog = $('roofDialog');
-  if ($('openRoof')) $('openRoof').onclick = () => dialog.showModal();
   $('closeRoof').onclick = () => dialog.close();
-  for (const button of dialog.querySelectorAll('[data-roof]')) {
+  for (const button of document.querySelectorAll('.roof-scene [data-roof]')) {
     button.onclick = () => {
       for (const panel of dialog.querySelectorAll('section')) panel.hidden = panel.id!==button.dataset.roof;
+      $('roofTitle').textContent = button.getAttribute('aria-label');
+      if (button.dataset.roof==='roofConsole' && state.roof?.success) {
+        $('roofRotor').style.setProperty('--rotor-period', `${state.roof.period}s`);
+      }
       if (button.dataset.roof!=='roofConsole') stationAmbient.cue('paper');
       if (button.dataset.roof==='roofPlate') {
         const {radius,target} = P.roofScenario(state.seed);
         record('roof-plate','R-05 · Rotor calibration',`Radius ${fmt(radius,2)} m. Target ${fmt(target,2)} m/s². Period resolution 0.01 s.`);
       }
+      dialog.showModal();
     };
   }
-  dialog.onclose = () => $('roofRotor').style.removeProperty('--rotor-period');
+  dialog.onclose = () => dialog.querySelector('#roofRotor').style.removeProperty('--rotor-period');
   $('runRoof').onclick = () => {
     const period = $('roofPeriod').valueAsNumber;
     const result = $('roofResult');
@@ -416,6 +433,7 @@ function bindRoof() {
       : `Rim acceleration: ${fmt(measured.acceleration,2)} m/s². Adjust the period to reach the target.`;
     if (!state.roof?.success && measured.success) {
       state.roof = measured;
+      $('roofCalibrated').hidden = false;
       log('Experiment','Roof rotor calibration',`Period ${fmt(period,2)} s. Centripetal acceleration ${fmt(measured.acceleration,2)} m/s².`);
     }
   };
@@ -437,7 +455,7 @@ function speedLines(bench) {
   return [`Verified speed: ${fmt(bench.speed,1)} m/s`];
 }
 function bindLabRoom() {
-  bindRoof();
+  if ($('openRoof')) $('openRoof').onclick = () => go(roofRoomIndex);
   for (const button of document.querySelectorAll('[data-turn]')) {
     button.onclick = () => {
       labFacing += Number(button.dataset.turn);
@@ -811,6 +829,9 @@ else {
 function tick(){const f=Math.min(1,(performance.now()-start)/duration);paintAction(i,r,f);if(i===3)paintLaunchWindow(r,f);else paintFerryWindow(r,f);if(f<1)labAnimation=setTimeout(tick,16);else done();}if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){paintAction(i,r,1);if(i===3)paintLaunchWindow(r,1);else paintFerryWindow(r,1);done();}else labAnimation=setTimeout(tick,16);};}
 function formatData(d){return typeof d==='string'?d:Object.entries(d).map(([k,v])=>`${k}: ${v===null?'not reached':v}`).join(' · ');}
 function journalData(d){if(typeof d==='string')return `<p>${esc(d)}</p>`;return `<dl>${Object.entries(d).map(([k,v])=>`<div><dt>${esc(k.replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2'))}</dt><dd>${esc(v===null?'not reached':typeof v==='boolean'?(v?'yes':'no'):v)}</dd></div>`).join('')}</dl>`;}
+const satchel = $('satchelDialog');
+$('satchelButton').onclick = () => satchel.showModal();
+$('closeSatchel').onclick = () => satchel.close();
 const hotspotPreference = 'lost-laboratory-show-hotspots';
 const hotspotToggle = $('highlightHotspots');
 try { hotspotToggle.checked = localStorage.getItem(hotspotPreference)==='true'; } catch {}
@@ -824,6 +845,7 @@ hotspotToggle.onchange = () => {
 updateHotspotHighlight();
 
 function marginNotes() {
+  const {radius,target} = P.roofScenario(state.seed);
   return [
     ['Survey alignment', 'A dial moves the head from its parked position. Compare the receiver and launcher on each axis.',
       'Δx = x_receiver − x_launcher. Δy = y_receiver − y_launcher.',
@@ -836,7 +858,10 @@ function marginNotes() {
       `Use x = ${s.dx} m, y = (${s.dy} + ${fmt(s.targetHalfHeight,2)}) m and θ = ${s.angle}°. Set the calculator to degrees. Keep three decimal places or more in D and round the speed to 0.1 m/s.`],
     ['Ferry crossing', 'To arrive directly opposite, the ferry’s westward velocity through the water must cancel the eastward current.',
       'v_boat sin θ + v_current = 0. Solve for the signed angle from north.',
-      `Enter −${fmt(s.current,1)}/${s.north} into inverse sine in degrees. Keep the westward sign and round to 0.1°.`]
+      `Enter −${fmt(s.current,1)}/${s.north} into inverse sine in degrees. Keep the westward sign and round to 0.1°.`],
+    ['Roof rotor calibration', 'The rim moves at constant speed, but its velocity changes direction. The centripetal acceleration points toward the axis.',
+      'v = 2πr/T and a_c = v²/r. Substitute for v and solve for the period: T = 2π√(r/a_c).',
+      `Use r = ${fmt(radius,2)} m and a_c = ${fmt(target,2)} m/s². Round only the final period to 0.01 s.`]
   ];
 }
 function setupJournalHints() {
@@ -869,6 +894,9 @@ function setupJournalHints() {
 }
 $('objectivesButton').onclick = () => {
   $('objectiveList').innerHTML = goals.map((goal,index)=>`<li>${state.done[index]?'✓ ':''}${esc(goal)}${state.done[index]?' <span class="sr">completed</span>':''}</li>`).join('');
+  $('roofObjective').textContent = state.roof?.success
+    ? 'Optional: Roof anemometer rotor calibrated.'
+    : 'Optional: Calibrate the roof anemometer rotor.';
   $('objectivesDialog').showModal();
 };
 function updateWorkingNotes() {
@@ -933,7 +961,7 @@ function readCheckpoint(json) {
       !Number.isInteger(saved.approach)||!number(saved.approach,0,approachSteps)||
       !Array.isArray(saved.done)||saved.done.length!==goals.length||saved.done.some(flag=>typeof flag!=='boolean')||
       saved.done.some((flag,i)=>flag&&i>0&&!saved.done[i-1])||
-      (saved.room===1&&saved.approach!==approachSteps)||(saved.room>=2&&!saved.done[saved.room-2])||
+      !canEnter(saved.room,saved)||
       typeof saved.notes!=='string'||!object(saved.clues)||
       !Array.isArray(saved.entries)||saved.entries.some(entry=>!object(entry)||typeof entry.kind!=='string'||
         typeof entry.title!=='string'||(typeof entry.data!=='string'&&!object(entry.data))||
@@ -948,7 +976,16 @@ function readCheckpoint(json) {
     throw Error('The checkpoint contains invalid launch data.');
   if (saved.lastFerry && !Number.isFinite(saved.lastFerry.drift))
     throw Error('The checkpoint contains invalid ferry data.');
-  return saved;
+  if (saved.roof != null) {
+    const rotor = saved.roof;
+    if (!object(rotor)||!number(rotor.period,0.01,9.99)||rotor.period!==P.round(rotor.period,2))
+      throw Error('The checkpoint contains invalid roof calibration data.');
+    const measured = P.roofRotor(P.roofScenario(saved.seed),rotor.period);
+    if (rotor.success!==true||!measured.success||!number(rotor.acceleration,0,Infinity)||
+        Math.abs(rotor.acceleration-measured.acceleration)>1e-9)
+      throw Error('The checkpoint contains invalid roof calibration data.');
+  }
+  return {...saved,roof:saved.roof??null};
 }
 
 $('upgradeButton').onclick = () => {
@@ -979,6 +1016,7 @@ $('importCheckpoint').onchange = async event => {
     s = P.scenario(state.seed);
     const view = savedView(state.room,undefined);
     $('upgradeDialog').close();
+    satchel.close();
     go(state.room,view);
   } catch (error) {
     $('upgradeStatus').textContent = error instanceof SyntaxError ? 'This file is not valid JSON.' : error.message;
@@ -990,5 +1028,5 @@ $('importCheckpoint').onchange = async event => {
 
 $('exportMd').onclick=()=>{const lines=[`# Chapter 4 investigation — ${state.seed}`,`Version: ${VERSION}`,`Completed: ${state.done.filter(Boolean).length}/4`,'','## Field record',...state.entries.flatMap(e=>[`### ${e.kind}: ${e.title}`,formatData(e.data),'']),'## Working notes',state.notes,'','## Assignment write-up','### Problem','State the objective of each task.','### Model','Describe coordinate systems, assumptions and relevant laws.','### Math','Show symbolic reasoning followed by numerical calculations with units.','### Conclusion','Explain the outcome and physical reasonableness.','### Verification','Use Python to independently calculate the trajectory and compare against the exported CSV.',''];download(`ch04-${state.seed}-journal.md`,lines.join('\n'),'text/markdown');};
 $('exportCsv').onclick=()=>{if(!state.lastLaunch)return;const r=state.lastLaunch.result;download(`ch04-${state.seed}-launch.csv`,['t_s,x_m,y_m,vx_m_s,vy_m_s',...r.samples.map(p=>[p.t,p.x,p.y,p.vx,p.vy].map(v=>v.toFixed(8)).join(','))].join('\n')+'\n','text/csv');};
-save();$('journal').onclick=openJournal;$('closeJournal').onclick=()=>$('journalDialog').close();$('reset').onclick=()=>{if(confirm('Reset this investigation and clear all observations and notes?')){state=fresh(state.seed);s=P.scenario(state.seed);save();go(0);}};render();
+save();$('journal').onclick=openJournal;$('closeJournal').onclick=()=>$('journalDialog').close();$('reset').onclick=()=>{if(confirm('Reset this investigation and clear all observations and notes?')){satchel.close();state=fresh(state.seed);s=P.scenario(state.seed);save();go(0);}};render();
 })();

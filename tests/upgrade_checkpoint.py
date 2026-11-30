@@ -16,14 +16,19 @@ with sync_playwright() as p:
       lab:{speed:10},survey:{dx:30,dy:3}
     }));""")
     first.goto(url)
+    first.locator('#satchelButton').click()
     first.locator('#upgradeButton').click()
     with first.expect_download() as event:
         first.locator('#exportCheckpoint').click()
     checkpoint = event.value.path().read_bytes()
+    legacy = json.loads(checkpoint)
+    legacy['investigation'].pop('roof')
+    checkpoint = json.dumps(legacy).encode()
     first_context.close()
 
     second = browser.new_context(offline=True).new_page()
     second.goto(url)
+    second.locator('#satchelButton').click()
     second.locator('#upgradeButton').click()
     field = second.locator('#importCheckpoint')
     field.set_input_files({'name':'wrong.json','mimeType':'application/json','buffer':b'{}'})
@@ -42,10 +47,12 @@ with sync_playwright() as p:
     modified = json.loads(checkpoint)
     modified['investigation']['notes'] = 'Replace working notes'
     second.once('dialog',lambda dialog: dialog.dismiss())
+    second.locator('#satchelButton').click()
     second.locator('#upgradeButton').click()
     field.set_input_files({'name':'another.json','mimeType':'application/json','buffer':json.dumps(modified).encode()})
     second.locator('#upgradeStatus').filter(has_text='Restore cancelled').wait_for()
     second.locator('#closeUpgrade').click()
+    second.locator('#closeSatchel').click()
     second.locator('#journal').click()
     second.get_by_role('button',name='My Notes',exact=True).click()
     assert 'Check the compass.' in second.locator('#journalBody').inner_text()

@@ -30,10 +30,10 @@ with sync_playwright() as playwright:
     page.wait_for_function('foleyStarts>beforeDetent')
     page.locator('#closeEvidence').click()
     assert 'data:image/svg+xml' in page.locator('#inspect').evaluate('(el) => getComputedStyle(el).cursor')
-    for count, (room, duration) in enumerate([(2,17),(3,22),(4,22)], start=3):
+    for count, (room, duration) in enumerate([(2,17),(3,22),(4,22),(5,22),(2,17)], start=3):
         page.evaluate('(room) => stationAmbient.setRoom(room, 0)', room)
         page.wait_for_function('([count,duration]) => loopLengths.length===count && Math.abs(loopLengths.at(-1)-duration)<0.1', arg=[count,duration])
-    assert len(page.evaluate('loopLengths'))==5
+    assert len(page.evaluate('loopLengths'))==7
     page.locator('#ambientToggle').click()
     assert page.locator('#ambientDialog').is_visible()
     slider=page.get_by_role('slider',name='Volume')
@@ -42,6 +42,7 @@ with sync_playwright() as playwright:
         slider.press('ArrowRight')
     assert page.locator('#ambientReading').inner_text()=='18%'
     page.locator('#ambientMute').check()
+    assert page.locator('#ambientButtonValue').inner_text()=='Off'
     page.locator('#closeAmbient').click()
     page.reload()
     page.locator('#ambientToggle').click()

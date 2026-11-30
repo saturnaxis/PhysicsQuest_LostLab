@@ -52,13 +52,13 @@ Visit http://localhost:8000. You can also open the generated `dist/index.html` d
 
 Watch the capsule from the launcher window after firing. A successful shot lights the receiver beacon and opens the marked rear exit.
 
-Ambient sound starts after interaction. Sound starts at 15%. Open **Sound** to adjust the volume or mute it. See [sound credits](SOUND-ATTRIBUTION.md) for the CC0 recordings and loop edits.
+Ambient sound starts after interaction. Sound starts at 15%. Select the speaker button to adjust the volume or mute it. See [sound credits](SOUND-ATTRIBUTION.md) for the CC0 recordings and loop edits.
 
 Watch the ferry from the river-helm window. A successful crossing lights the opposite dock and opens the closing station log with export buttons.
 
-Open **Vale’s margin notes** in the journal for optional concept, equation, and substitution hints. Enable **Highlight interactive objects** under Field objectives to mark inspectable objects.
+Open **Vale’s margin notes** in the journal for optional concept, equation, and substitution hints. Enable **Highlight interactive objects** in the **Field Satchel** to mark inspectable objects.
 
-Before opening a newer standalone build, choose **Upgrade → Download checkpoint**. In the new build, choose **Upgrade → Restore checkpoint** and select the JSON file. The current room and view, puzzle progress, readings, and journal resume from that file.
+Before opening a newer standalone build, choose **Field Satchel → Upgrade / Checkpoint → Download checkpoint**. In the new build, choose **Field Satchel → Upgrade / Checkpoint → Restore checkpoint** and select the JSON file. The current room and view, puzzle progress, readings, and journal resume from that file.
 
 Quiet instrument and movement cues follow the Sound settings. Doors and turns use short transitions that respect reduced-motion preferences.
 

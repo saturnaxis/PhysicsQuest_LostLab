@@ -9,7 +9,16 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':1280,'height':1000},accept_downloads=True,reduced_motion="no-preference");errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.evaluate("Object.defineProperty(window,'localStorage',{value:{data:{},getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=v}}})")
  page.set_content(html)
+ assert page.locator('header button').count() == 4
+ satchel = page.locator('#satchelButton')
+ satchel.press('Enter')
+ assert page.get_by_role('dialog', name='Field Satchel').is_visible()
+ assert page.locator('#version').inner_text().startswith('v')
+ check_note(page.locator('#satchelDialog'))
+ page.keyboard.press('Escape')
+ assert satchel.evaluate('(el) => el === document.activeElement')
  for _ in range(6):page.locator('#begin').click()
+ assert page.locator('.scene-frame').evaluate('(el) => el.clientHeight / innerHeight') >= .85
  page.locator('#inspect').click();page.locator('#closeEvidence').click();page.locator('#openSurvey').click();s=page.evaluate("LabPhysics.scenario('DEMO-04')");page.locator('#wheel-dx').focus()
  for _ in range(s['dx']//5):page.keyboard.press('PageUp')
  for _ in range(s['dx']%5):page.keyboard.press('ArrowUp')
@@ -137,7 +146,7 @@ with sync_playwright() as p:
  page.locator('#inspect').click()
  check_note(page.locator('#clue'))
  page.locator('#closeEvidence').click()
- page.locator('#openDock').click()
+ page.get_by_role('button',name='Board ferry controls').click()
  page.locator('#openFerryHelm').click()
  page.locator('#actionRun').click()
  assert page.locator('#ferryHelm').is_hidden()
@@ -166,9 +175,11 @@ with sync_playwright() as p:
  page.locator('#closeFinale').click()
  assert page.locator('#objectivesDialog').is_hidden()
  assert page.locator('#workingDialog').is_hidden()
+ page.locator('#satchelButton').click()
  page.locator('#objectivesButton').click()
  assert page.locator('#objectiveList li').count()==4
  page.locator('#closeObjectives').click()
+ page.locator('#closeSatchel').click()
  page.locator('#workingButton').click()
  check_note(page.locator('#workingDialog .survey-evidence'))
  for note in ('Ferry: aim into the current.', 'Next time: save the heading.'):
