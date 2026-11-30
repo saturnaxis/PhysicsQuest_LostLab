@@ -34,10 +34,10 @@
   </div>
   <div class="satchel-actions">
     <button type="button" id="saveCheckpointButton" class="secondary" aria-haspopup="dialog">Save Checkpoint</button>
-    <button type="button" id="loadButton" class="secondary" aria-haspopup="dialog">Load checkpoint</button>
-    <button type="button" id="ambientToggle" class="secondary" aria-label="Ambient sound settings" aria-haspopup="dialog">
+    <button type="button" id="loadButton" class="secondary" aria-haspopup="dialog">Load Checkpoint</button>
+    <button type="button" id="ambientToggle" class="secondary" aria-label="Sound" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
-      Sound <span id="ambientButtonValue">15%</span>
+      Sound
     </button>
     <button type="button" id="reset" class="secondary" aria-haspopup="dialog">Reset investigation</button>
   </div>
@@ -54,13 +54,13 @@
 <dialog id="saveCheckpointDialog" class="survey-detail" aria-labelledby="saveCheckpointTitle">
   <div class="dialog-head"><h2 id="saveCheckpointTitle">Save Checkpoint</h2><button type="button" id="closeSaveCheckpoint" autofocus>Close</button></div>
   <div class="checkpoint-settings">
-    <p>Download a checkpoint before switching versions. In the newer version, choose Load checkpoint in the Menu and select that file to resume.</p>
+    <p>Download a checkpoint before switching versions. In the newer version, choose Load Checkpoint in the Menu and select that file to resume.</p>
     <button type="button" id="exportCheckpoint">Download checkpoint</button>
     <p id="saveCheckpointStatus" role="status" aria-live="polite"></p>
   </div>
 </dialog>
 <dialog id="loadDialog" class="survey-detail" aria-labelledby="loadTitle">
-  <div class="dialog-head"><h2 id="loadTitle">Load checkpoint</h2><button type="button" id="closeLoad" autofocus>Close</button></div>
+  <div class="dialog-head"><h2 id="loadTitle">Load Checkpoint</h2><button type="button" id="closeLoad" autofocus>Close</button></div>
   <div class="checkpoint-settings">
     <label for="importCheckpoint">Choose a checkpoint file</label>
     <input type="file" id="importCheckpoint" accept=".json,application/json">
@@ -72,11 +72,14 @@
   </div>
 </dialog>
 <dialog id="ambientDialog" class="survey-detail" aria-labelledby="ambientTitle">
-  <div class="dialog-head"><h2 id="ambientTitle">Ambient sound</h2><button type="button" id="closeAmbient">Close</button></div>
+  <div class="dialog-head"><h2 id="ambientTitle">Sound</h2><button type="button" id="closeAmbient" autofocus>Close</button></div>
   <div class="ambient-settings">
-    <label for="ambientVolume">Volume <output id="ambientReading" for="ambientVolume">15%</output></label>
-    <input type="range" id="ambientVolume" min="0" max="100" value="15" autofocus>
-    <label><input type="checkbox" id="ambientMute"> Mute ambient sound</label>
+    <label for="ambientVolume">Ambient <output id="ambientReading" for="ambientVolume">10%</output></label>
+    <input type="range" id="ambientVolume" min="0" max="100" value="10">
+    <label for="effectsVolume">Effects <output id="effectsReading" for="effectsVolume">20%</output></label>
+    <input type="range" id="effectsVolume" min="0" max="100" value="20">
+    <label for="musicVolume">Music <output id="musicReading" for="musicVolume">5%</output></label>
+    <input type="range" id="musicVolume" min="0" max="100" value="5">
   </div>
 </dialog>
 <dialog id="objectivesDialog" class="survey-detail" aria-labelledby="objectivesTitle"><div class="dialog-head"><h2 id="objectivesTitle">Field objectives</h2><button id="closeObjectives" autofocus>Close</button></div><section class="mission"><div><div class="eyebrow">CHAPTER 4 · MOTION IN 2D AND 3D</div><h2>Restore the coastal signal station</h2><p>Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.</p></div><div class="progress"><strong id="progressText"></strong><progress id="progress" max="4" value="0"></progress><small id="seedText"></small></div></section><ol id="objectiveList"></ol><p id="roofObjective"></p><footer>Prototype · No timer, no lives, no grade transmission.</footer></dialog>
@@ -103,5 +106,6 @@
 <script src="js/rooms/launcher.js"></script>
 <script src="js/rooms/ferry.js"></script>
 <script src="js/rooms/relay-controls.js"></script>
+<script src="js/rooms/transitions.js"></script>
 <script src="js/main.js"></script>
 </body></html>

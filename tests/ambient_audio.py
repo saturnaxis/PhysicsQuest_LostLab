@@ -11,9 +11,11 @@ with sync_playwright() as playwright:
     page.add_init_script("""{
       window.loopLengths = [];
       window.foleyStarts = 0;
+      window.musicStarts = 0;
       const original = AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start = function(...args) {
-        if (this.loop && this.buffer) window.loopLengths.push(this.buffer.duration);
+        if (this.loop && this.buffer && this.buffer.duration>100) window.musicStarts++;
+        else if (this.loop && this.buffer) window.loopLengths.push(this.buffer.duration);
         else window.foleyStarts++;
         return original.apply(this,args);
       };
@@ -50,29 +52,34 @@ with sync_playwright() as playwright:
     page.locator('#menuButton').click()
     page.locator('#ambientToggle').click()
     assert page.locator('#ambientDialog').is_visible()
-    slider=page.get_by_role('slider',name='Volume')
-    assert slider.input_value()=='15'
-    for _ in range(3):
-        slider.press('ArrowRight')
-    assert page.locator('#ambientReading').inner_text()=='18%'
-    page.locator('#ambientMute').check()
-    assert page.locator('#ambientButtonValue').inner_text()=='Off'
+    ambient=page.locator('#ambientVolume')
+    effects=page.locator('#effectsVolume')
+    music=page.locator('#musicVolume')
+    assert [control.input_value() for control in (ambient,effects,music)]==['10','20','5']
+    page.wait_for_function('musicStarts===1')
+    ambient.press('End')
+    ambient.press('Home')
+    assert page.locator('#ambientReading').inner_text()=='0%'
+    assert effects.input_value()=='20' and music.input_value()=='5'
+    music.press('Home')
+    music.press('ArrowRight')
+    effects.press('Home')
+    assert page.locator('#effectsReading').inner_text()=='0%'
     page.locator('#closeAmbient').click()
+    assert page.locator('#ambientToggle').evaluate('(el) => el === document.activeElement')
     page.locator('#closeMenu').click()
+    page.locator('#openSurvey').click()
+    page.evaluate('window.beforeDetent=foleyStarts')
+    page.locator('#wheel-dx').press('ArrowRight')
+    assert page.evaluate('foleyStarts===beforeDetent && musicStarts===1')
     page.reload()
     page.locator('#menuButton').click()
     page.locator('#ambientToggle').click()
-    assert page.evaluate('loopLengths.length')==0
-    assert page.evaluate('foleyStarts')==0
-    assert page.locator('#ambientMute').is_checked()
-    assert page.locator('#ambientVolume').input_value()=='18'
-    page.locator('#ambientMute').uncheck()
-    page.locator('#ambientVolume').press('Home')
-    assert page.locator('#ambientReading').inner_text()=='0%'
-    page.locator('#ambientVolume').press('ArrowRight')
+    assert [control.input_value() for control in (ambient,effects,music)]==['0','0','1']
+    page.wait_for_function('musicStarts===1')
+    assert page.evaluate('foleyStarts===0')
     page.locator('#closeAmbient').click()
     page.locator('#closeMenu').click()
-    page.wait_for_function('loopLengths.some(length => Math.abs(length-24)<0.1)')
     assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
     assert not errors, errors
     reduced = browser.new_page(offline=True,reduced_motion='reduce')
@@ -80,4 +87,4 @@ with sync_playwright() as playwright:
     reduced.locator('#begin').click()
     assert reduced.locator('.scene-approach .approach-view').evaluate('(el) => getComputedStyle(el).animationName')=='none'
     browser.close()
-print('Offline ambience decoding, room changes, mute persistence, and mobile layout passed.')
+print('Offline ambience and music, independent channel settings, persistence, and mobile layout passed.')

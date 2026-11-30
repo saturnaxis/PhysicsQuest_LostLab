@@ -19,7 +19,7 @@ with sync_playwright() as p:
  assert satchel.evaluate('(el) => el === document.activeElement')
  menu = page.locator('#menuButton')
  menu.press('Enter')
- assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Save Checkpoint', 'Load checkpoint', 'Sound 15%', 'Reset investigation']
+ assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Save Checkpoint', 'Load Checkpoint', 'Sound', 'Reset investigation']
  assert page.locator('#version').inner_text().startswith('v')
  check_note(page.locator('#menuDialog'))
  page.locator('#reset').click()
@@ -97,6 +97,13 @@ with sync_playwright() as p:
  page.set_viewport_size({'width':390,'height':844})
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  page.locator('#labExit').click()
+ assert page.locator('.room-head h2').inner_text() == 'Launcher passage'
+ page.set_content(html)
+ page.locator('#continueRoute').click()
+ page.get_by_role('button',name='Back to Launcher passage').click()
+ page.get_by_role('button',name='Back to Test laboratory').click()
+ page.locator('#labExit').click()
+ page.locator('#continueRoute').click()
  page.get_by_role('button',name='Inspect launcher console').click()
  page.locator('#actionRun').click()
  page.locator('#windowImpact[data-kind="short"]').wait_for()
@@ -147,16 +154,18 @@ with sync_playwright() as p:
  assert page.locator('#windowOutcome').inner_text().endswith('short of the receiver.')
  assert page.locator('#next').count()==0
  page.get_by_role('button',name='Inspect launcher console').click()
- page.locator('#actionPreset').fill('19.0')
+ for _ in range(9): page.locator('#actionWheel').press('PageUp')
  page.locator('#actionRun').click()
  page.locator('#windowImpact[data-kind="high"]').wait_for()
  assert 'above the opening' in page.locator('#windowOutcome').inner_text()
  page.get_by_role('button',name='Inspect launcher console').click()
- page.locator('#actionPreset').fill('18.5')
+ for _ in range(5): page.locator('#actionWheel').press('ArrowDown')
  page.locator('#actionRun').click()
  page.locator('#windowImpact[data-kind="hit"]').wait_for()
  assert 'Relay restored' in page.locator('#windowOutcome').inner_text()
  assert page.locator('#next').inner_text() == '›'
+ assert page.locator('#windowTrace').get_attribute('points').split()[0] == '52.5,34'
+ assert page.locator('#windowTrace').get_attribute('points').split()[-1].startswith('75.5,')
  assert page.locator('.station-beacon').is_visible()
  page.set_content(html)
  assert page.locator('.station-beacon').is_visible()
@@ -182,6 +191,8 @@ with sync_playwright() as p:
  assert page.locator('#actionRead').inner_text()==f'{abs(heading):.1f}° W of N';page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight');page.locator('#actionRun').click();page.locator('#stationFinale').wait_for()
  assert page.locator('.ferry-scene .station-beacon').is_visible()
  assert page.locator('#riverWake').get_attribute('visibility')=='hidden'
+ assert page.locator('#riverFerry').get_attribute('transform').startswith('translate(53 39)')
+ assert page.locator('#riverFerry').evaluate("el => el.parentElement.getAttribute('clip-path')") == 'url(#helmWindow)'
  check_note(page.locator('#stationFinale .survey-evidence'))
  for button,suffix in [('#finaleJournal','-journal.md'),('#finaleTrajectory','-launch.csv')]:
   with page.expect_download() as download:
@@ -254,8 +265,9 @@ with sync_playwright() as p:
   phone.locator(close).click()
   assert phone.locator(trigger).evaluate('(el) => el === document.activeElement')
  phone.get_by_role('button',name='Inspect launcher console').click()
- preset=phone.locator('#actionPreset')
- assert preset.evaluate("(el) => getComputedStyle(el).width === getComputedStyle(el).maxWidth")
+ assert phone.locator('#actionPreset').count() == 0
+ phone.locator('#actionWheel').press('PageUp')
+ assert phone.locator('#actionRead').inner_text() == '11.0 m/s'
  assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')
  phone.close()
 

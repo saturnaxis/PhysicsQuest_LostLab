@@ -39,9 +39,13 @@ function digitReels(id, label, whole, decimals, value = '', locked = false) {
         const name = power < 0 ? ['Tenths', 'Hundredths', 'Thousandths'][-power - 1] : ['Ones', 'Tens', 'Hundreds'][power];
         return `<button type="button" class="digit-cylinder" role="spinbutton" aria-label="${name} digit" aria-valuemin="0" aria-valuemax="9" aria-valuenow="${char}" ${locked ? 'disabled' : ''}>${char}</button>`;
     }).join('')}</div>
-    <small>Tap a cylinder to advance it. Use ↑ or ↓ when focused.</small>
+    <small>Tap a cylinder to advance one digit. Use ↑ or ↓ to adjust it by one.</small>
     <input type="number" id="${id}" hidden value="${chars}">
   </div>`;
+}
+function dialInstructions(step, coarse, unit) {
+    const amount = value => unit === '°' ? value + unit : value + ' ' + unit;
+    return `Drag to turn. Use the arrow keys for ${amount(step)} or Page Up/Down for ${amount(coarse)}.`;
 }
 function bindDigitReels() {
     for (const group of document.querySelectorAll('[data-digits]')) {
@@ -77,7 +81,7 @@ function clue(i) {
     return `<p class="equipment-stamp">F-04 · Tide and ferry instruments</p>The ferry engine runs at a fixed cruising speed relative to the water. Turn the helm into the current to reach the dock directly opposite. The heading is measured from north; west is negative. Treat both speeds as exact and round the heading to the nearest 0.1°.${readings([['Eastward current', fmt(s.current, 1) + ' m/s'], ['Channel width', s.width + ' m'], ['Engine speed (relative to water)', s.north + ' m/s']])}`;
 }
 function observation(i) {
-    return [['Station notice', 'Restore the survey, test laboratory, capsule relay and ferry.'], ['Survey chart · Plate S-04', `Launcher (${s.x0}, ${s.y0}) m; receiver (${s.x1}, ${s.y1}) m; +x toward receiver, +y up.`], ['Horizontal test rig', `Drop ${s.drop} m (exact); unknown test speed; horizontal launch; g=9.81 m/s².`], ['Launcher plate', `Fixed angle ${s.angle}°; receiver displacement ${s.dx} m right, ${s.dy} m up (exact); receiver half-height ${fmt(s.targetHalfHeight, 2)} m; descending arrival required; g=9.81 m/s².`], ['Ferry instruments', `Current ${s.current} m/s east; width ${s.width} m; fixed water-relative engine speed ${s.north} m/s; dock directly north.`]][i];
+    return [['Station notice', 'Restore the survey, test laboratory, capsule relay and ferry.'], ['Survey chart · Plate S-04', `Launcher (${s.x0}, ${s.y0}) m; receiver (${s.x1}, ${s.y1}) m; +x toward receiver, +y up.`], ['Horizontal test rig', `Drop ${s.drop} m (exact); unknown test speed; horizontal launch; g = 9.81 m/s².`], ['Launcher plate', `Fixed angle ${s.angle}°; receiver displacement ${s.dx} m right, ${s.dy} m up (exact); receiver half-height ${fmt(s.targetHalfHeight, 2)} m; descending arrival required; g = 9.81 m/s².`], ['Ferry instruments', `Current ${s.current} m/s east; width ${s.width} m; fixed water-relative engine speed ${s.north} m/s; dock directly north.`]][i];
 }
 function cluePanel(i, revealed) {
     return `<article class="clue evidence-reader" id="clue" ${revealed ? '' : 'hidden'}><div class="evidence-head"><h3 id="clueTitle">${observation(i)[0]}</h3><button type="button" class="evidence-close" id="closeEvidence" aria-label="Put clue away">Put away</button></div><div id="clueText">${clue(i)}</div></article>`;
@@ -210,7 +214,8 @@ function setupJournalHints() {
     let level = 0;
     const labels = ['Concept', 'Equation', 'Substitution check'];
     picker.innerHTML = notes.map(([name], index) => `<option value="${index}">${esc(name)}</option>`).join('');
-    picker.value = String(Math.max(0, state.room - 1));
+    const topicRoom = state.room === roofClimbRoom ? roofRoomIndex : state.room === launcherPassageRoom ? 3 : state.room;
+    picker.value = String(Math.max(0, topicRoom - 1));
     function resetHints() {
         level = 0;
         list.replaceChildren();

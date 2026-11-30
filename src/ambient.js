@@ -6,47 +6,60 @@ var stationAmbient = (() => {
     coast: 'assets/audio/coastal-surf.mp3',
     rain: 'assets/audio/window-rain.mp3',
     lab: 'assets/audio/lab-room-tone.mp3',
-    river: 'assets/audio/river-flow.mp3'
+    river: 'assets/audio/river-flow.mp3',
+    music: 'assets/audio/timber-and-tide.mp3'
   };
   const rooms = [
-    {track:'coast', level:.27, cutoff:10000},
+    {track:'coast', level:.24, cutoff:10000},
     {track:'rain', level:.20, cutoff:4400},
     {track:'lab', level:.19, cutoff:5500},
     {track:'coast', level:.22, cutoff:3000},
     {track:'river', level:.16, cutoff:2100},
-    {track:'coast', level:.30, cutoff:11000}
+    {track:'coast', level:.26, cutoff:11000},
+    {track:'coast', level:.18, cutoff:6500},
+    {track:'coast', level:.16, cutoff:2300}
   ];
-  const preferenceKey = 'lost-laboratory-ambient-muted';
-  const volumeKey = 'lost-laboratory-ambient-volume';
   const transition = .8;
   const button = document.getElementById('ambientToggle');
-  const buttonValue = document.getElementById('ambientButtonValue');
   const dialog = document.getElementById('ambientDialog');
-  const slider = document.getElementById('ambientVolume');
-  const reading = document.getElementById('ambientReading');
-  const mute = document.getElementById('ambientMute');
   const Context = window.AudioContext || window.webkitAudioContext;
   const buffers = new Map();
-  let profile = rooms[0], muted = false, volume = 15, context, master, current, request = 0;
+  const gains = {};
+  const channels = {ambient:10,effects:20,music:5};
+  let profile = rooms[0], context, current, request = 0;
+  let musicPending = false, musicSource, disposed = false;
 
   try {
-    muted = localStorage.getItem(preferenceKey) === 'true';
-    const saved = localStorage.getItem(volumeKey);
-    if (saved !== null && Number.isInteger(Number(saved)) && Number(saved)>=0 && Number(saved)<=100) volume = Number(saved);
+    const oldMute = localStorage.getItem('lost-laboratory-ambient-muted') === 'true';
+    const oldVolume = localStorage.getItem('lost-laboratory-ambient-volume');
+    for (const name of Object.keys(channels)) {
+      const legacy = name==='music' ? null : oldMute ? '0' : oldVolume;
+      const saved = localStorage.getItem('lost-laboratory-sound-'+name) ?? legacy;
+      if (saved!==null && /^\d{1,3}$/.test(saved) && Number(saved)<=100) channels[name] = Number(saved);
+    }
   } catch {}
-  function updateControls() {
-    buttonValue.textContent = muted || volume===0 ? 'Off' : `${volume}%`;
-    slider.value = volume;
-    reading.textContent = `${volume}%`;
-    mute.checked = muted;
-    if (master) master.gain.setTargetAtTime(muted ? 0 : volume/100, context.currentTime, .035);
+
+  button.onclick = () => dialog.showModal();
+  document.getElementById('closeAmbient').onclick = () => dialog.close();
+  for (const name of Object.keys(channels)) {
+    const slider = document.getElementById(name+'Volume');
+    const reading = document.getElementById(name+'Reading');
+    const update = () => {
+      slider.value = channels[name];
+      slider.setAttribute('aria-valuetext', channels[name]+'%');
+      reading.textContent = channels[name]+'%';
+      gains[name]?.gain.setTargetAtTime(channels[name]/100, context.currentTime, .035);
+    };
+    update();
+    slider.disabled = !Context;
+    slider.oninput = () => {
+      channels[name] = slider.valueAsNumber;
+      try { localStorage.setItem('lost-laboratory-sound-'+name, String(channels[name])); } catch {}
+      update();
+      unlock();
+    };
   }
-  updateControls();
-  if (!Context) {
-    button.disabled = true;
-    buttonValue.textContent = 'Unavailable';
-    return {setRoom() {}, cue() {}, dispose() {}};
-  }
+  if (!Context) return {setRoom() {}, cue() {}, dispose() {}};
 
   function getBuffer(track) {
     if (!buffers.has(track)) {
@@ -65,12 +78,12 @@ var stationAmbient = (() => {
     return buffers.get(track);
   }
   async function syncRoom() {
-    if (!context || muted || context.state !== 'running') return;
+    if (!context || disposed || context.state !== 'running') return;
     const expected = ++request;
     const {track, level, cutoff} = profile;
     try {
       const buffer = await getBuffer(track);
-      if (expected !== request || muted) return;
+      if (expected !== request || disposed) return;
       const now = context.currentTime;
       if (current?.track === track) {
         current.gain.gain.setTargetAtTime(level, now, transition/4);
@@ -89,7 +102,7 @@ var stationAmbient = (() => {
       filter.type = 'lowpass';
       filter.frequency.value = cutoff;
       gain.gain.value = 0;
-      source.connect(filter).connect(gain).connect(master);
+      source.connect(filter).connect(gain).connect(gains.ambient);
       gain.gain.linearRampToValueAtTime(level, now+transition);
       source.start(now);
       current = {track, source, filter, gain};
@@ -98,56 +111,65 @@ var stationAmbient = (() => {
     }
   }
 
+  async function startMusic() {
+    if (disposed || !channels.music || musicSource || musicPending || context.state!=='running') return;
+    musicPending = true;
+    try {
+      const buffer = await getBuffer('music');
+      if (disposed || !channels.music) return;
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.connect(gains.music);
+      source.start();
+      musicSource = source;
+    } catch {
+      // Continue playing room ambience and effects if music cannot be decoded.
+    } finally {
+      musicPending = false;
+    }
+  }
+  function startAudio() {
+    if (disposed) return;
+    if (!current) syncRoom();
+    startMusic();
+  }
   function unlock() {
-    if (muted) return;
+    if (disposed) return;
     try {
       if (!context) {
         context = new Context();
-        master = context.createGain();
-        master.gain.value = volume/100;
-        master.connect(context.destination);
+        for (const [name,value] of Object.entries(channels)) {
+          const gain = context.createGain();
+          gain.gain.value = value/100;
+          gain.connect(context.destination);
+          gains[name] = gain;
+        }
       }
-      if (context.state !== 'running') context.resume().then(syncRoom).catch(() => {});
-      else if (!current) syncRoom();
+      if (context.state !== 'running') context.resume().then(startAudio).catch(() => {});
+      else startAudio();
     } catch {}
   }
   document.addEventListener('pointerdown', unlock, {capture:true, signal:listeners.signal});
   document.addEventListener('keydown', unlock, {capture:true, signal:listeners.signal});
-  button.onclick = () => dialog.showModal();
-  document.getElementById('closeAmbient').onclick = () => dialog.close();
-  slider.oninput = () => {
-    volume = slider.valueAsNumber;
-    try { localStorage.setItem(volumeKey, String(volume)); } catch {}
-    updateControls();
-  };
-  mute.onchange = () => {
-    muted = mute.checked;
-    try { localStorage.setItem(preferenceKey, String(muted)); } catch {}
-    updateControls();
-    if (muted) request++;
-    else {
-      unlock();
-      syncRoom();
-    }
-  };
 
   const cues = {
     step: [[0,.11,480,.13]],
     gravel: [[0,.15,1300,.10]],
     paper: [[0,.12,2400,.075]],
-    detent: [[0,.028,1900,.12]],
+    detent: [[0,.028,1900,.09]],
     lever: [[0,.13,360,.18],[.065,.055,1250,.075],[0,.09,140,.13,'triangle',55]],
     latch: [[0,.11,630,.19],[.10,.15,520,.11,'sine']],
     launch: [[0,.24,1650,.18],[0,.09,140,.18,'sine',55]],
     hit: [[0,.45,660,.18,'sine'],[0,.45,990,.09,'sine']],
-    horn: [[0,.7,185,.19,'sawtooth'],[0,.7,277,.10,'triangle']],
+    horn: [[0,.7,185,.14,'sawtooth'],[0,.7,277,.075,'triangle']],
     splash: [[0,.35,950,.17]],
     printer: [[0,.05,1000,.10],[.085,.05,1100,.10],[.17,.05,980,.10]]
   };
   const variedCues = new Set(['step','gravel','paper','detent']);
   let noise, lastDetent = -1;
   function cue(name) {
-    if (!context || context.state!=='running' || muted || volume===0) return;
+    if (!context || context.state!=='running' || !channels.effects) return;
     const now = context.currentTime;
     if (name==='detent') {
       if (now-lastDetent<.06) return;
@@ -161,7 +183,7 @@ var stationAmbient = (() => {
       gain.gain.setValueAtTime(.0001,start);
       gain.gain.linearRampToValueAtTime(level,start+(name==='horn'?.24:Math.min(.009,duration/3)));
       gain.gain.exponentialRampToValueAtTime(.0001,end);
-      gain.connect(master);
+      gain.connect(gains.effects);
       if (tone) {
         const source=context.createOscillator();
         source.type=tone;
@@ -199,6 +221,7 @@ var stationAmbient = (() => {
   return {
     cue,
     dispose() {
+      disposed = true;
       listeners.abort();
       request++;
       if (context) context.close().catch(() => {});

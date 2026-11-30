@@ -24,7 +24,9 @@ const roomViews = [
     {scene: labScene, details: labDetails, bind: bindLabView},
     {scene: launchScene, details: launchDetails, bind: bindLauncherView},
     {scene: ferryScene, details: ferryDetails, bind: bindFerryView},
-    {scene: roofScene, details: roofDetails, bind: bindRoof}
+    {scene: roofScene, details: roofDetails, bind: bindRoof},
+    {scene: () => transitionScene(roofClimbRoom), details: () => '', bind: () => bindTransition(roofRoomIndex)},
+    {scene: () => transitionScene(launcherPassageRoom), details: () => '', bind: () => bindTransition(3)}
 ];
 
 function render() {
@@ -32,7 +34,10 @@ function render() {
     stationAmbient.setRoom(state.room, dockStep);
     const i = state.room;
     const {scene, details, bind} = roomViews[i];
-    $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i + 1).padStart(2, '0')}</div><h2>${i === 4 ? ['Rear stairs', 'Departure dock', rooms[i][1]][dockStep] : rooms[i][1]}</h2></div></div><div class="scene-frame">${scene()}</div><div class="room-content${i === 1 ? ' survey-detail-host' : ''}">${details()}<div class="next-row" id="nextRow">${i > 0 ? `<button type="button" class="secondary room-back" id="roomBack" aria-label="${i === 4 && dockStep ? (dockStep === 2 ? 'Back to departure dock' : 'Back to rear stairs') : 'Back to ' + rooms[i === roofRoomIndex ? 2 : i - 1][1]}">← Back</button>` : ''}</div>${state.done.every(Boolean) ? `<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}` : ''}</div>`;
+    const backRoom = i === roofRoomIndex ? roofClimbRoom
+        : i === 3 ? launcherPassageRoom
+        : i === roofClimbRoom || i === launcherPassageRoom ? 2 : i - 1;
+    $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i + 1).padStart(2, '0')}</div><h2>${i === 4 ? ['Rear stairs', 'Departure dock', rooms[i][1]][dockStep] : rooms[i][1]}</h2></div></div><div class="scene-frame">${scene()}</div><div class="room-content${i === 1 ? ' survey-detail-host' : ''}">${details()}<div class="next-row" id="nextRow">${i > 0 ? `<button type="button" class="secondary room-back" id="roomBack" aria-label="${i === 4 && dockStep ? (dockStep === 2 ? 'Back to departure dock' : 'Back to rear stairs') : 'Back to ' + rooms[backRoom][1]}">← Back</button>` : ''}</div>${state.done.every(Boolean) ? `<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}` : ''}</div>`;
     bindDigitReels();
     if ($('stationFinale'))
         bindFinale();
@@ -40,10 +45,10 @@ function render() {
         $('roomBack').onclick = () => {
             if (i === 4 && dockStep)
                 showDock(dockStep - 1);
-            else if (i === roofRoomIndex)
+            else if (i === roofClimbRoom)
                 go(2, labStairView);
             else
-                go(i - 1);
+                go(backRoom);
         };
     bind();
 }

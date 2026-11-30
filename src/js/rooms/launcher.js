@@ -17,6 +17,8 @@ function launchWindowMessage(result) {
         return outcome;
     return outcome + ' The drafting table on the right can help calculate the launch speed.';
 }
+const receiverLight = {x: 75.5, y: 24.7};
+const launcherMuzzle = {x: 52.5, y: 34};
 function paintLaunchWindow(result, progress) {
     const trace = $('windowTrace');
     if (!trace)
@@ -24,7 +26,9 @@ function paintLaunchWindow(result, progress) {
     const points = result.samples.slice(0, Math.floor(progress * (result.samples.length - 1)) + 1);
     const projected = points.map(sample => {
         const fraction = sample.x / s.dx;
-        return [52.5 + 23 * fraction, 34 + 8 * fraction - (17.3 / P.receiverCentre(s)) * sample.y];
+        const baseline = launcherMuzzle.y + 8 * fraction;
+        const heightScale = (launcherMuzzle.y + 8 - receiverLight.y) / P.receiverCentre(s);
+        return [launcherMuzzle.x + (receiverLight.x - launcherMuzzle.x) * fraction, baseline - heightScale * sample.y];
     });
     const [x, y] = projected.at(-1);
     trace.setAttribute('points', projected.map(point => point.join(',')).join(' '));
@@ -52,7 +56,7 @@ function launchScene() {
           <circle class="window-hit" r="1.2" stroke="#d3ffc8"/>
         </g>
       </g>
-      ${state.done[2] ? '<circle class="station-beacon" cx="75.5" cy="24.7" r=".65" fill="#d3ffc8"/>' : ''}
+      ${state.done[2] ? `<circle class="station-beacon" cx="${receiverLight.x}" cy="${receiverLight.y}" r=".65" fill="#d3ffc8"/>` : ''}
     </svg>
     ${state.done[2] ? '<button type="button" id="next" class="launch-exit" aria-label="Follow the rear passage to the ferry"><span aria-hidden="true">›</span></button>' : ''}
     <p id="windowOutcome" class="window-outcome" role="status">${state.lastLaunch?.result ? launchWindowMessage(state.lastLaunch.result) : ''}</p>` : ''}

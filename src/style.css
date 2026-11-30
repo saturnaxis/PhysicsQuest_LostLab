@@ -417,3 +417,10 @@ main { width: 100%; flex: 1; min-height: 0; margin: 0 auto; padding: .25rem; dis
     min-width: 0;
   }
 }
+
+
+.transition-scene .lab-art { background-position: center; background-size: cover; }
+.transition-scene[data-route="roof"] .lab-art { background-image: url("assets/roof-climb.webp"); }
+.transition-scene[data-route="launcher"] .lab-art { background-image: url("assets/launcher-passage.webp"); }
+.transition-door { --left: 33%; --top: 8%; --width: 34%; --height: 55%; }
+.transition-scene[data-route="launcher"] .transition-door { --top: 21%; --height: 55%; }

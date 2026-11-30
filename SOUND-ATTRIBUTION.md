@@ -12,3 +12,7 @@ All four source recordings are published under [CC0 1.0](https://creativecommons
 Each clip was high- and low-pass filtered, leveled toward −23 dBFS RMS with a peak ceiling, and edited with a two-second raised-cosine overlap between tail and head. Loops are encoded at 32 kHz. Coastal surf retains the source mono format, and the other beds are stereo. The game fades between recordings over approximately 0.8 seconds and adjusts gain and filtering between the indoor ferry station and the exposed dock.
 
 Instrument and interaction cues are synthesized in the game from noise and a sine tone. They do not use additional recordings.
+
+## Music
+
+- **Timber and Tide** — soundtrack supplied by Billy Quarles. The game edit trims trailing silence and crossfades the loop boundary.

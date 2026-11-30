@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.0.42
+
+- Add a halfway-up view on the roof staircase and a sheltered passage from the lab to the launcher. Both routes support backtracking and checkpoint restore.
+
+## 0.0.41
+
+- Default Ambient to 10%, Effects to 20%, and Music to 5%.
+
+## 0.0.40
+
+- Use a compact offline soundtrack encoding to keep the playable HTML under 5 MB.
+
+## 0.0.39
+
+- Add the looping Timber and Tide soundtrack and independent Ambient, Effects, and Music volume controls.
+
+## 0.0.38
+
+- Use consistent capitalization for Load Checkpoint in the menu and dialog.
+
+## 0.0.37
+
+- Remove typed launcher and helm presets. Set speed and heading using the dials.
+- Align the capsule path with the launcher and receiver landmarks, and fit the ferry and wake to the helm window.
+- Standardize instrument instructions and units and rebalance the coastal ambience, detent, and ferry horn at the default volume.
+
 ## 0.0.36
 
 - Mark the launcher’s unlocked route with a direction arrow and preserve focus on the controls after a missed trial.

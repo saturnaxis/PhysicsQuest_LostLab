@@ -18,14 +18,14 @@ const appFiles = Array.from(appTags.matchAll(/src="([^"]+)"/g), match => match[1
 if (appFiles.at(-1) !== 'js/main.js') throw Error('Expected the application entry point last');
 let app = appFiles.map(read).join('\n').replaceAll('__VERSION__', display);
 let css = read('style.css');
-for (const image of ['survey-office', 'station-approach', 'test-lab', 'launcher-room', 'ferry-room', 'roof-deck', 'lab-staircase']) {
+for (const image of ['survey-office', 'station-approach', 'test-lab', 'launcher-room', 'ferry-room', 'roof-deck', 'lab-staircase', 'roof-climb', 'launcher-passage']) {
   const name = `assets/${image}.webp`;
   const data = assetData(name, 'image/webp');
   app = app.replaceAll(name, data);
   css = css.replaceAll(name, data);
 }
 let ambient = read('ambient.js');
-for (const track of ['coastal-surf', 'window-rain', 'lab-room-tone', 'river-flow']) {
+for (const track of ['coastal-surf', 'window-rain', 'lab-room-tone', 'river-flow', 'timber-and-tide']) {
   const name = `assets/audio/${track}.mp3`;
   ambient = ambient.replaceAll(name, assetData(name, 'audio/mpeg'));
 }

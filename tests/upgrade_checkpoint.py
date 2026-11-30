@@ -37,7 +37,7 @@ with sync_playwright() as p:
     second.locator('#openFerryHelm').wait_for()
     second.reload()
     second.locator('#openFerryHelm').click()
-    assert second.locator('#actionPreset').input_value()=='-12.3'
+    assert second.locator('#actionWheel').get_attribute('aria-valuenow')=='-12.3'
     second.locator('#closeFerryHelm').click()
     second.locator('#satchelButton').click()
     second.locator('#journal').click()
@@ -73,7 +73,7 @@ with sync_playwright() as p:
     game.locator('#loadStatus').filter(has_text='FERRY_TEST').wait_for()
     game.locator('#confirmLoad').click()
     game.locator('#openFerryHelm').click()
-    assert game.locator('#actionPreset').input_value()=='-12.3'
+    assert game.locator('#actionWheel').get_attribute('aria-valuenow')=='-12.3'
     game.locator('#closeFerryHelm').click()
     game.locator('#menuButton').click()
     game.locator('#reset').click()

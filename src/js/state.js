@@ -1,8 +1,10 @@
 'use strict';
 const P = globalThis.LabPhysics, VERSION = '__VERSION__', KEY = 'lost-laboratory-ch04-v1';
 const roofRoomIndex = 5;
+const roofClimbRoom = 6;
+const launcherPassageRoom = 7;
 const requireLaunchPlan = new URLSearchParams(location.search).get('requirePlan') === '1';
-const rooms = [['Arrival', 'Station entrance'], ['Survey', 'Survey office'], ['Calibration', 'Test laboratory'], ['Launcher', 'Coastal platform'], ['Relay', 'Ferry control'], ['Roof', 'Roof instrument deck']];
+const rooms = [['Arrival', 'Station entrance'], ['Survey', 'Survey office'], ['Calibration', 'Test laboratory'], ['Launcher', 'Coastal platform'], ['Relay', 'Ferry control'], ['Roof', 'Roof instrument deck'], ['Stairs', 'Roof staircase'], ['Passage', 'Launcher passage']];
 const goals = ['Align survey receiver', 'Verify test-shot measurements', 'Deliver the signal capsule', 'Return the ferry safely'];
 const $ = id => document.getElementById(id);
 const newLab = () => ({ prediction: '', shot: null, speed: 5, bench: null, report: null });
@@ -57,7 +59,7 @@ function canEnter(room, investigation) {
         return true;
     if (room === 1)
         return investigation.approach === approachSteps;
-    return investigation.done[room === roofRoomIndex ? 0 : room - 2];
+    return investigation.done[room === roofRoomIndex || room === roofClimbRoom ? 0 : room === launcherPassageRoom ? 1 : room - 2];
 }
 const allowed = i => canEnter(i, state);
 state.roof ??= null;
