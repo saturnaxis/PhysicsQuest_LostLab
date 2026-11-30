@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.00
+
+- Completed Tier 1 for the Coastal Signal Station, with an offline build, isolated play modes and backward-compatible checkpoint import.
+
 ## 0.0.49
 
 - Validated every art and audio reference through the build manifest and retained the single-file offline build.

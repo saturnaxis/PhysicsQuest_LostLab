@@ -233,6 +233,24 @@ with sync_playwright() as p:
  page.locator('#closeSatchel').click()
  page.locator('#satchelButton').click()
  page.locator('#journal').click();page.get_by_role('button',name='Experiments',exact=True).click();assert 'Flight timer preset' in page.locator('#journalBody').inner_text();assert 'Speed calibration bench' in page.locator('#journalBody').inner_text();assert 'Calibration receipts' in page.locator('#journalBody').inner_text();assert not errors,errors
+ page.locator('#closeJournal').click()
+ page.locator('#closeSatchel').click()
+ page.locator('#menuButton').click()
+ page.locator('#saveCheckpointButton').click()
+ with page.expect_download() as saved:
+  page.locator('#exportCheckpoint').click()
+ completed = saved.value.path().read_bytes()
+ restored = b.new_page(offline=True, reduced_motion='reduce')
+ restored.on('pageerror',lambda e:errors.append(str(e)))
+ restored.goto((Path(__file__).resolve().parents[1]/'dist/index.html').as_uri())
+ restored.locator('#menuButton').click()
+ restored.locator('#loadButton').click()
+ restored.locator('#importCheckpoint').set_input_files({'name':'completed.json','mimeType':'application/json','buffer':completed})
+ restored.locator('#completeJournal').wait_for()
+ assert restored.locator('#openFerryHelm').is_visible()
+ assert restored.locator('.ferry-scene .station-beacon').is_visible()
+ assert not errors,errors
+ restored.close()
  print('Full browser smoke test passed: stage locks, incorrect timing and speed, receipt transfer and computer acceptance, saved state, full chapter progression, journal and mobile width.')
  # Reproduce the reported case: the 6 m rig, 1.11 s, no inspection click.
  direct=b.new_page(reduced_motion="no-preference")

@@ -63,6 +63,19 @@ function readCheckpoint(json) {
         new Set(saved.visitedRooms).size !== saved.visitedRooms.length ||
         saved.visitedRooms.some(id => !canEnter(station.rooms.findIndex(room => room.id === id), saved))))
         throw Error('This checkpoint contains invalid discovered rooms.');
+    const scalar = value => value === null || ['string', 'boolean', 'number'].includes(typeof value);
+    const lab = saved.lab;
+    if (saved.entries.some(entry => typeof entry.data === 'object' && !Object.values(entry.data).every(scalar)) ||
+        (lab.prediction != null && !scalar(lab.prediction)) ||
+        (lab.shot != null && (!object(lab.shot) || !number(lab.shot.measuredTime, 0, Infinity) ||
+            !number(lab.shot.measuredRange, 0, Infinity))) ||
+        (lab.timingInBench && !lab.shot?.accepted) ||
+        (lab.bench != null && (!object(lab.bench) || !lab.shot ||
+            !number(lab.bench.speed, 0, 20) || !number(lab.bench.predictedRange, 0, Infinity))) ||
+        (lab.speedTaken && !lab.bench?.accepted) ||
+        (saved.launchPlan != null && (!object(saved.launchPlan) ||
+            !['x', 'centre', 'drop', 'speed'].every(key => Number.isFinite(saved.launchPlan[key])))))
+        throw Error('This checkpoint contains invalid apparatus records.');
     const shot = saved.lastLaunch;
     if (shot && (!object(shot.result) || !Array.isArray(shot.result.samples) || shot.result.samples.length === 0 ||
         shot.result.samples.some(point => !object(point) || ['t', 'x', 'y', 'vx', 'vy'].some(key => !Number.isFinite(point[key])))))

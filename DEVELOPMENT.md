@@ -1,5 +1,9 @@
 # Development and deployment
 
+### v0.1.00
+
+Completed Tier 1 for the Coastal Signal Station, with an offline build, isolated play modes and backward-compatible checkpoint import.
+
 ### v0.0.49
 
 Validated every art and audio reference through the build manifest and retained the single-file offline build.
@@ -70,3 +74,13 @@ For each revision, run the browser note contrast checks after building. They che
 ## Tier 1 baseline
 
 The exact v0.0.43 source archive has SHA-256 `8179da60c232d723b7a77ccb1bf352c1a23f366e8aef7edf4f4671937a09125f`. Its 16 Node tests passed before changes. The archive's checkpoint handler generated `tests/fixtures/v0.0.43-ferry.json` through Save Checkpoint, using preloaded sample progress at the ferry helm. It captures envelope version 1 with investigation schema 3.
+
+
+The design reference was `LostLaboratory-Area-Style-Guide-v2-draft(1).md` (SHA-256 `6e1236d737c4e18d34897ee1a4a550133a66fc875bff65a3a8a8de6fe17b3550`).
+
+### Tier 1 release structure
+
+- `src/js/areas.js` defines stable chapter, room and viewpoint IDs, route gates, and the legacy coordinate mapping. `station-content.js` registers the existing Chapter 4 scenario functions, evidence and formula references.
+- Envelope 2 writes the active area and per-area progress by stable area ID. The only playable area is Chapter 4. Future chapters have no progress slots. The original campaign save key remains the default and the assignment uses its own key. Audio preferences remain shared.
+- The asset manifest includes artwork and audio referenced by the built sources. The build rejects missing registrations, unused entries and missing files.
+- The release web ZIP contains the standalone HTML and version metadata. The source ZIP includes the original Pages and automatic release workflow.
