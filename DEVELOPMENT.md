@@ -1,5 +1,9 @@
 # Development and deployment
 
+### v0.0.46
+
+Added stable area checkpoints, legacy migration, and validation before restoring progress.
+
 ### v0.0.45
 
 Added route-based room transitions and Back now restores the originating viewpoint.

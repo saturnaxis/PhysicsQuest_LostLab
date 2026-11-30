@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.0.45**. Added route-based room transitions and Back now restores the originating viewpoint.
+Current version: **0.0.46**. Added stable area checkpoints, legacy migration, and validation before restoring progress.
 
 **A scientific mystery for University Physics I**
 

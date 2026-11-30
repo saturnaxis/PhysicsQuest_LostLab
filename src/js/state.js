@@ -102,46 +102,6 @@ let labFacing = savedView(2, 1), labDevice = null;
 let launchFacing = savedView(3, 1);
 let launchFlying = false;
 let dockStep = savedView(4, 0);
-const checkpointFormat = 'lost-laboratory-checkpoint';
-function readCheckpoint(json) {
-    const backup = JSON.parse(json);
-    const saved = backup?.investigation;
-    const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-    const number = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
-    if (backup?.format !== checkpointFormat || backup.version !== 1 || saved?.schema !== 3)
-        throw Error('This file is not a supported Lost Laboratory checkpoint.');
-    if (typeof saved.seed !== 'string' || !/^[A-Z0-9_-]{1,32}$/.test(saved.seed) ||
-        !Number.isInteger(saved.room) || !rooms[saved.room] ||
-        !Number.isInteger(saved.approach) || !number(saved.approach, 0, approachSteps) ||
-        !Array.isArray(saved.done) || saved.done.length !== goals.length || saved.done.some(flag => typeof flag !== 'boolean') ||
-        saved.done.some((flag, i) => flag && i > 0 && !saved.done[i - 1]) ||
-        !legacyLocation(saved.room, saved.view, saved.approach) ||
-        !canEnter(saved.room, saved) ||
-        typeof saved.notes !== 'string' || !object(saved.clues) ||
-        !Array.isArray(saved.entries) || saved.entries.some(entry => !object(entry) || typeof entry.kind !== 'string' ||
-        typeof entry.title !== 'string' || (typeof entry.data !== 'string' && !object(entry.data)) ||
-        (entry.kind === 'Receipts' && (!object(entry.data) || Object.values(entry.data).some(value => typeof value !== 'string')))) ||
-        !object(saved.lab) || !number(saved.lab.speed, 0, 20) || !object(saved.survey) ||
-        !number(saved.survey.dx, -50, 50) || !number(saved.survey.dy, -12, 12) ||
-        !number(saved.launchSetting, 5, 40) || !number(saved.helmSetting, -60, 60))
-        throw Error('This checkpoint contains invalid investigation data.');
-    const shot = saved.lastLaunch;
-    if (shot && (!object(shot.result) || !Array.isArray(shot.result.samples) || shot.result.samples.length === 0 ||
-        shot.result.samples.some(point => !object(point) || ['t', 'x', 'y', 'vx', 'vy'].some(key => !Number.isFinite(point[key])))))
-        throw Error('The checkpoint contains invalid launch data.');
-    if (saved.lastFerry && !Number.isFinite(saved.lastFerry.drift))
-        throw Error('The checkpoint contains invalid ferry data.');
-    if (saved.roof != null) {
-        const rotor = saved.roof;
-        if (!object(rotor) || !number(rotor.period, 0.01, 9.99) || rotor.period !== P.round(rotor.period, 2))
-            throw Error('The checkpoint contains invalid roof calibration data.');
-        const measured = P.roofRotor(P.roofScenario(saved.seed), rotor.period);
-        if (rotor.success !== true || !measured.success || !number(rotor.acceleration, 0, Infinity) ||
-            Math.abs(rotor.acceleration - measured.acceleration) > 1e-9)
-            throw Error('The checkpoint contains invalid roof calibration data.');
-    }
-    return { ...saved, routeHistory: [], roof: saved.roof ?? null };
-}
 $('saveCheckpointButton').onclick = () => {
     $('saveCheckpointStatus').textContent = '';
     $('saveCheckpointDialog').showModal();
@@ -149,7 +109,7 @@ $('saveCheckpointButton').onclick = () => {
 $('closeSaveCheckpoint').onclick = () => $('saveCheckpointDialog').close();
 $('exportCheckpoint').onclick = () => {
     save();
-    const checkpoint = { format: checkpointFormat, version: 1, gameVersion: VERSION, investigation: state };
+    const checkpoint = writeCheckpoint(state, VERSION);
     download(`lost-laboratory-${state.seed}-checkpoint.json`, JSON.stringify(checkpoint, null, 2), 'application/json');
     $('saveCheckpointStatus').textContent = 'Checkpoint downloaded. Keep it for the next version.';
 };

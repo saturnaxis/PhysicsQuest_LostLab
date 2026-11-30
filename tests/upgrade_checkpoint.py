@@ -21,9 +21,11 @@ with sync_playwright() as p:
     with first.expect_download() as event:
         first.locator('#exportCheckpoint').click()
     checkpoint = event.value.path().read_bytes()
-    legacy = json.loads(checkpoint)
+    envelope = json.loads(checkpoint)
+    assert envelope['version'] == 2
+    assert envelope['areas']['coastal-signal-station']['location']['viewpoint'] == 'helm'
+    legacy = json.loads((Path(__file__).parent / 'fixtures/v0.0.43-ferry.json').read_text())
     legacy['investigation'].pop('roof')
-    checkpoint = json.dumps(legacy).encode()
     first_context.close()
 
     second = browser.new_context(offline=True).new_page()
@@ -33,7 +35,7 @@ with sync_playwright() as p:
     field = second.locator('#importCheckpoint')
     field.set_input_files({'name':'wrong.json','mimeType':'application/json','buffer':b'{}'})
     second.locator('#loadStatus').filter(has_text='not a supported').wait_for()
-    field.set_input_files({'name':'checkpoint.json','mimeType':'application/json','buffer':checkpoint})
+    field.set_input_files({'name':'legacy.json','mimeType':'application/json','buffer':json.dumps(legacy).encode()})
     second.locator('#openFerryHelm').wait_for()
     second.reload()
     second.locator('#openFerryHelm').click()
@@ -47,7 +49,7 @@ with sync_playwright() as p:
     second.locator('#closeJournal').click()
     second.locator('#closeSatchel').click()
     modified = json.loads(checkpoint)
-    modified['investigation']['notes'] = 'Replace working notes'
+    modified['areas']['coastal-signal-station']['progress']['notes'] = 'Replace working notes'
     second.locator('#menuButton').click()
     second.locator('#loadButton').click()
     field.set_input_files({'name':'another.json','mimeType':'application/json','buffer':json.dumps(modified).encode()})
