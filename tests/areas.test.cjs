@@ -25,3 +25,17 @@ test('baseline checkpoint identifies the ferry helm', () => {
         area: station.id, room: 'ferry', viewpoint: 'helm'
     });
 });
+
+test('route history restores the originating viewpoint and respects milestone locks', () => {
+    const { canEnter, forwardRoute, backLocation } = require('../src/js/areas.js');
+    const stairs = legacyLocation(2, 3, 6);
+    const climb = legacyLocation(6, 0, 6);
+    const launcher = legacyLocation(3, 2, 6);
+    const ferry = legacyLocation(4, 0, 6);
+    assert.equal(forwardRoute(stairs, climb), true);
+    assert.equal(forwardRoute(stairs, ferry), false);
+    assert.deepEqual(backLocation(climb, []), stairs);
+    assert.deepEqual(backLocation(ferry, [launcher]), launcher);
+    assert.equal(canEnter(7, { done: [true, false] }), false);
+    assert.equal(canEnter(7, { done: [true, true] }), true);
+});

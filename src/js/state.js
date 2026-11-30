@@ -8,7 +8,7 @@ const rooms = station.rooms.map(room => [room.short, room.title]);
 const goals = station.goals;
 const $ = id => document.getElementById(id);
 const newLab = () => ({ prediction: '', shot: null, speed: 5, bench: null, report: null });
-const fresh = seed => ({ schema: 3, seed, approach: 0, launchSetting: 10, helmSetting: 0, room: 0, done: [false, false, false, false], clues: {}, notes: '', entries: [], lastLaunch: null, lastFerry: null, roof: null, lab: newLab(), survey: { dx: 0, dy: 0, last: null } });
+const fresh = seed => ({ schema: 3, seed, approach: 0, launchSetting: 10, helmSetting: 0, room: 0, routeHistory: [], done: [false, false, false, false], clues: {}, notes: '', entries: [], lastLaunch: null, lastFerry: null, roof: null, lab: newLab(), survey: { dx: 0, dy: 0, last: null } });
 let storageOK = true, state;
 try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -54,17 +54,16 @@ const approachSteps = 6;
 if (!Number.isInteger(state.approach) || state.approach < 0 || state.approach > approachSteps) {
     state.approach = state.room > 0 || state.done[0] ? approachSteps : 0;
 }
-function canEnter(room, investigation) {
-    if (room === 0)
-        return true;
-    if (room === 1)
-        return investigation.approach === approachSteps;
-    return investigation.done[room === roofRoomIndex || room === roofClimbRoom ? 0 : room === launcherPassageRoom ? 1 : room - 2];
-}
 const allowed = i => canEnter(i, state);
 state.roof ??= null;
+if (!Array.isArray(state.routeHistory) || !state.routeHistory.every(entry => numericLocation(entry)))
+    state.routeHistory = [];
 if (!Number.isInteger(state.room) || !rooms[state.room] || !allowed(state.room))
     state.room = 0;
+function currentLocation() {
+    const view = state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
+    return legacyLocation(state.room, view, state.approach);
+}
 function save() {
     state.view = state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
     try {
@@ -141,7 +140,7 @@ function readCheckpoint(json) {
             Math.abs(rotor.acceleration - measured.acceleration) > 1e-9)
             throw Error('The checkpoint contains invalid roof calibration data.');
     }
-    return { ...saved, roof: saved.roof ?? null };
+    return { ...saved, routeHistory: [], roof: saved.roof ?? null };
 }
 $('saveCheckpointButton').onclick = () => {
     $('saveCheckpointStatus').textContent = '';
@@ -169,7 +168,7 @@ function restoreCheckpoint(restored) {
     const view = savedView(state.room, undefined);
     loadDialog.close();
     menu.close();
-    go(state.room, view);
+    go(state.room, view, 'restore');
 }
 $('loadButton').onclick = () => {
     checkpointRead++;

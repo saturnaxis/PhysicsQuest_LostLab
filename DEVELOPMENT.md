@@ -1,5 +1,9 @@
 # Development and deployment
 
+### v0.0.45
+
+Added route-based room transitions and Back now restores the originating viewpoint.
+
 ### v0.0.44
 
 Registered the Coastal Signal Station and its legacy locations, with a v0.0.43 checkpoint fixture.

@@ -61,6 +61,48 @@ function numericLocation(location) {
     return room === 0 ? { room, view: 0, approach: view } : { room, view };
 }
 
+// Directed forward routes. Back uses recorded arrivals and these legacy fallbacks.
+const stationRoutes = {
+    approach: { next: ['survey-office'] },
+    'survey-office': { next: ['test-lab'], back: ['approach', 'threshold'], approachComplete: true },
+    'test-lab': { next: ['roof-staircase', 'launcher-passage'], back: ['survey-office'], milestone: 0 },
+    launcher: { next: ['ferry'], back: ['launcher-passage'], milestone: 1 },
+    ferry: { next: [], back: ['launcher'], milestone: 2 },
+    'roof-deck': { next: [], back: ['roof-staircase'], milestone: 0 },
+    'roof-staircase': { next: ['roof-deck'], back: ['test-lab', 'stairs'], milestone: 0 },
+    'launcher-passage': { next: ['launcher'], back: ['test-lab'], milestone: 1 }
+};
+function canEnter(room, investigation) {
+    const route = stationRoutes[station.rooms[room]?.id];
+    if (!route)
+        return false;
+    if (route.approachComplete)
+        return investigation.approach === 6;
+    return route.milestone === undefined || investigation.done[route.milestone];
+}
+function forwardRoute(from, to) {
+    return from?.area === station.id && to?.area === station.id &&
+        stationRoutes[from.room]?.next.includes(to.room);
+}
+function backLocation(from, history) {
+    const previous = history.at(-1);
+    if (forwardRoute(previous, from))
+        return previous;
+    const back = stationRoutes[from.room]?.back;
+    if (!back)
+        return null;
+    const definition = station.rooms.find(room => room.id === back[0]);
+    return { area: station.id, room: definition.id, viewpoint: back[1] ?? definition.views[definition.defaultView] };
+}
+function validateRoutes() {
+    for (const room of station.rooms) {
+        const route = stationRoutes[room.id];
+        if (!route || route.next.some(id => !station.rooms.some(entry => entry.id === id)) ||
+            (route.back && !numericLocation(backLocation({ room: room.id }, []))))
+            throw Error('Invalid station route.');
+    }
+}
 validateAreas(areas);
+validateRoutes();
 if (typeof module === 'object')
-    module.exports = { areas, station, validateAreas, legacyLocation, numericLocation };
+    module.exports = { areas, station, validateAreas, legacyLocation, numericLocation, canEnter, forwardRoute, backLocation };

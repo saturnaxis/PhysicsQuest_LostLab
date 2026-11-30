@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.0.44**. Registered the Coastal Signal Station and its legacy locations, with a v0.0.43 checkpoint fixture.
+Current version: **0.0.45**. Added route-based room transitions and Back now restores the originating viewpoint.
 
 **A scientific mystery for University Physics I**
 
