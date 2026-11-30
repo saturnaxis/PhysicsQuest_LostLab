@@ -29,15 +29,15 @@ function roofRangeDetails() {
   </section>`;
 }
 function roofDetails() {
-    const { station, buoy, maxRange } = P.roofRangeScenario(state.seed);
-    const { radius, target } = P.roofScenario(state.seed);
+    const { station: stationCoordinates, buoy, maxRange } = station.rangeScenario(state.seed);
+    const { radius, target } = station.roofScenario(state.seed);
     return `<dialog id="roofDialog" class="survey-detail" aria-labelledby="roofTitle">
   <div class="dialog-head"><h2 id="roofTitle"></h2><button id="closeRoof" type="button" autofocus>Back to roof deck</button></div>
   <section id="roofPlate" class="survey-evidence" hidden>
     <h3>R-05 · Rotor calibration</h3>
     ${readings([['Rotor radius (exact)', fmt(radius, 2) + ' m'], ['Target centripetal acceleration', fmt(target, 2) + ' m/s²'], ['Period resolution', '0.01 s']])}
     <h3>R-06 · Offshore buoy range check</h3>
-    ${readings([['Station (x, y, z)', `(${station.join(', ')}) m`], ['Buoy (x, y, z)', `(${buoy.join(', ')}) m`], ['Optical range', `${maxRange} m`]])}
+    ${readings([['Station (x, y, z)', `(${stationCoordinates.join(', ')}) m`], ['Buoy (x, y, z)', `(${buoy.join(', ')}) m`], ['Optical range', `${maxRange} m`]])}
     <p>Axes point east, north, and up. Subtract the station coordinates from the buoy coordinates and calculate the distance √(Δx² + Δy² + Δz²). Enter the results at the sighting scope above this plate.</p>
   </section>
   <section id="roofNotebook" class="survey-evidence" hidden>
@@ -67,10 +67,10 @@ function bindRoof() {
             if (button.dataset.roof !== 'roofConsole')
                 stationAmbient.cue('paper');
             if (button.dataset.roof === 'roofPlate') {
-                const { radius, target } = P.roofScenario(state.seed);
+                const { radius, target } = station.roofScenario(state.seed);
                 record('roof-plate', 'R-05 · Rotor calibration', `Radius ${fmt(radius, 2)} m. Target ${fmt(target, 2)} m/s². Period resolution 0.01 s.`);
-                const { station, buoy, maxRange } = P.roofRangeScenario(state.seed);
-                record('roof-range', 'R-06 · Offshore buoy range check', `Station (${station.join(', ')}) m. Buoy (${buoy.join(', ')}) m. Optical link limit ${maxRange} m.`);
+                const { station: stationCoordinates, buoy, maxRange } = station.rangeScenario(state.seed);
+                record('roof-range', 'R-06 · Offshore buoy range check', `Station (${stationCoordinates.join(', ')}) m. Buoy (${buoy.join(', ')}) m. Optical link limit ${maxRange} m.`);
             }
             if (button.dataset.roof === 'roofNotebook') {
                 record('roof-log', 'Vale’s roof log', 'Rotor rim speed and centripetal acceleration.');
@@ -104,7 +104,7 @@ function bindRoof() {
     });
     $('checkRoofRange').onclick = () => {
         const distance = $('roofRangeDistance').valueAsNumber;
-        const result = P.roofRange(P.roofRangeScenario(state.seed), components, distance);
+        const result = P.roofRange(station.rangeScenario(state.seed), components, distance);
         const status = $('roofRangeStatus');
         if (!result.accepted) {
             status.textContent = 'Check the signs of the three components and round the distance to 0.1 m.';
@@ -124,7 +124,7 @@ function bindRoof() {
             result.textContent = 'Set a period from 0.01 to 9.99 seconds.';
             return;
         }
-        const measured = P.roofRotor(P.roofScenario(state.seed), period);
+        const measured = P.roofRotor(station.roofScenario(state.seed), period);
         stationAmbient.cue('lever');
         $('roofRotor').style.setProperty('--rotor-period', `${Math.max(.5, period)}s`);
         result.textContent = measured.success

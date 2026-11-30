@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.0.46**. Added stable area checkpoints, legacy migration, and validation before restoring progress.
+Current version: **0.0.47**. Scoped Chapter 4 evidence, formulas, goals, journal exports and deterministic scenarios to the station.
 
 **A scientific mystery for University Physics I**
 

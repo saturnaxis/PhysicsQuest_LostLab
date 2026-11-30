@@ -81,6 +81,7 @@ with sync_playwright() as playwright:
     page.locator('#closeEvidence').tap()
     assert page.locator('#surveyDoor').get_attribute('aria-label') == 'Enter test laboratory'
     assert scene.locator('.receiver-beacon').evaluate('(el) => getComputedStyle(el).opacity') == '1'
+    page.evaluate('async () => { if (document.fullscreenElement) await document.exitFullscreen(); }')
     page.set_viewport_size({'width': 1280, 'height': 900})
     page.set_content(html)
     assert scene.get_attribute('data-restored') == 'true'

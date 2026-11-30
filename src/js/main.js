@@ -89,7 +89,7 @@ $('confirmReset').onclick = () => {
     resetDialog.close();
     menu.close();
     state = fresh(state.seed);
-    s = P.scenario(state.seed);
+    s = station.scenario(state.seed);
     go(0, undefined, 'restore');
 };
 render();

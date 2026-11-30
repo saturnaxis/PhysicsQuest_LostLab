@@ -39,3 +39,17 @@ test('route history restores the originating viewpoint and respects milestone lo
     assert.equal(canEnter(7, { done: [true, false] }), false);
     assert.equal(canEnter(7, { done: [true, true] }), true);
 });
+
+test('Chapter 4 scenario namespace retains the original seed mapping', () => {
+    const vm = require('node:vm');
+    const fs = require('node:fs');
+    const physics = require('../src/physics.js');
+    const context = vm.createContext({ LabPhysics: physics });
+    for (const name of ['areas', 'station-content'])
+        vm.runInContext(fs.readFileSync(`${__dirname}/../src/js/${name}.js`, 'utf8'), context);
+    const registered = vm.runInContext('station', context);
+    assert.equal(registered.scenarioVersion, 1);
+    assert.deepEqual(registered.scenario('DEMO-04'), physics.scenario('DEMO-04'));
+    assert.deepEqual(registered.roofScenario('DEMO-04'), physics.roofScenario('DEMO-04'));
+    assert.equal(vm.runInContext('areas.filter(area => area.scenario).length', context), 1);
+});

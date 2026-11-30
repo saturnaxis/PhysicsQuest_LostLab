@@ -11,7 +11,7 @@ function advanceApproach() {
             if (state.entries.length && !confirm('Starting a new investigation clears the current journal and progress. Continue?'))
                 return;
             state = fresh(seed);
-            s = P.scenario(seed);
+            s = station.scenario(seed);
         }
     }
     state.approach = Math.min(approachSteps, state.approach + 1);

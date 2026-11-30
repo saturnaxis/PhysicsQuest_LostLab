@@ -18,7 +18,7 @@ catch {
     storageOK = false;
     state = fresh('DEMO-04');
 }
-let s = P.scenario(state.seed), labAnimation = 0;
+let s = station.scenario(state.seed), labAnimation = 0;
 // Earlier releases used a different laboratory model. Preserve survey progress and notes.
 if (state.schema !== 3) {
     if (state.lab?.shot || state.done.slice(1).some(Boolean)) {
@@ -124,7 +124,7 @@ function clearPendingCheckpoint() {
 }
 function restoreCheckpoint(restored) {
     state = restored;
-    s = P.scenario(state.seed);
+    s = station.scenario(state.seed);
     const view = savedView(state.room, undefined);
     loadDialog.close();
     menu.close();

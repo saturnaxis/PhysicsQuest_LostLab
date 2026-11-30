@@ -129,8 +129,8 @@ with sync_playwright() as p:
     with page.expect_download() as event:
         page.locator('#exportCheckpoint').click()
     checkpoint = json.loads(event.value.path().read_text())
-    assert checkpoint['investigation']['room'] == 5
-    assert checkpoint['investigation']['roof']['success'] is True
+    assert checkpoint['areas']['coastal-signal-station']['location']['room'] == 'roof-deck'
+    assert checkpoint['areas']['coastal-signal-station']['progress']['roof']['success'] is True
 
     restored = browser.new_page(offline=True)
     restored.route(url, lambda route: route.fulfill(content_type='text/html', body=html))
@@ -139,7 +139,7 @@ with sync_playwright() as p:
     restored.locator('#loadButton').click()
     upload = restored.locator('#importCheckpoint')
     invalid = json.loads(json.dumps(checkpoint))
-    invalid['investigation']['roof']['acceleration'] = 0
+    invalid['areas']['coastal-signal-station']['progress']['roof']['acceleration'] = 0
     upload.set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':json.dumps(invalid).encode()})
     restored.locator('#loadStatus').filter(has_text='invalid roof calibration').wait_for()
     upload.set_input_files({'name':'roof.json','mimeType':'application/json','buffer':json.dumps(checkpoint).encode()})

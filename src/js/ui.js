@@ -1,20 +1,11 @@
 'use strict';
-function roomEvidence(i) {
-    return [
-        [],
-        [{ id: 'survey-manual', kind: 'book', label: 'Survey handbook', x: 27, y: 25, text: 'Displacement is the change in position, not the position itself. In the common coordinate frame, Δx = x_receiver − x_launcher and Δy = y_receiver − y_launcher. +x points right; +y points up.' }, { id: 'survey-memo', kind: 'paper', label: 'Technician’s note', x: 76, y: 33, text: 'I parked the head at the launcher mark. The dials start at zero here. For each axis, use the receiver reading minus the launcher reading. Set that signed difference in whole meters. Pull the test lever when you’re lined up.' }],
-        [{ id: 'lab-manual', kind: 'book', label: 'Motion handbook', x: 27, y: 25, text: 'A horizontal launch has zero initial vertical velocity. With upward positive, Δy = −gt²/2. For exact drop height h, t = √(2h/g). Horizontal speed is constant: Δx = vₓt, so vₓ = Δx/t. Ignore air resistance.' }, { id: 'lab-memo', kind: 'paper', label: 'Technician’s shift note', x: 76, y: 33, text: '02:10 — The storm tripped the interlock. Vale wants a fresh timing run before we reconnect the launcher. The carriage reads the timer slip, then I set its speed from landing range divided by flight time. A matching run prints a second slip and returns the first. Both go in the station computer. The dockmaster’s tide board is still out by the ferry. — E. Okafor' }],
-        [{ id: 'launcher-manual', kind: 'book', label: 'Ballistics handbook', x: 27, y: 25, text: 'Measure x from the launcher, y upward. For fixed elevation θ, x = v cos(θ)t and y = v sin(θ)t − gt²/2. Eliminate t to find y = x tan(θ) − gx²/[2v² cos²(θ)]. Use the receiver displacement from the survey plate, not its absolute coordinates.' }, { id: 'launcher-memo', kind: 'paper', label: 'Firing notice', x: 76, y: 33, text: 'Distances and angle are exact; use g = 9.81 m/s². The speed wheel reads actual launch speed. Round to the nearest 0.1 m/s, then pull the firing lever. The receiver requires a descending arrival; its lamp confirms a hit.' }],
-        [{ id: 'relay-manual', kind: 'book', label: 'Navigation handbook', x: 27, y: 25, text: 'The velocity relative to shore is the vector sum of the boat velocity relative to water and the current. For a heading θ measured east of north, the eastward component is v_boat sin(θ) + v_current. To land directly opposite, this component must be zero; a westward heading is negative.' }, { id: 'relay-memo', kind: 'paper', label: 'Dockmaster’s note', x: 76, y: 33, text: 'The engine speed relative to water and the eastward current are exact. Use the instrument plate to calculate the heading, rounded to the nearest 0.1°. Set the helm and engage the engine. The dock lamp confirms arrival.' }]
-    ][i];
-}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (v, n = 2) => Number(v).toFixed(n);
 const fmtSig = v => Number(v).toPrecision(3);
 function updateChrome() {
     $('version').textContent = 'v' + VERSION;
     const n = state.done.filter(Boolean).length;
-    $('progressText').textContent = `${n} / 4 systems restored`;
+    $('progressText').textContent = `${n} / ${goals.length} systems restored`;
     $('progress').value = n;
     $('seedText').textContent = `Investigation: ${state.seed}${storageOK ? '' : ' · session only'}`;
 }
@@ -187,7 +178,7 @@ hotspotToggle.onchange = () => {
 };
 updateHotspotHighlight();
 function marginNotes() {
-    const { radius, target } = P.roofScenario(state.seed);
+    const { radius, target } = station.roofScenario(state.seed);
     return [
         ['Survey alignment', 'A dial moves the head from its parked position. Compare the receiver and launcher on each axis.',
             'Δx = x_receiver − x_launcher. Δy = y_receiver − y_launcher.',
@@ -266,19 +257,10 @@ $('workingInput').onkeydown = event => {
 };
 $('closeObjectives').onclick = () => $('objectivesDialog').close();
 $('closeWorking').onclick = () => $('workingDialog').close();
-const discoveredFormulas = [
-    ['survey-manual', 'Survey handbook', 'Δx = x_receiver − x_launcher; Δy = y_receiver − y_launcher'],
-    ['lab-manual', 'Motion handbook', 'Δy = −gt²/2; t = √(2h/g); Δx = vₓt; vₓ = Δx/t'],
-    ['draft-book', 'Kinematics notebook', 'x = v₀ cos(θ)t; y = v₀ sin(θ)t − gt²/2'],
-    ['draft-sticky', 'Pencilled reminder', 't = x_f/[v₀ cos(θ)]; y = x tan(θ) − gx²/[2v₀² cos²(θ)]'],
-    ['relay-manual', 'Navigation handbook', 'v_east, shore = v_boat sin(θ) + v_current'],
-    ['roof-log', 'Vale’s roof log', 'v = 2πr/T; a_c = v²/r'],
-    ['roof-range', 'Offshore buoy range check', 'Δr = Δx î + Δy ĵ + Δz k̂; |Δr| = √(Δx² + Δy² + Δz²)']
-];
 function formulaPages() {
     return [
         ['Constant', 'Standard gravity', 'g = 9.81 m/s²'],
-        ...discoveredFormulas.filter(([id]) => state.clues[id]).map(([, title, equations]) => ['Discovered equation', title, equations])
+        ...station.formulas.filter(([id]) => state.clues[id]).map(([, title, equations]) => ['Discovered equation', title, equations])
     ].map(([label, title, text]) => `<article class="journal-entry"><small>${esc(label)}</small><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`);
 }
 function openJournal(initial = 'evidence') {
@@ -293,7 +275,7 @@ function openJournal(initial = 'evidence') {
         sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
     });
     sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(state.notes || 'No notes entered.')}</p></article>`);
-    $('journalBody').innerHTML = `<div class="notebook-title"><span>Coastal signal station · Field book 04</span><h3>Investigation ${esc(state.seed)}</h3><p>${state.done.filter(Boolean).length}/4 systems restored</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
+    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(station.title)} · Field book ${String(station.chapter).padStart(2, '0')}</span><h3>Investigation ${esc(state.seed)}</h3><p>${state.done.filter(Boolean).length}/${goals.length} systems restored</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
     function select(key) {
         for (const button of $('journalTabs').querySelectorAll('button')) {
             const active = button.dataset.page === key;
@@ -317,12 +299,12 @@ function download(name, text, type) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $('exportMd').onclick = () => {
-    const lines = [`# Chapter 4 investigation — ${state.seed}`, `Version: ${VERSION}`, `Completed: ${state.done.filter(Boolean).length}/4`, '', '## Field record', ...state.entries.flatMap(e => [`### ${e.kind}: ${e.title}`, formatData(e.data), '']), '## Working notes', state.notes, '', '## Assignment write-up', '### Problem', 'State the objective of each task.', '### Model', 'Describe coordinate systems, assumptions and relevant laws.', '### Math', 'Show symbolic reasoning followed by numerical calculations with units.', '### Conclusion', 'Explain the outcome and physical reasonableness.', '### Verification', 'Use Python to independently calculate the trajectory and compare against the exported CSV.', ''];
-    download(`ch04-${state.seed}-journal.md`, lines.join('\n'), 'text/markdown');
+    const lines = [`# Chapter ${station.chapter} investigation — ${state.seed}`, `Version: ${VERSION}`, `Completed: ${state.done.filter(Boolean).length}/${goals.length}`, '', '## Field record', ...state.entries.flatMap(e => [`### ${e.kind}: ${e.title}`, formatData(e.data), '']), '## Working notes', state.notes, '', '## Assignment write-up', '### Problem', 'State the objective of each task.', '### Model', 'Describe coordinate systems, assumptions and relevant laws.', '### Math', 'Show symbolic reasoning followed by numerical calculations with units.', '### Conclusion', 'Explain the outcome and physical reasonableness.', '### Verification', 'Use Python to independently calculate the trajectory and compare against the exported CSV.', ''];
+    download(`${station.exportPrefix}-${state.seed}-journal.md`, lines.join('\n'), 'text/markdown');
 };
 $('exportCsv').onclick = () => {
     if (!state.lastLaunch)
         return;
     const r = state.lastLaunch.result;
-    download(`ch04-${state.seed}-launch.csv`, ['t_s,x_m,y_m,vx_m_s,vy_m_s', ...r.samples.map(p => [p.t, p.x, p.y, p.vx, p.vy].map(v => v.toFixed(8)).join(','))].join('\n') + '\n', 'text/csv');
+    download(`${station.exportPrefix}-${state.seed}-launch.csv`, ['t_s,x_m,y_m,vx_m_s,vy_m_s', ...r.samples.map(p => [p.t, p.x, p.y, p.vx, p.vy].map(v => v.toFixed(8)).join(','))].join('\n') + '\n', 'text/csv');
 };
