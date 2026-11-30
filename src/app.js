@@ -832,6 +832,9 @@ function journalData(d){if(typeof d==='string')return `<p>${esc(d)}</p>`;return 
 const satchel = $('satchelDialog');
 $('satchelButton').onclick = () => satchel.showModal();
 $('closeSatchel').onclick = () => satchel.close();
+const menu = $('menuDialog');
+$('menuButton').onclick = () => menu.showModal();
+$('closeMenu').onclick = () => menu.close();
 const hotspotPreference = 'lost-laboratory-show-hotspots';
 const hotspotToggle = $('highlightHotspots');
 try { hotspotToggle.checked = localStorage.getItem(hotspotPreference)==='true'; } catch {}
@@ -999,6 +1002,11 @@ $('exportCheckpoint').onclick = () => {
   download(`lost-laboratory-${state.seed}-checkpoint.json`,JSON.stringify(checkpoint,null,2),'application/json');
   $('upgradeStatus').textContent = 'Checkpoint downloaded. Keep it for the next version.';
 };
+$('loadButton').onclick = () => {
+  $('loadStatus').textContent = '';
+  $('loadDialog').showModal();
+};
+$('closeLoad').onclick = () => $('loadDialog').close();
 $('importCheckpoint').onchange = async event => {
   const input = event.currentTarget;
   const file = input.files[0];
@@ -1008,18 +1016,18 @@ $('importCheckpoint').onchange = async event => {
     const restored = readCheckpoint(await file.text());
     if (state.entries.length || state.notes || state.approach>0) {
       if (!confirm(`Replace the current investigation with the checkpoint for ${restored.seed}?`)) {
-        $('upgradeStatus').textContent = 'Restore cancelled. Current progress kept.';
+        $('loadStatus').textContent = 'Restore cancelled. Current progress kept.';
         return;
       }
     }
     state = restored;
     s = P.scenario(state.seed);
     const view = savedView(state.room,undefined);
-    $('upgradeDialog').close();
-    satchel.close();
+    $('loadDialog').close();
+    menu.close();
     go(state.room,view);
   } catch (error) {
-    $('upgradeStatus').textContent = error instanceof SyntaxError ? 'This file is not valid JSON.' : error.message;
+    $('loadStatus').textContent = error instanceof SyntaxError ? 'This file is not valid JSON.' : error.message;
   } finally {
     input.value = '';
     input.disabled = false;
@@ -1028,5 +1036,5 @@ $('importCheckpoint').onchange = async event => {
 
 $('exportMd').onclick=()=>{const lines=[`# Chapter 4 investigation — ${state.seed}`,`Version: ${VERSION}`,`Completed: ${state.done.filter(Boolean).length}/4`,'','## Field record',...state.entries.flatMap(e=>[`### ${e.kind}: ${e.title}`,formatData(e.data),'']),'## Working notes',state.notes,'','## Assignment write-up','### Problem','State the objective of each task.','### Model','Describe coordinate systems, assumptions and relevant laws.','### Math','Show symbolic reasoning followed by numerical calculations with units.','### Conclusion','Explain the outcome and physical reasonableness.','### Verification','Use Python to independently calculate the trajectory and compare against the exported CSV.',''];download(`ch04-${state.seed}-journal.md`,lines.join('\n'),'text/markdown');};
 $('exportCsv').onclick=()=>{if(!state.lastLaunch)return;const r=state.lastLaunch.result;download(`ch04-${state.seed}-launch.csv`,['t_s,x_m,y_m,vx_m_s,vy_m_s',...r.samples.map(p=>[p.t,p.x,p.y,p.vx,p.vy].map(v=>v.toFixed(8)).join(','))].join('\n')+'\n','text/csv');};
-save();$('journal').onclick=openJournal;$('closeJournal').onclick=()=>$('journalDialog').close();$('reset').onclick=()=>{if(confirm('Reset this investigation and clear all observations and notes?')){satchel.close();state=fresh(state.seed);s=P.scenario(state.seed);save();go(0);}};render();
+save();$('journal').onclick=openJournal;$('closeJournal').onclick=()=>$('journalDialog').close();$('reset').onclick=()=>{if(confirm('Reset this investigation and clear all observations and notes?')){menu.close();state=fresh(state.seed);s=P.scenario(state.seed);save();go(0);}};render();
 })();

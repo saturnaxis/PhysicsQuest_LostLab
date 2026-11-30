@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.28
+
+- Group the Research Journal, Working Notes, and Field Objectives in the Field Satchel.
+- Put Upgrade, Load checkpoint, Sound, and Reset investigation in a separate Menu.
+
 ## 0.0.27
 
 - Add the Field Satchel menu for objectives, hotspot highlighting, checkpoints, reset, and course notes.

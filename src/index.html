@@ -5,13 +5,8 @@
 <header>
   <h1>Physics Quest <span>The Lost Laboratory</span></h1>
   <div class="header-actions">
-    <button type="button" id="journal">Research journal</button>
-    <button type="button" id="workingButton" class="secondary">Working notes</button>
-    <button type="button" id="ambientToggle" class="secondary" aria-label="Ambient sound settings" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
-      <span id="ambientButtonValue">15%</span>
-    </button>
     <button type="button" id="satchelButton" class="secondary" aria-haspopup="dialog" aria-controls="satchelDialog">Field Satchel</button>
+    <button type="button" id="menuButton" class="secondary" aria-haspopup="dialog" aria-controls="menuDialog">Menu</button>
   </div>
 </header>
 <main>
@@ -23,24 +18,45 @@
     <button type="button" id="closeSatchel" autofocus>Close</button>
   </div>
   <div class="satchel-actions">
+    <button type="button" id="journal">Research journal</button>
+    <button type="button" id="workingButton" class="secondary">Working notes</button>
     <button type="button" id="objectivesButton" class="secondary" aria-haspopup="dialog">Field objectives</button>
     <label class="hotspot-option"><input type="checkbox" id="highlightHotspots"> Highlight interactive objects</label>
-    <button type="button" id="upgradeButton" class="secondary" aria-haspopup="dialog">Upgrade / Checkpoint</button>
-    <button type="button" id="reset" class="secondary">Reset investigation</button>
   </div>
   <footer>
     <a href="https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html" target="_blank" rel="noopener">Chapter 4 course notes ↗</a>
-    <span class="version" id="version"></span>
   </footer>
+</dialog>
+<dialog id="menuDialog" class="survey-detail" aria-labelledby="menuTitle">
+  <div class="dialog-head">
+    <h2 id="menuTitle">Menu</h2>
+    <button type="button" id="closeMenu" autofocus>Close</button>
+  </div>
+  <div class="satchel-actions">
+    <button type="button" id="upgradeButton" class="secondary" aria-haspopup="dialog">Upgrade</button>
+    <button type="button" id="loadButton" class="secondary" aria-haspopup="dialog">Load checkpoint</button>
+    <button type="button" id="ambientToggle" class="secondary" aria-label="Ambient sound settings" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+      Sound <span id="ambientButtonValue">15%</span>
+    </button>
+    <button type="button" id="reset" class="secondary">Reset investigation</button>
+  </div>
+  <footer><span class="version" id="version"></span></footer>
 </dialog>
 <dialog id="upgradeDialog" class="survey-detail" aria-labelledby="upgradeTitle">
   <div class="dialog-head"><h2 id="upgradeTitle">Upgrade investigation</h2><button type="button" id="closeUpgrade" autofocus>Close</button></div>
   <div class="upgrade-settings">
-    <p>Download a checkpoint before switching versions. In the newer version, choose Upgrade / Checkpoint in the Field Satchel and select that file to resume.</p>
+    <p>Download a checkpoint before switching versions. In the newer version, choose Load checkpoint in the Menu and select that file to resume.</p>
     <button type="button" id="exportCheckpoint">Download checkpoint</button>
-    <label for="importCheckpoint">Restore checkpoint</label>
-    <input type="file" id="importCheckpoint" accept=".json,application/json">
     <p id="upgradeStatus" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+<dialog id="loadDialog" class="survey-detail" aria-labelledby="loadTitle">
+  <div class="dialog-head"><h2 id="loadTitle">Load checkpoint</h2><button type="button" id="closeLoad" autofocus>Close</button></div>
+  <div class="upgrade-settings">
+    <label for="importCheckpoint">Choose a checkpoint file</label>
+    <input type="file" id="importCheckpoint" accept=".json,application/json">
+    <p id="loadStatus" role="status" aria-live="polite"></p>
   </div>
 </dialog>
 <dialog id="ambientDialog" class="survey-detail" aria-labelledby="ambientTitle">
@@ -53,7 +69,7 @@
 </dialog>
 <dialog id="objectivesDialog" class="survey-detail" aria-labelledby="objectivesTitle"><div class="dialog-head"><h2 id="objectivesTitle">Field objectives</h2><button id="closeObjectives" autofocus>Close</button></div><section class="mission"><div><div class="eyebrow">CHAPTER 4 · MOTION IN 2D AND 3D</div><h2>Restore the coastal signal station</h2><p>Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.</p></div><div class="progress"><strong id="progressText"></strong><progress id="progress" max="4" value="0"></progress><small id="seedText"></small></div></section><ol id="objectiveList"></ol><p id="roofObjective"></p><footer>Prototype · No timer, no lives, no grade transmission.</footer></dialog>
 <dialog id="workingDialog" class="survey-detail" aria-labelledby="workingTitle"><div class="dialog-head"><h2 id="workingTitle">Working notes</h2><button id="closeWorking">Close</button></div><div class="survey-evidence"><p>Start with the puzzle you’re solving. Record a reading, calculation, or setting you tried, and what to remember next time. Press Enter to save the note and start another.</p><label for="workingInput">New note</label><input id="workingInput" type="text" autofocus><p id="workingStatus" role="status"></p><div id="workingList"></div></div></dialog>
-<dialog id="journalDialog"><div class="dialog-head"><h2>Research journal</h2><button id="closeJournal" aria-label="Close journal">Close</button></div><details id="marginNotes">
+<dialog id="journalDialog" aria-labelledby="journalTitle"><div class="dialog-head"><h2 id="journalTitle">Research journal</h2><button id="closeJournal" aria-label="Close journal">Close</button></div><details id="marginNotes">
   <summary>Vale’s margin notes</summary>
   <label for="hintTopic">Investigation</label>
   <select id="hintTopic"></select>

@@ -24,6 +24,7 @@ with sync_playwright() as p:
     assert 'Optional: Calibrate' in page.locator('#roofObjective').inner_text()
     page.locator('#closeObjectives').click()
     page.locator('#closeSatchel').click()
+    page.locator('#satchelButton').click()
     page.locator('#journal').click()
     assert page.locator('#hintTopic').input_value() == '4'
     assert page.locator('#hintTopic option:checked').text_content() == 'Roof rotor calibration'
@@ -32,6 +33,7 @@ with sync_playwright() as p:
         page.locator('#revealHint').click()
     assert '0.01 s' in page.locator('#hintList').inner_text()
     page.locator('#closeJournal').click()
+    page.locator('#closeSatchel').click()
     page.get_by_role('button',name='Specification plate').press('Enter')
     check_note(page.locator('#roofPlate'))
     plate = page.locator('#roofPlate strong').all_inner_texts()
@@ -61,6 +63,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Rotor controls').click()
     assert 'Result recorded' in page.locator('#roofResult').inner_text()
     page.locator('#closeRoof').click()
+    page.locator('#satchelButton').click()
     page.locator('#journal').click()
     assert page.get_by_role('heading',name='R-05 · Rotor calibration').is_visible()
     page.get_by_role('button',name='Experiments',exact=True).click()
@@ -68,7 +71,8 @@ with sync_playwright() as p:
     assert page.locator('#journal-evidence').is_hidden()
     assert '1/4 systems restored' in page.locator('#journalBody').inner_text()
     page.locator('#closeJournal').click()
-    page.locator('#satchelButton').click()
+    page.locator('#closeSatchel').click()
+    page.locator('#menuButton').click()
     page.locator('#upgradeButton').click()
     with page.expect_download() as event:
         page.locator('#exportCheckpoint').click()
@@ -78,13 +82,13 @@ with sync_playwright() as p:
 
     restored = browser.new_page(offline=True)
     restored.goto(page.url)
-    restored.locator('#satchelButton').click()
-    restored.locator('#upgradeButton').click()
+    restored.locator('#menuButton').click()
+    restored.locator('#loadButton').click()
     upload = restored.locator('#importCheckpoint')
     invalid = json.loads(json.dumps(checkpoint))
     invalid['investigation']['roof']['acceleration'] = 0
     upload.set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':json.dumps(invalid).encode()})
-    restored.locator('#upgradeStatus').filter(has_text='invalid roof calibration').wait_for()
+    restored.locator('#loadStatus').filter(has_text='invalid roof calibration').wait_for()
     upload.set_input_files({'name':'roof.json','mimeType':'application/json','buffer':json.dumps(checkpoint).encode()})
     restored.locator('#roofCalibrated').wait_for()
     restored.locator('#satchelButton').click()

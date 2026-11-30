@@ -29,9 +29,11 @@ with sync_playwright() as playwright:
             page.locator('#inspect').tap()
             page.locator('#closeNotice').tap()
         page.locator('#begin').tap()
+    page.locator('#satchelButton').click()
     page.locator('#journal').click()
     assert page.locator('#journalBody').get_by_role('heading', name='Station notice').count() == 1
     page.locator('#closeJournal').click()
+    page.locator('#closeSatchel').click()
     scene = page.locator('.survey-scene')
     assert all(not text.strip() for text in scene.locator('.discovery-target').all_text_contents())
     scene.locator('img').evaluate('(image) => image.decode()')

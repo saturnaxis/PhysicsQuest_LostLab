@@ -34,6 +34,7 @@ with sync_playwright() as playwright:
         page.evaluate('(room) => stationAmbient.setRoom(room, 0)', room)
         page.wait_for_function('([count,duration]) => loopLengths.length===count && Math.abs(loopLengths.at(-1)-duration)<0.1', arg=[count,duration])
     assert len(page.evaluate('loopLengths'))==7
+    page.locator('#menuButton').click()
     page.locator('#ambientToggle').click()
     assert page.locator('#ambientDialog').is_visible()
     slider=page.get_by_role('slider',name='Volume')
@@ -44,7 +45,9 @@ with sync_playwright() as playwright:
     page.locator('#ambientMute').check()
     assert page.locator('#ambientButtonValue').inner_text()=='Off'
     page.locator('#closeAmbient').click()
+    page.locator('#closeMenu').click()
     page.reload()
+    page.locator('#menuButton').click()
     page.locator('#ambientToggle').click()
     assert page.evaluate('loopLengths.length')==0
     assert page.evaluate('foleyStarts')==0
@@ -55,6 +58,7 @@ with sync_playwright() as playwright:
     assert page.locator('#ambientReading').inner_text()=='0%'
     page.locator('#ambientVolume').press('ArrowRight')
     page.locator('#closeAmbient').click()
+    page.locator('#closeMenu').click()
     page.wait_for_function('loopLengths.some(length => Math.abs(length-24)<0.1)')
     assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
     assert not errors, errors

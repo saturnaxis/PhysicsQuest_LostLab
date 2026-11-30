@@ -53,6 +53,7 @@ with sync_playwright() as p:
     assert page.locator('body').evaluate("(el) => el.classList.contains('show-hotspots')")
     page.set_content(html)
     assert page.locator('body').evaluate("(el) => el.classList.contains('show-hotspots')")
+    page.locator('#satchelButton').click()
     page.locator('#journal').click()
     margin = page.locator('#marginNotes')
     assert not margin.evaluate('(el) => el.open')

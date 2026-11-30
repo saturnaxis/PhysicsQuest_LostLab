@@ -9,14 +9,24 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':1280,'height':1000},accept_downloads=True,reduced_motion="no-preference");errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.evaluate("Object.defineProperty(window,'localStorage',{value:{data:{},getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=v}}})")
  page.set_content(html)
- assert page.locator('header button').count() == 4
+ assert page.locator('header button').count() == 2
  satchel = page.locator('#satchelButton')
  satchel.press('Enter')
  assert page.get_by_role('dialog', name='Field Satchel').is_visible()
- assert page.locator('#version').inner_text().startswith('v')
+ assert page.locator('#satchelDialog .satchel-actions button').all_inner_texts() == ['Research journal', 'Working notes', 'Field objectives']
  check_note(page.locator('#satchelDialog'))
  page.keyboard.press('Escape')
  assert satchel.evaluate('(el) => el === document.activeElement')
+ menu = page.locator('#menuButton')
+ menu.press('Enter')
+ assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Upgrade', 'Load checkpoint', 'Sound 15%', 'Reset investigation']
+ assert page.locator('#version').inner_text().startswith('v')
+ check_note(page.locator('#menuDialog'))
+ page.once('dialog',lambda dialog: dialog.dismiss())
+ page.locator('#reset').click()
+ assert page.get_by_role('dialog', name='Menu', exact=True).is_visible()
+ page.keyboard.press('Escape')
+ assert menu.evaluate('(el) => el === document.activeElement')
  for _ in range(6):page.locator('#begin').click()
  assert page.locator('.scene-frame').evaluate('(el) => el.clientHeight / innerHeight') >= .85
  page.locator('#inspect').click();page.locator('#closeEvidence').click();page.locator('#openSurvey').click();s=page.evaluate("LabPhysics.scenario('DEMO-04')");page.locator('#wheel-dx').focus()
@@ -60,11 +70,13 @@ with sync_playwright() as p:
  page.get_by_text('SPEED VERIFIED',exact=True).wait_for()
  page.locator('#takeSpeed').click()
  page.locator('#closeLab').click()
+ page.locator('#satchelButton').click()
  page.locator('#journal').click()
  page.get_by_role('button',name='Experiments',exact=True).click()
  joint=page.locator('.journal-entry').filter(has=page.get_by_role('heading',name='Calibration receipts',exact=True))
  assert joint.count()==1 and joint.locator('.lab-receipt').count()==2
  page.locator('#closeJournal').click()
+ page.locator('#closeSatchel').click()
  page.get_by_role('button',name='Turn left').click()
  page.get_by_role('button',name='Inspect Station computer').click()
  page.locator('#computerTiming').click()
@@ -180,6 +192,7 @@ with sync_playwright() as p:
  assert page.locator('#objectiveList li').count()==4
  page.locator('#closeObjectives').click()
  page.locator('#closeSatchel').click()
+ page.locator('#satchelButton').click()
  page.locator('#workingButton').click()
  check_note(page.locator('#workingDialog .survey-evidence'))
  for note in ('Ferry: aim into the current.', 'Next time: save the heading.'):
@@ -187,11 +200,15 @@ with sync_playwright() as p:
   page.locator('#workingInput').press('Enter')
   assert page.locator('#workingInput').input_value()==''
  page.locator('#closeWorking').click()
+ page.locator('#closeSatchel').click()
  page.set_content(html)
+ page.locator('#satchelButton').click()
  page.locator('#workingButton').click()
  assert 'aim into the current' in page.locator('#workingList').inner_text()
  assert 'save the heading' in page.locator('#workingList').inner_text()
  page.locator('#closeWorking').click()
+ page.locator('#closeSatchel').click()
+ page.locator('#satchelButton').click()
  page.locator('#journal').click();page.get_by_role('button',name='Experiments',exact=True).click();assert 'Flight timer preset' in page.locator('#journalBody').inner_text();assert 'Speed calibration bench' in page.locator('#journalBody').inner_text();assert 'Calibration receipts' in page.locator('#journalBody').inner_text();assert not errors,errors
  print('Full browser smoke test passed: stage locks, incorrect timing and speed, receipt transfer and computer acceptance, saved state, full chapter progression, journal and mobile width.')
  # Reproduce the reported case: the 6 m rig, 1.11 s, no inspection click.
