@@ -15,11 +15,6 @@ with sync_playwright() as playwright:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(url)
 
-    def enter(target):
-        page.locator('#menuButton').click()
-        page.locator('#regionButton').click()
-        page.locator(target).click()
-
     def target(name):
         return page.locator(f'#room [data-house-target="{name}"]').first
 
@@ -32,7 +27,8 @@ with sync_playwright() as playwright:
         close_detail()
         return data
 
-    enter('#houseCampaign')
+    page.locator('#selectChapter').click()
+    page.locator('[data-direct="1"]').click()
     page.locator('#houseSeed').fill('MEASURE-TEST')
     target('clock-hall').focus()
     target('clock-hall').press('Enter')
@@ -89,6 +85,8 @@ with sync_playwright() as playwright:
     expect(page.locator('#houseTimeResult')).to_contain_text('out of cadence')
     close_detail()
     page.reload()
+    page.locator('#selectChapter').click()
+    page.locator('[data-direct="1"]').click()
     assert page.get_by_role('heading', name='Timing Workshop', exact=True).is_visible()
     target('time').click()
     expect(page.locator('#houseDivider')).to_have_value(str(divider + 1))
@@ -124,8 +122,6 @@ with sync_playwright() as playwright:
     with page.expect_download() as markdown:
         page.locator('#exportMd').click()
     assert 'Compare diameters in the same units.' in markdown.value.path().read_text()
-    page.locator('#journalArea').select_option('coastal-signal-station')
-    expect(page.locator('.notebook-title')).to_contain_text('Coastal Signal Station')
     page.locator('#closeJournal').click()
     page.locator('#closeSatchel').click()
 
@@ -136,11 +132,12 @@ with sync_playwright() as playwright:
     page.locator('#closeSaveCheckpoint').click()
     page.locator('#closeMenu').click()
     target('exit').click()
-    page.locator('#openCampaign').click()
-    expect(page.locator('#begin')).to_be_visible()
-
-    enter('#houseAssignment')
-    assert page.locator('#houseSeed').input_value() == 'DEMO-01'
+    page.locator('[data-direct="1"]').click()
+    expect(page.locator('#houseScene')).to_have_attribute('data-room', 'certification-office')
+    page.locator('#menuButton').click()
+    page.locator('#reset').click()
+    page.locator('#confirmReset').click()
+    assert page.locator('#houseSeed').input_value() == 'MEASURE-TEST'
     page.locator('#menuButton').click()
     page.locator('#loadButton').click()
     page.locator('#importCheckpoint').set_input_files({
@@ -156,7 +153,7 @@ with sync_playwright() as playwright:
     phone = browser.new_page(offline=True, has_touch=True, is_mobile=True,
                              reduced_motion='reduce', viewport={'width': 390, 'height': 844})
     phone.goto(url)
-    for selector in ['#menuButton', '#regionButton', '#houseAssignment', '.house-scene [data-house-target="clock-hall"]',
+    for selector in ['#selectChapter', '[data-direct="1"]', '.house-scene [data-house-target="clock-hall"]',
                      '.house-scene [data-house-target="fitting-workshop"]', '.house-scene [data-house-target="ih-caliper"]']:
         phone.locator(selector).tap()
     expect(phone.locator('#houseDetail')).to_be_visible()

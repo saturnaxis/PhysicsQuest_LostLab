@@ -1,3 +1,4 @@
+from play_controls import open_station
 """Check first-tap fullscreen and the fallback when permission is denied."""
 import os
 from pathlib import Path
@@ -18,6 +19,7 @@ with sync_playwright() as playwright:
             }};
         """)
         page.goto(url)
+        open_station(page)
         for step in (1, 2):
             page.locator('#begin').click()
             assert page.locator('.approach-scene').get_attribute('data-step') == str(step)

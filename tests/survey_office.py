@@ -1,3 +1,4 @@
+from play_controls import open_station
 """Exercise the Survey Office using displayed evidence and physical controls."""
 from os import environ
 from pathlib import Path
@@ -15,6 +16,7 @@ with sync_playwright() as playwright:
         setItem(key, value) { this.data[key] = value; }
     }})""")
     page.set_content(html)
+    open_station(page)
     assert page.locator('#map').count()==0
     for step in range(6):
         assert page.locator('.approach-scene').get_attribute('data-step') == str(step)
@@ -25,6 +27,7 @@ with sync_playwright() as playwright:
                 assert page.get_by_role('dialog', name='Station notice').is_visible()
                 page.locator('#closeNotice').tap()
             page.set_content(html)
+            open_station(page)
             assert page.locator('.approach-scene').get_attribute('data-step') == '3'
             page.locator('#inspect').tap()
             page.locator('#closeNotice').tap()
@@ -84,6 +87,7 @@ with sync_playwright() as playwright:
     page.evaluate('async () => { if (document.fullscreenElement) await document.exitFullscreen(); }')
     page.set_viewport_size({'width': 1280, 'height': 900})
     page.set_content(html)
+    open_station(page)
     assert scene.get_attribute('data-restored') == 'true'
     assert scene.locator('.door-interlock').evaluate('(el) => getComputedStyle(el).opacity') == '1'
     page.locator('#surveyDoor').click()

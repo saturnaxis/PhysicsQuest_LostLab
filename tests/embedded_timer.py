@@ -13,6 +13,7 @@ with sync_playwright() as p:
     page.set_content('<iframe sandbox="allow-scripts" style="width:100%;height:900px"></iframe>')
     page.locator('iframe').evaluate('(el,html)=>el.srcdoc=html',html.replace('<head>','<head>'+setup,1))
     f=page.frame_locator('iframe')
+    f.locator('#resumeCampaign').click()
     f.get_by_role('button',name='Turn left').click()
     f.get_by_role('button',name='Inspect Flight timer').click()
     f.locator('#labRelease').click()

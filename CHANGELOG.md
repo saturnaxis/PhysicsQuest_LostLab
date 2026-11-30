@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.07
+
+- Added the title screen, direct chapter selection, and a playable Arrival Hall with lore, a reserve-power puzzle, and a rear threshold.
+- Added Arrival Hall autosaves and portable checkpoints. Updated the campaign development plan.
+
 ## 0.1.06
 
 - Added six illustrated scenes, aligned hotspots, a quiet regional score, chapter filtering and journal exports. Verified offline navigation, retries and touch controls.

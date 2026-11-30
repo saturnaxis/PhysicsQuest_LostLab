@@ -1,3 +1,4 @@
+from play_controls import open_station
 from note_contrast import check_note
 """Verify all room clues can be read and are recorded once; inspect notebook layout."""
 from os import environ
@@ -11,12 +12,15 @@ with sync_playwright() as p:
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.evaluate("Object.defineProperty(window,'localStorage',{value:{data:{},getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=v}}})")
     page.set_content(html)
+    open_station(page)
     # Unlock rooms for isolated presentation tests; actual progression is tested separately.
-    page.evaluate("let v=JSON.parse(localStorage.getItem('lost-laboratory-ch04-v1')); v.done=[true,true,true,true]; v.room=1; v.approach=6; localStorage.setItem('lost-laboratory-ch04-v1',JSON.stringify(v))")
+    page.evaluate("let v=JSON.parse(localStorage.getItem('lost-laboratory:assignment:coastal-signal-station:v1')); v.done=[true,true,true,true]; v.room=1; v.approach=6; localStorage.setItem('lost-laboratory:assignment:coastal-signal-station:v1',JSON.stringify(v))")
     page.set_content(html)
+    open_station(page)
     for i in range(1,5):
-        page.evaluate('''room => {const key='lost-laboratory-ch04-v1'; const saved=JSON.parse(localStorage.getItem(key)); saved.room=room; delete saved.view; localStorage.setItem(key,JSON.stringify(saved));}''',i)
+        page.evaluate('''room => {const key='lost-laboratory:assignment:coastal-signal-station:v1'; const saved=JSON.parse(localStorage.getItem(key)); saved.room=room; delete saved.view; localStorage.setItem(key,JSON.stringify(saved));}''',i)
         page.set_content(html)
+        open_station(page)
         if i == 4:
             page.locator('#openDock').click()
         if i == 3:
@@ -52,6 +56,7 @@ with sync_playwright() as p:
     page.locator('#closeSatchel').click()
     assert page.locator('body').evaluate("(el) => el.classList.contains('show-hotspots')")
     page.set_content(html)
+    open_station(page)
     assert page.locator('body').evaluate("(el) => el.classList.contains('show-hotspots')")
     page.locator('#satchelButton').click()
     page.locator('#journal').click()

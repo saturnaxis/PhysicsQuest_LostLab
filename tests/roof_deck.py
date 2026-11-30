@@ -3,7 +3,7 @@ from os import environ
 from pathlib import Path
 from math import pi, sqrt
 from playwright.sync_api import sync_playwright
-from play_controls import set_digits
+from play_controls import open_station, set_digits
 from note_contrast import check_note
 
 with sync_playwright() as p:
@@ -19,6 +19,7 @@ with sync_playwright() as p:
     html = (Path(__file__).resolve().parents[1]/'dist/index.html').read_text()
     page.route(url, lambda route: route.fulfill(content_type='text/html', body=html))
     page.goto(url)
+    open_station(page)
     page.get_by_role('button',name='Turn right').click()
     page.locator('#openRoof').click()
     page.locator('#continueRoute').click()
@@ -65,15 +66,18 @@ with sync_playwright() as p:
     page.locator('#closeRoof').click()
     assert page.locator('#roofCalibrated').is_visible()
     page.reload()
+    open_station(page)
     page.locator('#roofCalibrated').wait_for()
     assert page.locator('#roofCalibrated').is_visible()
     page.get_by_role('button',name='Back to Roof staircase').click()
     page.locator('#continueRoute').wait_for()
     page.reload()
+    open_station(page)
     page.locator('#continueRoute').wait_for()
     page.get_by_role('button',name='Back to Test laboratory').click()
     page.locator('#openRoof').wait_for()
     page.reload()
+    open_station(page)
     page.locator('#openRoof').wait_for()
     page.get_by_role('button',name='Turn right').click()
     assert page.get_by_role('button',name='Inspect Speed calibration bench').is_visible()
@@ -135,8 +139,7 @@ with sync_playwright() as p:
     restored = browser.new_page(offline=True)
     restored.route(url, lambda route: route.fulfill(content_type='text/html', body=html))
     restored.goto(url)
-    restored.locator('#menuButton').click()
-    restored.locator('#loadButton').click()
+    restored.locator('#titleLoad').click()
     upload = restored.locator('#importCheckpoint')
     invalid = json.loads(json.dumps(checkpoint))
     invalid['areas']['coastal-signal-station']['progress']['roof']['acceleration'] = 0

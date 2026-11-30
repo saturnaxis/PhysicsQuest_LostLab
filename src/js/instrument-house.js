@@ -65,8 +65,8 @@ function validHouse(progress) {
     }
     return !progress.certified || Boolean(progress.fit && progress.timing);
 }
-function houseKey() {
-    return expeditionKey(expeditionMode, house.id);
+function houseKey(mode = expeditionMode) {
+    return expeditionKey(mode, house.id);
 }
 function saveHouse() {
     houseSessions.set(houseKey(), houseState);
@@ -96,8 +96,8 @@ function normalizeHouse(progress) {
     const resumed = { ...progress, location: houseLocation(room), visitedRooms: [...new Set([...progress.visitedRooms, room])] };
     return validHouse(resumed) ? resumed : null;
 }
-function loadHouse() {
-    const key = houseKey();
+function loadHouse(mode) {
+    const key = houseKey(mode);
     let progress = houseSessions.get(key);
     try {
         progress ??= JSON.parse(localStorage.getItem(key) || 'null');
@@ -107,12 +107,10 @@ function loadHouse() {
     return normalizeHouse(progress) ?? newHouse();
 }
 function openHouse(mode) {
-    if (!houseState) save();
-    else saveHouse();
+    showGame();
     expeditionMode = mode;
     houseState = loadHouse();
     setActiveHouse(true);
-    region.close();
     menu.close();
     saveHouse();
     render();
@@ -386,7 +384,7 @@ const houseScenes = {
         art: 'assets/instrument-house/certification-office.webp', description: 'A brass receipt press on an oak desk. A green departure door stands to the right.',
         task: 'File both trial receipts and issue the service certificate.',
         targets: [['Read certification docket', 'ih-certification', 17, 74, 30, 16, 4],
-            ['Open certification press', 'certify', 49, 46, 45, 45, 4], ['Return to regional entrance', 'exit', 89, 45, 20, 57, 7]]
+            ['Open certification press', 'certify', 49, 46, 45, 45, 4], ['Return to chapter selection', 'exit', 89, 45, 20, 57, 7]]
     },
     'reference-archive': {
         art: 'assets/instrument-house/reference-archive.webp', description: 'An archive table holds a book of instrument designs and a brass pendulum.',
@@ -395,7 +393,7 @@ const houseScenes = {
             ['Investigate pendulum dimensions', 'archive', 68, 46, 36, 57, 5]]
     }
 };
-const houseActions = {fit: houseFit, time: houseTime, certify: houseCertify, archive: houseArchive, exit: () => $('regionButton').click()};
+const houseActions = {fit: houseFit, time: houseTime, certify: houseCertify, archive: houseArchive, exit: () => showTitle(true)};
 function updateHouseRoom() {
     const {room} = houseState.location;
     const milestones = {

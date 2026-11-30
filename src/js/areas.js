@@ -12,7 +12,7 @@ const areas = [
         ]
     },
     { id: 'cartography-tower', chapter: 2, title: 'Cartography Tower' },
-    { id: 'incline-railway', chapter: 3, title: 'Incline Railway' },
+    { id: 'incline-railway', chapter: 3, title: 'Museum of Motion' },
     {
         id: 'coastal-signal-station', chapter: 4, title: 'Coastal Signal Station',
         scenarioVersion: 1, exportPrefix: 'ch04',

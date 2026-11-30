@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.06**. Added six illustrated scenes, aligned hotspots, a quiet regional score, chapter filtering and journal exports. Verified offline navigation, retries and touch controls.
+Current version: **0.1.07**. The campaign opens in the playable Arrival Hall. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
 
 **A scientific mystery for University Physics I**
 
@@ -8,7 +8,7 @@ A storm has cut off a coastal research station. The equipment is still there, bu
 
 *The Lost Laboratory* is a first-person, point-and-click adventure for students learning classical mechanics. Explore the station, inspect clues, make predictions, operate scientific equipment and observe the results. You do not need quick reflexes, and unsuccessful experiments carry no penalty.
 
-Use **Menu → Regional entrance** to enter either playable chapter in campaign or assignment mode. Progress is saved by chapter and mode. Cartography Tower and Incline Railway are future destinations. **Field Satchel → Route map** shows the rooms you have visited. **Save Checkpoint** carries the current chapter to another browser or build. Chapter 4 checkpoints from v0.0.43 still open.
+Choose **New Campaign** to enter the Arrival Hall. Read the room's objects, operate the reserve-power transfer panel, and leave through the rear door. **Resume Campaign** reopens the hall or rear threshold at your last checkpoint. Choose **Select Chapter** to play the Instrument House or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
 
 ## Play
 
@@ -18,7 +18,7 @@ Enter the investigation code supplied by your instructor, or use `DEMO-04` to ex
 
 ## Chapter 1 — The Instrument House
 
-Choose **Open Chapter 1 assignment** or **Chapter 1 campaign** at the regional entrance. Enter your investigation code at the approach, or use `DEMO-01`.
+Choose **Select Chapter → Chapter 1 · Instrument House**. Enter your investigation code at the approach, or use `DEMO-01`.
 
 | Location | Objective |
 | --- | --- |

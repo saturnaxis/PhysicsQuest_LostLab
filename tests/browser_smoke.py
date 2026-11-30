@@ -1,4 +1,4 @@
-from play_controls import set_digits
+from play_controls import open_station, set_digits
 from note_contrast import check_note
 from os import environ
 from playwright.sync_api import sync_playwright
@@ -9,6 +9,7 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':1280,'height':1000},accept_downloads=True,reduced_motion="no-preference");errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.evaluate("Object.defineProperty(window,'localStorage',{value:{data:{},getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=v}}})")
  page.set_content(html)
+ open_station(page)
  assert page.locator('header button').count() == 2
  satchel = page.locator('#satchelButton')
  satchel.press('Enter')
@@ -19,7 +20,7 @@ with sync_playwright() as p:
  assert satchel.evaluate('(el) => el === document.activeElement')
  menu = page.locator('#menuButton')
  menu.press('Enter')
- assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Regional entrance', 'Save Checkpoint', 'Load Checkpoint', 'Sound', 'Reset investigation']
+ assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Main Menu', 'Save Checkpoint', 'Load Checkpoint', 'Sound', 'Reset investigation']
  assert page.locator('#version').inner_text().startswith('v')
  check_note(page.locator('#menuDialog'))
  page.locator('#reset').click()
@@ -61,6 +62,7 @@ with sync_playwright() as p:
  page.locator('#takeTiming').click()
  page.locator('#closeLab').click()
  page.set_content(html)
+ open_station(page)
  for _ in range(3): page.get_by_role('button',name='Turn right').click()
  page.get_by_role('button',name='Inspect Speed calibration bench').click()
  assert page.locator('#benchRun').is_disabled()
@@ -87,6 +89,7 @@ with sync_playwright() as p:
  page.locator('#computerTiming').click()
  assert 'Waiting for the second' in page.locator('[data-lab-panel="computer"] [role="status"]').first.inner_text()
  page.set_content(html)
+ open_station(page)
  page.get_by_role('button',name='Inspect Station computer').click()
  assert page.locator('#computerTiming').is_disabled()
  page.locator('#computerSpeed').click()
@@ -99,6 +102,7 @@ with sync_playwright() as p:
  page.locator('#labExit').click()
  assert page.locator('.room-head h2').inner_text() == 'Launcher passage'
  page.set_content(html)
+ open_station(page)
  page.locator('#continueRoute').click()
  page.get_by_role('button',name='Back to Launcher passage').click()
  page.get_by_role('button',name='Back to Test laboratory').click()
@@ -141,6 +145,7 @@ with sync_playwright() as p:
  assert page.locator('#checkDraftGeometry').is_disabled()
  page.locator('#closeLaunchDraft').click()
  page.set_content(html)
+ open_station(page)
  page.get_by_role('button',name='Turn left').click()
  page.get_by_role('button',name='Inspect launcher console').click()
  page.locator('#readLaunchJournal').click()
@@ -168,6 +173,7 @@ with sync_playwright() as p:
  assert page.locator('#windowTrace').get_attribute('points').split()[-1].startswith('75.5,')
  assert page.locator('.station-beacon').is_visible()
  page.set_content(html)
+ open_station(page)
  assert page.locator('.station-beacon').is_visible()
  assert page.locator('#next').is_visible()
  assert page.evaluate('document.documentElement.scrollHeight<=innerHeight')
@@ -200,6 +206,7 @@ with sync_playwright() as p:
   assert download.value.suggested_filename.endswith(suffix)
  page.locator('#closeFinale').click()
  page.set_content(html)
+ open_station(page)
  assert page.locator('#completeJournal').is_visible()
  assert page.locator('#openFerryHelm').is_visible()
  assert page.locator('.ferry-scene .station-beacon').is_visible()
@@ -224,6 +231,7 @@ with sync_playwright() as p:
  assert page.locator('#workingButton').evaluate('(el) => el === document.activeElement')
  page.locator('#closeSatchel').click()
  page.set_content(html)
+ open_station(page)
  page.locator('#satchelButton').click()
  page.locator('#workingButton').click()
  assert 'aim into the current' in page.locator('#workingList').inner_text()
@@ -243,8 +251,7 @@ with sync_playwright() as p:
  restored = b.new_page(offline=True, reduced_motion='reduce')
  restored.on('pageerror',lambda e:errors.append(str(e)))
  restored.goto((Path(__file__).resolve().parents[1]/'dist/index.html').as_uri())
- restored.locator('#menuButton').click()
- restored.locator('#loadButton').click()
+ restored.locator('#titleLoad').click()
  restored.locator('#importCheckpoint').set_input_files({'name':'completed.json','mimeType':'application/json','buffer':completed})
  restored.locator('#completeJournal').wait_for()
  assert restored.locator('#openFerryHelm').is_visible()
@@ -257,6 +264,7 @@ with sync_playwright() as p:
  direct.on('pageerror',lambda e:errors.append(str(e)))
  direct.evaluate("""Object.defineProperty(window,'localStorage',{value:{data:{'lost-laboratory-ch04-v1':JSON.stringify({seed:'DEMO-04',room:2,done:[true,false,false,false],clues:{},entries:[],notes:''})},getItem(k){return this.data[k]??null},setItem(k,v){this.data[k]=v}}})""")
  direct.set_content(html)
+ open_station(direct)
  assert direct.evaluate("LabPhysics.scenario('DEMO-04').drop") == 6
  assert direct.locator('#clue').is_hidden()
  direct.get_by_role('button',name='Turn left').click()
@@ -275,6 +283,7 @@ with sync_playwright() as p:
    schema:3,seed:'DEMO-04',approach:6,room:3,done:[true,true,false,false],clues:{},notes:'',entries:[]
  }));""")
  phone.goto((Path(__file__).resolve().parents[1]/'dist/index.html').as_uri())
+ open_station(phone)
  for trigger, child, close in [('#satchelButton','#objectivesButton','#closeSatchel'),('#menuButton','#loadButton','#closeMenu')]:
   phone.locator(trigger).click()
   phone.locator(child).click()
@@ -294,6 +303,7 @@ with sync_playwright() as p:
    schema:3,seed:'DEMO-04',approach:6,room:3,done:[true,true,false,false],clues:{},notes:'',entries:[]
  }));""")
  opt_in.goto((Path(__file__).resolve().parents[1]/'dist/index.html').as_uri()+'?requirePlan=1')
+ open_station(opt_in)
  opt_in.get_by_role('button',name='Inspect launcher console').click()
  opt_in.locator('#actionRun').click()
  assert 'Draft a launch plan' in opt_in.locator('#feedback').inner_text()

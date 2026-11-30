@@ -85,12 +85,6 @@ function enableMobileFullscreen() {
     room.addEventListener('click', enter, true);
 }
 enableMobileFullscreen();
-save();
-try {
-    if (localStorage.getItem(activeHouseKey) === 'true') houseState = loadHouse();
-} catch {
-    storageOK = false;
-}
 $('journal').onclick = openJournal;
 $('closeJournal').onclick = () => $('journalDialog').close();
 const resetDialog = $('resetDialog');
@@ -99,6 +93,10 @@ $('cancelReset').onclick = () => resetDialog.close();
 $('confirmReset').onclick = () => {
     resetDialog.close();
     menu.close();
+    if (arrivalActive) {
+        startArrival();
+        return;
+    }
     if (houseState) {
         houseState = newHouse(houseState.seed);
         saveHouse();
@@ -110,4 +108,4 @@ $('confirmReset').onclick = () => {
     s = station.scenario(state.seed);
     go(0, undefined, 'restore');
 };
-render();
+showTitle();

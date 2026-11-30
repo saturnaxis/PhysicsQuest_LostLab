@@ -66,6 +66,8 @@ if (!Array.isArray(state.routeHistory) || !state.routeHistory.every(entry => num
     state.routeHistory = [];
 if (!Number.isInteger(state.room) || !rooms[state.room] || !allowed(state.room))
     state.room = 0;
+const startupStation = state;
+const startupStationMode = expeditionMode;
 function currentLocation() {
     const view = state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
     return legacyLocation(state.room, view, state.approach);
@@ -121,10 +123,13 @@ $('saveCheckpointButton').onclick = () => {
 };
 $('closeSaveCheckpoint').onclick = () => $('saveCheckpointDialog').close();
 $('exportCheckpoint').onclick = () => {
-    if (houseState) saveHouse();
+    if (arrivalActive) saveArrival();
+    else if (houseState) saveHouse();
     else save();
-    const checkpoint = houseState ? houseCheckpoint() : writeCheckpoint(state, VERSION);
-    download(`lost-laboratory-${(houseState ?? state).seed}-checkpoint.json`, JSON.stringify(checkpoint, null, 2), 'application/json');
+    const checkpoint = arrivalActive ? {format: checkpointFormat, version: 4, gameVersion: VERSION, activeArea: arrivalArea, progress: arrival} :
+        houseState ? houseCheckpoint() : writeCheckpoint(state, VERSION);
+    const name = arrivalActive ? arrivalArea : (houseState ?? state).seed;
+    download(`lost-laboratory-${name}-checkpoint.json`, JSON.stringify(checkpoint, null, 2), 'application/json');
     $('saveCheckpointStatus').textContent = 'Checkpoint downloaded. Keep it for the next version.';
 };
 const loadDialog = $('loadDialog');
@@ -137,6 +142,16 @@ function clearPendingCheckpoint() {
     loadConfirmation.hidden = true;
 }
 function restoreCheckpoint(restored) {
+    if (restored.activeArea === arrivalArea) {
+        arrival = restored.progress;
+        saveArrival();
+        loadDialog.close();
+        menu.close();
+        renderArrival();
+        return;
+    }
+    if (arrivalActive || !titleScreen.hidden) expeditionMode = 'assignment';
+    showGame();
     if (restored.location?.area === house.id) {
         houseState = restored;
         setActiveHouse(true);
@@ -189,12 +204,16 @@ $('importCheckpoint').onchange = async (event) => {
         if (read !== checkpointRead || !loadDialog.open)
             return;
         const backup = JSON.parse(contents);
-        const restored = backup?.version === 3 ? parseHouseCheckpoint(backup) : readCheckpoint(contents);
-        const destination = restored.location?.area === house.id ? houseState ?? loadHouse() : stationProgress(expeditionMode);
-        if (destination?.entries.length || destination?.notes || destination?.approach > 0 ||
+        const restored = backup?.version === 4 ? readArrivalCheckpoint(backup) :
+            backup?.version === 3 ? parseHouseCheckpoint(backup) : readCheckpoint(contents);
+        const hallFile = restored.activeArea === arrivalArea;
+        const mode = arrivalActive || !titleScreen.hidden ? 'assignment' : expeditionMode;
+        const destination = hallFile ? null : restored.location?.area === house.id ? loadHouse(mode) : stationProgress(mode);
+        if ((hallFile && arrival) || destination?.entries.length || destination?.notes || destination?.approach > 0 ||
             destination?.visitedRooms?.length > 1) {
             pendingCheckpoint = restored;
-            loadStatus.textContent = `Replace the ${restored.location?.area === house.id ? house.title : station.title} investigation in this mode with the checkpoint for ${restored.seed}?`;
+            loadStatus.textContent = hallFile ? 'Replace the current Arrival Hall checkpoint?' :
+                `Replace the ${restored.location?.area === house.id ? house.title : station.title} investigation in this mode with the checkpoint for ${restored.seed}?`;
             loadConfirmation.hidden = false;
             $('cancelLoad').focus();
         }

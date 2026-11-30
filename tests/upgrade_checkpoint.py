@@ -16,6 +16,7 @@ with sync_playwright() as p:
       lab:{speed:10},survey:{dx:30,dy:3}
     }));""")
     first.goto(url)
+    first.locator('#resumeCampaign').click()
     first.locator('#menuButton').click()
     first.locator('#saveCheckpointButton').click()
     with first.expect_download() as event:
@@ -30,14 +31,15 @@ with sync_playwright() as p:
 
     second = browser.new_context(offline=True).new_page()
     second.goto(url)
-    second.locator('#menuButton').click()
-    second.locator('#loadButton').click()
+    second.locator('#titleLoad').click()
     field = second.locator('#importCheckpoint')
     field.set_input_files({'name':'wrong.json','mimeType':'application/json','buffer':b'{}'})
     second.locator('#loadStatus').filter(has_text='not a supported').wait_for()
     field.set_input_files({'name':'legacy.json','mimeType':'application/json','buffer':json.dumps(legacy).encode()})
     second.locator('#openFerryHelm').wait_for()
     second.reload()
+    second.locator('#selectChapter').click()
+    second.locator('[data-direct="4"]').click()
     second.locator('#openFerryHelm').click()
     assert second.locator('#actionWheel').get_attribute('aria-valuenow')=='-12.3'
     second.locator('#closeFerryHelm').click()
@@ -66,7 +68,10 @@ with sync_playwright() as p:
     html = Path(__file__).resolve().parents[1].joinpath('dist/index.html').read_text()
     embedded.locator('iframe').evaluate('(frame, html) => frame.srcdoc = html', html)
     game = embedded.frame_locator('iframe')
-    game.locator('#begin').click()
+    game.locator('#selectChapter').click()
+    game.locator('[data-direct="4"]').click()
+    for _ in range(2):
+        game.locator('#begin').click()
     game.locator('#menuButton').click()
     game.locator('#loadButton').click()
     game.locator('#importCheckpoint').set_input_files({

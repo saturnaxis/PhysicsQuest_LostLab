@@ -1,3 +1,4 @@
+from play_controls import open_station
 """Verify real audio decoding and room changes with an offline file URL."""
 import os
 from pathlib import Path
@@ -21,6 +22,7 @@ with sync_playwright() as playwright:
       };
     }""")
     page.goto((Path(__file__).resolve().parents[1] / 'dist/index.html').as_uri())
+    open_station(page)
     page.locator('#begin').click()
     page.wait_for_function('loopLengths.some(length => Math.abs(length-22)<0.1)')
     for _ in range(5):
@@ -73,6 +75,7 @@ with sync_playwright() as playwright:
     page.locator('#wheel-dx').press('ArrowRight')
     assert page.evaluate('foleyStarts===beforeDetent && musicStarts===1')
     page.reload()
+    open_station(page)
     page.locator('#menuButton').click()
     page.locator('#ambientToggle').click()
     assert [control.input_value() for control in (ambient,effects,music)]==['0','0','1']
@@ -84,6 +87,7 @@ with sync_playwright() as playwright:
     assert not errors, errors
     reduced = browser.new_page(offline=True,reduced_motion='reduce')
     reduced.goto((Path(__file__).resolve().parents[1] / 'dist/index.html').as_uri())
+    open_station(reduced)
     reduced.locator('#begin').click()
     assert reduced.locator('.scene-approach .approach-view').evaluate('(el) => getComputedStyle(el).animationName')=='none'
     browser.close()

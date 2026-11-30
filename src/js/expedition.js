@@ -1,27 +1,7 @@
 'use strict';
-const region = $('regionDialog');
-$('regionButton').onclick = () => {
-    const active = houseState ? house : station;
-    $('expeditionMode').textContent = `${expeditionMode === 'assignment' ? 'Assignment' : 'Campaign'} · Chapter ${active.chapter} · ${active.title}`;
-    $('houseDestinations').innerHTML = '<button type="button" id="houseCampaign">Chapter 1 campaign</button><button type="button" id="houseAssignment">Open Chapter 1 assignment</button>';
-    $('houseCampaign').onclick = () => openHouse('campaign');
-    $('houseAssignment').onclick = () => openHouse('assignment');
-    $('regionDestinations').replaceChildren(...areas.map(area => {
-        const item = document.createElement('li');
-        item.textContent = `Chapter ${area.chapter} · ${area.title}${area.rooms ? '' : ' · Future destination'}`;
-        return item;
-    }));
-    region.showModal();
-};
-$('closeRegion').onclick = () => region.close();
-
 function openExpedition(mode) {
-    region.close();
     menu.close();
-    if (mode === expeditionMode && !houseState)
-        return;
-    if (houseState) saveHouse();
-    else save();
+    showGame();
     houseState = null;
     expeditionMode = mode;
     setActiveHouse(false);
@@ -29,8 +9,6 @@ function openExpedition(mode) {
     s = station.scenario(state.seed);
     go(state.room, savedView(state.room, undefined), 'restore');
 }
-$('openCampaign').onclick = () => openExpedition('campaign');
-$('openAssignment').onclick = () => openExpedition('assignment');
 
 const routeMap = $('routeMapDialog');
 $('routeMapButton').onclick = () => {
@@ -57,7 +35,9 @@ function stationProgress(mode) {
         if (session) return session;
         const saved = localStorage.getItem(key);
         if (!saved) return null;
-        const progress = JSON.parse(saved);
+        const raw = JSON.parse(saved);
+        const progress = raw?.seed === startupStation.seed && mode === startupStationMode && raw.schema !== 3
+            ? {...fresh(raw.seed), ...startupStation} : {...fresh(raw?.seed), ...raw};
         progress.routeHistory ??= [];
         return readCheckpoint(JSON.stringify(writeCheckpoint(progress, VERSION)));
     } catch {

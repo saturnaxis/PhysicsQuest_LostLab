@@ -60,7 +60,7 @@ var stationAmbient = (() => {
       unlock();
     };
   }
-  if (!Context) return {setRoom() {}, cue() {}, dispose() {}};
+  if (!Context) return {setRoom() {}, clearRoom() {}, cue() {}, dispose() {}};
 
   function getBuffer(track) {
     if (!buffers.has(track)) {
@@ -81,6 +81,15 @@ var stationAmbient = (() => {
   async function syncRoom() {
     if (!context || disposed || context.state !== 'running') return;
     const expected = ++request;
+    if (!profile) {
+      if (current) {
+        const now = context.currentTime;
+        current.gain.gain.setTargetAtTime(0, now, transition/5);
+        current.source.stop(now+transition);
+        current = undefined;
+      }
+      return;
+    }
     const {track, level, cutoff} = profile;
     try {
       const buffer = await getBuffer(track);
@@ -242,12 +251,18 @@ var stationAmbient = (() => {
       request++;
       if (context) context.close().catch(() => {});
     },
+    clearRoom() {
+      profile = null;
+      musicTrack = null;
+      syncRoom();
+      startMusic();
+    },
     setRoom(room, dockStep, houseScore) {
       const house = room === 'instrument-house';
       musicTrack = house ? houseScore ? 'houseMusic' : null : 'music';
       startMusic();
       const next = house ? {track:'lab', level:.16, cutoff:dockStep==='approach' ? 7200 : 4000} : room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
-      if (!next || (next.track===profile.track && next.level===profile.level && next.cutoff===profile.cutoff)) return;
+      if (!next || (next.track===profile?.track && next.level===profile.level && next.cutoff===profile.cutoff)) return;
       profile = next;
       syncRoom();
     }

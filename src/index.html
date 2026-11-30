@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#142522"><title>Physics Quest: The Lost Laboratory</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<a class="skip" href="#room">Skip to investigation</a>
+<a class="skip" id="skipRoom" hidden href="#room">Skip to investigation</a>
 <header>
   <h1>Physics Quest <span>The Lost Laboratory</span></h1>
-  <div class="header-actions">
+  <div class="header-actions" id="gameActions" hidden>
     <button type="button" id="satchelButton" class="secondary" aria-haspopup="dialog" aria-controls="satchelDialog">Field Satchel</button>
     <button type="button" id="menuButton" class="secondary" aria-haspopup="dialog" aria-controls="menuDialog">Menu</button>
   </div>
 </header>
 <main>
-<div class="workspace"><section id="room" tabindex="-1" aria-label="Current room"></section></div>
+<section id="titleScreen" class="title-screen" aria-labelledby="titleHeading"></section>
+<div class="workspace" id="gameWorkspace" hidden><section id="room" tabindex="-1" aria-label="Current room"></section></div>
 </main>
 <dialog id="satchelDialog" class="survey-detail" aria-labelledby="satchelTitle">
   <div class="dialog-head">
@@ -34,7 +35,7 @@
     <button type="button" id="closeMenu" autofocus>Close</button>
   </div>
   <div class="satchel-actions">
-    <button type="button" id="regionButton" class="secondary" aria-haspopup="dialog" aria-controls="regionDialog">Regional entrance</button>
+    <button type="button" id="returnTitle" class="secondary">Main Menu</button>
     <button type="button" id="saveCheckpointButton" class="secondary" aria-haspopup="dialog">Save Checkpoint</button>
     <button type="button" id="loadButton" class="secondary" aria-haspopup="dialog">Load Checkpoint</button>
     <button type="button" id="ambientToggle" class="secondary" aria-label="Sound" aria-haspopup="dialog">
@@ -45,15 +46,17 @@
   </div>
   <footer><span class="version" id="version"></span></footer>
 </dialog>
-<dialog id="regionDialog" class="survey-detail" aria-labelledby="regionTitle">
-  <div class="dialog-head"><h2 id="regionTitle">Regional entrance</h2><button type="button" id="closeRegion" autofocus>Close</button></div>
-  <p id="expeditionMode"></p>
+<dialog id="newCampaignDialog" class="survey-detail" aria-labelledby="newCampaignHeading">
+  <h2 id="newCampaignHeading">Start a new campaign?</h2>
+  <p>This replaces your current Arrival Hall progress.</p>
   <div class="dialog-actions">
-    <button type="button" id="openCampaign">Chapter 4 campaign</button>
-    <button type="button" id="openAssignment">Open Chapter 4 assignment</button>
+    <button type="button" id="keepCampaign" class="secondary" autofocus>Keep current campaign</button>
+    <button type="button" id="startCampaign">Start new campaign</button>
   </div>
-  <div id="houseDestinations" class="dialog-actions"></div>
-  <ul id="regionDestinations"></ul>
+</dialog>
+<dialog id="arrivalNote" class="survey-detail" aria-labelledby="arrivalNoteTitle">
+  <div class="dialog-head"><h2 id="arrivalNoteTitle"></h2><button type="button" id="closeArrivalNote" autofocus>Close</button></div>
+  <div id="arrivalNoteBody"></div>
 </dialog>
 <dialog id="routeMapDialog" class="survey-detail" aria-labelledby="routeMapTitle">
   <div class="dialog-head"><h2 id="routeMapTitle">Station route map</h2><button type="button" id="closeRouteMap" autofocus>Close</button></div>
@@ -130,5 +133,6 @@
 <script src="js/instrument-model.js"></script>
 <script src="js/instrument-house.js"></script>
 <script src="js/expedition.js"></script>
+<script src="js/arrival.js"></script>
 <script src="js/main.js"></script>
 </body></html>
