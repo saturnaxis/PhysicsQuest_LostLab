@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.04**. Added the certification docket and press. The accepted fitting and timing slips produce a persistent service certificate.
+Current version: **0.1.05**. Opened the optional Reference Archive with a pendulum dimensional analysis investigation and a recorded result.
 
 **A scientific mystery for University Physics I**
 
