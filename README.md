@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.05**. Opened the optional Reference Archive with a pendulum dimensional analysis investigation and a recorded result.
+Current version: **0.1.06**. Added six illustrated scenes, aligned hotspots, a quiet regional score, chapter filtering and journal exports. Verified offline navigation, retries and touch controls.
 
 **A scientific mystery for University Physics I**
 
