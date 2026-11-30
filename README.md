@@ -1,5 +1,7 @@
 # Physics Quest: The Lost Laboratory
 
+Current version: **0.0.44**. Registered the Coastal Signal Station and its legacy locations, with a v0.0.43 checkpoint fixture.
+
 **A scientific mystery for University Physics I**
 
 A storm has cut off a coastal research station. The equipment is still there, but its systems are offline and the researchers have left behind only their notebooks, survey charts and scattered instructions. Can you restore the station using physics?

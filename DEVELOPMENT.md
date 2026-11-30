@@ -1,5 +1,9 @@
 # Development and deployment
 
+### v0.0.44
+
+Registered the Coastal Signal Station and its legacy locations, with a v0.0.43 checkpoint fixture.
+
 ## GitHub Pages
 
 Commit the source (including `.github/workflows/pages.yml`) to `main` in `PhysicsQuest-LostLaboratory`. Generated `dist/` is ignored; the source ZIP includes it for offline play. In repository **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**. Push to `main` or run **Deploy and release Lost Laboratory** manually on `main`.
@@ -42,3 +46,7 @@ The coastal approach uses six perspective crops of one WebP. The current step is
 Precision rules: exact heights of 4, 5 or 6 m; g = 9.81 m/s²; laboratory time and range displayed to 3 significant figures. Selected test speeds of 10.0, 10.2, 10.9 or 11.0 m/s ensure the quotient of displayed measurements rounds to the actual speed at 0.1 m/s. Both speed dials use 0.1 m/s; the helm uses 0.1°; survey travel uses 1 m. No calibration factor. Every supported parameter combination must remain solvable from displayed values. Physics assumes uniform gravity, no drag, and constant ferry velocity. Client-side state is not a secure grading mechanism. Test accessibility and workload before formal classroom use.
 
 For each revision, run the browser note contrast checks after building. They check visible note text against its computed solid background at 4.5:1 or higher. Visually review decorated paper, image-backed text, and the sticky headers at narrow widths as well.
+
+## Tier 1 baseline
+
+The exact v0.0.43 source archive has SHA-256 `8179da60c232d723b7a77ccb1bf352c1a23f366e8aef7edf4f4671937a09125f`. Its 16 Node tests passed before changes. The archive's checkpoint handler generated `tests/fixtures/v0.0.43-ferry.json` through Save Checkpoint, using preloaded sample progress at the ferry helm. It captures envelope version 1 with investigation schema 3.

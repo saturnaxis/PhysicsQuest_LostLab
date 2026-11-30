@@ -1,0 +1,47 @@
+{
+  "format": "lost-laboratory-checkpoint",
+  "version": 1,
+  "gameVersion": "0.0.43",
+  "investigation": {
+    "schema": 3,
+    "seed": "FERRY_TEST",
+    "approach": 6,
+    "room": 4,
+    "view": 2,
+    "done": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "clues": {
+      "0": true
+    },
+    "entries": [
+      {
+        "kind": "Observation",
+        "title": "Tide reading",
+        "data": "Eastward current",
+        "at": "2026-11-29T16:00:00.000Z"
+      }
+    ],
+    "notes": "Check the compass.",
+    "launchSetting": 18.5,
+    "helmSetting": -12.3,
+    "lab": {
+      "prediction": "",
+      "shot": null,
+      "speed": 10,
+      "bench": null,
+      "report": null
+    },
+    "survey": {
+      "dx": 30,
+      "dy": 3,
+      "last": null
+    },
+    "lastFerry": null,
+    "lastLaunch": null,
+    "roof": null
+  }
+}

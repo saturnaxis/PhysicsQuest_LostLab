@@ -4,8 +4,8 @@ const roofRoomIndex = 5;
 const roofClimbRoom = 6;
 const launcherPassageRoom = 7;
 const requireLaunchPlan = new URLSearchParams(location.search).get('requirePlan') === '1';
-const rooms = [['Arrival', 'Station entrance'], ['Survey', 'Survey office'], ['Calibration', 'Test laboratory'], ['Launcher', 'Coastal platform'], ['Relay', 'Ferry control'], ['Roof', 'Roof instrument deck'], ['Stairs', 'Roof staircase'], ['Passage', 'Launcher passage']];
-const goals = ['Align survey receiver', 'Verify test-shot measurements', 'Deliver the signal capsule', 'Return the ferry safely'];
+const rooms = station.rooms.map(room => [room.short, room.title]);
+const goals = station.goals;
 const $ = id => document.getElementById(id);
 const newLab = () => ({ prediction: '', shot: null, speed: 5, bench: null, report: null });
 const fresh = seed => ({ schema: 3, seed, approach: 0, launchSetting: 10, helmSetting: 0, room: 0, done: [false, false, false, false], clues: {}, notes: '', entries: [], lastLaunch: null, lastFerry: null, roof: null, lab: newLab(), survey: { dx: 0, dy: 0, last: null } });
@@ -116,6 +116,7 @@ function readCheckpoint(json) {
         !Number.isInteger(saved.approach) || !number(saved.approach, 0, approachSteps) ||
         !Array.isArray(saved.done) || saved.done.length !== goals.length || saved.done.some(flag => typeof flag !== 'boolean') ||
         saved.done.some((flag, i) => flag && i > 0 && !saved.done[i - 1]) ||
+        !legacyLocation(saved.room, saved.view, saved.approach) ||
         !canEnter(saved.room, saved) ||
         typeof saved.notes !== 'string' || !object(saved.clues) ||
         !Array.isArray(saved.entries) || saved.entries.some(entry => !object(entry) || typeof entry.kind !== 'string' ||

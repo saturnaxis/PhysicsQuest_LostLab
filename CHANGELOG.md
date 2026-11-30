@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.44
+
+- Registered the Coastal Signal Station and its legacy locations, with a v0.0.43 checkpoint fixture.
+
 ## 0.0.43
 
 - Request fullscreen on the first mobile gameplay tap where supported, with safe-area padding and a regular viewport fallback.
