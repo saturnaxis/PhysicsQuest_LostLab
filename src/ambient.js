@@ -8,7 +8,9 @@ var stationAmbient = (() => {
     lab: 'assets/audio/lab-room-tone.mp3',
     river: 'assets/audio/river-flow.mp3',
     music: 'assets/audio/timber-and-tide.mp3',
-    houseMusic: 'assets/audio/instrument-house.mp3'
+    houseMusic: 'assets/audio/brass-caliper.mp3',
+    hallMusic: 'assets/audio/solitary-waltz.mp3',
+    forest: 'assets/audio/pantheon-forest.mp3'
   };
   const rooms = [
     {track:'coast', level:.24, cutoff:10000},
@@ -259,9 +261,13 @@ var stationAmbient = (() => {
     },
     setRoom(room, dockStep, houseScore) {
       const house = room === 'instrument-house';
-      musicTrack = house ? houseScore ? 'houseMusic' : null : 'music';
+      const hall = room === 'arrival-hall';
+      const outdoors = room === 'pantheon';
+      musicTrack = outdoors ? null : hall ? 'hallMusic' : house ? houseScore ? 'houseMusic' : null : 'music';
       startMusic();
-      const next = house ? {track:'lab', level:.16, cutoff:dockStep==='approach' ? 7200 : 4000} : room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
+      const next = outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .20 : .24, cutoff:10000} :
+        hall || house ? {track:'lab', level:.16, cutoff:dockStep==='approach' ? 7200 : 4000} :
+        room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
       if (!next || (next.track===profile?.track && next.level===profile.level && next.cutoff===profile.cutoff)) return;
       profile = next;
       syncRoom();

@@ -57,6 +57,42 @@ with sync_playwright() as playwright:
     player.locator('#arrivalBack').click()
     expect(player.locator('#arrivalExit')).to_be_enabled()
 
+    player.locator('#arrivalExit').click()
+    player.locator('#startPantheon').click()
+    expect(player.get_by_role('heading', name='Hall steps')).to_be_visible()
+    player.locator('#pantheonBack').click()
+    expect(player.get_by_role('heading', name='Rear threshold')).to_be_visible()
+    player.locator('#startPantheon').click()
+    seen = []
+    for step in range(1, 13):
+        expect(player.locator('.room-head small')).to_have_text(f'{step} / 12')
+        if step in (1, 4, 7, 10):
+            for plaque in player.locator('[data-plaque]').all():
+                plaque.click()
+                seen.append(player.locator('#arrivalNoteTitle').inner_text())
+                player.keyboard.press('Escape')
+        if step == 7:
+            player.reload()
+            player.locator('#resumeCampaign').click()
+            expect(player.get_by_role('heading', name='Stone crossing')).to_be_visible()
+            player.locator('#pantheonBack').click()
+            expect(player.locator('.room-head small')).to_have_text('6 / 12')
+            player.locator('#pantheonNext').click()
+        player.locator('#pantheonNext').click()
+    assert seen == ['Zeus', 'Hera', 'Artemis', 'Hermes', 'Poseidon', 'Athena', 'Apollo', 'Hephaestus']
+    expect(player.locator('#houseScene')).to_have_attribute('data-room', 'approach')
+    player.locator('#roomBack').click()
+    expect(player.locator('.room-head small')).to_have_text('12 / 12')
+    player.locator('#pantheonNext').click()
+    player.locator('.house-scene [data-house-target="clock-hall"]').click()
+    player.reload()
+    player.locator('#resumeCampaign').click()
+    expect(player.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
+    player.locator('#menuButton').click()
+    player.locator('#returnTitle').click()
+    direct_chapter(player, 1)
+    expect(player.locator('#houseScene')).to_have_attribute('data-room', 'approach')
+
     phone = browser.new_page(offline=True, has_touch=True, is_mobile=True, viewport={'width': 390, 'height': 844})
     phone.on('pageerror', lambda error: errors.append(str(error)))
     phone.goto(url)

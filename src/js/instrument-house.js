@@ -69,6 +69,11 @@ function houseKey(mode = expeditionMode) {
     return expeditionKey(mode, house.id);
 }
 function saveHouse() {
+    if (arrivalHouseActive) {
+        arrival.house = houseState;
+        saveArrival();
+        return;
+    }
     houseSessions.set(houseKey(), houseState);
     try {
         localStorage.setItem(houseKey(), JSON.stringify(houseState));
@@ -106,11 +111,11 @@ function loadHouse(mode) {
     }
     return normalizeHouse(progress) ?? newHouse();
 }
-function openHouse(mode) {
-    showGame();
+function openHouse(mode, inArrivalCampaign = false) {
+    showGame(false, inArrivalCampaign);
     expeditionMode = mode;
-    houseState = loadHouse();
-    setActiveHouse(true);
+    houseState = inArrivalCampaign ? arrival.house ?? newHouse() : loadHouse();
+    if (!inArrivalCampaign) setActiveHouse(true);
     menu.close();
     saveHouse();
     render();
@@ -435,7 +440,7 @@ function renderHouse() {
             ${houseState.visitedRooms.length === 1 ? '<button>Set code</button>' : ''}
           </form>` : ''}
           <div class="next-row">
-            ${houseParents[room] ? '<button type="button" class="secondary" id="roomBack">← Back</button>' : ''}
+            ${houseParents[room] || arrivalHouseActive && room === 'approach' ? '<button type="button" class="secondary" id="roomBack">← Back</button>' : ''}
             ${available.filter(item => houseStage < 6 || !item[2])
                 .map(item => button(item.slice(0, 2))).join('')}
           </div>
@@ -469,7 +474,7 @@ function renderHouse() {
             else if (rememberHouseSeed()) houseGo(action);
         };
     }
-    if ($('roomBack')) $('roomBack').onclick = () => houseGo(houseParents[room]);
+    if ($('roomBack')) $('roomBack').onclick = () => houseParents[room] ? houseGo(houseParents[room]) : movePantheon(pantheonLength);
     updateHouseRoom();
 }
 function houseDone(progress = houseState) {

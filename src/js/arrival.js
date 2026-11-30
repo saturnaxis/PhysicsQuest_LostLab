@@ -29,12 +29,16 @@ const arrivalDocuments = {
     }
 };
 let arrivalActive = false;
+let arrivalHouseActive = false;
 let arrival = null;
 const titleScreen = $('titleScreen');
 
 function validArrival(data) {
-    return data && ['hall', 'threshold'].includes(data.room) && typeof data.unlocked === 'boolean' &&
-        (data.room !== 'threshold' || data.unlocked) &&
+    return data && ['hall', 'threshold', 'walk', 'house'].includes(data.room) && typeof data.unlocked === 'boolean' &&
+        (data.room === 'hall' || data.unlocked) &&
+        (data.room !== 'walk' || Number.isInteger(data.step) && data.step >= 1 && data.step <= pantheonLength) &&
+        (data.room !== 'house' || data.house !== undefined) &&
+        (data.house === undefined || validHouse(data.house)) &&
         (data.circuit === '' || circuits.some(circuit => circuit.id === data.circuit)) &&
         (!data.unlocked || data.circuit === 'latch');
 }
@@ -55,7 +59,9 @@ function readArrivalCheckpoint(checkpoint) {
     const saved = checkpoint.progress;
     if (checkpoint.format !== checkpointFormat || checkpoint.activeArea !== arrivalArea || !validArrival(saved))
         throw Error('This checkpoint contains invalid Arrival Hall data.');
-    return {activeArea: arrivalArea, progress: {room: saved.room, circuit: saved.circuit, unlocked: saved.unlocked}};
+    return {activeArea: arrivalArea, progress: {room: saved.room, circuit: saved.circuit, unlocked: saved.unlocked,
+        ...(saved.room === 'walk' ? {step: saved.step} : {}),
+        ...(saved.house ? {house: saved.house} : {})}};
 }
 function setGameScreen(show) {
     titleScreen.hidden = show;
@@ -63,8 +69,9 @@ function setGameScreen(show) {
     $('gameActions').hidden = !show;
     $('skipRoom').hidden = !show;
 }
-function showGame(inArrival = false) {
+function showGame(inArrival = false, inCampaignHouse = false) {
     arrivalActive = inArrival;
+    arrivalHouseActive = inCampaignHouse;
     $('satchelButton').hidden = inArrival;
     $('version').textContent = 'v' + VERSION;
     setGameScreen(true);
@@ -87,6 +94,7 @@ function showTitle(chapters = false) {
     stationAmbient.clearRoom();
     menu.close();
     arrivalActive = false;
+    arrivalHouseActive = false;
     setGameScreen(false);
     const legacy = arrival ? null : legacyCampaign();
     titleScreen.innerHTML = chapters ? `
@@ -106,7 +114,7 @@ function showTitle(chapters = false) {
             <div class="title-choices">
                 <button id="newCampaign">New Campaign</button>
                 <button id="resumeCampaign" class="secondary" ${arrival || legacy ? 'aria-describedby="resumeAt"' : 'disabled'}>Resume Campaign</button>
-                ${arrival || legacy ? `<p id="resumeAt">${arrival ? arrival.room === 'hall' ? 'Arrival Hall' : 'Rear threshold' : legacy.title}</p>` : ''}
+                ${arrival || legacy ? `<p id="resumeAt">${arrival ? ({hall: 'Arrival Hall', threshold: 'Rear threshold', walk: 'Pantheon Walk', house: 'Instrument House'})[arrival.room] : legacy.title}</p>` : ''}
                 <button id="selectChapter" class="secondary">Select Chapter</button>
             </div>
             <div class="title-tools">
@@ -121,7 +129,7 @@ function showTitle(chapters = false) {
     } else {
         $('newCampaign').onclick = () => arrival || legacy ? $('newCampaignDialog').showModal() : startArrival();
         $('resumeCampaign').onclick = () => {
-            if (arrival) renderArrival();
+            if (arrival) resumeArrival();
             else if (legacy === house) openHouse('campaign');
             else if (legacy === station) openExpedition('campaign');
         };
@@ -131,6 +139,11 @@ function showTitle(chapters = false) {
     }
     $('titleHeading').focus();
 }
+function resumeArrival() {
+    if (arrival.room === 'walk') renderPantheon();
+    else if (arrival.room === 'house') enterCampaignHouse();
+    else renderArrival();
+}
 function startArrival() {
     arrival = {room: 'hall', unlocked: false, circuit: ''};
     saveArrival();
@@ -138,6 +151,9 @@ function startArrival() {
 }
 function openArrivalDocument(key) {
     const {title, text} = arrivalDocuments[key];
+    showArrivalNote(title, text);
+}
+function showArrivalNote(title, text) {
     $('arrivalNoteTitle').textContent = title;
     const paragraph = document.createElement('p');
     paragraph.className = 'arrival-paper';
@@ -166,8 +182,8 @@ function arrivalHallControls() {
 }
 function renderArrival() {
     showGame(true);
-    stationAmbient.setRoom('instrument-house', 'clock-hall', false);
     const outside = arrival.room === 'threshold';
+    stationAmbient.setRoom(outside ? 'pantheon' : 'arrival-hall');
     $('room').innerHTML = `<div class="room-head"><h2>${outside ? 'Rear threshold' : 'Arrival Hall'}</h2></div>
         <div class="scene-frame">
             <div class="arrival-scene${outside ? ' arrival-outside' : ''}${arrival.unlocked ? ' latch-open' : ''}" role="group"
@@ -182,9 +198,10 @@ function renderArrival() {
         </div>
         <div class="room-content arrival-controls">${outside ? `
             <p>The lane disappears into the trees. Beyond them, the Instrument House clock tower stands above the canopy.</p>
-            <button type="button" class="secondary" id="arrivalBack">← Return to Arrival Hall</button>` : arrivalHallControls()}</div>`;
+            <div class="next-row"><button type="button" class="secondary" id="arrivalBack">← Return to Arrival Hall</button><button type="button" id="startPantheon">Take the woodland path →</button></div>` : arrivalHallControls()}</div>`;
     if (outside) {
         $('arrivalBack').onclick = () => moveArrival('hall');
+        $('startPantheon').onclick = () => movePantheon(1);
     } else {
         for (const button of $('room').querySelectorAll('[data-arrival-note]'))
             button.onclick = () => openArrivalDocument(button.dataset.arrivalNote);

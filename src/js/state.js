@@ -123,12 +123,12 @@ $('saveCheckpointButton').onclick = () => {
 };
 $('closeSaveCheckpoint').onclick = () => $('saveCheckpointDialog').close();
 $('exportCheckpoint').onclick = () => {
-    if (arrivalActive) saveArrival();
+    if (arrivalActive || arrivalHouseActive) saveArrival();
     else if (houseState) saveHouse();
     else save();
-    const checkpoint = arrivalActive ? {format: checkpointFormat, version: 4, gameVersion: VERSION, activeArea: arrivalArea, progress: arrival} :
+    const checkpoint = arrivalActive || arrivalHouseActive ? {format: checkpointFormat, version: 4, gameVersion: VERSION, activeArea: arrivalArea, progress: arrival} :
         houseState ? houseCheckpoint() : writeCheckpoint(state, VERSION);
-    const name = arrivalActive ? arrivalArea : (houseState ?? state).seed;
+    const name = arrivalActive || arrivalHouseActive ? arrivalArea : (houseState ?? state).seed;
     download(`lost-laboratory-${name}-checkpoint.json`, JSON.stringify(checkpoint, null, 2), 'application/json');
     $('saveCheckpointStatus').textContent = 'Checkpoint downloaded. Keep it for the next version.';
 };
@@ -147,10 +147,10 @@ function restoreCheckpoint(restored) {
         saveArrival();
         loadDialog.close();
         menu.close();
-        renderArrival();
+        resumeArrival();
         return;
     }
-    if (arrivalActive || !titleScreen.hidden) expeditionMode = 'assignment';
+    if (arrivalActive || arrivalHouseActive || !titleScreen.hidden) expeditionMode = 'assignment';
     showGame();
     if (restored.location?.area === house.id) {
         houseState = restored;
@@ -207,7 +207,7 @@ $('importCheckpoint').onchange = async (event) => {
         const restored = backup?.version === 4 ? readArrivalCheckpoint(backup) :
             backup?.version === 3 ? parseHouseCheckpoint(backup) : readCheckpoint(contents);
         const hallFile = restored.activeArea === arrivalArea;
-        const mode = arrivalActive || !titleScreen.hidden ? 'assignment' : expeditionMode;
+        const mode = arrivalActive || arrivalHouseActive || !titleScreen.hidden ? 'assignment' : expeditionMode;
         const destination = hallFile ? null : restored.location?.area === house.id ? loadHouse(mode) : stationProgress(mode);
         if ((hallFile && arrival) || destination?.entries.length || destination?.notes || destination?.approach > 0 ||
             destination?.visitedRooms?.length > 1) {

@@ -21,8 +21,14 @@
     "assets/instrument-house/timing-workshop.webp": "image/webp",
     "assets/instrument-house/certification-office.webp": "image/webp",
     "assets/instrument-house/reference-archive.webp": "image/webp",
-    "assets/audio/instrument-house.mp3": "audio/mpeg",
     "assets/arrival-hall.webp": "image/webp",
-    "assets/arrival-hall-open.webp": "image/webp"
+    "assets/arrival-hall-open.webp": "image/webp",
+    "assets/audio/solitary-waltz.mp3": "audio/mpeg",
+    "assets/audio/brass-caliper.mp3": "audio/mpeg",
+    "assets/audio/pantheon-forest.mp3": "audio/mpeg",
+    "assets/pantheon/hall-steps.webp": "image/webp",
+    "assets/pantheon/wooded-lane.webp": "image/webp",
+    "assets/pantheon/stone-crossing.webp": "image/webp",
+    "assets/pantheon/house-lane.webp": "image/webp"
   }
 }

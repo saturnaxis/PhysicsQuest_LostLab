@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.08
+
+- Connected the Arrival Hall to Chapter 1 via the twelve-viewpoint Pantheon Walk, including optional statue plaques and a close approach to the historic Instrument House.
+- Added resume and portable checkpoints along the path and inside the campaign Instrument House.
+- Added A Solitary Waltz, The Brass Caliper, and outdoor forest and stream ambience.
+
 ## 0.1.07
 
 - Added the title screen, direct chapter selection, and a playable Arrival Hall with lore, a reserve-power puzzle, and a rear threshold.

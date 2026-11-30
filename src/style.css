@@ -545,3 +545,13 @@ body {
   #room:has(.arrival-scene) { align-self: start; grid-template-rows: auto auto auto; }
   #room:has(.arrival-scene) .scene-frame { container-type: normal; }
 }
+
+/* The four stretches share recognisable landmarks across three saved viewpoints each. */
+.pantheon-scene[data-art="hall-steps"] { background-image: url('assets/pantheon/hall-steps.webp'); }
+.pantheon-scene[data-art="wooded-lane"] { background-image: url('assets/pantheon/wooded-lane.webp'); }
+.pantheon-scene[data-art="stone-crossing"] { background-image: url('assets/pantheon/stone-crossing.webp'); }
+.pantheon-scene[data-art="house-lane"] { background-image: url('assets/pantheon/house-lane.webp'); }
+.pantheon-scene[data-view="1"] { background-size: 112%; background-position: 48% 57%; }
+.pantheon-scene[data-view="2"] { background-size: 125%; background-position: 53% 61%; }
+.pantheon-scene[data-art="house-lane"][data-view="2"] { background-image: url('assets/instrument-house/approach.webp'); background-size: cover; background-position: center 74%; }
+#pantheonAhead { left: 50%; top: 76%; }
