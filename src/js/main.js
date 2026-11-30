@@ -32,22 +32,23 @@ function go(i, view, direction = 'forward') {
     stationAmbient.cue('step');
     $('room').focus();
 }
-const roomViews = [
-    {scene: approachScene, details: approachDetails, bind: bindApproach},
-    {scene: surveyScene, details: surveyDetails, bind: bindSurveyRoom},
-    {scene: labScene, details: labDetails, bind: bindLabView},
-    {scene: launchScene, details: launchDetails, bind: bindLauncherView},
-    {scene: ferryScene, details: ferryDetails, bind: bindFerryView},
-    {scene: roofScene, details: roofDetails, bind: bindRoof},
-    {scene: () => transitionScene(roofClimbRoom), details: () => '', bind: () => bindTransition(roofRoomIndex)},
-    {scene: () => transitionScene(launcherPassageRoom), details: () => '', bind: () => bindTransition(3)}
-];
+const roomViews = {
+    'approach': {scene: approachScene, details: approachDetails, bind: bindApproach},
+    'survey-office': {scene: surveyScene, details: surveyDetails, bind: bindSurveyRoom},
+    'test-lab': {scene: labScene, details: labDetails, bind: bindLabView},
+    'launcher': {scene: launchScene, details: launchDetails, bind: bindLauncherView},
+    'ferry': {scene: ferryScene, details: ferryDetails, bind: bindFerryView},
+    'roof-deck': {scene: roofScene, details: roofDetails, bind: bindRoof},
+    'roof-staircase': {scene: () => transitionScene(roofClimbRoom), details: () => '', bind: () => bindTransition(roofRoomIndex)},
+    'launcher-passage': {scene: () => transitionScene(launcherPassageRoom), details: () => '', bind: () => bindTransition(3)}
+};
+
 
 function render() {
     updateChrome();
     stationAmbient.setRoom(state.room, dockStep);
     const i = state.room;
-    const {scene, details, bind} = roomViews[i];
+    const {scene, details, bind} = roomViews[currentLocation().room];
     const back = backLocation(currentLocation(), state.routeHistory);
     const destination = numericLocation(back);
     $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i + 1).padStart(2, '0')}</div><h2>${i === 4 ? ['Rear stairs', 'Departure dock', rooms[i][1]][dockStep] : rooms[i][1]}</h2></div></div><div class="scene-frame">${scene()}</div><div class="room-content${i === 1 ? ' survey-detail-host' : ''}">${details()}<div class="next-row" id="nextRow">${i > 0 ? `<button type="button" class="secondary room-back" id="roomBack" aria-label="${i === 4 && dockStep ? (dockStep === 2 ? 'Back to departure dock' : 'Back to rear stairs') : 'Back to ' + rooms[destination.room][1]}">← Back</button>` : ''}</div>${state.done.every(Boolean) ? `<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}` : ''}</div>`;

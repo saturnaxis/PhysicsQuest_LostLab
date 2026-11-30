@@ -16,22 +16,38 @@ const appTags = source.match(appScripts)?.[0];
 if (!appTags) throw Error('Missing application scripts in src/index.html');
 const appFiles = Array.from(appTags.matchAll(/src="([^"]+)"/g), match => match[1]);
 if (appFiles.at(-1) !== 'js/main.js') throw Error('Expected the application entry point last');
+const manifest = JSON.parse(read('asset-manifest.json'));
+if (manifest.version !== 1 || !manifest.assets || Array.isArray(manifest.assets))
+  throw Error('Invalid asset manifest');
 let app = appFiles.map(read).join('\n').replaceAll('__VERSION__', display);
 let css = read('style.css');
-for (const image of ['survey-office', 'station-approach', 'test-lab', 'launcher-room', 'ferry-room', 'roof-deck', 'lab-staircase', 'roof-climb', 'launcher-passage']) {
-  const name = `assets/${image}.webp`;
-  const data = assetData(name, 'image/webp');
+let ambient = read('ambient.js');
+const physics = read('physics.js');
+const references = new Set([source, app, css, ambient, physics].flatMap(text =>
+  Array.from(text.matchAll(/assets\/[a-zA-Z0-9_./-]+/g), match => match[0])));
+const assetEntries = Object.entries(manifest.assets);
+for (const reference of references) {
+  if (!Object.hasOwn(manifest.assets, reference))
+    throw Error(`Unregistered asset reference: ${reference}`);
+}
+let page = source;
+let physicsInline = physics;
+for (const [name, mime] of assetEntries) {
+  const valid = /^assets\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(webp|mp3)$/.test(name);
+  if (!valid || mime !== (name.endsWith('.webp') ? 'image/webp' : 'audio/mpeg') || !references.has(name))
+    throw Error(`Invalid or unused asset manifest entry: ${name}`);
+  const data = assetData(name, mime);
+  if (data.endsWith(','))
+    throw Error(`Empty asset: ${name}`);
+  page = page.replaceAll(name, data);
   app = app.replaceAll(name, data);
   css = css.replaceAll(name, data);
+  ambient = ambient.replaceAll(name, data);
+  physicsInline = physicsInline.replaceAll(name, data);
 }
-let ambient = read('ambient.js');
-for (const track of ['coastal-surf', 'window-rain', 'lab-room-tone', 'river-flow', 'timber-and-tide']) {
-  const name = `assets/audio/${track}.mp3`;
-  ambient = ambient.replaceAll(name, assetData(name, 'audio/mpeg'));
-}
-const html = source
+const html = page
   .replace('<link rel="stylesheet" href="style.css">', () => `<style>${css}</style>`)
-  .replace('<script src="physics.js"></script>', () => `<script>${read('physics.js')}</script>`)
+  .replace('<script src="physics.js"></script>', () => `<script>${physicsInline}</script>`)
   .replace('<script src="ambient.js"></script>', () => `<script>${ambient}</script>`)
   .replace(appScripts, () => `<script>(function(){\n${app}\n})();</script>\n`);
 

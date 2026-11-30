@@ -72,7 +72,8 @@ function currentLocation() {
 }
 function save() {
     state.view = state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
-    state.visitedRooms ??= [];
+    if (!Array.isArray(state.visitedRooms))
+        state.visitedRooms = [];
     const room = station.rooms[state.room].id;
     if (!state.visitedRooms.includes(room))
         state.visitedRooms.push(room);

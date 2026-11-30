@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.49
+
+- Validated every art and audio reference through the build manifest and retained the single-file offline build.
+
 ## 0.0.48
 
 - Added the regional entrance, separate campaign and assignment progress, and a discovered route map.

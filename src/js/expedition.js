@@ -23,8 +23,11 @@ function openExpedition(mode) {
     try {
         if (!next) {
             const saved = localStorage.getItem(key);
-            if (saved)
-                next = readCheckpoint(JSON.stringify({ format: checkpointFormat, version: 1, investigation: JSON.parse(saved) }));
+            if (saved) {
+                const progress = JSON.parse(saved);
+                progress.routeHistory ??= [];
+                next = readCheckpoint(JSON.stringify(writeCheckpoint(progress, VERSION)));
+            }
         }
         localStorage.setItem(modeKey, mode);
     }

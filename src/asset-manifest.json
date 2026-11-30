@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "assets": {
+    "assets/ferry-room.webp": "image/webp",
+    "assets/lab-staircase.webp": "image/webp",
+    "assets/launcher-passage.webp": "image/webp",
+    "assets/launcher-room.webp": "image/webp",
+    "assets/roof-climb.webp": "image/webp",
+    "assets/roof-deck.webp": "image/webp",
+    "assets/station-approach.webp": "image/webp",
+    "assets/survey-office.webp": "image/webp",
+    "assets/test-lab.webp": "image/webp",
+    "assets/audio/coastal-surf.mp3": "audio/mpeg",
+    "assets/audio/lab-room-tone.mp3": "audio/mpeg",
+    "assets/audio/river-flow.mp3": "audio/mpeg",
+    "assets/audio/timber-and-tide.mp3": "audio/mpeg",
+    "assets/audio/window-rain.mp3": "audio/mpeg"
+  }
+}
