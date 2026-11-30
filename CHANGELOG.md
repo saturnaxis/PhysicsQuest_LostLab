@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.03
+
+- Added the reference clock log, pulse divider and prediction reels. The simulation measures the output interval at 0.01 s and opens the certification route after a successful trial.
+
 ## 0.1.02
 
 - Added the shaft caliper, mixed-unit stock readings, clearance trials and fitting gate.
