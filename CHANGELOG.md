@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.04
+
+- Added the certification docket and press. The accepted fitting and timing slips produce a persistent service certificate.
+
 ## 0.1.03
 
 - Added the reference clock log, pulse divider and prediction reels. The simulation measures the output interval at 0.01 s and opens the certification route after a successful trial.
