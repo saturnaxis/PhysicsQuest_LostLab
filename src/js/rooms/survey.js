@@ -1,0 +1,152 @@
+'use strict';
+const surveyFormulas = `<p>Both positions use the same origin. Subtract the launcher coordinates from the receiver coordinates.</p>
+  <div class="survey-formulas">
+    <math display="block"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><msub><mi>x</mi><mtext>receiver</mtext></msub><mo>−</mo><msub><mi>x</mi><mtext>launcher</mtext></msub></mrow></math>
+    <math display="block"><mrow><mi>Δ</mi><mi>y</mi><mo>=</mo><msub><mi>y</mi><mtext>receiver</mtext></msub><mo>−</mo><msub><mi>y</mi><mtext>launcher</mtext></msub></mrow></math>
+  </div><p>Positive <i>x</i> points toward the receiver. Positive <i>y</i> points up.</p>`;
+// Environmental evidence is separate from apparatus and physics validation.
+function surveyScene() {
+    const restored = state.done[0];
+    return `<div class="scene survey-scene" data-restored="${restored}">
+    <div class="survey-view"><img src="assets/survey-office.webp" width="1536" height="1024" alt="A coastal survey office with a drafting table, handbook, alignment console, receiver tower beyond the window, and a door to the test laboratory.">
+    <span class="receiver-beacon" aria-hidden="true"></span><span class="door-interlock" aria-hidden="true"></span></div>
+    <div class="survey-hotspots">
+      <button type="button" id="inspect" class="discovery-target survey-chart" aria-label="Survey chart"></button>
+      <button type="button" class="discovery-target survey-book" data-evidence="survey-manual" aria-label="Survey handbook"></button>
+      <button type="button" class="discovery-target survey-memo" data-evidence="survey-memo" aria-label="Technician’s note"><span class="chart-note-prop" aria-hidden="true">${propInk}</span></button>
+      <button type="button" id="openSurvey" class="discovery-target survey-apparatus" aria-label="Alignment console"></button>
+      <button type="button" id="surveyDoor" class="discovery-target survey-door" aria-label="${restored ? 'Enter test laboratory' : 'Test lab door · locked'}"></button>
+    </div>
+  </div><p class="survey-room-status" id="surveyRoomStatus" role="status">${surveyStatus()}</p>`;
+}
+function surveyStatus() {
+    return state.done[0]
+        ? 'The receiver beacon is lit and the test lab door is unlocked.'
+        : 'The receiver beacon is dark. The test lab door is locked.';
+}
+function bindSurveyRoom() {
+    const dialog = $('surveyDetail');
+    let opener;
+    function open(trigger, title, showConsole) {
+        if (!showConsole)
+            stationAmbient.cue('paper');
+        opener = trigger;
+        $('surveyDetailTitle').textContent = title;
+        $('surveyInstrument').hidden = !showConsole;
+        $('clue').hidden = showConsole;
+        dialog.showModal();
+    }
+    dialog.addEventListener('close', () => opener?.focus());
+    $('closeEvidence').onclick = () => dialog.close();
+    $('openSurvey').onclick = (event) => open(event.currentTarget, 'Alignment console', true);
+    $('surveyDoor').onclick = () => {
+        if (state.done[0])
+            go(2);
+        else
+            $('surveyRoomStatus').textContent = 'The door interlock needs a receiver signal. Try the alignment console.';
+    };
+    $('inspect').onclick = (event) => {
+        const [title, data] = observation(1);
+        record(1, title, data);
+        $('clueText').innerHTML = clue(1);
+        $('clue').className = 'survey-evidence evidence-chart';
+        open(event.currentTarget, title, false);
+    };
+    for (const evidence of roomEvidence(1)) {
+        const button = $('room').querySelector(`[data-evidence="${evidence.id}"]`);
+        button.onclick = () => {
+            record(evidence.id, evidence.label, evidence.text);
+            if (evidence.kind === 'book')
+                $('clueText').innerHTML = surveyFormulas;
+            else
+                $('clueText').innerHTML = `<div class="researcher-note"><p>${esc(evidence.text)}</p><p>— M. Vale</p></div>`;
+            $('clue').className = `survey-evidence evidence-${evidence.kind}`;
+            open(button, evidence.label, false);
+        };
+    }
+    bindSurvey();
+}
+const dialLimits = { dx: 50, dy: 12 };
+function surveyConsole() {
+    return `<section class="survey-console" aria-label="Survey alignment apparatus"><div class="console-heading"><div><div class="eyebrow">STATION EQUIPMENT / S-04</div><h3>Receiver alignment console</h3></div><span class="signal-lamp" id="surveyLamp" role="status"></span></div><div class="survey-machine"><svg viewBox="0 0 520 220" role="img" aria-label="Schematic of the two-axis survey positioning mechanism"><defs><pattern id="survey-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#35534a" stroke-width="1"/></pattern></defs><rect x="18" y="12" width="484" height="196" rx="7" fill="#101e1b" stroke="#74816c" stroke-width="2"/><rect x="30" y="28" width="460" height="160" fill="url(#survey-grid)"/><path d="M40 108H480M260 35V181" stroke="#a8b49b" stroke-dasharray="4 5" stroke-width="1"/><text x="45" y="101" fill="#a7bbad" font-size="10">−x</text><text x="461" y="101" fill="#a7bbad" font-size="10">+x</text><text x="266" y="42" fill="#a7bbad" font-size="10">+y</text><text x="266" y="180" fill="#a7bbad" font-size="10">−y</text><path id="surveyBeam" d="M260 108L260 108" stroke="#f2cf85" stroke-width="2" stroke-dasharray="5 4" opacity="0"/><g id="surveyHead"><path d="M0 -13V13" stroke="#728a7c" stroke-width="4"/><path d="M-12 0H12" stroke="#b9cbb3" stroke-width="2"/><circle r="10" fill="#334e40" stroke="#e8ba71" stroke-width="2"/><circle r="3" fill="#f4d09a"/></g><circle cx="260" cy="108" r="4" fill="#d8dbcb"/><text x="250" y="124" text-anchor="end" font-size="10" fill="#d8dbcb">HOME</text><text x="30" y="201" font-size="10" fill="#a7bbad">TRAVEL FROM LAUNCHER · SCHEMATIC</text></svg></div><div class="survey-controls">${surveyDial('dx', 'Horizontal travel', '− left / + right')}${surveyDial('dy', 'Vertical travel', '− down / + up')}<div class="survey-lever"><div class="dial-label">Test signal</div><small>Engage receiver lock</small><button id="surveyActivate" class="lever-button" type="button" aria-label="Pull alignment lever to transmit test signal"><svg viewBox="0 0 100 110" aria-hidden="true"><rect x="22" y="12" width="56" height="88" rx="10" fill="#1d2a24" stroke="#a28b61" stroke-width="2"/><rect x="43" y="21" width="14" height="65" rx="7" fill="#111b17" stroke="#5c6958"/><g id="leverArm"><path d="M50 78V35" stroke="#c5b28a" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="32" r="15" fill="#a85039" stroke="#e09a76" stroke-width="3"/></g></svg><span>Pull lever</span></button><small>Transmit only when ready</small></div></div><p class="control-hint">Drag the dials up or down, use the −/+ buttons, or focus a dial and use arrow keys. One notch moves the head 1 m.</p><div id="feedback" class="feedback" role="status" aria-live="polite"></div></section>`;
+}
+function updateSurvey() {
+    const a = state.survey;
+    for (const axis of ['dx', 'dy'])
+        updateSignedDial(axis, a[axis], dialLimits[axis]);
+    const x = 260 + a.dx * 4.25, y = 108 - a.dy * 5.9;
+    $('surveyHead').setAttribute('transform', `translate(${x} ${y})`);
+    const tested = a.last && a.last.dx === a.dx && a.last.dy === a.dy;
+    $('surveyBeam').setAttribute('d', `M260 108L${x} ${y}`);
+    $('surveyBeam').setAttribute('opacity', tested ? '1' : '0');
+    $('surveyBeam').setAttribute('stroke', tested && a.last.success ? '#a6d8b1' : '#e8ba71');
+    $('surveyLamp').className = 'signal-lamp ' + (tested ? (a.last.success ? 'locked' : 'miss') : 'standby');
+    $('surveyLamp').textContent = tested ? (a.last.success ? 'RECEIVER LOCKED' : 'NO SIGNAL') : 'STANDBY';
+}
+function bindSurvey() {
+    const change = (axis, value) => {
+        const limit = dialLimits[axis];
+        const next = Math.max(-limit, Math.min(limit, Math.round(value)));
+        if (next !== state.survey[axis])
+            stationAmbient.cue('detent');
+        state.survey[axis] = next;
+        state.survey.last = null;
+        save();
+        updateSurvey();
+        $('feedback').textContent = '';
+    };
+    for (const axis of ['dx', 'dy']) {
+        const wheel = $('wheel-' + axis);
+        bindDialPointer(wheel, () => state.survey[axis], value => change(axis, value), { step: 1, span: 2 * dialLimits[axis], perPixel: .25 });
+        wheel.onkeydown = e => {
+            const v = state.survey[axis];
+            const delta = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key];
+            if (delta !== undefined || e.key === 'Home' || e.key === 'End') {
+                e.preventDefault();
+                change(axis, delta !== undefined ? v + delta : e.key === 'Home' ? -dialLimits[axis] : dialLimits[axis]);
+            }
+        };
+    }
+    document.querySelectorAll('.dial-buttons button').forEach(b => b.onclick = () => change(b.dataset.axis, state.survey[b.dataset.axis] + Number(b.dataset.step)));
+    $('surveyActivate').onclick = () => {
+        stationAmbient.cue('lever');
+        const button = $('surveyActivate');
+        button.classList.remove('pulled');
+        void button.offsetWidth;
+        button.classList.add('pulled');
+        submit();
+    };
+    updateSurvey();
+}
+function submit() {
+    const result = P.surveyAlignment(s, state.survey.dx, state.survey.dy);
+    state.survey.last = result;
+    updateSurvey();
+    log('Attempt', goals[0], { dx: result.dx, dy: result.dy, headX: result.headX, headY: result.headY, receiverLock: result.success, accepted: result.success });
+    if (result.success) {
+        finish(0);
+        $('room').querySelector('.survey-scene').dataset.restored = 'true';
+        $('surveyDoor').setAttribute('aria-label', 'Enter test laboratory');
+        $('surveyRoomStatus').textContent = surveyStatus();
+    }
+    feedback(result.success
+        ? 'Receiver locked. The beacon is lit and the test lab door is unlocked.'
+        : surveyMissMessage(result), result.success);
+}
+function surveyMissMessage(result) {
+    const horizontalAligned = result.headX === s.x1;
+    const verticalAligned = result.headY === s.y1;
+    if (horizontalAligned)
+        return 'No return signal. Horizontal travel is aligned. Check the vertical difference on the chart.';
+    if (verticalAligned)
+        return 'No return signal. Vertical travel is aligned. Check the horizontal difference on the chart.';
+    return 'No return signal. For each dial, subtract the launcher reading from the receiver reading.';
+}
+
+function surveyDetails() {
+    return `<dialog id="surveyDetail" class="survey-detail" aria-labelledby="surveyDetailTitle">
+  <div class="dialog-head"><h2 id="surveyDetailTitle"></h2><button id="closeEvidence" autofocus type="button">Back to office</button></div>
+  <article id="clue" hidden><div id="clueText"></div></article>
+  <div id="surveyInstrument" hidden>${surveyConsole()}</div>
+</dialog>`;
+}

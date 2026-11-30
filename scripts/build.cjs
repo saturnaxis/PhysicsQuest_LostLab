@@ -1,20 +1,43 @@
-const fs=require('node:fs');const path=require('node:path');const root=path.resolve(__dirname,'..');const pkg=require('../package.json');
-if(!/^\d+\.\d+\.\d+$/.test(pkg.version))throw Error('Expected numeric semantic version');
-const display=pkg.version.split('.').map((v,i)=>i===2?v.padStart(2,'0'):v).join('.');
-const dist=path.join(root,'dist');fs.rmSync(dist,{recursive:true,force:true});fs.mkdirSync(dist,{recursive:true});
-const read=name=>fs.readFileSync(path.join(root,'src',name),'utf8');
-let css=read('style.css'),physics=read('physics.js');
-let app=read('app.js').replaceAll('__VERSION__',display);
-for (const asset of ['survey-office.webp', 'station-approach.webp', 'test-lab.webp', 'launcher-room.webp', 'ferry-room.webp', 'roof-deck.webp']) {
-  const image = fs.readFileSync(path.join(root, 'src/assets', asset)).toString('base64');
-  app = app.replace('assets/'+asset, 'data:image/webp;base64,'+image);
-  css = css.replaceAll('assets/'+asset, 'data:image/webp;base64,'+image);
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const {version} = require('../package.json');
+
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Expected numeric semantic version');
+const display = version.split('.').map((part, index) => index === 2 ? part.padStart(2, '0') : part).join('.');
+const dist = path.join(root, 'dist');
+const read = name => fs.readFileSync(path.join(root, 'src', name), 'utf8');
+const assetData = (name, mime) => `data:${mime};base64,${fs.readFileSync(path.join(root, 'src', name)).toString('base64')}`;
+
+const source = read('index.html');
+// The script order in the development page is also the order of the offline bundle.
+const appScripts = /(?:<script src="js\/[\w/-]+\.js"><\/script>\s*)+/;
+const appTags = source.match(appScripts)?.[0];
+if (!appTags) throw Error('Missing application scripts in src/index.html');
+const appFiles = Array.from(appTags.matchAll(/src="([^"]+)"/g), match => match[1]);
+if (appFiles.at(-1) !== 'js/main.js') throw Error('Expected the application entry point last');
+let app = appFiles.map(read).join('\n').replaceAll('__VERSION__', display);
+let css = read('style.css');
+for (const image of ['survey-office', 'station-approach', 'test-lab', 'launcher-room', 'ferry-room', 'roof-deck', 'lab-staircase']) {
+  const name = `assets/${image}.webp`;
+  const data = assetData(name, 'image/webp');
+  app = app.replaceAll(name, data);
+  css = css.replaceAll(name, data);
 }
-let ambient=read('ambient.js');
+let ambient = read('ambient.js');
 for (const track of ['coastal-surf', 'window-rain', 'lab-room-tone', 'river-flow']) {
-  const asset='assets/audio/'+track+'.mp3';
-  ambient=ambient.replace(asset, 'data:audio/mpeg;base64,'+fs.readFileSync(path.join(root,'src',asset)).toString('base64'));
+  const name = `assets/audio/${track}.mp3`;
+  ambient = ambient.replaceAll(name, assetData(name, 'audio/mpeg'));
 }
-const html=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>`<style>${css}</style>`).replace('<script src="physics.js"></script><script src="ambient.js"></script><script src="app.js"></script>',()=>`<script>${physics}</script><script>${ambient}</script><script>${app}</script>`);
-fs.writeFileSync(path.join(dist,'index.html'),html);fs.writeFileSync(path.join(dist,'.nojekyll'),'');fs.writeFileSync(path.join(dist,'version.json'),JSON.stringify({version:display,packageVersion:pkg.version})+'\n');
+const html = source
+  .replace('<link rel="stylesheet" href="style.css">', () => `<style>${css}</style>`)
+  .replace('<script src="physics.js"></script>', () => `<script>${read('physics.js')}</script>`)
+  .replace('<script src="ambient.js"></script>', () => `<script>${ambient}</script>`)
+  .replace(appScripts, () => `<script>(function(){\n${app}\n})();</script>\n`);
+
+fs.rmSync(dist, {recursive: true, force: true});
+fs.mkdirSync(dist, {recursive: true});
+fs.writeFileSync(path.join(dist, 'index.html'), html);
+fs.writeFileSync(path.join(dist, '.nojekyll'), '');
+fs.writeFileSync(path.join(dist, 'version.json'), JSON.stringify({version: display, packageVersion: version}) + '\n');
 console.log(`Built standalone investigation v${display} (${Buffer.byteLength(html)} bytes)`);

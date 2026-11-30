@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.0.36
+
+- Mark the launcher’s unlocked route with a direction arrow and preserve focus on the controls after a missed trial.
+- Report how far a capsule lands short and which way to adjust the helm after a missed crossing.
+- Confirm reset inside the game and limit numeric field width on phones.
+
+## 0.0.35
+
+- Split the application into state, shared UI, room scripts, and a routing entry point. The build bundles them in source order into the standalone offline HTML.
+
+## 0.0.34
+
+- Add a staircase landing between the station computer and the speed calibration bench. Click the stairs to reach the roof and return to the landing on descent.
+
+## 0.0.33
+
+- Confirm checkpoint replacement inside the game so restore works in embedded previews that suppress browser prompts.
+
+## 0.0.32
+
+- Move the buoy sighting scope above the roof specification plate and use an unobtrusive hotspot.
+- Move the buoy coordinates and range limit onto the specification plate to shorten the instrument panel.
+
+## 0.0.31
+
+- Mark the buoy scope in the roof scene and use three signed dials and four distance cylinders for the range check.
+- Rename the checkpoint download menu action to Save Checkpoint.
+
+## 0.0.30
+
+- Use single-direction hover arrows on room turn controls.
+- Add an optional 3D displacement and optical range exercise at the roof sighting scope.
+- Add a Research Journal Formulas tab that grows as players discover equations.
+
+## 0.0.29
+
+- Allow capsule test shots before filing a launch plan and suggest the drafting table after two misses. Instructors can require the plan with `?requirePlan=1`.
+- Add variable-pitch interaction cues, deeper lever and launch sounds, a receiver chime, and a ferry horn at the finale.
+- Add wheel scrolling and circular rim dragging to the rotary dials, with new dial finishes and reduced-motion-aware needle easing. Remove the retired room renderer and its styles.
+
 ## 0.0.28
 
 - Group the Research Journal, Working Notes, and Field Objectives in the Field Satchel.

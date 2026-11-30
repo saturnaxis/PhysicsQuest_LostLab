@@ -15,7 +15,11 @@ with sync_playwright() as p:
         notes:'',entries:[],lab:{prediction:'',speed:5},survey:{dx:30,dy:3,last:null}
       }));
     }""")
-    page.goto((Path(__file__).resolve().parents[1]/'dist/index.html').as_uri())
+    url = 'https://lost-laboratory.test/'
+    html = (Path(__file__).resolve().parents[1]/'dist/index.html').read_text()
+    page.route(url, lambda route: route.fulfill(content_type='text/html', body=html))
+    page.goto(url)
+    page.get_by_role('button',name='Turn right').click()
     page.locator('#openRoof').click()
     assert page.locator('.room-head h2').inner_text() == 'Roof instrument deck'
     assert page.locator('#roofDialog').is_hidden()
@@ -32,11 +36,15 @@ with sync_playwright() as p:
     for _ in range(3):
         page.locator('#revealHint').click()
     assert '0.01 s' in page.locator('#hintList').inner_text()
+    page.get_by_role('button', name='Formulas', exact=True).click()
+    assert '9.81 m/s²' in page.locator('#journal-formulas').inner_text()
+    assert 'Offshore buoy' not in page.locator('#journal-formulas').inner_text()
     page.locator('#closeJournal').click()
     page.locator('#closeSatchel').click()
     page.get_by_role('button',name='Specification plate').press('Enter')
     check_note(page.locator('#roofPlate'))
     plate = page.locator('#roofPlate strong').all_inner_texts()
+    positions = plate[3:5]
     radius = float(plate[0].split()[0])
     target = float(plate[1].split()[0])
     page.keyboard.press('Escape')
@@ -59,6 +67,12 @@ with sync_playwright() as p:
     page.locator('#roofCalibrated').wait_for()
     assert page.locator('#roofCalibrated').is_visible()
     page.get_by_role('button',name='Back to Test laboratory').click()
+    page.locator('#openRoof').wait_for()
+    page.reload()
+    page.locator('#openRoof').wait_for()
+    page.get_by_role('button',name='Turn right').click()
+    assert page.get_by_role('button',name='Inspect Speed calibration bench').is_visible()
+    page.get_by_role('button',name='Turn left').click()
     page.locator('#openRoof').click()
     page.get_by_role('button',name='Rotor controls').click()
     assert 'Result recorded' in page.locator('#roofResult').inner_text()
@@ -72,8 +86,40 @@ with sync_playwright() as p:
     assert '1/4 systems restored' in page.locator('#journalBody').inner_text()
     page.locator('#closeJournal').click()
     page.locator('#closeSatchel').click()
+    page.get_by_role('button', name='Buoy sighting scope').click()
+    check_note(page.locator('#roofRange'))
+    page.locator('#checkRoofRange').click()
+    assert 'Check the signs' in page.locator('#roofRangeStatus').inner_text()
+    assert page.locator('#roofRange .readings').count() == 0
+    station, buoy = [tuple(map(int, value.split(')')[0][1:].split(', '))) for value in positions]
+    displacement = [end-start for start,end in zip(station,buoy)]
+    for axis,value in zip('xyz',displacement):
+        wheel = page.locator('#wheel-roof-'+axis)
+        coarse, fine = ('PageUp','ArrowUp') if value>=0 else ('PageDown','ArrowDown')
+        for _ in range(abs(value)//5):
+            wheel.press(coarse)
+        for _ in range(abs(value)%5):
+            wheel.press(fine)
+        assert int(wheel.get_attribute('aria-valuenow')) == value
+    distance = f'{sqrt(sum(value**2 for value in displacement)):05.1f}'
+    set_digits(page,'roofRangeDistance',distance.replace('.',''))
+    page.locator('#checkRoofRange').click()
+    page.locator('#checkRoofRange').click()
+    assert 'Displacement verified' in page.locator('#roofRangeStatus').inner_text()
+    page.locator('#closeRoof').click()
+    page.locator('#satchelButton').click()
+    page.locator('#journal').click()
+    page.get_by_role('button',name='Experiments',exact=True).click()
+    assert page.get_by_role('heading',name='Buoy range check',exact=True).count()==1
+    page.get_by_role('button',name='Formulas',exact=True).click()
+    assert 'Δz²' in page.locator('#journal-formulas').inner_text()
+    assert 'Vale’s roof log' in page.locator('#journal-formulas').inner_text()
+    assert 'Motion handbook' not in page.locator('#journal-formulas').inner_text()
+    check_note(page.locator('#journal-formulas'))
+    page.locator('#closeJournal').click()
+    page.locator('#closeSatchel').click()
     page.locator('#menuButton').click()
-    page.locator('#upgradeButton').click()
+    page.locator('#saveCheckpointButton').click()
     with page.expect_download() as event:
         page.locator('#exportCheckpoint').click()
     checkpoint = json.loads(event.value.path().read_text())
@@ -81,7 +127,8 @@ with sync_playwright() as p:
     assert checkpoint['investigation']['roof']['success'] is True
 
     restored = browser.new_page(offline=True)
-    restored.goto(page.url)
+    restored.route(url, lambda route: route.fulfill(content_type='text/html', body=html))
+    restored.goto(url)
     restored.locator('#menuButton').click()
     restored.locator('#loadButton').click()
     upload = restored.locator('#importCheckpoint')
@@ -91,6 +138,9 @@ with sync_playwright() as p:
     restored.locator('#loadStatus').filter(has_text='invalid roof calibration').wait_for()
     upload.set_input_files({'name':'roof.json','mimeType':'application/json','buffer':json.dumps(checkpoint).encode()})
     restored.locator('#roofCalibrated').wait_for()
+    restored.get_by_role('button', name='Buoy sighting scope').click()
+    assert 'recorded in your journal' in restored.locator('#roofRangeStatus').inner_text()
+    restored.locator('#closeRoof').click()
     restored.locator('#satchelButton').click()
     restored.locator('#objectivesButton').click()
     assert 'rotor calibrated' in restored.locator('#roofObjective').inner_text()

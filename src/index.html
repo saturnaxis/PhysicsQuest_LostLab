@@ -33,30 +33,42 @@
     <button type="button" id="closeMenu" autofocus>Close</button>
   </div>
   <div class="satchel-actions">
-    <button type="button" id="upgradeButton" class="secondary" aria-haspopup="dialog">Upgrade</button>
+    <button type="button" id="saveCheckpointButton" class="secondary" aria-haspopup="dialog">Save Checkpoint</button>
     <button type="button" id="loadButton" class="secondary" aria-haspopup="dialog">Load checkpoint</button>
     <button type="button" id="ambientToggle" class="secondary" aria-label="Ambient sound settings" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
       Sound <span id="ambientButtonValue">15%</span>
     </button>
-    <button type="button" id="reset" class="secondary">Reset investigation</button>
+    <button type="button" id="reset" class="secondary" aria-haspopup="dialog">Reset investigation</button>
   </div>
   <footer><span class="version" id="version"></span></footer>
 </dialog>
-<dialog id="upgradeDialog" class="survey-detail" aria-labelledby="upgradeTitle">
-  <div class="dialog-head"><h2 id="upgradeTitle">Upgrade investigation</h2><button type="button" id="closeUpgrade" autofocus>Close</button></div>
-  <div class="upgrade-settings">
+<dialog id="resetDialog" class="survey-detail" aria-labelledby="resetTitle">
+  <div class="dialog-head"><h2 id="resetTitle">Reset investigation</h2></div>
+  <p>Clear this investigation’s progress, observations, and notes?</p>
+  <div class="dialog-actions">
+    <button type="button" id="cancelReset" class="secondary" autofocus>Keep playing</button>
+    <button type="button" id="confirmReset">Reset investigation</button>
+  </div>
+</dialog>
+<dialog id="saveCheckpointDialog" class="survey-detail" aria-labelledby="saveCheckpointTitle">
+  <div class="dialog-head"><h2 id="saveCheckpointTitle">Save Checkpoint</h2><button type="button" id="closeSaveCheckpoint" autofocus>Close</button></div>
+  <div class="checkpoint-settings">
     <p>Download a checkpoint before switching versions. In the newer version, choose Load checkpoint in the Menu and select that file to resume.</p>
     <button type="button" id="exportCheckpoint">Download checkpoint</button>
-    <p id="upgradeStatus" role="status" aria-live="polite"></p>
+    <p id="saveCheckpointStatus" role="status" aria-live="polite"></p>
   </div>
 </dialog>
 <dialog id="loadDialog" class="survey-detail" aria-labelledby="loadTitle">
   <div class="dialog-head"><h2 id="loadTitle">Load checkpoint</h2><button type="button" id="closeLoad" autofocus>Close</button></div>
-  <div class="upgrade-settings">
+  <div class="checkpoint-settings">
     <label for="importCheckpoint">Choose a checkpoint file</label>
     <input type="file" id="importCheckpoint" accept=".json,application/json">
     <p id="loadStatus" role="status" aria-live="polite"></p>
+    <div id="loadConfirmation" class="dialog-actions" hidden>
+      <button id="confirmLoad" type="button">Replace current progress</button>
+      <button id="cancelLoad" type="button" class="secondary">Keep current progress</button>
+    </div>
   </div>
 </dialog>
 <dialog id="ambientDialog" class="survey-detail" aria-labelledby="ambientTitle">
@@ -79,5 +91,17 @@
   <button type="button" data-page="evidence" aria-controls="journal-evidence">Evidence</button>
   <button type="button" data-page="experiments" aria-controls="journal-experiments">Experiments</button>
   <button type="button" data-page="notes" aria-controls="journal-notes">My Notes</button>
+  <button type="button" data-page="formulas" aria-controls="journal-formulas">Formulas</button>
 </div><div id="journalBody"></div><div class="dialog-actions"><button id="exportMd">Export Markdown</button><button id="exportCsv">Export latest launch CSV</button></div></dialog>
-<script src="physics.js"></script><script src="ambient.js"></script><script src="app.js"></script></body></html>
+<script src="physics.js"></script><script src="ambient.js"></script>
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/rooms/approach.js"></script>
+<script src="js/rooms/survey.js"></script>
+<script src="js/rooms/lab.js"></script>
+<script src="js/rooms/roof.js"></script>
+<script src="js/rooms/launcher.js"></script>
+<script src="js/rooms/ferry.js"></script>
+<script src="js/rooms/relay-controls.js"></script>
+<script src="js/main.js"></script>
+</body></html>

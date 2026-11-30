@@ -1,0 +1,323 @@
+'use strict';
+function roomEvidence(i) {
+    return [
+        [],
+        [{ id: 'survey-manual', kind: 'book', label: 'Survey handbook', x: 27, y: 25, text: 'Displacement is the change in position, not the position itself. In the common coordinate frame, Δx = x_receiver − x_launcher and Δy = y_receiver − y_launcher. +x points right; +y points up.' }, { id: 'survey-memo', kind: 'paper', label: 'Technician’s note', x: 76, y: 33, text: 'I parked the head at the launcher mark. The dials start at zero here. For each axis, use the receiver reading minus the launcher reading. Set that signed difference in whole meters. Pull the test lever when you’re lined up.' }],
+        [{ id: 'lab-manual', kind: 'book', label: 'Motion handbook', x: 27, y: 25, text: 'A horizontal launch has zero initial vertical velocity. With upward positive, Δy = −gt²/2. For exact drop height h, t = √(2h/g). Horizontal speed is constant: Δx = vₓt, so vₓ = Δx/t. Ignore air resistance.' }, { id: 'lab-memo', kind: 'paper', label: 'Technician’s shift note', x: 76, y: 33, text: '02:10 — The storm tripped the interlock. Vale wants a fresh timing run before we reconnect the launcher. The carriage reads the timer slip, then I set its speed from landing range divided by flight time. A matching run prints a second slip and returns the first. Both go in the station computer. The dockmaster’s tide board is still out by the ferry. — E. Okafor' }],
+        [{ id: 'launcher-manual', kind: 'book', label: 'Ballistics handbook', x: 27, y: 25, text: 'Measure x from the launcher, y upward. For fixed elevation θ, x = v cos(θ)t and y = v sin(θ)t − gt²/2. Eliminate t to find y = x tan(θ) − gx²/[2v² cos²(θ)]. Use the receiver displacement from the survey plate, not its absolute coordinates.' }, { id: 'launcher-memo', kind: 'paper', label: 'Firing notice', x: 76, y: 33, text: 'Distances and angle are exact; use g = 9.81 m/s². The speed wheel reads actual launch speed. Round to the nearest 0.1 m/s, then pull the firing lever. The receiver requires a descending arrival; its lamp confirms a hit.' }],
+        [{ id: 'relay-manual', kind: 'book', label: 'Navigation handbook', x: 27, y: 25, text: 'The velocity relative to shore is the vector sum of the boat velocity relative to water and the current. For a heading θ measured east of north, the eastward component is v_boat sin(θ) + v_current. To land directly opposite, this component must be zero; a westward heading is negative.' }, { id: 'relay-memo', kind: 'paper', label: 'Dockmaster’s note', x: 76, y: 33, text: 'The engine speed relative to water and the eastward current are exact. Use the instrument plate to calculate the heading, rounded to the nearest 0.1°. Set the helm and engage the engine. The dock lamp confirms arrival.' }]
+    ][i];
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (v, n = 2) => Number(v).toFixed(n);
+const fmtSig = v => Number(v).toPrecision(3);
+function updateChrome() {
+    $('version').textContent = 'v' + VERSION;
+    const n = state.done.filter(Boolean).length;
+    $('progressText').textContent = `${n} / 4 systems restored`;
+    $('progress').value = n;
+    $('seedText').textContent = `Investigation: ${state.seed}${storageOK ? '' : ' · session only'}`;
+}
+function evidenceReader(i, title, html) {
+    stationAmbient.cue('paper');
+    $('clueTitle').textContent = title;
+    $('clueText').innerHTML = html;
+    $('clue').hidden = false;
+}
+function readings(items) {
+    return `<div class="readings">${items.map(([k, v]) => `<div class="reading"><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>`;
+}
+function digitReels(id, label, whole, decimals, value = '', locked = false) {
+    const chars = (value === '' ? 0 : Number(value)).toFixed(decimals).padStart(whole + (decimals ? decimals + 1 : 0), '0');
+    let place = whole - 1;
+    return `<div class="digit-control" role="group" aria-label="${esc(label)}" data-digits="${id}">
+    <span>${esc(label)}</span>
+    <div class="digit-reels">${Array.from(chars, char => {
+        if (char === '.')
+            return '<span class="digit-point" aria-hidden="true">.</span>';
+        const power = place--;
+        const name = power < 0 ? ['Tenths', 'Hundredths', 'Thousandths'][-power - 1] : ['Ones', 'Tens', 'Hundreds'][power];
+        return `<button type="button" class="digit-cylinder" role="spinbutton" aria-label="${name} digit" aria-valuemin="0" aria-valuemax="9" aria-valuenow="${char}" ${locked ? 'disabled' : ''}>${char}</button>`;
+    }).join('')}</div>
+    <small>Tap a cylinder to advance it. Use ↑ or ↓ when focused.</small>
+    <input type="number" id="${id}" hidden value="${chars}">
+  </div>`;
+}
+function bindDigitReels() {
+    for (const group of document.querySelectorAll('[data-digits]')) {
+        const cylinders = [...group.querySelectorAll('.digit-cylinder')];
+        const backing = $(group.dataset.digits);
+        function step(cylinder, delta) {
+            stationAmbient.cue('detent');
+            cylinder.textContent = (Number(cylinder.textContent) + delta + 10) % 10;
+            cylinder.setAttribute('aria-valuenow', cylinder.textContent);
+            backing.value = [...group.querySelector('.digit-reels').children].map(node => node.textContent).join('');
+            backing.dispatchEvent(new Event('input'));
+        }
+        cylinders.forEach(cylinder => {
+            cylinder.onclick = () => step(cylinder, 1);
+            cylinder.onkeydown = event => {
+                if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')
+                    return;
+                event.preventDefault();
+                step(cylinder, event.key === 'ArrowUp' ? 1 : -1);
+            };
+        });
+    }
+}
+function clue(i) {
+    if (i === 0)
+        return 'A storm disabled the coastal relay. The capsule launcher can restore its signal, but the survey and test laboratory must first be verified. The service ferry can then be guided back to the station.';
+    if (i === 1)
+        return `The survey chart uses +x toward the receiver and +y upward, with all positions measured from a common origin.${readings([['Launcher x', '' + s.x0 + ' m'], ['Launcher y', '' + s.y0 + ' m'], ['Receiver x', '' + s.x1 + ' m'], ['Receiver y', '' + s.y1 + ' m']])}`;
+    if (i === 2)
+        return `<p class="equipment-stamp">T-02 · Horizontal flight test rig</p>The test rig launches a capsule horizontally from a known height. Its timer starts at release and stops automatically at impact. The test capsule speed is unknown; determine it from the measured range and time. Assume uniform gravity and negligible air resistance. Timing preset, measured time, and landing range use three significant figures. The comparison bench sets actual speed in 0.1 m/s increments without a correction factor.${readings([['Drop height (exact)', s.drop + ' m'], ['Gravity', '9.81 m/s²']])}`;
+    if (i === 3)
+        return `<p class="equipment-stamp">L-03 · Launcher specifications</p>I copied the receiver displacement from Survey Plate S-04. That mark is on the opening’s lower edge. — M. Vale<br><br>The launcher is bolted at a fixed angle. Set its speed dial to the calculated launch speed, rounded to the nearest 0.1 m/s. The angle and surveyed distances are exact. Send the capsule into the receiver on the descending part of its path.${readings([['Angle above horizontal', s.angle + '°'], ['Travel to lower edge', `${s.dx} m right / ${s.dy} m up`], ['Opening half-height', fmt(s.targetHalfHeight, 2) + ' m'], ['Gravity', '9.81 m/s²']])}`;
+    return `<p class="equipment-stamp">F-04 · Tide and ferry instruments</p>The ferry engine runs at a fixed cruising speed relative to the water. Turn the helm into the current to reach the dock directly opposite. The heading is measured from north; west is negative. Treat both speeds as exact and round the heading to the nearest 0.1°.${readings([['Eastward current', fmt(s.current, 1) + ' m/s'], ['Channel width', s.width + ' m'], ['Engine speed (relative to water)', s.north + ' m/s']])}`;
+}
+function observation(i) {
+    return [['Station notice', 'Restore the survey, test laboratory, capsule relay and ferry.'], ['Survey chart · Plate S-04', `Launcher (${s.x0}, ${s.y0}) m; receiver (${s.x1}, ${s.y1}) m; +x toward receiver, +y up.`], ['Horizontal test rig', `Drop ${s.drop} m (exact); unknown test speed; horizontal launch; g=9.81 m/s².`], ['Launcher plate', `Fixed angle ${s.angle}°; receiver displacement ${s.dx} m right, ${s.dy} m up (exact); receiver half-height ${fmt(s.targetHalfHeight, 2)} m; descending arrival required; g=9.81 m/s².`], ['Ferry instruments', `Current ${s.current} m/s east; width ${s.width} m; fixed water-relative engine speed ${s.north} m/s; dock directly north.`]][i];
+}
+function cluePanel(i, revealed) {
+    return `<article class="clue evidence-reader" id="clue" ${revealed ? '' : 'hidden'}><div class="evidence-head"><h3 id="clueTitle">${observation(i)[0]}</h3><button type="button" class="evidence-close" id="closeEvidence" aria-label="Put clue away">Put away</button></div><div id="clueText">${clue(i)}</div></article>`;
+}
+function feedback(message, ok = false) {
+    const el = $('feedback');
+    if (el) {
+        el.className = 'feedback ' + (ok ? 'good' : 'bad');
+        el.textContent = message;
+    }
+}
+function surveyDial(axis, title, description, limit = dialLimits[axis]) {
+    return `<div class="survey-dial"><div class="dial-label">${title}</div><small>${description}</small><div class="dial-wheel" id="wheel-${axis}" tabindex="0" role="slider" aria-label="${title}, meters" aria-valuemin="${-limit}" aria-valuemax="${limit}" aria-orientation="vertical"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="75" fill="#121b18" stroke="#91805a" stroke-width="2"/><path d="M25 128 A73 73 0 1 1 135 128" fill="none" stroke="#b9a67a" stroke-width="2"/>${Array.from({ length: 21 }, (_, i) => {
+        const angle = (-135 + i * 13.5) * Math.PI / 180;
+        const r = i % 5 === 0 ? 59 : 64;
+        return `<path d="M${80 + Math.sin(angle) * r} ${80 - Math.cos(angle) * r}L${80 + Math.sin(angle) * 70} ${80 - Math.cos(angle) * 70}" stroke="#d5c296" stroke-width="${i % 5 === 0 ? 2 : 1}"/>`;
+    }).join('')}<g fill="#e4d6b5" font-size="10" text-anchor="middle"><text x="32" y="137">−${limit}</text><text x="80" y="25">0</text><text x="128" y="137">+${limit}</text></g><g id="needle-${axis}"><circle cx="80" cy="80" r="48" fill="#5e695b" stroke="#a3ad93" stroke-width="3"/><circle cx="80" cy="80" r="40" fill="#36453c" stroke="#18241e" stroke-width="2"/>${Array.from({ length: 12 }, (_, i) => `<path d="M80 36v7" stroke="#9ba88e" stroke-width="3" transform="rotate(${i * 30} 80 80)"/>`).join('')}<path d="M80 38v23" stroke="#f4cb83" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="80" r="10" fill="#202e26" stroke="#a3ad93"/></g></svg></div><output id="read-${axis}" class="dial-readout" aria-live="polite"></output><div class="dial-buttons"><button type="button" data-axis="${axis}" data-step="-1" aria-label="Decrease ${title} by one meter">−</button><button type="button" data-axis="${axis}" data-step="1" aria-label="Increase ${title} by one meter">+</button></div></div>`;
+}
+function updateSignedDial(axis, value, limit) {
+    $('needle-' + axis).setAttribute('transform', `rotate(${value / limit * 135} 80 80)`);
+    $('read-' + axis).textContent = `${value > 0 ? '+' : ''}${value} m`;
+    const wheel = $('wheel-' + axis);
+    wheel.setAttribute('aria-valuenow', value);
+    wheel.setAttribute('aria-valuetext', `${value} meters`);
+    document.querySelectorAll(`[data-axis="${axis}"]`).forEach(button => {
+        const next = value + Number(button.dataset.step);
+        button.disabled = next < -limit || next > limit;
+    });
+}
+// Drag the hub vertically or trace the rim to turn the dial.
+function bindDialPointer(wheel, read, change, { step, span, perPixel, enabled = () => true }) {
+    let drag;
+    wheel.onwheel = event => {
+        if (!enabled() || !event.deltaY)
+            return;
+        event.preventDefault();
+        change(read() - Math.sign(event.deltaY) * step);
+    };
+    wheel.onpointerdown = event => {
+        if (!enabled() || event.button !== 0 || drag)
+            return;
+        const bounds = wheel.getBoundingClientRect();
+        const x = bounds.left + bounds.width / 2;
+        const y = bounds.top + bounds.height / 2;
+        const rim = Math.hypot(event.clientX - x, event.clientY - y) > bounds.width * .29;
+        wheel.focus();
+        wheel.setPointerCapture(event.pointerId);
+        drag = { id: event.pointerId, x, y, rim, angle: Math.atan2(event.clientY - y, event.clientX - x),
+            startY: event.clientY, startValue: read(), rotation: 0 };
+    };
+    wheel.onpointermove = event => {
+        if (drag?.id !== event.pointerId || !enabled())
+            return;
+        if (!drag.rim) {
+            change(drag.startValue + (drag.startY - event.clientY) * perPixel);
+            return;
+        }
+        const angle = Math.atan2(event.clientY - drag.y, event.clientX - drag.x);
+        const delta = angle - drag.angle;
+        drag.rotation += Math.atan2(Math.sin(delta), Math.cos(delta));
+        drag.angle = angle;
+        change(drag.startValue + drag.rotation * span / (1.5 * Math.PI));
+    };
+    wheel.onpointerup = wheel.onpointercancel = wheel.onlostpointercapture = event => {
+        if (drag?.id === event.pointerId)
+            drag = null;
+    };
+}
+function receiptCard(title, lines, status = '') {
+    return `<div class="lab-receipt"><strong>${title}</strong>${lines.map(line => `<span>${esc(line)}</span>`).join('')}${status ? `<small class="receipt-status">${esc(status)}</small>` : ''}</div>`;
+}
+function formatData(d) {
+    return typeof d === 'string' ? d : Object.entries(d).map(([k, v]) => `${k}: ${v === null ? 'not reached' : v}`).join(' · ');
+}
+function journalData(d) {
+    if (typeof d === 'string')
+        return `<p>${esc(d)}</p>`;
+    return `<dl>${Object.entries(d).map(([k, v]) => `<div><dt>${esc(k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2'))}</dt><dd>${esc(v === null ? 'not reached' : typeof v === 'boolean' ? (v ? 'yes' : 'no') : v)}</dd></div>`).join('')}</dl>`;
+}
+const satchel = $('satchelDialog');
+$('satchelButton').onclick = () => satchel.showModal();
+$('closeSatchel').onclick = () => satchel.close();
+const menu = $('menuDialog');
+$('menuButton').onclick = () => menu.showModal();
+$('closeMenu').onclick = () => menu.close();
+const hotspotPreference = 'lost-laboratory-show-hotspots';
+const hotspotToggle = $('highlightHotspots');
+try {
+    hotspotToggle.checked = localStorage.getItem(hotspotPreference) === 'true';
+}
+catch {
+}
+function updateHotspotHighlight() {
+    document.body.classList.toggle('show-hotspots', hotspotToggle.checked);
+}
+hotspotToggle.onchange = () => {
+    updateHotspotHighlight();
+    try {
+        localStorage.setItem(hotspotPreference, String(hotspotToggle.checked));
+    }
+    catch {
+    }
+};
+updateHotspotHighlight();
+function marginNotes() {
+    const { radius, target } = P.roofScenario(state.seed);
+    return [
+        ['Survey alignment', 'A dial moves the head from its parked position. Compare the receiver and launcher on each axis.',
+            'Δx = x_receiver − x_launcher. Δy = y_receiver − y_launcher.',
+            `Use (${s.x1} − ${s.x0}) m for horizontal travel and (${s.y1} − ${s.y0}) m for vertical travel. Keep the signs.`],
+        ['Flight test and speed', 'A horizontal launch starts with zero vertical speed. Time the fall before using the measured range to check speed.',
+            't = √(2h/g). Then vₓ = measured range ÷ measured flight time.',
+            `Use h = ${s.drop} m and g = 9.81 m/s² in the timing equation. Enter three significant figures. Use the two readings on the timer slip to set the carriage to the nearest 0.1 m/s.`],
+        ['Capsule launch', 'The survey marks the lower edge. Use the half-height to locate the middle of the opening.',
+            'D = x tan θ − y. Then v = √[gx²/(2 cos²θ · D)]. Use the same D in both steps.',
+            `Use x = ${s.dx} m, y = (${s.dy} + ${fmt(s.targetHalfHeight, 2)}) m and θ = ${s.angle}°. Set the calculator to degrees. Keep three decimal places or more in D and round the speed to 0.1 m/s.`],
+        ['Ferry crossing', 'To arrive directly opposite, the ferry’s westward velocity through the water must cancel the eastward current.',
+            'v_boat sin θ + v_current = 0. Solve for the signed angle from north.',
+            `Enter −${fmt(s.current, 1)}/${s.north} into inverse sine in degrees. Keep the westward sign and round to 0.1°.`],
+        ['Roof rotor calibration', 'The rim moves at constant speed, but its velocity changes direction. The centripetal acceleration points toward the axis.',
+            'v = 2πr/T and a_c = v²/r. Substitute for v and solve for the period: T = 2π√(r/a_c).',
+            `Use r = ${fmt(radius, 2)} m and a_c = ${fmt(target, 2)} m/s². Round only the final period to 0.01 s.`]
+    ];
+}
+function setupJournalHints() {
+    const picker = $('hintTopic');
+    const reveal = $('revealHint');
+    const list = $('hintList');
+    const notes = marginNotes();
+    let level = 0;
+    const labels = ['Concept', 'Equation', 'Substitution check'];
+    picker.innerHTML = notes.map(([name], index) => `<option value="${index}">${esc(name)}</option>`).join('');
+    picker.value = String(Math.max(0, state.room - 1));
+    function resetHints() {
+        level = 0;
+        list.replaceChildren();
+        reveal.disabled = false;
+        reveal.textContent = 'Reveal concept';
+    }
+    picker.onchange = resetHints;
+    reveal.onclick = () => {
+        if (level >= labels.length)
+            return;
+        const hint = document.createElement('li');
+        hint.textContent = `${labels[level]} · ${notes[Number(picker.value)][level + 1]}`;
+        list.append(hint);
+        level++;
+        reveal.disabled = level === labels.length;
+        reveal.textContent = reveal.disabled ? 'All hints revealed' : `Reveal ${labels[level].toLowerCase()}`;
+    };
+    $('marginNotes').open = false;
+    resetHints();
+}
+$('objectivesButton').onclick = () => {
+    $('objectiveList').innerHTML = goals.map((goal, index) => `<li>${state.done[index] ? '✓ ' : ''}${esc(goal)}${state.done[index] ? ' <span class="sr">completed</span>' : ''}</li>`).join('');
+    $('roofObjective').textContent = state.roof?.success
+        ? 'Optional: Roof anemometer rotor calibrated.'
+        : 'Optional: Calibrate the roof anemometer rotor.';
+    $('objectivesDialog').showModal();
+};
+function updateWorkingNotes() {
+    $('workingList').textContent = state.notes || 'No notes yet.';
+}
+$('workingButton').onclick = () => {
+    updateWorkingNotes();
+    $('workingDialog').showModal();
+};
+$('workingInput').onkeydown = event => {
+    if (event.key !== 'Enter' || event.isComposing)
+        return;
+    event.preventDefault();
+    const note = event.currentTarget.value.trim();
+    if (!note)
+        return;
+    const location = rooms[state.room][1];
+    state.notes = [state.notes, `${location} — ${note}`].filter(Boolean).join('\n');
+    save();
+    updateWorkingNotes();
+    event.currentTarget.value = '';
+    $('workingStatus').textContent = storageOK ? 'Note saved.' : 'Note kept for this session.';
+};
+$('closeObjectives').onclick = () => $('objectivesDialog').close();
+$('closeWorking').onclick = () => $('workingDialog').close();
+const discoveredFormulas = [
+    ['survey-manual', 'Survey handbook', 'Δx = x_receiver − x_launcher; Δy = y_receiver − y_launcher'],
+    ['lab-manual', 'Motion handbook', 'Δy = −gt²/2; t = √(2h/g); Δx = vₓt; vₓ = Δx/t'],
+    ['draft-book', 'Kinematics notebook', 'x = v₀ cos(θ)t; y = v₀ sin(θ)t − gt²/2'],
+    ['draft-sticky', 'Pencilled reminder', 't = x_f/[v₀ cos(θ)]; y = x tan(θ) − gx²/[2v₀² cos²(θ)]'],
+    ['relay-manual', 'Navigation handbook', 'v_east, shore = v_boat sin(θ) + v_current'],
+    ['roof-log', 'Vale’s roof log', 'v = 2πr/T; a_c = v²/r'],
+    ['roof-range', 'Offshore buoy range check', 'Δr = Δx î + Δy ĵ + Δz k̂; |Δr| = √(Δx² + Δy² + Δz²)']
+];
+function formulaPages() {
+    return [
+        ['Constant', 'Standard gravity', 'g = 9.81 m/s²'],
+        ...discoveredFormulas.filter(([id]) => state.clues[id]).map(([, title, equations]) => ['Discovered equation', title, equations])
+    ].map(([label, title, text]) => `<article class="journal-entry"><small>${esc(label)}</small><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`);
+}
+function openJournal(initial = 'evidence') {
+    stationAmbient.cue('paper');
+    setupJournalHints();
+    const sections = { evidence: [], experiments: [], notes: [], formulas: formulaPages() };
+    state.entries.forEach((entry, index) => {
+        const category = entry.kind === 'Observation' ? 'evidence' : 'experiments';
+        const contents = entry.kind === 'Receipts'
+            ? Object.entries(entry.data).map(([title, lines]) => receiptCard(esc(title), lines.split(' · '))).join('')
+            : journalData(entry.data);
+        sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
+    });
+    sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(state.notes || 'No notes entered.')}</p></article>`);
+    $('journalBody').innerHTML = `<div class="notebook-title"><span>Coastal signal station · Field book 04</span><h3>Investigation ${esc(state.seed)}</h3><p>${state.done.filter(Boolean).length}/4 systems restored</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
+    function select(key) {
+        for (const button of $('journalTabs').querySelectorAll('button')) {
+            const active = button.dataset.page === key;
+            button.setAttribute('aria-pressed', String(active));
+            $('journal-' + button.dataset.page).hidden = !active;
+        }
+    }
+    for (const button of $('journalTabs').querySelectorAll('button'))
+        button.onclick = () => select(button.dataset.page);
+    $('exportCsv').disabled = !state.lastLaunch;
+    select(typeof initial === 'string' ? initial : 'evidence');
+    $('journalDialog').showModal();
+}
+function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('exportMd').onclick = () => {
+    const lines = [`# Chapter 4 investigation — ${state.seed}`, `Version: ${VERSION}`, `Completed: ${state.done.filter(Boolean).length}/4`, '', '## Field record', ...state.entries.flatMap(e => [`### ${e.kind}: ${e.title}`, formatData(e.data), '']), '## Working notes', state.notes, '', '## Assignment write-up', '### Problem', 'State the objective of each task.', '### Model', 'Describe coordinate systems, assumptions and relevant laws.', '### Math', 'Show symbolic reasoning followed by numerical calculations with units.', '### Conclusion', 'Explain the outcome and physical reasonableness.', '### Verification', 'Use Python to independently calculate the trajectory and compare against the exported CSV.', ''];
+    download(`ch04-${state.seed}-journal.md`, lines.join('\n'), 'text/markdown');
+};
+$('exportCsv').onclick = () => {
+    if (!state.lastLaunch)
+        return;
+    const r = state.lastLaunch.result;
+    download(`ch04-${state.seed}-launch.csv`, ['t_s,x_m,y_m,vx_m_s,vy_m_s', ...r.samples.map(p => [p.t, p.x, p.y, p.vx, p.vy].map(v => v.toFixed(8)).join(','))].join('\n') + '\n', 'text/csv');
+};

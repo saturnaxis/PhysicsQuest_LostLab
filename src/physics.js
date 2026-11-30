@@ -83,6 +83,22 @@
     const n = hash(seed);
     return {radius:[1.20,1.50,1.80][n%3], target:[3.00,4.50,6.00][Math.floor(n/3)%3]};
   }
+  function roofRangeScenario(seed) {
+    const index = hash(seed) % 27;
+    return {
+      station: [12,-4,18],
+      buoy: [[92,116,140][index%3],[-35,20,44][Math.floor(index/3)%3],[-2,0,2][Math.floor(index/9)]],
+      maxRange: 120
+    };
+  }
+  function roofRange({station,buoy,maxRange}, components, distance) {
+    const displacement = buoy.map((value,axis)=>value-station[axis]);
+    const range = Math.hypot(...displacement);
+    return {
+      displacement, range, inRange:range<=maxRange,
+      accepted:displacement.every((value,axis)=>value===components[axis]) && distance===round(range,1)
+    };
+  }
   function roofRotor({radius,target}, period) {
     if (!Number.isFinite(period)||period<=0||period>9.99) throw new RangeError('Invalid rotor period');
     const omega = 2*Math.PI/period;
@@ -90,5 +106,5 @@
     const expected = round(2*Math.PI*Math.sqrt(radius/target),2);
     return {period,acceleration,success:round(period,2)===expected};
   }
-  return {roofScenario,roofRotor,helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
+  return {roofScenario,roofRotor,roofRangeScenario,roofRange,helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
 });

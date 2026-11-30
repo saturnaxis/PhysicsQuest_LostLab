@@ -58,7 +58,7 @@ Watch the ferry from the river-helm window. A successful crossing lights the opp
 
 Open **Vale’s margin notes** in the journal for optional concept, equation, and substitution hints. Enable **Highlight interactive objects** in the **Field Satchel** to mark inspectable objects.
 
-Before opening a newer standalone build, choose **Menu → Upgrade → Download checkpoint**. In the new build, choose **Menu → Load checkpoint** and select the JSON file. The current room and view, puzzle progress, readings, and journal resume from that file.
+Before opening a newer standalone build, choose **Menu → Save Checkpoint → Download checkpoint**. In the new build, choose **Menu → Load checkpoint** and select the JSON file. The current room and view, puzzle progress, readings, and journal resume from that file.
 
 Quiet instrument and movement cues follow the Sound settings. Doors and turns use short transitions that respect reduced-motion preferences.
 

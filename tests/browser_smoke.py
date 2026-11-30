@@ -19,11 +19,13 @@ with sync_playwright() as p:
  assert satchel.evaluate('(el) => el === document.activeElement')
  menu = page.locator('#menuButton')
  menu.press('Enter')
- assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Upgrade', 'Load checkpoint', 'Sound 15%', 'Reset investigation']
+ assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Save Checkpoint', 'Load checkpoint', 'Sound 15%', 'Reset investigation']
  assert page.locator('#version').inner_text().startswith('v')
  check_note(page.locator('#menuDialog'))
- page.once('dialog',lambda dialog: dialog.dismiss())
  page.locator('#reset').click()
+ assert page.locator('#cancelReset').evaluate('(el) => el === document.activeElement')
+ page.keyboard.press('Escape')
+ assert page.locator('#reset').evaluate('(el) => el === document.activeElement')
  assert page.get_by_role('dialog', name='Menu', exact=True).is_visible()
  page.keyboard.press('Escape')
  assert menu.evaluate('(el) => el === document.activeElement')
@@ -34,15 +36,18 @@ with sync_playwright() as p:
  for _ in range(s['dx']%5):page.keyboard.press('ArrowUp')
  for _ in range(s['dy']):page.locator('[data-axis="dy"][data-step="1"]').click()
  page.locator('#surveyActivate').click();page.locator('#closeEvidence').click();page.locator('#surveyDoor').click();
+ for direction, tip in [('left', 'M3%2012'), ('right', 'M21%2012')]:
+  turn = page.get_by_role('button', name=f'Turn {direction}', exact=True)
+  assert tip in turn.evaluate('(el) => getComputedStyle(el).cursor')
  page.locator('#labExit').click()
  assert 'computer controls' in page.locator('#labRoomStatus').inner_text()
- page.get_by_role('button',name='Turn right').click()
+ for _ in range(2): page.get_by_role('button',name='Turn right').click()
  page.get_by_role('button',name='Inspect Speed calibration bench').click()
  assert page.locator('#benchRun').is_disabled()
  assert page.locator('#insertTiming').is_disabled()
  page.locator('#closeLab').click()
  assert page.get_by_role('button',name='Turn right').is_disabled()
- for _ in range(2): page.get_by_role('button',name='Turn left').click()
+ for _ in range(3): page.get_by_role('button',name='Turn left').click()
  page.get_by_role('button',name='Inspect Flight timer').click()
  set_digits(page,'labPrediction','0300')
  page.locator('#labRelease').click()
@@ -56,7 +61,7 @@ with sync_playwright() as p:
  page.locator('#takeTiming').click()
  page.locator('#closeLab').click()
  page.set_content(html)
- for _ in range(2): page.get_by_role('button',name='Turn right').click()
+ for _ in range(3): page.get_by_role('button',name='Turn right').click()
  page.get_by_role('button',name='Inspect Speed calibration bench').click()
  assert page.locator('#benchRun').is_disabled()
  page.locator('#insertTiming').click()
@@ -77,7 +82,7 @@ with sync_playwright() as p:
  assert joint.count()==1 and joint.locator('.lab-receipt').count()==2
  page.locator('#closeJournal').click()
  page.locator('#closeSatchel').click()
- page.get_by_role('button',name='Turn left').click()
+ for _ in range(2): page.get_by_role('button',name='Turn left').click()
  page.get_by_role('button',name='Inspect Station computer').click()
  page.locator('#computerTiming').click()
  assert 'Waiting for the second' in page.locator('[data-lab-panel="computer"] [role="status"]').first.inner_text()
@@ -94,8 +99,11 @@ with sync_playwright() as p:
  page.locator('#labExit').click()
  page.get_by_role('button',name='Inspect launcher console').click()
  page.locator('#actionRun').click()
- assert 'Draft a launch plan' in page.locator('#feedback').inner_text()
- page.locator('#closeLaunchControl').click()
+ page.locator('#windowImpact[data-kind="short"]').wait_for()
+ assert 'drafting table' not in page.locator('#windowOutcome').inner_text()
+ page.get_by_role('button',name='Inspect launcher console').click()
+ page.locator('#actionRun').click()
+ page.locator('#windowOutcome').filter(has_text='drafting table').wait_for()
  page.get_by_role('button',name='Turn left').click()
  page.get_by_role('button',name='Read scribbled launch parameters').click()
  assert '0.30 m' in page.locator('#launchClue').inner_text()
@@ -148,6 +156,7 @@ with sync_playwright() as p:
  page.locator('#actionRun').click()
  page.locator('#windowImpact[data-kind="hit"]').wait_for()
  assert 'Relay restored' in page.locator('#windowOutcome').inner_text()
+ assert page.locator('#next').inner_text() == '›'
  assert page.locator('.station-beacon').is_visible()
  page.set_content(html)
  assert page.locator('.station-beacon').is_visible()
@@ -163,7 +172,8 @@ with sync_playwright() as p:
  page.locator('#actionRun').click()
  assert page.locator('#ferryHelm').is_hidden()
  assert page.locator('#riverOutcome').inner_text()=='Ferry underway…'
- page.locator('#riverOutcome').filter(has_text='Ferry landed').wait_for()
+ page.locator('#riverOutcome').filter(has_text='Turn the helm farther').wait_for()
+ assert page.locator('#openFerryHelm').evaluate('(el) => el === document.activeElement')
  assert page.locator('.ferry-scene .station-beacon').count()==0
  page.locator('#openFerryHelm').click()
  heading=page.evaluate("LabPhysics.round(-Math.asin(LabPhysics.scenario('DEMO-04').current/LabPhysics.scenario('DEMO-04').north)*180/Math.PI,1)");page.locator('#actionWheel').focus();steps=round(-heading*10)
@@ -200,6 +210,7 @@ with sync_playwright() as p:
   page.locator('#workingInput').press('Enter')
   assert page.locator('#workingInput').input_value()==''
  page.locator('#closeWorking').click()
+ assert page.locator('#workingButton').evaluate('(el) => el === document.activeElement')
  page.locator('#closeSatchel').click()
  page.set_content(html)
  page.locator('#satchelButton').click()
@@ -207,6 +218,7 @@ with sync_playwright() as p:
  assert 'aim into the current' in page.locator('#workingList').inner_text()
  assert 'save the heading' in page.locator('#workingList').inner_text()
  page.locator('#closeWorking').click()
+ assert page.locator('#workingButton').evaluate('(el) => el === document.activeElement')
  page.locator('#closeSatchel').click()
  page.locator('#satchelButton').click()
  page.locator('#journal').click();page.get_by_role('button',name='Experiments',exact=True).click();assert 'Flight timer preset' in page.locator('#journalBody').inner_text();assert 'Speed calibration bench' in page.locator('#journalBody').inner_text();assert 'Calibration receipts' in page.locator('#journalBody').inner_text();assert not errors,errors
@@ -228,4 +240,32 @@ with sync_playwright() as p:
  assert direct.locator('#takeTiming').is_enabled()
  assert not errors,errors
  print('Reported 6 m / 1.11 s case passed without inspection; clock visibly advances and speed bench unlocks.')
+
+ phone=b.new_page(offline=True, viewport={'width':320,'height':568}, reduced_motion='reduce')
+ phone.add_init_script("""localStorage.setItem('lost-laboratory-ch04-v1',JSON.stringify({
+   schema:3,seed:'DEMO-04',approach:6,room:3,done:[true,true,false,false],clues:{},notes:'',entries:[]
+ }));""")
+ phone.goto((Path(__file__).resolve().parents[1]/'dist/index.html').as_uri())
+ for trigger, child, close in [('#satchelButton','#objectivesButton','#closeSatchel'),('#menuButton','#loadButton','#closeMenu')]:
+  phone.locator(trigger).click()
+  phone.locator(child).click()
+  phone.keyboard.press('Escape')
+  assert phone.locator(child).evaluate('(el) => el === document.activeElement')
+  phone.locator(close).click()
+  assert phone.locator(trigger).evaluate('(el) => el === document.activeElement')
+ phone.get_by_role('button',name='Inspect launcher console').click()
+ preset=phone.locator('#actionPreset')
+ assert preset.evaluate("(el) => getComputedStyle(el).width === getComputedStyle(el).maxWidth")
+ assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')
+ phone.close()
+
+ opt_in=b.new_page(offline=True,reduced_motion='reduce')
+ opt_in.add_init_script("""localStorage.setItem('lost-laboratory-ch04-v1',JSON.stringify({
+   schema:3,seed:'DEMO-04',approach:6,room:3,done:[true,true,false,false],clues:{},notes:'',entries:[]
+ }));""")
+ opt_in.goto((Path(__file__).resolve().parents[1]/'dist/index.html').as_uri()+'?requirePlan=1')
+ opt_in.get_by_role('button',name='Inspect launcher console').click()
+ opt_in.locator('#actionRun').click()
+ assert 'Draft a launch plan' in opt_in.locator('#feedback').inner_text()
+ print('Instructor opt-in requires the plan before test-firing.')
  b.close()

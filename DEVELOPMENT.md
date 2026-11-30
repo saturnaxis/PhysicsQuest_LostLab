@@ -10,9 +10,12 @@ For each new patch, run `npm version patch --no-git-tag-version`, add the padded
 
 ## Source map
 
-- `src/app.js`: scenes, local environmental clue definitions (`roomEvidence`), equipment controls, notebook, progression and persistence.
+- `src/js/state.js`: investigation state, migrations, and checkpoints.
+- `src/js/ui.js`: shared instrument controls, evidence, journal, hints, and exports.
+- `src/js/rooms/`: room scenes, equipment, and shared relay controls.
+- `src/js/main.js`: room routing and startup. Keep it last in the scripts listed in `src/index.html`. The build uses that order to bundle the scripts in a single private scope.
 - `src/physics.js`: deterministic scenarios and analytical models.
-- `src/style.css`: room, clue-object, apparatus and notebook styling.
+- `src/style.css`: room, hotspot, apparatus and notebook styling.
 - `src/index.html`: shell, navigation and journal dialog.
 - `scripts/build.cjs`: dependency-free standalone HTML build. The build embeds both room and approach WebPs in the same HTML used for Pages and offline play.
 - `tests/physics.test.cjs`: numerical model regressions.

@@ -39,7 +39,7 @@ with sync_playwright() as p:
         page.locator('#closeEvidence').click(); assert page.locator('#clue').is_hidden()
         for j in range(2):
             if i == 2 and j == 1:
-                for _ in range(2): page.get_by_role('button',name='Turn right').click()
+                for _ in range(3): page.get_by_role('button',name='Turn right').click()
             obj=page.locator('[data-evidence]').nth(j)
             obj.click();assert page.locator('#clue').is_visible(); check_note(page.locator('#clue'));assert len(page.locator('#clueText').inner_text())>50
             page.locator('#closeEvidence').click();obj.click();page.locator('#closeEvidence').click()

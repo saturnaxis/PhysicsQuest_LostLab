@@ -136,12 +136,15 @@ var stationAmbient = (() => {
     gravel: [[0,.15,1300,.10]],
     paper: [[0,.12,2400,.075]],
     detent: [[0,.028,1900,.12]],
-    lever: [[0,.13,360,.18],[.065,.055,1250,.075]],
+    lever: [[0,.13,360,.18],[.065,.055,1250,.075],[0,.09,140,.13,'triangle',55]],
     latch: [[0,.11,630,.19],[.10,.15,520,.11,'sine']],
-    launch: [[0,.24,1650,.18]],
+    launch: [[0,.24,1650,.18],[0,.09,140,.18,'sine',55]],
+    hit: [[0,.45,660,.18,'sine'],[0,.45,990,.09,'sine']],
+    horn: [[0,.7,185,.19,'sawtooth'],[0,.7,277,.10,'triangle']],
     splash: [[0,.35,950,.17]],
     printer: [[0,.05,1000,.10],[.085,.05,1100,.10],[.17,.05,980,.10]]
   };
+  const variedCues = new Set(['step','gravel','paper','detent']);
   let noise, lastDetent = -1;
   function cue(name) {
     if (!context || context.state!=='running' || muted || volume===0) return;
@@ -150,19 +153,29 @@ var stationAmbient = (() => {
       if (now-lastDetent<.06) return;
       lastDetent=now;
     }
-    for (const [delay,duration,frequency,level,tone] of cues[name]??[]) {
+    const pitch = variedCues.has(name) ? .92+Math.random()*.16 : 1;
+    for (const [delay,duration,frequency,level,tone,endFrequency] of cues[name]??[]) {
       const start=now+delay;
       const end=start+duration;
       const gain=context.createGain();
       gain.gain.setValueAtTime(.0001,start);
-      gain.gain.linearRampToValueAtTime(level,start+Math.min(.009,duration/3));
+      gain.gain.linearRampToValueAtTime(level,start+(name==='horn'?.24:Math.min(.009,duration/3)));
       gain.gain.exponentialRampToValueAtTime(.0001,end);
       gain.connect(master);
       if (tone) {
         const source=context.createOscillator();
         source.type=tone;
         source.frequency.value=frequency;
-        source.connect(gain);
+        if (endFrequency) {
+          source.frequency.setValueAtTime(frequency,start);
+          source.frequency.exponentialRampToValueAtTime(endFrequency,end);
+        }
+        if (name==='horn') {
+          const filter=context.createBiquadFilter();
+          filter.type='lowpass';
+          filter.frequency.value=480;
+          source.connect(filter).connect(gain);
+        } else source.connect(gain);
         source.start(start);
         source.stop(end);
         continue;
@@ -176,7 +189,7 @@ var stationAmbient = (() => {
       const filter=context.createBiquadFilter();
       source.buffer=noise;
       filter.type='bandpass';
-      filter.frequency.value=frequency;
+      filter.frequency.value=frequency*pitch;
       filter.Q.value=.8;
       source.connect(filter).connect(gain);
       source.start(start,0,duration);

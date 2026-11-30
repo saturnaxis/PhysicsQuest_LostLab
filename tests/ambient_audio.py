@@ -28,6 +28,19 @@ with sync_playwright() as playwright:
     page.evaluate('window.beforeDetent=foleyStarts')
     page.locator('#wheel-dx').press('ArrowRight')
     page.wait_for_function('foleyStarts>beforeDetent')
+    wheel=page.locator('#wheel-dx')
+    before=int(wheel.get_attribute('aria-valuenow'))
+    wheel.hover()
+    page.mouse.wheel(0,-120)
+    page.wait_for_function('(value) => +document.querySelector("#wheel-dx").getAttribute("aria-valuenow") === value', arg=before+1)
+    bounds=wheel.bounding_box()
+    x,y=bounds['x']+bounds['width']/2,bounds['y']+bounds['height']/2
+    radius=bounds['width']*.35
+    page.mouse.move(x,y-radius)
+    page.mouse.down()
+    page.mouse.move(x+radius,y,steps=8)
+    page.mouse.up()
+    assert int(wheel.get_attribute('aria-valuenow')) > before+1
     page.locator('#closeEvidence').click()
     assert 'data:image/svg+xml' in page.locator('#inspect').evaluate('(el) => getComputedStyle(el).cursor')
     for count, (room, duration) in enumerate([(2,17),(3,22),(4,22),(5,22),(2,17)], start=3):

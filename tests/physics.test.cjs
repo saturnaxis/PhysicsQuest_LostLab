@@ -28,3 +28,30 @@ test('all nine roof targets accept the nearest 0.01 s and reject a neighboring s
     }
   }
 });
+
+test('every seeded buoy position has a signed, verifiable three-dimensional displacement', () => {
+  const seen = new Set();
+  const outcomes = new Set();
+  for (let i=0;i<10000 && seen.size<27;i++) {
+    const scenario = P.roofRangeScenario('BUOY-'+i);
+    const key = scenario.buoy.join(',');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const displacement = scenario.buoy.map((coordinate,axis)=>coordinate-scenario.station[axis]);
+    const distance = Math.sqrt(displacement.reduce((sum,value)=>sum+value**2,0));
+    const rounded = Number(distance.toFixed(1));
+    const result = P.roofRange(scenario,displacement,rounded);
+    assert.deepEqual(result.displacement,displacement);
+    assert.ok(Math.abs(result.range-distance)<1e-10);
+    assert.equal(result.inRange,distance<=scenario.maxRange);
+    outcomes.add(result.inRange);
+    assert.equal(result.accepted,true);
+    assert.equal(P.roofRange(scenario,displacement,rounded+.1).accepted,false);
+    for (let axis=0;axis<3;axis++) {
+      const wrong = displacement.map((value,index)=>axis===index?-value:value);
+      assert.equal(P.roofRange(scenario,wrong,rounded).accepted,false);
+    }
+  }
+  assert.equal(seen.size,27);
+  assert.equal(outcomes.size,2);
+});
