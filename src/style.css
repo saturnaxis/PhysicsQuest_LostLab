@@ -424,3 +424,10 @@ main { width: 100%; flex: 1; min-height: 0; margin: 0 auto; padding: .25rem; dis
 .transition-scene[data-route="launcher"] .lab-art { background-image: url("assets/launcher-passage.webp"); }
 .transition-door { --left: 33%; --top: 8%; --width: 34%; --height: 55%; }
 .transition-scene[data-route="launcher"] .transition-door { --top: 21%; --height: 55%; }
+
+/* Keep controls clear of cutouts and the home indicator when using the full viewport. */
+body {
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}

@@ -52,6 +52,22 @@ function render() {
         };
     bind();
 }
+// Fullscreen requires a gesture. Try once per page so leaving fullscreen stays voluntary.
+function enableMobileFullscreen() {
+    if (!matchMedia('(any-pointer: coarse)').matches || matchMedia('(display-mode: standalone)').matches
+        || navigator.standalone || !document.fullscreenEnabled || !document.documentElement.requestFullscreen)
+        return;
+    const room = $('room');
+    function enter(event) {
+        if (!event.isTrusted || !event.target.closest('button'))
+            return;
+        room.removeEventListener('click', enter, true);
+        if (!document.fullscreenElement)
+            document.documentElement.requestFullscreen().catch(() => {});
+    }
+    room.addEventListener('click', enter, true);
+}
+enableMobileFullscreen();
 save();
 $('journal').onclick = openJournal;
 $('closeJournal').onclick = () => $('journalDialog').close();

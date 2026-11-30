@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.43
+
+- Request fullscreen on the first mobile gameplay tap where supported, with safe-area padding and a regular viewport fallback.
+
 ## 0.0.42
 
 - Add a halfway-up view on the roof staircase and a sheltered passage from the lab to the launcher. Both routes support backtracking and checkpoint restore.
