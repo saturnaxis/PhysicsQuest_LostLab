@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.01**. Registered the Instrument House, added its regional and direct assignment entries, and opened the approach, hall and workshop route for navigation testing.
+Current version: **0.1.02**. Added the shaft caliper, mixed-unit stock readings, clearance trials and fitting gate.
 
 **A scientific mystery for University Physics I**
 
