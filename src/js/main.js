@@ -45,6 +45,11 @@ const roomViews = {
 
 
 function render() {
+    if (houseState) {
+        renderHouse();
+        return;
+    }
+    $('chapterNotes').hidden = false;
     updateChrome();
     stationAmbient.setRoom(state.room, dockStep);
     const i = state.room;
@@ -81,6 +86,11 @@ function enableMobileFullscreen() {
 }
 enableMobileFullscreen();
 save();
+try {
+    if (localStorage.getItem(activeHouseKey) === 'true') houseState = loadHouse();
+} catch {
+    storageOK = false;
+}
 $('journal').onclick = openJournal;
 $('closeJournal').onclick = () => $('journalDialog').close();
 const resetDialog = $('resetDialog');
@@ -89,6 +99,13 @@ $('cancelReset').onclick = () => resetDialog.close();
 $('confirmReset').onclick = () => {
     resetDialog.close();
     menu.close();
+    if (houseState) {
+        houseState = newHouse(houseState.seed);
+        saveHouse();
+        render();
+        $('room').focus();
+        return;
+    }
     state = fresh(state.seed);
     s = station.scenario(state.seed);
     go(0, undefined, 'restore');

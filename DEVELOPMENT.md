@@ -1,5 +1,20 @@
 # Development and deployment
 
+## Tier 2 — Instrument House
+
+The Tier 2 packages share a cumulative source tree. The version selects which room interactions are enabled in the `0.1.01`–`0.1.06` snapshots. The `0.2.00` milestone enables the certified departure door. Run `npm test` and `npm run build` from an extracted source package. Each web package launches from its own `index.html` offline.
+
+The room and viewpoint registry is in `src/js/areas.js`. `src/js/instrument-model.js` contains independent v1 scenario generation and pure apparatus models. `src/js/instrument-house.js` registers routes, visual scenes, evidence, goals and interactions. House progress has its own save per mode and a version 3 checkpoint envelope. Existing Chapter 4 export versions 1–2 still import. Upgrading a route preview saved beyond a newly locked door resumes in the workshop that now controls access.
+
+| Task | Evidence required | Trial and acceptance |
+| --- | --- | --- |
+| Seat the collar | Caliper reading in mm. Maker’s plate lists stock bores in cm and specifies diametral clearance. | Convert stock bore to mm and subtract shaft diameter. The inclusive 0.05–0.15 mm band is checked in integer hundredths of a millimetre. |
+| Calibrate the divider | The log provides count and exact gate duration. The manual gives the target and the divider relationship. | Divide the count by gate duration to find the input rate. Set an integer number of pulses per output and submit a prediction. Prediction, sensor and target must agree at 0.01 s resolution. The measured result uses the simulation model. |
+| Certify the instrument | The certification docket explains which slips the press checks. | Recheck both accepted trials against the active scenario, then print one certificate. |
+| Investigate dimensions | The pendulum maker’s notebook specifies length and acceleration as the model variables. | Compare the units of each proposed expression. The successful optional trial records the time dimension and leaves the multiplier undetermined. |
+
+The six square WebPs share normalized hotspot and indicator coordinates. Stage 6 adds the room art and score, with named fallback controls in each illustrated view. See `SOUND-ATTRIBUTION.md` for the regional score provenance. Run `python3 tests/instrument_house.py` against the built milestone for an offline desktop and simulated touch playthrough. Set `CHROMIUM_PATH` for a custom Chromium executable. The test derives its settings from the HTML evidence and checks retry, focus return, checkpoint validation and journal exports.
+
 ### v0.1.00
 
 Completed Tier 1 for the Coastal Signal Station, with an offline build, isolated play modes and backward-compatible checkpoint import.
@@ -81,6 +96,6 @@ The design reference was `LostLaboratory-Area-Style-Guide-v2-draft(1).md` (SHA-2
 ### Tier 1 release structure
 
 - `src/js/areas.js` defines stable chapter, room and viewpoint IDs, route gates, and the legacy coordinate mapping. `station-content.js` registers the existing Chapter 4 scenario functions, evidence and formula references.
-- Envelope 2 writes the active area and per-area progress by stable area ID. The only playable area is Chapter 4. Future chapters have no progress slots. The original campaign save key remains the default and the assignment uses its own key. Audio preferences remain shared.
+- Envelope 2 writes the active area and per-area progress by stable area ID. At the Tier 1 milestone the only playable area was Chapter 4. Its original envelope remains supported. The original campaign save key remains the default and the assignment uses its own key. Audio preferences remain shared.
 - The asset manifest includes artwork and audio referenced by the built sources. The build rejects missing registrations, unused entries and missing files.
 - The release web ZIP contains the standalone HTML and version metadata. The source ZIP includes the original Pages and automatic release workflow.

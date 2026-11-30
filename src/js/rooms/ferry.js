@@ -45,8 +45,8 @@ function stationFinale() {
 function bindFinale() {
     $('completeJournal').onclick = () => $('stationFinale').showModal();
     $('closeFinale').onclick = () => $('stationFinale').close();
-    $('finaleJournal').onclick = () => $('exportMd').onclick();
-    $('finaleTrajectory').onclick = () => $('exportCsv').onclick();
+    $('finaleJournal').onclick = () => exportJournalMarkdown({area: station, progress: state});
+    $('finaleTrajectory').onclick = () => exportJournalCsv({area: station, progress: state});
 }
 function ferryScene() {
     const landmarks = ferryLandmarks[dockStep];

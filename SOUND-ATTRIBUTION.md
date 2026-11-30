@@ -16,3 +16,8 @@ Instrument and interaction cues are synthesized in the game from noise and a sin
 ## Music
 
 - **Timber and Tide** — soundtrack supplied by Billy Quarles. The game edit trims trailing silence and crossfades the loop boundary.
+
+## Instrument House
+
+- **Instrument House score** (`src/assets/audio/instrument-house.mp3`), original synthesized 16-bar instrumental produced for this release with plucked keyboard and breathy woodwind-like voices. Mono, approximately 42 seconds, arranged to loop.
+- The house reuses the existing lab room tone and synthesized step, paper, detent, latch and printer cues documented above.

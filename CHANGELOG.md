@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.01
+
+- Registered the Instrument House, added its regional and direct assignment entries, and opened the approach, hall and workshop route for navigation testing.
+
 ## 0.1.00
 
 - Completed Tier 1 for the Coastal Signal Station, with an offline build, isolated play modes and backward-compatible checkpoint import.

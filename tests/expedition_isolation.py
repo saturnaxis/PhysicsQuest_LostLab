@@ -13,7 +13,7 @@ with sync_playwright() as playwright:
     def mode(button):
         page.locator('#menuButton').click()
         page.locator('#regionButton').click()
-        assert page.locator('#regionDestinations').inner_text().count('Future destination') == 3
+        assert page.locator('#regionDestinations').inner_text().count('Future destination') == 2
         page.locator(button).click()
 
     for _ in range(6):

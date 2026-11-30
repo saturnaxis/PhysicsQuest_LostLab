@@ -14,6 +14,13 @@
     "assets/audio/lab-room-tone.mp3": "audio/mpeg",
     "assets/audio/river-flow.mp3": "audio/mpeg",
     "assets/audio/timber-and-tide.mp3": "audio/mpeg",
-    "assets/audio/window-rain.mp3": "audio/mpeg"
+    "assets/audio/window-rain.mp3": "audio/mpeg",
+    "assets/instrument-house/approach.webp": "image/webp",
+    "assets/instrument-house/clock-hall.webp": "image/webp",
+    "assets/instrument-house/fitting-workshop.webp": "image/webp",
+    "assets/instrument-house/timing-workshop.webp": "image/webp",
+    "assets/instrument-house/certification-office.webp": "image/webp",
+    "assets/instrument-house/reference-archive.webp": "image/webp",
+    "assets/audio/instrument-house.mp3": "audio/mpeg"
   }
 }

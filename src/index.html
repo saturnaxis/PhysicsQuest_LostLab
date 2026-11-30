@@ -25,7 +25,7 @@
     <label class="hotspot-option"><input type="checkbox" id="highlightHotspots"> Highlight interactive objects</label>
   </div>
   <footer>
-    <a href="https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html" target="_blank" rel="noopener">Chapter 4 course notes ↗</a>
+    <a id="chapterNotes" href="https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html" target="_blank" rel="noopener">Chapter 4 course notes ↗</a>
   </footer>
 </dialog>
 <dialog id="menuDialog" class="survey-detail" aria-labelledby="menuTitle">
@@ -49,9 +49,10 @@
   <div class="dialog-head"><h2 id="regionTitle">Regional entrance</h2><button type="button" id="closeRegion" autofocus>Close</button></div>
   <p id="expeditionMode"></p>
   <div class="dialog-actions">
-    <button type="button" id="openCampaign">Enter campaign</button>
+    <button type="button" id="openCampaign">Chapter 4 campaign</button>
     <button type="button" id="openAssignment">Open Chapter 4 assignment</button>
   </div>
+  <div id="houseDestinations" class="dialog-actions"></div>
   <ul id="regionDestinations"></ul>
 </dialog>
 <dialog id="routeMapDialog" class="survey-detail" aria-labelledby="routeMapTitle">
@@ -97,7 +98,7 @@
     <input type="range" id="musicVolume" min="0" max="100" value="5">
   </div>
 </dialog>
-<dialog id="objectivesDialog" class="survey-detail" aria-labelledby="objectivesTitle"><div class="dialog-head"><h2 id="objectivesTitle">Field objectives</h2><button id="closeObjectives" autofocus>Close</button></div><section class="mission"><div><div class="eyebrow">CHAPTER 4 · MOTION IN 2D AND 3D</div><h2>Restore the coastal signal station</h2><p>Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.</p></div><div class="progress"><strong id="progressText"></strong><progress id="progress" max="4" value="0"></progress><small id="seedText"></small></div></section><ol id="objectiveList"></ol><p id="roofObjective"></p><footer>Prototype · No timer, no lives, no grade transmission.</footer></dialog>
+<dialog id="objectivesDialog" class="survey-detail" aria-labelledby="objectivesTitle"><div class="dialog-head"><h2 id="objectivesTitle">Field objectives</h2><button id="closeObjectives" autofocus>Close</button></div><section class="mission"><div><div id="missionChapter" class="eyebrow">CHAPTER 4 · MOTION IN 2D AND 3D</div><h2 id="missionTitle">Restore the coastal signal station</h2><p id="missionDescription">Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.</p></div><div class="progress"><strong id="progressText"></strong><progress id="progress" max="4" value="0"></progress><small id="seedText"></small></div></section><ol id="objectiveList"></ol><p id="roofObjective"></p><footer>Prototype · No timer, no lives, no grade transmission.</footer></dialog>
 <dialog id="workingDialog" class="survey-detail" aria-labelledby="workingTitle"><div class="dialog-head"><h2 id="workingTitle">Working notes</h2><button id="closeWorking">Close</button></div><div class="survey-evidence"><p>Start with the puzzle you’re solving. Record a reading, calculation, or setting you tried, and what to remember next time. Press Enter to save the note and start another.</p><label for="workingInput">New note</label><input id="workingInput" type="text" autofocus><p id="workingStatus" role="status"></p><div id="workingList"></div></div></dialog>
 <dialog id="journalDialog" aria-labelledby="journalTitle"><div class="dialog-head"><h2 id="journalTitle">Research journal</h2><button id="closeJournal" aria-label="Close journal">Close</button></div><details id="marginNotes">
   <summary>Vale’s margin notes</summary>
@@ -110,7 +111,8 @@
   <button type="button" data-page="experiments" aria-controls="journal-experiments">Experiments</button>
   <button type="button" data-page="notes" aria-controls="journal-notes">My Notes</button>
   <button type="button" data-page="formulas" aria-controls="journal-formulas">Formulas</button>
-</div><div id="journalBody"></div><div class="dialog-actions"><button id="exportMd">Export Markdown</button><button id="exportCsv">Export latest launch CSV</button></div></dialog>
+</div><label id="journalAreaLabel" hidden>Field book <select id="journalArea"></select></label><div id="journalBody"></div><div class="dialog-actions"><button id="exportMd">Export Markdown</button><button id="exportCsv">Export latest launch CSV</button></div></dialog>
+<dialog id="houseDetail" class="survey-detail" aria-labelledby="houseDetailTitle"><div class="dialog-head"><h2 id="houseDetailTitle"></h2><button type="button" id="closeHouseDetail" autofocus>Close</button></div><div id="houseDetailBody"></div></dialog>
 <script src="physics.js"></script><script src="ambient.js"></script>
 <script src="js/areas.js"></script>
 <script src="js/checkpoints.js"></script>
@@ -125,6 +127,8 @@
 <script src="js/rooms/ferry.js"></script>
 <script src="js/rooms/relay-controls.js"></script>
 <script src="js/rooms/transitions.js"></script>
+<script src="js/instrument-model.js"></script>
+<script src="js/instrument-house.js"></script>
 <script src="js/expedition.js"></script>
 <script src="js/main.js"></script>
 </body></html>

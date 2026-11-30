@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { Script } = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const {version} = require('../package.json');
 
@@ -20,6 +21,7 @@ const manifest = JSON.parse(read('asset-manifest.json'));
 if (manifest.version !== 1 || !manifest.assets || Array.isArray(manifest.assets))
   throw Error('Invalid asset manifest');
 let app = appFiles.map(read).join('\n').replaceAll('__VERSION__', display);
+new Script('(function(){\n' + app + '\n})();', {filename: 'offline-app.js'});
 let css = read('style.css');
 let ambient = read('ambient.js');
 const physics = read('physics.js');

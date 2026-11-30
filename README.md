@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.00**. Completed Tier 1 for the Coastal Signal Station, with an offline build, isolated play modes and backward-compatible checkpoint import.
+Current version: **0.1.01**. Registered the Instrument House, added its regional and direct assignment entries, and opened the approach, hall and workshop route for navigation testing.
 
 **A scientific mystery for University Physics I**
 
@@ -8,13 +8,27 @@ A storm has cut off a coastal research station. The equipment is still there, bu
 
 *The Lost Laboratory* is a first-person, point-and-click adventure for students learning classical mechanics. Explore the station, inspect clues, make predictions, operate scientific equipment and observe the results. You do not need quick reflexes, and unsuccessful experiments carry no penalty.
 
-Use **Menu → Regional entrance** to switch between the campaign and the Chapter 4 assignment. Each mode saves its own progress. Chapter 4 is playable now. Instrument House, Cartography Tower, and Incline Railway are listed as future destinations. Open **Field Satchel → Route map** to review the station rooms you have visited. Use **Save Checkpoint** to carry the current investigation to another browser. Checkpoints exported by v0.0.43 can still be opened.
+Use **Menu → Regional entrance** to enter either playable chapter in campaign or assignment mode. Progress is saved by chapter and mode. Cartography Tower and Incline Railway are future destinations. **Field Satchel → Route map** shows the rooms you have visited. **Save Checkpoint** carries the current chapter to another browser or build. Chapter 4 checkpoints from v0.0.43 still open.
 
 ## Play
 
 Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline.
 
 Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap the path ahead to approach the station. Inspect objects as you find them. Operate dials with the mouse, touch, keyboard arrow keys, or adjustment buttons. In the Survey Office, open the chart, handbook and technician’s note to plan your alignment. Inspect the console to set the dials and pull the lever. When the receiver beacon lights, use the office door to enter the Test Laboratory. In the Test Laboratory, turn left for the flight timer. Turn right for the roof staircase, then right again for the speed bench. Click the stairs and then the open door to reach the roof. Take the printed receipts and feed both into the station computer to unlock the launcher door. Continue through the sheltered passage to reach the launcher. There, inspect the desk and drafting table for the launch parameters and trajectory clues. File a plan at the drafting table and use it to set the launch speed. You can also test-fire and observe the result before drafting. Follow the room exits to advance and use the back arrow to retrace your route. Turn to inspect equipment and use the digit cylinders to enter predictions and drafting calculations. Follow the rear passage and go down the stairs to the departure dock. Inspect the ferry clues, then select the wheelhouse to board. Open Working Notes from the Field Satchel and press Enter to save each note.
+
+## Chapter 1 — The Instrument House
+
+Choose **Open Chapter 1 assignment** or **Chapter 1 campaign** at the regional entrance. Enter your investigation code at the approach, or use `DEMO-01`.
+
+| Location | Objective |
+| --- | --- |
+| Reference Clock Hall | Read the work order and take the workshop door. |
+| Fitting Workshop | Compare the caliper measurement with stock collar bores and test a fitting. |
+| Timing Workshop | Set the pulse divider, predict the interval and run the controller. |
+| Certification Office | File both accepted slips and print the service certificate. |
+| Reference Archive | Investigate pendulum dimensions on an optional branch off the hall. |
+
+Click objects in each scene, use Tab to focus them, or open **Room objects and doors** for named buttons. **Field Satchel → Research journal** keeps evidence, trials, notes and discovered formulas. The field book selector switches between available chapters in the current mode. Instrument House exports include a Markdown journal and a CSV of apparatus trials.
 
 ## Chapter 4: The Coastal Signal Station
 

@@ -58,5 +58,5 @@ test('campaign and assignment saves are isolated and future chapters have no sav
     const { expeditionKey } = require('../src/js/areas.js');
     assert.equal(expeditionKey('campaign', station.id), 'lost-laboratory-ch04-v1');
     assert.notEqual(expeditionKey('campaign', station.id), expeditionKey('assignment', station.id));
-    assert.throws(() => expeditionKey('campaign', 'instrument-house'));
+    assert.throws(() => expeditionKey('campaign', 'cartography-tower'));
 });

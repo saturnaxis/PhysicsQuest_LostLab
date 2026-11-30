@@ -31,7 +31,7 @@ function digitReels(id, label, whole, decimals, value = '', locked = false) {
         return `<button type="button" class="digit-cylinder" role="spinbutton" aria-label="${name} digit" aria-valuemin="0" aria-valuemax="9" aria-valuenow="${char}" ${locked ? 'disabled' : ''}>${char}</button>`;
     }).join('')}</div>
     <small>Tap a cylinder to advance one digit. Use ↑ or ↓ to adjust it by one.</small>
-    <input type="number" id="${id}" hidden value="${chars}">
+    <input type="number" step="any" id="${id}" hidden value="${chars}">
   </div>`;
 }
 function dialInstructions(step, coarse, unit) {
@@ -201,12 +201,12 @@ function setupJournalHints() {
     const picker = $('hintTopic');
     const reveal = $('revealHint');
     const list = $('hintList');
-    const notes = marginNotes();
+    const notes = houseState ? houseHints() : marginNotes();
     let level = 0;
     const labels = ['Concept', 'Equation', 'Substitution check'];
     picker.innerHTML = notes.map(([name], index) => `<option value="${index}">${esc(name)}</option>`).join('');
     const topicRoom = state.room === roofClimbRoom ? roofRoomIndex : state.room === launcherPassageRoom ? 3 : state.room;
-    picker.value = String(Math.max(0, topicRoom - 1));
+    picker.value = String(houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
     function resetHints() {
         level = 0;
         list.replaceChildren();
@@ -220,6 +220,7 @@ function setupJournalHints() {
         const hint = document.createElement('li');
         hint.textContent = `${labels[level]} · ${notes[Number(picker.value)][level + 1]}`;
         list.append(hint);
+        if (houseState) houseLog('Hint', notes[Number(picker.value)][0], labels[level]);
         level++;
         reveal.disabled = level === labels.length;
         reveal.textContent = reveal.disabled ? 'All hints revealed' : `Reveal ${labels[level].toLowerCase()}`;
@@ -228,6 +229,22 @@ function setupJournalHints() {
     resetHints();
 }
 $('objectivesButton').onclick = () => {
+    $('missionChapter').textContent = houseState ? 'CHAPTER 1 · UNITS AND MEASUREMENT' : 'CHAPTER 4 · MOTION IN 2D AND 3D';
+    $('missionTitle').textContent = houseState ? 'Return the instrument to service' : 'Restore the coastal signal station';
+    $('missionDescription').textContent = houseState ? 'Fit the shaft collar, verify the output interval and file the service certificate.' : 'Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.';
+    if (houseState) {
+        const done = houseDone();
+        $('progress').max = done.length || 1;
+        $('progress').value = done.filter(Boolean).length;
+        $('progressText').textContent = done.length ? `${done.filter(Boolean).length} / ${done.length} tasks completed` : 'Route preview';
+        $('seedText').textContent = `Investigation: ${houseState.seed}${storageOK ? '' : ' · session only'}`;
+        $('objectiveList').innerHTML = done.map((complete, i) => `<li>${complete ? '✓ ' : ''}${houseGoals[i]}</li>`).join('');
+        $('roofObjective').textContent = houseStage < 5 ? '' : houseState.archive ? 'Optional: Pendulum dimensions verified.' : 'Optional: Investigate the pendulum in the Reference Archive.';
+        $('objectivesDialog').showModal();
+        return;
+    }
+    $('progress').max = goals.length;
+    updateChrome();
     $('objectiveList').innerHTML = goals.map((goal, index) => `<li>${state.done[index] ? '✓ ' : ''}${esc(goal)}${state.done[index] ? ' <span class="sr">completed</span>' : ''}</li>`).join('');
     $('roofObjective').textContent = state.roof?.success
         ? 'Optional: Roof anemometer rotor calibrated.'
@@ -235,7 +252,7 @@ $('objectivesButton').onclick = () => {
     $('objectivesDialog').showModal();
 };
 function updateWorkingNotes() {
-    $('workingList').textContent = state.notes || 'No notes yet.';
+    $('workingList').textContent = (houseState ?? state).notes || 'No notes yet.';
 }
 $('workingButton').onclick = () => {
     updateWorkingNotes();
@@ -248,34 +265,60 @@ $('workingInput').onkeydown = event => {
     const note = event.currentTarget.value.trim();
     if (!note)
         return;
-    const location = rooms[state.room][1];
-    state.notes = [state.notes, `${location} — ${note}`].filter(Boolean).join('\n');
-    save();
+    const progress = houseState ?? state;
+    const location = houseState ? house.rooms.find(room => room.id === houseState.location.room).title : rooms[state.room][1];
+    progress.notes = [progress.notes, `${location} — ${note}`].filter(Boolean).join('\n');
+    if (houseState) saveHouse();
+    else save();
     updateWorkingNotes();
     event.currentTarget.value = '';
     $('workingStatus').textContent = storageOK ? 'Note saved.' : 'Note kept for this session.';
 };
 $('closeObjectives').onclick = () => $('objectivesDialog').close();
 $('closeWorking').onclick = () => $('workingDialog').close();
-function formulaPages() {
-    return [
-        ['Constant', 'Standard gravity', 'g = 9.81 m/s²'],
-        ...station.formulas.filter(([id]) => state.clues[id]).map(([, title, equations]) => ['Discovered equation', title, equations])
-    ].map(([label, title, text]) => `<article class="journal-entry"><small>${esc(label)}</small><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`);
+function formulaPages(area, progress) {
+    const discovered = (area === house ? houseFormulas : station.formulas)
+        .filter(([id]) => progress.clues[id])
+        .map(([, title, equations]) => ['Discovered equation', title, equations]);
+    if (area === station) discovered.unshift(['Constant', 'Standard gravity', 'g = 9.81 m/s²']);
+    return discovered.map(([label, title, text]) => `<article class="journal-entry"><small>${esc(label)}</small><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`);
 }
+let journalSelection;
 function openJournal(initial = 'evidence') {
     stationAmbient.cue('paper');
-    setupJournalHints();
-    const sections = { evidence: [], experiments: [], notes: [], formulas: formulaPages() };
-    state.entries.forEach((entry, index) => {
+    const active = houseState ? house : station;
+    const stationBook = houseState ? stationProgress(expeditionMode) : state;
+    const houseBook = houseState ?? loadHouse();
+    const books = new Map([[house.id, {area: house, progress: houseBook}], [station.id, {area: station, progress: stationBook}]]);
+    const filter = $('journalArea');
+    $('journalAreaLabel').hidden = houseStage < 6;
+    filter.innerHTML = [...books.values()].map(({area, progress}) =>
+        `<option value="${area.id}" ${progress ? '' : 'disabled'}>${area.title}</option>`).join('');
+    filter.value = active.id;
+    filter.onchange = () => renderJournal(books.get(filter.value));
+    renderJournal(books.get(active.id), typeof initial === 'string' ? initial : 'evidence');
+    $('journalDialog').showModal();
+}
+function renderJournal(book, initial = 'evidence') {
+    journalSelection = book;
+    const {area, progress} = book;
+    const isHouse = area === house;
+    const currentBook = area === (houseState ? house : station);
+    $('marginNotes').hidden = !currentBook;
+    if (currentBook) setupJournalHints();
+    const sections = { evidence: [], experiments: [], notes: [], formulas: formulaPages(area, progress) };
+    const done = isHouse ? houseDone(progress) : progress.done;
+    progress.entries.forEach((entry, index) => {
         const category = entry.kind === 'Observation' ? 'evidence' : 'experiments';
         const contents = entry.kind === 'Receipts'
             ? Object.entries(entry.data).map(([title, lines]) => receiptCard(esc(title), lines.split(' · '))).join('')
             : journalData(entry.data);
-        sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
+        const result = typeof entry.data?.accepted === 'boolean' && isHouse
+            ? entry.data.accepted ? ' · Accepted' : ' · Retry needed' : '';
+        sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
     });
-    sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(state.notes || 'No notes entered.')}</p></article>`);
-    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(station.title)} · Field book ${String(station.chapter).padStart(2, '0')}</span><h3>Investigation ${esc(state.seed)}</h3><p>${state.done.filter(Boolean).length}/${goals.length} systems restored</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
+    sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(progress.notes || 'No notes entered.')}</p></article>`);
+    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} · Field book ${String(area.chapter).padStart(2, '0')}</span><h3>Investigation ${esc(progress.seed)}</h3><p>${done.filter(Boolean).length}/${done.length} ${isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
     function select(key) {
         for (const button of $('journalTabs').querySelectorAll('button')) {
             const active = button.dataset.page === key;
@@ -285,9 +328,9 @@ function openJournal(initial = 'evidence') {
     }
     for (const button of $('journalTabs').querySelectorAll('button'))
         button.onclick = () => select(button.dataset.page);
-    $('exportCsv').disabled = !state.lastLaunch;
-    select(typeof initial === 'string' ? initial : 'evidence');
-    $('journalDialog').showModal();
+    $('exportCsv').textContent = isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
+    $('exportCsv').disabled = isHouse ? !progress.entries.some(entry => entry.kind === 'Trial') : !progress.lastLaunch;
+    select(initial);
 }
 function download(name, text, type) {
     const url = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a');
@@ -298,13 +341,29 @@ function download(name, text, type) {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-$('exportMd').onclick = () => {
-    const lines = [`# Chapter ${station.chapter} investigation — ${state.seed}`, `Version: ${VERSION}`, `Completed: ${state.done.filter(Boolean).length}/${goals.length}`, '', '## Field record', ...state.entries.flatMap(e => [`### ${e.kind}: ${e.title}`, formatData(e.data), '']), '## Working notes', state.notes, '', '## Assignment write-up', '### Problem', 'State the objective of each task.', '### Model', 'Describe coordinate systems, assumptions and relevant laws.', '### Math', 'Show symbolic reasoning followed by numerical calculations with units.', '### Conclusion', 'Explain the outcome and physical reasonableness.', '### Verification', 'Use Python to independently calculate the trajectory and compare against the exported CSV.', ''];
-    download(`${station.exportPrefix}-${state.seed}-journal.md`, lines.join('\n'), 'text/markdown');
-};
-$('exportCsv').onclick = () => {
-    if (!state.lastLaunch)
+function exportJournalMarkdown({area, progress}) {
+    if (area === house) {
+        const done = houseDone(progress);
+        const lines = [`# Chapter 1 · ${house.title} — ${progress.seed}`, `Version: ${VERSION}`,
+            `Scenario version: ${house.scenarioVersion}`, `Completed: ${done.filter(Boolean).length}/${done.length}`,
+            '', '## Field record', ...progress.entries.flatMap(e => [`### ${e.kind}: ${e.title}`, formatData(e.data), '']),
+            '## Discovered formulas', ...houseFormulas.filter(([id]) => progress.clues[id]).map(([, title, text]) => `- ${title}: ${text}`),
+            '', '## Working notes', progress.notes, ''];
+        download(`${house.exportPrefix}-${progress.seed}-journal.md`, lines.join('\n'), 'text/markdown');
         return;
-    const r = state.lastLaunch.result;
-    download(`${station.exportPrefix}-${state.seed}-launch.csv`, ['t_s,x_m,y_m,vx_m_s,vy_m_s', ...r.samples.map(p => [p.t, p.x, p.y, p.vx, p.vy].map(v => v.toFixed(8)).join(','))].join('\n') + '\n', 'text/csv');
-};
+    }
+    const lines = [`# Chapter ${station.chapter} investigation — ${progress.seed}`, `Version: ${VERSION}`, `Completed: ${progress.done.filter(Boolean).length}/${goals.length}`, '', '## Field record', ...progress.entries.flatMap(e => [`### ${e.kind}: ${e.title}`, formatData(e.data), '']), '## Working notes', progress.notes, '', '## Assignment write-up', '### Problem', 'State the objective of each task.', '### Model', 'Describe coordinate systems, assumptions and relevant laws.', '### Math', 'Show symbolic reasoning followed by numerical calculations with units.', '### Conclusion', 'Explain the outcome and physical reasonableness.', '### Verification', 'Use Python to independently calculate the trajectory and compare against the exported CSV.', ''];
+    download(`${station.exportPrefix}-${progress.seed}-journal.md`, lines.join('\n'), 'text/markdown');
+}
+function exportJournalCsv({area, progress}) {
+    if (area === house) {
+        download(`${house.exportPrefix}-${progress.seed}-trials.csv`, houseJournalCsv(progress), 'text/csv');
+        return;
+    }
+    if (!progress.lastLaunch)
+        return;
+    const r = progress.lastLaunch.result;
+    download(`${station.exportPrefix}-${progress.seed}-launch.csv`, ['t_s,x_m,y_m,vx_m_s,vy_m_s', ...r.samples.map(p => [p.t, p.x, p.y, p.vx, p.vy].map(v => v.toFixed(8)).join(','))].join('\n') + '\n', 'text/csv');
+}
+$('exportMd').onclick = () => exportJournalMarkdown(journalSelection);
+$('exportCsv').onclick = () => exportJournalCsv(journalSelection);

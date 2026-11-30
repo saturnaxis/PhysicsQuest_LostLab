@@ -1,0 +1,488 @@
+'use strict';
+const house = areas.find(area => area.chapter === 1);
+const houseStage = VERSION.startsWith('0.1.') ? Number(VERSION.split('.')[2]) : 7;
+const activeHouseKey = 'lost-laboratory-active-house';
+const houseSessions = new Map();
+let houseState = null;
+const houseGoals = ['Fit a replacement collar', 'Calibrate the timing controller', 'Issue the instrument certificate'];
+const houseDetail = $('houseDetail');
+$('closeHouseDetail').onclick = () => houseDetail.close();
+
+const houseRoutes = {
+    approach: ['clock-hall'],
+    'clock-hall': ['fitting-workshop', 'reference-archive'],
+    'fitting-workshop': ['timing-workshop'],
+    'timing-workshop': ['certification-office'],
+    'certification-office': [],
+    'reference-archive': []
+};
+const houseParents = Object.fromEntries(Object.entries(houseRoutes)
+    .flatMap(([parent, children]) => children.map(child => [child, parent])));
+function houseCanEnter(room, progress) {
+    if (!house.rooms.some(entry => entry.id === room)) return false;
+    if (room === 'reference-archive') return houseStage >= 5;
+    if (room === 'timing-workshop') return houseStage < 2 || Boolean(progress.fit);
+    if (room === 'certification-office') return houseStage < 3 || Boolean(progress.fit && progress.timing);
+    return true;
+}
+function houseLocation(room) {
+    return { area: house.id, room, viewpoint: house.rooms.find(entry => entry.id === room).views[0] };
+}
+function newHouse(seed = 'DEMO-01') {
+    return {
+        schema: 1, seed, location: houseLocation('approach'), visitedRooms: ['approach'],
+        clues: {}, notes: '', entries: [], collar: '', divider: '1', prediction: 0,
+        fit: null, timing: null, certified: false, archive: false, lastFit: null, lastTime: null
+    };
+}
+function validHouse(progress) {
+    const scalar = value => ['string', 'boolean', 'number'].includes(typeof value);
+    if (progress?.schema !== 1 || typeof progress.seed !== 'string' || !/^[A-Z0-9_-]{1,32}$/.test(progress.seed) ||
+        !houseCanEnter(progress.location?.room, progress) || progress.location.area !== house.id ||
+        progress.location.viewpoint !== houseLocation(progress.location.room).viewpoint ||
+        !Array.isArray(progress.visitedRooms) || !progress.visitedRooms.includes(progress.location.room) ||
+        !progress.visitedRooms.every(room => house.rooms.some(entry => entry.id === room)) ||
+        !progress.clues || typeof progress.clues !== 'object' || Array.isArray(progress.clues) ||
+        !Object.keys(progress.clues).every(id => Object.hasOwn(houseClues, id) && progress.clues[id] === true) ||
+        !Array.isArray(progress.entries) || !progress.entries.every(entry =>
+            ['Observation', 'Trial', 'Milestone', 'Hint'].includes(entry?.kind) &&
+            typeof entry.title === 'string' && typeof entry.at === 'string' &&
+            (typeof entry.data === 'string' || (entry.data && typeof entry.data === 'object' &&
+                !Array.isArray(entry.data) && Object.values(entry.data).every(scalar)))) ||
+        typeof progress.notes !== 'string' || !['', 'A', 'B', 'C'].includes(progress.collar) ||
+        typeof progress.divider !== 'string' || !/^\d{0,2}$/.test(progress.divider) ||
+        !Number.isInteger(progress.prediction) || progress.prediction < 0 || progress.prediction > 999 ||
+        typeof progress.certified !== 'boolean' || typeof progress.archive !== 'boolean' ||
+        ![progress.lastFit, progress.lastTime].every(result => result === null ||
+            (typeof result?.text === 'string' && typeof result.ok === 'boolean'))) return false;
+    const spec = HousePhysics.scenario(progress.seed);
+    try {
+        if (progress.fit !== null && !HousePhysics.fit(spec, progress.fit?.collar).accepted) return false;
+        if (progress.timing !== null && (!progress.fit ||
+            !HousePhysics.time(spec, progress.timing?.divider, progress.timing?.predicted).accepted)) return false;
+    } catch {
+        return false;
+    }
+    return !progress.certified || Boolean(progress.fit && progress.timing);
+}
+function houseKey() {
+    return expeditionKey(expeditionMode, house.id);
+}
+function saveHouse() {
+    houseSessions.set(houseKey(), houseState);
+    try {
+        localStorage.setItem(houseKey(), JSON.stringify(houseState));
+    } catch {
+        storageOK = false;
+    }
+}
+function setActiveHouse(active) {
+    try {
+        localStorage.setItem(activeHouseKey, String(active));
+        localStorage.setItem(modeKey, expeditionMode);
+    } catch {
+        storageOK = false;
+    }
+}
+function normalizeHouse(progress) {
+    if (validHouse(progress)) return progress;
+    // Earlier pilots allowed walkthrough access before installing the new gate.
+    if (progress?.schema !== 1 || progress.location?.area !== house.id ||
+        !Array.isArray(progress.visitedRooms) || !house.rooms.some(room => room.id === progress.location.room) ||
+        progress.location.viewpoint !== houseLocation(progress.location.room).viewpoint ||
+        houseCanEnter(progress.location.room, progress) || (progress.location.room !== 'timing-workshop' &&
+            progress.location.room !== 'certification-office')) return null;
+    const room = houseCanEnter('timing-workshop', progress) ? 'timing-workshop' : 'fitting-workshop';
+    const resumed = { ...progress, location: houseLocation(room), visitedRooms: [...new Set([...progress.visitedRooms, room])] };
+    return validHouse(resumed) ? resumed : null;
+}
+function loadHouse() {
+    const key = houseKey();
+    let progress = houseSessions.get(key);
+    try {
+        progress ??= JSON.parse(localStorage.getItem(key) || 'null');
+    } catch {
+        storageOK = false;
+    }
+    return normalizeHouse(progress) ?? newHouse();
+}
+function openHouse(mode) {
+    if (!houseState) save();
+    else saveHouse();
+    expeditionMode = mode;
+    houseState = loadHouse();
+    setActiveHouse(true);
+    region.close();
+    menu.close();
+    saveHouse();
+    render();
+    $('room').focus();
+}
+function houseGo(room) {
+    const from = houseState.location.room;
+    if (!houseCanEnter(room, houseState) || !(houseRoutes[from].includes(room) || houseParents[from] === room)) return;
+    houseState.location = houseLocation(room);
+    if (!houseState.visitedRooms.includes(room)) houseState.visitedRooms.push(room);
+    saveHouse();
+    render();
+    sceneEntrance();
+    stationAmbient.cue('step');
+    $('room').focus();
+}
+function houseCheckpoint() {
+    return {
+        format: checkpointFormat, version: 3, gameVersion: VERSION, activeArea: house.id,
+        areas: { [house.id]: { scenarioVersion: house.scenarioVersion, ...houseState } }
+    };
+}
+function parseHouseCheckpoint(backup) {
+    const progress = backup?.areas?.[house.id];
+    if (backup?.format !== checkpointFormat || backup.activeArea !== house.id || progress?.scenarioVersion !== house.scenarioVersion)
+        throw Error('This file is not a supported Instrument House checkpoint.');
+    const earlierPilot = typeof backup.gameVersion === 'string' && /^0\.1\.0?[1-3]$/.test(backup.gameVersion);
+    const normalized = earlierPilot ? normalizeHouse(progress) : validHouse(progress) ? progress : null;
+    if (!normalized) throw Error('This checkpoint contains invalid Instrument House data.');
+    const { scenarioVersion, ...restored } = normalized;
+    return restored;
+}
+function houseLog(kind, title, data) {
+    houseState.entries.push({kind, title, data, at: new Date().toISOString()});
+    saveHouse();
+}
+const houseClues = {
+    'ih-work-order': ['Workshop work order', () => 'A damaged collar has taken the reference pulse controller out of service. Fit a stock collar to the shaft, check the interval against the reference clock, and file both receipts at the certification desk.'],
+    'ih-caliper': ['Caliper reading', s => `The closed caliper reads 0.00 mm. The two jaws across the clean shaft read ${fmt(s.shaft / 100)} mm. The scale resolves 0.01 mm.`],
+    'ih-stock': ['Stock cabinet and maker’s plate', s => `Stock bores in cm: ${s.collars.map(c => c.id + ' = ' + fmt(c.bore / 1000, 3)).join(', ')}. Bore and shaft are treated as round and rigid. The bore minus shaft diameter must be 0.05–0.15 mm, inclusive. The stock readings have the same resolution as the caliper.`],
+    'ih-clock': ['Reference clock log', s => `The optical sensor counted ${s.pulses} pulses in ${s.referenceSeconds} s. Treat the count and reference gate as exact. The gear sends one output pulse for each whole group selected on the divider.`],
+    'ih-timer-manual': ['Divider manual and service plate', s => `Output interval = divider count ÷ input pulse rate. The required interval is ${fmt(s.target / 100)} s. Set the whole-pulse divider, predict the interval to 0.01 s, then run the timer. The sensor compares both readings at 0.01 s resolution.`],
+    'ih-certification': ['Certification docket', () => 'Submit the accepted fitting and timing receipts together. The desk checks the clearance band and both the measured and predicted interval before issuing the certificate.'],
+    'ih-archive': ['Pendulum maker’s notebook', () => 'For a small swing, period depends on length L (m) and gravitational acceleration g (m/s²). A dimensionless constant may multiply the result. Find the relationship whose units reduce to time.']
+};
+const houseFormulas = [
+    ['ih-stock', 'Diametral clearance', 'Clearance = bore diameter − shaft diameter. 1 cm = 10 mm.'],
+    ['ih-timer-manual', 'Pulse divider', 'T = N/f, where T is interval in s, N is pulses per output and f is input pulses per second.'],
+    ['ih-archive', 'Pendulum dimensions', 'L has dimensions of length. g has dimensions of length per time squared. A period must have dimensions of time.']
+];
+function houseHints() {
+    const spec = HousePhysics.scenario(houseState.seed);
+    return [
+        ['Replacement collar', 'Compare the shaft and bore using the same unit.',
+            'Clearance = bore diameter − shaft diameter. Multiply centimetres by 10 to obtain millimetres.',
+            'Convert each stock bore to mm, subtract the caliper reading and check both limits on the maker’s plate.'],
+        ['Timing controller', 'Count how many input pulses fit in one intended output interval.',
+            'f = count ÷ gate time. T = N ÷ f.',
+            `Start with f = ${spec.pulses} ÷ ${spec.referenceSeconds} s. Use the service plate interval in N = fT.`]
+    ].slice(0, houseStage >= 3 ? 2 : 1);
+}
+function openHouseDetail(title, contents) {
+    $('houseDetailTitle').textContent = title;
+    $('houseDetailBody').innerHTML = contents;
+    houseDetail.showModal();
+    bindDigitReels();
+}
+function houseEvidence(id) {
+    const [title, text] = houseClues[id];
+    const data = text(HousePhysics.scenario(houseState.seed));
+    if (!houseState.clues[id]) {
+        houseState.clues[id] = true;
+        houseLog('Observation', title, data);
+    }
+    stationAmbient.cue('paper');
+    openHouseDetail(title, `<div class="survey-evidence evidence-paper"><p>${esc(data)}</p></div>`);
+}
+function houseFeedback(id, result) {
+    const output = $(id);
+    output.textContent = result?.text ?? '';
+    output.className = 'feedback' + (result ? result.ok ? ' good' : ' bad' : '');
+}
+// Click handlers keep trials available in embedded previews that block form submission.
+function bindHouseForm(id, run) {
+    const form = $(id);
+    const submit = form.querySelector('button:not([type])');
+    const attempt = event => {
+        event.preventDefault();
+        if (!submit.disabled && form.reportValidity()) run(form, submit);
+    };
+    form.onsubmit = attempt;
+    submit.onclick = attempt;
+}
+function houseFit() {
+    const spec = HousePhysics.scenario(houseState.seed);
+    const solved = houseState.fit;
+    openHouseDetail('Collar fitting bench', `
+        <p>Select a stock collar and test it on the shaft. The feeler gauge checks the diametral clearance.</p>
+        <form id="houseFitForm" class="house-apparatus">
+          <label>Stock collar <select id="houseCollar" required ${solved ? 'disabled' : ''}>
+            <option value="">Choose a collar</option>${spec.collars.map(c =>
+                `<option value="${c.id}" ${houseState.collar === c.id ? 'selected' : ''}>${c.id} · ${fmt(c.bore / 1000, 3)} cm</option>`).join('')}
+          </select></label>
+          <button ${solved ? 'disabled' : ''}>Seat collar</button>
+        </form><p id="houseFitResult" role="status"></p>`);
+    houseFeedback('houseFitResult', houseState.lastFit);
+    $('houseCollar').onchange = event => {
+        houseState.collar = event.currentTarget.value;
+        saveHouse();
+    };
+    bindHouseForm('houseFitForm', (_form, submit) => {
+        if (houseState.fit) return;
+        const collar = houseState.collar;
+        const result = HousePhysics.fit(spec, collar);
+        const clearance = fmt(result.clearance / 100) + ' mm';
+        const text = result.accepted ? `Clearance ${clearance}. The collar seats and the drive turns freely.`
+            : result.clearance < 5 ? `Clearance ${clearance}. The collar binds on the shaft.`
+            : `Clearance ${clearance}. The collar rocks on the shaft.`;
+        houseState.lastFit = { text, ok: result.accepted };
+        if (result.accepted) houseState.fit = { collar };
+        houseLog('Trial', 'Replacement collar', { collar, 'Clearance (mm)': fmt(result.clearance / 100), accepted: result.accepted });
+        stationAmbient.cue(result.accepted ? 'latch' : 'lever');
+        houseFeedback('houseFitResult', houseState.lastFit);
+        if (result.accepted) {
+            $('houseCollar').disabled = true;
+            submit.disabled = true;
+            updateHouseRoom();
+            $('houseFitResult').tabIndex = -1;
+            $('houseFitResult').focus();
+        }
+    });
+}
+function houseTime() {
+    const spec = HousePhysics.scenario(houseState.seed);
+    const solved = houseState.timing;
+    openHouseDetail('Pulse divider controller', `
+        <p>Set the number of input pulses per output pulse and record your prediction before starting the reference timer.</p>
+        <form id="houseTimeForm" class="house-apparatus">
+          <label>Divider (1–99 pulses, step 1)
+            <input id="houseDivider" type="number" min="1" max="99" step="1" required value="${houseState.divider}" ${solved ? 'disabled' : ''}>
+          </label>
+          ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
+          <button ${solved ? 'disabled' : ''}>Run reference timer</button>
+        </form><p id="houseTimeResult" role="status"></p>`);
+    houseFeedback('houseTimeResult', houseState.lastTime);
+    $('houseDivider').oninput = event => {
+        if (/^\d{0,2}$/.test(event.currentTarget.value)) {
+            houseState.divider = event.currentTarget.value;
+            saveHouse();
+        }
+    };
+    $('housePrediction').oninput = event => {
+        houseState.prediction = Math.round(event.currentTarget.valueAsNumber * 100);
+        saveHouse();
+    };
+    bindHouseForm('houseTimeForm', form => {
+        if (houseState.timing) return;
+        const divider = $('houseDivider').valueAsNumber;
+        const predicted = houseState.prediction;
+        let result;
+        try {
+            result = HousePhysics.time(spec, divider, predicted);
+        } catch (error) {
+            houseFeedback('houseTimeResult', { text: error.message, ok: false });
+            return;
+        }
+        const measured = fmt(result.measured / 100) + ' s';
+        const text = result.accepted ? `Measured ${measured}. The prediction agrees and the reference relay locks in.`
+            : `Measured ${measured}. ${result.meetsTarget ? 'The interval meets the service target.' : 'The relay remains out of cadence.'} ${result.predictionMatches ? 'The prediction agrees with the measurement.' : 'The prediction differs from the measurement.'}`;
+        houseState.divider = String(divider);
+        houseState.lastTime = { text, ok: result.accepted };
+        if (result.accepted) houseState.timing = { divider, predicted };
+        houseLog('Trial', 'Reference timer', { 'Divider (pulses)': divider, 'Predicted (s)': fmt(predicted / 100),
+            'Measured (s)': fmt(result.measured / 100), accepted: result.accepted });
+        stationAmbient.cue(result.accepted ? 'hit' : 'lever');
+        houseFeedback('houseTimeResult', houseState.lastTime);
+        if (result.accepted) {
+            for (const control of form.querySelectorAll('input, button')) control.disabled = true;
+            updateHouseRoom();
+            $('houseTimeResult').tabIndex = -1;
+            $('houseTimeResult').focus();
+        }
+    });
+}
+function houseCertify() {
+    const spec = HousePhysics.scenario(houseState.seed);
+    const fit = houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
+    const timing = houseState.timing && HousePhysics.time(spec, houseState.timing.divider, houseState.timing.predicted);
+    openHouseDetail('Instrument certification press', `
+        <div class="lab-receipt-stack">
+          ${receiptCard('Fitting slip', fit ? [`Collar ${houseState.fit.collar}`, `Clearance ${fmt(fit.clearance / 100)} mm`] : ['Awaiting fitting trial'])}
+          ${receiptCard('Timing slip', timing ? [`Divider ${houseState.timing.divider} pulses`, `Measured ${fmt(timing.measured / 100)} s`] : ['Awaiting timing trial'])}
+        </div>
+        <button id="houseCertify" ${houseState.certified || !fit?.accepted || !timing?.accepted ? 'disabled' : ''}>Submit receipts and print</button>
+        <div id="houseCertificate" role="status"></div>`);
+    function showCertificate() {
+        $('houseCertificate').innerHTML = receiptCard('Instrument certified', [
+            `Docket ${houseState.seed} · Instrument House`,
+            `Clearance ${fmt(fit.clearance / 100)} mm`,
+            `Output interval ${fmt(timing.measured / 100)} s`,
+            'Released for service'
+        ]);
+    }
+    if (houseState.certified) showCertificate();
+    $('houseCertify').onclick = () => {
+        houseState.certified = true;
+        houseLog('Milestone', 'Instrument certificate', {
+            'Clearance (mm)': fmt(fit.clearance / 100),
+            'Output interval (s)': fmt(timing.measured / 100),
+            status: 'Released for service'
+        });
+        stationAmbient.cue('printer');
+        showCertificate();
+        $('houseCertify').disabled = true;
+        updateHouseRoom();
+        $('houseCertificate').tabIndex = -1;
+        $('houseCertificate').focus();
+    };
+}
+function houseArchive() {
+    openHouseDetail('Pendulum investigation', `
+        <p>A period depends on length L and gravitational acceleration g. Which expression has the dimensions of a period?</p>
+        <form id="houseArchiveForm" class="house-apparatus">
+            ${['L ÷ g', '√(L ÷ g)', '√(g ÷ L)'].map((choice, i) =>
+                `<label class="house-option"><input type="radio" name="expression" value="${i}" required ${houseState.archive ? 'disabled' : ''} ${houseState.archive && i === 1 ? 'checked' : ''}> ${choice}</label>`).join('')}
+            <button ${houseState.archive ? 'disabled' : ''}>Check dimensions</button>
+        </form><p class="feedback ${houseState.archive ? 'good' : ''}" id="houseArchiveResult" role="status">${houseState.archive ? 'The square root reduces s² to s. Dimensions leave the numerical multiplier undetermined.' : ''}</p>`);
+    bindHouseForm('houseArchiveForm', form => {
+        const expression = Number(new FormData(form).get('expression'));
+        const ok = expression === 1;
+        const text = ['L ÷ g has units s². A period is measured in s.',
+            'The square root reduces s² to s. Dimensions leave the numerical multiplier undetermined.',
+            'This square root has units 1/s, the units of frequency.'][expression];
+        houseState.archive = ok;
+        houseLog('Trial', 'Pendulum dimensions', { expression: ['L ÷ g', '√(L ÷ g)', '√(g ÷ L)'][expression], accepted: ok });
+        houseFeedback('houseArchiveResult', { ok, text });
+        if (ok) {
+            stationAmbient.cue('hit');
+            for (const control of form.querySelectorAll('input, button')) control.disabled = true;
+            $('houseArchiveResult').tabIndex = -1;
+            $('houseArchiveResult').focus();
+        }
+    });
+}
+const houseScenes = {
+    approach: {
+        art: 'assets/instrument-house/approach.webp', description: 'Brick instrument house at the end of a gravel path. A reference clock sits above the green doors.',
+        task: 'Find out why the clockwork instruments have been taken out of service.',
+        targets: [['Enter Reference Clock Hall', 'clock-hall', 48, 55, 24, 31]]
+    },
+    'clock-hall': {
+        art: 'assets/instrument-house/clock-hall.webp', description: 'A brass pendulum clock stands between two oak doors.',
+        task: 'Read the work order and follow the left-hand door to the fitting workshop.',
+        targets: [['Read work order', 'ih-work-order', 50, 47, 21, 52],
+            ['Enter Fitting Workshop', 'fitting-workshop', 20, 56, 21, 47],
+            ['Enter Reference Archive (optional)', 'reference-archive', 80, 54, 21, 44, 5]]
+    },
+    'fitting-workshop': {
+        art: 'assets/instrument-house/fitting-workshop.webp', description: 'Brass caliper and stock collars on an oak workbench, with drawings pinned to the wall.',
+        task: 'Measure the shaft, compare the stock bores and seat a replacement collar.',
+        targets: [['Read caliper', 'ih-caliper', 54, 77, 83, 17, 2], ['Read stock cabinet and maker’s plate', 'ih-stock', 21, 21, 40, 33, 2],
+            ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Proceed to Timing Workshop', 'timing-workshop']]
+    },
+    'timing-workshop': {
+        art: 'assets/instrument-house/timing-workshop.webp', description: 'Brass clockwork pulse controller and interval wheel beside engineering drawings.',
+        task: 'Determine the input pulse rate, set the divider and predict the interval before running the timer.',
+        targets: [['Read reference clock log', 'ih-clock', 68, 85, 34, 19, 3], ['Read divider manual', 'ih-timer-manual', 13, 31, 24, 42, 3],
+            ['Open timing controller', 'time', 52, 42, 51, 49, 3], ['Proceed to Certification Office', 'certification-office']]
+    },
+    'certification-office': {
+        art: 'assets/instrument-house/certification-office.webp', description: 'A brass receipt press on an oak desk. A green departure door stands to the right.',
+        task: 'File both trial receipts and issue the service certificate.',
+        targets: [['Read certification docket', 'ih-certification', 17, 74, 30, 16, 4],
+            ['Open certification press', 'certify', 49, 46, 45, 45, 4], ['Return to regional entrance', 'exit', 89, 45, 20, 57, 7]]
+    },
+    'reference-archive': {
+        art: 'assets/instrument-house/reference-archive.webp', description: 'An archive table holds a book of instrument designs and a brass pendulum.',
+        task: 'Optional investigation. Determine which combination of length and acceleration has units of time.',
+        targets: [['Read pendulum notebook', 'ih-archive', 23, 75, 38, 18, 5],
+            ['Investigate pendulum dimensions', 'archive', 68, 46, 36, 57, 5]]
+    }
+};
+const houseActions = {fit: houseFit, time: houseTime, certify: houseCertify, archive: houseArchive, exit: () => $('regionButton').click()};
+function updateHouseRoom() {
+    const {room} = houseState.location;
+    const milestones = {
+        'fitting-workshop': [houseState.fit, 'Collar seated · drive released'],
+        'timing-workshop': [houseState.timing, 'Reference relay locked'],
+        'certification-office': [houseState.certified, 'Instrument certified · ready for service']
+    };
+    const [done, status] = milestones[room] ?? [];
+    const scene = $('houseScene');
+    scene.classList.toggle('restored', Boolean(done));
+    $('houseRoomStatus').textContent = done ? status : '';
+    for (const button of $('room').querySelectorAll('[data-house-target]')) {
+        const target = button.dataset.houseTarget;
+        if (houseRoutes[room].includes(target)) button.disabled = !houseCanEnter(target, houseState);
+        if (target === 'exit') button.hidden = !houseState.certified;
+    }
+}
+function renderHouse() {
+    $('version').textContent = 'v' + VERSION;
+    $('chapterNotes').hidden = true;
+    stationAmbient.setRoom('instrument-house', houseState.location.room, houseStage >= 6);
+    const {room} = houseState.location;
+    const def = houseScenes[room];
+    const title = house.rooms.find(item => item.id === room).title;
+    const button = ([label, target, x, y, w, h]) => `<button type="button" data-house-target="${target}"
+        ${x ? `class="discovery-target house-hotspot" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%" aria-label="${label}"` : 'class="secondary"'}>${x ? '' : label}</button>`;
+    const available = def.targets.filter(([, , , , , , stage = 1]) => stage <= houseStage);
+    $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">CHAPTER 1 · INSTRUMENT HOUSE</div><h2>${title}</h2></div></div>
+        <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}">
+          ${houseStage >= 6 ? `<img src="${def.art}" alt="${def.description}" width="512" height="512">` : ''}
+          ${houseStage >= 6 ? available.filter(item => item[2]).map(button).join('') : ''}
+          <span class="house-indicator" aria-hidden="true"></span>
+        </div></div>
+        <div class="room-content"><p>${available.some(([, target]) => houseActions[target] && target !== 'exit') || room === 'approach' || room === 'clock-hall'
+            ? def.task : 'Continue along the workshop route.'}</p>
+          <p id="houseRoomStatus" class="house-state" role="status"></p>
+          ${room === 'approach' ? `<form class="house-apparatus" id="houseSeedForm">
+            <label>Investigation code <input id="houseSeed" type="text" value="${houseState.seed}" maxlength="32" pattern="[A-Za-z0-9_\\-]{1,32}" required ${houseState.visitedRooms.length > 1 ? 'readonly' : ''}></label>
+            ${houseState.visitedRooms.length === 1 ? '<button>Set code</button>' : ''}
+          </form>` : ''}
+          <div class="next-row">
+            ${houseParents[room] ? '<button type="button" class="secondary" id="roomBack">← Back</button>' : ''}
+            ${available.filter(item => houseStage < 6 || !item[2])
+                .map(item => button(item.slice(0, 2))).join('')}
+          </div>
+          ${houseStage >= 6 ? `<details class="house-object-list"><summary>Room objects and doors</summary><div class="next-row">
+            ${available.filter(item => item[2]).map(item => button(item.slice(0, 2))).join('')}
+          </div></details>` : ''}
+        </div>`;
+    if ($('houseSeedForm')?.querySelector('button')) {
+        bindHouseForm('houseSeedForm', () => {
+            if (rememberHouseSeed()) $('houseRoomStatus').textContent = 'Investigation code saved.';
+        });
+    }
+    function rememberHouseSeed() {
+        const input = $('houseSeed');
+        if (!input || input.readOnly) return true;
+        const seed = input.value.trim().toUpperCase();
+        if (!/^[A-Z0-9_-]{1,32}$/.test(seed)) {
+            input.reportValidity();
+            return false;
+        }
+        input.value = seed;
+        houseState.seed = seed;
+        saveHouse();
+        return true;
+    }
+    for (const target of $('room').querySelectorAll('[data-house-target]')) {
+        target.onclick = () => {
+            const action = target.dataset.houseTarget;
+            if (houseActions[action]) houseActions[action]();
+            else if (Object.hasOwn(houseClues, action)) houseEvidence(action);
+            else if (rememberHouseSeed()) houseGo(action);
+        };
+    }
+    if ($('roomBack')) $('roomBack').onclick = () => houseGo(houseParents[room]);
+    updateHouseRoom();
+}
+function houseDone(progress = houseState) {
+    return [Boolean(progress.fit), Boolean(progress.timing), progress.certified].slice(0, Math.min(3, houseStage - 1));
+}
+function houseJournalCsv(progress) {
+    const lines = [['investigation', 'version', 'area', 'scenario_version', 'apparatus', 'timestamp', 'collar', 'clearance_mm', 'divider_pulses', 'predicted_s', 'measured_s', 'expression', 'accepted']];
+    for (const {kind, title, data, at} of progress.entries) {
+        if (kind !== 'Trial') continue;
+        lines.push([progress.seed, VERSION, house.id, house.scenarioVersion, title, at, data.collar, data['Clearance (mm)'],
+            data['Divider (pulses)'], data['Predicted (s)'], data['Measured (s)'], data.expression, data.accepted]);
+    }
+    return lines.map(row => row.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',')).join('\n') + '\n';
+}

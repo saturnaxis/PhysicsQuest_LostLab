@@ -1,6 +1,16 @@
 'use strict';
 const areas = [
-    { id: 'instrument-house', chapter: 1, title: 'Instrument House' },
+    {
+        id: 'instrument-house', chapter: 1, title: 'Instrument House', scenarioVersion: 1, exportPrefix: 'ch01',
+        rooms: [
+            { id: 'approach', title: 'Instrument House approach', views: ['path'], defaultView: 0 },
+            { id: 'clock-hall', title: 'Reference Clock Hall', views: ['clock'], defaultView: 0 },
+            { id: 'fitting-workshop', title: 'Fitting Workshop', views: ['bench'], defaultView: 0 },
+            { id: 'timing-workshop', title: 'Timing Workshop', views: ['controller'], defaultView: 0 },
+            { id: 'certification-office', title: 'Certification Office', views: ['desk'], defaultView: 0 },
+            { id: 'reference-archive', title: 'Reference Archive', views: ['reading-table'], defaultView: 0 }
+        ]
+    },
     { id: 'cartography-tower', chapter: 2, title: 'Cartography Tower' },
     { id: 'incline-railway', chapter: 3, title: 'Incline Railway' },
     {

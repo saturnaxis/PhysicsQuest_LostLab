@@ -7,7 +7,8 @@ var stationAmbient = (() => {
     rain: 'assets/audio/window-rain.mp3',
     lab: 'assets/audio/lab-room-tone.mp3',
     river: 'assets/audio/river-flow.mp3',
-    music: 'assets/audio/timber-and-tide.mp3'
+    music: 'assets/audio/timber-and-tide.mp3',
+    houseMusic: 'assets/audio/instrument-house.mp3'
   };
   const rooms = [
     {track:'coast', level:.24, cutoff:10000},
@@ -27,7 +28,7 @@ var stationAmbient = (() => {
   const gains = {};
   const channels = {ambient:10,effects:20,music:5};
   let profile = rooms[0], context, current, request = 0;
-  let musicPending = false, musicSource, disposed = false;
+  let musicTrack = 'music', musicPending, musicSource, disposed = false;
 
   try {
     const oldMute = localStorage.getItem('lost-laboratory-ambient-muted') === 'true';
@@ -112,21 +113,36 @@ var stationAmbient = (() => {
   }
 
   async function startMusic() {
-    if (disposed || !channels.music || musicSource || musicPending || context.state!=='running') return;
-    musicPending = true;
+    if (disposed || context?.state !== 'running') return;
+    const track = musicTrack;
+    if (musicSource?.track === track || musicPending?.track === track) return;
+    if (track && !channels.music) return;
+    const pending = {track};
+    musicPending = pending;
     try {
-      const buffer = await getBuffer('music');
-      if (disposed || !channels.music) return;
+      const buffer = track ? await getBuffer(track) : null;
+      if (disposed || musicPending !== pending || musicTrack !== track) return;
+      const now = context.currentTime;
+      if (musicSource) {
+        musicSource.gain.gain.cancelAndHoldAtTime(now);
+        musicSource.gain.gain.linearRampToValueAtTime(0, now + transition);
+        musicSource.source.stop(now + transition);
+        musicSource = undefined;
+      }
+      if (!buffer) return;
       const source = context.createBufferSource();
+      const gain = context.createGain();
       source.buffer = buffer;
       source.loop = true;
-      source.connect(gains.music);
-      source.start();
-      musicSource = source;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(1, now + transition);
+      source.connect(gain).connect(gains.music);
+      source.start(now);
+      musicSource = {track, gain, source};
     } catch {
-      // Continue playing room ambience and effects if music cannot be decoded.
+      // Air and effects remain available if music decoding fails.
     } finally {
-      musicPending = false;
+      if (musicPending === pending) musicPending = undefined;
     }
   }
   function startAudio() {
@@ -226,9 +242,12 @@ var stationAmbient = (() => {
       request++;
       if (context) context.close().catch(() => {});
     },
-    setRoom(room, dockStep) {
-      const next = room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
-      if (!next || (next.track===profile.track && next.level===profile.level)) return;
+    setRoom(room, dockStep, houseScore) {
+      const house = room === 'instrument-house';
+      musicTrack = house ? houseScore ? 'houseMusic' : null : 'music';
+      startMusic();
+      const next = house ? {track:'lab', level:.16, cutoff:dockStep==='approach' ? 7200 : 4000} : room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
+      if (!next || (next.track===profile.track && next.level===profile.level && next.cutoff===profile.cutoff)) return;
       profile = next;
       syncRoom();
     }

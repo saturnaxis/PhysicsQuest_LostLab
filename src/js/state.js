@@ -121,9 +121,10 @@ $('saveCheckpointButton').onclick = () => {
 };
 $('closeSaveCheckpoint').onclick = () => $('saveCheckpointDialog').close();
 $('exportCheckpoint').onclick = () => {
-    save();
-    const checkpoint = writeCheckpoint(state, VERSION);
-    download(`lost-laboratory-${state.seed}-checkpoint.json`, JSON.stringify(checkpoint, null, 2), 'application/json');
+    if (houseState) saveHouse();
+    else save();
+    const checkpoint = houseState ? houseCheckpoint() : writeCheckpoint(state, VERSION);
+    download(`lost-laboratory-${(houseState ?? state).seed}-checkpoint.json`, JSON.stringify(checkpoint, null, 2), 'application/json');
     $('saveCheckpointStatus').textContent = 'Checkpoint downloaded. Keep it for the next version.';
 };
 const loadDialog = $('loadDialog');
@@ -136,6 +137,18 @@ function clearPendingCheckpoint() {
     loadConfirmation.hidden = true;
 }
 function restoreCheckpoint(restored) {
+    if (restored.location?.area === house.id) {
+        houseState = restored;
+        setActiveHouse(true);
+        saveHouse();
+        loadDialog.close();
+        menu.close();
+        render();
+        $('room').focus();
+        return;
+    }
+    houseState = null;
+    setActiveHouse(false);
     state = restored;
     s = station.scenario(state.seed);
     const view = savedView(state.room, undefined);
@@ -175,10 +188,13 @@ $('importCheckpoint').onchange = async (event) => {
         const contents = await file.text();
         if (read !== checkpointRead || !loadDialog.open)
             return;
-        const restored = readCheckpoint(contents);
-        if (state.entries.length || state.notes || state.approach > 0) {
+        const backup = JSON.parse(contents);
+        const restored = backup?.version === 3 ? parseHouseCheckpoint(backup) : readCheckpoint(contents);
+        const destination = restored.location?.area === house.id ? houseState ?? loadHouse() : stationProgress(expeditionMode);
+        if (destination?.entries.length || destination?.notes || destination?.approach > 0 ||
+            destination?.visitedRooms?.length > 1) {
             pendingCheckpoint = restored;
-            loadStatus.textContent = `Replace the current investigation with the checkpoint for ${restored.seed}?`;
+            loadStatus.textContent = `Replace the ${restored.location?.area === house.id ? house.title : station.title} investigation in this mode with the checkpoint for ${restored.seed}?`;
             loadConfirmation.hidden = false;
             $('cancelLoad').focus();
         }

@@ -431,3 +431,59 @@ body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
     env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
+
+/* Instrument House scenes, apparatus and route cues. */
+.scene-frame .house-scene {
+  width: min(100%, 100cqh);
+  aspect-ratio: 1;
+  border: 0;
+}
+.house-scene:empty { display: none; }
+.house-scene img { display: block; width: 100%; height: 100%; }
+.house-scene .house-hotspot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  transform: translate(-50%, -50%);
+}
+.house-state { color: var(--green); }
+.house-state:empty, .house-scene:not(:has(img)) { display: none; }
+.scene-frame:has(.house-scene:not(:has(img))) { display: none; }
+.house-indicator {
+  display: none;
+  position: absolute;
+  width: 2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d4ef92;
+  border: 1px solid #42682d;
+  box-shadow: 0 0 .5rem #d4ef92;
+  pointer-events: none;
+}
+.restored .house-indicator { display: block; }
+[data-room="fitting-workshop"] .house-indicator { left: 54%; top: 59%; }
+[data-room="timing-workshop"] .house-indicator { left: 54%; top: 44%; }
+[data-room="certification-office"] .house-indicator { left: 58%; top: 56%; }
+.house-apparatus { display: grid; gap: .75rem; margin: .8rem 0; justify-items: start; }
+.house-apparatus label:not(.house-option) { display: grid; gap: .3rem; }
+.house-apparatus select, .house-apparatus input[type="number"] {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid #647a6d;
+  border-radius: .35rem;
+  padding: .5rem;
+  max-width: 100%;
+}
+.house-apparatus :is(button, select, input[type="number"]), .house-option { min-height: 44px; }
+.house-option { display: flex; gap: .55rem; align-items: center; }
+#houseCertificate:not(:empty) { margin-top: .75rem; }
+#houseDestinations { margin-top: .75rem; }
+#houseDestinations:empty { display: none; }
+.house-object-list .next-row { padding-top: .4rem; }
+.house-object-list button { min-height: 44px; }
+#houseDetail { overflow: auto; }
+#houseDetailBody > p { margin-top: .65rem; }
+#journalAreaLabel:not([hidden]) { display: block; margin: .7rem 0; }
+#journalArea { font: inherit; color: var(--text); background: var(--bg); max-width: 100%; }
