@@ -1,5 +1,5 @@
 'use strict';
-const P = globalThis.LabPhysics, VERSION = '__VERSION__', KEY = 'lost-laboratory-ch04-v1';
+const P = globalThis.LabPhysics, VERSION = '__VERSION__';
 const roofRoomIndex = 5;
 const roofClimbRoom = 6;
 const launcherPassageRoom = 7;
@@ -8,10 +8,16 @@ const rooms = station.rooms.map(room => [room.short, room.title]);
 const goals = station.goals;
 const $ = id => document.getElementById(id);
 const newLab = () => ({ prediction: '', shot: null, speed: 5, bench: null, report: null });
-const fresh = seed => ({ schema: 3, seed, approach: 0, launchSetting: 10, helmSetting: 0, room: 0, routeHistory: [], done: [false, false, false, false], clues: {}, notes: '', entries: [], lastLaunch: null, lastFerry: null, roof: null, lab: newLab(), survey: { dx: 0, dy: 0, last: null } });
+const fresh = seed => ({ schema: 3, seed, approach: 0, launchSetting: 10, helmSetting: 0, room: 0, routeHistory: [], visitedRooms: [], done: [false, false, false, false], clues: {}, notes: '', entries: [], lastLaunch: null, lastFerry: null, roof: null, lab: newLab(), survey: { dx: 0, dy: 0, last: null } });
+const modeKey = 'lost-laboratory-expedition-mode';
+let expeditionMode = defaultExpedition;
 let storageOK = true, state;
+const sessionExpeditions = new Map();
 try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    const preferred = localStorage.getItem(modeKey);
+    if (expeditionModes.includes(preferred))
+        expeditionMode = preferred;
+    const saved = JSON.parse(localStorage.getItem(expeditionKey(expeditionMode, station.id)) || 'null');
     state = saved && typeof saved.seed === 'string' && Array.isArray(saved.done) && saved.done.length === 4 && saved.clues && Array.isArray(saved.entries) ? saved : fresh('DEMO-04');
 }
 catch {
@@ -23,7 +29,7 @@ let s = station.scenario(state.seed), labAnimation = 0;
 if (state.schema !== 3) {
     if (state.lab?.shot || state.done.slice(1).some(Boolean)) {
         try {
-            localStorage.setItem(KEY + '-legacy-backup', JSON.stringify(state));
+            localStorage.setItem(expeditionKey(expeditionMode, station.id) + '-legacy-backup', JSON.stringify(state));
         }
         catch {
         }
@@ -66,8 +72,14 @@ function currentLocation() {
 }
 function save() {
     state.view = state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
+    state.visitedRooms ??= [];
+    const room = station.rooms[state.room].id;
+    if (!state.visitedRooms.includes(room))
+        state.visitedRooms.push(room);
+    const key = expeditionKey(expeditionMode, station.id);
+    sessionExpeditions.set(key, state);
     try {
-        localStorage.setItem(KEY, JSON.stringify(state));
+        localStorage.setItem(key, JSON.stringify(state));
     }
     catch {
         storageOK = false;

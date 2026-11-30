@@ -53,3 +53,10 @@ test('Chapter 4 scenario namespace retains the original seed mapping', () => {
     assert.deepEqual(registered.roofScenario('DEMO-04'), physics.roofScenario('DEMO-04'));
     assert.equal(vm.runInContext('areas.filter(area => area.scenario).length', context), 1);
 });
+
+test('campaign and assignment saves are isolated and future chapters have no save slots', () => {
+    const { expeditionKey } = require('../src/js/areas.js');
+    assert.equal(expeditionKey('campaign', station.id), 'lost-laboratory-ch04-v1');
+    assert.notEqual(expeditionKey('campaign', station.id), expeditionKey('assignment', station.id));
+    assert.throws(() => expeditionKey('campaign', 'instrument-house'));
+});

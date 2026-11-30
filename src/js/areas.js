@@ -20,6 +20,16 @@ const areas = [
     }
 ];
 const station = areas.find(area => area.chapter === 4);
+const expeditionModes = ['campaign', 'assignment'];
+const defaultExpedition = expeditionModes[0];
+function expeditionKey(mode, area) {
+    if (!expeditionModes.includes(mode) || !areas.some(entry => entry.id === area && entry.rooms))
+        throw Error('Unknown expedition.');
+    return mode === defaultExpedition && area === station.id
+        ? 'lost-laboratory-ch04-v1'
+        : `lost-laboratory:${mode}:${area}:v1`;
+}
+
 
 function validateAreas(registrations) {
     function unique(values) {
@@ -105,4 +115,4 @@ function validateRoutes() {
 validateAreas(areas);
 validateRoutes();
 if (typeof module === 'object')
-    module.exports = { areas, station, validateAreas, legacyLocation, numericLocation, canEnter, forwardRoute, backLocation };
+    module.exports = { areas, station, validateAreas, legacyLocation, numericLocation, canEnter, forwardRoute, backLocation, expeditionKey };

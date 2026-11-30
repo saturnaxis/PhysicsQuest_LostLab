@@ -59,6 +59,10 @@ function readCheckpoint(json) {
         throw Error('This checkpoint contains invalid investigation data.');
     if (history.some(entry => !canEnter(numericLocation(entry).room, saved)))
         throw Error('This checkpoint route includes a locked room.');
+    if (saved.visitedRooms !== undefined && (!Array.isArray(saved.visitedRooms) ||
+        new Set(saved.visitedRooms).size !== saved.visitedRooms.length ||
+        saved.visitedRooms.some(id => !canEnter(station.rooms.findIndex(room => room.id === id), saved))))
+        throw Error('This checkpoint contains invalid discovered rooms.');
     const shot = saved.lastLaunch;
     if (shot && (!object(shot.result) || !Array.isArray(shot.result.samples) || shot.result.samples.length === 0 ||
         shot.result.samples.some(point => !object(point) || ['t', 'x', 'y', 'vx', 'vy'].some(key => !Number.isFinite(point[key])))))

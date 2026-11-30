@@ -1,5 +1,9 @@
 # Development and deployment
 
+### v0.0.48
+
+Added the regional entrance, separate campaign and assignment progress, and a discovered route map.
+
 ### v0.0.47
 
 Scoped Chapter 4 evidence, formulas, goals, journal exports and deterministic scenarios to the station.

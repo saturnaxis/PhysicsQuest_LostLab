@@ -18,6 +18,7 @@
     <button type="button" id="closeSatchel" autofocus>Close</button>
   </div>
   <div class="satchel-actions">
+    <button type="button" id="routeMapButton" class="secondary" aria-haspopup="dialog" aria-controls="routeMapDialog">Route map</button>
     <button type="button" id="journal">Research journal</button>
     <button type="button" id="workingButton" class="secondary">Working notes</button>
     <button type="button" id="objectivesButton" class="secondary" aria-haspopup="dialog">Field objectives</button>
@@ -33,6 +34,7 @@
     <button type="button" id="closeMenu" autofocus>Close</button>
   </div>
   <div class="satchel-actions">
+    <button type="button" id="regionButton" class="secondary" aria-haspopup="dialog" aria-controls="regionDialog">Regional entrance</button>
     <button type="button" id="saveCheckpointButton" class="secondary" aria-haspopup="dialog">Save Checkpoint</button>
     <button type="button" id="loadButton" class="secondary" aria-haspopup="dialog">Load Checkpoint</button>
     <button type="button" id="ambientToggle" class="secondary" aria-label="Sound" aria-haspopup="dialog">
@@ -42,6 +44,19 @@
     <button type="button" id="reset" class="secondary" aria-haspopup="dialog">Reset investigation</button>
   </div>
   <footer><span class="version" id="version"></span></footer>
+</dialog>
+<dialog id="regionDialog" class="survey-detail" aria-labelledby="regionTitle">
+  <div class="dialog-head"><h2 id="regionTitle">Regional entrance</h2><button type="button" id="closeRegion" autofocus>Close</button></div>
+  <p id="expeditionMode"></p>
+  <div class="dialog-actions">
+    <button type="button" id="openCampaign">Enter campaign</button>
+    <button type="button" id="openAssignment">Open Chapter 4 assignment</button>
+  </div>
+  <ul id="regionDestinations"></ul>
+</dialog>
+<dialog id="routeMapDialog" class="survey-detail" aria-labelledby="routeMapTitle">
+  <div class="dialog-head"><h2 id="routeMapTitle">Station route map</h2><button type="button" id="closeRouteMap" autofocus>Close</button></div>
+  <ul id="routeMap"></ul>
 </dialog>
 <dialog id="resetDialog" class="survey-detail" aria-labelledby="resetTitle">
   <div class="dialog-head"><h2 id="resetTitle">Reset investigation</h2></div>
@@ -110,5 +125,6 @@
 <script src="js/rooms/ferry.js"></script>
 <script src="js/rooms/relay-controls.js"></script>
 <script src="js/rooms/transitions.js"></script>
+<script src="js/expedition.js"></script>
 <script src="js/main.js"></script>
 </body></html>

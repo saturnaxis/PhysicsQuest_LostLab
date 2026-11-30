@@ -13,13 +13,13 @@ with sync_playwright() as p:
  satchel = page.locator('#satchelButton')
  satchel.press('Enter')
  assert page.get_by_role('dialog', name='Field Satchel').is_visible()
- assert page.locator('#satchelDialog .satchel-actions button').all_inner_texts() == ['Research journal', 'Working notes', 'Field objectives']
+ assert page.locator('#satchelDialog .satchel-actions button').all_inner_texts() == ['Route map', 'Research journal', 'Working notes', 'Field objectives']
  check_note(page.locator('#satchelDialog'))
  page.keyboard.press('Escape')
  assert satchel.evaluate('(el) => el === document.activeElement')
  menu = page.locator('#menuButton')
  menu.press('Enter')
- assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Save Checkpoint', 'Load Checkpoint', 'Sound', 'Reset investigation']
+ assert [' '.join(label.split()) for label in page.locator('#menuDialog .satchel-actions button').all_inner_texts()] == ['Regional entrance', 'Save Checkpoint', 'Load Checkpoint', 'Sound', 'Reset investigation']
  assert page.locator('#version').inner_text().startswith('v')
  check_note(page.locator('#menuDialog'))
  page.locator('#reset').click()
