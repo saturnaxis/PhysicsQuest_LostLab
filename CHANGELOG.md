@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.09
+
+- Changed Pantheon Walk navigation to in-scene arrows and added inscribed, clickable plaques.
+- Added a reserve circuit popup with a shorted bypass and audible rear-door release.
+- Added explorable Arrival Hall bookcases with competing accounts of the catastrophe.
+
 ## 0.1.08
 
 - Connected the Arrival Hall to Chapter 1 via the twelve-viewpoint Pantheon Walk, including optional statue plaques and a close approach to the historic Instrument House.

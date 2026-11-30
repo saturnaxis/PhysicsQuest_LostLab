@@ -33,37 +33,49 @@ const pantheonSections = [
         ['Hephaestus', 'Hephaestus holds a hammer above an anvil. His plinth faces the workshop doors.']
     ]}
 ];
+const plaquePositions = [
+    [[21, 77], [84, 84]],
+    [[16, 70], [87, 73]],
+    [[16, 86], [82, 86]],
+    [[10, 89], [89, 85]]
+];
 const pantheonLength = pantheonSections.reduce((count, section) => count + section.views.length, 0);
 
 function renderPantheon() {
     showGame(true);
     const step = arrival.step;
     const index = (step - 1) % 3;
-    const section = pantheonSections[Math.floor((step - 1) / 3)];
+    const stretch = Math.floor((step - 1) / 3);
+    const section = pantheonSections[stretch];
     stationAmbient.setRoom('pantheon', section.art === 'stone-crossing');
     const finalView = step === pantheonLength;
     const label = finalView ? 'Enter Instrument House' : 'Walk onward';
     $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">PANTHEON WALK</div>
         <h2>${section.title}</h2></div><small>${step} / ${pantheonLength}</small></div>
         <div class="scene-frame"><div class="arrival-scene pantheon-scene" data-art="${section.art}" data-view="${index}" role="group" aria-label="${section.title}, viewpoint ${step}">
-            <button id="pantheonAhead" class="arrival-hotspot" type="button" aria-label="${label}"></button>
+            <button id="pantheonNext" class="discovery-target approach-forward pantheon-forward" type="button" aria-label="${label}"><span aria-hidden="true">↑</span></button>
+            ${finalView ? '' : section.statues.map(([name], i) => {
+                const [x, y] = plaquePositions[stretch][i];
+                const scale = [1, 1.12, 1.25][index];
+                const pivotX = [50, 48, 53][index];
+                const pivotY = [50, 57, 61][index];
+                return `<button class="pantheon-plaque" type="button" data-plaque="${i}" aria-label="Read ${name}’s plaque"
+                    style="--plaque-x:${Math.min(95, Math.max(5, pivotX + (x - pivotX) * scale))}%;--plaque-y:${Math.min(93, pivotY + (y - pivotY) * scale)}%">${propInk}</button>`;
+            }).join('')}
         </div></div>
         <div class="room-content arrival-controls">
             <p>${section.views[index]}</p>
             <div class="next-row">
-                ${section.statues.map(([name], i) => `<button class="secondary" type="button" data-plaque="${i}">Read ${name}’s plaque</button>`).join('')}
-            </div>
-            <div class="next-row">
                 <button id="pantheonBack" type="button" class="secondary">${step === 1 ? '← Rear threshold' : '← Back along the path'}</button>
-                <button id="pantheonNext" type="button">${label} →</button>
             </div>
         </div>`;
     for (const button of $('room').querySelectorAll('[data-plaque]')) {
-        button.onclick = () => showArrivalNote(...section.statues[Number(button.dataset.plaque)]);
+        button.onclick = () => {
+            stationAmbient.cue('paper');
+            showArrivalNote(...section.statues[Number(button.dataset.plaque)]);
+        };
     }
-    const onward = () => finalView ? enterCampaignHouse() : movePantheon(step + 1);
-    $('pantheonAhead').onclick = onward;
-    $('pantheonNext').onclick = onward;
+    $('pantheonNext').onclick = () => finalView ? enterCampaignHouse() : movePantheon(step + 1);
     $('pantheonBack').onclick = () => step === 1 ? moveArrival('threshold') : movePantheon(step - 1);
     $('room').focus();
 }
@@ -72,7 +84,8 @@ function movePantheon(step) {
     arrival.step = step;
     saveArrival();
     renderPantheon();
-    stationAmbient.cue('step');
+    $('pantheonNext').focus({focusVisible: false});
+    stationAmbient.cue('gravel');
 }
 function enterCampaignHouse() {
     arrival.room = 'house';

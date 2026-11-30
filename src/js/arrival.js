@@ -1,11 +1,10 @@
 'use strict';
 const arrivalKey = 'lost-laboratory-arrival-v1';
 const arrivalArea = 'arrival-hall';
-const circuits = [
-    {id: 'portal', label: 'Portal ring', feedback: 'The reserve cell cannot power the portal ring. The rear door is still locked.'},
-    {id: 'lamps', label: 'Gallery lamps', feedback: 'The gallery circuit draws power, but the rear door stays locked.'},
-    {id: 'latch', label: 'Rear-door latch'}
-];
+const catastropheBooks = {
+    red: ['Red book · Official inquiry', 'The demonstrators followed the laboratory’s schedule. The first disturbance came from the alignment instruments. A witness in the front row saw the direction needle jump before the hall flashed. We find Cartography Tower responsible.'],
+    blue: ['Blue book · Mechanic’s private ledger', 'The direction needle moved after the flash. I was watching the carriage. The shutter clicked while the carriage was still short of the painted trigger mark. Whoever set the delay was working from the old level-track log. Look for it in the Museum of Motion.']
+};
 const arrivalDocuments = {
     scroll: {
         title: 'Warden’s scroll',
@@ -21,7 +20,7 @@ const arrivalDocuments = {
     },
     tag: {
         title: 'Maintenance tag',
-        text: 'Emergency exit. The reserve cell can operate the rear-door latch. Set the transfer panel to REAR-DOOR LATCH, then pull the transfer lever. The green indicator means the door has released.'
+        text: 'Emergency exit. The reserve cell can operate the rear-door latch. The gallery lamps are on reserve power. Disconnect the shorted bypass on the latch branch, then transfer power to the rear-door latch. The green indicator means the door has released.'
     },
     ring: {
         title: 'Dormant portal',
@@ -39,12 +38,13 @@ function validArrival(data) {
         (data.room !== 'walk' || Number.isInteger(data.step) && data.step >= 1 && data.step <= pantheonLength) &&
         (data.room !== 'house' || data.house !== undefined) &&
         (data.house === undefined || validHouse(data.house)) &&
-        (data.circuit === '' || circuits.some(circuit => circuit.id === data.circuit)) &&
+        ['', 'portal', 'lamps', 'latch'].includes(data.circuit) &&
+        (data.shortCleared === undefined || typeof data.shortCleared === 'boolean') &&
         (!data.unlocked || data.circuit === 'latch');
 }
 try {
     const saved = JSON.parse(localStorage.getItem(arrivalKey));
-    if (validArrival(saved)) arrival = saved;
+    if (validArrival(saved)) arrival = normalizeArrival(saved);
 } catch {
     storageOK = false;
 }
@@ -55,13 +55,16 @@ function saveArrival() {
         storageOK = false;
     }
 }
+function normalizeArrival(saved) {
+    return {...saved, circuit: saved.unlocked ? 'latch' : 'lamps', shortCleared: saved.unlocked || saved.shortCleared === true};
+}
 function readArrivalCheckpoint(checkpoint) {
     const saved = checkpoint.progress;
     if (checkpoint.format !== checkpointFormat || checkpoint.activeArea !== arrivalArea || !validArrival(saved))
         throw Error('This checkpoint contains invalid Arrival Hall data.');
-    return {activeArea: arrivalArea, progress: {room: saved.room, circuit: saved.circuit, unlocked: saved.unlocked,
+    return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared,
         ...(saved.room === 'walk' ? {step: saved.step} : {}),
-        ...(saved.house ? {house: saved.house} : {})}};
+        ...(saved.house ? {house: saved.house} : {})})};
 }
 function setGameScreen(show) {
     titleScreen.hidden = show;
@@ -145,7 +148,7 @@ function resumeArrival() {
     else renderArrival();
 }
 function startArrival() {
-    arrival = {room: 'hall', unlocked: false, circuit: ''};
+    arrival = {room: 'hall', unlocked: false, circuit: 'lamps', shortCleared: false};
     saveArrival();
     renderArrival();
 }
@@ -169,15 +172,7 @@ function arrivalHallControls() {
                     `<button type="button" class="secondary" data-arrival-note="${key}">${item.title}</button>`).join('')}
             </div>
         </details>
-        <form id="arrivalTransfer" class="arrival-transfer">
-            <label for="arrivalCircuit">Reserve power circuit</label>
-            <select id="arrivalCircuit" ${arrival.unlocked ? 'disabled' : ''}>
-                <option value="">Choose a circuit</option>
-                ${circuits.map(circuit => `<option value="${circuit.id}" ${arrival.circuit === circuit.id ? 'selected' : ''}>${circuit.label}</option>`).join('')}
-            </select>
-            <button ${arrival.unlocked ? 'disabled' : ''}>Pull transfer lever</button>
-        </form>
-        <p id="arrivalResult" class="feedback ${arrival.unlocked ? 'good' : ''}" role="status">${arrival.unlocked ? 'Latch released. The rear door is open.' : ''}</p>
+        <div class="next-row"><button id="openReserve" type="button" class="secondary">Open reserve power panel</button><button id="openBookcases" type="button" class="secondary">Explore bookcases</button></div>
         <button id="arrivalExit" type="button" ${arrival.unlocked ? '' : 'disabled'}>Go through the rear door →</button>`;
 }
 function renderArrival() {
@@ -188,9 +183,10 @@ function renderArrival() {
         <div class="scene-frame">
             <div class="arrival-scene${outside ? ' arrival-outside' : ''}${arrival.unlocked ? ' latch-open' : ''}" role="group"
                 aria-label="${outside ? 'Looking out from the rear doorway' : 'A stone hall with a reading desk, a dormant portal, and a rear door'}">
-                ${outside ? '' : `<div class="arrival-objects">
+                ${outside ? '<button id="startPantheon" type="button" class="discovery-target approach-forward pantheon-forward" aria-label="Take the woodland path"><span aria-hidden="true">↑</span></button>' : `<div class="arrival-objects">
                     ${Object.entries(arrivalDocuments).map(([key, item]) =>
                         `<button type="button" class="arrival-hotspot" data-arrival-note="${key}" aria-label="${item.title}"></button>`).join('')}
+                    <button type="button" class="arrival-hotspot" id="bookcaseHotspot" aria-label="Explore the bookcases"></button>
                     <button type="button" class="arrival-hotspot" id="transferHotspot" aria-label="Inspect power transfer panel"></button>
                     <button type="button" class="arrival-hotspot" id="arrivalDoorHotspot" aria-label="Enter rear doorway" ${arrival.unlocked ? '' : 'hidden'}></button>
                 </div><span id="arrivalLamp" class="signal-lamp${arrival.unlocked ? ' locked' : ''}">${arrival.unlocked ? 'Rear door open' : 'Rear door locked'}</span>`}
@@ -198,24 +194,15 @@ function renderArrival() {
         </div>
         <div class="room-content arrival-controls">${outside ? `
             <p>The lane disappears into the trees. Beyond them, the Instrument House clock tower stands above the canopy.</p>
-            <div class="next-row"><button type="button" class="secondary" id="arrivalBack">← Return to Arrival Hall</button><button type="button" id="startPantheon">Take the woodland path →</button></div>` : arrivalHallControls()}</div>`;
+            <div class="next-row"><button type="button" class="secondary" id="arrivalBack">← Return to Arrival Hall</button></div>` : arrivalHallControls()}</div>`;
     if (outside) {
         $('arrivalBack').onclick = () => moveArrival('hall');
         $('startPantheon').onclick = () => movePantheon(1);
     } else {
         for (const button of $('room').querySelectorAll('[data-arrival-note]'))
             button.onclick = () => openArrivalDocument(button.dataset.arrivalNote);
-        $('transferHotspot').onclick = () => (arrival.unlocked ? $('arrivalExit') : $('arrivalCircuit')).focus();
-        $('arrivalCircuit').onchange = event => {
-            arrival.circuit = event.currentTarget.value;
-            saveArrival();
-        };
-        bindHouseForm('arrivalTransfer', () => {
-            if (arrival.unlocked) return;
-            const circuit = circuits.find(item => item.id === arrival.circuit);
-            const ok = circuit?.id === 'latch';
-            feedbackArrival(ok, circuit?.feedback);
-        });
+        for (const id of ['transferHotspot', 'openReserve']) $(id).onclick = openReservePanel;
+        for (const id of ['bookcaseHotspot', 'openBookcases']) $(id).onclick = () => $('arrivalBooks').showModal();
         for (const id of ['arrivalExit', 'arrivalDoorHotspot']) {
             $(id).onclick = () => {
                 if (arrival.unlocked) moveArrival('threshold');
@@ -224,24 +211,60 @@ function renderArrival() {
     }
     $('room').focus();
 }
-function feedbackArrival(ok, message) {
-    const result = $('arrivalResult');
-    result.className = 'feedback ' + (ok ? 'good' : 'bad');
-    result.textContent = ok ? 'Latch released. The rear door is open.' : message ?? 'Choose a circuit before pulling the lever.';
-    stationAmbient.cue(ok ? 'latch' : 'lever');
-    if (ok) {
-        arrival.unlocked = true;
-        saveArrival();
-        $('arrivalCircuit').disabled = true;
-        $('arrivalTransfer').querySelector('button').disabled = true;
-        $('arrivalDoorHotspot').hidden = false;
-        $('arrivalExit').disabled = false;
-        $('arrivalLamp').classList.add('locked');
-        $('arrivalLamp').textContent = 'Rear door open';
-        $('arrivalLamp').closest('.arrival-scene').classList.add('latch-open');
-        $('arrivalExit').focus();
-    }
+function updateReserveBoard() {
+    $('lampBranch').classList.toggle('powered', !arrival.unlocked);
+    $('latchBranch').classList.toggle('powered', arrival.unlocked);
+    $('latchBranch').classList.toggle('bypass-open', arrival.shortCleared);
+    $('lampStatus').textContent = arrival.unlocked ? 'Power off' : 'Powered';
+    $('latchStatus').textContent = arrival.unlocked ? 'Powered · latch released' :
+        arrival.shortCleared ? 'Bypass open · ready for power' : 'Fault · bypass shorted';
+    $('isolateShort').disabled = arrival.shortCleared;
+    $('routeLatch').disabled = arrival.unlocked;
 }
+function openReservePanel() {
+    updateReserveBoard();
+    houseFeedback('arrivalResult', null);
+    $('reserveDialog').showModal();
+}
+$('closeReserve').onclick = () => $('reserveDialog').close();
+$('closeBooks').onclick = () => $('arrivalBooks').close();
+for (const button of $('arrivalBooks').querySelectorAll('[data-book]')) {
+    button.onclick = () => {
+        stationAmbient.cue('paper');
+        showArrivalNote(...catastropheBooks[button.dataset.book]);
+    };
+}
+$('isolateShort').onclick = () => {
+    if (arrival.shortCleared) return;
+    arrival.shortCleared = true;
+    saveArrival();
+    stationAmbient.cue('lever');
+    updateReserveBoard();
+    $('routeLatch').focus();
+    houseFeedback('arrivalResult', {ok: true, text: 'Bypass isolated. The gallery lamps still have reserve power.'});
+};
+$('routeLatch').onclick = () => {
+    if (arrival.unlocked) return;
+    if (!arrival.shortCleared) {
+        houseFeedback('arrivalResult', {ok: false, text: 'Transfer blocked by the short. Reserve power stays on the lamps.'});
+        stationAmbient.cue('lever');
+        return;
+    }
+    arrival.circuit = 'latch';
+    arrival.unlocked = true;
+    saveArrival();
+    updateReserveBoard();
+    stationAmbient.cue('latch');
+    houseFeedback('arrivalResult', {ok: true, text: 'Power transferred. The rear latch clicks open.'});
+    const completed = arrival;
+    setTimeout(() => {
+        if (arrival !== completed || !arrivalActive || arrival.room !== 'hall') return;
+        $('reserveDialog').close();
+        renderArrival();
+        stationAmbient.cue('door');
+        $('arrivalExit').focus();
+    }, 500);
+};
 function moveArrival(room) {
     arrival.room = room;
     saveArrival();

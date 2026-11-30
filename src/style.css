@@ -530,9 +530,6 @@ body {
 .arrival-hotspot[hidden] { display: none; }
 #arrivalLamp { position: absolute; right: 5%; bottom: 5%; padding: .25rem .45rem; border-radius: 4px; background: #14211aee; }
 .arrival-controls { justify-items: start; }
-.arrival-transfer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.arrival-transfer select { font: inherit; padding: .48rem .6rem; color: var(--text); background: #263934; border: 1px solid #879889; border-radius: 6px; }
-.arrival-transfer select:focus-visible { outline: 3px solid #f9d79e; outline-offset: 3px; }
 .arrival-lore .next-row { margin-block: .45rem; }
 .arrival-paper { margin: .75rem 0 0; padding: 1rem; background: #f2e6c7; color: #25352d; font: 1.12rem/1.65 Georgia, serif; }
 @media (max-width: 530px) {
@@ -554,4 +551,36 @@ body {
 .pantheon-scene[data-view="1"] { background-size: 112%; background-position: 48% 57%; }
 .pantheon-scene[data-view="2"] { background-size: 125%; background-position: 53% 61%; }
 .pantheon-scene[data-art="house-lane"][data-view="2"] { background-image: url('assets/instrument-house/approach.webp'); background-size: cover; background-position: center 74%; }
-#pantheonAhead { left: 50%; top: 76%; }
+
+/* In-scene path, inscribed plaques, and hall close-ups. */
+.pantheon-forward { z-index: 1; display: grid; justify-items: center; align-items: end; padding-bottom: .6rem; }
+.pantheon-forward span { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: #18251ee8; border: 1px solid #eed8a0; color: #ffdc98; font: bold 1.6rem/1 system-ui; }
+.pantheon-plaque { position: absolute; z-index: 2; left: var(--plaque-x); top: var(--plaque-y); transform: translate(-50%,-50%);
+  width: clamp(36px, 8%, 68px); min-height: 31px; padding: .22rem .3rem; border: 1px solid #948366;
+  border-radius: 2px; background: linear-gradient(145deg, #a58e5e, #645539); box-shadow: 1px 2px 4px #120e09a0; }
+.pantheon-plaque .prop-ink { display: block; width: 100%; height: 19px; fill: none; stroke: #292319; stroke-width: 2; opacity: .8; }
+#bookcaseHotspot { left: 91%; top: 57%; }
+.arrival-books-view { position: relative; aspect-ratio: 3/2; background: #251b12 center/cover url('assets/arrival-bookcases.webp'); }
+#redBook { --left: 28%; --top: 33%; --width: 9%; --height: 30%; }
+#blueBook { --left: 62%; --top: 33%; --width: 9%; --height: 30%; }
+.reserve-board { display: grid; gap: 1rem; padding: .85rem; background: #352d23; border: 1px solid #938263; border-radius: 4px; }
+.reserve-source { justify-self: center; padding: .3rem 1rem; background: #d5c198; color: #302418; border-radius: 4px; font-weight: 700; }
+.reserve-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.reserve-branches section { position: relative; display: grid; align-content: start; gap: .45rem; border: 2px solid #9a8064; padding: .65rem; border-radius: 4px; background: #262720; }
+.reserve-branches section::before { content: ''; position: absolute; left: 50%; bottom: 100%; height: 1rem; border-left: 3px solid #9a8064; }
+.reserve-branches section.powered, .reserve-branches section.powered::before { border-color: #b9d78a; }
+.reserve-branches section span { color: #f5ddb4; }
+#arrivalResult { margin-top: .65rem; }
+@media (max-width: 460px) {
+  .reserve-branches section { padding: .45rem; }
+  .reserve-branches button { padding-inline: .32rem; }
+}
+
+.reserve-branches { position: relative; }
+.reserve-branches::before { content: ''; position: absolute; bottom: 100%; left: 25%; right: 25%; border-top: 2px solid #9a8064; margin-bottom: .55rem; }
+.reserve-source { position: relative; }
+.reserve-source::after { content: ''; position: absolute; top: 100%; left: 50%; height: .5rem; border-left: 2px solid #9a8064; }
+.latch-bypass { display: flex; align-items: center; height: 1rem; margin: .05rem 0; }
+.latch-bypass i { width: .5rem; height: .5rem; border: 2px solid #e2b67a; border-radius: 50%; }
+.latch-bypass b { width: 2rem; height: 2px; background: #e2b67a; transform-origin: left; }
+.bypass-open .latch-bypass b { transform: rotate(-25deg); }

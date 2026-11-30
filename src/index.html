@@ -54,6 +54,26 @@
     <button type="button" id="startCampaign">Start new campaign</button>
   </div>
 </dialog>
+<dialog id="reserveDialog" class="survey-detail" aria-labelledby="reserveTitle">
+  <div class="dialog-head"><h2 id="reserveTitle">Reserve power panel</h2><button id="closeReserve" type="button" autofocus>Close</button></div>
+  <p>The reserve cell can feed one branch. The latch branch has a shorted bypass. Isolate it before transferring power.</p>
+  <div class="reserve-board">
+    <div class="reserve-source">Reserve cell</div>
+    <div class="reserve-branches">
+      <section id="lampBranch"><strong>Gallery lamps</strong><span id="lampStatus"></span></section>
+      <section id="latchBranch"><strong>Rear-door latch</strong><span id="latchStatus"></span><div class="latch-bypass" aria-hidden="true"><i></i><b></b><i></i></div><button id="isolateShort" type="button">Disconnect shorted bypass</button><button id="routeLatch" type="button">Feed rear-door latch</button></section>
+    </div>
+  </div>
+  <p id="arrivalResult" class="feedback" role="status"></p>
+</dialog>
+<dialog id="arrivalBooks" class="survey-detail" aria-labelledby="arrivalBooksTitle">
+  <div class="dialog-head"><h2 id="arrivalBooksTitle">Arrival Hall bookcases</h2><button id="closeBooks" type="button" autofocus>Close</button></div>
+  <div class="arrival-books-view">
+    <button type="button" class="discovery-target" id="redBook" data-book="red" aria-label="Read the red book"></button>
+    <button type="button" class="discovery-target" id="blueBook" data-book="blue" aria-label="Read the blue book"></button>
+  </div>
+  <div class="dialog-actions"><button type="button" data-book="red">Read red book</button><button type="button" data-book="blue">Read blue book</button></div>
+</dialog>
 <dialog id="arrivalNote" class="survey-detail" aria-labelledby="arrivalNoteTitle">
   <div class="dialog-head"><h2 id="arrivalNoteTitle"></h2><button type="button" id="closeArrivalNote" autofocus>Close</button></div>
   <div id="arrivalNoteBody"></div>
