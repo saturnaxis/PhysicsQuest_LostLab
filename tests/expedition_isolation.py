@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 url = (Path(__file__).resolve().parents[1] / 'dist/index.html').as_uri()
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH', '/usr/bin/chromium'))
-    player = browser.new_page(offline=True, accept_downloads=True)
+    player = browser.new_page(offline=True, accept_downloads=True, viewport={'width': 1280, 'height': 800})
     errors = []
     player.on('pageerror', lambda error: errors.append(str(error)))
     player.goto(url)
@@ -20,22 +20,59 @@ with sync_playwright() as playwright:
     player.locator('#arrivalDoorHotspot').click()
     expect(player.locator('#arrivalDoorStatus')).to_have_text('The rear door is locked.')
     expect(player.locator('#room .room-content')).to_have_count(0)
-    for key, evidence in [('scroll', 'demonstration'), ('book', 'Museum of Motion'), ('chart', 'stone gods'), ('tag', 'shorted bypass')]:
-        player.locator(f'.arrival-hotspot[data-arrival-note="{key}"]').press('Enter')
-        expect(player.locator('#arrivalNoteBody')).to_contain_text(evidence)
-        player.keyboard.press('Escape')
+    def check_view(expected, clues):
+        expect(player.locator('.arrival-scene')).to_have_attribute('data-hall-view', expected)
+        assert player.locator('.room-head').bounding_box()['height'] <= 40
+        assert player.locator('.arrival-scene').bounding_box()['height'] >= 0.88 * 800
+        assert player.locator('#room .discovery-target:not([data-cursor])').count() == 0
+        for selector, evidence in clues:
+            player.locator(selector).press('Enter')
+            expect(player.locator('#arrivalNoteBody')).to_contain_text(evidence)
+            check_note(player.locator('#arrivalNoteBody'))
+            player.keyboard.press('Escape')
+
+    check_view('desk', [
+        ('[data-arrival-note="scroll"]', 'demonstration'),
+        ('[data-arrival-note="book"]', 'Museum of Motion'),
+        ('[data-arrival-note="ring"]', 'ALIGNMENT'),
+    ])
     player.locator('#bookcaseHotspot').click()
-    player.locator('#redBook').click()
-    expect(player.locator('#arrivalNoteBody')).to_contain_text('Cartography Tower responsible')
-    player.keyboard.press('Escape')
-    player.locator('#blueBook').click()
-    expect(player.locator('#arrivalNoteBody')).to_contain_text('after the flash')
-    player.keyboard.press('Escape')
-    player.locator('#closeBooks').click()
+    check_view('books', [
+        ('#redBook', 'Cartography Tower responsible'),
+        ('#blueBook', 'after the flash'),
+        ('[data-arrival-note="chart"]', 'stone gods'),
+    ])
+    player.reload()
+    player.locator('#resumeCampaign').click()
+    expect(player.locator('.arrival-scene')).to_have_attribute('data-hall-view', 'books')
+    player.locator('#arrivalBack').click()
+    player.locator('#switchboardView').click()
+    check_view('switchboard', [
+        ('[data-arrival-note="cell"]', '12 V DC'),
+        ('[data-arrival-note="latch"]', 'bridges the coil'),
+        ('[data-arrival-note="switchlog"]', 'portal ring across the hall'),
+    ])
     player.locator('#transferHotspot').click()
     expect(player.locator('#lampStatus')).to_have_text('Powered')
     player.locator('#routeLatch').click()
     expect(player.locator('#arrivalResult')).to_contain_text('blocked by the short')
+    expect(player.locator('#reserveBolt')).to_have_attribute('aria-expanded', 'false')
+    bolt = player.locator('#reserveBolt').bounding_box()
+    x, y = bolt['x'] + 12, bolt['y'] + bolt['height'] / 2
+    player.mouse.move(x, y)
+    player.mouse.down()
+    player.mouse.move(x + 14, y, steps=3)
+    player.mouse.up()
+    expect(player.locator('#reserveBolt')).to_have_attribute('aria-expanded', 'false')
+    player.mouse.move(x, y)
+    player.mouse.down()
+    player.mouse.move(x + 36, y, steps=4)
+    player.mouse.up()
+    expect(player.locator('#reserveBolt')).to_have_attribute('aria-expanded', 'true')
+    player.reload()
+    player.locator('#resumeCampaign').click()
+    player.locator('#transferHotspot').click()
+    expect(player.locator('#reserveBolt')).to_have_attribute('aria-expanded', 'true')
     player.locator('#isolateShort').click()
     expect(player.locator('#latchStatus')).to_contain_text('ready')
     player.reload()
@@ -78,7 +115,7 @@ with sync_playwright() as playwright:
     player.locator('#startPantheon').click()
     seen = []
     for step in range(1, 13):
-        expect(player.locator('.room-head small')).to_have_text(f'{step} / 12')
+        expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', str(step))
         expect(player.locator('#pantheonNext')).to_be_empty()
         if step in (1, 4, 7, 10):
             for plaque in player.locator('[data-plaque]').all():
@@ -91,13 +128,13 @@ with sync_playwright() as playwright:
             player.locator('#resumeCampaign').click()
             expect(player.get_by_role('heading', name='Stone crossing')).to_be_visible()
             player.locator('#pantheonBack').click()
-            expect(player.locator('.room-head small')).to_have_text('6 / 12')
+            expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '6')
             player.locator('#pantheonNext').click()
         player.locator('#pantheonNext').click()
     assert seen == ['Zeus', 'Hera', 'Artemis', 'Hermes', 'Poseidon', 'Athena', 'Apollo', 'Hephaestus']
     expect(player.locator('#houseScene')).to_have_attribute('data-room', 'approach')
     player.locator('#roomBack').click()
-    expect(player.locator('.room-head small')).to_have_text('12 / 12')
+    expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '12')
     player.locator('#pantheonNext').click()
     player.locator('.house-scene [data-house-target="clock-hall"]').click()
     player.reload()
@@ -115,25 +152,54 @@ with sync_playwright() as playwright:
     phone.locator('#importCheckpoint').set_input_files(saved)
     expect(phone.get_by_role('heading', name='Rear threshold')).to_be_visible()
     phone.locator('#arrivalBack').tap()
-    phone.locator('.arrival-hotspot[data-arrival-note="tag"]').tap()
+    phone.locator('#switchboardView').tap()
+    phone.locator('[data-arrival-note="switchlog"]').tap()
     expect(phone.locator('#arrivalNote')).to_be_visible()
     phone.locator('#closeArrivalNote').tap()
     phone.locator('#transferHotspot').tap()
     expect(phone.locator('#latchStatus')).to_have_text('Powered · latch released')
     phone.locator('#closeReserve').tap()
+    phone.locator('#arrivalBack').tap()
     phone.locator('#bookcaseHotspot').tap()
     phone.locator('#blueBook').tap()
     expect(phone.locator('#arrivalNoteTitle')).to_contain_text('Blue book')
     phone.locator('#closeArrivalNote').tap()
-    phone.locator('#closeBooks').tap()
+    phone.locator('#arrivalBack').tap()
     phone.locator('#arrivalDoorHotspot').tap()
     phone.locator('#startPantheon').tap()
     phone.locator('[data-plaque="0"]').tap()
     expect(phone.locator('#arrivalNoteTitle')).to_have_text('Zeus')
     phone.locator('#closeArrivalNote').tap()
     phone.locator('#pantheonNext').tap()
-    expect(phone.locator('.room-head small')).to_have_text('2 / 12')
+    expect(phone.locator('.pantheon-scene')).to_have_attribute('data-step', '2')
     assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    legacy = json.loads(saved.read_text())
+    legacy['gameVersion'] = '0.1.12'
+    legacy['progress'].update(room='hall')
+    legacy['progress'].pop('view')
+    old_player = browser.new_page(offline=True)
+    old_player.goto(url)
+    old_player.locator('#titleLoad').click()
+    old_player.locator('#importCheckpoint').set_input_files({
+        'name': 'old-hall.json', 'mimeType': 'application/json',
+        'buffer': json.dumps(legacy).encode()
+    })
+    expect(old_player.locator('.arrival-scene')).to_have_attribute('data-hall-view', 'desk')
+    expect(old_player.locator('#arrivalDoorHotspot')).to_have_attribute('data-cursor', 'forward')
+    low_motion = browser.new_page(offline=True, reduced_motion='reduce')
+    low_motion.goto(url)
+    low_motion.locator('#newCampaign').click()
+    low_motion.locator('#switchboardView').click()
+    low_motion.locator('#transferHotspot').click()
+    low_motion.locator('#reserveBolt').press('Space')
+    expect(low_motion.locator('#reserveBolt')).to_have_attribute('aria-expanded', 'true')
+    low_motion.locator('#isolateShort').click()
+    immediate = low_motion.locator('#routeLatch').evaluate("""button => {
+        button.click();
+        return !document.querySelector('#reserveDialog').open &&
+            document.querySelector('.arrival-scene').classList.contains('latch-open');
+    }""")
+    assert immediate
     assert not errors, errors
     browser.close()
 print('Offline launch, hall lore, puzzle retry, checkpoint resume and transfer, chapter isolation, and touch passed.')

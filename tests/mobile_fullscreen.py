@@ -80,8 +80,9 @@ with sync_playwright() as playwright:
 
     for chapter in (0, 1):
         page = browser.new_page(offline=True, viewport={'width': 844, 'height': 390}, has_touch=True)
+        page.add_init_script("Object.defineProperty(document, 'fullscreenEnabled', {value: false})")
         page.goto(url)
-        page.locator('#dismissMobileDisplay').click()
+        expect(page.locator('#mobileDisplay')).to_be_hidden()
         if chapter == 0:
             page.locator('#newCampaign').click()
         else:

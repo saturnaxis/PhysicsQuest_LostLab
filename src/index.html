@@ -82,8 +82,15 @@
       <section id="latchBranch"><strong class="metal-tag">Rear-door latch</strong><span id="latchStatus"></span></section>
     </div>
     <div class="reserve-switches">
-      <div><span class="metal-tag">Bypass shunt</span><span class="fault-jewel" aria-hidden="true"></span>
-        <button id="isolateShort" class="knife-switch" type="button" aria-label="Disconnect shorted bypass"><span class="knife-blade" aria-hidden="true"></span></button>
+      <div>
+        <div class="access-housing reserve-access" id="reserveAccess">
+          <div class="access-mechanism" id="reserveMechanism" inert>
+            <span class="metal-tag">Bypass shunt</span><span class="fault-jewel" aria-hidden="true"></span>
+            <button id="isolateShort" class="knife-switch" type="button" aria-label="Disconnect shorted bypass"><span class="knife-blade" aria-hidden="true"></span></button>
+          </div>
+          <div class="access-cover sliding-cover" aria-hidden="true"><span>Service access</span></div>
+        </div>
+        <button type="button" class="access-bolt" id="reserveBolt" aria-controls="reserveMechanism" aria-expanded="false">Slide access bolt</button>
       </div>
       <div><span class="metal-tag">Transfer</span><span class="release-jewel" aria-hidden="true"></span>
         <button id="routeLatch" class="transfer-switch" type="button" aria-label="Feed rear-door latch"><span class="transfer-arm" aria-hidden="true"></span></button><small>Lamps <span aria-hidden="true">↔</span> Latch</small>
@@ -91,13 +98,6 @@
     </div>
   </div>
   <p id="arrivalResult" class="feedback" role="status"></p>
-</dialog>
-<dialog id="arrivalBooks" class="survey-detail" aria-labelledby="arrivalBooksTitle">
-  <div class="dialog-head"><h2 id="arrivalBooksTitle">Arrival Hall bookcases</h2><button id="closeBooks" type="button" autofocus>Close</button></div>
-  <div class="arrival-books-view">
-    <button type="button" class="discovery-target" id="redBook" data-book="red" aria-label="Read the red book"></button>
-    <button type="button" class="discovery-target" id="blueBook" data-book="blue" aria-label="Read the blue book"></button>
-  </div>
 </dialog>
 <dialog id="houseSeedDialog" class="survey-detail" aria-labelledby="houseSeedTitle">
   <div class="dialog-head"><h2 id="houseSeedTitle">Investigation code</h2><button type="button" id="closeHouseSeed">Close</button></div>
@@ -188,6 +188,7 @@
 <script src="js/instrument-house.js"></script>
 <script src="js/expedition.js"></script>
 <script src="js/pantheon.js"></script>
+<script src="js/tactile.js"></script>
 <script src="js/arrival.js"></script>
 <script src="js/main.js"></script>
 </body></html>

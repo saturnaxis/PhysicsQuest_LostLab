@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.14
+
+- Added drag-to-fit collars and a persistent hinged timing inspection cover.
+- Added a sliding switchboard access bolt and an immediate door transition under reduced motion.
+
+## 0.1.13
+
+- Simplified room headings, removed captions and footer controls from the Instrument House, and added explicit cursor directions and in-scene return zones.
+- Added saved portal desk, bookcase alcove, and switchboard wall viewpoints with nine inspectable clues. Earlier Arrival Hall saves open at the portal desk.
+
 ## 0.1.12
 
 - Added a dismissible landscape and fullscreen prompt for touch devices, with manual rotation when browser features are unavailable.

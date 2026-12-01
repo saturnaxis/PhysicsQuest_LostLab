@@ -51,19 +51,18 @@ function renderPantheon() {
     stationAmbient.setRoom('pantheon', section.art === 'stone-crossing');
     const finalView = step === pantheonLength;
     const label = finalView ? 'Enter Instrument House' : 'Walk onward';
-    $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">PANTHEON WALK</div>
-        <h2>${section.title}</h2></div><small>${step} / ${pantheonLength}</small></div>
-        <div class="scene-frame"><div class="arrival-scene pantheon-scene" data-art="${section.art}" data-view="${index}" role="group" aria-label="${section.views[index]}">${chiselMarks}
-            <button id="pantheonNext" class="discovery-target approach-forward pantheon-forward" type="button" aria-label="${label}"></button>
+    $('room').innerHTML = `<div class="room-head"><h2>${section.title}</h2></div>
+        <div class="scene-frame"><div class="arrival-scene pantheon-scene" data-art="${section.art}" data-view="${index}" data-step="${step}" role="group" aria-label="View ${step} of ${pantheonLength}. ${section.views[index]}">${chiselMarks}
+            <button id="pantheonNext" class="discovery-target pantheon-forward" data-cursor="forward" type="button" aria-label="${label}"></button>
             ${finalView ? '' : section.statues.map(([name], i) => {
                 const [x, y] = plaquePositions[stretch][i];
                 const scale = [1, 1.12, 1.25][index];
                 const pivotX = [50, 48, 53][index];
                 const pivotY = [50, 57, 61][index];
-                return `<button class="discovery-target pantheon-plaque" type="button" data-plaque="${i}" aria-label="Read ${name}’s plaque"
+                return `<button class="discovery-target pantheon-plaque" data-cursor="inspect" type="button" data-plaque="${i}" aria-label="Read ${name}’s plaque"
                     style="--plaque-x:${Math.min(95, Math.max(5, pivotX + (x - pivotX) * scale))}%;--plaque-y:${Math.min(93, pivotY + (y - pivotY) * scale)}%"><svg viewBox="0 0 64 26" aria-hidden="true"><use href="#incisions"/><use href="#incisions" x=".8" y=".8"/></svg></button>`;
             }).join('')}
-            <button id="pantheonBack" type="button" class="discovery-target edge-back" aria-label="${step === 1 ? 'Return to rear threshold' : 'Back along the path'}"></button>
+            <button id="pantheonBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="${step === 1 ? 'Return to rear threshold' : 'Back along the path'}"></button>
         </div></div>`;
     for (const button of $('room').querySelectorAll('[data-plaque]')) {
         button.onclick = () => {

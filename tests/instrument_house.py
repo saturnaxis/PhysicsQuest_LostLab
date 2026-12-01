@@ -79,8 +79,27 @@ with sync_playwright() as playwright:
     close_detail()
     target('fit').click()
     expect(page.locator(f'[data-collar="{rejected}"]')).to_have_attribute('aria-pressed', 'true')
-    page.locator(f'[data-collar="{accepted}"]').click()
-    page.get_by_role('button', name='Seat collar').click()
+    source = page.locator(f'[data-collar="{accepted}"]').bounding_box()
+    page.mouse.move(source['x'] + source['width'] / 2, source['y'] + source['height'] / 2)
+    page.mouse.down()
+    page.mouse.move(source['x'] + 25, source['y'] - 20, steps=4)
+    expect(page.locator('#heldCollar')).to_be_visible()
+    page.locator(f'[data-collar="{accepted}"]').evaluate("""button => {
+        for (let id = 1; id <= 5; id++) {
+            if (button.hasPointerCapture(id)) button.releasePointerCapture(id);
+        }
+    }""")
+    page.mouse.move(source['x'] + 25, source['y'] - 21)
+    page.mouse.up()
+    expect(page.locator('#heldCollar')).to_be_hidden()
+    expect(page.locator(f'[data-collar="{accepted}"]')).to_have_attribute('aria-pressed', 'false')
+    target_box = page.locator('#collarDrop').bounding_box()
+    page.mouse.move(source['x'] + source['width'] / 2, source['y'] + source['height'] / 2)
+    page.mouse.down()
+    page.mouse.move(target_box['x'] + target_box['width'] / 2, target_box['y'] + target_box['height'] / 2, steps=8)
+    expect(page.locator('#heldCollar')).to_be_visible()
+    page.mouse.up()
+    expect(page.locator('#heldCollar')).to_be_hidden()
     expect(page.locator('#houseFitResult')).to_contain_text('drive turns freely')
     close_detail()
     assert page.locator('.house-indicator').is_visible()
@@ -97,6 +116,9 @@ with sync_playwright() as playwright:
             for _ in range((int(digit) - current) % 10):
                 control.press('ArrowUp')
 
+    expect(page.locator('#timerAccess')).to_have_attribute('data-open', 'false')
+    page.locator('#timerBolt').press('Space')
+    expect(page.locator('#timerAccess')).to_have_attribute('data-open', 'true')
     knob = page.locator('#houseDividerKnob')
     knob.press('ArrowUp')
     expect(page.locator('#houseDivider')).to_have_value('2')
@@ -110,6 +132,7 @@ with sync_playwright() as playwright:
     page.locator('[data-direct="1"]').click()
     assert page.get_by_role('heading', name='Timing Workshop', exact=True).is_visible()
     target('time').click()
+    expect(page.locator('#timerAccess')).to_have_attribute('data-open', 'true')
     expect(page.locator('#houseDivider')).to_have_value(str(divider + 1))
     page.locator('#houseDivider').fill(str(divider))
     page.get_by_role('button', name='Run reference timer').click()

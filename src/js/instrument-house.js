@@ -68,6 +68,7 @@ function validHouse(progress) {
         !['fitSlip', 'timeSlip', 'generator', 'departed'].every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
         (progress.fitSlip && !progress.fit) || (progress.timeSlip && !progress.timing) ||
         (progress.generator && !progress.certified) || (progress.departed && !progress.generator) ||
+        (progress.timerCoverOpen !== undefined && typeof progress.timerCoverOpen !== 'boolean') ||
         typeof progress.certified !== 'boolean' || typeof progress.archive !== 'boolean' ||
         ![progress.lastFit, progress.lastTime].every(result => result === null ||
             (typeof result?.text === 'string' && typeof result.ok === 'boolean'))) return false;
@@ -236,17 +237,17 @@ function houseFit() {
         <p>Select a stock collar and test it on the shaft. The feeler gauge checks the diametral clearance.</p>
         <form id="houseFitForm" class="house-apparatus">
           <div class="fitting-machine" id="fittingMachine" data-selected="${Boolean(houseState.collar)}" data-fit="${solved ? 'seated' : ''}" aria-hidden="true">
-            <span class="drive-gear"></span><span class="shaft"></span><span class="shaft-collar"></span>
+            <span class="drive-gear"></span><span class="shaft"></span><span class="shaft-collar"></span><span id="collarDrop" class="collar-drop"></span>
           </div>
           <div class="collar-tray" role="group" aria-label="Stock collars">${spec.collars.map(c =>
               `<button type="button" class="stock-collar" data-collar="${c.id}" aria-pressed="${houseState.collar === c.id}" ${solved ? 'disabled' : ''}>
                 <span aria-hidden="true"></span><strong>${c.id}</strong> ${fmt(c.bore / 1000, 3)} cm</button>`).join('')}</div>
           <button class="mechanical-handle" ${solved || !houseState.collar ? 'disabled' : ''}>Seat collar</button>
-        </form><p id="houseFitResult" role="status"></p>`);
+        </form><span id="heldCollar" class="held-collar" aria-hidden="true" hidden></span><p id="houseFitResult" role="status"></p>`);
     houseFeedback('houseFitResult', houseState.lastFit);
     const collars = Array.from($('houseFitForm').querySelectorAll('[data-collar]'));
     let fitFeedbackTimer;
-    for (const button of collars) button.onclick = () => {
+    function selectCollar(button) {
         clearTimeout(fitFeedbackTimer);
         houseState.collar = button.dataset.collar;
         for (const choice of collars) choice.setAttribute('aria-pressed', String(choice === button));
@@ -254,7 +255,32 @@ function houseFit() {
         $('fittingMachine').dataset.fit = '';
         $('houseFitForm').querySelector('.mechanical-handle').disabled = false;
         saveHouse();
-    };
+    }
+    const ghost = $('heldCollar');
+    const dropZone = $('collarDrop');
+    const form = $('houseFitForm');
+    for (const button of collars) {
+        bindTactileDrag(button, {
+            activate: () => selectCollar(button),
+            preview(event) {
+                ghost.style.left = `${event.clientX}px`;
+                ghost.style.top = `${event.clientY}px`;
+                ghost.textContent = button.dataset.collar;
+                ghost.hidden = false;
+                dropZone.classList.add('receiving');
+            },
+            clear() {
+                ghost.hidden = true;
+                dropZone.classList.remove('receiving');
+            },
+            drop(event) {
+                const {left, right, top, bottom} = dropZone.getBoundingClientRect();
+                if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) return;
+                selectCollar(button);
+                form.querySelector('.mechanical-handle').click();
+            }
+        });
+    }
     bindHouseForm('houseFitForm', (_form, submit) => {
         if (houseState.fit) return;
         const collar = houseState.collar;
@@ -292,11 +318,16 @@ function houseFit() {
 function houseTime() {
     const spec = HousePhysics.scenario(houseState.seed);
     const solved = houseState.timing;
+    const coverOpen = houseState.timerCoverOpen ?? Boolean(solved);
     openHouseDetail('Pulse divider controller', `
         <p>Set the number of input pulses per output pulse and record your prediction before starting the reference timer.</p>
         <form id="houseTimeForm" class="house-apparatus">
           <div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
-          <div id="houseGearTrain" class="house-gear-train" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div id="timerAccess" class="access-housing timer-access" data-open="${coverOpen}">
+            <div id="houseGearTrain" class="house-gear-train" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="access-cover hinged-cover" aria-hidden="true"><span>Divider inspection</span></div>
+          </div>
+          <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
           <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}></button>
           <label>Divider (1–99 pulses, step 1)
             <input id="houseDivider" type="number" min="1" max="99" step="1" required value="${houseState.divider}" ${solved ? 'disabled' : ''}>
@@ -305,6 +336,15 @@ function houseTime() {
           <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
         </form><p id="houseTimeResult" role="status"></p>`);
     houseFeedback('houseTimeResult', houseState.lastTime);
+    $('timerBolt').onclick = () => {
+        houseState.timerCoverOpen = true;
+        saveHouse();
+        $('timerAccess').dataset.open = 'true';
+        $('timerBolt').setAttribute('aria-expanded', 'true');
+        $('timerBolt').disabled = true;
+        (solved ? $('closeHouseDetail') : $('houseDividerKnob')).focus();
+        stationAmbient.cue('latch');
+    };
     $('houseDivider').oninput = event => {
         if (/^\d{0,2}$/.test(event.currentTarget.value)) {
             $('houseDividerKnob').style.setProperty('--knob-turn', `${Number(event.currentTarget.value || 1) * 2.7}deg`);
@@ -506,7 +546,10 @@ function updateHouseRoom() {
     $('houseRoomStatus').textContent = done ? status : '';
     for (const button of $('room').querySelectorAll('[data-house-target]')) {
         const target = button.dataset.houseTarget;
-        if (houseRoutes[room].includes(target)) button.disabled = !houseCanEnter(target, houseState);
+        if (houseRoutes[room].includes(target)) {
+            button.disabled = !houseCanEnter(target, houseState);
+            button.dataset.cursor = button.disabled ? 'inspect' : 'forward';
+        }
     }
 }
 function renderHouse() {
@@ -518,27 +561,28 @@ function renderHouse() {
     const flight = houseFlights.find(item => item.id === room);
     const def = flight ? stairScene(flight) : houseScenes[room];
     const title = house.rooms.find(item => item.id === room).title;
-    const button = ([label, target, x, y, w, h]) => `<button type="button" data-house-target="${target}"
-        ${x ? `class="discovery-target house-hotspot ${houseRoutes[room].includes(target) || target === 'climb' ? 'approach-forward' : ''}" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%" aria-label="${label}"` : 'class="secondary"'}>${x ? '' : label}</button>`;
+    const button = ([label, target, x, y, w, h]) => {
+        const onward = houseRoutes[room].includes(target) || target === 'climb';
+        const cursor = onward ? (houseCanEnter(target, houseState) || target === 'climb' ? 'forward' : 'inspect') :
+            (Object.hasOwn(houseClues, target) || target === 'towernote' ? 'inspect' : 'operate');
+        return `<button type="button" class="discovery-target" data-house-target="${target}" data-cursor="${cursor}"
+            style="--left:${x - w / 2}%;--top:${y - h / 2}%;--width:${w}%;--height:${h}%" aria-label="${label}"></button>`;
+    };
     const available = def.targets.filter(([, , , , , , stage = 1]) => stage <= houseStage).map(target => {
         const onward = houseFlights.find(item => item.from === room && item.to === target[1]);
         return onward ? [target[0], onward.id, ...target.slice(2)] : target;
     });
     const view = house.rooms.find(entry => entry.id === room).views.indexOf(houseState.location.viewpoint);
-    $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">CHAPTER 1 · INSTRUMENT HOUSE</div><h2>${title}</h2></div></div>
+    $('room').innerHTML = `<div class="room-head"><h2>${title}</h2></div>
         <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
-          ${houseStage >= 6 ? `<img src="${def.art}" alt="${def.description}" width="512" height="512">` : ''}
-          ${houseStage >= 6 ? available.filter(item => item[2]).map(button).join('') : ''}
+          <img src="${def.art}" alt="${def.description}${flight ? ' ' + flightNote(flight, view) : ''}" width="512" height="512">
+          ${available.filter(item => item[2]).map(button).join('')}
           <span class="house-indicator" aria-hidden="true"></span>
           ${room === 'clock-hall' ? '<i class="reference-clock" aria-hidden="true"></i>' : ''}
           ${room === 'certification-office' ? '<i class="permit-jewel" aria-hidden="true"></i>' : ''}
           ${room === 'generator-room' || room === 'tram-platform' || flight?.to === 'tram-platform' ? '<i class="tram-jewel" aria-hidden="true"></i>' : ''}
-        </div></div>
-        <div class="room-content house-room-footer">
-          <p id="houseRoomStatus" class="house-state" role="status"></p>
-          ${flight ? `<p>${flightNote(flight, view)}</p>` : ''}
-          ${houseParents[room] || arrivalHouseActive && room === 'approach' ? '<button type="button" class="secondary" id="roomBack">← Back</button>' : ''}
-        </div>`;
+          ${houseParents[room] || arrivalHouseActive && room === 'approach' ? '<button type="button" class="discovery-target edge-back" data-cursor="back" id="roomBack" aria-label="Back"></button>' : ''}
+        </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>`;
     for (const target of $('room').querySelectorAll('[data-house-target]')) {
         target.onclick = () => {
             const action = target.dataset.houseTarget;
