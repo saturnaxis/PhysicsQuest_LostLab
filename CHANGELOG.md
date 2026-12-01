@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11
+
+- Connected Arrival Hall lighting to the reserve circuit and let the eyewitness accounts preserve the mystery.
+- Added spiral stair checkpoints, timed pulse comparison, and physical receipt slots in the Instrument House.
+- Added the generator repair, short tram interlock, and Cartography Tower arrival.
+
 ## 0.1.10
 
 - Replaced floating markers and captions with in-scene exploration targets and engraved statue inscriptions.

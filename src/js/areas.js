@@ -1,4 +1,11 @@
 'use strict';
+const houseFlights = [
+    ['clock-hall', 'fitting-workshop', 'Workshop stair'],
+    ['fitting-workshop', 'timing-workshop', 'Timing stair'],
+    ['timing-workshop', 'certification-office', 'Certification stair'],
+    ['certification-office', 'generator-room', 'Generator stair'],
+    ['generator-room', 'tram-platform', 'Roof stair']
+].map(([from, to, title]) => ({id: 'stair-to-' + to, from, to, title}));
 const areas = [
     {
         id: 'instrument-house', chapter: 1, title: 'Instrument House', scenarioVersion: 1, exportPrefix: 'ch01',
@@ -8,7 +15,12 @@ const areas = [
             { id: 'fitting-workshop', title: 'Fitting Workshop', views: ['bench'], defaultView: 0 },
             { id: 'timing-workshop', title: 'Timing Workshop', views: ['controller'], defaultView: 0 },
             { id: 'certification-office', title: 'Certification Office', views: ['desk'], defaultView: 0 },
-            { id: 'reference-archive', title: 'Reference Archive', views: ['reading-table'], defaultView: 0 }
+            { id: 'reference-archive', title: 'Reference Archive', views: ['reading-table'], defaultView: 0 },
+            ...houseFlights.map(({id, title}) => ({id, title, views: ['entry', 'turn', 'landing'], defaultView: 0})),
+            { id: 'generator-room', title: 'Generator Room', views: ['coupling'], defaultView: 0 },
+            { id: 'tram-platform', title: 'Rooftop Tram Platform', views: ['platform'], defaultView: 0 },
+            { id: 'tram-ride', title: 'Southbound Sky Tram', views: ['carriage'], defaultView: 0 },
+            { id: 'tower-landing', title: 'Cartography Tower Landing', views: ['arrival'], defaultView: 0 }
         ]
     },
     { id: 'cartography-tower', chapter: 2, title: 'Cartography Tower' },

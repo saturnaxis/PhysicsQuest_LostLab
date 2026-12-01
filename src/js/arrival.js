@@ -3,7 +3,7 @@ const arrivalKey = 'lost-laboratory-arrival-v1';
 const arrivalArea = 'arrival-hall';
 const catastropheBooks = {
     red: ['Red book · Official inquiry', 'The demonstrators followed the laboratory’s schedule. The first disturbance came from the alignment instruments. A witness in the front row saw the direction needle jump before the hall flashed. We find Cartography Tower responsible.'],
-    blue: ['Blue book · Mechanic’s private ledger', 'The direction needle moved after the flash. I was watching the carriage. The shutter clicked while the carriage was still short of the painted trigger mark. Whoever set the delay was working from the old level-track log. Look for it in the Museum of Motion.']
+    blue: ['Blue book · Mechanic’s private ledger', 'The direction needle moved after the flash. I was watching the carriage. The shutter clicked while the carriage was still short of the painted trigger mark. I wrote this down before the board began interviewing witnesses.']
 };
 const arrivalDocuments = {
     scroll: {
@@ -181,6 +181,7 @@ function renderArrival() {
             <button type="button" class="discovery-target" id="bookcaseHotspot" aria-label="Explore the bookcases"></button>
             <button type="button" class="discovery-target" data-cursor="operate" id="transferHotspot" aria-label="Inspect power transfer panel"></button>
             <span class="arrival-console-jewel" aria-hidden="true"></span>
+            <span class="gallery-glow" aria-hidden="true"></span>
             <button type="button" class="discovery-target ${arrival.unlocked ? 'approach-forward' : ''}" id="arrivalDoorHotspot" aria-label="${arrival.unlocked ? 'Enter rear doorway' : 'Try rear door'}"></button>
           `}
         </div></div><p id="arrivalDoorStatus" class="scene-status" role="status"></p>`;
@@ -252,6 +253,7 @@ $('routeLatch').onclick = () => {
     arrival.unlocked = true;
     saveArrival();
     updateReserveBoard();
+    $('room').querySelector('.arrival-scene').classList.add('transfer-powered');
     stationAmbient.cue('latch');
     houseFeedback('arrivalResult', {ok: true, text: 'Power transferred. The rear latch clicks open.'});
     const completed = arrival;

@@ -30,6 +30,10 @@
     "assets/pantheon/wooded-lane.webp": "image/webp",
     "assets/pantheon/stone-crossing.webp": "image/webp",
     "assets/pantheon/house-lane.webp": "image/webp",
-    "assets/arrival-bookcases.webp": "image/webp"
+    "assets/arrival-bookcases.webp": "image/webp",
+    "assets/instrument-house/spiral.webp": "image/webp",
+    "assets/instrument-house/generator.webp": "image/webp",
+    "assets/instrument-house/tram.webp": "image/webp",
+    "assets/instrument-house/tower.webp": "image/webp"
   }
 }

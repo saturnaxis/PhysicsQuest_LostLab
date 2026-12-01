@@ -1,0 +1,117 @@
+'use strict';
+const extensionScenes = {
+    'generator-room': {
+        art: 'assets/instrument-house/generator.webp',
+        description: 'A guarded dynamo, a coupling bench and a dark roof indicator.',
+        targets: [['Inspect generator coupling', 'generator', 42, 60, 57, 49],
+            ['Climb to the roof', 'tram-platform', 70, 30, 23, 47]]
+    },
+    'tram-platform': {
+        art: 'assets/instrument-house/tram.webp',
+        description: 'A sky tram waits behind a platform gate. A green lamp shows power is available.',
+        targets: [['Operate tram interlock', 'tram', 23, 70, 42, 53]]
+    },
+    'tram-ride': {
+        art: 'assets/instrument-house/tower.webp',
+        description: 'Cartography Tower comes into view over the valley.',
+        targets: [['Disembark at Cartography Tower', 'tower-landing', 51, 58, 67, 75]]
+    },
+    'tower-landing': {
+        art: 'assets/instrument-house/tower.webp',
+        description: 'The tram is at the Cartography Tower landing.',
+        targets: [['Read the landing notice', 'towernote', 51, 58, 58, 64]]
+    }
+};
+function stairScene(flight) {
+    return {art: 'assets/instrument-house/spiral.webp',
+        description: 'An iron spiral stair curves upward past a stained-glass window.',
+        targets: [[`Climb toward ${house.rooms.find(room => room.id === flight.to).title}`, 'climb', 54, 52, 66, 75]]};
+}
+function flightNote(flight, view) {
+    const notes = {
+        'fitting-workshop': 'Through the stair rail you can glimpse the reference clock below.',
+        'timing-workshop': 'The seated collar turns squarely on the workshop shaft below.',
+        'certification-office': 'Two steady pulses carry up from the restored reference timer.',
+        'generator-room': 'The stamped permit has released the generator landing door.',
+        'tram-platform': houseState.generator ? 'The rooftop tram supply lamp glows green through the landing grille.' : 'The rooftop tram supply lamp is dark.'
+    };
+    return view === 0 ? 'The stair curves out of sight.' : notes[flight.to];
+}
+function openGenerator() {
+    openHouseDetail('Generator coupling', `
+        <p class="arrival-paper">Service plate · Coupling flats: <strong>1.20 cm</strong>. Fit the matching tool, then seat the coupling before restarting the drive. 1 cm = 10 mm.</p>
+        <div class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true"><span class="drive-gear"></span><span class="shaft"></span><span class="coupling-tool"></span></div>
+        <div class="collar-tray" role="group" aria-label="Coupling tools">
+          ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}>${size.toFixed(1)} mm</button>`).join('')}
+        </div>
+        <button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator ? 'disabled' : ''}>Seat coupling and start drive</button>
+        <p id="generatorStatus" class="feedback ${houseState.generator ? 'good' : ''}" role="status">${houseState.generator ? 'Drive running. Power is available at the roof tram.' : ''}</p>`);
+    let selected = null;
+    const tools = [...houseDetail.querySelectorAll('[data-tool]')];
+    for (const tool of tools) tool.onclick = () => {
+        selected = Number(tool.dataset.tool);
+        for (const choice of tools) choice.setAttribute('aria-pressed', String(choice === tool));
+    };
+    $('testGenerator').onclick = () => {
+        if (houseState.generator) return;
+        const ok = selected === 12;
+        const drive = $('generatorDrive');
+        drive.dataset.toolFit = '';
+        void drive.offsetWidth;
+        if (selected !== null) drive.dataset.toolFit = ok ? 'seated' : selected < 12 ? 'blocked' : 'slipping';
+        const text = ok ? 'The tool seats squarely. The generator starts and the rooftop supply lamp lights.' :
+            selected === null ? 'Select a tool from the tray first.' :
+            selected < 12 ? 'The jaws stop at the outer corners. This tool is too small.' :
+                'The jaws slip without gripping both flats. This tool is too large.';
+        houseFeedback('generatorStatus', {ok, text});
+        if (selected !== null) houseLog('Trial', 'Generator coupling tool', {'Tool (mm)': selected, accepted: ok});
+        if (!ok) {
+            stationAmbient.cue('lever');
+            return;
+        }
+        houseState.generator = true;
+        houseLog('Milestone', 'Generator restored', 'The tram supply circuit is live.');
+        $('generatorDrive').classList.add('running');
+        $('testGenerator').disabled = true;
+        for (const tool of tools) tool.disabled = true;
+        updateHouseRoom();
+        $('generatorStatus').tabIndex = -1;
+        $('generatorStatus').focus();
+        stationAmbient.cue('generator-start');
+    };
+}
+function openTram() {
+    const departed = houseState.departed === true;
+    openHouseDetail('Southbound tram interlock', `
+        <p class="arrival-paper">Route plate · Cartography Tower lies south. Select the line, close the gate, release the brake, and apply traction.</p>
+        ${departed ? '<button id="applyTraction" type="button">Board the southbound tram</button>' : `<div class="tram-controls">
+          <label for="tramLine">Line</label><select id="tramLine"><option value="">Choose line</option><option value="north">North · Maintenance siding</option><option value="south">South · Cartography Tower</option></select>
+          <label><input id="tramGate" type="checkbox"> Close platform gate</label>
+          <label><input id="tramBrake" type="checkbox" disabled> Release brake</label>
+          <button id="applyTraction" class="mechanical-handle" type="button">Apply traction</button></div>`}
+        <p id="tramStatus" class="feedback" role="status"></p>`);
+    if (!departed) $('tramGate').onchange = () => {
+        $('tramBrake').disabled = !$('tramGate').checked;
+        if (!$('tramGate').checked) $('tramBrake').checked = false;
+        stationAmbient.cue('latch');
+    };
+    $('applyTraction').onclick = () => {
+        if (!departed) {
+            const fault = $('tramLine').value !== 'south' ? 'Select the southbound line to Cartography Tower.' :
+                !$('tramGate').checked ? 'Gate interlock open. Close the platform gate.' :
+                    !$('tramBrake').checked ? 'Brake engaged. Release it before applying traction.' : '';
+            if (fault) {
+                houseFeedback('tramStatus', {ok: false, text: fault});
+                return;
+            }
+            houseState.departed = true;
+            houseLog('Milestone', 'Southbound departure', 'Tram dispatched to Cartography Tower.');
+        }
+        houseDetail.close();
+        houseGo('tram-ride');
+        stationAmbient.cue('generator-start');
+    };
+}
+function showTowerArrival() {
+    showArrivalNote('Cartography Tower', 'South platform. The alignment instruments are inside the tower.');
+}

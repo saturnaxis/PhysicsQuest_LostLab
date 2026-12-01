@@ -18,6 +18,19 @@ with sync_playwright() as playwright:
     def target(name):
         return page.locator(f'#room [data-house-target="{name}"]').first
 
+    def climb(destination, reload_on_turn=False):
+        target('stair-to-' + destination).click()
+        expect(page.locator('#houseScene')).to_have_attribute('data-view', '0')
+        target('climb').click()
+        if reload_on_turn:
+            page.reload()
+            page.locator('#selectChapter').click()
+            page.locator('[data-direct="1"]').click()
+            expect(page.locator('#houseScene')).to_have_attribute('data-view', '1')
+        target('climb').click()
+        target('climb').click()
+        expect(page.locator('#houseScene')).to_have_attribute('data-room', destination)
+
     def close_detail():
         page.locator('#closeHouseDetail').press('Escape')
 
@@ -50,8 +63,8 @@ with sync_playwright() as playwright:
     close_detail()
     page.locator('#roomBack').click()
 
-    target('fitting-workshop').click()
-    expect(target('timing-workshop')).to_be_disabled()
+    climb('fitting-workshop', reload_on_turn=True)
+    expect(target('stair-to-timing-workshop')).to_be_disabled()
     caliper = evidence('ih-caliper')
     expect(target('ih-caliper')).to_be_focused()
     assert caliper == evidence('ih-caliper')
@@ -71,8 +84,8 @@ with sync_playwright() as playwright:
     expect(page.locator('#houseFitResult')).to_contain_text('drive turns freely')
     close_detail()
     assert page.locator('.house-indicator').is_visible()
-    target('timing-workshop').click()
-    expect(target('certification-office')).to_be_disabled()
+    climb('timing-workshop')
+    expect(target('stair-to-certification-office')).to_be_disabled()
     count, seconds = map(int, re.search(r'counted (\d+) pulses in (\d+) s', evidence('ih-clock')).groups())
     required = re.search(r'required interval is (\d+\.\d+) s', evidence('ih-timer-manual'))[1]
     divider = round(count / seconds * float(required))
@@ -102,10 +115,14 @@ with sync_playwright() as playwright:
     page.get_by_role('button', name='Run reference timer').click()
     expect(page.locator('#houseTimeResult')).to_have_class('feedback good')
     close_detail()
-    target('certification-office').click()
-    expect(target('exit')).to_be_hidden()
+    climb('certification-office')
+    expect(target('stair-to-generator-room')).to_be_disabled()
     evidence('ih-certification')
     target('certify').click()
+    expect(page.locator('#houseCertify')).to_be_disabled()
+    page.locator('#fitSlip').click()
+    expect(page.locator('#houseCertify')).to_be_disabled()
+    page.locator('#timeSlip').click()
     page.locator('#houseCertify').click()
     expect(page.locator('#houseCertificate')).to_contain_text('MEASURE-TEST')
     close_detail()
@@ -115,7 +132,7 @@ with sync_playwright() as playwright:
     page.locator('#workingInput').press('Enter')
     page.locator('#closeWorking').click()
     page.locator('#routeMapButton').click()
-    expect(page.locator('#routeMap')).to_contain_text('Timing Workshop → Certification Office')
+    expect(page.locator('#routeMap')).to_contain_text('Timing Workshop → Certification stair')
     page.locator('#closeRouteMap').click()
     page.locator('#journal').click()
     expect(page.get_by_role('heading', name='Caliper reading', exact=True)).to_have_count(1)
@@ -139,9 +156,31 @@ with sync_playwright() as playwright:
         page.locator('#exportCheckpoint').click()
     page.locator('#closeSaveCheckpoint').click()
     page.locator('#closeMenu').click()
-    target('exit').click()
+    climb('generator-room')
+    expect(target('stair-to-tram-platform')).to_be_disabled()
+    target('generator').click()
+    for size, feedback in [(10, 'too small'), (14, 'too large'), (12, 'generator starts')]:
+        page.locator(f'[data-tool="{size}"]').click()
+        page.locator('#testGenerator').click()
+        expect(page.locator('#generatorStatus')).to_contain_text(feedback)
+    close_detail()
+    expect(page.locator('#houseScene')).to_have_class(re.compile('tram-powered'))
+    climb('tram-platform')
+    target('tram').click()
+    page.locator('#tramLine').select_option('south')
+    page.locator('#applyTraction').click()
+    expect(page.locator('#tramStatus')).to_contain_text('Gate interlock open')
+    page.locator('#tramGate').check()
+    page.locator('#applyTraction').click()
+    expect(page.locator('#tramStatus')).to_contain_text('Brake engaged')
+    page.locator('#tramBrake').check()
+    page.locator('#applyTraction').click()
+    target('tower-landing').click()
+    expect(page.locator('#houseScene')).to_have_attribute('data-room', 'tower-landing')
+    page.reload()
+    page.locator('#selectChapter').click()
     page.locator('[data-direct="1"]').click()
-    expect(page.locator('#houseScene')).to_have_attribute('data-room', 'certification-office')
+    expect(page.locator('#houseScene')).to_have_attribute('data-room', 'tower-landing')
     page.locator('#menuButton').click()
     page.locator('#reset').click()
     page.locator('#confirmReset').click()
@@ -166,7 +205,8 @@ with sync_playwright() as playwright:
                              reduced_motion='reduce', viewport={'width': 390, 'height': 844})
     phone.goto(url)
     for selector in ['#selectChapter', '[data-direct="1"]', '.house-scene [data-house-target="clock-hall"]',
-                     '.house-scene [data-house-target="fitting-workshop"]', '.house-scene [data-house-target="ih-caliper"]']:
+                     '.house-scene [data-house-target="stair-to-fitting-workshop"]',
+                     *['.house-scene [data-house-target="climb"]'] * 3, '.house-scene [data-house-target="ih-caliper"]']:
         phone.locator(selector).tap()
     expect(phone.locator('#houseDetail')).to_be_visible()
     assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')

@@ -1,0 +1,39 @@
+# The Lost Laboratory area style guide
+
+Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
+
+## Scene and route design
+
+- Compose each view around a place the player can recognize and an object or route they can act on. Use a square image for rooms and close navigation views. Reserve wider scenes for establishing views where the setting needs more space.
+- Show connected spaces from consistent viewpoints. Use doors, stairs, window views, lighting, and familiar landmarks to establish direction. A new transition view should clarify the layout or change the player’s perspective. One intermediate view is enough for a short climb or passage.
+- Place invisible hotspots over the illustrated object. Give every hotspot an accessible name and visible keyboard focus. Keep the optional hotspot highlight in the Field Satchel. Reserve visible direction arrows for turns or routes the artwork cannot communicate on its own.
+- Make Back retrace the route the player just used. Save intermediate locations so a restored checkpoint resumes at the same view. Keep instrument retries and clue revisits quick.
+- Keep each scene’s main route and working surface legible on a narrow phone. Check hotspot alignment at both phone and laptop sizes.
+
+## Art direction
+
+- Start with believable materials, modest wear, and an identifiable source of light. The coastal station uses worn oak, cream plaster, aged brass, olive enamel, and cool ocean light.
+- Carry prominent objects and lighting across adjacent views. Use a repeated window, doorway, or instrument to give the player a point of reference.
+- Build instrument markings, values, status lamps, and accessible controls in the interface. Keep background art free of floating captions and generated lettering.
+- Match the scale and contrast of physical traces to their scene. A beacon should sit on its receiver, and motion visible through a window should stay inside the window opening.
+
+## Puzzles and instruments
+
+- Give the player a practical reason to take a reading or make a prediction. Place the coordinates, limits, or conventions where the player would find them in a working station, such as a specification plate, handbook, chart, or receipt.
+- Use signed dials for adjustable settings and digit cylinders for fixed-place entries. Show units, sign conventions, and precision where the player enters the value. Support touch and keyboard, with direct adjustments and coarser steps where useful.
+- Let players conduct a trial, observe the physical result, and adjust. Preserve the setting on a miss. Report where the trial differed from the target and keep the instrument easy to reopen.
+- Show success in the room with a lamp, instrument response, receipt, or unlocked route. Record significant evidence and accepted results in the Research Journal. Reveal formulas as players discover them.
+- Keep extensions optional when they deepen a topic without supporting the main route. Use the roof rotor and buoy scope as examples. Verify generated problems at the precision shown in the interface.
+
+## Sound and interface
+
+- Separate ambience, effects, and music. Use ambience to suggest exposure and distance, effects to confirm actions, and music as quiet background. Crossfade ambience where the player crosses a threshold. Keep the regional track playing across nearby views.
+- Keep Ambient at 10%, Effects at 20%, and Music at 5% as the station defaults. Honor saved settings and allow each channel to reach 0%.
+- Keep investigation tools in the Field Satchel and save, load, sound, and reset in the Menu. Return focus to the opener when a panel closes. Use in-game confirmations for replacing or clearing progress.
+- Respect reduced motion and preserve the outcome of each trial when animations are shortened or disabled.
+
+## Before releasing another area
+
+- Trace the main route and each return path on a phone and a laptop. Check keyboard focus, touch targets, and the readability of plates and instrument values.
+- Verify a failed trial, a successful trial, checkpoint restore, and the journal or data export. When there is an optional branch, check that it can be revisited after the main task.
+- Check offline launch and playback with network access disabled. Retest the packaged HTML in an embedded preview. Keep media compact so the single-file build stays practical to share.
