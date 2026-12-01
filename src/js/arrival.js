@@ -3,13 +3,60 @@ const arrivalKey = 'lost-laboratory-arrival-v1';
 const arrivalArea = 'arrival-hall';
 const hallViews = {
     desk: {title: 'Arrival Hall', description: 'The portal ring and warden’s desk face the bookcase alcove and the rear switchboard wall.'},
-    books: {title: 'Bookcase alcove', description: 'Two leather-bound accounts stand above a district route chart.'},
+    books: {title: 'Bookcase alcove', description: 'Two leather-bound accounts stand above a volume containing the district route chart.'},
     switchboard: {title: 'Rear switchboard wall', description: 'A reserve switchboard and its plates stand beside the rear door.'}
 };
 const catastropheBooks = {
-    red: ['Red book · Official inquiry', 'The demonstrators followed the laboratory’s schedule. The first disturbance came from the alignment instruments. A witness in the front row saw the direction needle jump before the hall flashed. We find Cartography Tower responsible.'],
-    blue: ['Blue book · Mechanic’s private ledger', 'The direction needle moved after the flash. I was watching the carriage. The shutter clicked while the carriage was still short of the painted trigger mark. I wrote this down before the board began interviewing witnesses.']
+    red: {title:'Red book · Official inquiry', spreads:[
+        [['Opening of the inquiry', 'The demonstrators followed the laboratory’s schedule. A witness in the front row saw the direction needle jump before the hall flashed. The board recorded that movement as the first disturbance.'],
+         ['The majority finding', 'The tower had sent a revised alignment earlier that day. The board treated the revision as evidence that the previous bearing was unstable. We find Cartography Tower responsible. The tower keeper declined to sign.']],
+        [['Evidence withheld', 'The carriage log arrived after the hearing. Its time marks were struck from the record because the clock that stamped them had stopped. The original was returned to the Museum of Motion.'],
+         ['Order of closure', 'The warden was instructed to lock the portal ring. The lamp circuit was left on reserve power while the crews left by the rear door. No further demonstration was authorized.']]
+    ]},
+    blue: {title:'Blue book · Mechanic’s private ledger', spreads:[
+        [['The mechanic’s account', 'The direction needle moved after the flash. I was watching the carriage. The shutter clicked while the carriage was still short of the painted trigger mark. I wrote this down before the board began interviewing witnesses.'],
+         ['A note in the margin', 'The public clock and my bench timer disagreed by one pulse. I had reported the worn collar that morning. The foreman said we could finish one demonstration before taking the clock apart.']],
+        [['What the museum kept', 'I slipped a tracing of the carriage marks into the workshop log at the Museum of Motion. The marks survive even if neither clock can tell us when they were made.'],
+         ['For the next keeper', 'Start at the Instrument House. Check the clock at its shaft, then compare the divider upstairs. Bring readings from both before signing off on power. Make the third measurement before choosing which of us to believe.']]
+    ]}
 };
+function bookSpread(pages, binding = 'manual') {
+    return `<div class="open-book" data-binding="${binding}">${pages.map(([title, body, number]) =>
+        `<section><h3>${esc(title)}</h3><p>${esc(body)}</p>${number ? `<small>${number}</small>` : ''}</section>`).join('')}</div>`;
+}
+function saveHallEvidence(id, title, data) {
+    if (!arrival) return;
+    arrival.discoveries ??= {};
+    if (Object.hasOwn(arrival.discoveries, id)) return;
+    arrival.discoveries[id] = {title, data};
+    saveArrival();
+}
+function openCatastropheBook(binding) {
+    const book = catastropheBooks[binding];
+    let spread = 0;
+    const paint = () => {
+        const pages = book.spreads[spread];
+        for (const [index, [title, text]] of pages.entries())
+            saveHallEvidence(`${binding}-${spread}-${index}`, title, text);
+        $('bookLeaves').innerHTML = bookSpread(pages.map((page, index) => [...page, 2 * spread + index + 1]), binding);
+        $('bookPrevious').disabled = spread === 0;
+        $('bookNext').disabled = spread === book.spreads.length - 1;
+    };
+    $('arrivalNoteTitle').textContent = book.title;
+    $('arrivalNoteBody').innerHTML = `<div id="bookLeaves" aria-live="polite"></div><nav class="book-navigation" aria-label="Book pages">
+      <button id="bookPrevious" type="button">Previous pages</button><button id="bookNext" type="button">Next pages</button></nav>`;
+    const turn = offset => {
+        spread += offset;
+        stationAmbient.cue('paper');
+        paint();
+        (offset > 0 ? $('bookPrevious') : $('bookNext')).focus();
+    };
+    $('bookPrevious').onclick = () => turn(-1);
+    $('bookNext').onclick = () => turn(1);
+    paint();
+    stationAmbient.cue('paper');
+    $('arrivalNote').showModal();
+}
 const arrivalDocuments = {
     scroll: {
         title: 'Warden’s scroll · 18 October', style: 'paper',
@@ -55,6 +102,9 @@ function validArrival(data) {
         ['', 'portal', 'lamps', 'latch'].includes(data.circuit) &&
         (data.reserveCoverOpen === undefined || typeof data.reserveCoverOpen === 'boolean') &&
         (data.shortCleared === undefined || typeof data.shortCleared === 'boolean') &&
+        (data.discoveries === undefined || (data.discoveries && typeof data.discoveries === 'object' &&
+            !Array.isArray(data.discoveries) && Object.values(data.discoveries).every(entry =>
+                typeof entry?.title === 'string' && typeof entry.data === 'string'))) &&
         (!data.unlocked || data.circuit === 'latch');
 }
 try {
@@ -77,7 +127,7 @@ function readArrivalCheckpoint(checkpoint) {
     const saved = checkpoint.progress;
     if (checkpoint.format !== checkpointFormat || checkpoint.activeArea !== arrivalArea || !validArrival(saved))
         throw Error('This checkpoint contains invalid Arrival Hall data.');
-    return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, view: saved.view, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared, reserveCoverOpen: saved.reserveCoverOpen,
+    return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, view: saved.view, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared, reserveCoverOpen: saved.reserveCoverOpen, discoveries: saved.discoveries,
         ...(saved.room === 'walk' ? {step: saved.step} : {}),
         ...(saved.house ? {house: saved.house} : {})})};
 }
@@ -91,6 +141,7 @@ function showGame(inArrival = false, inCampaignHouse = false) {
     arrivalActive = inArrival;
     arrivalHouseActive = inCampaignHouse;
     $('satchelButton').hidden = false;
+    $('carriedCollar').hidden = true;
     $('satchelDialog').classList.toggle('exploration-satchel', inArrival);
     $('openHouseSeed').hidden = true;
     $('version').textContent = 'v' + VERSION;
@@ -171,13 +222,14 @@ function startArrival() {
 }
 function openArrivalDocument(key) {
     const {title, text, style} = arrivalDocuments[key];
+    saveHallEvidence(key, title, text);
     stationAmbient.cue(style === 'stone' ? 'stone' : 'paper');
     showArrivalNote(title, text, style);
 }
 function showArrivalNote(title, text, style = 'paper') {
     $('arrivalNoteTitle').textContent = title;
     const paragraph = document.createElement('p');
-    paragraph.className = 'arrival-' + style;
+    paragraph.className = 'arrival-' + style + (style === 'paper' ? ' left-note' : '');
     paragraph.textContent = text;
     $('arrivalNoteBody').replaceChildren(paragraph);
     $('arrivalNote').showModal();
@@ -220,10 +272,7 @@ function renderArrival() {
     for (const button of $('room').querySelectorAll('[data-arrival-note]'))
         button.onclick = () => openArrivalDocument(button.dataset.arrivalNote);
     for (const button of $('room').querySelectorAll('[data-book]')) {
-        button.onclick = () => {
-            stationAmbient.cue('paper');
-            showArrivalNote(...catastropheBooks[button.dataset.book], 'book');
-        };
+        button.onclick = () => openCatastropheBook(button.dataset.book);
     }
     if ($('arrivalDoorHotspot')) $('arrivalDoorHotspot').onclick = () => {
         if (arrival.unlocked) moveArrival('threshold');

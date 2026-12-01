@@ -295,7 +295,7 @@ $('workingInput').onkeydown = event => {
 $('closeObjectives').onclick = () => $('objectivesDialog').close();
 $('closeWorking').onclick = () => $('workingDialog').close();
 function formulaPages(area, progress) {
-    const discovered = (area === house ? houseFormulas : station.formulas)
+    const discovered = (area.id === arrivalArea ? [] : area === house ? houseFormulas : station.formulas)
         .filter(([id]) => progress.clues[id])
         .map(([, title, equations]) => ['Discovered equation', title, equations]);
     if (area === station) discovered.unshift(['Constant', 'Standard gravity', 'g = 9.81 m/s²']);
@@ -304,10 +304,17 @@ function formulaPages(area, progress) {
 let journalSelection;
 function openJournal(initial = 'evidence') {
     stationAmbient.cue('paper');
-    const active = houseState ? house : station;
+    const hall = {id:arrivalArea, title:'Arrival Hall'};
+    const active = arrivalActive ? hall : houseState ? house : station;
     const stationBook = houseState ? stationProgress(expeditionMode) : state;
     const houseBook = houseState ?? loadHouse();
     const books = new Map([[house.id, {area: house, progress: houseBook}], [station.id, {area: station, progress: stationBook}]]);
+    if (arrival && (arrivalActive || arrivalHouseActive)) {
+        books.set(hall.id, {area:hall, progress:{
+            clues:{}, notes:'', done:[arrival.unlocked],
+            entries:Object.values(arrival.discoveries ?? {}).map(entry => ({...entry, kind:'Observation'}))
+        }});
+    }
     const filter = $('journalArea');
     $('journalAreaLabel').hidden = houseStage < 6;
     filter.innerHTML = [...books.values()].map(({area, progress}) =>
@@ -336,7 +343,7 @@ function renderJournal(book, initial = 'evidence') {
         sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
     });
     sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(progress.notes || 'No notes entered.')}</p></article>`);
-    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} · Field book ${String(area.chapter).padStart(2, '0')}</span><h3>Investigation ${esc(progress.seed)}</h3><p>${done.filter(Boolean).length}/${done.length} ${isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
+    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
     function select(key) {
         for (const button of $('journalTabs').querySelectorAll('button')) {
             const active = button.dataset.page === key;
@@ -360,6 +367,11 @@ function download(name, text, type) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportJournalMarkdown({area, progress}) {
+    if (area.id === arrivalArea) {
+        download('arrival-hall-journal.md', ['# Arrival Hall', ...progress.entries.flatMap(entry =>
+            ['', '## ' + entry.title, entry.data])].join('\n'), 'text/markdown');
+        return;
+    }
     if (area === house) {
         const done = houseDone(progress);
         const lines = [`# Chapter 1 · ${house.title} — ${progress.seed}`, `Version: ${VERSION}`,

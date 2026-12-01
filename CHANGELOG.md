@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.20
+
+- Anchored Arrival Hall discoveries to furnishings and statue engravings to their plinths. Added bound book spreads and persistent prologue journal discoveries.
+- Re-rendered the Instrument House approach at higher resolution.
+- Added a carry-and-install sequence for the tested collar, with a full-width fitting animation and in-room directions.
+- Reworked workshop notes, the divider handbook, pendulum dial, generator instructions, and tram interlock feedback.
+
 ## 0.1.19
 
 - Illustrated the title with the Arrival Hall and added masked coastal weather, hall lighting, and saved repair effects for the timing wheel, generator, and tram.

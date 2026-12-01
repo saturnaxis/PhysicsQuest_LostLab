@@ -33,13 +33,13 @@ const pantheonSections = [
         ['Hephaestus', 'Hephaestus holds a hammer above an anvil. His plinth faces the workshop doors.']
     ]}
 ];
+// Coordinates are on the vertical stone faces below the figures, in source-image percent.
 const plaquePositions = [
-    [[21, 77], [84, 84]],
-    [[16, 70], [87, 73]],
-    [[16, 86], [82, 86]],
-    [[10, 89], [89, 85]]
+    [[22, 79], [82, 82]],
+    [[16, 69], [87, 71]],
+    [[13, 85], [88, 84]],
+    [[12, 81], [88, 83]]
 ];
-const chiselMarks = `<svg viewBox="0 0 64 26" aria-hidden="true"><defs><path id="incisions" d="M4 9V4l4 5 3-5v5m3 0 3-5 3 5m4-5v5h5m4-5h5l-5 5h5m4-5v5m5 0V4l4 5 4-5v5M8 18v-5h5m3 5 3-5 3 5m5-5v5l5-5v5m4-5h5m-3 0v5m7-5v5h5m4-5v5"/></defs></svg>`;
 const pantheonLength = pantheonSections.reduce((count, section) => count + section.views.length, 0);
 
 function renderPantheon() {
@@ -52,7 +52,7 @@ function renderPantheon() {
     const finalView = step === pantheonLength;
     const label = finalView ? 'Enter Instrument House' : 'Walk onward';
     $('room').innerHTML = `<div class="room-head"><h2>${section.title}</h2></div>
-        <div class="scene-frame"><div class="arrival-scene pantheon-scene" data-art="${section.art}" data-view="${index}" data-step="${step}" role="group" aria-label="View ${step} of ${pantheonLength}. ${section.views[index]}">${chiselMarks}
+        <div class="scene-frame"><div class="arrival-scene pantheon-scene" data-art="${section.art}" data-view="${index}" data-step="${step}" role="group" aria-label="View ${step} of ${pantheonLength}. ${section.views[index]}">
             <button id="pantheonNext" class="discovery-target pantheon-forward" data-cursor="forward" type="button" aria-label="${label}"></button>
             ${finalView ? '' : section.statues.map(([name], i) => {
                 const [x, y] = plaquePositions[stretch][i];
@@ -60,14 +60,16 @@ function renderPantheon() {
                 const pivotX = [50, 48, 53][index];
                 const pivotY = [50, 57, 61][index];
                 return `<button class="discovery-target pantheon-plaque" data-cursor="inspect" type="button" data-plaque="${i}" aria-label="Read ${name}’s plaque"
-                    style="--plaque-x:${Math.min(95, Math.max(5, pivotX + (x - pivotX) * scale))}%;--plaque-y:${Math.min(93, pivotY + (y - pivotY) * scale)}%"><svg viewBox="0 0 64 26" aria-hidden="true"><use href="#incisions"/><use href="#incisions" x=".8" y=".8"/></svg></button>`;
+                    style="--plaque-x:${pivotX + (x - pivotX) * scale}%;--plaque-y:${pivotY + (y - pivotY) * scale}%"><span aria-hidden="true">ⅩⅦ · Ⅳ</span></button>`;
             }).join('')}
             <button id="pantheonBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="${step === 1 ? 'Return to rear threshold' : 'Back along the path'}"></button>
         </div></div>`;
     for (const button of $('room').querySelectorAll('[data-plaque]')) {
         button.onclick = () => {
             stationAmbient.cue('stone');
-            showArrivalNote(...section.statues[Number(button.dataset.plaque)], 'stone');
+            const [title, text] = section.statues[Number(button.dataset.plaque)];
+            saveHallEvidence('statue-' + title, title, text);
+            showArrivalNote(title, text, 'stone');
         };
     }
     $('pantheonNext').onclick = () => finalView ? enterCampaignHouse() : movePantheon(step + 1);

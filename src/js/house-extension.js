@@ -46,6 +46,7 @@ function flightNote(flight, view) {
 function openGenerator() {
     openHouseDetail('Generator coupling', `
 
+        <p class="left-note">Check the service plate beside the dynamo. The spanner opening must match the distance across the coupling’s two flat faces. Select a tool from the tray, then seat it and turn the coupling.</p>
         <div class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${driveGear()}<span class="shaft"></span>${couplingArtwork}</div>
         <div class="collar-tray" role="group" aria-label="Coupling tools">
           ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}>${size.toFixed(1)} mm</button>`).join('')}
@@ -90,16 +91,21 @@ function openTram() {
     const departed = houseState.departed === true;
     openHouseDetail('Southbound tram interlock', `
 
+        <p class="left-note">For Cartography Tower, select the south line. Lock the platform gate before releasing the brake, then apply traction. An open gate resets the brake. — Tram keeper</p>
         ${departed ? '<button id="applyTraction" type="button">Board the southbound tram</button>' : `<div class="tram-controls">
           <div class="tram-actuators">
             <button id="tramLine" type="button" class="transfer-switch" aria-label="Select line, north" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">NORTH</span></button>
-            <button id="tramGate" type="button" class="knife-switch" aria-label="Close platform gate" aria-pressed="false"><span class="knife-blade" aria-hidden="true"></span><span class="tram-tag">GATE</span></button>
-            <button id="tramBrake" type="button" class="transfer-switch" aria-label="Release brake" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">BRAKE</span></button>
+            <button id="tramGate" type="button" class="knife-switch" aria-label="Close platform gate" aria-pressed="false"><span class="knife-blade" aria-hidden="true"></span><span class="tram-tag">Gate open</span></button>
+            <button id="tramBrake" type="button" class="transfer-switch" aria-label="Release brake" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">Brake on</span></button>
           </div>
           <button id="applyTraction" class="mechanical-handle" type="button">Apply traction</button></div>`}
         <p id="tramStatus" class="feedback" role="status"></p>`);
     const pressed = id => $(id).getAttribute('aria-pressed') === 'true';
     const toggle = (id, value) => $(id).setAttribute('aria-pressed', String(value));
+    function paintInterlocks() {
+        $('tramGate').querySelector('.tram-tag').textContent = pressed('tramGate') ? 'Gate locked' : 'Gate open';
+        $('tramBrake').querySelector('.tram-tag').textContent = pressed('tramBrake') ? 'Brake off' : 'Brake on';
+    }
     if (!departed) {
         $('tramLine').onclick = () => {
             const south = !pressed('tramLine');
@@ -111,6 +117,7 @@ function openTram() {
         $('tramGate').onclick = () => {
             toggle('tramGate', !pressed('tramGate'));
             if (!pressed('tramGate')) toggle('tramBrake', false);
+            paintInterlocks();
             stationAmbient.cue('latch');
         };
         $('tramBrake').onclick = () => {
@@ -119,6 +126,7 @@ function openTram() {
                 return;
             }
             toggle('tramBrake', !pressed('tramBrake'));
+            paintInterlocks();
             stationAmbient.cue('lever');
         };
     }

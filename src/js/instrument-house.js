@@ -4,7 +4,7 @@ const houseStage = VERSION.startsWith('0.1.') ? Number(VERSION.split('.')[2]) : 
 const activeHouseKey = 'lost-laboratory-active-house';
 const houseSessions = new Map();
 let houseState = null;
-const houseGoals = ['Fit a replacement collar', 'Calibrate the timing controller', 'Issue the instrument certificate', 'Restore the generator', 'Take the tram to Cartography Tower'];
+const houseGoals = ['Fit and install the reference clock collar', 'Calibrate the timing controller', 'Issue the instrument certificate', 'Restore the generator', 'Take the tram to Cartography Tower'];
 const houseDetail = $('houseDetail');
 $('closeHouseDetail').onclick = () => houseDetail.close();
 
@@ -34,7 +34,7 @@ function houseCanEnter(room, progress) {
     if (room === 'tram-platform') return progress.generator === true;
     if (room === 'tram-ride' || room === 'tower-landing') return progress.departed === true;
     if (room === 'reference-archive') return houseStage >= 5;
-    if (room === 'timing-workshop') return houseStage < 2 || Boolean(progress.fit);
+    if (room === 'timing-workshop') return houseStage < 2 || Boolean(progress.fit && progress.clockCollarInstalled !== false);
     if (room === 'certification-office') return houseStage < 3 || Boolean(progress.fit && progress.timing);
     return true;
 }
@@ -45,7 +45,7 @@ function newHouse(seed = 'DEMO-01') {
     return {
         schema: 1, seed, location: houseLocation('approach'), visitedRooms: ['approach'],
         clues: {}, notes: '', entries: [], collar: '', divider: '1', prediction: 0,
-        fit: null, timing: null, certified: false, archive: false, lastFit: null, lastTime: null
+        fit: null, collarPacked: false, clockCollarInstalled: false, timing: null, certified: false, archive: false, lastFit: null, lastTime: null
     };
 }
 function validHouse(progress) {
@@ -65,8 +65,10 @@ function validHouse(progress) {
         typeof progress.notes !== 'string' || !['', 'A', 'B', 'C'].includes(progress.collar) ||
         typeof progress.divider !== 'string' || !/^\d{0,2}$/.test(progress.divider) ||
         !Number.isInteger(progress.prediction) || progress.prediction < 0 || progress.prediction > 999 ||
-        !['fitSlip', 'timeSlip', 'generator', 'departed'].every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
-        (progress.fitSlip && !progress.fit) || (progress.timeSlip && !progress.timing) ||
+        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled'].every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
+        (progress.collarPacked && !progress.fit) ||
+        (progress.clockCollarInstalled === true && (!progress.fit || !progress.collarPacked)) ||
+        (progress.timing && progress.clockCollarInstalled === false) || (progress.fitSlip && !progress.fit) || (progress.timeSlip && !progress.timing) ||
         (progress.generator && !progress.certified) || (progress.departed && !progress.generator) ||
         (progress.timerCoverOpen !== undefined && typeof progress.timerCoverOpen !== 'boolean') ||
         typeof progress.certified !== 'boolean' || typeof progress.archive !== 'boolean' ||
@@ -107,7 +109,9 @@ function setActiveHouse(active) {
     }
 }
 function normalizeHouse(progress) {
-    if (validHouse(progress)) return progress;
+    if (validHouse(progress)) return progress.clockCollarInstalled === undefined
+        ? {...progress, clockCollarInstalled:Boolean(progress.fit), collarPacked:Boolean(progress.fit)}
+        : progress;
     // Earlier pilots allowed walkthrough access before installing the new gate.
     if (progress?.schema !== 1 || progress.location?.area !== house.id ||
         !Array.isArray(progress.visitedRooms) || !house.rooms.some(room => room.id === progress.location.room) ||
@@ -131,7 +135,7 @@ function loadHouse(mode) {
 function openHouse(mode, inArrivalCampaign = false) {
     showGame(false, inArrivalCampaign);
     expeditionMode = mode;
-    houseState = inArrivalCampaign ? arrival.house ?? newHouse() : loadHouse();
+    houseState = inArrivalCampaign ? normalizeHouse(arrival.house) ?? newHouse() : loadHouse();
     if (!inArrivalCampaign) setActiveHouse(true);
     menu.close();
     saveHouse();
@@ -164,7 +168,7 @@ function parseHouseCheckpoint(backup) {
     if (backup?.format !== checkpointFormat || backup.activeArea !== house.id || progress?.scenarioVersion !== house.scenarioVersion)
         throw Error('This file is not a supported Instrument House checkpoint.');
     const earlierPilot = typeof backup.gameVersion === 'string' && /^0\.1\.0?[1-3]$/.test(backup.gameVersion);
-    const normalized = earlierPilot ? normalizeHouse(progress) : validHouse(progress) ? progress : null;
+    const normalized = earlierPilot || validHouse(progress) ? normalizeHouse(progress) : null;
     if (!normalized) throw Error('This checkpoint contains invalid Instrument House data.');
     const { scenarioVersion, ...restored } = normalized;
     return restored;
@@ -174,7 +178,7 @@ function houseLog(kind, title, data) {
     saveHouse();
 }
 const houseClues = {
-    'ih-work-order': ['Workshop work order', () => 'A damaged collar has taken the reference pulse controller out of service. Fit a stock collar to the shaft, check the interval against the reference clock, and file both receipts at the certification desk.'],
+    'ih-work-order': ['Workshop work order', () => 'The reference clock keeps skipping. Check a stock collar on the test shaft, then bring the one that fits back to the lower door of this clock. Once it runs, check the divider upstairs and file both your receipts at the certification desk. — E. Okafor'],
     'ih-caliper': ['Caliper reading', s => `The closed caliper reads 0.00 mm. The two jaws across the clean shaft read ${fmt(s.shaft / 100)} mm. The scale resolves 0.01 mm.`],
     'ih-stock': ['Stock bore stamps', s => `Stock bores in cm: ${s.collars.map(c => c.id + ' = ' + fmt(c.bore / 1000, 3)).join(', ')}. Read each bore in centimetres.`],
     'ih-clock': ['Reference clock log', s => `The optical sensor counted ${s.pulses} pulses in ${s.referenceSeconds} s. Treat the count and reference gate as exact. The gear sends one output pulse for each whole group selected on the divider.`],
@@ -227,8 +231,11 @@ function houseEvidence(id) {
     stationAmbient.cue('paper');
     const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification'].includes(id) ? 'paper' :
         ['ih-timer-manual', 'ih-archive'].includes(id) ? 'book' : 'brass';
-    const manual = id === 'ih-timer-manual' ? '<math aria-label="Period equals divider count over input pulse rate"><mi>T</mi><mo>=</mo><mfrac><mi>N</mi><mi>f</mi></mfrac></math>' : '';
-    openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p>${esc(data)}</p>${manual}${id === 'ih-caliper' ? loupeFrame('caliper') : ''}</div>`, false);
+    const manual = id === 'ih-timer-manual' ? bookSpread([
+        ['Count the incoming pulses', 'The clock sends an even train of pulses. Divide the count in the clock log by the logged time to find the input rate f in pulses per second. The divider sends one output for every N input pulses. Its output interval is T = N ÷ f.'],
+        ['Match the service plate', 'Multiply the target interval by the input rate to find the whole-number divider setting. Turn the dial to that count. Enter the interval you predict to 0.01 s, then run a comparison. An early pulse needs a larger count. A late pulse needs a smaller count. — E. Okafor']
+    ]) : '';
+    openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p class="${surface === 'paper' ? 'left-note' : ''}">${esc(data)}</p>${manual}${id === 'ih-caliper' ? loupeFrame('caliper') : ''}</div>`, false);
     setLoupe(loupeEnabled);
 }
 function houseFeedback(id, result) {
@@ -253,15 +260,40 @@ function houseFit() {
     openHouseDetail('Collar fitting bench', `
 
         <form id="houseFitForm" class="house-apparatus">
+          <p class="left-note">Use the measured shaft and the clearance plate. Line up the collar at the open end of this test shaft. A good fit can be taken back to the hall clock.</p>
           <div class="fitting-machine" id="fittingMachine" data-selected="${Boolean(houseState.collar)}" data-fit="${solved ? 'seated' : ''}" aria-hidden="true">
-            ${driveGear()}<span class="shaft"></span><span class="shaft-collar"></span><span id="collarDrop" class="collar-drop"></span>
+            <svg viewBox="0 0 500 138" aria-hidden="true">
+              <defs><linearGradient id="bench-steel" x2="0" y2="1"><stop stop-color="#46535b"/><stop offset=".43" stop-color="#e4edf0"/><stop offset="1" stop-color="#506068"/></linearGradient>
+              <linearGradient id="bench-brass" x2="0" y2="1"><stop stop-color="#876333"/><stop offset=".4" stop-color="#f6d58d"/><stop offset="1" stop-color="#966b30"/></linearGradient></defs>
+              <path d="M34 108h426l14 15H20Z" fill="#47372d" stroke="#b69564"/>
+              <path d="M86 67h297v23H86z" fill="url(#bench-steel)" stroke="#202728"/>
+              <ellipse cx="383" cy="78.5" rx="7" ry="11.5" fill="#8e9ca0" stroke="#343b3b"/>
+              <path d="M61 51h37v59H61zM193 53h33v57h-33z" fill="url(#bench-brass)" stroke="#61451f"/>
+              <path d="M74 104h14m113 0h16" stroke="#423023" stroke-width="4"/>
+              <g class="bench-collar"><path d="M-24-18H6v36h-30z" fill="url(#bench-brass)" stroke="#684621"/>
+              <ellipse cx="-24" cy="0" rx="10" ry="18" fill="#b38950" stroke="#e8c580"/>
+              <ellipse cx="6" cy="0" rx="11" ry="18" fill="url(#bench-brass)" stroke="#f5d08f"/>
+              <ellipse cx="6" cy="0" rx="6" ry="11" fill="#34291c" stroke="#815b29"/></g>
+            </svg><span id="collarDrop" class="collar-drop"></span>
           </div>
           <div class="collar-tray" role="group" aria-label="Stock collars">${spec.collars.map(c =>
               `<button type="button" class="stock-collar" data-collar="${c.id}" aria-pressed="${houseState.collar === c.id}" ${solved ? 'disabled' : ''}>
                 <span aria-hidden="true"></span><strong>${c.id}</strong> ${fmt(c.bore / 1000, 3)} cm</button>`).join('')}</div>
           <button class="mechanical-handle" ${solved || !houseState.collar ? 'disabled' : ''}>Seat collar</button>
+          <button type="button" id="takeCollar" hidden>${houseState.collarPacked ? 'Collar in Field Satchel' : 'Take fitted collar'}</button>
         </form><span id="heldCollar" class="held-collar" aria-hidden="true" hidden></span><p id="houseFitResult" role="status"></p>`);
     houseFeedback('houseFitResult', houseState.lastFit);
+    const take = $('takeCollar');
+    take.hidden = !solved || houseState.clockCollarInstalled !== false;
+    take.disabled = Boolean(houseState.collarPacked);
+    take.onclick = () => {
+        if (!houseState.fit || houseState.collarPacked) return;
+        houseState.collarPacked = true;
+        houseLog('Milestone', 'Collar packed', 'Take the matched collar downstairs to the reference clock.');
+        stationAmbient.cue('detent');
+        houseDetail.close();
+        updateHouseRoom();
+    };
     const collars = Array.from($('houseFitForm').querySelectorAll('[data-collar]'));
     let fitFeedbackTimer;
     function selectCollar(button) {
@@ -321,6 +353,7 @@ function houseFit() {
             if (!machine.isConnected || !houseDetail.open) return;
             houseFeedback('houseFitResult', feedback);
             if (result.accepted) {
+                take.hidden = false;
                 $('houseFitResult').tabIndex = -1;
                 $('houseFitResult').focus();
             }
@@ -332,6 +365,26 @@ function houseFit() {
         }
     });
 }
+function openReferenceClock() {
+    const fitted = houseState.fit && houseState.clockCollarInstalled !== false;
+    const carrying = houseState.fit && houseState.collarPacked;
+    openHouseDetail('Reference clock service hatch', `
+      <p class="left-note">If the clock skips, check the collar behind the lower door. Fit a replacement at the workshop first. Bring it here, seat it on the clock shaft, and use the staircase beside the fitting bench to reach the timing controller. — E. Okafor</p>
+      <div class="clock-hatch" data-installed="${Boolean(fitted)}" aria-hidden="true">${driveGear()}<span class="shaft"></span><i></i></div>
+      <p id="clockServiceStatus" role="status">${fitted ? 'Collar installed. The reference clock is running.' : carrying ? 'Collar ' + houseState.fit.collar + ' is in your satchel.' : 'The shaft is bare. Bring a tested collar from the Fitting Workshop.'}</p>
+      ${!fitted && carrying ? '<button type="button" class="mechanical-handle" id="installClockCollar">Fit collar to clock shaft</button>' : ''}`);
+    if ($('installClockCollar')) $('installClockCollar').onclick = event => {
+        houseState.clockCollarInstalled = true;
+        $('clockServiceStatus').textContent = 'The collar seats. The clock ticks steadily. Return to the Fitting Workshop and climb the Timing stair on the right.';
+        houseLog('Milestone', 'Reference clock repaired', 'Installed collar ' + houseState.fit.collar + ' on the clock shaft.');
+        event.currentTarget.disabled = true;
+        $('clockServiceStatus').tabIndex = -1;
+        $('clockServiceStatus').focus();
+        houseDetail.querySelector('.clock-hatch').dataset.installed = true;
+        stationAmbient.cue('clock-steady');
+        updateHouseRoom();
+    };
+}
 function houseTime() {
     const spec = HousePhysics.scenario(houseState.seed);
     const solved = houseState.timing;
@@ -339,13 +392,14 @@ function houseTime() {
     openHouseDetail('Pulse divider controller', `
 
         <form id="houseTimeForm" class="house-apparatus">
+          <p class="left-note">Set the number of input pulses per output. Use the clock log and target plate, dial in the count, then enter your predicted interval. The comparison lamps report whether the timer pulse is early, late, or on time.</p>
           <div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
           <div id="timerAccess" class="access-housing timer-access" data-open="${coverOpen}">
             <div id="houseGearTrain" class="house-gear-train" aria-hidden="true">${timerGearTrain()}</div>
             <div class="access-cover hinged-cover" aria-hidden="true"><span>Divider inspection</span></div>
           </div>
           <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
-          <div class="divider-housing"><span class="metal-tag">Divider ratio</span><output id="houseDivider" for="houseDividerKnob"></output>
+          <div class="divider-housing"><span class="metal-tag">Input pulses per output</span><output id="houseDivider" for="houseDividerKnob"></output>
           ${loupeFrame('timer')}
           <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}>${knobArtwork()}</button>
           </div>
@@ -504,6 +558,7 @@ function houseCertify() {
 function houseArchive() {
     openHouseDetail('Pendulum investigation', `
         <form id="houseArchiveForm" class="house-apparatus pendulum-console">
+            <p class="left-note">Choose the expression with units of seconds, then release the bob to test it. Length L is in metres and g is in metres per second squared. Turn the rim or use the arrow keys to choose.</p>
             <div class="pendulum-window" aria-hidden="true"><span id="pendulumArm"></span></div>
             <div class="divider-housing"><span class="metal-tag">Period transmission</span>
                 <output id="pendulumSetting"></output>
@@ -523,7 +578,19 @@ function houseArchive() {
         showSetting();
         stationAmbient.cue('detent');
     }
-    selector.onclick = () => turn(1);
+    let start = expression;
+    let moved = false;
+    bindDialPointer(selector, () => expression, value => {
+        const next = Math.max(0, Math.min(2, Math.round(value)));
+        if (next !== expression) {
+            moved = true;
+            turn(next - expression);
+        }
+    }, {step:1, span:6, perPixel:.12, enabled:() => !houseState.archive});
+    selector.addEventListener('pointerdown', () => { start = expression; moved = false; });
+    selector.onclick = event => {
+        if (!event.detail || (!moved && expression === start)) turn(1);
+    };
     selector.onkeydown = event => {
         const direction = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1}[event.key];
         if (!direction) return;
@@ -558,7 +625,8 @@ const houseScenes = {
     },
     'clock-hall': {
         art: 'assets/instrument-house/clock-hall.webp', description: 'A brass pendulum clock stands between two oak doors.',
-        targets: [['Read work order', 'ih-work-order', 50, 47, 21, 52],
+        targets: [['Read work order', 'ih-work-order', 49, 35, 17, 28],
+            ['Inspect reference clock service hatch', 'clock-service', 50, 63, 18, 27],
             ['Enter Fitting Workshop', 'fitting-workshop', 20, 56, 21, 47],
             ['Enter Reference Archive (optional)', 'reference-archive', 80, 54, 21, 44, 5]]
     },
@@ -584,7 +652,7 @@ const houseScenes = {
     }
 };
 Object.assign(houseScenes, extensionScenes);
-const houseActions = {fit: houseFit, time: houseTime, certify: houseCertify, archive: houseArchive,
+const houseActions = {'clock-service':openReferenceClock, fit: houseFit, time: houseTime, certify: houseCertify, archive: houseArchive,
     generator: openGenerator, tram: openTram, towernote: showTowerArrival};
 const houseRepairViews = {
     'timing-workshop': ['timing', 'The escapement is idle.', 'The escapement is engaged and the timing wheel is lit.'],
@@ -606,9 +674,26 @@ function updateHouseRoom() {
     const [done, status] = milestones[room] ?? [];
     const scene = $('houseScene');
     scene.classList.toggle('restored', Boolean(done));
-    scene.classList.toggle('clock-restored', Boolean(houseState.timing));
+    scene.classList.toggle('clock-restored', Boolean(houseState.fit && houseState.clockCollarInstalled !== false));
     scene.classList.toggle('tram-powered', Boolean(houseState.generator));
     $('houseRoomStatus').textContent = done ? status : '';
+    const installed = houseState.fit && houseState.clockCollarInstalled !== false;
+    const direction = {
+        'clock-hall': houseState.collarPacked && !installed ? 'Fit the collar at the clock’s lower service hatch.' : 'Left door · Fitting Workshop',
+        'fitting-workshop': installed ? 'Right-hand stair · Timing Workshop' :
+            houseState.collarPacked ? 'Back ↓ to the Clock Hall. Fit the collar behind the clock’s lower door.' :
+            houseState.fit ? 'Take the tested collar from the fitting bench.' : '',
+        'timing-workshop': houseState.timing ? 'Right-hand stair · Certification press upstairs' : '',
+        'certification-office': houseState.certified ? 'Right-hand stair · Generator Room' : 'The certification press is on the desk. Insert both slips before pulling the lever.',
+        'generator-room': houseState.generator ? 'Climb the roof stair to reach the tram.' : '',
+        'tram-platform': 'Operate the interlock beside the platform gate.'
+    }[room] ?? (room === 'stair-to-fitting-workshop' && houseState.collarPacked && !installed ? 'Back ↓ down the stair to the Clock Hall.' : '');
+    const sign = $('houseRouteSign');
+    sign.textContent = direction ?? '';
+    sign.hidden = !direction;
+    const carried = $('carriedCollar');
+    carried.hidden = !houseState.collarPacked || Boolean(installed);
+    carried.textContent = carried.hidden ? '' : 'Carrying collar ' + houseState.fit.collar + ' for the hall clock.';
     const repair = houseRepairViews[room];
     if (repair) {
         const [flag, idle, repaired] = repair;
@@ -651,6 +736,7 @@ function renderHouse() {
         <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
           <img src="${def.art}" alt="${def.description}${flight ? ' ' + flightNote(flight, view) : ''}" width="512" height="512">
           ${houseRepairOverlay(room)}
+          <p class="house-route-sign" id="houseRouteSign" role="status" hidden></p>
           ${room === 'clock-hall' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
           ${available.filter(item => item[2]).map(button).join('')}
           <span class="house-indicator" aria-hidden="true"></span>
@@ -676,7 +762,7 @@ function renderHouse() {
         else movePantheon(pantheonLength);
     };
     updateHouseRoom();
-    if (room === 'clock-hall' || flight?.from === 'timing-workshop') stationAmbient.cue(houseState.timing ? 'clock-steady' : 'clock-miss');
+    if (room === 'clock-hall' || flight?.from === 'timing-workshop') stationAmbient.cue(houseState.fit && houseState.clockCollarInstalled !== false ? 'clock-steady' : 'clock-miss');
 }
 $('openHouseSeed').onclick = () => {
     const input = $('houseSeed');
@@ -701,7 +787,7 @@ bindHouseForm('houseSeedForm', () => {
     $('houseSeedStatus').textContent = 'Investigation code saved.';
 });
 function houseDone(progress = houseState) {
-    return [Boolean(progress.fit), Boolean(progress.timing), progress.certified, Boolean(progress.generator), Boolean(progress.departed && progress.visitedRooms.includes('tower-landing'))];
+    return [Boolean(progress.fit && progress.clockCollarInstalled !== false), Boolean(progress.timing), progress.certified, Boolean(progress.generator), Boolean(progress.departed && progress.visitedRooms.includes('tower-landing'))];
 }
 function houseJournalCsv(progress) {
     const lines = [['investigation', 'version', 'area', 'scenario_version', 'apparatus', 'timestamp', 'collar', 'clearance_mm', 'divider_pulses', 'predicted_s', 'measured_s', 'expression', 'accepted']];
