@@ -9,6 +9,11 @@
     <button type="button" id="menuButton" class="secondary" aria-haspopup="dialog" aria-controls="menuDialog">Menu</button>
   </div>
 </header>
+<aside id="mobileDisplay" class="mobile-display" aria-label="Mobile display" hidden>
+  <p id="mobileDisplayHint" role="status"></p>
+  <button id="mobileFullscreen" type="button">Play full screen</button>
+  <button id="dismissMobileDisplay" type="button" class="secondary">Dismiss</button>
+</aside>
 <main>
 <section id="titleScreen" class="title-screen" aria-labelledby="titleHeading"></section>
 <div class="workspace" id="gameWorkspace" hidden><section id="room" tabindex="-1" aria-label="Current room"></section></div>
@@ -45,7 +50,7 @@
     </button>
     <button type="button" id="reset" class="secondary" aria-haspopup="dialog">Reset investigation</button>
   </div>
-  <footer><span class="version" id="version"></span></footer>
+  <footer><span class="version" id="version"></span><button id="mobileDisplayMenu" type="button" class="secondary" hidden>Display options</button></footer>
 </dialog>
 <dialog id="newCampaignDialog" class="survey-detail" aria-labelledby="newCampaignHeading">
   <h2 id="newCampaignHeading">Start a new campaign?</h2>

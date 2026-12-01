@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12
+
+- Added a dismissible landscape and fullscreen prompt for touch devices, with manual rotation when browser features are unavailable.
+- Gave Arrival Hall and Instrument House scenes more vertical space in phone landscape and expanded dialogs to fit short screens.
+
 ## 0.1.11
 
 - Connected Arrival Hall lighting to the reserve circuit and let the eyewitness accounts preserve the mystery.

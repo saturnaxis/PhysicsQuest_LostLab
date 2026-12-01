@@ -69,22 +69,87 @@ function render() {
         };
     bind();
 }
-// Fullscreen requires a gesture. Try once per page so leaving fullscreen stays voluntary.
-function enableMobileFullscreen() {
-    if (!matchMedia('(any-pointer: coarse)').matches || matchMedia('(display-mode: standalone)').matches
-        || navigator.standalone || !document.fullscreenEnabled || !document.documentElement.requestFullscreen)
-        return;
-    const room = $('room');
-    function enter(event) {
-        if (!event.isTrusted || !event.target.closest('button'))
-            return;
-        room.removeEventListener('click', enter, true);
-        if (!document.fullscreenElement)
-            document.documentElement.requestFullscreen().catch(() => {});
+// Request fullscreen directly in the button's tap handler.
+function setupMobileDisplay() {
+    const touch = matchMedia('(any-pointer: coarse)');
+    const portrait = matchMedia('(orientation: portrait)');
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    const fullscreenAvailable = () => !standalone && document.fullscreenEnabled &&
+        typeof document.documentElement.requestFullscreen === 'function';
+    const panel = $('mobileDisplay');
+    const hint = $('mobileDisplayHint');
+    const button = $('mobileFullscreen');
+    const showOptions = $('mobileDisplayMenu');
+    let dismissed = false;
+    let pending = false;
+    let notice = '';
+    let ownsLock = false;
+    let wasFullscreen = Boolean(document.fullscreenElement);
+    function update() {
+        const fullscreen = Boolean(document.fullscreenElement);
+        const rotate = portrait.matches;
+        showOptions.hidden = !touch.matches || (!fullscreen && !rotate && !fullscreenAvailable());
+        showOptions.textContent = fullscreen ? 'Exit full screen' : 'Display options';
+        panel.hidden = !touch.matches || dismissed || (!rotate && !fullscreenAvailable() && !notice) || (fullscreen && !rotate);
+        button.hidden = !fullscreenAvailable() || fullscreen;
+        button.disabled = pending;
+        hint.textContent = notice || (rotate ? 'Rotate your phone for a wider view.' : 'Go full screen for more playing space.');
     }
-    room.addEventListener('click', enter, true);
+    button.onclick = async () => {
+        if (pending || !fullscreenAvailable()) return;
+        pending = true;
+        notice = '';
+        update();
+        try {
+            await document.documentElement.requestFullscreen();
+            if (document.fullscreenElement && typeof screen.orientation?.lock === 'function') {
+                try {
+                    await screen.orientation.lock('landscape');
+                    if (document.fullscreenElement) ownsLock = true;
+                    else screen.orientation.unlock?.();
+                } catch {
+                    // Manual rotation remains available.
+                }
+            }
+        } catch {
+            notice = portrait.matches ? 'Full screen is unavailable here. Rotate your phone for a wider view.' :
+                'Full screen is unavailable here. You can keep playing in landscape.';
+        } finally {
+            pending = false;
+            update();
+        }
+    };
+    $('dismissMobileDisplay').onclick = () => { dismissed = true; update(); };
+    showOptions.onclick = async () => {
+        if (document.fullscreenElement) {
+            try {
+                await document.exitFullscreen();
+                menu.close();
+            } catch {
+                // The browser still provides its native fullscreen exit.
+            }
+            return;
+        }
+        dismissed = false;
+        notice = '';
+        menu.close();
+        update();
+        if (!panel.hidden) (button.hidden ? $('dismissMobileDisplay') : button).focus();
+    };
+    portrait.addEventListener('change', () => { notice = ''; update(); });
+    touch.addEventListener('change', update);
+    document.addEventListener('fullscreenchange', () => {
+        if (wasFullscreen && !document.fullscreenElement) dismissed = true;
+        wasFullscreen = Boolean(document.fullscreenElement);
+        if (!wasFullscreen && ownsLock) {
+            screen.orientation.unlock?.();
+            ownsLock = false;
+        }
+        update();
+    });
+    update();
 }
-enableMobileFullscreen();
+setupMobileDisplay();
 $('journal').onclick = openJournal;
 $('closeJournal').onclick = () => $('journalDialog').close();
 const resetDialog = $('resetDialog');

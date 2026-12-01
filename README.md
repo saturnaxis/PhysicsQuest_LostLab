@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.11**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
+Current version: **0.1.12**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
 
 **A scientific mystery for University Physics I**
 
@@ -81,3 +81,7 @@ Before opening a newer standalone build, choose **Menu → Save Checkpoint → D
 Quiet instrument and movement cues follow the Sound settings. Doors and turns use short transitions that respect reduced-motion preferences.
 
 The laboratory opens onto the optional **Roof instrument deck**. Use the specification plate and notebook to calculate the period for uniform circular motion. The journal separates Evidence, Experiments, and My Notes.
+
+### Playing on a phone
+
+Rotate your phone for the landscape layout. Tap **Play full screen** when available, or use **Menu → Display options** to reopen the prompt. You can dismiss it and continue in portrait, or leave fullscreen from the in-game menu.
