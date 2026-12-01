@@ -210,7 +210,8 @@ function houseHints() {
             `Start with f = ${spec.pulses} ÷ ${spec.referenceSeconds} s. Use the service plate interval in N = fT.`]
     ].slice(0, houseStage >= 3 ? 2 : 1);
 }
-function openHouseDetail(title, contents) {
+function openHouseDetail(title, contents, apparatus = true) {
+    houseDetail.classList.toggle('apparatus-frame', apparatus);
     $('houseDetailTitle').textContent = title;
     $('houseDetailBody').innerHTML = contents;
     houseDetail.showModal();
@@ -227,7 +228,7 @@ function houseEvidence(id) {
     const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification'].includes(id) ? 'paper' :
         ['ih-timer-manual', 'ih-archive'].includes(id) ? 'book' : 'brass';
     const manual = id === 'ih-timer-manual' ? '<math aria-label="Period equals divider count over input pulse rate"><mi>T</mi><mo>=</mo><mfrac><mi>N</mi><mi>f</mi></mfrac></math>' : '';
-    openHouseDetail(title, `<div class="arrival-${surface}"><p>${esc(data)}</p>${manual}</div>`);
+    openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p>${esc(data)}</p>${manual}</div>`, false);
 }
 function houseFeedback(id, result) {
     const output = $(id);
@@ -252,7 +253,7 @@ function houseFit() {
 
         <form id="houseFitForm" class="house-apparatus">
           <div class="fitting-machine" id="fittingMachine" data-selected="${Boolean(houseState.collar)}" data-fit="${solved ? 'seated' : ''}" aria-hidden="true">
-            <span class="drive-gear"></span><span class="shaft"></span><span class="shaft-collar"></span><span id="collarDrop" class="collar-drop"></span>
+            ${driveGear()}<span class="shaft"></span><span class="shaft-collar"></span><span id="collarDrop" class="collar-drop"></span>
           </div>
           <div class="collar-tray" role="group" aria-label="Stock collars">${spec.collars.map(c =>
               `<button type="button" class="stock-collar" data-collar="${c.id}" aria-pressed="${houseState.collar === c.id}" ${solved ? 'disabled' : ''}>
@@ -339,12 +340,12 @@ function houseTime() {
         <form id="houseTimeForm" class="house-apparatus">
           <div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
           <div id="timerAccess" class="access-housing timer-access" data-open="${coverOpen}">
-            <div id="houseGearTrain" class="house-gear-train" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div id="houseGearTrain" class="house-gear-train" aria-hidden="true">${timerGearTrain()}</div>
             <div class="access-cover hinged-cover" aria-hidden="true"><span>Divider inspection</span></div>
           </div>
           <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
           <div class="divider-housing"><span class="metal-tag">Divider ratio</span><output id="houseDivider" for="houseDividerKnob"></output>
-          <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}></button>
+          <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}>${knobArtwork()}</button>
           </div>
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
           <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
@@ -503,7 +504,7 @@ function houseArchive() {
             <div class="pendulum-window" aria-hidden="true"><span id="pendulumArm"></span></div>
             <div class="divider-housing"><span class="metal-tag">Period transmission</span>
                 <output id="pendulumSetting"></output>
-                <button id="pendulumSelector" type="button" class="divider-knob" aria-label="Turn period transmission selector" ${houseState.archive ? 'disabled' : ''}></button>
+                <button id="pendulumSelector" type="button" class="divider-knob" aria-label="Turn period transmission selector" ${houseState.archive ? 'disabled' : ''}>${knobArtwork()}</button>
             </div>
             <button class="mechanical-handle" ${houseState.archive ? 'disabled' : ''}>Release pendulum</button>
         </form><p class="feedback ${houseState.archive ? 'good' : ''}" id="houseArchiveResult" role="status">${houseState.archive ? 'The square root reduces s² to s. Dimensions leave the numerical multiplier undetermined.' : ''}</p>`);

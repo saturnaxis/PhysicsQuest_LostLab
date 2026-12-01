@@ -9,10 +9,28 @@ function updateChrome() {
     $('progress').value = n;
     $('seedText').textContent = `Investigation: ${state.seed}${storageOK ? '' : ' · session only'}`;
 }
+const doorHintTimers = new WeakMap();
+function showDoorHint(doorId, statusId, message) {
+    const door = $(doorId);
+    const scene = door.closest('.scene');
+    const hint = scene.querySelector('.door-hint');
+    clearTimeout(doorHintTimers.get(hint));
+    $(statusId).textContent = message;
+    hint.textContent = message;
+    hint.hidden = false;
+    door.classList.remove('door-knock');
+    void door.offsetWidth;
+    door.classList.add('door-knock');
+    doorHintTimers.set(hint, setTimeout(() => {
+        hint.hidden = true;
+        door.classList.remove('door-knock');
+    }, 2000));
+}
 function evidenceReader(i, title, html) {
     stationAmbient.cue('paper');
     $('clueTitle').textContent = title;
     $('clueText').innerHTML = html;
+    $('clueText').classList.toggle('evidence-plate', Boolean($('clueText').querySelector('.equipment-stamp')));
     $('clue').hidden = false;
 }
 function readings(items) {

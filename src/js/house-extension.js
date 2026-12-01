@@ -46,7 +46,7 @@ function flightNote(flight, view) {
 function openGenerator() {
     openHouseDetail('Generator coupling', `
 
-        <div class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true"><span class="drive-gear"></span><span class="shaft"></span><span class="coupling-tool"></span></div>
+        <div class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${driveGear()}<span class="shaft"></span>${couplingArtwork}</div>
         <div class="collar-tray" role="group" aria-label="Coupling tools">
           ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}>${size.toFixed(1)} mm</button>`).join('')}
         </div>

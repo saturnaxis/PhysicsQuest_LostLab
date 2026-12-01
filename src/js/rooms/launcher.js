@@ -107,7 +107,7 @@ function launchDetails() {
       </section>
       <div id="draftResult" role="status"></div>
     </form>
-  </dialog><dialog id="launchControl" class="survey-detail" aria-labelledby="launchControlTitle">
+  </dialog><dialog id="launchControl" class="survey-detail apparatus-frame" aria-labelledby="launchControlTitle">
     <div class="dialog-head"><h2 id="launchControlTitle">Launch console</h2><button type="button" id="closeLaunchControl" autofocus>Back to window</button></div>
     <div class="launch-console-note"><button type="button" id="readLaunchJournal">Consult Research Journal</button></div>
     ${actionConsole(3)}
@@ -141,11 +141,12 @@ function bindLaunchRoom() {
                     $('launchDraft').showModal();
                     return;
                 }
-                const [title, html] = key === 'parameters' ? ['Scribbled launch parameters', clue(3)] : launchClues[key];
+                const [title, html] = key === 'parameters' ? ['Launcher specification plate', clue(3)] : launchClues[key];
                 stationAmbient.cue('paper');
                 $('launchTitle').textContent = title;
                 $('launchClue').innerHTML = html;
-                $('launchClue').classList.toggle('evidence-paper', key === 'parameters' || key === 'sticky');
+                $('launchClue').classList.toggle('evidence-paper', key === 'sticky');
+                $('launchClue').classList.toggle('evidence-plate', key === 'parameters');
                 record(key === 'parameters' ? 3 : 'draft-' + key, title, $('launchClue').textContent.trim());
                 $('launchEvidence').showModal();
             };

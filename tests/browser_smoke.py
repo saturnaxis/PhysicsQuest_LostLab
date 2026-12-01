@@ -40,7 +40,9 @@ with sync_playwright() as p:
  for direction, tip in [('left', 'M3%2012'), ('right', 'M21%2012')]:
   turn = page.get_by_role('button', name=f'Turn {direction}', exact=True)
   assert tip in turn.evaluate('(el) => getComputedStyle(el).cursor')
+ assert not page.locator('.lab-scene .door-hint').is_visible()
  page.locator('#labExit').click()
+ assert page.locator('.lab-scene .door-hint').is_visible()
  assert 'computer controls' in page.locator('#labRoomStatus').inner_text()
  for _ in range(2): page.get_by_role('button',name='Turn right').click()
  page.get_by_role('button',name='Inspect Speed calibration bench').click()

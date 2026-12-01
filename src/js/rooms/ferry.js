@@ -95,7 +95,7 @@ function bindFerryRoom() {
 }
 
 function ferryDetails() {
-    return `<dialog id="ferryEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(4, false)}</dialog><dialog id="ferryHelm" class="survey-detail" aria-label="Ferry helm"><div class="dialog-head"><h2>Ferry helm</h2><button type="button" id="closeFerryHelm" autofocus>Back to overlook</button></div>${actionConsole(4)}</dialog>`;
+    return `<dialog id="ferryEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(4, false)}</dialog><dialog id="ferryHelm" class="survey-detail apparatus-frame" aria-label="Ferry helm"><div class="dialog-head"><h2>Ferry helm</h2><button type="button" id="closeFerryHelm" autofocus>Back to overlook</button></div>${actionConsole(4)}</dialog>`;
 }
 
 function bindFerryView() {

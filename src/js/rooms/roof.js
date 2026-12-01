@@ -33,7 +33,7 @@ function roofDetails() {
     const { radius, target } = station.roofScenario(state.seed);
     return `<dialog id="roofDialog" class="survey-detail" aria-labelledby="roofTitle">
   <div class="dialog-head"><h2 id="roofTitle"></h2><button id="closeRoof" type="button" autofocus>Back to roof deck</button></div>
-  <section id="roofPlate" class="survey-evidence" hidden>
+  <section id="roofPlate" class="survey-evidence evidence-plate" hidden>
     <h3>R-05 · Rotor calibration</h3>
     ${readings([['Rotor radius (exact)', fmt(radius, 2) + ' m'], ['Target centripetal acceleration', fmt(target, 2) + ' m/s²'], ['Period resolution', '0.01 s']])}
     <h3>R-06 · Offshore buoy range check</h3>

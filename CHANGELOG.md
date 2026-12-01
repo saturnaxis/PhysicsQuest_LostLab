@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.17
+
+- Made locked-door feedback local and temporary in the Survey Office and Test Lab, with accessible status announcements.
+- Added a shared workshop apparatus frame, enamel station console faces, and brass specification plates.
+- Redrew the Instrument House drive gears, divider knobs, and generator coupling as SVG hardware.
+
 ## 0.1.15
 
 - Added physical divider and tram controls, draggable certification receipts, and three room clues for each Instrument House apparatus.

@@ -17,7 +17,7 @@ function surveyScene() {
       <button type="button" id="openSurvey" class="discovery-target survey-apparatus" aria-label="Alignment console"></button>
       <button type="button" id="surveyDoor" class="discovery-target survey-door" aria-label="${restored ? 'Enter test laboratory' : 'Test lab door · locked'}"></button>
     </div>
-  </div><p class="survey-room-status" id="surveyRoomStatus" role="status">${surveyStatus()}</p>`;
+  <p class="door-hint" aria-hidden="true" hidden></p></div><p class="sr" id="surveyRoomStatus" role="status">${surveyStatus()}</p>`;
 }
 function surveyStatus() {
     return state.done[0]
@@ -31,6 +31,7 @@ function bindSurveyRoom() {
         if (!showConsole)
             stationAmbient.cue('paper');
         opener = trigger;
+        dialog.classList.toggle('apparatus-frame', showConsole);
         $('surveyDetailTitle').textContent = title;
         $('surveyInstrument').hidden = !showConsole;
         $('clue').hidden = showConsole;
@@ -43,7 +44,7 @@ function bindSurveyRoom() {
         if (state.done[0])
             go(2);
         else
-            $('surveyRoomStatus').textContent = 'The door interlock needs a receiver signal. Try the alignment console.';
+            showDoorHint('surveyDoor', 'surveyRoomStatus', 'The door interlock needs a receiver signal. Try the alignment console.');
     };
     $('inspect').onclick = (event) => {
         const [title, data] = observation(1);
@@ -51,7 +52,7 @@ function bindSurveyRoom() {
         const reverse = 'M. Vale — The brass witness mark at the underside of the window sill is the bench datum. The receiver sightline is measured from the launcher datum on the face of this chart.';
         $('clueText').innerHTML = `<div class="survey-artifact">
             <div class="survey-artifact-card">
-                <div class="artifact-front">${clue(1)}</div>
+                <div class="artifact-front evidence-plate"><strong>S-04 · Survey plate</strong>${clue(1)}</div>
                 <div class="artifact-back" inert><strong>Surveyor’s reverse annotation</strong><p>${esc(reverse)}</p></div>
             </div></div>
             <button type="button" class="mechanical-handle" id="turnSurveyChart" aria-pressed="false">Turn chart over ↻</button>`;
