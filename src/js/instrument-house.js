@@ -215,21 +215,32 @@ function houseFit() {
     openHouseDetail('Collar fitting bench', `
         <p>Select a stock collar and test it on the shaft. The feeler gauge checks the diametral clearance.</p>
         <form id="houseFitForm" class="house-apparatus">
-          <label>Stock collar <select id="houseCollar" required ${solved ? 'disabled' : ''}>
-            <option value="">Choose a collar</option>${spec.collars.map(c =>
-                `<option value="${c.id}" ${houseState.collar === c.id ? 'selected' : ''}>${c.id} · ${fmt(c.bore / 1000, 3)} cm</option>`).join('')}
-          </select></label>
-          <button ${solved ? 'disabled' : ''}>Seat collar</button>
+          <div class="fitting-machine" id="fittingMachine" data-selected="${Boolean(houseState.collar)}" data-fit="${solved ? 'seated' : ''}" aria-hidden="true">
+            <span class="drive-gear"></span><span class="shaft"></span><span class="shaft-collar"></span>
+          </div>
+          <div class="collar-tray" role="group" aria-label="Stock collars">${spec.collars.map(c =>
+              `<button type="button" class="stock-collar" data-collar="${c.id}" aria-pressed="${houseState.collar === c.id}" ${solved ? 'disabled' : ''}>
+                <span aria-hidden="true"></span><strong>${c.id}</strong> ${fmt(c.bore / 1000, 3)} cm</button>`).join('')}</div>
+          <button class="mechanical-handle" ${solved || !houseState.collar ? 'disabled' : ''}>Seat collar</button>
         </form><p id="houseFitResult" role="status"></p>`);
     houseFeedback('houseFitResult', houseState.lastFit);
-    $('houseCollar').onchange = event => {
-        houseState.collar = event.currentTarget.value;
+    const collars = Array.from($('houseFitForm').querySelectorAll('[data-collar]'));
+    for (const button of collars) button.onclick = () => {
+        houseState.collar = button.dataset.collar;
+        for (const choice of collars) choice.setAttribute('aria-pressed', String(choice === button));
+        $('fittingMachine').dataset.selected = 'true';
+        $('fittingMachine').dataset.fit = '';
+        $('houseFitForm').querySelector('.mechanical-handle').disabled = false;
         saveHouse();
     };
     bindHouseForm('houseFitForm', (_form, submit) => {
         if (houseState.fit) return;
         const collar = houseState.collar;
         const result = HousePhysics.fit(spec, collar);
+        const machine = $('fittingMachine');
+        machine.dataset.fit = '';
+        void machine.offsetWidth;
+        machine.dataset.fit = result.accepted ? 'seated' : result.clearance < 5 ? 'bind' : 'loose';
         const clearance = fmt(result.clearance / 100) + ' mm';
         const text = result.accepted ? `Clearance ${clearance}. The collar seats and the drive turns freely.`
             : result.clearance < 5 ? `Clearance ${clearance}. The collar binds on the shaft.`
@@ -240,7 +251,7 @@ function houseFit() {
         stationAmbient.cue(result.accepted ? 'latch' : 'lever');
         houseFeedback('houseFitResult', houseState.lastFit);
         if (result.accepted) {
-            $('houseCollar').disabled = true;
+            for (const button of collars) button.disabled = true;
             submit.disabled = true;
             updateHouseRoom();
             $('houseFitResult').tabIndex = -1;
@@ -254,19 +265,43 @@ function houseTime() {
     openHouseDetail('Pulse divider controller', `
         <p>Set the number of input pulses per output pulse and record your prediction before starting the reference timer.</p>
         <form id="houseTimeForm" class="house-apparatus">
+          <div id="houseGearTrain" class="house-gear-train" aria-hidden="true"><span></span><span></span><span></span></div>
+          <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}></button>
           <label>Divider (1–99 pulses, step 1)
             <input id="houseDivider" type="number" min="1" max="99" step="1" required value="${houseState.divider}" ${solved ? 'disabled' : ''}>
           </label>
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
-          <button ${solved ? 'disabled' : ''}>Run reference timer</button>
+          <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
         </form><p id="houseTimeResult" role="status"></p>`);
     houseFeedback('houseTimeResult', houseState.lastTime);
     $('houseDivider').oninput = event => {
         if (/^\d{0,2}$/.test(event.currentTarget.value)) {
+            $('houseDividerKnob').style.setProperty('--knob-turn', `${Number(event.currentTarget.value || 1) * 2.7}deg`);
             houseState.divider = event.currentTarget.value;
             saveHouse();
         }
     };
+    const knob = $('houseDividerKnob');
+    const dividerInput = $('houseDivider');
+    const readDivider = () => Number(dividerInput.value) || 1;
+    const setDivider = value => {
+        const next = Math.max(1, Math.min(99, Math.round(value)));
+        dividerInput.value = next;
+        dividerInput.dispatchEvent(new Event('input'));
+    };
+    knob.style.setProperty('--knob-turn', `${readDivider() * 2.7}deg`);
+    let pointerStart;
+    knob.addEventListener('pointerdown', () => { pointerStart = readDivider(); });
+    knob.onclick = event => {
+        if (!event.detail || readDivider() === pointerStart) setDivider(readDivider() + 1);
+    };
+    knob.onkeydown = event => {
+        const amount = {ArrowUp: 1, ArrowRight: 1, ArrowLeft: -1, ArrowDown: -1}[event.key];
+        if (!amount) return;
+        event.preventDefault();
+        setDivider(readDivider() + amount);
+    };
+    bindDialPointer(knob, readDivider, setDivider, {step: 1, span: 98, perPixel: .25, enabled: () => !houseState.timing});
     $('housePrediction').oninput = event => {
         houseState.prediction = Math.round(event.currentTarget.valueAsNumber * 100);
         saveHouse();
@@ -285,6 +320,10 @@ function houseTime() {
         const measured = fmt(result.measured / 100) + ' s';
         const text = result.accepted ? `Measured ${measured}. The prediction agrees and the reference relay locks in.`
             : `Measured ${measured}. ${result.meetsTarget ? 'The interval meets the service target.' : 'The relay remains out of cadence.'} ${result.predictionMatches ? 'The prediction agrees with the measurement.' : 'The prediction differs from the measurement.'}`;
+        const gears = $('houseGearTrain');
+        gears.classList.remove('running');
+        void gears.offsetWidth;
+        gears.classList.add('running');
         houseState.divider = String(divider);
         houseState.lastTime = { text, ok: result.accepted };
         if (result.accepted) houseState.timing = { divider, predicted };
@@ -305,11 +344,11 @@ function houseCertify() {
     const fit = houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
     const timing = houseState.timing && HousePhysics.time(spec, houseState.timing.divider, houseState.timing.predicted);
     openHouseDetail('Instrument certification press', `
-        <div class="lab-receipt-stack">
+        <div id="housePress" class="house-press"><div class="lab-receipt-stack">
           ${receiptCard('Fitting slip', fit ? [`Collar ${houseState.fit.collar}`, `Clearance ${fmt(fit.clearance / 100)} mm`] : ['Awaiting fitting trial'])}
           ${receiptCard('Timing slip', timing ? [`Divider ${houseState.timing.divider} pulses`, `Measured ${fmt(timing.measured / 100)} s`] : ['Awaiting timing trial'])}
         </div>
-        <button id="houseCertify" ${houseState.certified || !fit?.accepted || !timing?.accepted ? 'disabled' : ''}>Submit receipts and print</button>
+        <button class="mechanical-handle press-handle" id="houseCertify" ${houseState.certified || !fit?.accepted || !timing?.accepted ? 'disabled' : ''}>Pull seal press</button></div>
         <div id="houseCertificate" role="status"></div>`);
     function showCertificate() {
         $('houseCertificate').innerHTML = receiptCard('Instrument certified', [
@@ -321,6 +360,7 @@ function houseCertify() {
     }
     if (houseState.certified) showCertificate();
     $('houseCertify').onclick = () => {
+        $('housePress').classList.add('stamped');
         houseState.certified = true;
         houseLog('Milestone', 'Instrument certificate', {
             'Clearance (mm)': fmt(fit.clearance / 100),
@@ -363,37 +403,31 @@ function houseArchive() {
 const houseScenes = {
     approach: {
         art: 'assets/instrument-house/approach.webp', description: 'Brick instrument house at the end of a gravel path. A reference clock sits above the green doors.',
-        task: 'Find out why the clockwork instruments have been taken out of service.',
         targets: [['Enter Reference Clock Hall', 'clock-hall', 48, 55, 24, 31]]
     },
     'clock-hall': {
         art: 'assets/instrument-house/clock-hall.webp', description: 'A brass pendulum clock stands between two oak doors.',
-        task: 'Read the work order and follow the left-hand door to the fitting workshop.',
         targets: [['Read work order', 'ih-work-order', 50, 47, 21, 52],
             ['Enter Fitting Workshop', 'fitting-workshop', 20, 56, 21, 47],
             ['Enter Reference Archive (optional)', 'reference-archive', 80, 54, 21, 44, 5]]
     },
     'fitting-workshop': {
         art: 'assets/instrument-house/fitting-workshop.webp', description: 'Brass caliper and stock collars on an oak workbench, with drawings pinned to the wall.',
-        task: 'Measure the shaft, compare the stock bores and seat a replacement collar.',
         targets: [['Read caliper', 'ih-caliper', 54, 77, 83, 17, 2], ['Read stock cabinet and maker’s plate', 'ih-stock', 21, 21, 40, 33, 2],
-            ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Proceed to Timing Workshop', 'timing-workshop']]
+            ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Proceed to Timing Workshop', 'timing-workshop', 91, 49, 16, 48]]
     },
     'timing-workshop': {
         art: 'assets/instrument-house/timing-workshop.webp', description: 'Brass clockwork pulse controller and interval wheel beside engineering drawings.',
-        task: 'Determine the input pulse rate, set the divider and predict the interval before running the timer.',
         targets: [['Read reference clock log', 'ih-clock', 68, 85, 34, 19, 3], ['Read divider manual', 'ih-timer-manual', 13, 31, 24, 42, 3],
-            ['Open timing controller', 'time', 52, 42, 51, 49, 3], ['Proceed to Certification Office', 'certification-office']]
+            ['Open timing controller', 'time', 52, 42, 51, 49, 3], ['Proceed to Certification Office', 'certification-office', 89, 52, 18, 44]]
     },
     'certification-office': {
         art: 'assets/instrument-house/certification-office.webp', description: 'A brass receipt press on an oak desk. A green departure door stands to the right.',
-        task: 'File both trial receipts and issue the service certificate.',
         targets: [['Read certification docket', 'ih-certification', 17, 74, 30, 16, 4],
             ['Open certification press', 'certify', 49, 46, 45, 45, 4], ['Return to chapter selection', 'exit', 89, 45, 20, 57, 7]]
     },
     'reference-archive': {
         art: 'assets/instrument-house/reference-archive.webp', description: 'An archive table holds a book of instrument designs and a brass pendulum.',
-        task: 'Optional investigation. Determine which combination of length and acceleration has units of time.',
         targets: [['Read pendulum notebook', 'ih-archive', 23, 75, 38, 18, 5],
             ['Investigate pendulum dimensions', 'archive', 68, 46, 36, 57, 5]]
     }
@@ -419,12 +453,13 @@ function updateHouseRoom() {
 function renderHouse() {
     $('version').textContent = 'v' + VERSION;
     $('chapterNotes').hidden = true;
+    $('openHouseSeed').hidden = false;
     stationAmbient.setRoom('instrument-house', houseState.location.room, houseStage >= 6);
     const {room} = houseState.location;
     const def = houseScenes[room];
     const title = house.rooms.find(item => item.id === room).title;
     const button = ([label, target, x, y, w, h]) => `<button type="button" data-house-target="${target}"
-        ${x ? `class="discovery-target house-hotspot" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%" aria-label="${label}"` : 'class="secondary"'}>${x ? '' : label}</button>`;
+        ${x ? `class="discovery-target house-hotspot ${houseRoutes[room].includes(target) || target === 'exit' ? 'approach-forward' : ''}" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%" aria-label="${label}"` : 'class="secondary"'}>${x ? '' : label}</button>`;
     const available = def.targets.filter(([, , , , , , stage = 1]) => stage <= houseStage);
     $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">CHAPTER 1 · INSTRUMENT HOUSE</div><h2>${title}</h2></div></div>
         <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}">
@@ -432,51 +467,43 @@ function renderHouse() {
           ${houseStage >= 6 ? available.filter(item => item[2]).map(button).join('') : ''}
           <span class="house-indicator" aria-hidden="true"></span>
         </div></div>
-        <div class="room-content"><p>${available.some(([, target]) => houseActions[target] && target !== 'exit') || room === 'approach' || room === 'clock-hall'
-            ? def.task : 'Continue along the workshop route.'}</p>
+        <div class="room-content house-room-footer">
           <p id="houseRoomStatus" class="house-state" role="status"></p>
-          ${room === 'approach' ? `<form class="house-apparatus" id="houseSeedForm">
-            <label>Investigation code <input id="houseSeed" type="text" value="${houseState.seed}" maxlength="32" pattern="[A-Za-z0-9_\\-]{1,32}" required ${houseState.visitedRooms.length > 1 ? 'readonly' : ''}></label>
-            ${houseState.visitedRooms.length === 1 ? '<button>Set code</button>' : ''}
-          </form>` : ''}
-          <div class="next-row">
-            ${houseParents[room] || arrivalHouseActive && room === 'approach' ? '<button type="button" class="secondary" id="roomBack">← Back</button>' : ''}
-            ${available.filter(item => houseStage < 6 || !item[2])
-                .map(item => button(item.slice(0, 2))).join('')}
-          </div>
-          ${houseStage >= 6 ? `<details class="house-object-list"><summary>Room objects and doors</summary><div class="next-row">
-            ${available.filter(item => item[2]).map(item => button(item.slice(0, 2))).join('')}
-          </div></details>` : ''}
+          ${houseParents[room] || arrivalHouseActive && room === 'approach' ? '<button type="button" class="secondary" id="roomBack">← Back</button>' : ''}
         </div>`;
-    if ($('houseSeedForm')?.querySelector('button')) {
-        bindHouseForm('houseSeedForm', () => {
-            if (rememberHouseSeed()) $('houseRoomStatus').textContent = 'Investigation code saved.';
-        });
-    }
-    function rememberHouseSeed() {
-        const input = $('houseSeed');
-        if (!input || input.readOnly) return true;
-        const seed = input.value.trim().toUpperCase();
-        if (!/^[A-Z0-9_-]{1,32}$/.test(seed)) {
-            input.reportValidity();
-            return false;
-        }
-        input.value = seed;
-        houseState.seed = seed;
-        saveHouse();
-        return true;
-    }
     for (const target of $('room').querySelectorAll('[data-house-target]')) {
         target.onclick = () => {
             const action = target.dataset.houseTarget;
             if (houseActions[action]) houseActions[action]();
             else if (Object.hasOwn(houseClues, action)) houseEvidence(action);
-            else if (rememberHouseSeed()) houseGo(action);
+            else houseGo(action);
         };
     }
     if ($('roomBack')) $('roomBack').onclick = () => houseParents[room] ? houseGo(houseParents[room]) : movePantheon(pantheonLength);
     updateHouseRoom();
 }
+$('openHouseSeed').onclick = () => {
+    const input = $('houseSeed');
+    input.value = houseState.seed;
+    input.readOnly = houseState.visitedRooms.length > 1;
+    $('saveHouseSeed').hidden = input.readOnly;
+    $('houseSeedStatus').textContent = input.readOnly ? 'Code locked for this investigation.' : '';
+    $('houseSeedDialog').showModal();
+};
+$('closeHouseSeed').onclick = () => $('houseSeedDialog').close();
+bindHouseForm('houseSeedForm', () => {
+    const input = $('houseSeed');
+    if (input.readOnly) return;
+    const seed = input.value.trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{1,32}$/.test(seed)) {
+        $('houseSeedStatus').textContent = 'Use 1–32 letters, numbers, hyphens, or underscores.';
+        return;
+    }
+    input.value = seed;
+    houseState.seed = seed;
+    saveHouse();
+    $('houseSeedStatus').textContent = 'Investigation code saved.';
+});
 function houseDone(progress = houseState) {
     return [Boolean(progress.fit), Boolean(progress.timing), progress.certified].slice(0, Math.min(3, houseStage - 1));
 }

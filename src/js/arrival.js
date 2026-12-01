@@ -75,7 +75,9 @@ function setGameScreen(show) {
 function showGame(inArrival = false, inCampaignHouse = false) {
     arrivalActive = inArrival;
     arrivalHouseActive = inCampaignHouse;
-    $('satchelButton').hidden = inArrival;
+    $('satchelButton').hidden = false;
+    $('satchelDialog').classList.toggle('exploration-satchel', inArrival);
+    $('openHouseSeed').hidden = true;
     $('version').textContent = 'v' + VERSION;
     setGameScreen(true);
 }
@@ -156,65 +158,56 @@ function openArrivalDocument(key) {
     const {title, text} = arrivalDocuments[key];
     showArrivalNote(title, text);
 }
-function showArrivalNote(title, text) {
+function showArrivalNote(title, text, style = 'paper') {
     $('arrivalNoteTitle').textContent = title;
     const paragraph = document.createElement('p');
-    paragraph.className = 'arrival-paper';
+    paragraph.className = style === 'stone' ? 'arrival-stone' : 'arrival-paper';
     paragraph.textContent = text;
     $('arrivalNoteBody').replaceChildren(paragraph);
     $('arrivalNote').showModal();
-}
-function arrivalHallControls() {
-    return `<p>The main portal is dark. Find a way through the rear door.</p>
-        <details class="arrival-lore"><summary>Room objects</summary>
-            <div class="next-row">
-                ${Object.entries(arrivalDocuments).map(([key, item]) =>
-                    `<button type="button" class="secondary" data-arrival-note="${key}">${item.title}</button>`).join('')}
-            </div>
-        </details>
-        <div class="next-row"><button id="openReserve" type="button" class="secondary">Open reserve power panel</button><button id="openBookcases" type="button" class="secondary">Explore bookcases</button></div>
-        <button id="arrivalExit" type="button" ${arrival.unlocked ? '' : 'disabled'}>Go through the rear door →</button>`;
 }
 function renderArrival() {
     showGame(true);
     const outside = arrival.room === 'threshold';
     stationAmbient.setRoom(outside ? 'pantheon' : 'arrival-hall');
+    const description = outside ? 'A wooded lane leads toward the Instrument House clock tower.' :
+        'A stone hall with a reading desk, a dormant portal, and a rear door.';
     $('room').innerHTML = `<div class="room-head"><h2>${outside ? 'Rear threshold' : 'Arrival Hall'}</h2></div>
-        <div class="scene-frame">
-            <div class="arrival-scene${outside ? ' arrival-outside' : ''}${arrival.unlocked ? ' latch-open' : ''}" role="group"
-                aria-label="${outside ? 'Looking out from the rear doorway' : 'A stone hall with a reading desk, a dormant portal, and a rear door'}">
-                ${outside ? '<button id="startPantheon" type="button" class="discovery-target approach-forward pantheon-forward" aria-label="Take the woodland path"><span aria-hidden="true">↑</span></button>' : `<div class="arrival-objects">
-                    ${Object.entries(arrivalDocuments).map(([key, item]) =>
-                        `<button type="button" class="arrival-hotspot" data-arrival-note="${key}" aria-label="${item.title}"></button>`).join('')}
-                    <button type="button" class="arrival-hotspot" id="bookcaseHotspot" aria-label="Explore the bookcases"></button>
-                    <button type="button" class="arrival-hotspot" id="transferHotspot" aria-label="Inspect power transfer panel"></button>
-                    <button type="button" class="arrival-hotspot" id="arrivalDoorHotspot" aria-label="Enter rear doorway" ${arrival.unlocked ? '' : 'hidden'}></button>
-                </div><span id="arrivalLamp" class="signal-lamp${arrival.unlocked ? ' locked' : ''}">${arrival.unlocked ? 'Rear door open' : 'Rear door locked'}</span>`}
-            </div>
-        </div>
-        <div class="room-content arrival-controls">${outside ? `
-            <p>The lane disappears into the trees. Beyond them, the Instrument House clock tower stands above the canopy.</p>
-            <div class="next-row"><button type="button" class="secondary" id="arrivalBack">← Return to Arrival Hall</button></div>` : arrivalHallControls()}</div>`;
+        <div class="scene-frame"><div class="arrival-scene${outside ? ' arrival-outside' : ''}${arrival.unlocked ? ' latch-open' : ''}" role="group" aria-label="${description}">
+          ${outside ? `<button id="startPantheon" type="button" class="discovery-target approach-forward pantheon-forward" aria-label="Take the woodland path"></button>
+            <button id="arrivalBack" type="button" class="discovery-target edge-back" aria-label="Return to Arrival Hall"></button>` : `
+            ${Object.entries(arrivalDocuments).map(([key, item]) =>
+                `<button type="button" class="discovery-target arrival-hotspot" data-arrival-note="${key}" aria-label="${item.title}"></button>`).join('')}
+            <button type="button" class="discovery-target" id="bookcaseHotspot" aria-label="Explore the bookcases"></button>
+            <button type="button" class="discovery-target" data-cursor="operate" id="transferHotspot" aria-label="Inspect power transfer panel"></button>
+            <span class="arrival-console-jewel" aria-hidden="true"></span>
+            <button type="button" class="discovery-target ${arrival.unlocked ? 'approach-forward' : ''}" id="arrivalDoorHotspot" aria-label="${arrival.unlocked ? 'Enter rear doorway' : 'Try rear door'}"></button>
+          `}
+        </div></div><p id="arrivalDoorStatus" class="scene-status" role="status"></p>`;
     if (outside) {
         $('arrivalBack').onclick = () => moveArrival('hall');
         $('startPantheon').onclick = () => movePantheon(1);
     } else {
         for (const button of $('room').querySelectorAll('[data-arrival-note]'))
             button.onclick = () => openArrivalDocument(button.dataset.arrivalNote);
-        for (const id of ['transferHotspot', 'openReserve']) $(id).onclick = openReservePanel;
-        for (const id of ['bookcaseHotspot', 'openBookcases']) $(id).onclick = () => $('arrivalBooks').showModal();
-        for (const id of ['arrivalExit', 'arrivalDoorHotspot']) {
-            $(id).onclick = () => {
-                if (arrival.unlocked) moveArrival('threshold');
-            };
-        }
+        $('transferHotspot').onclick = openReservePanel;
+        $('bookcaseHotspot').onclick = () => $('arrivalBooks').showModal();
+        $('arrivalDoorHotspot').onclick = () => {
+            if (arrival.unlocked) moveArrival('threshold');
+            else {
+                stationAmbient.cue('lever');
+                $('arrivalDoorStatus').textContent = 'The rear door is locked.';
+            }
+        };
     }
     $('room').focus();
 }
 function updateReserveBoard() {
     $('lampBranch').classList.toggle('powered', !arrival.unlocked);
     $('latchBranch').classList.toggle('powered', arrival.unlocked);
-    $('latchBranch').classList.toggle('bypass-open', arrival.shortCleared);
+    $('reserveDialog').classList.toggle('short-cleared', arrival.shortCleared);
+    $('reserveDialog').classList.toggle('on-latch', arrival.unlocked);
+    if (arrival.shortCleared) $('reserveDialog').classList.remove('surge');
     $('lampStatus').textContent = arrival.unlocked ? 'Power off' : 'Powered';
     $('latchStatus').textContent = arrival.unlocked ? 'Powered · latch released' :
         arrival.shortCleared ? 'Bypass open · ready for power' : 'Fault · bypass shorted';
@@ -222,6 +215,7 @@ function updateReserveBoard() {
     $('routeLatch').disabled = arrival.unlocked;
 }
 function openReservePanel() {
+    $('reserveDialog').classList.remove('surge');
     updateReserveBoard();
     houseFeedback('arrivalResult', null);
     $('reserveDialog').showModal();
@@ -246,6 +240,10 @@ $('isolateShort').onclick = () => {
 $('routeLatch').onclick = () => {
     if (arrival.unlocked) return;
     if (!arrival.shortCleared) {
+        const panel = $('reserveDialog');
+        panel.classList.remove('surge');
+        void panel.offsetWidth;
+        panel.classList.add('surge');
         houseFeedback('arrivalResult', {ok: false, text: 'Transfer blocked by the short. Reserve power stays on the lamps.'});
         stationAmbient.cue('lever');
         return;
@@ -262,7 +260,7 @@ $('routeLatch').onclick = () => {
         $('reserveDialog').close();
         renderArrival();
         stationAmbient.cue('door');
-        $('arrivalExit').focus();
+        $('arrivalDoorHotspot').focus();
     }, 500);
 };
 function moveArrival(room) {

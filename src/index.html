@@ -23,6 +23,7 @@
     <button type="button" id="journal">Research journal</button>
     <button type="button" id="workingButton" class="secondary">Working notes</button>
     <button type="button" id="objectivesButton" class="secondary" aria-haspopup="dialog">Field objectives</button>
+    <button type="button" id="openHouseSeed" class="secondary" hidden>Investigation code</button>
     <label class="hotspot-option"><input type="checkbox" id="highlightHotspots"> Highlight interactive objects</label>
   </div>
   <footer>
@@ -56,12 +57,32 @@
 </dialog>
 <dialog id="reserveDialog" class="survey-detail" aria-labelledby="reserveTitle">
   <div class="dialog-head"><h2 id="reserveTitle">Reserve power panel</h2><button id="closeReserve" type="button" autofocus>Close</button></div>
-  <p>The reserve cell can feed one branch. The latch branch has a shorted bypass. Isolate it before transferring power.</p>
   <div class="reserve-board">
-    <div class="reserve-source">Reserve cell</div>
+    <svg class="reserve-traces" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+      <path class="bus lamp-bus" d="M300 98V171H143V275"/>
+      <path class="bus latch-bus" d="M300 98V171H459V275"/>
+      <circle cx="300" cy="171" r="9"/><circle cx="143" cy="275" r="8"/><circle cx="459" cy="275" r="8"/>
+    </svg>
+    <div class="reserve-head">
+      <strong class="metal-tag">Reserve cell</strong>
+      <svg class="load-gauge" viewBox="0 0 150 96" role="img" aria-label="Reserve current ammeter">
+        <path class="gauge-face" d="M15 83a60 60 0 0 1 120 0z"/>
+        <path d="M34 57a48 48 0 0 1 55-17" stroke="#688552" stroke-width="7" fill="none"/>
+        <path d="M99 44a48 48 0 0 1 20 24" stroke="#a33d35" stroke-width="7" fill="none"/>
+        <text x="122" y="78" text-anchor="end">FAULT</text><path class="gauge-needle" d="M75 82V39"/><circle cx="75" cy="82" r="5"/>
+      </svg>
+    </div>
     <div class="reserve-branches">
-      <section id="lampBranch"><strong>Gallery lamps</strong><span id="lampStatus"></span></section>
-      <section id="latchBranch"><strong>Rear-door latch</strong><span id="latchStatus"></span><div class="latch-bypass" aria-hidden="true"><i></i><b></b><i></i></div><button id="isolateShort" type="button">Disconnect shorted bypass</button><button id="routeLatch" type="button">Feed rear-door latch</button></section>
+      <section id="lampBranch"><strong class="metal-tag">Gallery lamps</strong><span id="lampStatus"></span></section>
+      <section id="latchBranch"><strong class="metal-tag">Rear-door latch</strong><span id="latchStatus"></span></section>
+    </div>
+    <div class="reserve-switches">
+      <div><span class="metal-tag">Bypass shunt</span><span class="fault-jewel" aria-hidden="true"></span>
+        <button id="isolateShort" class="knife-switch" type="button" aria-label="Disconnect shorted bypass"><span class="knife-blade" aria-hidden="true"></span></button>
+      </div>
+      <div><span class="metal-tag">Transfer</span><span class="release-jewel" aria-hidden="true"></span>
+        <button id="routeLatch" class="transfer-switch" type="button" aria-label="Feed rear-door latch"><span class="transfer-arm" aria-hidden="true"></span></button><small>Lamps <span aria-hidden="true">↔</span> Latch</small>
+      </div>
     </div>
   </div>
   <p id="arrivalResult" class="feedback" role="status"></p>
@@ -72,7 +93,14 @@
     <button type="button" class="discovery-target" id="redBook" data-book="red" aria-label="Read the red book"></button>
     <button type="button" class="discovery-target" id="blueBook" data-book="blue" aria-label="Read the blue book"></button>
   </div>
-  <div class="dialog-actions"><button type="button" data-book="red">Read red book</button><button type="button" data-book="blue">Read blue book</button></div>
+</dialog>
+<dialog id="houseSeedDialog" class="survey-detail" aria-labelledby="houseSeedTitle">
+  <div class="dialog-head"><h2 id="houseSeedTitle">Investigation code</h2><button type="button" id="closeHouseSeed">Close</button></div>
+  <form id="houseSeedForm" class="house-apparatus">
+    <label>Code <input id="houseSeed" type="text" maxlength="32" required></label>
+    <button id="saveHouseSeed">Set code</button>
+    <p id="houseSeedStatus" role="status"></p>
+  </form>
 </dialog>
 <dialog id="arrivalNote" class="survey-detail" aria-labelledby="arrivalNoteTitle">
   <div class="dialog-head"><h2 id="arrivalNoteTitle"></h2><button type="button" id="closeArrivalNote" autofocus>Close</button></div>

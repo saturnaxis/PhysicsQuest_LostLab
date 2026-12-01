@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10
+
+- Replaced floating markers and captions with in-scene exploration targets and engraved statue inscriptions.
+- Added a brass reserve switchboard, animated Instrument House apparatus, and a dedicated Investigation Code dialog.
+
 ## 0.1.09
 
 - Changed Pantheon Walk navigation to in-scene arrows and added inscribed, clickable plaques.

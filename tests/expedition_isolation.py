@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 from play_controls import direct_chapter
+from note_contrast import check_note
 from playwright.sync_api import expect, sync_playwright
 
 url = (Path(__file__).resolve().parents[1] / 'dist/index.html').as_uri()
@@ -16,7 +17,9 @@ with sync_playwright() as playwright:
     expect(player.locator('#resumeCampaign')).to_be_disabled()
     player.locator('#newCampaign').press('Enter')
     expect(player.get_by_role('heading', name='Arrival Hall')).to_be_visible()
-    expect(player.locator('#arrivalExit')).to_be_disabled()
+    player.locator('#arrivalDoorHotspot').click()
+    expect(player.locator('#arrivalDoorStatus')).to_have_text('The rear door is locked.')
+    expect(player.locator('#room .room-content')).to_have_count(0)
     for key, evidence in [('scroll', 'demonstration'), ('book', 'Museum of Motion'), ('chart', 'stone gods'), ('tag', 'shorted bypass')]:
         player.locator(f'.arrival-hotspot[data-arrival-note="{key}"]').press('Enter')
         expect(player.locator('#arrivalNoteBody')).to_contain_text(evidence)
@@ -42,8 +45,8 @@ with sync_playwright() as playwright:
     expect(player.locator('#isolateShort')).to_be_disabled()
     player.locator('#routeLatch').press('Enter')
     expect(player.locator('.arrival-scene')).to_have_class('arrival-scene latch-open')
-    expect(player.locator('#arrivalExit')).to_be_focused()
-    player.locator('#arrivalExit').press('Enter')
+    expect(player.locator('#arrivalDoorHotspot')).to_be_focused()
+    player.locator('#arrivalDoorHotspot').press('Enter')
     expect(player.get_by_role('heading', name='Rear threshold')).to_be_visible()
     player.locator('#menuButton').click()
     player.locator('#saveCheckpointButton').click()
@@ -65,9 +68,9 @@ with sync_playwright() as playwright:
     player.locator('#resumeCampaign').click()
     expect(player.get_by_role('heading', name='Rear threshold')).to_be_visible()
     player.locator('#arrivalBack').click()
-    expect(player.locator('#arrivalExit')).to_be_enabled()
+    expect(player.locator('#arrivalDoorHotspot')).to_be_enabled()
 
-    player.locator('#arrivalExit').click()
+    player.locator('#arrivalDoorHotspot').click()
     player.locator('#startPantheon').click()
     expect(player.get_by_role('heading', name='Hall steps')).to_be_visible()
     player.locator('#pantheonBack').click()
@@ -76,9 +79,11 @@ with sync_playwright() as playwright:
     seen = []
     for step in range(1, 13):
         expect(player.locator('.room-head small')).to_have_text(f'{step} / 12')
+        expect(player.locator('#pantheonNext')).to_be_empty()
         if step in (1, 4, 7, 10):
             for plaque in player.locator('[data-plaque]').all():
                 plaque.click()
+                check_note(player.locator('.arrival-stone'))
                 seen.append(player.locator('#arrivalNoteTitle').inner_text())
                 player.keyboard.press('Escape')
         if step == 7:
