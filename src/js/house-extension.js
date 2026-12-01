@@ -3,13 +3,19 @@ const extensionScenes = {
     'generator-room': {
         art: 'assets/instrument-house/generator.webp',
         description: 'A guarded dynamo, a coupling bench and a dark roof indicator.',
-        targets: [['Inspect generator coupling', 'generator', 42, 60, 57, 49],
+        targets: [['Read coupling service plate', 'ih-coupling', 22, 28, 24, 16],
+            ['Inspect tool tray markings', 'ih-tool-tray', 67, 78, 29, 20],
+            ['Read generator shift log', 'ih-generator-log', 83, 62, 22, 14],
+            ['Inspect generator coupling', 'generator', 42, 60, 57, 49],
             ['Climb to the roof', 'tram-platform', 70, 30, 23, 47]]
     },
     'tram-platform': {
         art: 'assets/instrument-house/tram.webp',
         description: 'A sky tram waits behind a platform gate. A green lamp shows power is available.',
-        targets: [['Operate tram interlock', 'tram', 23, 70, 42, 53]]
+        targets: [['Read tram route plate', 'ih-route', 53, 58, 18, 12],
+            ['Read brake and gate interlock plate', 'ih-interlock', 70, 69, 20, 15],
+            ['Inspect tram supply lamp', 'ih-roof-lamp', 26, 27, 14, 17],
+            ['Operate tram interlock', 'tram', 23, 70, 42, 53]]
     },
     'tram-ride': {
         art: 'assets/instrument-house/tower.webp',
@@ -39,7 +45,7 @@ function flightNote(flight, view) {
 }
 function openGenerator() {
     openHouseDetail('Generator coupling', `
-        <p class="arrival-paper">Service plate · Coupling flats: <strong>1.20 cm</strong>. Fit the matching tool, then seat the coupling before restarting the drive. 1 cm = 10 mm.</p>
+
         <div class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true"><span class="drive-gear"></span><span class="shaft"></span><span class="coupling-tool"></span></div>
         <div class="collar-tray" role="group" aria-label="Coupling tools">
           ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}>${size.toFixed(1)} mm</button>`).join('')}
@@ -83,23 +89,44 @@ function openGenerator() {
 function openTram() {
     const departed = houseState.departed === true;
     openHouseDetail('Southbound tram interlock', `
-        <p class="arrival-paper">Route plate · Cartography Tower lies south. Select the line, close the gate, release the brake, and apply traction.</p>
+
         ${departed ? '<button id="applyTraction" type="button">Board the southbound tram</button>' : `<div class="tram-controls">
-          <label for="tramLine">Line</label><select id="tramLine"><option value="">Choose line</option><option value="north">North · Maintenance siding</option><option value="south">South · Cartography Tower</option></select>
-          <label><input id="tramGate" type="checkbox"> Close platform gate</label>
-          <label><input id="tramBrake" type="checkbox" disabled> Release brake</label>
+          <div class="tram-actuators">
+            <button id="tramLine" type="button" class="transfer-switch" aria-label="Select line, north" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">NORTH</span></button>
+            <button id="tramGate" type="button" class="knife-switch" aria-label="Close platform gate" aria-pressed="false"><span class="knife-blade" aria-hidden="true"></span><span class="tram-tag">GATE</span></button>
+            <button id="tramBrake" type="button" class="transfer-switch" aria-label="Release brake" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">BRAKE</span></button>
+          </div>
           <button id="applyTraction" class="mechanical-handle" type="button">Apply traction</button></div>`}
         <p id="tramStatus" class="feedback" role="status"></p>`);
-    if (!departed) $('tramGate').onchange = () => {
-        $('tramBrake').disabled = !$('tramGate').checked;
-        if (!$('tramGate').checked) $('tramBrake').checked = false;
-        stationAmbient.cue('latch');
-    };
+    const pressed = id => $(id).getAttribute('aria-pressed') === 'true';
+    const toggle = (id, value) => $(id).setAttribute('aria-pressed', String(value));
+    if (!departed) {
+        $('tramLine').onclick = () => {
+            const south = !pressed('tramLine');
+            toggle('tramLine', south);
+            $('tramLine').setAttribute('aria-label', `Select line, ${south ? 'south' : 'north'}`);
+            $('tramLine').querySelector('.tram-tag').textContent = south ? 'SOUTH' : 'NORTH';
+            stationAmbient.cue('detent');
+        };
+        $('tramGate').onclick = () => {
+            toggle('tramGate', !pressed('tramGate'));
+            if (!pressed('tramGate')) toggle('tramBrake', false);
+            stationAmbient.cue('latch');
+        };
+        $('tramBrake').onclick = () => {
+            if (!pressed('tramGate')) {
+                houseFeedback('tramStatus', {ok: false, text: 'Gate interlock open. Close the platform gate.'});
+                return;
+            }
+            toggle('tramBrake', !pressed('tramBrake'));
+            stationAmbient.cue('lever');
+        };
+    }
     $('applyTraction').onclick = () => {
         if (!departed) {
-            const fault = $('tramLine').value !== 'south' ? 'Select the southbound line to Cartography Tower.' :
-                !$('tramGate').checked ? 'Gate interlock open. Close the platform gate.' :
-                    !$('tramBrake').checked ? 'Brake engaged. Release it before applying traction.' : '';
+            const fault = !pressed('tramLine') ? 'Select the southbound line to Cartography Tower.' :
+                !pressed('tramGate') ? 'Gate interlock open. Close the platform gate.' :
+                    !pressed('tramBrake') ? 'Brake engaged. Release it before applying traction.' : '';
             if (fault) {
                 houseFeedback('tramStatus', {ok: false, text: fault});
                 return;

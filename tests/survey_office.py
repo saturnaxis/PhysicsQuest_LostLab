@@ -1,3 +1,4 @@
+from note_contrast import check_note
 from play_controls import open_station
 """Exercise the Survey Office using displayed evidence and physical controls."""
 from os import environ
@@ -53,6 +54,17 @@ with sync_playwright() as playwright:
     assert dialog.is_visible()
     readings = [int(re.search(r'-?\d+', value)[0]) for value in dialog.locator('.reading strong').all_text_contents()]
     launch_x, launch_y, receiver_x, receiver_y = readings
+    turn = page.locator('#turnSurveyChart')
+    turn.tap()
+    assert turn.get_attribute('aria-pressed') == 'true'
+    page.locator('.artifact-back').get_by_text('Surveyor’s reverse annotation').wait_for()
+    check_note(page.locator('.artifact-back'))
+    turn.press('Space')
+    turn.tap()
+    assert page.evaluate("""() => Object.keys(localStorage.data).some(key => key.includes('coastal-signal-station') &&
+        JSON.parse(localStorage.getItem(key)).entries.filter(e => e.title === 'Survey chart reverse').length === 1)""")
+    turn.tap()
+
     page.keyboard.press('Escape')
     assert not dialog.is_visible()
     assert chart.evaluate('(el) => el === document.activeElement')

@@ -66,7 +66,7 @@ For each new patch, run `npm version patch --no-git-tag-version`, add the padded
 
 ## Launcher room
 
-The launcher uses three aligned crops of an embedded WebP. Drafting inputs use the active survey scenario. The survey datum marks the lower edge. The worksheet and capsule collision model use the centre one half-height above it. The worksheet checks the drop below the line of aim once and uses that quantity for the dial setting. The saved launch plan unlocks firing and is logged once. Previously completed launcher saves retain access.
+The launcher uses three aligned crops of an embedded WebP. Drafting inputs use the active survey scenario. The survey datum marks the lower edge. The worksheet and capsule collision model use the centre one half-height above it. The worksheet checks the drop below the line of aim once and uses that quantity for the dial setting. The saved launch plan is logged once. With the instructor query option, each trial records whether a complete draft preceded it. Previously completed launcher saves retain access.
 
 ## Test Laboratory
 

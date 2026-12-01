@@ -60,7 +60,7 @@ function ferryScene() {
         <path d="M-1.3 0v-1.7h2.6V0Z" fill="#e5d3a5"/>
         <path d="M-.95 -1.25h1.9" stroke="#31483a" stroke-width=".38"/>
       </g>
-      ${state.done[3] ? `<circle class="station-beacon" cx="${landmarks.dockX}" cy="${landmarks.dockY}" r=".62" fill="#d3ffc8"/>` : ''}
+      ${state.done[2] ? `<circle class="station-beacon" cx="${landmarks.dockX}" cy="${landmarks.dockY}" r=".62" fill="#d3ffc8"/>` : ''}
       </g>
     </svg>
     <p id="riverOutcome" class="window-outcome" role="status">${dockStep === 2 && state.lastFerry ? ferryOutcome(state.lastFerry) : ''}</p>` : ''}

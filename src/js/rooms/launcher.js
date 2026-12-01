@@ -58,7 +58,7 @@ function launchScene() {
       </g>
       ${state.done[2] ? `<circle class="station-beacon" cx="${receiverLight.x}" cy="${receiverLight.y}" r=".65" fill="#d3ffc8"/>` : ''}
     </svg>
-    ${state.done[2] ? '<button type="button" id="next" class="launch-exit" aria-label="Follow the rear passage to the ferry"><span aria-hidden="true">›</span></button>' : ''}
+    ${state.done[2] ? '<button type="button" id="next" class="launch-exit" aria-label="Follow the rear passage to the ferry"><i class="ferry-release-jewel" aria-hidden="true"></i><span aria-hidden="true">›</span></button>' : ''}
     <p id="windowOutcome" class="window-outcome" role="status">${state.lastLaunch?.result ? launchWindowMessage(state.lastLaunch.result) : ''}</p>` : ''}
     <button type="button" class="discovery-target launch-memo" data-launch-clue="parameters" aria-label="Read scribbled launch parameters" ${launchFacing === 0 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-controls" data-launch-clue="controls" aria-label="Inspect launcher console" ${launchFacing === 1 ? '' : 'hidden'}></button>

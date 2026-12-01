@@ -48,7 +48,24 @@ function bindSurveyRoom() {
     $('inspect').onclick = (event) => {
         const [title, data] = observation(1);
         record(1, title, data);
-        $('clueText').innerHTML = clue(1);
+        const reverse = 'M. Vale — The brass witness mark at the underside of the window sill is the bench datum. The receiver sightline is measured from the launcher datum on the face of this chart.';
+        $('clueText').innerHTML = `<div class="survey-artifact">
+            <div class="survey-artifact-card">
+                <div class="artifact-front">${clue(1)}</div>
+                <div class="artifact-back" inert><strong>Surveyor’s reverse annotation</strong><p>${esc(reverse)}</p></div>
+            </div></div>
+            <button type="button" class="mechanical-handle" id="turnSurveyChart" aria-pressed="false">Turn chart over ↻</button>`;
+        const turn = $('turnSurveyChart');
+        turn.onclick = () => {
+            const flipped = turn.getAttribute('aria-pressed') !== 'true';
+            const artifact = turn.previousElementSibling;
+            artifact.classList.toggle('flipped', flipped);
+            artifact.querySelector('.artifact-front').inert = flipped;
+            artifact.querySelector('.artifact-back').inert = !flipped;
+            turn.setAttribute('aria-pressed', String(flipped));
+            stationAmbient.cue('paper');
+            if (flipped) record('survey-chart-reverse', 'Survey chart reverse', reverse);
+        };
         $('clue').className = 'survey-evidence evidence-chart';
         open(event.currentTarget, title, false);
     };

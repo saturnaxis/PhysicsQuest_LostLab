@@ -176,14 +176,26 @@ function houseLog(kind, title, data) {
 const houseClues = {
     'ih-work-order': ['Workshop work order', () => 'A damaged collar has taken the reference pulse controller out of service. Fit a stock collar to the shaft, check the interval against the reference clock, and file both receipts at the certification desk.'],
     'ih-caliper': ['Caliper reading', s => `The closed caliper reads 0.00 mm. The two jaws across the clean shaft read ${fmt(s.shaft / 100)} mm. The scale resolves 0.01 mm.`],
-    'ih-stock': ['Stock cabinet and maker’s plate', s => `Stock bores in cm: ${s.collars.map(c => c.id + ' = ' + fmt(c.bore / 1000, 3)).join(', ')}. Bore and shaft are treated as round and rigid. The bore minus shaft diameter must be 0.05–0.15 mm, inclusive. The stock readings have the same resolution as the caliper.`],
+    'ih-stock': ['Stock bore stamps', s => `Stock bores in cm: ${s.collars.map(c => c.id + ' = ' + fmt(c.bore / 1000, 3)).join(', ')}. Read each bore in centimetres.`],
     'ih-clock': ['Reference clock log', s => `The optical sensor counted ${s.pulses} pulses in ${s.referenceSeconds} s. Treat the count and reference gate as exact. The gear sends one output pulse for each whole group selected on the divider.`],
-    'ih-timer-manual': ['Divider manual and service plate', s => `Output interval = divider count ÷ input pulse rate. The required interval is ${fmt(s.target / 100)} s. Set the whole-pulse divider, predict the interval to 0.01 s, then run the timer. The sensor compares both readings at 0.01 s resolution.`],
+    'ih-timer-manual': ['Divider handbook', s => `Output interval = divider count ÷ input pulse rate. The sensor compares readings to 0.01 s.`],
     'ih-certification': ['Certification docket', () => 'Submit the accepted fitting and timing receipts together. The desk checks the clearance band and both the measured and predicted interval before issuing the certificate.'],
+    'ih-clearance': ['Maker’s clearance plate', () => 'The bore minus shaft diameter must be 0.05–0.15 mm, inclusive. One centimetre equals ten millimetres.'],
+    'ih-target': ['Target interval plate', s => `The required interval is ${fmt(s.target / 100)} s. The divider accepts whole pulses from 1 to 99.`],
+    'ih-slot': ['Seal press nameplate', () => 'The left slot accepts the fitting receipt. The right slot accepts the timing receipt. Both slots release the seal handle.'],
+    'ih-inspector': ['Inspector’s log · 20 October', () => 'E. Okafor — The caliper in the Fitting Workshop still zeros cleanly. I trust its readings over the old stock labels. The generator landing remains sealed until both slips are filed.'],
+    'ih-scale': ['Pendulum length scale', () => 'Length L is marked along the rod from the pivot to the centre of the bob, in metres.'],
+    'ih-period-mark': ['Reference clock witness mark', () => 'A complete period returns the bob to the same mark moving in the same direction. The reference clock reports the interval in seconds.'],
+    'ih-coupling': ['Coupling service plate', () => 'Coupling flats: 1.20 cm. Tool jaws must seat squarely before the drive restarts. 1 cm = 10 mm.'],
+    'ih-tool-tray': ['Tool tray markings', () => 'The coupling tools have stamped spans of 10.0 mm, 12.0 mm, and 14.0 mm.'],
+    'ih-generator-log': ['Generator shift log · 21 October', () => 'M. Vale — The coupling slipped when the jaws rocked. After seating it squarely, the roof supply lamp lit. That lamp is visible through the stair grille.'],
+    'ih-route': ['Tram route plate', () => 'NORTH: Maintenance siding. SOUTH: Cartography Tower.'],
+    'ih-interlock': ['Brake and gate interlock plate', () => 'The gate must be closed before the brake releases. Traction cuts out with an open gate or engaged brake.'],
+    'ih-roof-lamp': ['Tram supply lamp', () => 'GREEN: generator supply available. This same lamp is visible from the roof stair.'],
     'ih-archive': ['Pendulum maker’s notebook', () => 'For a small swing, period depends on length L (m) and gravitational acceleration g (m/s²). A dimensionless constant may multiply the result. Find the relationship whose units reduce to time.']
 };
 const houseFormulas = [
-    ['ih-stock', 'Diametral clearance', 'Clearance = bore diameter − shaft diameter. 1 cm = 10 mm.'],
+    ['ih-clearance', 'Diametral clearance', 'Clearance = bore diameter − shaft diameter. 1 cm = 10 mm.'],
     ['ih-timer-manual', 'Pulse divider', 'T = N/f, where T is interval in s, N is pulses per output and f is input pulses per second.'],
     ['ih-archive', 'Pendulum dimensions', 'L has dimensions of length. g has dimensions of length per time squared. A period must have dimensions of time.']
 ];
@@ -212,7 +224,10 @@ function houseEvidence(id) {
         houseLog('Observation', title, data);
     }
     stationAmbient.cue('paper');
-    openHouseDetail(title, `<div class="survey-evidence evidence-paper"><p>${esc(data)}</p></div>`);
+    const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification'].includes(id) ? 'paper' :
+        ['ih-timer-manual', 'ih-archive'].includes(id) ? 'book' : 'brass';
+    const manual = id === 'ih-timer-manual' ? '<math aria-label="Period equals divider count over input pulse rate"><mi>T</mi><mo>=</mo><mfrac><mi>N</mi><mi>f</mi></mfrac></math>' : '';
+    openHouseDetail(title, `<div class="arrival-${surface}"><p>${esc(data)}</p>${manual}</div>`);
 }
 function houseFeedback(id, result) {
     const output = $(id);
@@ -234,7 +249,7 @@ function houseFit() {
     const spec = HousePhysics.scenario(houseState.seed);
     const solved = houseState.fit;
     openHouseDetail('Collar fitting bench', `
-        <p>Select a stock collar and test it on the shaft. The feeler gauge checks the diametral clearance.</p>
+
         <form id="houseFitForm" class="house-apparatus">
           <div class="fitting-machine" id="fittingMachine" data-selected="${Boolean(houseState.collar)}" data-fit="${solved ? 'seated' : ''}" aria-hidden="true">
             <span class="drive-gear"></span><span class="shaft"></span><span class="shaft-collar"></span><span id="collarDrop" class="collar-drop"></span>
@@ -320,7 +335,7 @@ function houseTime() {
     const solved = houseState.timing;
     const coverOpen = houseState.timerCoverOpen ?? Boolean(solved);
     openHouseDetail('Pulse divider controller', `
-        <p>Set the number of input pulses per output pulse and record your prediction before starting the reference timer.</p>
+
         <form id="houseTimeForm" class="house-apparatus">
           <div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
           <div id="timerAccess" class="access-housing timer-access" data-open="${coverOpen}">
@@ -328,10 +343,9 @@ function houseTime() {
             <div class="access-cover hinged-cover" aria-hidden="true"><span>Divider inspection</span></div>
           </div>
           <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
+          <div class="divider-housing"><span class="metal-tag">Divider ratio</span><output id="houseDivider" for="houseDividerKnob"></output>
           <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}></button>
-          <label>Divider (1–99 pulses, step 1)
-            <input id="houseDivider" type="number" min="1" max="99" step="1" required value="${houseState.divider}" ${solved ? 'disabled' : ''}>
-          </label>
+          </div>
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
           <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
         </form><p id="houseTimeResult" role="status"></p>`);
@@ -345,22 +359,19 @@ function houseTime() {
         (solved ? $('closeHouseDetail') : $('houseDividerKnob')).focus();
         stationAmbient.cue('latch');
     };
-    $('houseDivider').oninput = event => {
-        if (/^\d{0,2}$/.test(event.currentTarget.value)) {
-            $('houseDividerKnob').style.setProperty('--knob-turn', `${Number(event.currentTarget.value || 1) * 2.7}deg`);
-            houseState.divider = event.currentTarget.value;
-            saveHouse();
-        }
-    };
     const knob = $('houseDividerKnob');
-    const dividerInput = $('houseDivider');
-    const readDivider = () => Number(dividerInput.value) || 1;
-    const setDivider = value => {
-        const next = Math.max(1, Math.min(99, Math.round(value)));
-        dividerInput.value = next;
-        dividerInput.dispatchEvent(new Event('input'));
+    const dividerOutput = $('houseDivider');
+    const readDivider = () => Number(houseState.divider) || 1;
+    const paintDivider = () => {
+        dividerOutput.value = String(readDivider());
+        knob.style.setProperty('--knob-turn', `${readDivider() * 2.7}deg`);
     };
-    knob.style.setProperty('--knob-turn', `${readDivider() * 2.7}deg`);
+    const setDivider = value => {
+        houseState.divider = String(Math.max(1, Math.min(99, Math.round(value))));
+        paintDivider();
+        saveHouse();
+    };
+    paintDivider();
     let pointerStart;
     knob.addEventListener('pointerdown', () => { pointerStart = readDivider(); });
     knob.onclick = event => {
@@ -379,7 +390,7 @@ function houseTime() {
     };
     bindHouseForm('houseTimeForm', form => {
         if (houseState.timing) return;
-        const divider = $('houseDivider').valueAsNumber;
+        const divider = readDivider();
         const predicted = houseState.prediction;
         let result;
         try {
@@ -431,20 +442,35 @@ function houseCertify() {
     function slipSlot(id, name, available) {
         const inserted = houseState[id] || houseState.certified;
         return `<div class="slip-slot" data-inserted="${Boolean(inserted)}"><strong>${name}</strong>
-            <span id="${id}Status">${inserted ? 'Slip inserted' : 'Slot empty'}</span>
-            <button type="button" id="${id}" ${available && !inserted ? '' : 'disabled'}>Insert ${name.toLowerCase()}</button></div>`;
+            <span class="receipt-mouth" aria-hidden="true"></span><span id="${id}Status">${inserted ? 'Slip inserted' : 'Slot empty'}</span>
+            <button type="button" class="receipt-handle" id="${id}" ${available && !inserted ? '' : 'disabled'}>Insert ${name.toLowerCase()}</button></div>`;
     }
-    for (const id of ['fitSlip', 'timeSlip']) $(id).onclick = () => {
-        houseState[id] = true;
-        saveHouse();
-        $(id).disabled = true;
-        $(id).closest('.slip-slot').dataset.inserted = 'true';
-        $(id + 'Status').textContent = 'Slip inserted';
-        $('houseCertify').disabled = !(houseState.fitSlip && houseState.timeSlip);
-        ($(id === 'fitSlip' ? 'timeSlip' : 'fitSlip').disabled ? $('houseCertify') :
-            $(id === 'fitSlip' ? 'timeSlip' : 'fitSlip')).focus();
-        stationAmbient.cue('paper');
-    };
+    for (const id of ['fitSlip', 'timeSlip']) {
+        const slip = $(id);
+        const slot = slip.closest('.slip-slot').querySelector('.receipt-mouth');
+        const insert = () => {
+            if (slip.disabled) return;
+            houseState[id] = true;
+            saveHouse();
+            $(id).disabled = true;
+            $(id).closest('.slip-slot').dataset.inserted = 'true';
+            $(id + 'Status').textContent = 'Slip inserted';
+            $('houseCertify').disabled = !(houseState.fitSlip && houseState.timeSlip);
+            ($(id === 'fitSlip' ? 'timeSlip' : 'fitSlip').disabled ? $('houseCertify') :
+                $(id === 'fitSlip' ? 'timeSlip' : 'fitSlip')).focus();
+            stationAmbient.cue('paper');
+        };
+        bindTactileDrag(slip, {
+            activate: insert,
+            preview(_event, dx, dy) { slip.style.transform = `translate(${dx}px, ${dy}px)`; },
+            clear() { slip.style.removeProperty('transform'); },
+            drop(event) {
+                const box = slot.getBoundingClientRect();
+                if (event.clientX >= box.left && event.clientX <= box.right &&
+                    event.clientY >= box.top && event.clientY <= box.bottom) insert();
+            }
+        });
+    }
     function showCertificate() {
         $('houseCertificate').innerHTML = receiptCard('Instrument certified', [
             `Docket ${houseState.seed} · Instrument House`,
@@ -473,20 +499,45 @@ function houseCertify() {
 }
 function houseArchive() {
     openHouseDetail('Pendulum investigation', `
-        <p>A period depends on length L and gravitational acceleration g. Which expression has the dimensions of a period?</p>
-        <form id="houseArchiveForm" class="house-apparatus">
-            ${['L ÷ g', '√(L ÷ g)', '√(g ÷ L)'].map((choice, i) =>
-                `<label class="house-option"><input type="radio" name="expression" value="${i}" required ${houseState.archive ? 'disabled' : ''} ${houseState.archive && i === 1 ? 'checked' : ''}> ${choice}</label>`).join('')}
-            <button ${houseState.archive ? 'disabled' : ''}>Check dimensions</button>
+        <form id="houseArchiveForm" class="house-apparatus pendulum-console">
+            <div class="pendulum-window" aria-hidden="true"><span id="pendulumArm"></span></div>
+            <div class="divider-housing"><span class="metal-tag">Period transmission</span>
+                <output id="pendulumSetting"></output>
+                <button id="pendulumSelector" type="button" class="divider-knob" aria-label="Turn period transmission selector" ${houseState.archive ? 'disabled' : ''}></button>
+            </div>
+            <button class="mechanical-handle" ${houseState.archive ? 'disabled' : ''}>Release pendulum</button>
         </form><p class="feedback ${houseState.archive ? 'good' : ''}" id="houseArchiveResult" role="status">${houseState.archive ? 'The square root reduces s² to s. Dimensions leave the numerical multiplier undetermined.' : ''}</p>`);
+    const expressions = ['L ÷ g', '√(L ÷ g)', '√(g ÷ L)'];
+    let expression = houseState.archive ? 1 : 0;
+    const selector = $('pendulumSelector');
+    function showSetting() {
+        $('pendulumSetting').value = expressions[expression];
+        selector.style.setProperty('--knob-turn', `${expression * 55}deg`);
+    }
+    function turn(direction) {
+        expression = (expression + direction + expressions.length) % expressions.length;
+        showSetting();
+        stationAmbient.cue('detent');
+    }
+    selector.onclick = () => turn(1);
+    selector.onkeydown = event => {
+        const direction = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1}[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        turn(direction);
+    };
+    showSetting();
     bindHouseForm('houseArchiveForm', form => {
-        const expression = Number(new FormData(form).get('expression'));
+        const arm = $('pendulumArm');
+        arm.classList.remove('swing');
+        void arm.offsetWidth;
+        arm.classList.add('swing');
         const ok = expression === 1;
         const text = ['L ÷ g has units s². A period is measured in s.',
             'The square root reduces s² to s. Dimensions leave the numerical multiplier undetermined.',
             'This square root has units 1/s, the units of frequency.'][expression];
         houseState.archive = ok;
-        houseLog('Trial', 'Pendulum dimensions', { expression: ['L ÷ g', '√(L ÷ g)', '√(g ÷ L)'][expression], accepted: ok });
+        houseLog('Trial', 'Pendulum dimensions', { expression: expressions[expression], accepted: ok });
         houseFeedback('houseArchiveResult', { ok, text });
         if (ok) {
             stationAmbient.cue('hit');
@@ -509,22 +560,22 @@ const houseScenes = {
     },
     'fitting-workshop': {
         art: 'assets/instrument-house/fitting-workshop.webp', description: 'Brass caliper and stock collars on an oak workbench, with drawings pinned to the wall.',
-        targets: [['Read caliper', 'ih-caliper', 54, 77, 83, 17, 2], ['Read stock cabinet and maker’s plate', 'ih-stock', 21, 21, 40, 33, 2],
+        targets: [['Read caliper', 'ih-caliper', 54, 77, 83, 17, 2], ['Read stock cabinet and maker’s plate', 'ih-stock', 21, 21, 40, 33, 2], ['Read maker’s clearance plate', 'ih-clearance', 53, 32, 22, 16],
             ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Proceed to Timing Workshop', 'timing-workshop', 91, 49, 16, 48]]
     },
     'timing-workshop': {
         art: 'assets/instrument-house/timing-workshop.webp', description: 'Brass clockwork pulse controller and interval wheel beside engineering drawings.',
-        targets: [['Read reference clock log', 'ih-clock', 68, 85, 34, 19, 3], ['Read divider manual', 'ih-timer-manual', 13, 31, 24, 42, 3],
+        targets: [['Read reference clock log', 'ih-clock', 68, 85, 34, 19, 3], ['Read divider manual', 'ih-timer-manual', 13, 31, 24, 42, 3], ['Read target interval plate', 'ih-target', 46, 76, 20, 13],
             ['Open timing controller', 'time', 52, 42, 51, 49, 3], ['Proceed to Certification Office', 'certification-office', 89, 52, 18, 44]]
     },
     'certification-office': {
         art: 'assets/instrument-house/certification-office.webp', description: 'A brass receipt press on an oak desk. A green departure door stands to the right.',
-        targets: [['Read certification docket', 'ih-certification', 17, 74, 30, 16, 4],
+        targets: [['Read certification docket', 'ih-certification', 17, 74, 30, 16, 4], ['Read seal press nameplate', 'ih-slot', 45, 72, 24, 13], ['Read inspector’s log', 'ih-inspector', 30, 86, 24, 13],
             ['Open certification press', 'certify', 49, 46, 45, 45, 4], ['Climb toward the Generator Room', 'generator-room', 89, 45, 20, 57]]
     },
     'reference-archive': {
         art: 'assets/instrument-house/reference-archive.webp', description: 'An archive table holds a book of instrument designs and a brass pendulum.',
-        targets: [['Read pendulum notebook', 'ih-archive', 23, 75, 38, 18, 5],
+        targets: [['Read pendulum notebook', 'ih-archive', 23, 75, 38, 18, 5], ['Inspect pendulum length scale', 'ih-scale', 70, 16, 20, 13], ['Read period reference mark', 'ih-period-mark', 85, 76, 20, 13],
             ['Investigate pendulum dimensions', 'archive', 68, 46, 36, 57, 5]]
     }
 };
@@ -565,7 +616,7 @@ function renderHouse() {
         const onward = houseRoutes[room].includes(target) || target === 'climb';
         const cursor = onward ? (houseCanEnter(target, houseState) || target === 'climb' ? 'forward' : 'inspect') :
             (Object.hasOwn(houseClues, target) || target === 'towernote' ? 'inspect' : 'operate');
-        return `<button type="button" class="discovery-target" data-house-target="${target}" data-cursor="${cursor}"
+        return `<button type="button" class="discovery-target ${Object.hasOwn(houseClues, target) ? 'house-evidence-target' : ''}" data-house-target="${target}" data-cursor="${cursor}"
             style="--left:${x - w / 2}%;--top:${y - h / 2}%;--width:${w}%;--height:${h}%" aria-label="${label}"></button>`;
     };
     const available = def.targets.filter(([, , , , , , stage = 1]) => stage <= houseStage).map(target => {

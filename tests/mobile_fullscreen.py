@@ -63,8 +63,10 @@ with sync_playwright() as playwright:
             page.locator('#mobileDisplayMenu').click()
             assert page.evaluate('orientationUnlocks') == int(can_lock)
             expect(panel).to_be_hidden()
-        if panel.is_visible():
+        if touch and available and not granted:
             page.locator('#dismissMobileDisplay').click()
+        else:
+            expect(panel).to_be_hidden()
         if not page.locator('#gameWorkspace').is_visible():
             open_station(page)
         for step in (1, 2):

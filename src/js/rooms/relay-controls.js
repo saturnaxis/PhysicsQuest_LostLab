@@ -61,10 +61,6 @@ function bindAction(i) {
     button.onclick = () => {
         if (running || launchFlying)
             return;
-        if (i === 3 && requireLaunchPlan && state.launchPlan?.centre === undefined) {
-            feedback('Draft a launch plan at the table before firing.');
-            return;
-        }
         const setting = state[c.key], r = i === 3 ? P.projectile(s, setting) : P.helmCrossing(s, setting);
         running = true;
         stationAmbient.cue(i === 3 ? 'launch' : 'lever');
@@ -97,6 +93,7 @@ function bindAction(i) {
         function done() {
             running = false;
             labAnimation = 0;
+            const firstSignal = i === 3 && r.success && !state.done[2];
             if (i === 3) {
                 if (r.success)
                     stationAmbient.cue('hit');
@@ -104,7 +101,7 @@ function bindAction(i) {
                     stationAmbient.cue('splash');
                 launchFlying = false;
                 state.lastLaunch = { dial: setting, result: r };
-                log('Experiment', 'Capsule launcher', { dial: setting, actualSpeed_m_s: P.round(r.speed), observedTime_s: P.round(r.time), x_m: P.round(r.x), y_m: P.round(r.y), receiverHit: r.success, accepted: r.success });
+                log('Experiment', 'Capsule launcher', { dial: setting, actualSpeed_m_s: P.round(r.speed), observedTime_s: P.round(r.time), x_m: P.round(r.x), y_m: P.round(r.y), receiverHit: r.success, ...(trackLaunchPlan ? {draftFiledBeforeTrial: state.launchPlan?.centre !== undefined} : {}), accepted: r.success });
             }
             else {
                 state.lastFerry = r;
@@ -115,8 +112,20 @@ function bindAction(i) {
                 finish(i - 1);
             render();
             feedback(i === 3 ? launchOutcome(r).text : ferryOutcome(r), r.success);
-            if (i === 3)
-                (r.success ? $('next') : document.querySelector('.launch-controls')).focus({ preventScroll: true });
+            if (i === 3) {
+                const target = r.success ? $('next') : document.querySelector('.launch-controls');
+                const unlock = () => {
+                    if (!target.isConnected) return;
+                    target.disabled = false;
+                    if (firstSignal) stationAmbient.cue('latch');
+                    target.focus({preventScroll: true});
+                };
+                if (firstSignal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    target.disabled = true;
+                    target.closest('.launch-scene').classList.add('relay-releasing');
+                    setTimeout(unlock, 420);
+                } else unlock();
+            }
             else {
                 $('openFerryHelm').focus({ preventScroll: true });
                 if (firstRestoration) {

@@ -1,3 +1,4 @@
+from note_contrast import check_note
 """Play the Instrument House offline using only player-visible measurements."""
 import os
 import re
@@ -34,6 +35,13 @@ with sync_playwright() as playwright:
     def close_detail():
         page.locator('#closeHouseDetail').press('Escape')
 
+    def local_clues():
+        assert page.locator('#houseScene .house-evidence-target').count() >= 3
+        for clue in page.locator('#houseScene .house-evidence-target').all():
+            clue.click()
+            check_note(page.locator('#houseDetailBody'))
+            close_detail()
+
     def evidence(name):
         target(name).click()
         data = page.locator('#houseDetailBody').inner_text()
@@ -52,18 +60,20 @@ with sync_playwright() as playwright:
     target('clock-hall').press('Enter')
     evidence('ih-work-order')
     target('reference-archive').click()
+    local_clues()
     evidence('ih-archive')
     target('archive').click()
-    page.get_by_text('L ÷ g', exact=True).click()
-    page.get_by_role('button', name='Check dimensions').click()
+    expect(page.locator('#pendulumSetting')).to_have_text('L ÷ g')
+    page.get_by_role('button', name='Release pendulum').click()
     expect(page.locator('#houseArchiveResult')).to_contain_text('units s²')
-    page.get_by_text('√(L ÷ g)', exact=True).click()
-    page.get_by_role('button', name='Check dimensions').click()
+    page.locator('#pendulumSelector').press('ArrowRight')
+    page.get_by_role('button', name='Release pendulum').click()
     expect(page.locator('#houseArchiveResult')).to_contain_text('multiplier')
     close_detail()
     page.locator('#roomBack').click()
 
     climb('fitting-workshop', reload_on_turn=True)
+    local_clues()
     expect(target('stair-to-timing-workshop')).to_be_disabled()
     caliper = evidence('ih-caliper')
     expect(target('ih-caliper')).to_be_focused()
@@ -104,9 +114,10 @@ with sync_playwright() as playwright:
     close_detail()
     assert page.locator('.house-indicator').is_visible()
     climb('timing-workshop')
+    local_clues()
     expect(target('stair-to-certification-office')).to_be_disabled()
     count, seconds = map(int, re.search(r'counted (\d+) pulses in (\d+) s', evidence('ih-clock')).groups())
-    required = re.search(r'required interval is (\d+\.\d+) s', evidence('ih-timer-manual'))[1]
+    required = re.search(r'required interval is (\d+\.\d+) s', evidence('ih-target'))[1]
     divider = round(count / seconds * float(required))
     target('time').click()
 
@@ -121,8 +132,8 @@ with sync_playwright() as playwright:
     expect(page.locator('#timerAccess')).to_have_attribute('data-open', 'true')
     knob = page.locator('#houseDividerKnob')
     knob.press('ArrowUp')
-    expect(page.locator('#houseDivider')).to_have_value('2')
-    page.locator('#houseDivider').fill(str(divider + 1))
+    expect(page.locator('#houseDivider')).to_have_text('2')
+    for _ in range(divider - 1): knob.press('ArrowUp')
     prediction(required)
     page.get_by_role('button', name='Run reference timer').click()
     expect(page.locator('#houseTimeResult')).to_contain_text('out of cadence')
@@ -133,17 +144,24 @@ with sync_playwright() as playwright:
     assert page.get_by_role('heading', name='Timing Workshop', exact=True).is_visible()
     target('time').click()
     expect(page.locator('#timerAccess')).to_have_attribute('data-open', 'true')
-    expect(page.locator('#houseDivider')).to_have_value(str(divider + 1))
-    page.locator('#houseDivider').fill(str(divider))
+    expect(page.locator('#houseDivider')).to_have_text(str(divider + 1))
+    page.locator('#houseDividerKnob').press('ArrowDown')
     page.get_by_role('button', name='Run reference timer').click()
     expect(page.locator('#houseTimeResult')).to_have_class('feedback good')
     close_detail()
     climb('certification-office')
+    local_clues()
     expect(target('stair-to-generator-room')).to_be_disabled()
     evidence('ih-certification')
     target('certify').click()
     expect(page.locator('#houseCertify')).to_be_disabled()
-    page.locator('#fitSlip').click()
+    source = page.locator('#fitSlip').bounding_box()
+    slot = page.locator('.slip-slot').filter(has=page.locator('#fitSlip')).locator('.receipt-mouth').bounding_box()
+    page.mouse.move(source['x'] + source['width'] / 2, source['y'] + source['height'] / 2)
+    page.mouse.down()
+    page.mouse.move(slot['x'] + slot['width'] / 2, slot['y'] + slot['height'] / 2, steps=6)
+    page.mouse.up()
+    expect(page.locator('#fitSlipStatus')).to_have_text('Slip inserted')
     expect(page.locator('#houseCertify')).to_be_disabled()
     page.locator('#timeSlip').click()
     page.locator('#houseCertify').click()
@@ -180,6 +198,7 @@ with sync_playwright() as playwright:
     page.locator('#closeSaveCheckpoint').click()
     page.locator('#closeMenu').click()
     climb('generator-room')
+    local_clues()
     expect(target('stair-to-tram-platform')).to_be_disabled()
     target('generator').click()
     for size, feedback in [(10, 'too small'), (14, 'too large'), (12, 'generator starts')]:
@@ -189,14 +208,15 @@ with sync_playwright() as playwright:
     close_detail()
     expect(page.locator('#houseScene')).to_have_class(re.compile('tram-powered'))
     climb('tram-platform')
+    local_clues()
     target('tram').click()
-    page.locator('#tramLine').select_option('south')
+    page.locator('#tramLine').press('Space')
     page.locator('#applyTraction').click()
     expect(page.locator('#tramStatus')).to_contain_text('Gate interlock open')
-    page.locator('#tramGate').check()
+    page.locator('#tramGate').click()
     page.locator('#applyTraction').click()
     expect(page.locator('#tramStatus')).to_contain_text('Brake engaged')
-    page.locator('#tramBrake').check()
+    page.locator('#tramBrake').click()
     page.locator('#applyTraction').click()
     target('tower-landing').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'tower-landing')

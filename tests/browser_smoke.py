@@ -189,7 +189,8 @@ with sync_playwright() as p:
  assert page.locator('#riverOutcome').inner_text()=='Ferry underway…'
  page.locator('#riverOutcome').filter(has_text='Turn the helm farther').wait_for()
  assert page.locator('#openFerryHelm').evaluate('(el) => el === document.activeElement')
- assert page.locator('.ferry-scene .station-beacon').count()==0
+ assert page.locator('.ferry-scene .station-beacon').is_visible()
+ assert page.locator('#completeJournal').count()==0
  page.locator('#openFerryHelm').click()
  heading=page.evaluate("LabPhysics.round(-Math.asin(LabPhysics.scenario('DEMO-04').current/LabPhysics.scenario('DEMO-04').north)*180/Math.PI,1)");page.locator('#actionWheel').focus();steps=round(-heading*10)
  for _ in range(steps//50):page.keyboard.press('PageDown')
@@ -306,6 +307,7 @@ with sync_playwright() as p:
  open_station(opt_in)
  opt_in.get_by_role('button',name='Inspect launcher console').click()
  opt_in.locator('#actionRun').click()
- assert 'Draft a launch plan' in opt_in.locator('#feedback').inner_text()
- print('Instructor opt-in requires the plan before test-firing.')
+ assert opt_in.locator('#windowOutcome').inner_text()
+ assert opt_in.evaluate("JSON.parse(localStorage.getItem('lost-laboratory-ch04-v1')).entries.some(e => e.data.draftFiledBeforeTrial === false)")
+ print('Instructor opt-in records draft status and allows test-firing.')
  b.close()

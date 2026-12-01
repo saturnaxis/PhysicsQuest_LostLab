@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.15
+
+- Added physical divider and tram controls, draggable certification receipts, and three room clues for each Instrument House apparatus.
+- Added a flip-over survey chart with a journal discovery and a beacon-to-ferry release sequence.
+- Launcher trials remain available with the instructor draft option. Trial records report whether a draft had been filed.
+
 ## 0.1.14
 
 - Added drag-to-fit collars and a persistent hinged timing inspection cover.

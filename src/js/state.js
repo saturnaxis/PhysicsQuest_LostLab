@@ -3,7 +3,7 @@ const P = globalThis.LabPhysics, VERSION = '__VERSION__';
 const roofRoomIndex = 5;
 const roofClimbRoom = 6;
 const launcherPassageRoom = 7;
-const requireLaunchPlan = new URLSearchParams(location.search).get('requirePlan') === '1';
+const trackLaunchPlan = new URLSearchParams(location.search).get('requirePlan') === '1';
 const rooms = station.rooms.map(room => [room.short, room.title]);
 const goals = station.goals;
 const $ = id => document.getElementById(id);
