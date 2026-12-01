@@ -38,6 +38,7 @@ function approachScene() {
     return `<div class="scene approach-scene" data-step="${step}" style="--approach-scale:${scale}">
     <div class="approach-view">
       <img src="assets/station-approach.webp" width="1536" height="1024" alt="A gravel path leads to the research station above the rocky coast.">
+      ${step < 2 ? '<span class="coastal-mist" aria-hidden="true"></span>' : ''}
       <span class="station-ink" aria-hidden="true">${propInk}</span>
       ${step >= 3 ? '<button type="button" id="inspect" class="discovery-target station-notice" aria-label="Read station notice"></button>' : ''}
     </div>

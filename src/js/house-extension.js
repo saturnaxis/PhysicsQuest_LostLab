@@ -2,7 +2,7 @@
 const extensionScenes = {
     'generator-room': {
         art: 'assets/instrument-house/generator.webp',
-        description: 'A guarded dynamo, a coupling bench and a dark roof indicator.',
+        description: 'A guarded dynamo, a coupling bench and a roof indicator.',
         targets: [['Read coupling service plate', 'ih-coupling', 22, 28, 24, 16],
             ['Inspect tool tray markings', 'ih-tool-tray', 67, 78, 29, 20],
             ['Read generator shift log', 'ih-generator-log', 83, 62, 22, 14],
@@ -11,7 +11,7 @@ const extensionScenes = {
     },
     'tram-platform': {
         art: 'assets/instrument-house/tram.webp',
-        description: 'A sky tram waits behind a platform gate. A green lamp shows power is available.',
+        description: 'A sky tram waits behind a platform gate.',
         targets: [['Read tram route plate', 'ih-route', 53, 58, 18, 12],
             ['Read brake and gate interlock plate', 'ih-interlock', 70, 69, 20, 15],
             ['Inspect tram supply lamp', 'ih-roof-lamp', 26, 27, 14, 17],

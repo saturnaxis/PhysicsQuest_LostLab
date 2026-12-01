@@ -24,6 +24,7 @@
     <button type="button" id="closeSatchel" autofocus>Close</button>
   </div>
   <div class="satchel-actions">
+    <button type="button" id="loupeButton" class="secondary" aria-pressed="false">Take out brass loupe (L)</button>
     <button type="button" id="routeMapButton" class="secondary" aria-haspopup="dialog" aria-controls="routeMapDialog">Route map</button>
     <button type="button" id="journal">Research journal</button>
     <button type="button" id="workingButton" class="secondary">Working notes</button>
@@ -113,6 +114,7 @@
 </dialog>
 <dialog id="routeMapDialog" class="survey-detail" aria-labelledby="routeMapTitle">
   <div class="dialog-head"><h2 id="routeMapTitle">Station route map</h2><button type="button" id="closeRouteMap" autofocus>Close</button></div>
+  <div id="routeBlueprint" aria-hidden="true"></div>
   <ul id="routeMap"></ul>
 </dialog>
 <dialog id="resetDialog" class="survey-detail" aria-labelledby="resetTitle">
@@ -191,5 +193,6 @@
 <script src="js/pantheon.js"></script>
 <script src="js/tactile.js"></script>
 <script src="js/arrival.js"></script>
+<script src="js/loupe.js"></script>
 <script src="js/main.js"></script>
 </body></html>

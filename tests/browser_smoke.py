@@ -14,7 +14,7 @@ with sync_playwright() as p:
  satchel = page.locator('#satchelButton')
  satchel.press('Enter')
  assert page.get_by_role('dialog', name='Field Satchel').is_visible()
- assert page.locator('#satchelDialog .satchel-actions button:visible').all_inner_texts() == ['Route map', 'Research journal', 'Working notes', 'Field objectives']
+ assert page.locator('#satchelDialog .satchel-actions button:visible').all_inner_texts() == ['Take out brass loupe (L)', 'Route map', 'Research journal', 'Working notes', 'Field objectives']
  check_note(page.locator('#satchelDialog'))
  page.keyboard.press('Escape')
  assert satchel.evaluate('(el) => el === document.activeElement')

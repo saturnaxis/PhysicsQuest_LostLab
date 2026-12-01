@@ -9,7 +9,7 @@ function surveyScene() {
     const restored = state.done[0];
     return `<div class="scene survey-scene" data-restored="${restored}">
     <div class="survey-view"><img src="assets/survey-office.webp" width="1536" height="1024" alt="A coastal survey office with a drafting table, handbook, alignment console, receiver tower beyond the window, and a door to the test laboratory.">
-    <span class="receiver-beacon" aria-hidden="true"></span><span class="door-interlock" aria-hidden="true"></span></div>
+    <span class="survey-rain" aria-hidden="true"></span><span class="receiver-beacon" aria-hidden="true"></span><span class="door-interlock" aria-hidden="true"></span></div>
     <div class="survey-hotspots">
       <button type="button" id="inspect" class="discovery-target survey-chart" aria-label="Survey chart"></button>
       <button type="button" class="discovery-target survey-book" data-evidence="survey-manual" aria-label="Survey handbook"></button>
@@ -52,7 +52,7 @@ function bindSurveyRoom() {
         const reverse = 'M. Vale — The brass witness mark at the underside of the window sill is the bench datum. The receiver sightline is measured from the launcher datum on the face of this chart.';
         $('clueText').innerHTML = `<div class="survey-artifact">
             <div class="survey-artifact-card">
-                <div class="artifact-front evidence-plate"><strong>S-04 · Survey plate</strong>${clue(1)}</div>
+                <div class="artifact-front evidence-plate"><strong>S-04 · Survey plate</strong>${clue(1)}${loupeFrame('survey')}</div>
                 <div class="artifact-back" inert><strong>Surveyor’s reverse annotation</strong><p>${esc(reverse)}</p></div>
             </div></div>
             <button type="button" class="mechanical-handle" id="turnSurveyChart" aria-pressed="false">Turn chart over ↻</button>`;
@@ -65,10 +65,12 @@ function bindSurveyRoom() {
             artifact.querySelector('.artifact-back').inert = !flipped;
             turn.setAttribute('aria-pressed', String(flipped));
             stationAmbient.cue('paper');
+            setLoupe(loupeEnabled);
             if (flipped) record('survey-chart-reverse', 'Survey chart reverse', reverse);
         };
         $('clue').className = 'survey-evidence evidence-chart';
         open(event.currentTarget, title, false);
+        setLoupe(loupeEnabled);
     };
     for (const evidence of roomEvidence(1)) {
         const button = $('room').querySelector(`[data-evidence="${evidence.id}"]`);

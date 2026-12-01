@@ -99,3 +99,15 @@ The design reference was `LostLaboratory-Area-Style-Guide-v2-draft(1).md` (SHA-2
 - Envelope 2 writes the active area and per-area progress by stable area ID. At the Tier 1 milestone the only playable area was Chapter 4. Its original envelope remains supported. The original campaign save key remains the default and the assignment uses its own key. Audio preferences remain shared.
 - The asset manifest includes artwork and audio referenced by the built sources. The build rejects missing registrations, unused entries and missing files.
 - The release web ZIP contains the standalone HTML and version metadata. The source ZIP includes the original Pages and automatic release workflow.
+
+## Pass C artwork pilot
+
+The source archive contained the production WebPs. A search by room and subject did not locate larger masters for these three views. The pilot used the same composition and compared the native and resampled candidates at 390 and 640 pixels wide. Both switchboard states used the same 1200 × 800 target. The candidates softened small markings at the lower quality settings and offered no meaningful recovery of detail at higher settings. The production files therefore retain their original pixels and hotspot alignment.
+
+| Asset | Production bytes | Candidate Q78 Δ | Candidate Q80 Δ | Candidate Q82 Δ |
+|---|---:|---:|---:|---:|
+| Fitting Workshop, 1024 × 1024 candidate | 74,912 | +18,764 | +25,150 | +32,712 |
+| Switchboard closed, 1200 × 800 candidate | 84,670 | −12,994 | −7,074 | +490 |
+| Switchboard open, 1200 × 800 candidate | 77,900 | −11,410 | −5,526 | +868 |
+
+The retained scene assets add zero bytes to the offline build. The title screen shares the existing Arrival Hall data URI. The v0.1.17 standalone HTML measured 14,838,745 bytes. The v0.1.19 standalone HTML measures 14,855,840 bytes, an increase of 17,095 bytes from markup, styles, and scripts.

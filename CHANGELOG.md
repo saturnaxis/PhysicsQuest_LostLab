@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.19
+
+- Illustrated the title with the Arrival Hall and added masked coastal weather, hall lighting, and saved repair effects for the timing wheel, generator, and tram.
+- Added a parchment blueprint of visited routes and a brass loupe for optional journal discoveries on the survey chart, caliper, and timing wheel.
+- Compared higher-resolution fitting and switchboard candidates and retained the aligned original artwork. See DEVELOPMENT.md for the measured sizes.
+
 ## 0.1.17
 
 - Made locked-door feedback local and temporary in the Survey Office and Test Lab, with accessible status announcements.

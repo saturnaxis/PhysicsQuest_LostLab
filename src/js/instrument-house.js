@@ -56,7 +56,7 @@ function validHouse(progress) {
         !Array.isArray(progress.visitedRooms) || !progress.visitedRooms.includes(progress.location.room) ||
         !progress.visitedRooms.every(room => house.rooms.some(entry => entry.id === room)) ||
         !progress.clues || typeof progress.clues !== 'object' || Array.isArray(progress.clues) ||
-        !Object.keys(progress.clues).every(id => Object.hasOwn(houseClues, id) && progress.clues[id] === true) ||
+        !Object.keys(progress.clues).every(id => (Object.hasOwn(houseClues, id) || ['loupe-caliper', 'loupe-timer'].includes(id)) && progress.clues[id] === true) ||
         !Array.isArray(progress.entries) || !progress.entries.every(entry =>
             ['Observation', 'Trial', 'Milestone', 'Hint'].includes(entry?.kind) &&
             typeof entry.title === 'string' && typeof entry.at === 'string' &&
@@ -228,7 +228,8 @@ function houseEvidence(id) {
     const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification'].includes(id) ? 'paper' :
         ['ih-timer-manual', 'ih-archive'].includes(id) ? 'book' : 'brass';
     const manual = id === 'ih-timer-manual' ? '<math aria-label="Period equals divider count over input pulse rate"><mi>T</mi><mo>=</mo><mfrac><mi>N</mi><mi>f</mi></mfrac></math>' : '';
-    openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p>${esc(data)}</p>${manual}</div>`, false);
+    openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p>${esc(data)}</p>${manual}${id === 'ih-caliper' ? loupeFrame('caliper') : ''}</div>`, false);
+    setLoupe(loupeEnabled);
 }
 function houseFeedback(id, result) {
     const output = $(id);
@@ -345,12 +346,14 @@ function houseTime() {
           </div>
           <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
           <div class="divider-housing"><span class="metal-tag">Divider ratio</span><output id="houseDivider" for="houseDividerKnob"></output>
+          ${loupeFrame('timer')}
           <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}>${knobArtwork()}</button>
           </div>
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
           <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
         </form><p id="houseTimeResult" role="status"></p>`);
     houseFeedback('houseTimeResult', houseState.lastTime);
+    setLoupe(loupeEnabled);
     $('timerBolt').onclick = () => {
         houseState.timerCoverOpen = true;
         saveHouse();
@@ -583,6 +586,16 @@ const houseScenes = {
 Object.assign(houseScenes, extensionScenes);
 const houseActions = {fit: houseFit, time: houseTime, certify: houseCertify, archive: houseArchive,
     generator: openGenerator, tram: openTram, towernote: showTowerArrival};
+const houseRepairViews = {
+    'timing-workshop': ['timing', 'The escapement is idle.', 'The escapement is engaged and the timing wheel is lit.'],
+    'generator-room': ['generator', 'The generator flywheel is stopped.', 'The generator flywheel is engaged and the coil is live.'],
+    'tram-platform': ['generator', 'The tram cabin is unpowered.', 'The tram cabin is lit and the wet rails reflect its light.']
+};
+function houseRepairOverlay(room) {
+    if (!houseRepairViews[room]) return '';
+    return `<div class="repair-effects" aria-hidden="true"><i class="repair-motion"></i><i class="repair-light"></i></div>
+        <span id="houseRepairStatus" class="sr" role="status"></span>`;
+}
 function updateHouseRoom() {
     const {room} = houseState.location;
     const milestones = {
@@ -596,6 +609,15 @@ function updateHouseRoom() {
     scene.classList.toggle('clock-restored', Boolean(houseState.timing));
     scene.classList.toggle('tram-powered', Boolean(houseState.generator));
     $('houseRoomStatus').textContent = done ? status : '';
+    const repair = houseRepairViews[room];
+    if (repair) {
+        const [flag, idle, repaired] = repair;
+        const powered = Boolean(houseState[flag]);
+        if (powered && scene.dataset.repairPowered === 'false')
+            scene.classList.add('repair-start');
+        scene.dataset.repairPowered = String(powered);
+        $('houseRepairStatus').textContent = powered ? repaired : idle;
+    }
     for (const button of $('room').querySelectorAll('[data-house-target]')) {
         const target = button.dataset.houseTarget;
         if (houseRoutes[room].includes(target)) {
@@ -628,6 +650,8 @@ function renderHouse() {
     $('room').innerHTML = `<div class="room-head"><h2>${title}</h2></div>
         <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
           <img src="${def.art}" alt="${def.description}${flight ? ' ' + flightNote(flight, view) : ''}" width="512" height="512">
+          ${houseRepairOverlay(room)}
+          ${room === 'clock-hall' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
           ${available.filter(item => item[2]).map(button).join('')}
           <span class="house-indicator" aria-hidden="true"></span>
           ${room === 'clock-hall' ? '<i class="reference-clock" aria-hidden="true"></i>' : ''}
