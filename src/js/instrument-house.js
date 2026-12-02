@@ -445,6 +445,7 @@ function openReferenceClock() {
     $('clockCabinet').onclick = () => {
         houseState.clockCabinetOpen = true; saveHouse();
         $('clockCabinet').hidden = true; houseDetail.querySelector('.clock-mechanism').hidden = false;
+        $('clockShaft').classList.add('cabinet-revealed');
         if ($('installClockCollar')) $('installClockCollar').disabled = false;
         $('clockServiceStatus').textContent = carrying ? 'The tested collar fits over the exposed shaft.' : 'The bare shaft cannot drive the escapement. The witness line marks the missing collar.';
         stationAmbient.cue('latch');
@@ -467,6 +468,7 @@ function openReferenceClock() {
         $('clockServiceStatus').tabIndex = -1;
         $('clockServiceStatus').focus();
         houseDetail.querySelector('.clock-hatch').dataset.installed = true;
+        $('clockShaft').classList.add('collar-seating');
         houseDetail.querySelector('.clock-diagnosis').textContent = 'REFERENCE PULSE STABLE';
         stationAmbient.cue('clock-steady');
         updateHouseRoom();
@@ -681,6 +683,7 @@ function houseArchive() {
         $('pendulumCancellation').textContent = inverse() ? 'Length cancels. The time factor stays in the denominator.' : 'Length cancels. Dividing by m/s² is multiplying by s²/m.';
         const reduced = inverse() ? 's⁻²' : 's²';
         $('dimensionTop').textContent=inverse()?'g · m/s²':'L · m'; $('dimensionBottom').textContent=inverse()?'L · m':'g · m/s²';
+        $('dimensionTop').classList.remove('plate-motion'); $('dimensionBottom').classList.remove('plate-motion'); void $('dimensionTop').offsetWidth; $('dimensionTop').classList.add('plate-motion'); $('dimensionBottom').classList.add('plate-motion');
         $('dimensionOutput').textContent=root.checked?(inverse()?'s⁻¹':'s'):reduced; $('rootLever').setAttribute('aria-pressed',String(root.checked));
         $('pendulumSetting').textContent = root.checked
             ? `${expression()} = √(${numerator} ÷ (${denominator})) = √(${reduced}) = ${inverse() ? 's⁻¹' : 's'}`

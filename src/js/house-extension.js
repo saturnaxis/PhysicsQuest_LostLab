@@ -90,7 +90,7 @@ function openGenerator() {
         $('generatorRecord').hidden=false; $('engageGenerator').disabled=true;
         houseFeedback('generatorStatus',{ok:true,text:'The drive engages. The flywheel accelerates and the rooftop supply lamp lights.'});
         houseLog('Milestone', 'Generator restored', 'The tram supply circuit is live.');
-        $('generatorDrive').classList.add('running');
+        $('generatorDrive').classList.add('running','drive-starting');
         $('testGenerator').disabled = true;
         for (const tool of tools) tool.disabled = true;
         updateHouseRoom();
@@ -104,7 +104,7 @@ function openTram() {
     openHouseDetail('Southbound tram interlock', `
 
         ${departed ? '<button id="applyTraction" type="button">Board the southbound tram</button>' : `<div class="tram-controls"><p class="machine-legend">South · Cartography Tower. Lock the gate before releasing the brake. Apply traction with both interlocks clear.</p>
-          <div class="tram-actuators"><div class="tram-linkage" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="tram-actuators"><div class="tram-linkage" id="tramLinkage" aria-hidden="true"><i></i><i></i><i></i></div>
             <button id="tramLine" type="button" class="transfer-switch" aria-label="Select line, north" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">NORTH</span></button>
             <button id="tramGate" type="button" class="knife-switch" aria-label="Close platform gate" aria-pressed="false"><span class="knife-blade" aria-hidden="true"></span><span class="tram-tag">Gate open</span></button>
             <button id="tramBrake" type="button" class="transfer-switch" aria-label="Release brake" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">Brake on</span></button>
@@ -114,6 +114,7 @@ function openTram() {
     const pressed = id => $(id).getAttribute('aria-pressed') === 'true';
     const toggle = (id, value) => $(id).setAttribute('aria-pressed', String(value));
     function paintInterlocks() {
+        $('tramLinkage').dataset.gate=String(pressed('tramGate')); $('tramLinkage').dataset.brake=String(pressed('tramBrake'));
         $('tramGate').querySelector('.tram-tag').textContent = pressed('tramGate') ? 'Gate locked' : 'Gate open';
         $('tramBrake').querySelector('.tram-tag').textContent = pressed('tramBrake') ? 'Brake off' : 'Brake on';
     }

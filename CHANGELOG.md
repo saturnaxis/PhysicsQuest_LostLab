@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.41
+
+- Add state-linked collar seating, cabinet and drawer reveals, register plate motion, tram linkage movement and generator engagement; retain the original trial models.
+
 ## 0.1.40
 
 - Add eight generated, dedicated apparatus close-ups with separate model-driven controls and readable calibrated values.
