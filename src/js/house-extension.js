@@ -6,7 +6,7 @@ const extensionScenes = {
         targets: [['Read coupling service plate', 'ih-coupling', 22, 28, 24, 16],
             ['Inspect tool tray markings', 'ih-tool-tray', 67, 78, 29, 20],
             ['Read generator shift log', 'ih-generator-log', 83, 62, 22, 14],
-            ['Inspect generator coupling', 'generator', 42, 60, 57, 49],
+            ['Inspect generator coupling', 'generator', 32, 55, 43, 37],
             ['Climb to the roof', 'tram-platform', 70, 30, 23, 47]]
     },
     'tram-platform': {
@@ -14,8 +14,8 @@ const extensionScenes = {
         description: 'A sky tram waits behind a platform gate.',
         targets: [['Read tram route plate', 'ih-route', 53, 58, 18, 12],
             ['Read brake and gate interlock plate', 'ih-interlock', 70, 69, 20, 15],
-            ['Inspect tram supply lamp', 'ih-roof-lamp', 26, 27, 14, 17],
-            ['Operate tram interlock', 'tram', 23, 70, 42, 53]]
+            ['Inspect tram supply lamp', 'ih-roof-lamp', 27, 27, 12, 12],
+            ['Operate tram interlock', 'tram', 16, 71, 31, 46]]
     },
     'tram-ride': {
         art: 'assets/polish/tram-crossing.webp',
@@ -48,11 +48,9 @@ function openGenerator() {
     openHouseDetail('Generator coupling', `
 
         <div class="dynamo-face"><p class="machine-legend">Coupling · Timing interlock · Main drive</p><div class="generator-interlocks"><span>Reference ${houseState.timing?"steady":"idle"}</span><span>Certificate ${houseState.certified?"accepted":"missing"}</span><span>Coupling ${houseState.generator||houseState.couplingSeated?"seated":"open"}</span></div>
-        <div data-tool-fit="${houseState.generator ? 'running' : houseState.couplingSeated?'seated':''}" class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${driveGear()}<span class="shaft"></span><span class="coupling-bezel"></span>${couplingArtwork}</div>
+        <div data-tool-fit="${houseState.generator ? 'running' : houseState.couplingSeated?'seated':''}" class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${industrialDriveArtwork()}</div>
         <div class="collar-tray" role="group" aria-label="Coupling tools">
-          ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}><svg class="spanner-profile" viewBox="0 0 80 30" aria-hidden="true">
-            <path d="M8 4H27L36 11H74v8H36l-9 7H8l-4-5h20v-${size}H4z" fill="#b4bbb5" stroke="#333b38" stroke-width="2"/>
-          </svg>${size.toFixed(1)} mm</button>`).join('')}
+          ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}><img class="spanner-profile" src="assets/apparatus/industrial-spanner.webp" alt="">${size.toFixed(1)} mm</button>`).join('')}
         </div>
         </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Seat coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator||!houseState.couplingSeated?'disabled':''}>Engage main drive</button><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button><div id="generatorRecordNote" class="drawer-note" hidden></div>
         <p id="generatorStatus" class="feedback ${houseState.generator ? 'good' : ''}" role="status">${houseState.generator ? 'Drive running. Power is available at the roof tram.' : ''}</p>`);
@@ -60,6 +58,8 @@ function openGenerator() {
     const tools = [...houseDetail.querySelectorAll('[data-tool]')];
     for (const tool of tools) tool.onclick = () => {
         selected = Number(tool.dataset.tool);
+        $('generatorDrive').dataset.toolFit = '';
+        $('generatorDrive').dataset.toolSize = String(selected);
         for (const choice of tools) choice.setAttribute('aria-pressed', String(choice === tool));
     };
     $('testGenerator').onclick = () => {
@@ -90,6 +90,7 @@ function openGenerator() {
         $('generatorRecord').hidden=false; $('engageGenerator').disabled=true;
         houseFeedback('generatorStatus',{ok:true,text:'The drive engages. The flywheel accelerates and the rooftop supply lamp lights.'});
         houseLog('Milestone', 'Generator restored', 'The tram supply circuit is live.');
+        $('generatorDrive').dataset.toolFit='running';
         $('generatorDrive').classList.add('running','drive-starting');
         $('testGenerator').disabled = true;
         for (const tool of tools) tool.disabled = true;
@@ -103,13 +104,13 @@ function openTram() {
     const departed = houseState.departed === true;
     openHouseDetail('Southbound tram interlock', `
 
-        ${departed ? '<button id="applyTraction" type="button">Board the southbound tram</button>' : `<div class="tram-controls"><p class="machine-legend">South · Cartography Tower. Lock the gate before releasing the brake. Apply traction with both interlocks clear.</p>
+        ${departed ? '<button id="applyTraction" type="button">Board the southbound tram</button>' : `<div class="tram-controls photo-tram-console"><p class="machine-legend">South · Cartography Tower. Lock the gate before releasing the brake. Apply traction with both interlocks clear.</p>
           <div class="tram-actuators"><div class="tram-linkage" id="tramLinkage" aria-hidden="true"><i></i><i></i><i></i></div>
-            <button id="tramLine" type="button" class="transfer-switch" aria-label="Select line, north" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">NORTH</span></button>
-            <button id="tramGate" type="button" class="knife-switch" aria-label="Close platform gate" aria-pressed="false"><span class="knife-blade" aria-hidden="true"></span><span class="tram-tag">Gate open</span></button>
-            <button id="tramBrake" type="button" class="transfer-switch" aria-label="Release brake" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">Brake on</span></button>
-          </div>
-          <button id="applyTraction" class="mechanical-handle" type="button">Apply traction</button></div>`}
+            <button id="tramLine" type="button" class="transfer-switch" aria-label="Select line, north" aria-pressed="false"><span class="tram-engraving">LINE</span><img class="photo-tram-arm" src="assets/apparatus/industrial-lever.webp" alt=""><span class="tram-tag">NORTH</span></button>
+            <button id="tramGate" type="button" class="knife-switch" aria-label="Close platform gate" aria-pressed="false"><span class="tram-engraving">GATE</span><img class="photo-tram-arm" src="assets/apparatus/industrial-contact.webp" alt=""><span class="tram-tag">Gate open</span></button>
+            <button id="tramBrake" type="button" class="transfer-switch" aria-label="Release brake" aria-pressed="false"><span class="tram-engraving">BRAKE</span><img class="photo-tram-arm" src="assets/apparatus/industrial-lever.webp" alt=""><span class="tram-tag">Brake on</span></button>
+            <button id="applyTraction" class="photo-traction" type="button" aria-label="Apply traction"><span class="tram-engraving">DRIVE</span><img class="photo-tram-arm" src="assets/apparatus/industrial-lever.webp" alt=""><span class="tram-tag">Apply traction</span></button>
+          </div></div>`}
         <p id="tramStatus" class="feedback" role="status"></p>`);
     const pressed = id => $(id).getAttribute('aria-pressed') === 'true';
     const toggle = (id, value) => $(id).setAttribute('aria-pressed', String(value));

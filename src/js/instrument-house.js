@@ -250,15 +250,10 @@ function houseHints() {
             `Start with f = ${spec.pulses} ÷ ${spec.referenceSeconds} s. Use the service plate interval in N = fT.`]
     ].slice(0, houseStage >= 3 ? 2 : 1);
 }
-const houseApparatusArt = {
-    "Generator coupling": "assets/apparatus/generator.webp",
-    "Southbound tram interlock": "assets/apparatus/tram.webp"
-};
 function openHouseDetail(title, contents, apparatus = true) {
     houseDetail.classList.toggle('apparatus-frame', apparatus);
     $('houseDetailTitle').textContent = title;
-    const art = (apparatus || title === 'Caliper reading') ? houseApparatusArt[title] : null;
-    $('houseDetailBody').innerHTML = (art ? `<figure class="apparatus-photo"><img src="${art}" alt="Close-up of ${esc(title.toLowerCase())}"><figcaption>Working controls and calibrated readings below.</figcaption></figure>` : '') + contents;
+    $('houseDetailBody').innerHTML = contents;
     houseDetail.showModal();
     bindDigitReels();
 }

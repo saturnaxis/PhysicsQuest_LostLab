@@ -629,7 +629,6 @@ body {
 .stock-collar[aria-pressed="true"] { background: #7c5e38; outline: 2px solid #ecd098; }
 .house-gear-train { display:grid; place-items:center; min-height: 5.4rem; }
 .house-gear-train svg { display:block; width:min(100%, 13rem); }
-.drive-gear { position:absolute; top:17%; left:12%; width:4.25rem; height:auto; }
 .gear-rotor { transform-origin: 0 0; }
 .divider-knob { touch-action:none; justify-self:start; width:3rem; aspect-ratio:1; padding:0; border-radius:50%; background:#342819; }
 .divider-knob svg { display:block; width:100%; }
@@ -698,18 +697,9 @@ body {
 }
 .house-scene[data-room="tower-landing"] img { transform: scale(1.15) translateX(4%); }
 
-.coupling-head { position:absolute; z-index:2; width:1.35rem; top:53%; left:69%; translate:-50% -50%; }
-.coupling-tool { display:none; position:absolute; z-index:3; width:2.25rem; top:53%; left:69%;
-  translate:-50% -27%; transform-origin:50% 27%; }
-[data-tool-fit]:not([data-tool-fit=""]) .coupling-tool { display:block; }
-[data-tool-fit="blocked"] .coupling-tool { width:1.75rem; margin-top:-.85rem; rotate:-18deg; }
-[data-tool-fit="slipping"] .coupling-tool { width:2.8rem; margin-top:-.2rem; rotate:28deg; }
-[data-tool-fit="seated"] .coupling-tool { rotate:35deg; }
 @media (prefers-reduced-motion: no-preference) {
-  [data-tool-fit="blocked"] .coupling-tool { animation: tool-stops .32s ease-out; }
-  [data-tool-fit="slipping"] .coupling-tool { animation: tool-slips .4s ease-out; }
-  @keyframes tool-stops { from { transform:translateY(-65%); } }
-  @keyframes tool-slips { from { transform:rotate(-40deg) translateY(-16%); } }
+
+
 }
 
 .mobile-display { width: min(100%, 960px); margin-inline: auto; display: flex; align-items: center; flex-wrap: wrap;
@@ -1131,12 +1121,6 @@ body {
 .pendulum-window svg { width:100%; height:100%; }
 #pendulumArm { top:16%; height:61%; }
 .generator-drive { min-height:8rem; }
-.coupling-bezel { position:absolute; top:53%; left:69%; translate:-50% -50%; width:4rem; aspect-ratio:1; border-radius:50%; border:4px ridge #a99162; background:radial-gradient(#383b30,#151a17); }
-.coupling-head { width:2rem; }
-.coupling-tool { width:3rem; }
-[data-tool-fit="running"] .coupling-tool { display:none; }
-[data-tool-fit="blocked"] .coupling-tool { width:2.4rem; }
-[data-tool-fit="slipping"] .coupling-tool { width:3.6rem; }
 .spanner-profile { display:block; width:3rem; max-width:100%; }
 .tram-actuators { width:100%; justify-content:center; }
 .tram-linkage { display:flex; justify-content:space-around; width:100%; height:.65rem; border-radius:.3rem; background:linear-gradient(#827150,#bba67b,#60543c); }
@@ -1159,19 +1143,17 @@ body {
 .scope-eyepiece { width:min(100%,9.5rem); aspect-ratio:1; margin:auto; border:7px ridge #ac9262; border-radius:50%; overflow:hidden; background:#405555 var(--roof-deck-image) 74% 48% / 455%; box-shadow:inset 0 0 1.15rem #0d1a19; }
 .scope-eyepiece svg { display:block; width:100%; }
 @media (prefers-reduced-motion:no-preference) {
-  .generator-drive.running .coupling-head { animation:gear-turn 1s linear infinite; }
   .clock-hatch[data-installed="true"] .clock-wheel { animation:gear-turn 5s steps(24) infinite; }
   .clock-hatch[data-installed="true"] .clock-anchor { animation:clock-tick .45s ease-in-out infinite alternate; }
   .house-gear-train.running .divider-pulse { stroke-dasharray:12 130; animation:pulse-run .7s linear 3; }
   .house-press.stamped .press-die i { animation:press-contact .32s ease-in-out; }
-  .generator-drive[data-tool-fit="seated"] .coupling-tool { animation:coupling-seat .55s ease-out; }
   @keyframes gear-turn { to { transform:rotate(360deg); } }
   @keyframes bench-wobble { from { transform:translate(329px,76px) rotate(5deg); } to { transform:translate(329px,76px) rotate(-5deg); } }
   @keyframes bench-stop { from { transform:translate(440px,76px); } 75%,to { transform:translate(410px,76px); } }
   @keyframes clock-tick { from { transform:rotate(-7deg); } to { transform:rotate(7deg); } }
   @keyframes pulse-run { from { stroke-dashoffset:15; opacity:1; } to { stroke-dashoffset:-113; opacity:.35; } }
   @keyframes press-contact { 50% { transform:translateY(.55rem); } }
-  @keyframes coupling-seat { from { transform:rotate(-38deg); } }
+
 }
 
 
@@ -1262,7 +1244,7 @@ body {
 
 
 /* 0.1.32: close-up based on the room image, matching collectible art. */
-.portal-photo{position:relative;aspect-ratio:1;background:url(assets/polish/portal.webp) center/cover;border:3px ridge #b69a63;max-width:520px;margin:auto}.portal-mount{position:absolute;display:grid;place-items:center;gap:.15rem;padding:.35rem;background:linear-gradient(135deg,#59412a,#9a7b46,#43321e);color:#fff0c9;border:2px ridge #bda477;font-size:clamp(.65rem,2vw,.85rem);box-shadow:2px 4px 5px #0008}.portal-mount i{width:14px;height:14px;border-radius:50%;background:#252c24;border:2px ridge #b09566}.portal-mount[data-portal-part="0"]{top:5%;left:38%}.portal-mount[data-portal-part="1"]{top:45%;right:2%}.portal-mount[data-portal-part="2"]{top:45%;left:2%}.portal-photo[data-powered=true] [data-portal-part="0"] i{background:#b4df91;box-shadow:0 0 15px #b5ef86}.portal-mount[aria-expanded=true]{outline:2px solid #efd99c}.portal-part-note{padding:.6rem;border-left:2px solid #bc9b67;background:#161b16}.reserve-board{background:linear-gradient(#251c13e8,#251c13e8),url(assets/polish/switchboard.webp) center/cover}.service-keyway{display:inline-grid;place-items:center;width:3.2rem;height:2rem;border:2px ridge #b08d53;background:#46371e;vertical-align:middle;margin-right:.4rem}.service-keyway i{width:9px;height:15px;background:#18130e;clip-path:polygon(20% 0,80% 0,100% 35%,66% 52%,84% 100%,16% 100%,35% 52%,0 35%)}.service-keyway svg{width:100%}.inventory-art{display:block;width:4.2rem;height:3.6rem;filter:drop-shadow(2px 4px 3px #0009)}.inventory-art svg{width:100%;height:100%}.inventory-slot{background:linear-gradient(145deg,#34261d,#1e1914);box-shadow:inset 0 2px 5px #0008}.inventory-slot strong{font-size:.88rem}
+.portal-photo{position:relative;aspect-ratio:1;background:url(assets/polish/portal.webp) center/cover;border:3px ridge #b69a63;max-width:520px;margin:auto}.portal-mount{position:absolute;display:grid;place-items:center;gap:.15rem;padding:.35rem;background:linear-gradient(135deg,#59412a,#9a7b46,#43321e);color:#fff0c9;border:2px ridge #bda477;font-size:clamp(.65rem,2vw,.85rem);box-shadow:2px 4px 5px #0008}.portal-mount i{width:14px;height:14px;border-radius:50%;background:#252c24;border:2px ridge #b09566}.portal-mount[data-portal-part="0"]{top:5%;left:38%}.portal-mount[data-portal-part="1"]{top:45%;right:2%}.portal-mount[data-portal-part="2"]{top:45%;left:2%}.portal-photo[data-powered=true] [data-portal-part="0"] i{background:#b4df91;box-shadow:0 0 15px #b5ef86}.portal-mount[aria-expanded=true]{outline:2px solid #efd99c}.portal-part-note{padding:.6rem;border-left:2px solid #bc9b67;background:#161b16}.service-keyway{display:inline-grid;place-items:center;width:3.2rem;height:2rem;border:2px ridge #b08d53;background:#46371e;vertical-align:middle;margin-right:.4rem}.service-keyway i{width:9px;height:15px;background:#18130e;clip-path:polygon(20% 0,80% 0,100% 35%,66% 52%,84% 100%,16% 100%,35% 52%,0 35%)}.service-keyway svg{width:100%}.inventory-art{display:block;width:4.2rem;height:3.6rem;filter:drop-shadow(2px 4px 3px #0009)}.inventory-art svg{width:100%;height:100%}.inventory-slot{background:linear-gradient(145deg,#34261d,#1e1914);box-shadow:inset 0 2px 5px #0008}.inventory-slot strong{font-size:.88rem}
 
 
 /* 0.1.33: clock cabinet crop, bounded shaft drop, graduated caliper and stock art. */
@@ -1289,10 +1271,6 @@ body {
 /* Discovery machinery: physical close-ups, anchored controls and persistent reveals. */
 .discovery-machine {position:relative;isolation:isolate;min-height:250px;padding:clamp(12px,3vw,28px);border:2px solid #9d8051;border-radius:8px;background:#342a20 center/cover no-repeat;box-shadow:inset 0 0 20px #130f0a;color:#f1e1bc;display:grid;gap:12px;align-content:center;}
 .discovery-machine button {min-height:44px;touch-action:manipulation;}
-.gallery-cabinet {background-image:linear-gradient(#19120b66,#19120bbb),url('assets/instrument-house/cabinet-detail.webp');}
-.dispatch-drawers {background-image:linear-gradient(#19120b66,#19120bbb),url('assets/instrument-house/dispatch-detail.webp');}
-.trace-board {background-image:linear-gradient(#19120b99,#19120bbb),url('assets/instrument-house/trace-detail.webp');}
-.rear-grille {background-image:linear-gradient(#19120b66,#19120bbb),url('assets/instrument-house/grille-detail.webp');}
 .discovery-bolts,.grille-catches,.dispatch-row,.trace-contacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
 .dispatch-row,.trace-contacts {grid-template-columns:repeat(3,minmax(0,1fr));}
 .cabinet-bolt,.grille-catches button,.dispatch-handle {position:relative;background:linear-gradient(110deg,#403321,#775c39,#3f301e);border:1px solid #be9c5f;color:#f4e1b3;box-shadow:inset 0 1px 2px #e3c18c66;}
@@ -1334,7 +1312,6 @@ body {
 @media(max-width:550px){.open-book{padding:12% 9%;gap:7%;min-height:230px}.open-book section{font-size:.84rem;line-height:1.45}.doc-scrap,.arrival-paper,.survey-evidence.evidence-paper{padding:9% 12%}}
 
 /* Dedicated illustrated close-ups, distinct from room crops; live instrument models remain in front. */
-.apparatus-photo{position:relative;margin:0 0 .65rem;overflow:hidden;border:2px solid #927650;border-radius:5px;background:#251d14}.apparatus-photo img{display:block;width:100%;height:clamp(125px,24vw,210px);object-fit:cover;object-position:center 49%}.apparatus-photo figcaption{padding:.22rem .5rem;font-size:.76rem;color:#ebd6ae;background:#30251a}.apparatus-photo+form,.apparatus-photo+.caliper-workstation{margin-top:0}
 
 /* Short state-driven mechanical transitions. No new required actions. */
 .clock-hatch.cabinet-revealed .clock-mechanism{animation:mechanical-reveal .38s ease-out both;transform-origin:left center}
@@ -1455,3 +1432,96 @@ body {
  @keyframes press-feed-left{from{transform:translateX(-65px);opacity:0}to{transform:translateX(0);opacity:1}}
  @keyframes press-feed-right{from{transform:translateX(65px);opacity:0}to{transform:translateX(0);opacity:1}}
 }
+
+/* 0.1.52 — one working industrial drive and physical tram console. */
+.dynamo-face,.tram-controls{width:100%;box-sizing:border-box;min-width:0}
+.generator-drive{padding:0;min-height:0;overflow:hidden;background:#27251f}
+.photo-industrial-drive{width:100%;height:auto;display:block}
+.industrial-tool{display:none;transform-origin:0 0;transform:rotate(58deg)}
+.generator-drive[data-tool-fit=blocked] .industrial-tool{display:block;transform:translate(12px,18px) rotate(58deg) scale(.82)}
+.generator-drive[data-tool-fit=seated] .industrial-tool{display:block}
+.generator-drive[data-tool-fit=slipping] .industrial-tool{display:block;transform:rotate(49deg) scale(1.13)}
+.generator-drive.running .industrial-tool{display:none!important}
+.generator-drive.running .industrial-supply-lamp{fill:#c3ed9a;filter:drop-shadow(0 0 5px #9be16b)}
+.dynamo-face .spanner-profile{width:100%;max-width:115px;height:42px;object-fit:contain;filter:drop-shadow(1px 3px 2px #0008)}
+.photo-tram-console .tram-actuators{background:linear-gradient(#131a1650,#131a16aa),url(assets/apparatus/clock-panel.webp) center/cover;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;padding:.5rem;box-sizing:border-box}
+.photo-tram-console .tram-linkage{grid-column:1/-1}
+.photo-tram-console .tram-actuators>button{min-width:0;min-height:120px;position:relative;background:radial-gradient(ellipse at center,#6e6653,#302a20);border:3px ridge #9d8357;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:.3rem;overflow:hidden}
+.photo-tram-console .tram-actuators>button::before,.photo-tram-console .tram-actuators>button::after{content:none}
+.photo-tram-arm{display:block;width:36%;height:78px;object-fit:contain;transform-origin:50% 89%;transform:rotate(-24deg);filter:drop-shadow(2px 3px 2px #0008)}
+.photo-tram-console [aria-pressed=true] .photo-tram-arm{transform:rotate(24deg)}
+.photo-tram-console .tram-tag{position:static;font-size:clamp(.65rem,2vw,.85rem);text-align:center;color:#f6e6bd;white-space:normal}
+.photo-traction{display:flex;gap:.5rem;align-items:center;justify-content:center;min-height:44px;width:100%}.photo-traction img{height:55px;width:25px;object-fit:contain;transform:rotate(28deg)}
+@media(prefers-reduced-motion:no-preference){
+ .generator-drive.running .industrial-wheel{animation:gear-turn 2.4s linear infinite}.generator-drive.running .industrial-pulley,.generator-drive.running .industrial-coupling{animation:gear-turn 1.385s linear infinite}
+ .generator-drive.running .industrial-belt{animation:industrial-belt-motion .36s linear infinite}@keyframes industrial-belt-motion{to{stroke-dashoffset:-7}}
+ .generator-drive[data-tool-fit=seated] .industrial-tool{animation:industrial-seat .55s ease-out both}@keyframes industrial-seat{from{transform:translate(21px,24px) rotate(58deg)}to{transform:rotate(58deg)}}
+ .generator-drive[data-tool-fit=slipping] .industrial-tool{animation:industrial-slip .35s ease-in-out 2 alternate}@keyframes industrial-slip{from{transform:rotate(42deg) scale(1.13)}to{transform:rotate(64deg) scale(1.13)}}
+ .photo-tram-arm{transition:transform .25s ease-out}
+}
+
+/* 0.1.53 — real photographed faces and state-linked hardware. */
+.reserve-board{background:linear-gradient(#1f2119b0,#252018cc),url(assets/apparatus/clock-panel.webp) center/cover}
+.reserve-switches :is(.knife-switch,.transfer-switch){min-height:86px;height:auto;background:linear-gradient(#b79b6960,#4c3925a0),url(assets/apparatus/register-brass.webp) center/cover}
+.reserve-switches :is(.knife-switch,.transfer-switch)::before,.reserve-switches :is(.knife-switch,.transfer-switch)::after{content:none}
+.reserve-photo-contact,.reserve-photo-lever{display:block;object-fit:contain;width:36px;height:70px;margin:auto;transform-origin:50% 88%;transform:rotate(-40deg);filter:drop-shadow(2px 3px 2px #0007)}
+.short-cleared .reserve-photo-contact,.on-latch .reserve-photo-lever{transform:rotate(40deg)}
+.drawer-front{height:55px;background:url(assets/polish/desk.webp) 55% 56% / 165% auto;border:2px ridge #745132}
+.drawer-interior{background:linear-gradient(#100c08c9,#27190f9c),url(assets/apparatus/workbench-wood.webp) center/cover}
+.portal-mount{background:#251f16c9;border:0;box-shadow:none;padding:.15rem .25rem;font-size:.7rem}.portal-mount i{width:10px;height:10px}.portal-mount[data-portal-part="0"]{top:9%;left:43%}.portal-mount[data-portal-part="1"]{top:56%;right:8%}.portal-mount[data-portal-part="2"]{top:56%;left:8%}
+.photo-discovery{min-height:0;display:grid;align-content:start;gap:.5rem;padding:.45rem;background:linear-gradient(#1f1b14,#35271b)}
+.discovery-cabinet-face{position:relative;width:min(100%,320px);aspect-ratio:231/330;margin:auto;background:url(assets/apparatus/gallery-keeper-face.webp) center/100% 100% no-repeat;transform-origin:left center;overflow:hidden}
+.discovery-cabinet-face .discovery-bolts{display:contents}
+.discovery-cabinet-face .cabinet-bolt{position:absolute;left:43%;width:35%;height:12%;min-height:44px;background:transparent;border:0;box-shadow:none;padding:0;display:grid;place-items:center;z-index:2}
+.discovery-cabinet-face #galleryLeft{top:33%}.discovery-cabinet-face #galleryRight{top:53%}
+.discovery-cabinet-face .cabinet-bolt i{width:80%;height:10px;border:0;background:url(assets/apparatus/industrial-contact.webp) center/contain no-repeat;transform:rotate(90deg);box-shadow:none}
+.discovery-cabinet-face #galleryLeft[aria-pressed=true] i{transform:translateX(-22px) rotate(90deg)}.discovery-cabinet-face #galleryRight[aria-pressed=true] i{transform:translateX(22px) rotate(90deg)}
+.discovery-cabinet-face #galleryHandle{position:absolute;left:40%;top:66%;width:40%;height:20%;background:none;border:0;box-shadow:none;cursor:grab}
+.gallery-cabinet[data-open=true] .discovery-cabinet-face{transform:perspective(500px) rotateY(-70deg);max-height:155px;opacity:.8;pointer-events:none}.gallery-cabinet[data-open=true] .discovery-cabinet-face button{visibility:hidden}
+.photo-discovery .cabinet-interior{background:linear-gradient(#17110dd9,#342719a6),url(assets/apparatus/workbench-wood.webp) center/cover}
+.photo-discovery .service-tag{border-radius:3px;background:url(assets/apparatus/register-brass.webp) center/100% 100%;border:2px ridge #b89861;color:#2e2316;box-shadow:2px 4px 6px #0009}
+.photo-discovery .dispatch-row{display:block;position:relative;aspect-ratio:348/218;background:url(assets/instrument-house/dispatch-detail.webp) center/100% 100%}
+.photo-discovery .dispatch-handle{position:absolute;top:54%;width:20%;height:14%;min-height:44px;background:transparent;border:0;box-shadow:none;padding:0;display:grid;place-items:end center}
+.photo-discovery .dispatch-handle:nth-child(1){left:13%}.photo-discovery .dispatch-handle:nth-child(2){left:34%}.photo-discovery .dispatch-handle:nth-child(3){left:54%}
+.photo-discovery .dispatch-handle span{font-size:.72rem;background:url(assets/apparatus/register-brass.webp) center/cover;color:#261e13;padding:.08rem .3rem;margin:0;border:1px solid #7f653c}
+.dispatch-drawers[data-open=true] [data-dispatch="S-02"]{background:url(assets/instrument-house/dispatch-detail.webp) 42% 65% / 500% 650%;box-shadow:0 5px 5px #0008;transform:translateY(12px)}
+.photo-trace-face{position:relative;width:min(100%,420px);aspect-ratio:205/168;margin:auto;background:url(assets/instrument-house/trace-detail.webp) center/100% 100% no-repeat}
+.photo-trace-face svg{position:absolute;inset:0;width:100%;height:100%;max-height:none;background:transparent;border:0;pointer-events:none}
+.photo-trace-face .trace-contacts{display:contents}.photo-trace-face [data-trace]{position:absolute;min-height:44px;min-width:44px;transform:translate(-50%,-50%);background:#342719b0;color:#f9e5b4;border:0;box-shadow:none;font-size:.72rem;padding:.15rem;display:grid;place-items:center}
+.photo-trace-face [data-trace=clock]{left:19%;top:56%}.photo-trace-face [data-trace=divider]{left:83%;top:35%}.photo-trace-face [data-trace=press]{left:73%;top:77%}.photo-trace-face [aria-pressed=true]{background:#597039c4;box-shadow:0 0 12px #c9e999}
+.photo-grille-face{position:relative;aspect-ratio:299/174;background:url(assets/apparatus/grille-catch-face.webp) center/100% 100% no-repeat;transform-origin:top center}
+.photo-grille-face .grille-catches{display:contents}.photo-grille-face .grille-catches button{position:absolute;top:38%;width:16%;height:30%;background:transparent;border:0;box-shadow:none;padding:0;z-index:2;display:grid;place-items:center}.photo-grille-face .grille-catches button:first-child{left:32%}.photo-grille-face .grille-catches button:last-child{left:65%}
+.photo-grille-face .grille-catches i{width:18px;height:33px;background:url(assets/apparatus/industrial-contact.webp) center/contain no-repeat;border:0;box-shadow:none}.photo-grille-face .grille-catches [aria-pressed=true] i{transform:rotate(55deg)}
+.photo-grille-face #rearOpen{position:absolute;left:33%;top:74%;width:34%;height:22%;min-height:44px;background:none;border:0;box-shadow:none;cursor:grab}
+.rear-grille[data-open=true] .photo-grille-face{transform:perspective(500px) rotateX(55deg);max-height:100px;opacity:.8;pointer-events:none}.rear-grille[data-open=true] .photo-grille-face button{visibility:hidden}
+.photo-discovery button:focus-visible{outline:3px solid #f4d28e;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.reserve-photo-contact,.reserve-photo-lever,.discovery-cabinet-face,.photo-grille-face,.photo-discovery .dispatch-handle{transition:transform .3s ease-out}}
+/* Use the painted hardware itself, removed from the stationary photo before compositing. */
+.discovery-cabinet-face{background-image:url(assets/apparatus/gallery-keeper-face.webp)}
+.discovery-cabinet-face .cabinet-bolt{left:36%;width:27%;height:7%;min-height:44px}
+.discovery-cabinet-face #galleryLeft{top:calc(41% - 22px)}.discovery-cabinet-face #galleryRight{top:calc(62% - 22px)}
+.discovery-cabinet-face .cabinet-bolt i{width:100%;height:24px;transform:none;background-size:100% auto}
+.discovery-cabinet-face #galleryLeft i{background-image:url(assets/apparatus/gallery-keeper-1.webp)}.discovery-cabinet-face #galleryRight i{background-image:url(assets/apparatus/gallery-keeper-2.webp)}
+.discovery-cabinet-face #galleryLeft[aria-pressed=true] i{transform:translateX(-30%)}.discovery-cabinet-face #galleryRight[aria-pressed=true] i{transform:translateX(30%)}
+.discovery-cabinet-face #galleryHandle{top:47%;left:43%;width:14%;height:12%;min-height:44px;background:url(assets/apparatus/industrial-lever.webp) center/auto 65% no-repeat;filter:drop-shadow(2px 2px 2px #000a)}
+.photo-grille-face{background-image:url(assets/apparatus/grille-catch-face.webp)}
+.photo-grille-face .grille-catches button{top:calc(51.5% - 22px);width:14%;height:44px}.photo-grille-face .grille-catches button:first-child{left:27%}.photo-grille-face .grille-catches button:last-child{left:58%}
+.photo-grille-face .grille-catches i{height:24px;width:19px;background-size:100% auto}.photo-grille-face .grille-catches button:first-child i{background-image:url(assets/apparatus/grille-catch-1.webp)}.photo-grille-face .grille-catches button:last-child i{background-image:url(assets/apparatus/grille-catch-2.webp)}
+.photo-grille-face #rearOpen{top:71%;height:18%;background:url(assets/apparatus/industrial-lever.webp) center/auto 75% no-repeat;filter:drop-shadow(1px 2px 2px #000a)}
+
+/* 0.1.54 — shared panel, integrated controls and final physical clearances. */
+.photo-tram-console .tram-actuators{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.18rem,1vw,.65rem);padding:clamp(.25rem,1vw,.7rem);background:linear-gradient(#1d251f80,#1d251fbb),url(assets/apparatus/register-brass.webp) center/cover;border:4px ridge #9a8056;border-radius:5px;align-items:stretch}
+.photo-tram-console .tram-actuators>button{width:100%;min-height:145px;background:none;border:0;box-shadow:none;justify-content:space-between;padding:.25rem .1rem;gap:.25rem;isolation:isolate;overflow:visible}
+.photo-tram-console .tram-actuators>button::before{content:'';position:absolute;z-index:-1;left:35%;top:25%;width:30%;height:53%;border:2px inset #887455;border-radius:999px;background:#211a12;box-shadow:inset 0 3px 7px #0008}
+.photo-tram-console .tram-actuators>button::after{content:none}
+.photo-tram-console .tram-actuators>button:focus-visible{outline:3px solid #ffe0a5;outline-offset:2px}
+.photo-tram-console .tram-engraving{color:#f5e4bd;font:bold clamp(.56rem,1.7vw,.78rem) Georgia,serif;letter-spacing:.06em;text-align:center;display:block;max-width:100%;padding:.15rem .3rem;background:#4a3829;border-bottom:1px solid #b19a69}
+.photo-tram-console .photo-tram-arm{width:50%;height:82px;max-width:38px;transform-origin:50% 89%}
+.photo-tram-console .photo-traction .photo-tram-arm{width:50%;height:82px;transform:rotate(-24deg)}
+.photo-tram-console .photo-traction:active .photo-tram-arm{transform:rotate(24deg)}
+.photo-tram-console .tram-tag{min-height:2.2em;line-height:1.15;display:grid;place-content:center;color:#f6e8c9;font-size:clamp(.59rem,1.8vw,.82rem);text-wrap:balance}
+.photo-tram-console .tram-linkage{margin-bottom:.2rem;background:linear-gradient(#66563b,#bba77c,#66563b)}
+.photo-tram-console .tram-actuators [aria-pressed=true]{box-shadow:none}
+.generator-drive .industrial-tool{pointer-events:none}
+@media(max-width:520px){.photo-tram-console .photo-tram-arm,.photo-tram-console .photo-traction .photo-tram-arm{transform:rotate(-15deg);height:70px}.photo-tram-console [aria-pressed=true] .photo-tram-arm,.photo-tram-console .photo-traction:active .photo-tram-arm{transform:rotate(15deg)}}
+.dynamo-face [data-tool="10"] .spanner-profile{max-width:88px}.dynamo-face [data-tool="12"] .spanner-profile{max-width:105px}.dynamo-face [data-tool="14"] .spanner-profile{max-width:122px}

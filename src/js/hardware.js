@@ -1,23 +1,4 @@
 'use strict';
-function gearArtwork(teeth, pitch, className, phase = 0) {
-    const outline = Array.from({ length: teeth }, (_, tooth) =>
-        [[0, -2.8], [.22, 2], [.64, 2], [.85, -2.8]].map(([offset, depth]) => {
-            const angle = (tooth + offset) * 2 * Math.PI / teeth;
-            const radius = pitch + depth;
-            return [Math.cos(angle) * radius, Math.sin(angle) * radius].map(value => value.toFixed(2)).join(' ');
-        })).flat().join('L');
-    return `<g transform="rotate(${phase})"><g class="${className}">
-      <path d="M${outline}Z" fill="#bb914e" stroke="#49331e" stroke-width=".8"/>
-      <circle r="${pitch - 4}" fill="#d5ae67" stroke="#7d582c"/>
-      <circle r="${pitch - 7}" fill="#8c622f" stroke="#f0cc83"/>
-      ${[0, 120, 240].map(angle => `<circle cy="${-pitch * .52}" r="${pitch * .14}" transform="rotate(${angle})" fill="#322920" stroke="#6d4d2d"/>`).join('')}
-      <circle r="${pitch * .24}" fill="#c9a266" stroke="#614629"/>
-      <path d="M-3 -2h2v-2h2v2h2v5h-6Z" fill="#322920"/>
-    </g></g>`;
-}
-function driveGear() {
-    return `<svg class="drive-gear" viewBox="-24 -24 48 48">${gearArtwork(24, 20, 'gear-rotor')}</svg>`;
-}
 // Photographic gears rotate in their own local coordinates. The live pulse
 // register, not the illustrative tooth count, defines the divider ratio.
 function photographicGear(size, small, className, phase = 0) {
@@ -37,15 +18,23 @@ function timerGearTrain() {
 function knobArtwork() {
     return `<svg viewBox="0 0 52 52" aria-hidden="true"><g class="knob-rotor"><image href="assets/apparatus/clock-knob.webp" x="1" y="1" width="50" height="50"/></g></svg>`;
 }
-const couplingArtwork = `<svg class="coupling-head" viewBox="0 0 32 32">
-  <path d="M8 2h16l8 14-8 14H8L0 16Z" fill="#a4b2b6" stroke="#343e42" stroke-width="2"/>
-  <path d="m10 6 12 0 6 10-6 10H10L4 16Z" fill="#77878b" stroke="#d9e2df"/>
-  <path d="M7 6h18M7 26h18" stroke="#f0dfab" stroke-width="1.3"/>
-  <path d="M17 11h-2v3h-3v5h8v-5h-3Z" fill="#273032"/>
-</svg><svg class="coupling-tool" viewBox="0 0 46 85">
-  <path d="M5 6 11 2v14l12 7 12-7V2l6 4c8 12 3 27-12 33l-1 39a5 5 0 0 1-10 0l-1-39C2 33-3 18 5 6Z" fill="#929fa5" stroke="#283238" stroke-width="2"/>
-  <path d="M8 19q4 11 14 14l1 44M37 20q-3 7-9 10" fill="none" stroke="#e5eceb" stroke-width="2" stroke-linecap="round"/>
-</svg>`;
+// Belt and wheels share a single viewBox. The tool is removed before the drive rotates.
+function industrialDriveArtwork() {
+ return `<svg class="photo-industrial-drive" viewBox="0 0 420 220" aria-hidden="true">
+ <image href="assets/apparatus/clock-panel.webp" width="420" height="220" preserveAspectRatio="none"/>
+ <rect x="8" y="8" width="404" height="204" rx="6" fill="#181a17" fill-opacity=".7" stroke="#9e8056"/>
+ <image href="assets/apparatus/steel-shaft.webp" x="256" y="100" width="88" height="20" preserveAspectRatio="none"/>
+ <path d="M90 32 L256 65 A45 45 0 0 1 256 155 L90 188 A78 78 0 0 1 90 32Z" fill="none" stroke="#33271e" stroke-width="13"/>
+ <path class="industrial-belt" d="M90 32 L256 65 A45 45 0 0 1 256 155 L90 188 A78 78 0 0 1 90 32Z" fill="none" stroke="#8e7660" stroke-opacity=".45" stroke-width="1.7" stroke-dasharray="2 5"/>
+ <g transform="translate(90 110)"><g class="industrial-wheel"><image href="assets/apparatus/industrial-flywheel.webp" x="-78" y="-78" width="156" height="156" preserveAspectRatio="none"/></g></g>
+ <g transform="translate(256 110)"><g class="industrial-pulley"><image href="assets/apparatus/industrial-pulley.webp" x="-45" y="-45" width="90" height="90" preserveAspectRatio="none"/></g></g>
+ <image href="assets/apparatus/bench-bearing.webp" x="285" y="95" width="48" height="54"/>
+ <g transform="translate(340 110)"><g class="industrial-coupling"><image href="assets/apparatus/industrial-coupling.webp" x="-23" y="-23" width="46" height="46" preserveAspectRatio="none"/></g></g>
+ <g transform="translate(340 110)"><g class="industrial-tool"><image href="assets/apparatus/industrial-spanner.webp" x="-22" y="-17" width="113" height="34" preserveAspectRatio="none"/></g></g>
+ <circle class="industrial-supply-lamp" cx="385" cy="30" r="8" fill="#313d2b" stroke="#b7a26f" stroke-width="3"/>
+ <text x="385" y="51" font-size="8" text-anchor="middle" fill="#ddd0b1">SUPPLY</text>
+ </svg>`;
+}
 
 function clockEscapement() {
     return `<svg viewBox="0 0 360 440" aria-hidden="true" class="photo-clockwork clock-interior">
@@ -85,6 +74,7 @@ let inventoryArtSerial=0;
 function inventoryArtwork(icon) {
     const serial=++inventoryArtSerial;
     if(icon==='tool') return serviceKeyArtwork('satchel');
+    if(icon==='dispatch') return `<svg viewBox="0 0 100 80" aria-hidden="true"><image href="assets/apparatus/register-brass.webp" x="9" y="16" width="82" height="48" preserveAspectRatio="none"/><circle cx="17" cy="40" r="4" fill="#29251c"/><text x="53" y="45" text-anchor="middle" font-size="18" fill="#2e2418">S–02</text></svg>`;
     if(icon==='collar') return `<svg viewBox="0 0 100 80" aria-hidden="true"><image href="assets/apparatus/brass-collar.webp" x="18" y="3" width="64" height="74" preserveAspectRatio="xMidYMid meet"/></svg>`;
     if(icon==='loupe')return `<svg viewBox="0 0 100 80"><circle cx="39" cy="30" r="24" fill="#819b94" fill-opacity=".65" stroke="#d4b47c" stroke-width="7"/><circle cx="39" cy="30" r="27" fill="none" stroke="#72512d" stroke-width="2"/><path d="M56 49L78 72" stroke="#76532c" stroke-width="13" stroke-linecap="round"/><path d="M56 49L78 72" stroke="#c69d5f" stroke-width="7" stroke-linecap="round"/><path d="M27 19q8-9 18-6" stroke="#e8e9db" stroke-width="3" fill="none"/></svg>`;
     return `<svg viewBox="0 0 100 80"><path d="M26 5H76V73L70 69L64 73L58 69L52 73L46 69L40 73L34 69L26 73Z" fill="#e9d9b5" stroke="#9f875c"/>${[16,23,30,42,49,56].map(y=>`<path d="M33 ${y}H68" stroke="#817664" stroke-width="1"/>`).join('')}${icon==='seal'?'<circle cx="63" cy="59" r="11" fill="#9c5640" stroke="#d5a879" stroke-width="2"/><circle cx="63" cy="59" r="7" fill="none" stroke="#d5a879"/>':''}</svg>`;

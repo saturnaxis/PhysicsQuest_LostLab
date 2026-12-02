@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.54
+
+- Complete the Chapter 1 apparatus integration pass: align generator and tram scene hotspots, refine belt and spanner clearance, place all four tram controls on one physical console with additional mobile lever clearance, remove the unused duplicate photograph renderer and superseded art files, and update the player README. Add regression coverage for integrated faces, fit failures, and interlocks. Preserve chapter scope, calibrated physics, checkpoint compatibility and the Pages workflow.
+
+## 0.1.53
+
+- Integrate Arrival Hall switch arms with photographic components and use real cabinet, drawer bank, tracing board and grille artwork as the working surfaces. Separate photographed bolts and catches, animate opening states, and distinguish the dispatch tag from the service key. Preserve optional discovery conditions and checkpoint flags.
+
+## 0.1.52
+
+- Integrate photographic flywheel, pulley, coupling, spanner and lever artwork into the generator and tram console. Show distinct tool-fit outcomes, hide tools before drive rotation, animate the belt and wheels only when powered, and remove redundant apparatus photos. Retain existing interlocks and physics.
+
 ## 0.1.51
 
 - Integrate photographic components into the certification press, reference instrument case, and dimensional register. The selected instrument moves to the bench; the press ram and lever move together; the archive uses realistic pendulum parts and textured engraved plates. Remove duplicate apparatus photographs. Retain uncertainty criteria, dimensions, receipts, accessibility, and progression.

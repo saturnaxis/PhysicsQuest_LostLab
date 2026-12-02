@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.51
+Last reviewed release: v0.1.54
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -121,3 +121,10 @@ Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEV
 - For rotating photographic components, use isolated transparent artwork and local pivots; avoid baked-in copies of moving parts in the housing. Illustrative gear teeth are not a source of quantitative measurements. Keep pulse counts and all readings live and calibrated.
 
 - For presses and reference instruments, use one physical working representation: keep a selected tool out of its tray while at the specimen, place the moving die on its actual press axis, and preserve live numerical markings separately from generated material textures.
+
+### Industrial equipment
+- Show flywheels, pulleys, coupling and tool in one registered working view; preserve clearances and hide the tool before powered motion. Belt and pulley movement is illustrative, not a new quantitative model. Use physical lever artwork with readable live interlock labels and equivalent keyboard controls.
+
+### Discovery mechanisms
+- Use actual room-derived detail artwork as the working face. Extract movable hardware from the stationary image where possible so the same bolt or catch is not drawn twice. Match hidden hit regions to visible handles and hardware, preserve local clues, and reveal interior records only after the required physical state is reached. Carried tags and keys must be distinguishable.
+- Keep related levers on the same panel with legible live state labels. A tool must not overlap indicators or remain engaged when powered machinery begins moving. Align scene hotspots to the actual painted equipment; do not leave obsolete photographic hero layers in the detail renderer or unused images in the manifest.
