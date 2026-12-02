@@ -268,7 +268,7 @@ function renderArrival() {
         <div class="scene-frame"><div class="arrival-scene${outside ? ' arrival-outside' : ''}${arrival.unlocked ? ' latch-open' : ''}" data-hall-view="${outside ? 'threshold' : arrival.view}" role="group"
             aria-label="${outside ? 'A wooded lane leads toward the Instrument House clock tower.' : view.description}">
             ${outside ? `<button id="startPantheon" type="button" class="discovery-target pantheon-forward" data-cursor="forward" aria-label="Take the woodland path"></button>${back}` :
-                `<span class="gallery-glow" aria-hidden="true"></span>${arrival.view === 'desk' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}${contents[arrival.view]}`}
+                `<span class="gallery-glow" aria-hidden="true"></span>${arrival.view === 'desk' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' + (arrival.house?.generator ? '<span class="portal-power-jewel" role="img" aria-label="Portal power indicator illuminated"></span>' : '') : ''}${contents[arrival.view]}`}
         </div></div><p id="arrivalDoorStatus" class="scene-status" role="status"></p>`;
     if ($('wardenDrawer')) $('wardenDrawer').onclick = openWardenDrawer;
     if ($('arrivalBack')) $('arrivalBack').onclick = () => outside ? moveArrival('hall') : turnHall('desk');

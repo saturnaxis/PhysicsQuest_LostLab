@@ -252,10 +252,13 @@ with sync_playwright() as playwright:
     expect(target('stair-to-tram-platform')).to_be_disabled()
     expect(page.locator('#houseScene')).to_have_attribute('data-repair-powered', 'false')
     target('generator').click()
-    for size, feedback in [(10, 'too small'), (14, 'too large'), (12, 'generator starts')]:
+    for size, feedback in [(10, 'too small'), (14, 'too large'), (12, 'coupling is ready')]:
         page.locator(f'[data-tool="{size}"]').click()
         page.locator('#testGenerator').click()
         expect(page.locator('#generatorStatus')).to_contain_text(feedback)
+    page.locator('#engageGenerator').click()
+    page.locator('#generatorRecord').click()
+    expect(page.locator('#generatorRecordNote')).to_contain_text('normal output')
     close_detail()
     expect(page.locator('#houseScene')).to_have_class(re.compile('tram-powered'))
     expect(page.locator('#houseRepairStatus')).to_contain_text('coil is live')
@@ -277,6 +280,8 @@ with sync_playwright() as playwright:
     expect(page.locator('#tramStatus')).to_contain_text('Brake engaged')
     page.locator('#tramBrake').click()
     page.locator('#applyTraction').click()
+    expect(page.locator('#houseScene')).to_have_attribute('data-room', 'tram-ride')
+    target('tower-landing').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'tower-landing')
     page.reload()
     page.locator('#selectChapter').click()

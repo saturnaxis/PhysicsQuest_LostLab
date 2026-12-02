@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.29**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
+Current version: **0.1.30**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
 
 **A scientific mystery for University Physics I**
 
@@ -20,13 +20,7 @@ Enter the investigation code supplied by your instructor, or use `DEMO-04` to ex
 
 Choose **Select Chapter → Chapter 1 · Instrument House**. Enter your investigation code at the approach, or use `DEMO-01`.
 
-| Location | Objective |
-| --- | --- |
-| Reference Clock Hall | Inspect the work order and lower hatch, then take the workshop door. |
-| Fitting Workshop | Compare the caliper measurement with stock collar bores, test a fitting, then bring the collar back to the clock. |
-| Timing Workshop | Set the pulse divider, predict the interval and run the controller. |
-| Certification Office | File both accepted slips and print the service certificate. |
-| Reference Archive | Investigate pendulum dimensions on an optional branch off the hall. |
+Explore the clock hall, workshops and archive to restore the Instrument House. Inspect machinery, collect parts and records, and use the Field Satchel to see what you are carrying. The building’s instruments depend on one another; if a machine is idle, investigate its supply or input. The rooftop tram connects to the next district.
 
 Click objects in each scene, use Tab to focus them, or open **Room objects and doors** for named buttons. **Field Satchel → Research journal** keeps evidence, trials, notes and discovered formulas. The field book selector switches between available chapters in the current mode. Instrument House exports include a Markdown journal and a CSV of apparatus trials.
 

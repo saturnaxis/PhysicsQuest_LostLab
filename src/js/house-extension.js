@@ -47,14 +47,14 @@ function flightNote(flight, view) {
 function openGenerator() {
     openHouseDetail('Generator coupling', `
 
-        <div class="dynamo-face"><p class="machine-legend">Service plate · Match the spanner opening to the coupling flats before starting the drive.</p>
-        <div data-tool-fit="${houseState.generator ? 'running' : ''}" class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${driveGear()}<span class="shaft"></span><span class="coupling-bezel"></span>${couplingArtwork}</div>
+        <div class="dynamo-face"><p class="machine-legend">Coupling · Timing interlock · Main drive</p><div class="generator-interlocks"><span>Reference ${houseState.timing?"steady":"idle"}</span><span>Certificate ${houseState.certified?"accepted":"missing"}</span><span>Coupling ${houseState.generator||houseState.couplingSeated?"seated":"open"}</span></div>
+        <div data-tool-fit="${houseState.generator ? 'running' : houseState.couplingSeated?'seated':''}" class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${driveGear()}<span class="shaft"></span><span class="coupling-bezel"></span>${couplingArtwork}</div>
         <div class="collar-tray" role="group" aria-label="Coupling tools">
           ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}><svg class="spanner-profile" viewBox="0 0 80 30" aria-hidden="true">
             <path d="M8 4H27L36 11H74v8H36l-9 7H8l-4-5h20v-${size}H4z" fill="#b4bbb5" stroke="#333b38" stroke-width="2"/>
           </svg>${size.toFixed(1)} mm</button>`).join('')}
         </div>
-        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator ? 'disabled' : ''}>Seat coupling and start drive</button>
+        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Seat coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator||!houseState.couplingSeated?'disabled':''}>Engage main drive</button><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button><div id="generatorRecordNote" class="drawer-note" hidden></div>
         <p id="generatorStatus" class="feedback ${houseState.generator ? 'good' : ''}" role="status">${houseState.generator ? 'Drive running. Power is available at the roof tram.' : ''}</p>`);
     let selected = null;
     const tools = [...houseDetail.querySelectorAll('[data-tool]')];
@@ -63,13 +63,13 @@ function openGenerator() {
         for (const choice of tools) choice.setAttribute('aria-pressed', String(choice === tool));
     };
     $('testGenerator').onclick = () => {
-        if (houseState.generator) return;
+        if (houseState.generator || houseState.couplingSeated) return;
         const ok = selected === 12;
         const drive = $('generatorDrive');
         drive.dataset.toolFit = '';
         void drive.offsetWidth;
         if (selected !== null) drive.dataset.toolFit = ok ? 'seated' : selected < 12 ? 'blocked' : 'slipping';
-        const text = ok ? 'The tool seats squarely. The generator starts and the rooftop supply lamp lights. Take the roof stair to the tram.' :
+        const text = ok ? 'The tool seats squarely. The coupling is ready for the main drive.' :
             selected === null ? 'Select a tool from the tray first.' :
             selected < 12 ? 'The jaws stop at the outer corners. This tool is too small.' :
                 'The jaws slip without gripping both flats. This tool is too large.';
@@ -79,7 +79,16 @@ function openGenerator() {
             stationAmbient.cue('lever');
             return;
         }
+        houseState.couplingSeated=true; saveHouse(); $('engageGenerator').disabled=false;
+        $('testGenerator').disabled=true; for(const tool of tools)tool.disabled=true;
+        houseDetail.querySelector('.generator-interlocks span:last-child').textContent='Coupling seated'; stationAmbient.cue('latch');
+    };
+    $('generatorRecord').onclick=()=>{const text='18 October · The main supply log records normal output until the emergency shutdown. The timing relay and bearing channel were logged separately. This does not establish which failed first. — E. Okafor';$('generatorRecordNote').hidden=false;$('generatorRecordNote').textContent=text;if(!houseState.generatorRecordRead){houseState.generatorRecordRead=true;houseLog('Observation','Generator incident trace',text);}stationAmbient.cue('paper');};
+    $('engageGenerator').onclick=()=>{
+        if(houseState.generator||!houseState.couplingSeated||!houseState.certified||!houseState.timing)return;
         houseState.generator = true;
+        $('generatorRecord').hidden=false; $('engageGenerator').disabled=true;
+        houseFeedback('generatorStatus',{ok:true,text:'The drive engages. The flywheel accelerates and the rooftop supply lamp lights.'});
         houseLog('Milestone', 'Generator restored', 'The tram supply circuit is live.');
         $('generatorDrive').classList.add('running');
         $('testGenerator').disabled = true;
@@ -145,7 +154,7 @@ function openTram() {
             houseLog('Milestone', 'Southbound departure', 'Tram dispatched to Cartography Tower.');
         }
         houseDetail.close();
-        houseGo('tower-landing');
+        houseGo('tram-ride');
         stationAmbient.cue('generator-start');
     };
 }

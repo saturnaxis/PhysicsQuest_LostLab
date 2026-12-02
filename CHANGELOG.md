@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.30
+
+- Generator restoration now seats the coupling before engaging the main drive, with interlocks and a recoverable incident trace.
+- Added a single southbound tram travel view with a carriage overlay and disembark action, including saved location.
+- Expanded the adventure interaction style guide and kept the README focused on players.
+
 ## 0.1.29
 
 - Added a model-linked pulse register showing one output for each selected group of input pulses.

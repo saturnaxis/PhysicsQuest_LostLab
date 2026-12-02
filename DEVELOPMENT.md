@@ -117,3 +117,11 @@ The source archive contained the production WebPs. A search by room and subject 
 | Switchboard open, 1200 × 800 candidate | 77,900 | −11,410 | −5,526 | +868 |
 
 The retained scene assets add zero bytes to the offline build. The title screen shares the existing Arrival Hall data URI. The v0.1.17 standalone HTML measured 14,838,745 bytes. The v0.1.19 standalone HTML measures 14,855,840 bytes, an increase of 17,095 bytes from markup, styles, and scripts.
+
+## Adventure interaction pass (0.1.25–0.1.30)
+
+The chapter scenario generator and physical validation rules are unchanged. The caliper uses the same exact hundredth-millimetre model. The service key is stored in campaign state; carried objects are derived from installation and filing flags. Timing and certification rooms are explorable before repair, but the controller cannot run without the reference clock and the press requires verified slips. Existing room IDs and checkpoint formats remain. The tram ride is a saved intermediate view.
+
+Run `npm test` and `npm run build` before release. `python tests/adventure_campaign.py` exercises the new campaign sequence. For a restricted browser preview, `LAB_EMBEDDED_TEST=1 python tests/adventure_campaign.py` loads the HTML directly and substitutes in-memory storage. The latter does not verify native browser persistence.
+
+The environment artwork and most scene viewpoints remain those of 0.1.24. The new close-ups use procedural layered SVG/CSS; a dedicated photorealistic apparatus and spatial continuity pass is still outstanding. Chapter 2 and 3 remain placeholders.

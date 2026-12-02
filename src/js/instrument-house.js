@@ -15,7 +15,7 @@ const houseRoutes = {
     'timing-workshop': ['certification-office'],
     'certification-office': ['generator-room'],
     'generator-room': ['tram-platform'],
-    'tram-platform': ['tower-landing'],
+    'tram-platform': ['tram-ride'],
     'tram-ride': ['tower-landing'],
     'tower-landing': [],
     'reference-archive': []
@@ -65,7 +65,7 @@ function validHouse(progress) {
         typeof progress.notes !== 'string' || !['', 'A', 'B', 'C'].includes(progress.collar) ||
         typeof progress.divider !== 'string' || !/^\d{0,2}$/.test(progress.divider) ||
         !Number.isInteger(progress.prediction) || progress.prediction < 0 || progress.prediction > 999 ||
-        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled','clockCabinetOpen','clockRecordRead','timingRecordRead'] .every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
+        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled','clockCabinetOpen','clockRecordRead','timingRecordRead','couplingSeated','generatorRecordRead'].every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
         (progress.collarPacked && !progress.fit) ||
         (progress.clockCollarInstalled === true && (!progress.fit || !progress.collarPacked)) ||
         (progress.timing && progress.clockCollarInstalled === false) || (progress.fitSlip && !progress.fit) || (progress.timeSlip && !progress.timing) ||
@@ -112,10 +112,9 @@ function normalizeHouse(progress) {
     if (validHouse(progress)) {
         const {room, viewpoint} = progress.location;
         const flight = houseFlights.find(item => item.id === room);
-        const destination = room === 'tram-ride' ? 'tower-landing' :
-            flight && (!flight.retained || viewpoint !== 'entry') ?
+        const destination = flight && (!flight.retained || viewpoint !== 'entry') ?
                 (viewpoint === 'landing' && houseCanEnter(flight.to, progress) ? flight.to : flight.from) : room;
-        const visited = progress.visitedRooms.filter(id => id !== 'tram-ride' && !houseFlights.some(item => item.id === id && !item.retained));
+        const visited = progress.visitedRooms.filter(id => !houseFlights.some(item => item.id === id && !item.retained));
         return {...progress, location:houseLocation(destination),
             visitedRooms:[...new Set([...visited, destination])],
             ...(progress.clockCollarInstalled === undefined ? {clockCollarInstalled:Boolean(progress.fit), collarPacked:Boolean(progress.fit)} : {})};
@@ -794,6 +793,7 @@ function renderHouse() {
         <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
           <img src="${def.art}" alt="${def.description}${flight ? ' ' + flightNote(flight, view) : ''}" width="512" height="512">
           ${houseRepairOverlay(room)}
+          ${room === 'tram-ride' ? '<div class="tram-carriage-frame" aria-hidden="true"><i></i><i></i><i></i></div><span class="tram-arrival-sign">Southbound · Cartography Tower</span>' : ''}
           ${room === 'clock-hall' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
           ${available.filter(item => item[2]).map(button).join('')}
           <span class="house-indicator" aria-hidden="true"></span>
