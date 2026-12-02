@@ -846,29 +846,30 @@ function houseJournalCsv(progress) {
 
 function openWorkingCaliper() {
     const spec = HousePhysics.scenario(houseState.seed), measured = Boolean(houseState.clues['ih-caliper']);
-    let zeroed = measured, contact = measured;
+    let zeroed = measured, contact = measured, shaftPlaced = measured;
     openHouseDetail('Caliper reading', `<div class="caliper-workstation"><p class="machine-legend">VERNIER · 0.01 mm · Reference shaft</p>
       <div class="working-caliper" id="workingCaliper"><svg viewBox="0 0 360 126" aria-hidden="true"><rect x="23" y="68" width="313" height="25" rx="2" fill="#aaa99a" stroke="#424d47"/><path d="M23 70V24H38V70" fill="#d4d5c7" stroke="#48534e"/><g id="caliperJaw"><path d="M38 70V24H53V70H80V95H38Z" fill="#b5bcb7" stroke="#49554d"/></g><rect id="caliperShaft" x="38" y="28" width="${spec.shaft/100*5}" height="38" rx="4" fill="#677c80" stroke="#d2d4c3"/>${Array.from({length:29},(_,i)=>`<path d="M${38+i*10} 70v${i%5===0?12:6}" stroke="#39463e"/>`).join('')}<path d="M38 104H330" stroke="#d1b27a" stroke-width="2"/></svg></div>
-      <div class="caliper-actions"><button type="button" id="caliperZero" class="mechanical-handle">Close empty jaws · zero check</button><button type="button" id="caliperMeasure" class="mechanical-handle">Seat jaws on shaft</button></div>
+      <div class="caliper-actions"><button type="button" id="caliperZero" class="mechanical-handle">Close empty jaws · zero check</button><button type="button" id="caliperPlace" class="mechanical-handle">Place shaft between jaws</button><button type="button" id="caliperMeasure" class="mechanical-handle">Seat jaws on shaft</button></div>
       <label for="caliperSlide">Slide moving jaw (mm)</label><input id="caliperSlide" type="range" min="0" max="25" step="0.01" value="${measured?spec.shaft/100:25}" aria-label="Moving caliper jaw, millimetres">
       <output id="caliperReadout" class="caliper-readout" aria-live="polite"></output><p id="caliperInstruction" role="status"></p>${loupeFrame('caliper')}</div>`, false);
     const slider = $('caliperSlide');
     function paint() {
         const gap = Number(slider.value);
         $('caliperJaw').setAttribute('transform',`translate(${gap*5} 0)`);
-        $('caliperShaft').style.visibility = contact ? 'visible' : 'hidden';
+        $('caliperShaft').style.visibility = shaftPlaced ? 'visible' : 'hidden';
         $('caliperReadout').textContent = `${gap.toFixed(2)} mm`;
-        $('caliperInstruction').textContent = contact ? houseClues['ih-caliper'][1](spec) : zeroed ? 'Zero check passed. Bring the moving jaw into contact with the shaft.' : 'Check the empty jaws before measuring the shaft.';
-        $('caliperMeasure').disabled = !zeroed;
+        $('caliperInstruction').textContent = contact ? houseClues['ih-caliper'][1](spec) : zeroed ? shaftPlaced ? 'Bring the moving jaw into contact with the shaft.' : 'Zero check passed. Seat the jaws on the shaft.' : 'Check the empty jaws before measuring the shaft.';
+        $('caliperPlace').disabled = !zeroed || shaftPlaced; $('caliperMeasure').disabled = !zeroed;
     }
     function record() {
         contact = true;
         if (!houseState.clues['ih-caliper']) { houseState.clues['ih-caliper'] = true; houseLog('Observation','Caliper reading',houseClues['ih-caliper'][1](spec)); }
         paint(); stationAmbient.cue('detent');
     }
-    $('caliperZero').onclick = () => { zeroed = true; contact = false; slider.min = '0'; slider.value = '0'; paint(); };
-    $('caliperMeasure').onclick = () => { if (zeroed) { slider.min = String(spec.shaft/100); slider.value = String(spec.shaft/100); record(); } };
-    slider.oninput = () => { if (zeroed && Number(slider.value) === spec.shaft/100) { slider.value = String(spec.shaft/100); record(); } else { contact = false; paint(); } };
+    $('caliperZero').onclick = () => { zeroed = true; shaftPlaced = false; contact = false; slider.min = '0'; slider.value = '0'; paint(); };
+    $('caliperPlace').onclick = () => { shaftPlaced = true; contact = false; slider.min = String(spec.shaft/100); slider.value = '25'; paint(); };
+    $('caliperMeasure').onclick = () => { if (zeroed) { shaftPlaced = true; slider.min = String(spec.shaft/100); slider.value = String(spec.shaft/100); record(); } };
+    slider.oninput = () => { if (zeroed && shaftPlaced && Number(slider.value) <= spec.shaft/100) { slider.value = String(spec.shaft/100); record(); } else { contact = false; paint(); } };
     if (measured) slider.min = String(spec.shaft/100);
     paint(); setLoupe(loupeEnabled);
 }

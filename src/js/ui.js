@@ -166,7 +166,7 @@ function journalData(d) {
     return `<dl>${Object.entries(d).map(([k, v]) => `<div><dt>${esc(k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2'))}</dt><dd>${esc(v === null ? 'not reached' : typeof v === 'boolean' ? (v ? 'yes' : 'no') : v)}</dd></div>`).join('')}</dl>`;
 }
 const satchel = $('satchelDialog');
-$('satchelButton').onclick = () => satchel.showModal();
+$('satchelButton').onclick = () => { paintPhysicalInventory(); satchel.showModal(); };
 $('closeSatchel').onclick = () => satchel.close();
 const menu = $('menuDialog');
 $('menuButton').onclick = () => menu.showModal();
@@ -392,3 +392,20 @@ function exportJournalCsv({area, progress}) {
 }
 $('exportMd').onclick = () => exportJournalMarkdown(journalSelection);
 $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
+
+
+function paintPhysicalInventory() {
+    const box = $('physicalInventory');
+    const h = arrivalHouseActive ? arrival?.house : !arrivalActive ? houseState : null;
+    const a = arrivalActive || arrivalHouseActive ? arrival : null;
+    box.hidden = !h && !a;
+    if (box.hidden) return;
+    const items = [['loupe','Brass loupe','Examine markings on instruments']];
+    if (a?.serviceTool) items.push(['tool','Service key','Warden’s maintenance tool']);
+    if (h?.collarPacked && !h.clockCollarInstalled) items.push(['collar','Collar '+h.fit.collar,'Tested replacement for the clock']);
+    if (h?.fit && !h.fitSlip && !h.certified) items.push(['paper','Fitting receipt','Clearance test record']);
+    if (h?.timing && !h.timeSlip && !h.certified) items.push(['paper','Timing strip','Reference interval record']);
+    if (h?.certified) items.push(['seal','Service certificate','Verified instrument records']);
+    box.innerHTML = `<h3>Carried objects</h3><div class="inventory-tray">${items.map(([icon,name,description])=>`<div class="inventory-slot"><i class="inventory-icon ${icon}" aria-hidden="true"></i><strong>${esc(name)}</strong><small>${esc(description)}</small></div>`).join('')}</div>`;
+}
+

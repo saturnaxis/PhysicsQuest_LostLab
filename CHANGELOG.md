@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.26
+
+- Added a physical object tray in the Field Satchel with context-sensitive carried parts, receipts, certificate and loupe.
+- Improved the caliper zero and shaft-placement sequence; kept accessible direct measurement.
+
 ## 0.1.25
 
 - Open the clock cabinet and directly fit the tested collar; a released compartment holds a maintenance record.
