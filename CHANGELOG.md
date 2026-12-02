@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.50
+
+- Integrate generated photographic clockwork into the reference clock and pulse divider. Remove duplicate hero photos and machine backgrounds; animate the cabinet door, gears, pendulum and dial in place. Reuse the collar and shaft art with a through-shaft occlusion transition during clock installation. Preserve the live calibrated timing register, controls, physics, and progression.
+
 ## 0.1.49
 
 - Switch the photographic collar to a matching C-shaped occlusion layer when the shaft reaches the front rim. Keep the bore visible before contact and for blocked fittings; preserve rocking for loose collars. Align the shaft and collar axes and show the installed clock collar with its shaft passing through. No physics or progression changes.

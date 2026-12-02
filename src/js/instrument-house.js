@@ -251,8 +251,6 @@ function houseHints() {
     ].slice(0, houseStage >= 3 ? 2 : 1);
 }
 const houseApparatusArt = {
-    "Reference clock service hatch": "assets/apparatus/clock.webp",
-    "Pulse divider controller": "assets/apparatus/divider.webp",
     "Instrument certification press": "assets/apparatus/press.webp",
     "Pendulum investigation": "assets/apparatus/archive.webp",
     "Generator coupling": "assets/apparatus/generator.webp",
@@ -431,7 +429,7 @@ function openReferenceClock() {
     const fitted = houseState.fit && houseState.clockCollarInstalled !== false;
     const carrying = houseState.fit && houseState.collarPacked;
     openHouseDetail('Reference clock service hatch', `
-      <div class="clock-hatch" data-installed="${Boolean(fitted)}" id="clockShaft"><div class="clock-mechanism" ${fitted || houseState.clockCabinetOpen ? '' : 'hidden'}>${clockEscapement()}<span id="clockShaftTarget" aria-hidden="true"></span></div><button type="button" id="clockCabinet" class="clock-cabinet" ${fitted || houseState.clockCabinetOpen ? 'hidden' : ''} aria-label="Turn brass latch and open lower cabinet"><span class="clock-latch-art" aria-hidden="true"></span><span class="sr">Open lower cabinet</span></button></div>
+      <div class="clock-hatch" data-installed="${Boolean(fitted)}" id="clockShaft"><div class="clock-mechanism" ${fitted || houseState.clockCabinetOpen ? '' : 'hidden'}>${clockEscapement()}<span id="clockShaftTarget" aria-hidden="true"></span></div><button type="button" id="clockCabinet" class="clock-cabinet" ${fitted || houseState.clockCabinetOpen ? 'hidden' : ''} aria-label="Turn brass latch and open lower cabinet"><span class="sr">Open lower cabinet</span></button><img class="clock-door-art" src="assets/apparatus/clock-door.webp" alt="" aria-hidden="true" ${fitted || houseState.clockCabinetOpen ? 'hidden' : ''}></div>
       <p class="machine-legend clock-diagnosis" aria-hidden="true">${fitted ? 'REFERENCE PULSE STABLE' : 'REFERENCE BEAT INTERRUPTED'}</p>
       <p id="clockServiceStatus" class="machine-legend" role="status">${fitted ? 'Collar installed. The reference clock is running.' : carrying ? 'Collar ' + houseState.fit.collar + ' is in your satchel.' : houseState.clockCabinetOpen ? 'Bare shaft. The escapement misses beats.' : 'An irregular beat comes from behind the lower cabinet.'}</p>
       ${fittingShortcut('clock-hall', 'fitting-workshop') ? `<button type="button" id="returnToFitting" ${fitted ? '' : 'hidden'}>Return to Fitting Workshop</button>` : ''}
@@ -446,6 +444,9 @@ function openReferenceClock() {
         houseState.clockCabinetOpen = true; saveHouse();
         $('clockCabinet').hidden = true; houseDetail.querySelector('.clock-mechanism').hidden = false;
         $('clockShaft').classList.add('cabinet-revealed');
+        const door = $('clockShaft').querySelector('.clock-door-art');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) door.hidden = true;
+        else { door.addEventListener('animationend', () => {door.hidden = true;}, {once:true}); }
         if ($('installClockCollar')) $('installClockCollar').disabled = false;
         $('clockServiceStatus').textContent = carrying ? 'The tested collar fits over the exposed shaft.' : 'The bare shaft cannot drive the escapement. The witness line marks the missing collar.';
         stationAmbient.cue('latch');

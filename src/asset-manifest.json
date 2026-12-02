@@ -38,9 +38,7 @@
     "assets/polish/desk.webp": "image/webp",
     "assets/polish/portal.webp": "image/webp",
     "assets/polish/switchboard.webp": "image/webp",
-    "assets/polish/clock.webp": "image/webp",
     "assets/polish/bench.webp": "image/webp",
-    "assets/polish/timer.webp": "image/webp",
     "assets/polish/press.webp": "image/webp",
     "assets/polish/archive.webp": "image/webp",
     "assets/polish/stair-lower.webp": "image/webp",
@@ -59,8 +57,6 @@
     "assets/paper/paper-scrap.webp": "image/webp",
     "assets/paper/open-book.webp": "image/webp",
     "assets/paper/sticky-note.webp": "image/webp",
-    "assets/apparatus/clock.webp": "image/webp",
-    "assets/apparatus/divider.webp": "image/webp",
     "assets/apparatus/press.webp": "image/webp",
     "assets/apparatus/archive.webp": "image/webp",
     "assets/apparatus/generator.webp": "image/webp",
@@ -75,6 +71,14 @@
     "assets/apparatus/brass-collar.webp": "image/webp",
     "assets/apparatus/workbench-wood.webp": "image/webp",
     "assets/apparatus/bench-bearing.webp": "image/webp",
-    "assets/apparatus/brass-collar-seated.webp": "image/webp"
+    "assets/apparatus/brass-collar-seated.webp": "image/webp",
+    "assets/apparatus/clock-gear-large.webp": "image/webp",
+    "assets/apparatus/clock-gear-small.webp": "image/webp",
+    "assets/apparatus/clock-knob.webp": "image/webp",
+    "assets/apparatus/clock-anchor.webp": "image/webp",
+    "assets/apparatus/clock-door.webp": "image/webp",
+    "assets/apparatus/clock-panel.webp": "image/webp",
+    "assets/apparatus/clock-pendulum-rod.webp": "image/webp",
+    "assets/apparatus/clock-pendulum-bob.webp": "image/webp"
   }
 }

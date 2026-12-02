@@ -18,26 +18,24 @@ function gearArtwork(teeth, pitch, className, phase = 0) {
 function driveGear() {
     return `<svg class="drive-gear" viewBox="-24 -24 48 48">${gearArtwork(24, 20, 'gear-rotor')}</svg>`;
 }
+// Photographic gears rotate in their own local coordinates. The live pulse
+// register, not the illustrative tooth count, defines the divider ratio.
+function photographicGear(size, small, className, phase = 0) {
+    const asset = small ? 'assets/apparatus/clock-gear-small.webp' : 'assets/apparatus/clock-gear-large.webp';
+    return `<g transform="rotate(${phase})"><g class="${className}"><image href="${asset}" x="${-size/2}" y="${-size/2}" width="${size}" height="${size}"/></g></g>`;
+}
 function timerGearTrain() {
-    return `<svg viewBox="0 0 126 57">
-      <rect x="4" y="5" width="118" height="48" rx="5" fill="#383e34" stroke="#a98f62" stroke-width="1.8"/>
-      <path d="M13 13H113M13 46H113" stroke="#8c7954" stroke-width="2"/>
-      <path class="divider-pulse" d="M9 9H92v14" fill="none" stroke="#ffe09a" stroke-width="2"/>
-      <g transform="translate(27 32)">${gearArtwork(24, 20, 'gear-rotor gear-large')}</g>
-      <g transform="translate(59.6 25)">${gearArtwork(16, 20 * 16 / 24, 'gear-rotor gear-small', 6)}</g>
-      <g transform="translate(92.2 32)">${gearArtwork(24, 20, 'gear-rotor gear-large', 6)}</g>
+    return `<svg viewBox="0 0 360 150" aria-hidden="true" class="photo-clockwork">
+      <image href="assets/apparatus/clock-panel.webp" width="360" height="150" preserveAspectRatio="none"/>
+      <rect x="9" y="9" width="342" height="132" rx="4" fill="#1c1b17" fill-opacity=".66" stroke="#9b8158" stroke-width="2"/>
+      <image href="assets/apparatus/steel-shaft.webp" x="46" y="67" width="250" height="16" preserveAspectRatio="none"/>
+      <g transform="translate(78 75)">${photographicGear(120,false,'gear-rotor gear-large')}</g>
+      <g transform="translate(171 75)">${photographicGear(80,true,'gear-rotor gear-small',6)}</g>
+      <g transform="translate(264 75)">${photographicGear(120,false,'gear-rotor gear-large',6)}</g>
     </svg>`;
 }
 function knobArtwork() {
-    return `<svg viewBox="0 0 52 52" aria-hidden="true">
-      <circle cx="26" cy="26" r="24" fill="#644825" stroke="#d6b47b"/>
-      <g class="knob-rotor">
-        ${Array.from({ length: 24 }, (_, i) => `<path d="M26 4v5" stroke="#edcd92" stroke-width="1.5" transform="rotate(${i * 15} 26 26)"/>`).join('')}
-        <circle cx="26" cy="26" r="17.5" fill="#b79053" stroke="#382919" stroke-width="2"/>
-        <circle cx="26" cy="26" r="14" fill="#936b36" stroke="#dbb980"/>
-        <path d="M26 11v9" stroke="#fff3ce" stroke-width="3" stroke-linecap="round"/>
-      </g>
-    </svg>`;
+    return `<svg viewBox="0 0 52 52" aria-hidden="true"><g class="knob-rotor"><image href="assets/apparatus/clock-knob.webp" x="1" y="1" width="50" height="50"/></g></svg>`;
 }
 const couplingArtwork = `<svg class="coupling-head" viewBox="0 0 32 32">
   <path d="M8 2h16l8 14-8 14H8L0 16Z" fill="#a4b2b6" stroke="#343e42" stroke-width="2"/>
@@ -50,17 +48,20 @@ const couplingArtwork = `<svg class="coupling-head" viewBox="0 0 32 32">
 </svg>`;
 
 function clockEscapement() {
-    return `<svg viewBox="0 0 400 170" aria-hidden="true">
-      <rect x="17" y="12" width="366" height="145" rx="9" fill="#201b16" stroke="#a78658" stroke-width="5"/>
-      <path d="M38 32h324v105H38z" fill="#302923" stroke="#6d5439"/>
-      <path d="M65 72h267v19H65z" fill="#a2acaa" stroke="#3e4643"/>
-      <g transform="translate(112 82)">${gearArtwork(24, 28, 'clock-wheel')}</g>
-      <g class="clock-anchor"><path d="M87 48q24-28 53 0l-8 11-4-13q-15-10-30 2l-3 12z" fill="#c6a65f" stroke="#765630"/><circle cx="113" cy="33" r="4" fill="#e9ca87"/></g>
-      <g class="clock-retainer"><image href="assets/apparatus/brass-collar-seated.webp" x="236" y="65" width="29" height="33" preserveAspectRatio="none"/></g>
-      <path d="M163 91v24h119V91" fill="none" stroke="#937249" stroke-width="5"/>
-      <circle cx="42" cy="36" r="4" fill="#cab07b"/><circle cx="358" cy="36" r="4" fill="#cab07b"/>
-      <circle cx="42" cy="131" r="4" fill="#cab07b"/><circle cx="358" cy="131" r="4" fill="#cab07b"/>
-      <path d="M272 48h52v19h-52z" fill="#292822" stroke="#82724e"/><circle class="clock-jewel" cx="298" cy="57" r="5" fill="#665641"/>
+    return `<svg viewBox="0 0 360 440" aria-hidden="true" class="photo-clockwork clock-interior">
+      <image href="assets/apparatus/clock-panel.webp" width="360" height="440" preserveAspectRatio="none"/>
+      <rect x="12" y="12" width="336" height="416" rx="4" fill="#160f09" fill-opacity=".48" stroke="#a78450" stroke-width="3"/>
+      <g transform="translate(108 65)"><g class="clock-pendulum-rotor"><image href="assets/apparatus/clock-pendulum-rod.webp" x="-10" y="-4" width="20" height="279" preserveAspectRatio="none"/><image href="assets/apparatus/clock-pendulum-bob.webp" x="-40" y="266" width="80" height="93"/></g></g>
+      <image href="assets/apparatus/steel-shaft.webp" x="77" y="137" width="164" height="14" preserveAspectRatio="none"/>
+      <image href="assets/apparatus/steel-shaft.webp" x="211" y="138" width="91" height="17" transform="rotate(90 211 146.5)" preserveAspectRatio="none"/>
+      <g transform="translate(108 144)">${photographicGear(132,false,'clock-wheel')}</g>
+      <g transform="translate(211 144)">${photographicGear(88,true,'clock-wheel-small',6)}</g>
+      <g transform="translate(108 65)"><g class="clock-anchor"><image href="assets/apparatus/clock-anchor.webp" x="-43" y="-12" width="86" height="68"/></g></g>
+      <image href="assets/apparatus/steel-shaft.webp" x="155" y="226" width="165" height="23" preserveAspectRatio="none"/>
+      <image href="assets/apparatus/bench-bearing.webp" x="139" y="203" width="58" height="75" preserveAspectRatio="none"/>
+      <image href="assets/apparatus/bench-bearing.webp" x="197" y="203" width="58" height="75" preserveAspectRatio="none"/>
+      <g class="clock-retainer"><image class="clock-collar-approach" href="assets/apparatus/brass-collar.webp" x="264" y="217" width="35" height="41" preserveAspectRatio="none"/><image class="clock-collar-through" href="assets/apparatus/brass-collar-seated.webp" x="264" y="217" width="35" height="41" preserveAspectRatio="none"/></g>
+      <rect x="265" y="300" width="55" height="29" rx="3" fill="#211b13" stroke="#a38658"/><circle class="clock-jewel" cx="292" cy="314" r="7" fill="#665641"/>
     </svg>`;
 }
 

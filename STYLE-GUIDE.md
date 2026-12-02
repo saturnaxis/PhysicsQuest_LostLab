@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.49
+Last reviewed release: v0.1.50
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -117,3 +117,5 @@ Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEV
 - Use one working apparatus view instead of a decorative photograph followed by a separate schematic. Separate stationary surfaces from movable transparent photographic components; keep values, scales, accessible controls, and physics in code. Retain schematic diagrams only when they communicate distinct scientific information.
 
 - When a shaft enters a collar, retain the original free-part image until the shaft emerges at the visible rim; then switch to a matching masked foreground layer so the shaft occludes the bore and rear lip. Keep blocked parts outside the shaft, and render completed states directly without replaying the trial.
+
+- For rotating photographic components, use isolated transparent artwork and local pivots; avoid baked-in copies of moving parts in the housing. Illustrative gear teeth are not a source of quantitative measurements. Keep pulse counts and all readings live and calibrated.
