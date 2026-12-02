@@ -55,6 +55,9 @@
     "assets/instrument-house/cabinet-detail.webp": "image/webp",
     "assets/instrument-house/dispatch-detail.webp": "image/webp",
     "assets/instrument-house/trace-detail.webp": "image/webp",
-    "assets/instrument-house/grille-detail.webp": "image/webp"
+    "assets/instrument-house/grille-detail.webp": "image/webp",
+    "assets/paper/paper-scrap.webp": "image/webp",
+    "assets/paper/open-book.webp": "image/webp",
+    "assets/paper/sticky-note.webp": "image/webp"
   }
 }

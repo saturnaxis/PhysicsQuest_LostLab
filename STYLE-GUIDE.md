@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.37
+Last reviewed release: v0.1.39
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -27,6 +27,8 @@ Use the coastal station as the reference for new areas. Keep its first-person ex
 - Ground the title screen in the setting. The Arrival Hall illustration frames the starting choices with warm light and a compact brass title plate.
 
 ## Clues, books, and journals
+
+- Use the shared generated book, sticky-note and torn-paper assets; overlay real text and formulas. Never draw lined placeholder rectangles over discovery hotspots. Preserve keyboard focus and the optional highlight mode.
 
 - Anchor click targets to painted furnishings or apparatus. Use the book spine, instrument face, or door hardware as the interactive object. Keep the scene free of floating rectangles that resemble generic placeholders.
 - Present paper clues as legible handwritten notes a worker could have left on site. Use a natural voice, a modest paper edge, and a readable ink color. Use engraved brass for fixed ratings and specifications, and use stone for inscriptions.

@@ -81,7 +81,7 @@ function bindLabRoom() {
     for (const evidence of roomEvidence(2)) {
         document.querySelector(`[data-evidence="${evidence.id}"]`).onclick = () => {
             record(evidence.id, evidence.label, evidence.text);
-            evidenceReader(2, evidence.label, esc(evidence.text));
+            evidenceReader(2, evidence.label, clueDocument(evidence.kind,evidence.label,evidence.text));
             $('labEvidence').showModal();
         };
     }

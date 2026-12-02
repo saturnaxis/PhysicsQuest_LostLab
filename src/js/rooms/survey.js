@@ -77,7 +77,7 @@ function bindSurveyRoom() {
         button.onclick = () => {
             record(evidence.id, evidence.label, evidence.text);
             if (evidence.kind === 'book')
-                $('clueText').innerHTML = surveyFormulas;
+                $('clueText').innerHTML = documentBook(evidence.label,evidence.text) + surveyFormulas;
             else
                 $('clueText').innerHTML = `<div class="researcher-note"><p>${esc(evidence.text)}</p><p>— M. Vale</p></div>`;
             $('clue').className = `survey-evidence evidence-${evidence.kind}`;

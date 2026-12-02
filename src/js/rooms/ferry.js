@@ -87,7 +87,7 @@ function bindFerryRoom() {
     if (dockStep === 1) {
         $('inspect').onclick = () => read(4, observation(4)[0], clue(4), observation(4)[1]);
         for (const evidence of roomEvidence(4)) {
-            document.querySelector(`[data-evidence="${evidence.id}"]`).onclick = () => read(evidence.id, evidence.label, esc(evidence.text), evidence.text);
+            document.querySelector(`[data-evidence="${evidence.id}"]`).onclick = () => read(evidence.id, evidence.label, clueDocument(evidence.kind,evidence.label,evidence.text), evidence.text);
         }
     }
     if (state.lastFerry && dockStep > 0)

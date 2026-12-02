@@ -1322,6 +1322,17 @@ body {
 .house-scene[data-room="stock-room"] [data-house-target="archive-passage"]::after {content:'‹';position:absolute;inset:0;display:grid;place-items:center;color:#f3dbad;font:700 clamp(22px,4vw,42px) Georgia,serif;text-shadow:0 2px 5px #0c0a07;pointer-events:none;}
 .house-scene .discovery-target[data-turn="right"]::after {content:'›' !important;}
 .house-scene .discovery-target[data-turn="back"]::after {content:'↶' !important;}
-/* The new clue plates and scraps are tangible objects; their full readings are accessible on inspection. */
-.house-scene:is([data-room="service-gallery"],[data-room="archive-passage"],[data-room="stock-room"],[data-room="timing-rear"]) .house-evidence-target::before {content:'';position:absolute;inset:26% 12%;background:repeating-linear-gradient(0deg,transparent 0 3px,#51432d80 3px 4px,transparent 4px 6px),linear-gradient(125deg,#bda578,#e0cea4 45%,#a18a5c);border:1px solid #77623d;box-shadow:0 2px 3px #140e0880;transform:rotate(-2deg);opacity:.9;pointer-events:none;}
-.house-scene:is([data-room="service-gallery"],[data-room="archive-passage"],[data-room="stock-room"],[data-room="timing-rear"]) .house-evidence-target:is([data-house-target$="pipe"],[data-house-target$="conduit"],[data-house-target$="shelf"])::before {content:none;}
+
+/* Generated document surfaces; the readable text is always live HTML. */
+:root{--doc-book:url('assets/paper/open-book.webp');--doc-scrap:url('assets/paper/paper-scrap.webp');--doc-sticky:url('assets/paper/sticky-note.webp')}
+.open-book{border:0;box-shadow:none;background:var(--doc-book) center/100% 100% no-repeat;gap:8%;padding:12% 10% 13%;min-height:260px;filter:drop-shadow(0 5px 6px #0006)}
+.open-book::after{display:none}.open-book section,.open-book section:first-child,.open-book section:last-child{background:none;box-shadow:none;border-radius:0;padding:0;color:#322516;overflow-wrap:anywhere;min-width:0;font-size:clamp(.84rem,1.8vw,1rem)}
+.open-book[data-binding=red]{filter:drop-shadow(0 4px 2px #742f28)}.open-book[data-binding=blue]{filter:drop-shadow(0 4px 2px #25446c)}
+.doc-scrap,.arrival-paper,.left-note,.survey-evidence.evidence-paper,.drawer-note,#clockRecord,#dispatchText,#rearRecordText,.dispatch-paper{background:var(--doc-scrap) center/100% 100% no-repeat;color:#38291d;border:0;box-shadow:none;padding:clamp(1.6rem,5vw,3rem) clamp(1.8rem,6vw,3.5rem);font-family:Georgia,serif;line-height:1.6;transform:none;overflow-wrap:anywhere}
+.arrival-paper:has(>.left-note){background:var(--doc-scrap) center/100% 100% no-repeat;padding:9% 12%}.arrival-paper>.left-note{background:none;padding:0;margin:0}.survey-evidence.evidence-paper::before{content:none}
+.doc-sticky,.arrival-postit,.survey-evidence.evidence-postit{background:var(--doc-sticky) center/100% 100% no-repeat;color:#302c1c;border:0;box-shadow:none;padding:12% 13%;font:italic 1rem/1.55 Georgia,serif;max-width:32rem;margin-inline:auto;overflow-wrap:anywhere}
+.doc-sticky details,.doc-sticky summary,.survey-evidence.evidence-postit details,.survey-evidence.evidence-postit summary{color:inherit}
+.arrival-book{background:transparent;border:0;padding:0}.chart-note-prop{background:var(--doc-sticky) center/contain no-repeat;box-shadow:none}.chart-note-prop::before,.route-clue::after{content:none}
+.house-scene .house-evidence-target::before,.house-scene .house-evidence-target::after{content:none!important;display:none!important}
+.drawer-interior .drawer-note{padding:.5rem;min-height:64px}.doc-scrap[hidden],.doc-sticky[hidden],#clockRecord[hidden],#dispatchText[hidden],#rearRecordText[hidden]{display:none!important}
+@media(max-width:550px){.open-book{padding:12% 9%;gap:7%;min-height:230px}.open-book section{font-size:.84rem;line-height:1.45}.doc-scrap,.arrival-paper,.survey-evidence.evidence-paper{padding:9% 12%}}

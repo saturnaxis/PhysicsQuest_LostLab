@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.39
+
+- Reconcile the 0.1.37 exploration expansion and 0.1.38 document art; use shared generated clue surfaces and hide placeholder rectangles.
+
+## 0.1.38
+
+- Added generated book, sticky-note and paper-scrap art in a branch based on 0.1.36.
+
 ## 0.1.37
 
 - Add four illustrated Instrument House views and reciprocal service routes, including a loop through the archive and stock room.

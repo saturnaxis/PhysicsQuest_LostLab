@@ -24,6 +24,14 @@ function bookSpread(pages, binding = 'manual') {
     return `<div class="open-book" data-binding="${binding}">${pages.map(([title, body, number]) =>
         `<section><h3>${esc(title)}</h3><p>${esc(body)}</p>${number ? `<small>${number}</small>` : ''}</section>`).join('')}</div>`;
 }
+function documentBook(title, text) {
+    const sentences = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
+    const cut = Math.max(1, Math.ceil(sentences.length / 2));
+    return bookSpread([[title, sentences.slice(0,cut).join('').trim()], ['Continued', sentences.slice(cut).join('').trim() || '—']]);
+}
+function clueDocument(kind,title,text) {
+    return kind === 'book' ? documentBook(title,text) : `<div class="${kind === 'postit'?'doc-sticky':'doc-scrap'}">${esc(text)}</div>`;
+}
 function saveHallEvidence(id, title, data) {
     if (!arrival) return;
     arrival.discoveries ??= {};
@@ -234,6 +242,7 @@ function openArrivalDocument(key) {
 }
 function showArrivalNote(title, text, style = 'paper') {
     $('arrivalNoteTitle').textContent = title;
+    if (style === 'book') { $('arrivalNoteBody').innerHTML = documentBook(title,text); $('arrivalNote').showModal(); return; }
     const paragraph = document.createElement('p');
     paragraph.className = 'arrival-' + style + (style === 'paper' ? ' left-note' : '');
     paragraph.textContent = text;

@@ -266,12 +266,14 @@ function houseEvidence(id) {
         houseLog('Observation', title, data);
     }
     stationAmbient.cue('paper');
-    const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification','ih-gallery-ledger','ih-passage-note','ih-stock-note','ih-rear-log'].includes(id) ? 'paper' :
-        ['ih-timer-manual', 'ih-archive'].includes(id) ? 'book' : 'brass';
+    const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification','ih-passage-note','ih-rear-log','ih-tower-crew'].includes(id) ? 'paper' :
+        ['ih-timer-manual', 'ih-archive','ih-gallery-ledger','ih-stock-note'].includes(id) ? 'book' : ['ih-exterior-notice'].includes(id) ? 'postit' : 'brass';
     const manual = id === 'ih-timer-manual' ? bookSpread([
         ['Count the incoming pulses', 'The clock sends an even train of pulses. Divide the count in the clock log by the logged time to find the input rate f in pulses per second. The divider sends one output for every N input pulses. Its output interval is T = N ÷ f.'],
         ['Match the service plate', 'Multiply the target interval by the input rate to find the whole-number divider setting. Turn the dial to that count. Enter the interval you predict to 0.01 s, then run a comparison. An early pulse needs a larger count. A late pulse needs a smaller count. — E. Okafor']
     ]) : '';
+    if (surface === 'book') { openHouseDetail(title, manual || documentBook(title,data), false); return; }
+    if (surface === 'postit') { openHouseDetail(title,clueDocument('postit',title,data),false); return; }
     openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p class="${surface === 'paper' ? 'left-note' : ''}">${esc(data)}</p>${manual}${id === 'ih-caliper' ? caliperArtwork(fmt(HousePhysics.scenario(houseState.seed).shaft / 100)) + loupeFrame('caliper') : ''}</div>`, false);
     setLoupe(loupeEnabled);
 }

@@ -144,8 +144,9 @@ function bindLaunchRoom() {
                 const [title, html] = key === 'parameters' ? ['Launcher specification plate', clue(3)] : launchClues[key];
                 stationAmbient.cue('paper');
                 $('launchTitle').textContent = title;
-                $('launchClue').innerHTML = html;
-                $('launchClue').classList.toggle('evidence-paper', key === 'sticky');
+                $('launchClue').innerHTML = key === 'book' ? `<div class="open-book"><section><h3>${esc(title)}</h3>${html.split('<math')[0]}</section><section>${html.slice(html.indexOf('<math'))}</section></div>` : html;
+                $('launchClue').classList.toggle('evidence-postit', key === 'sticky');
+                $('launchClue').classList.toggle('evidence-paper', false);
                 $('launchClue').classList.toggle('evidence-plate', key === 'parameters');
                 record(key === 'parameters' ? 3 : 'draft-' + key, title, $('launchClue').textContent.trim());
                 $('launchEvidence').showModal();
