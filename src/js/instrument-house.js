@@ -66,7 +66,7 @@ function validHouse(progress) {
         typeof progress.notes !== 'string' || !['', 'A', 'B', 'C'].includes(progress.collar) ||
         typeof progress.divider !== 'string' || !/^\d{0,2}$/.test(progress.divider) ||
         !Number.isInteger(progress.prediction) || progress.prediction < 0 || progress.prediction > 999 ||
-        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled'].every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
+        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled','clockCabinetOpen','clockRecordRead'] .every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
         (progress.collarPacked && !progress.fit) ||
         (progress.clockCollarInstalled === true && (!progress.fit || !progress.collarPacked)) ||
         (progress.timing && progress.clockCollarInstalled === false) || (progress.fitSlip && !progress.fit) || (progress.timeSlip && !progress.timing) ||
@@ -241,6 +241,7 @@ function openHouseDetail(title, contents, apparatus = true) {
     bindDigitReels();
 }
 function houseEvidence(id) {
+    if (id === "ih-caliper") { openWorkingCaliper(); return; }
     const [title, text] = houseClues[id];
     const data = text(HousePhysics.scenario(houseState.seed));
     if (!houseState.clues[id]) {
@@ -400,21 +401,38 @@ function openReferenceClock() {
     const fitted = houseState.fit && houseState.clockCollarInstalled !== false;
     const carrying = houseState.fit && houseState.collarPacked;
     openHouseDetail('Reference clock service hatch', `
-      <div class="clock-hatch" data-installed="${Boolean(fitted)}" aria-hidden="true">${clockEscapement()}</div>
+      <div class="clock-hatch" data-installed="${Boolean(fitted)}" id="clockShaft"><div class="clock-mechanism" ${fitted || houseState.clockCabinetOpen ? '' : 'hidden'}>${clockEscapement()}</div><button type="button" id="clockCabinet" class="clock-cabinet" ${fitted || houseState.clockCabinetOpen ? 'hidden' : ''}>Turn brass latch · open lower cabinet</button></div>
       <p class="machine-legend clock-diagnosis" aria-hidden="true">${fitted ? 'REFERENCE PULSE STABLE' : 'REFERENCE BEAT INTERRUPTED'}</p>
-      <p id="clockServiceStatus" class="machine-legend" role="status">${fitted ? 'Collar installed. The reference clock is running.' : carrying ? 'Collar ' + houseState.fit.collar + ' is in your satchel.' : 'Missing drive collar. The shaft is bare and the escapement misses beats. Bring a tested collar from the Fitting Workshop.'}</p>
+      <p id="clockServiceStatus" class="machine-legend" role="status">${fitted ? 'Collar installed. The reference clock is running.' : carrying ? 'Collar ' + houseState.fit.collar + ' is in your satchel.' : houseState.clockCabinetOpen ? 'Bare shaft. The escapement misses beats.' : 'An irregular beat comes from behind the lower cabinet.'}</p>
       ${fittingShortcut('clock-hall', 'fitting-workshop') ? `<button type="button" id="returnToFitting" ${fitted ? '' : 'hidden'}>Return to Fitting Workshop</button>` : ''}
-      ${!fitted && carrying ? '<button type="button" class="mechanical-handle" id="installClockCollar">Fit collar to clock shaft</button>' : ''}`);
+      ${!fitted && carrying ? `<button type="button" class="mechanical-handle install-part" id="installClockCollar" ${houseState.clockCabinetOpen ? '' : 'disabled'}><span class="inventory-collar" aria-hidden="true"></span>Fit collar to clock shaft</button>` : ''}
+      <button type="button" id="clockSecret" class="clock-compartment" ${fitted ? '' : 'hidden'}>Inspect released service compartment</button><div id="clockRecord" hidden></div>`);
     const returnToFitting = $('returnToFitting');
     if (returnToFitting) returnToFitting.onclick = () => {
         houseDetail.close();
         houseGo('fitting-workshop');
     };
-    if ($('installClockCollar')) $('installClockCollar').onclick = event => {
+    $('clockCabinet').onclick = () => {
+        houseState.clockCabinetOpen = true; saveHouse();
+        $('clockCabinet').hidden = true; houseDetail.querySelector('.clock-mechanism').hidden = false;
+        if ($('installClockCollar')) $('installClockCollar').disabled = false;
+        $('clockServiceStatus').textContent = carrying ? 'The tested collar fits over the exposed shaft.' : 'The bare shaft cannot drive the escapement. The witness line marks the missing collar.';
+        stationAmbient.cue('latch');
+    };
+    $('clockSecret').onclick = () => {
+        const text = '18 October · Bench check: the reference drive missed pulses before the demonstration. The collar was listed for replacement. — E. Okafor';
+        $('clockRecord').hidden = false; $('clockRecord').textContent = text;
+        if (!houseState.clockRecordRead) { houseState.clockRecordRead = true; houseLog('Observation','Concealed clock service record',text); }
+        stationAmbient.cue('paper');
+    };
+    const install = $('installClockCollar');
+    const seat = () => {
+        if (!install || install.disabled || !houseState.clockCabinetOpen || houseState.clockCollarInstalled) return;
         houseState.clockCollarInstalled = true;
         $('clockServiceStatus').textContent = 'The collar seats. The clock ticks steadily. Return to the Fitting Workshop, turn right, then climb the Timing staircase.';
         houseLog('Milestone', 'Reference clock repaired', 'Installed collar ' + houseState.fit.collar + ' on the clock shaft.');
-        event.currentTarget.disabled = true;
+        install.disabled = true;
+        $('clockSecret').hidden = false;
         if (returnToFitting) returnToFitting.hidden = false;
         $('clockServiceStatus').tabIndex = -1;
         $('clockServiceStatus').focus();
@@ -423,6 +441,7 @@ function openReferenceClock() {
         stationAmbient.cue('clock-steady');
         updateHouseRoom();
     };
+    if (install) bindTactileDrag(install, {activate:seat, preview(_e,dx,dy){install.style.transform=`translate(${dx}px,${dy}px)`;},clear(){install.style.removeProperty('transform');},drop(e){const r=$('clockShaft').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)seat();}});
 }
 function houseTime() {
     const spec = HousePhysics.scenario(houseState.seed);
@@ -823,3 +842,34 @@ function houseJournalCsv(progress) {
     }
     return lines.map(row => row.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',')).join('\n') + '\n';
 }
+
+
+function openWorkingCaliper() {
+    const spec = HousePhysics.scenario(houseState.seed), measured = Boolean(houseState.clues['ih-caliper']);
+    let zeroed = measured, contact = measured;
+    openHouseDetail('Caliper reading', `<div class="caliper-workstation"><p class="machine-legend">VERNIER · 0.01 mm · Reference shaft</p>
+      <div class="working-caliper" id="workingCaliper"><svg viewBox="0 0 360 126" aria-hidden="true"><rect x="23" y="68" width="313" height="25" rx="2" fill="#aaa99a" stroke="#424d47"/><path d="M23 70V24H38V70" fill="#d4d5c7" stroke="#48534e"/><g id="caliperJaw"><path d="M38 70V24H53V70H80V95H38Z" fill="#b5bcb7" stroke="#49554d"/></g><rect id="caliperShaft" x="38" y="28" width="${spec.shaft/100*5}" height="38" rx="4" fill="#677c80" stroke="#d2d4c3"/>${Array.from({length:29},(_,i)=>`<path d="M${38+i*10} 70v${i%5===0?12:6}" stroke="#39463e"/>`).join('')}<path d="M38 104H330" stroke="#d1b27a" stroke-width="2"/></svg></div>
+      <div class="caliper-actions"><button type="button" id="caliperZero" class="mechanical-handle">Close empty jaws · zero check</button><button type="button" id="caliperMeasure" class="mechanical-handle">Seat jaws on shaft</button></div>
+      <label for="caliperSlide">Slide moving jaw (mm)</label><input id="caliperSlide" type="range" min="0" max="25" step="0.01" value="${measured?spec.shaft/100:25}" aria-label="Moving caliper jaw, millimetres">
+      <output id="caliperReadout" class="caliper-readout" aria-live="polite"></output><p id="caliperInstruction" role="status"></p>${loupeFrame('caliper')}</div>`, false);
+    const slider = $('caliperSlide');
+    function paint() {
+        const gap = Number(slider.value);
+        $('caliperJaw').setAttribute('transform',`translate(${gap*5} 0)`);
+        $('caliperShaft').style.visibility = contact ? 'visible' : 'hidden';
+        $('caliperReadout').textContent = `${gap.toFixed(2)} mm`;
+        $('caliperInstruction').textContent = contact ? houseClues['ih-caliper'][1](spec) : zeroed ? 'Zero check passed. Bring the moving jaw into contact with the shaft.' : 'Check the empty jaws before measuring the shaft.';
+        $('caliperMeasure').disabled = !zeroed;
+    }
+    function record() {
+        contact = true;
+        if (!houseState.clues['ih-caliper']) { houseState.clues['ih-caliper'] = true; houseLog('Observation','Caliper reading',houseClues['ih-caliper'][1](spec)); }
+        paint(); stationAmbient.cue('detent');
+    }
+    $('caliperZero').onclick = () => { zeroed = true; contact = false; slider.min = '0'; slider.value = '0'; paint(); };
+    $('caliperMeasure').onclick = () => { if (zeroed) { slider.min = String(spec.shaft/100); slider.value = String(spec.shaft/100); record(); } };
+    slider.oninput = () => { if (zeroed && Number(slider.value) === spec.shaft/100) { slider.value = String(spec.shaft/100); record(); } else { contact = false; paint(); } };
+    if (measured) slider.min = String(spec.shaft/100);
+    paint(); setLoupe(loupeEnabled);
+}
+

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.25
+
+- Open the clock cabinet and directly fit the tested collar; a released compartment holds a maintenance record.
+- Operate the caliper with a zero check and moving jaw; preserve the exact shaft and stock model.
+
 ## 0.1.24
 
 - Removed visible Pantheon nameplates and kept the eight statue discoveries. Placed the four route clues on staked signs.

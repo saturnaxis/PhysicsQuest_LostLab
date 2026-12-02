@@ -1227,3 +1227,10 @@ body {
 .timing-route-cue:disabled span { opacity:.55; }
 [data-room="stair-to-timing-workshop"] .timing-route-cue { align-items:end; padding-bottom:12%; }
 .timing-route-cue::after { content:none; }
+
+
+.caliper-workstation,.clock-compartment {background:linear-gradient(100deg,#4b3524,#2d251b);border:2px ridge #ad8956;padding:.75rem;color:#f3e6cd}
+.working-caliper svg{display:block;width:100%;background:#29271f;border:1px solid #8b7756}.caliper-actions{display:flex;flex-wrap:wrap;gap:.5rem}.caliper-readout{display:block;font:bold 1.5rem monospace;color:#cfe9af;background:#17251d;padding:.4rem;text-align:center}.caliper-workstation input[type=range]{width:100%}.clock-cabinet{width:100%;min-height:8rem;background:repeating-linear-gradient(90deg,#503621,#795033 23%,#634228 48%);border:5px ridge #a07a49;color:#fff1cb}.install-part{touch-action:none}.inventory-collar{display:inline-block;width:1.9rem;height:1.9rem;vertical-align:middle;border:7px ridge #c5a56e;border-radius:50%;background:#2c271c}.clock-compartment{margin-top:.5rem;width:100%}#clockRecord{background:#e6d6b1;color:#263d50;padding:1rem;font-style:italic;border:1px solid #a38b61}
+
+
+.clock-cabinet[hidden],.clock-compartment[hidden],.physical-inventory[hidden],.clock-mechanism[hidden],#drawerContents[hidden],.portal-part-note[hidden],.drawer-note[hidden]{display:none!important}

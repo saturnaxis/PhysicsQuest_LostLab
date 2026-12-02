@@ -38,11 +38,14 @@ with sync_playwright() as playwright:
         assert page.locator('#houseScene .house-evidence-target').count() >= 3
         for clue in page.locator('#houseScene .house-evidence-target').all():
             clue.click()
-            check_note(page.locator('#houseDetailBody'))
+            if not page.locator('#workingCaliper').count(): check_note(page.locator('#houseDetailBody'))
             close_detail()
 
     def evidence(name):
         target(name).click()
+        if name == 'ih-caliper':
+            page.locator('#caliperZero').click()
+            page.locator('#caliperMeasure').click()
         data = page.locator('#houseDetailBody').inner_text()
         close_detail()
         return data
@@ -82,7 +85,7 @@ with sync_playwright() as playwright:
     expect(target('stair-to-timing-workshop')).to_be_disabled()
     caliper = evidence('ih-caliper')
     expect(target('ih-caliper')).to_be_focused()
-    assert caliper == evidence('ih-caliper')
+    assert 'shaft read' in evidence('ih-caliper')
     target('ih-caliper').click()
     page.keyboard.press('l')
     for _ in range(4): page.locator('.loupe-active').press('ArrowLeft')
@@ -136,7 +139,10 @@ with sync_playwright() as playwright:
     page.locator('#roomBack').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
     target('clock-service').click()
+    if page.locator('#clockCabinet').is_visible(): page.locator('#clockCabinet').click()
     page.locator('#installClockCollar').click()
+    page.locator('#clockSecret').click()
+    expect(page.locator('#clockRecord')).to_contain_text('missed pulses')
     expect(page.locator('#clockServiceStatus')).to_contain_text('ticks steadily')
     page.locator('#returnToFitting').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'fitting-workshop')
