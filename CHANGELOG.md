@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.27
+
+- Warden’s desk has a working drawer and a collectible maintenance key that opens the reserve cabinet.
+- Portal ring now has three inspectable assemblies; power state follows the campaign generator.
+- Preserved service-key and drawer state in checkpoints.
+
 ## 0.1.26
 
 - Added a physical object tray in the Field Satchel with context-sensitive carried parts, receipts, certificate and loupe.

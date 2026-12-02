@@ -36,6 +36,10 @@ with sync_playwright() as playwright:
         ('[data-arrival-note="book"]', 'Museum of Motion'),
         ('[data-arrival-note="ring"]', 'ALIGNMENT'),
     ])
+    player.locator('#wardenDrawer').click()
+    player.locator('#drawerHandle').click()
+    player.locator('#takeServiceTool').click()
+    player.locator('#closeArrivalNote').click()
     player.locator('#bookcaseHotspot').click()
     check_view('books', [
         ('#redBook', 'Cartography Tower responsible'),
@@ -212,6 +216,10 @@ with sync_playwright() as playwright:
     low_motion = browser.new_page(offline=True, reduced_motion='reduce')
     low_motion.goto(url)
     low_motion.locator('#newCampaign').click()
+    low_motion.locator('#wardenDrawer').click()
+    low_motion.locator('#drawerHandle').click()
+    low_motion.locator('#takeServiceTool').click()
+    low_motion.locator('#closeArrivalNote').click()
     low_motion.locator('#switchboardView').click()
     low_motion.locator('#transferHotspot').click()
     low_motion.locator('#reserveBolt').press('Space')

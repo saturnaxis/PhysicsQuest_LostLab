@@ -100,6 +100,8 @@ function validArrival(data) {
         (data.room !== 'house' || data.house !== undefined) &&
         (data.house === undefined || normalizeHouse(data.house)) &&
         ['', 'portal', 'lamps', 'latch'].includes(data.circuit) &&
+        (data.serviceTool === undefined || typeof data.serviceTool === 'boolean') &&
+        (data.deskDrawerOpen === undefined || typeof data.deskDrawerOpen === 'boolean') &&
         (data.reserveCoverOpen === undefined || typeof data.reserveCoverOpen === 'boolean') &&
         (data.shortCleared === undefined || typeof data.shortCleared === 'boolean') &&
         (data.discoveries === undefined || (data.discoveries && typeof data.discoveries === 'object' &&
@@ -130,7 +132,7 @@ function readArrivalCheckpoint(checkpoint) {
     const saved = checkpoint.progress;
     if (checkpoint.format !== checkpointFormat || checkpoint.activeArea !== arrivalArea || !validArrival(saved))
         throw Error('This checkpoint contains invalid Arrival Hall data.');
-    return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, view: saved.view, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared, reserveCoverOpen: saved.reserveCoverOpen, discoveries: saved.discoveries,
+    return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, view: saved.view, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared, reserveCoverOpen: saved.reserveCoverOpen, serviceTool: saved.serviceTool, deskDrawerOpen: saved.deskDrawerOpen, discoveries: saved.discoveries,
         ...(saved.room === 'walk' ? {step: saved.step, walkRevision:saved.walkRevision} : {}),
         ...(saved.house ? {house: saved.house} : {})})};
 }
@@ -224,6 +226,7 @@ function startArrival() {
     renderArrival();
 }
 function openArrivalDocument(key) {
+    if (key === "ring") { openPortalAssembly(); return; }
     const {title, text, style} = arrivalDocuments[key];
     saveHallEvidence(key, title, text);
     stationAmbient.cue(style === 'stone' ? 'stone' : 'paper');
@@ -254,7 +257,7 @@ function renderArrival() {
     const back = `<button id="arrivalBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="Return to the portal desk"></button>`;
     const board = `<button type="button" class="discovery-target" data-cursor="operate" id="transferHotspot" aria-label="Inspect power transfer panel"></button><span class="arrival-console-jewel" aria-hidden="true"></span>`;
     const contents = {
-        desk: `${['scroll', 'book', 'ring'].map(hallClue).join('')}
+        desk: `${['scroll', 'book', 'ring'].map(hallClue).join('')}<button type="button" id="wardenDrawer" class="discovery-target" data-cursor="operate" aria-label="Inspect the warden’s desk drawer"></button>
             <button type="button" class="discovery-target" data-cursor="right" id="bookcaseHotspot" aria-label="Explore the bookcase alcove"></button>
             <button type="button" class="discovery-target" data-cursor="forward" id="switchboardView" aria-label="Approach the rear switchboard wall"></button>${door}`,
         books: `<button type="button" class="discovery-target" data-cursor="inspect" id="redBook" data-book="red" aria-label="Read the red book"></button>
@@ -267,6 +270,7 @@ function renderArrival() {
             ${outside ? `<button id="startPantheon" type="button" class="discovery-target pantheon-forward" data-cursor="forward" aria-label="Take the woodland path"></button>${back}` :
                 `<span class="gallery-glow" aria-hidden="true"></span>${arrival.view === 'desk' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}${contents[arrival.view]}`}
         </div></div><p id="arrivalDoorStatus" class="scene-status" role="status"></p>`;
+    if ($('wardenDrawer')) $('wardenDrawer').onclick = openWardenDrawer;
     if ($('arrivalBack')) $('arrivalBack').onclick = () => outside ? moveArrival('hall') : turnHall('desk');
     if ($('startPantheon')) $('startPantheon').onclick = () => movePantheon(1);
     if ($('bookcaseHotspot')) $('bookcaseHotspot').onclick = () => turnHall('books');
@@ -299,6 +303,7 @@ function updateReserveBoard() {
     $('reserveMechanism').inert = !arrival.reserveCoverOpen;
     $('reserveBolt').setAttribute('aria-expanded', String(arrival.reserveCoverOpen));
     $('reserveBolt').disabled = arrival.reserveCoverOpen;
+    $('reserveBolt').textContent = arrival.reserveCoverOpen ? 'Service cover open' : arrival.serviceTool ? 'Insert service key and slide bolt' : 'Inspect locked A-01 bolt';
     $('isolateShort').disabled = arrival.shortCleared || !arrival.reserveCoverOpen;
     $('routeLatch').disabled = arrival.unlocked;
 }
@@ -311,6 +316,7 @@ function openReservePanel() {
 $('closeReserve').onclick = () => $('reserveDialog').close();
 function openReserveCover() {
     if (!arrival || arrival.reserveCoverOpen) return;
+    if (!arrival.serviceTool) { houseFeedback('arrivalResult',{ok:false,text:'The access bolt is locked. Its keyway is stamped A-01; the warden’s desk may hold the service key.'}); return; }
     arrival.reserveCoverOpen = true;
     saveArrival();
     updateReserveBoard();
@@ -379,3 +385,24 @@ $('startCampaign').onclick = () => {
     $('newCampaignDialog').close();
     startArrival();
 };
+
+
+function openWardenDrawer() {
+    $('arrivalNoteTitle').textContent = 'Warden’s desk';
+    $('arrivalNoteBody').innerHTML = `<div class="warden-drawer" data-open="${Boolean(arrival.deskDrawerOpen)}"><button type="button" class="mechanical-handle" id="drawerHandle">${arrival.deskDrawerOpen?'Close drawer':'Pull drawer handle'}</button><div id="drawerContents" ${arrival.deskDrawerOpen?'':'hidden'}><p class="drawer-note">Service key · A-01 reserve cabinet. Keep with the warden’s desk.</p><button type="button" id="takeServiceTool" ${arrival.serviceTool?'disabled':''}><i class="inventory-icon tool" aria-hidden="true"></i>${arrival.serviceTool?'Key in Field Satchel':'Take brass service key'}</button></div></div>`;
+    $('arrivalNote').showModal();
+    const handle=$('drawerHandle');
+    function toggle(){arrival.deskDrawerOpen=!arrival.deskDrawerOpen;saveArrival();$('drawerContents').hidden=!arrival.deskDrawerOpen;handle.textContent=arrival.deskDrawerOpen?'Close drawer':'Pull drawer handle';handle.closest('.warden-drawer').dataset.open=String(arrival.deskDrawerOpen);stationAmbient.cue('latch');}
+    bindTactileDrag(handle,{activate:toggle,preview(_e,dx,dy){handle.style.transform=`translateY(${Math.max(0,dy)}px)`;},clear(){handle.style.removeProperty('transform');},drop(_e,dx,dy){if(Math.abs(dy)>20||Math.abs(dx)>20)toggle();}});
+    $('takeServiceTool').onclick=()=>{if(!arrival.deskDrawerOpen||arrival.serviceTool)return;arrival.serviceTool=true;saveHallEvidence('service-key','Warden’s service key','Stamped A-01 · reserve switchboard access.');$('takeServiceTool').disabled=true;$('takeServiceTool').textContent='Key in Field Satchel';saveArrival();stationAmbient.cue('detent');};
+}
+function openPortalAssembly(){
+    const powered=Boolean(arrival.house?.generator);
+    const data=`POWER ${powered?'available':'dark'} · ALIGNMENT dark · TIMING dark. Three independent systems meet at the ring.`;
+    saveHallEvidence('ring','Dormant portal',data);
+    $('arrivalNoteTitle').textContent='Portal ring';
+    $('arrivalNoteBody').innerHTML=`<div class="portal-inspection"><svg viewBox="0 0 340 210" aria-hidden="true"><circle cx="170" cy="105" r="94" fill="#211f1b" stroke="#b39a61" stroke-width="9"/><circle cx="170" cy="105" r="76" fill="#192720" stroke="#665b42" stroke-width="8"/><circle cx="170" cy="105" r="62" fill="#111b18" stroke="#ac9364" stroke-width="2"/>${[[-90,'POWER',powered],[30,'ALIGNMENT',false],[150,'TIMING',false]].map(([a,name,on])=>`<g transform="translate(170 105) rotate(${a}) translate(87 0) rotate(${-a})"><circle r="12" fill="${on?'#a9e69a':'#3d4036'}" stroke="#d1b579" stroke-width="3"/></g>`).join('')}</svg><div class="portal-assemblies">${[['POWER',powered?'Supply available from Instrument House.':'Supply conduit enters the north wall. The reserve cell cannot feed the ring.'],['ALIGNMENT','The bearing assembly is disengaged; its survey line runs to Cartography Tower.'],['TIMING','The timing receiver has no verified demonstration record.']].map(([name,text],i)=>`<button type="button" data-portal-part="${i}">${name}</button><p class="portal-part-note" id="portalPart${i}" hidden>${text}</p>`).join('')}</div></div>`;
+    $('arrivalNote').showModal();
+    for(const b of $('arrivalNoteBody').querySelectorAll('[data-portal-part]')) b.onclick=()=>{const p=$('portalPart'+b.dataset.portalPart);p.hidden=!p.hidden; b.setAttribute('aria-expanded',String(!p.hidden));stationAmbient.cue('detent');};
+}
+

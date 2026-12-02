@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.26**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
+Current version: **0.1.27**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
 
 **A scientific mystery for University Physics I**
 
@@ -8,7 +8,7 @@ A storm has cut off a coastal research station. The equipment is still there, bu
 
 *The Lost Laboratory* is a first-person, point-and-click adventure for students learning classical mechanics. Explore the station, inspect clues, make predictions, operate scientific equipment and observe the results. You do not need quick reflexes, and unsuccessful experiments carry no penalty.
 
-Choose **New Campaign** to enter the Arrival Hall. Read the room's objects, trace the two branches in the reserve-power popup, and leave through the rear door. **Resume Campaign** reopens the last campaign location, including each walk viewpoint and the Instrument House. Choose **Select Chapter** to play the Instrument House or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
+Choose **New Campaign** to enter the Arrival Hall. Investigate the hall, examine its furniture and instruments, and discover a way through the rear door. **Resume Campaign** reopens the last campaign location, including each walk viewpoint and the Instrument House. Choose **Select Chapter** to play the Instrument House or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
 
 ## Play
 
