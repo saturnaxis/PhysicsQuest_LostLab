@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.24
+Last reviewed release: v0.1.27
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -66,3 +66,10 @@ Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by a
 - Trace the main route and each return path on a phone and a laptop. Check keyboard focus, touch targets, and the readability of plates and instrument values.
 - Verify a failed trial, a successful trial, checkpoint restore, and the journal or data export. When there is an optional branch, check that it can be revisited after the main task.
 - Check offline launch and playback with network access disabled. Retest the packaged HTML in an embedded preview. Keep media compact so the single-file build stays practical to share.
+
+## Adventure-game interaction standards (Arrival Hall and Instrument House)
+
+- Each major apparatus should have a close-up with at least one tangible manipulation: a cabinet, component, instrument reading, or mechanical control. Provide keyboard and touch equivalents; never require pixel hunting.
+- Let repairs change visible machinery and reveal occasional records or compartments. New evidence may complicate the story rather than prove a final cause prematurely.
+- Use physical inventory only for objects with a clear purpose. Derive carried state from collected, installed or filed flags; reopening and saving must not duplicate objects.
+- Use discovered tools for identifiable physical mechanisms. Make dormant portal assemblies inspectable and preserve collected objects and drawer state in checkpoints.
