@@ -18,12 +18,12 @@ const extensionScenes = {
             ['Operate tram interlock', 'tram', 23, 70, 42, 53]]
     },
     'tram-ride': {
-        art: 'assets/instrument-house/tower.webp',
+        art: 'assets/polish/tram-crossing.webp',
         description: 'Cartography Tower comes into view over the valley.',
         targets: [['Disembark at Cartography Tower', 'tower-landing', 51, 58, 67, 75]]
     },
     'tower-landing': {
-        art: 'assets/instrument-house/tower.webp',
+        art: 'assets/polish/tower-arrival.webp',
         description: 'The tram is at the Cartography Tower landing.',
         targets: [['Read the landing notice', 'towernote', 51, 53, 36, 26],
             ['Read alignment crew note', 'ih-tower-crew', 30, 73, 18, 13], ['Read south platform chart', 'ih-tower-map', 69, 73, 18, 13]]
@@ -155,7 +155,7 @@ function openTram() {
         }
         houseDetail.close();
         houseGo('tram-ride');
-        stationAmbient.cue('generator-start');
+        stationAmbient.cue('tram-depart');
     };
 }
 function showTowerArrival() {

@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.35
+Last reviewed release: v0.1.36
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -97,3 +97,7 @@ Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by a
 ### Restoration continuity
 
 - Persist environmental changes when the player revisits a room. Landing views should show distinct destinations without adding traversal steps; temporary reframings are not a substitute for separately rendered viewpoints.
+
+### Closing sequence and packaging
+
+- Travel animations have a skip path and reduced-motion equivalent. Do not add navigation screens solely for travel. Test actual Pages packaging commands, version marker, changelog and standalone build for every release.

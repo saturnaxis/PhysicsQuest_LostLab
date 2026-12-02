@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.36
+
+- Separate the tram crossing and tower landing framing, preserve the painted carriage edge and provide a skip/disembark action.
+- Add distinct synthesized drawer, key, press and tram sound cues using the existing Effects channel.
+- Improve notebook paper blocks, readable numerical entries and compact mobile apparatus controls.
+
 ## 0.1.35
 
 - Distinguish retained stair views through scene-specific reframing and landing plaques; retain the existing route count.

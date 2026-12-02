@@ -396,10 +396,10 @@ function openWardenDrawer() {
       <p id="drawerStatus" class="sr" role="status"></p></div>`;
     $('arrivalNote').showModal();
     const handle=$('drawerHandle');
-    function toggle(){arrival.deskDrawerOpen=!arrival.deskDrawerOpen;saveArrival();$('drawerContents').hidden=!arrival.deskDrawerOpen;handle.setAttribute('aria-expanded',String(arrival.deskDrawerOpen));handle.setAttribute('aria-label',arrival.deskDrawerOpen?'Close drawer':'Pull drawer handle');handle.closest('.warden-drawer').dataset.open=String(arrival.deskDrawerOpen);stationAmbient.cue('latch');}
+    function toggle(){arrival.deskDrawerOpen=!arrival.deskDrawerOpen;saveArrival();$('drawerContents').hidden=!arrival.deskDrawerOpen;handle.setAttribute('aria-expanded',String(arrival.deskDrawerOpen));handle.setAttribute('aria-label',arrival.deskDrawerOpen?'Close drawer':'Pull drawer handle');handle.closest('.warden-drawer').dataset.open=String(arrival.deskDrawerOpen);stationAmbient.cue('drawer');}
     bindTactileDrag(handle,{activate:toggle,preview(_e,dx,dy){handle.style.transform=`translateY(${Math.max(0,dy)}px)`;},clear(){handle.style.removeProperty('transform');},drop(_e,dx,dy){if(Math.abs(dy)>20||Math.abs(dx)>20)toggle();}});
     $('drawerSlip').onclick=()=>{const text='A-01 reserve cabinet. Return its service key to the warden’s drawer.'; $('drawerSlip').textContent=text;saveHallEvidence('service-key-note','Warden’s service note',text);stationAmbient.cue('paper');};
-    $('takeServiceTool').onclick=()=>{if(!arrival.deskDrawerOpen||arrival.serviceTool)return;arrival.serviceTool=true;saveHallEvidence('service-key','Warden’s service key','Stamped A-01 · reserve switchboard access.');$('takeServiceTool').hidden=true;handle.closest('.warden-drawer').dataset.collected='true';$('drawerStatus').textContent='Service key added to the Field Satchel.';saveArrival();stationAmbient.cue('detent');$('drawerSlip').focus();};
+    $('takeServiceTool').onclick=()=>{if(!arrival.deskDrawerOpen||arrival.serviceTool)return;arrival.serviceTool=true;saveHallEvidence('service-key','Warden’s service key','Stamped A-01 · reserve switchboard access.');$('takeServiceTool').hidden=true;handle.closest('.warden-drawer').dataset.collected='true';$('drawerStatus').textContent='Service key added to the Field Satchel.';saveArrival();stationAmbient.cue('key');$('drawerSlip').focus();};
 }
 function openPortalAssembly(){
     const powered=Boolean(arrival.house?.generator);

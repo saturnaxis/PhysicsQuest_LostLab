@@ -616,7 +616,7 @@ function houseCertify() {
             'Output interval (s)': fmt(timing.measured / 100),
             status: 'Released for service'
         });
-        stationAmbient.cue('printer');
+        stationAmbient.cue('stamp');
         showCertificate();
         $('houseCertify').disabled = true;
         updateHouseRoom();
@@ -797,7 +797,7 @@ function renderHouse() {
           ${flight ? `<span class="landing-plaque" aria-hidden="true">${house.rooms.find(entry=>entry.id===flight.to).title}</span>` : ""}
           ${room === "clock-hall" ? '<span class="clock-running-trace" aria-hidden="true"></span>' : ""}
           ${["clock-hall","fitting-workshop","timing-workshop","certification-office","generator-room","tram-platform"].includes(room) ? '<span class="house-supply-glow" aria-hidden="true"></span>' : ""}
-          ${room === 'tram-ride' ? '<div class="tram-carriage-frame" aria-hidden="true"><i></i><i></i><i></i></div><span class="tram-arrival-sign">Southbound · Cartography Tower</span>' : ''}
+          ${room === 'tram-ride' ? '<span class="tram-crossing-vignette" aria-hidden="true"></span><span class="tram-arrival-sign">Southbound · Cartography Tower</span><button class="tram-skip" id="skipTramJourney" type="button">Disembark / skip ride</button>' : ''}
           ${room === 'clock-hall' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
           ${available.filter(item => item[2]).map(button).join('')}
           <span class="house-indicator" aria-hidden="true"></span>
@@ -816,6 +816,7 @@ function renderHouse() {
             else houseGo(action);
         };
     }
+    if ($('skipTramJourney')) $('skipTramJourney').onclick = () => houseGo('tower-landing');
     if ($('roomBack')) $('roomBack').onclick = () => {
         if (room === 'fitting-workshop' && fittingShortcut(room, 'clock-hall')) houseGo('clock-hall');
         else if (room === 'clock-hall' && arrivalHouseActive) movePantheon(pantheonLength);
