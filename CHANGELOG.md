@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.29
+
+- Added a model-linked pulse register showing one output for each selected group of input pulses.
+- Reworked the archive as a reversible fraction register with a square-root lever and live dimensions; retained accessible native controls.
+- Successful timing comparison releases an archived strip with new evidence about the incident.
+
 ## 0.1.28
 
 - Opened the timing and certification areas for early exploration while keeping their apparatus dependent on actual repair results.

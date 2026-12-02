@@ -65,7 +65,7 @@ function validHouse(progress) {
         typeof progress.notes !== 'string' || !['', 'A', 'B', 'C'].includes(progress.collar) ||
         typeof progress.divider !== 'string' || !/^\d{0,2}$/.test(progress.divider) ||
         !Number.isInteger(progress.prediction) || progress.prediction < 0 || progress.prediction > 999 ||
-        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled','clockCabinetOpen','clockRecordRead'] .every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
+        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled','clockCabinetOpen','clockRecordRead','timingRecordRead'] .every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
         (progress.collarPacked && !progress.fit) ||
         (progress.clockCollarInstalled === true && (!progress.fit || !progress.collarPacked)) ||
         (progress.timing && progress.clockCollarInstalled === false) || (progress.fitSlip && !progress.fit) || (progress.timeSlip && !progress.timing) ||
@@ -455,9 +455,9 @@ function houseTime() {
         <form id="houseTimeForm" class="house-apparatus">
 
           <div class="timer-face"><div class="metal-tag divider-serial">IH-02 · Pulse divider</div><div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
-          <p class="machine-legend">Clock log + target plate · Set pulse count, enter predicted interval, then compare the lamps.</p>
+          <p class="machine-legend">Reference input · Divider · Interval preset</p>
           <div id="timerAccess" class="access-housing timer-access" data-open="${coverOpen}">
-            <div id="houseGearTrain" class="house-gear-train" aria-hidden="true">${timerGearTrain()}</div>
+            <div id="houseGearTrain" class="house-gear-train" aria-hidden="true">${timerGearTrain()}</div><div class="pulse-register" id="pulseRegister"><span class="metal-tag">INPUT → DIVIDER → OUTPUT</span><div id="pulseStrip" class="pulse-strip" aria-hidden="true"></div><output id="pulseCountReadout" aria-live="polite"></output></div>
             <div class="access-cover hinged-cover" aria-hidden="true"><span>Divider inspection</span></div>
           </div>
           <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
@@ -468,8 +468,9 @@ function houseTime() {
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
           <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
           </div>
-        </form><p id="houseTimeResult" role="status"></p>`);
+        </form><p id="houseTimeResult" role="status"></p><button type="button" class="clock-compartment" id="timingArchiveDrawer" ${solved?'':'hidden'}>Open released timing strip drawer</button><div id="timingArchiveNote" class="drawer-note" hidden></div>`);
     houseFeedback('houseTimeResult', houseState.lastTime);
+    $('timingArchiveDrawer').onclick=()=>{const text='18 October · The bench timer counted an extra interval before the carriage shutter opened. Compare the original carriage marks before assigning a cause. — M. Vale';$('timingArchiveNote').hidden=false;$('timingArchiveNote').textContent=text;if(!houseState.timingRecordRead){houseState.timingRecordRead=true;houseLog('Observation','Archived timing strip',text);}stationAmbient.cue('paper');};
     setLoupe(loupeEnabled);
     $('timerBolt').onclick = () => {
         houseState.timerCoverOpen = true;
@@ -486,6 +487,9 @@ function houseTime() {
     const paintDivider = () => {
         dividerOutput.value = String(readDivider());
         knob.style.setProperty('--knob-turn', `${readDivider() * 2.7}deg`);
+        const n=readDivider();
+        $('pulseStrip').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===n-1?'output-pulse':''}" style="--pulse-index:${i}"></i>`).join('');
+        $('pulseCountReadout').textContent=`${n} input ${n===1?'pulse':'pulses'} → 1 output pulse`;
     };
     const setDivider = value => {
         houseState.divider = String(Math.max(1, Math.min(99, Math.round(value))));
@@ -521,6 +525,7 @@ function houseTime() {
             return;
         }
         const measured = fmt(result.measured / 100) + ' s';
+        $('pulseRegister').classList.remove('pulse-running'); void $('pulseRegister').offsetWidth; $('pulseRegister').classList.add('pulse-running');
         const text = result.accepted ? `Measured ${measured}. The prediction agrees and the reference relay locks in. Take the right-hand stair to the certification press.`
             : `Measured ${measured}. ${result.meetsTarget ? 'The interval meets the service target.' : 'The relay remains out of cadence.'} ${result.predictionMatches ? 'The prediction agrees with the measurement.' : 'The prediction differs from the measurement.'}`;
         const comparison = $('pulseComparison');
@@ -543,6 +548,7 @@ function houseTime() {
         houseFeedback('houseTimeResult', houseState.lastTime);
         if (result.accepted) {
             for (const control of form.querySelectorAll('input, button, select')) control.disabled = true;
+            $('timingArchiveDrawer').hidden=false;
             updateHouseRoom();
             $('houseTimeResult').tabIndex = -1;
             $('houseTimeResult').focus();
@@ -623,7 +629,7 @@ function houseArchive() {
         <form id="houseArchiveForm" class="house-apparatus pendulum-console">
             <p class="machine-legend">L in metres · g in metres per second squared. Arrange the ratio and square root to produce seconds, then release the bob. The witness mark counts the return in the same direction.</p>
             <div class="pendulum-window" aria-hidden="true">${pendulumStand()}<span id="pendulumArm"></span><span class="pendulum-witness"></span></div>
-            <div class="divider-housing archive-register">
+            <div class="divider-housing archive-register"><div class="dimension-machine"><div class="dimension-fraction"><span id="dimensionTop">L · m</span><span id="dimensionBottom">g · m/s²</span></div><button type="button" id="swapDimensions" class="mechanical-handle" aria-label="Swap numerator and denominator" ${houseState.archive?'disabled':''}>↕ Swap</button><button type="button" id="rootLever" class="mechanical-handle" aria-pressed="${Boolean(houseState.archive)}" ${houseState.archive?'disabled':''}>√</button><span class="dimension-window" id="dimensionOutput">s²</span></div>
                 <label>Ratio <select id="pendulumRatio" ${houseState.archive ? 'disabled' : ''}>
                     <option value="length">L ÷ g</option><option value="gravity">g ÷ L</option>
                 </select></label>
@@ -642,11 +648,15 @@ function houseArchive() {
         const denominator = inverse() ? 'm' : 'm/s²';
         $('pendulumCancellation').textContent = inverse() ? 'Length cancels. The time factor stays in the denominator.' : 'Length cancels. Dividing by m/s² is multiplying by s²/m.';
         const reduced = inverse() ? 's⁻²' : 's²';
+        $('dimensionTop').textContent=inverse()?'g · m/s²':'L · m'; $('dimensionBottom').textContent=inverse()?'L · m':'g · m/s²';
+        $('dimensionOutput').textContent=root.checked?(inverse()?'s⁻¹':'s'):reduced; $('rootLever').setAttribute('aria-pressed',String(root.checked));
         $('pendulumSetting').textContent = root.checked
             ? `${expression()} = √(${numerator} ÷ (${denominator})) = √(${reduced}) = ${inverse() ? 's⁻¹' : 's'}`
             : `${expression()} = ${numerator} ÷ (${denominator}) = ${reduced}`;
     }
     ratio.onchange = root.onchange = showSetting;
+    $('swapDimensions').onclick=()=>{ratio.value=inverse()?'length':'gravity';showSetting();stationAmbient.cue('detent');};
+    $('rootLever').onclick=()=>{root.checked=!root.checked;showSetting();stationAmbient.cue('lever');};
     showSetting();
     bindHouseForm('houseArchiveForm', form => {
         const arm = $('pendulumArm');
