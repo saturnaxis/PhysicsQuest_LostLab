@@ -1354,3 +1354,6 @@ body {
 .generator-drive.drive-starting{animation:drive-engage-live .65s ease-out both}
 @keyframes drive-engage-live{from{filter:brightness(.72)}to{filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){.clock-hatch.cabinet-revealed .clock-mechanism,.clock-hatch.collar-seating .clock-retainer,.physical-reveal,.plate-motion,.generator-drive.drive-starting{animation:none!important}.tram-linkage i{transition:none!important}}
+
+/* New stair artwork: keep the full scene in view and leave the climb hotspot in its stable location. */
+.house-scene[data-room^="stair-to-"] img{object-fit:cover;object-position:center;transform:none!important}

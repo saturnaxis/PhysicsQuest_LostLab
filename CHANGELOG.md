@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.42
+
+- Replace the three retained stair backgrounds with distinct generated views while preserving the existing routes and climb controls.
+
 ## 0.1.41
 
 - Add state-linked collar seating, cabinet and drawer reveals, register plate motion, tram linkage movement and generator engagement; retain the original trial models.
