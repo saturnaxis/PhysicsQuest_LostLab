@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.34
+Last reviewed release: v0.1.35
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -93,3 +93,7 @@ Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by a
 ### Physical evidence output
 
 - Show accepted experiment records emerging from the apparatus. Keep the same readable values in the journal, and restore the paper state without rerunning the trial.
+
+### Restoration continuity
+
+- Persist environmental changes when the player revisits a room. Landing views should show distinct destinations without adding traversal steps; temporary reframings are not a substitute for separately rendered viewpoints.

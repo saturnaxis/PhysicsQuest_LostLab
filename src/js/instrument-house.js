@@ -781,7 +781,7 @@ function renderHouse() {
             (Object.hasOwn(houseClues, target) || target === 'towernote' ? 'inspect' : 'operate');
         const timingTurn = target === 'stair-to-timing-workshop';
         const timingClimb = target === 'climb' && room === 'stair-to-timing-workshop';
-        const cue = timingTurn ? 'Timing stair ›' : timingClimb ? '↑ Timing Workshop' : '';
+        const cue = timingTurn || timingClimb ? 'Timing Workshop' : '';
         return `<button type="button" class="discovery-target ${cue ? 'timing-route-cue' : ''} ${Object.hasOwn(houseClues, target) ? 'house-evidence-target' : ''}" data-house-target="${target}" data-cursor="${cursor}"
             style="--left:${x - w / 2}%;--top:${y - h / 2}%;--width:${w}%;--height:${h}%" aria-label="${label}">${cue ? `<span aria-hidden="true">${cue}</span>` : ''}</button>`;
     };
@@ -794,6 +794,9 @@ function renderHouse() {
         <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
           <img src="${def.art}" alt="${def.description}${flight ? ' ' + flightNote(flight, view) : ''}" width="512" height="512">
           ${houseRepairOverlay(room)}
+          ${flight ? `<span class="landing-plaque" aria-hidden="true">${house.rooms.find(entry=>entry.id===flight.to).title}</span>` : ""}
+          ${room === "clock-hall" ? '<span class="clock-running-trace" aria-hidden="true"></span>' : ""}
+          ${["clock-hall","fitting-workshop","timing-workshop","certification-office","generator-room","tram-platform"].includes(room) ? '<span class="house-supply-glow" aria-hidden="true"></span>' : ""}
           ${room === 'tram-ride' ? '<div class="tram-carriage-frame" aria-hidden="true"><i></i><i></i><i></i></div><span class="tram-arrival-sign">Southbound · Cartography Tower</span>' : ''}
           ${room === 'clock-hall' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
           ${available.filter(item => item[2]).map(button).join('')}

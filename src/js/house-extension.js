@@ -30,7 +30,7 @@ const extensionScenes = {
     }
 };
 function stairScene(flight) {
-    return {art: 'assets/instrument-house/spiral.webp',
+    return {art: flight.to==='fitting-workshop' ? 'assets/polish/stair-lower.webp' : flight.to==='timing-workshop' ? 'assets/polish/stair-middle.webp' : 'assets/polish/stair-upper.webp',
         description: 'An iron spiral stair curves upward past a stained-glass window.',
         targets: [[`Climb toward ${house.rooms.find(room => room.id === flight.to).title}`, 'climb', 54, 52, 66, 75]]};
 }

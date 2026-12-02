@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.35
+
+- Distinguish retained stair views through scene-specific reframing and landing plaques; retain the existing route count.
+- Replace timing direction-arrow labels with a destination plaque.
+- Add persistent running-clock and power-restoration overlays visible in the surrounding rooms.
+
 ## 0.1.34
 
 - Add scene-derived instrument art behind the divider, certification press and dimensional register.

@@ -31,7 +31,6 @@
     "assets/pantheon/stone-crossing.webp": "image/webp",
     "assets/pantheon/house-lane.webp": "image/webp",
     "assets/arrival-bookcases.webp": "image/webp",
-    "assets/instrument-house/spiral.webp": "image/webp",
     "assets/instrument-house/generator.webp": "image/webp",
     "assets/instrument-house/tram.webp": "image/webp",
     "assets/instrument-house/tower.webp": "image/webp",
@@ -44,6 +43,9 @@
     "assets/polish/bench.webp": "image/webp",
     "assets/polish/timer.webp": "image/webp",
     "assets/polish/press.webp": "image/webp",
-    "assets/polish/archive.webp": "image/webp"
+    "assets/polish/archive.webp": "image/webp",
+    "assets/polish/stair-lower.webp": "image/webp",
+    "assets/polish/stair-middle.webp": "image/webp",
+    "assets/polish/stair-upper.webp": "image/webp"
   }
 }
