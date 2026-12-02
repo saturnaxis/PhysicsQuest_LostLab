@@ -314,7 +314,10 @@ function houseFit() {
               <image href="assets/apparatus/steel-shaft.webp" x="85" y="63" width="300" height="26" preserveAspectRatio="none"/>
               <image href="assets/apparatus/bench-bearing.webp" x="48" y="36" width="63" height="88" preserveAspectRatio="none"/>
               <image href="assets/apparatus/bench-bearing.webp" x="174" y="36" width="63" height="88" preserveAspectRatio="none"/>
-              <g class="bench-collar"><image href="assets/apparatus/brass-collar.webp" x="-25" y="-23" width="40" height="46" preserveAspectRatio="none"/></g>
+              <g class="bench-collar">
+                <image class="collar-before-contact" href="assets/apparatus/brass-collar.webp" x="-25" y="-23" width="40" height="46" preserveAspectRatio="none"/>
+                <image class="collar-through-shaft" href="assets/apparatus/brass-collar-seated.webp" x="-25" y="-23" width="40" height="46" preserveAspectRatio="none"/>
+              </g>
             </svg><span id="collarDrop" class="collar-drop"></span>
           </div>
           <div class="bench-controls">
@@ -345,12 +348,22 @@ function houseFit() {
     };
     const collars = Array.from($('houseFitForm').querySelectorAll('[data-collar]'));
     let fitFeedbackTimer;
+    function resetFittingAnimation(machine) {
+        machine.dataset.fit = '';
+        machine.classList.remove('fitting-trial');
+        // Flush the animated child styles, not only the enclosing machine.
+        for (const part of machine.querySelectorAll('.bench-collar, .collar-before-contact, .collar-through-shaft')) {
+            for (const animation of part.getAnimations()) animation.cancel();
+            void getComputedStyle(part).transform;
+        }
+    }
     function selectCollar(button) {
         clearTimeout(fitFeedbackTimer);
         houseState.collar = button.dataset.collar;
         for (const choice of collars) choice.setAttribute('aria-pressed', String(choice === button));
-        $('fittingMachine').dataset.selected = 'true';
-        $('fittingMachine').dataset.fit = '';
+        const machine = $('fittingMachine');
+        resetFittingAnimation(machine);
+        machine.dataset.selected = 'true';
         $('houseFitForm').querySelector('.mechanical-handle').disabled = false;
         saveHouse();
     }
@@ -384,8 +397,8 @@ function houseFit() {
         const collar = houseState.collar;
         const result = HousePhysics.fit(spec, collar);
         const machine = $('fittingMachine');
-        machine.dataset.fit = '';
-        void machine.offsetWidth;
+        resetFittingAnimation(machine);
+        machine.classList.add('fitting-trial');
         machine.dataset.fit = result.accepted ? 'seated' : result.clearance < 5 ? 'bind' : 'loose';
         const clearance = fmt(result.clearance / 100) + ' mm';
         const text = result.accepted ? `Clearance ${clearance}. The collar seats and the drive turns freely. Take it downstairs to the clock’s lower service hatch.`

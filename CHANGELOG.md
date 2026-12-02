@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.49
+
+- Switch the photographic collar to a matching C-shaped occlusion layer when the shaft reaches the front rim. Keep the bore visible before contact and for blocked fittings; preserve rocking for loose collars. Align the shaft and collar axes and show the installed clock collar with its shaft passing through. No physics or progression changes.
+
 ## 0.1.48
 
 - Pilot integrated photographic component artwork for the working caliper and collar fitting bench, replacing their duplicate photographs with a single interactive view. Reuse the collar in the stock tray and satchel. Retain numerical validation, calibrated live scale, existing controls and accessible fallback.

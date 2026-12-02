@@ -56,7 +56,7 @@ function clockEscapement() {
       <path d="M65 72h267v19H65z" fill="#a2acaa" stroke="#3e4643"/>
       <g transform="translate(112 82)">${gearArtwork(24, 28, 'clock-wheel')}</g>
       <g class="clock-anchor"><path d="M87 48q24-28 53 0l-8 11-4-13q-15-10-30 2l-3 12z" fill="#c6a65f" stroke="#765630"/><circle cx="113" cy="33" r="4" fill="#e9ca87"/></g>
-      <g class="clock-retainer"><image href="assets/apparatus/brass-collar.webp" x="236" y="65" width="29" height="33" preserveAspectRatio="none"/></g>
+      <g class="clock-retainer"><image href="assets/apparatus/brass-collar-seated.webp" x="236" y="65" width="29" height="33" preserveAspectRatio="none"/></g>
       <path d="M163 91v24h119V91" fill="none" stroke="#937249" stroke-width="5"/>
       <circle cx="42" cy="36" r="4" fill="#cab07b"/><circle cx="358" cy="36" r="4" fill="#cab07b"/>
       <circle cx="42" cy="131" r="4" fill="#cab07b"/><circle cx="358" cy="131" r="4" fill="#cab07b"/>

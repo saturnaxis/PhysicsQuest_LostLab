@@ -1057,14 +1057,26 @@ body {
 #houseFitForm :is(.mechanical-handle,#takeCollar) { justify-self:start; }
 .fitting-machine { height:auto; min-width:0; padding:0; overflow:hidden; }
 .fitting-machine svg { display:block; width:100%; height:auto; }
-.bench-collar { display:none; transform:translate(440px,79px); }
+/* One collar, two matching photographic layers. Shaft centre is y=76;
+   the right rim is x=+15, so emergence occurs at x=370 (shaft tip x=385). */
+.bench-collar { display:none; transform:translate(440px,76px); }
 [data-selected="true"] .bench-collar { display:block; }
-[data-fit="seated"] .bench-collar { transform:translate(312px,79px); }
-[data-fit="bind"] .bench-collar { transform:translate(408px,79px); }
-[data-fit="loose"] .bench-collar { transform:translate(329px,82px) rotate(9deg); }
+[data-fit="seated"] .bench-collar { transform:translate(312px,76px); }
+[data-fit="bind"] .bench-collar { transform:translate(410px,76px); }
+[data-fit="loose"] .bench-collar { transform:translate(329px,76px) rotate(5deg); }
+.collar-through-shaft { visibility:hidden; }
+:is([data-fit="seated"],[data-fit="loose"]) .collar-before-contact { visibility:hidden; }
+:is([data-fit="seated"],[data-fit="loose"]) .collar-through-shaft { visibility:visible; }
 @media (prefers-reduced-motion:no-preference) {
-  [data-fit]:not([data-fit=""]) .bench-collar { animation:bench-seat .45s ease-out both; }
-  @keyframes bench-seat { from { transform:translate(440px,79px); } }
+  #fittingMachine.fitting-trial[data-fit="seated"] .bench-collar { animation:bench-seat-through .45s linear both; }
+  #fittingMachine.fitting-trial[data-fit="loose"] .bench-collar { animation:bench-loose-through .45s linear both, bench-wobble .32s ease-in-out .45s 2 alternate; }
+  #fittingMachine.fitting-trial[data-fit="bind"] .bench-collar { animation:bench-stop .38s ease-out both; }
+  #fittingMachine.fitting-trial:is([data-fit="seated"],[data-fit="loose"]) .collar-before-contact { animation:collar-hide-at-rim .45s step-end both; }
+  #fittingMachine.fitting-trial:is([data-fit="seated"],[data-fit="loose"]) .collar-through-shaft { animation:collar-show-at-rim .45s step-end both; }
+  @keyframes bench-seat-through { 0% { transform:translate(440px,76px); } 55% { transform:translate(370px,76px); } 100% { transform:translate(312px,76px); } }
+  @keyframes bench-loose-through { 0% { transform:translate(440px,76px); } 55% { transform:translate(370px,76px); } 100% { transform:translate(329px,76px) rotate(5deg); } }
+  @keyframes collar-hide-at-rim { 0% { visibility:visible; } 55%,100% { visibility:hidden; } }
+  @keyframes collar-show-at-rim { 0% { visibility:hidden; } 55%,100% { visibility:visible; } }
 }
 .collar-drop { left:54%; top:35%; width:43%; height:46%; }
 .clock-hatch { position:relative; min-height:7rem; border:3px ridge #a88451; background:#1c201e; }
@@ -1147,8 +1159,6 @@ body {
 .scope-eyepiece { width:min(100%,9.5rem); aspect-ratio:1; margin:auto; border:7px ridge #ac9262; border-radius:50%; overflow:hidden; background:#405555 var(--roof-deck-image) 74% 48% / 455%; box-shadow:inset 0 0 1.15rem #0d1a19; }
 .scope-eyepiece svg { display:block; width:100%; }
 @media (prefers-reduced-motion:no-preference) {
-  #fittingMachine[data-fit="loose"] .bench-collar { animation:bench-seat .45s ease-out both, bench-wobble .32s ease-in-out .45s 2 alternate; }
-  #fittingMachine[data-fit="bind"] .bench-collar { animation:bench-stop .38s ease-out both; }
   .generator-drive.running .coupling-head { animation:gear-turn 1s linear infinite; }
   .clock-hatch[data-installed="true"] .clock-wheel { animation:gear-turn 5s steps(24) infinite; }
   .clock-hatch[data-installed="true"] .clock-anchor { animation:clock-tick .45s ease-in-out infinite alternate; }
@@ -1156,8 +1166,8 @@ body {
   .house-press.stamped .press-die i { animation:press-contact .32s ease-in-out; }
   .generator-drive[data-tool-fit="seated"] .coupling-tool { animation:coupling-seat .55s ease-out; }
   @keyframes gear-turn { to { transform:rotate(360deg); } }
-  @keyframes bench-wobble { from { transform:translate(329px,82px) rotate(9deg); } to { transform:translate(329px,76px) rotate(-7deg); } }
-  @keyframes bench-stop { from { transform:translate(440px,79px); } 75% { transform:translate(401px,79px); } }
+  @keyframes bench-wobble { from { transform:translate(329px,76px) rotate(5deg); } to { transform:translate(329px,76px) rotate(-5deg); } }
+  @keyframes bench-stop { from { transform:translate(440px,76px); } 75%,to { transform:translate(410px,76px); } }
   @keyframes clock-tick { from { transform:rotate(-7deg); } to { transform:rotate(7deg); } }
   @keyframes pulse-run { from { stroke-dashoffset:15; opacity:1; } to { stroke-dashoffset:-113; opacity:.35; } }
   @keyframes press-contact { 50% { transform:translateY(.55rem); } }
