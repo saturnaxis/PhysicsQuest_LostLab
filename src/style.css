@@ -1336,3 +1336,6 @@ body {
 .house-scene .house-evidence-target::before,.house-scene .house-evidence-target::after{content:none!important;display:none!important}
 .drawer-interior .drawer-note{padding:.5rem;min-height:64px}.doc-scrap[hidden],.doc-sticky[hidden],#clockRecord[hidden],#dispatchText[hidden],#rearRecordText[hidden]{display:none!important}
 @media(max-width:550px){.open-book{padding:12% 9%;gap:7%;min-height:230px}.open-book section{font-size:.84rem;line-height:1.45}.doc-scrap,.arrival-paper,.survey-evidence.evidence-paper{padding:9% 12%}}
+
+/* Dedicated illustrated close-ups, distinct from room crops; live instrument models remain in front. */
+.apparatus-photo{position:relative;margin:0 0 .65rem;overflow:hidden;border:2px solid #927650;border-radius:5px;background:#251d14}.apparatus-photo img{display:block;width:100%;height:clamp(125px,24vw,210px);object-fit:cover;object-position:center 49%}.apparatus-photo figcaption{padding:.22rem .5rem;font-size:.76rem;color:#ebd6ae;background:#30251a}.apparatus-photo+form,.apparatus-photo+.caliper-workstation{margin-top:0}

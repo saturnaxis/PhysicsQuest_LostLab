@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.40
+
+- Add eight generated, dedicated apparatus close-ups with separate model-driven controls and readable calibrated values.
+
 ## 0.1.39
 
 - Reconcile the 0.1.37 exploration expansion and 0.1.38 document art; use shared generated clue surfaces and hide placeholder rectangles.
