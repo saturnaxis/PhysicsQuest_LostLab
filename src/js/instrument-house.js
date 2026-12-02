@@ -838,7 +838,7 @@ function renderHouse() {
           ${flight ? `<span class="landing-plaque" aria-hidden="true">${house.rooms.find(entry=>entry.id===flight.to).title}</span>` : ""}
           ${room === "clock-hall" ? '<span class="clock-running-trace" aria-hidden="true"></span>' : ""}
           ${["clock-hall","fitting-workshop","timing-workshop","certification-office","generator-room","tram-platform"].includes(room) ? '<span class="house-supply-glow" aria-hidden="true"></span>' : ""}
-          ${room === 'tram-ride' ? '<span class="tram-crossing-vignette" aria-hidden="true"></span><span class="tram-arrival-sign">Southbound · Cartography Tower</span><button class="tram-skip" id="skipTramJourney" type="button">Disembark / skip ride</button>' : ''}
+          ${room === 'tram-ride' ? '<img class="tram-boarding-art" src="assets/polish/tram-boarding.webp" alt="Inside the boarding carriage" aria-hidden="true"><span class="tram-crossing-vignette" aria-hidden="true"></span><span class="tram-arrival-sign">Southbound · Cartography Tower</span><button class="tram-skip" id="skipTramJourney" type="button">Disembark / skip ride</button>' : ''}
           ${room === 'clock-hall' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
           ${available.filter(item => item[2]).map(button).join('')}
           <span class="house-indicator" aria-hidden="true"></span>
@@ -846,7 +846,7 @@ function renderHouse() {
           ${room === 'certification-office' ? '<i class="permit-jewel" aria-hidden="true"></i>' : ''}
           ${room === 'generator-room' || room === 'tram-platform' || flight?.to === 'tram-platform' ? '<i class="tram-jewel" aria-hidden="true"></i>' : ''}
           ${houseParents[room] || houseState.routeHistory?.length || discoveryRooms.includes(room) || arrivalHouseActive && room === 'approach' ? '<button type="button" class="discovery-target edge-back" data-cursor="back" id="roomBack" aria-label="Back"></button>' : ''}
-        </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>`;
+        </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>${room==='tower-landing'&&houseState.departed?'<div class="chapter-arrival"><strong>Chapter 1 · Instrument House complete</strong><button type="button" id="arrivalJournal">Open Research Journal</button></div>':''}`;
     for (const target of $('room').querySelectorAll('[data-house-target]')) {
         target.onclick = () => {
             const action = target.dataset.houseTarget;
@@ -857,6 +857,7 @@ function renderHouse() {
             else houseGo(action);
         };
     }
+    if ($('arrivalJournal')) $('arrivalJournal').onclick=()=>openJournal('experiments');
     if ($('skipTramJourney')) $('skipTramJourney').onclick = () => houseGo('tower-landing');
     if ($('roomBack')) $('roomBack').onclick = houseBack;
     updateHouseRoom();

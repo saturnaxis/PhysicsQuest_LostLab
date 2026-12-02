@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.43
+
+- Add separate boarding, crossing and arrival views with a short non-blocking transition, retained skip action and chapter-completion journal access.
+
 ## 0.1.42
 
 - Replace the three retained stair backgrounds with distinct generated views while preserving the existing routes and climb controls.

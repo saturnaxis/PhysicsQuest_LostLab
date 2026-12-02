@@ -66,6 +66,7 @@
     "assets/apparatus/press.webp": "image/webp",
     "assets/apparatus/archive.webp": "image/webp",
     "assets/apparatus/generator.webp": "image/webp",
-    "assets/apparatus/tram.webp": "image/webp"
+    "assets/apparatus/tram.webp": "image/webp",
+    "assets/polish/tram-boarding.webp": "image/webp"
   }
 }
