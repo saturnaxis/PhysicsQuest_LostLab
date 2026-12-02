@@ -122,14 +122,13 @@ with sync_playwright() as playwright:
     player.locator('#pantheonBack').click()
     player.locator('#arrivalDoorHotspot').click()
     seen = []
-    inscriptions = set()
     for step in range(1, 5):
         expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', str(step))
         expect(player.locator('#pantheonNext')).to_be_empty()
         if step in (1, 2, 3, 4):
-            for plaque in player.locator('[data-plaque]').all():
-                inscriptions.add(plaque.locator('.stone-inscription[lang="el"]').inner_text())
-                plaque.click()
+            assert player.locator('.stone-inscription').count() == 0
+            for statue in player.locator('[data-statue]').all():
+                statue.click()
                 check_note(player.locator('.arrival-stone'))
                 seen.append(player.locator('#arrivalNoteTitle').inner_text())
                 player.keyboard.press('Escape')
@@ -144,7 +143,6 @@ with sync_playwright() as playwright:
             expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '2')
             player.locator('#pantheonNext').click()
         player.locator('#pantheonNext').click()
-    assert len(inscriptions) == 8
     assert seen == ['Zeus', 'Hera', 'Artemis', 'Hermes', 'Poseidon', 'Athena', 'Apollo', 'Hephaestus']
     expect(player.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
     player.locator('#roomBack').click()
@@ -179,7 +177,7 @@ with sync_playwright() as playwright:
     phone.locator('#closeArrivalNote').tap()
     phone.locator('#arrivalBack').tap()
     phone.locator('#arrivalDoorHotspot').tap()
-    phone.locator('[data-plaque="0"]').tap()
+    phone.locator('[data-statue="0"]').tap()
     expect(phone.locator('#arrivalNoteTitle')).to_have_text('Zeus')
     phone.locator('#closeArrivalNote').tap()
     phone.locator('#pantheonNext').tap()

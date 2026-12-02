@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.23**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
+Current version: **0.1.24**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
 
 **A scientific mystery for University Physics I**
 

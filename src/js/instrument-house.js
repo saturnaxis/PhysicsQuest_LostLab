@@ -403,12 +403,19 @@ function openReferenceClock() {
       <div class="clock-hatch" data-installed="${Boolean(fitted)}" aria-hidden="true">${clockEscapement()}</div>
       <p class="machine-legend clock-diagnosis" aria-hidden="true">${fitted ? 'REFERENCE PULSE STABLE' : 'REFERENCE BEAT INTERRUPTED'}</p>
       <p id="clockServiceStatus" class="machine-legend" role="status">${fitted ? 'Collar installed. The reference clock is running.' : carrying ? 'Collar ' + houseState.fit.collar + ' is in your satchel.' : 'Missing drive collar. The shaft is bare and the escapement misses beats. Bring a tested collar from the Fitting Workshop.'}</p>
+      ${fittingShortcut('clock-hall', 'fitting-workshop') ? `<button type="button" id="returnToFitting" ${fitted ? '' : 'hidden'}>Return to Fitting Workshop</button>` : ''}
       ${!fitted && carrying ? '<button type="button" class="mechanical-handle" id="installClockCollar">Fit collar to clock shaft</button>' : ''}`);
+    const returnToFitting = $('returnToFitting');
+    if (returnToFitting) returnToFitting.onclick = () => {
+        houseDetail.close();
+        houseGo('fitting-workshop');
+    };
     if ($('installClockCollar')) $('installClockCollar').onclick = event => {
         houseState.clockCollarInstalled = true;
-        $('clockServiceStatus').textContent = 'The collar seats. The clock ticks steadily. Return to the Fitting Workshop and climb the Timing stair on the right.';
+        $('clockServiceStatus').textContent = 'The collar seats. The clock ticks steadily. Return to the Fitting Workshop, turn right, then climb the Timing staircase.';
         houseLog('Milestone', 'Reference clock repaired', 'Installed collar ' + houseState.fit.collar + ' on the clock shaft.');
         event.currentTarget.disabled = true;
+        if (returnToFitting) returnToFitting.hidden = false;
         $('clockServiceStatus').tabIndex = -1;
         $('clockServiceStatus').focus();
         houseDetail.querySelector('.clock-hatch').dataset.installed = true;
@@ -658,7 +665,7 @@ const houseScenes = {
     'fitting-workshop': {
         art: 'assets/instrument-house/fitting-workshop.webp', description: 'Brass caliper and stock collars on an oak workbench, with drawings pinned to the wall.',
         targets: [['Read caliper', 'ih-caliper', 54, 77, 83, 17, 2], ['Read stock cabinet and maker’s plate', 'ih-stock', 21, 21, 40, 33, 2], ['Read maker’s clearance plate', 'ih-clearance', 53, 32, 22, 16],
-            ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Proceed to Timing Workshop', 'timing-workshop', 91, 49, 16, 48]]
+            ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Turn right to the Timing staircase', 'timing-workshop', 90, 44, 18, 22]]
     },
     'timing-workshop': {
         art: 'assets/instrument-house/timing-workshop.webp', description: 'Brass clockwork pulse controller and interval wheel beside engineering drawings.',
@@ -723,7 +730,7 @@ function updateHouseRoom() {
         const target = button.dataset.houseTarget;
         if (houseRoutes[room].includes(target)) {
             button.disabled = !houseCanEnter(target, houseState);
-            button.dataset.cursor = button.disabled ? 'inspect' : 'forward';
+            button.dataset.cursor = button.disabled ? 'inspect' : target === 'stair-to-timing-workshop' ? 'right' : 'forward';
         }
     }
 }
@@ -740,8 +747,11 @@ function renderHouse() {
         const onward = houseRoutes[room].includes(target) || target === 'climb';
         const cursor = onward ? (houseCanEnter(target, houseState) || target === 'climb' ? 'forward' : 'inspect') :
             (Object.hasOwn(houseClues, target) || target === 'towernote' ? 'inspect' : 'operate');
-        return `<button type="button" class="discovery-target ${Object.hasOwn(houseClues, target) ? 'house-evidence-target' : ''}" data-house-target="${target}" data-cursor="${cursor}"
-            style="--left:${x - w / 2}%;--top:${y - h / 2}%;--width:${w}%;--height:${h}%" aria-label="${label}"></button>`;
+        const timingTurn = target === 'stair-to-timing-workshop';
+        const timingClimb = target === 'climb' && room === 'stair-to-timing-workshop';
+        const cue = timingTurn ? 'Timing stair ›' : timingClimb ? '↑ Timing Workshop' : '';
+        return `<button type="button" class="discovery-target ${cue ? 'timing-route-cue' : ''} ${Object.hasOwn(houseClues, target) ? 'house-evidence-target' : ''}" data-house-target="${target}" data-cursor="${cursor}"
+            style="--left:${x - w / 2}%;--top:${y - h / 2}%;--width:${w}%;--height:${h}%" aria-label="${label}">${cue ? `<span aria-hidden="true">${cue}</span>` : ''}</button>`;
     };
     const available = def.targets.filter(([, , , , , , stage = 1]) => stage <= houseStage).map(target => {
         const onward = houseFlights.find(item => item.retained && item.from === room && item.to === target[1] && !fittingShortcut(room, target[1]));

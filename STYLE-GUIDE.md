@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.23
+Last reviewed release: v0.1.24
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -10,7 +10,7 @@ Use the coastal station as the reference for new areas. Keep its first-person ex
 - Show connected spaces from consistent viewpoints. Use doors, stairs, window views, lighting, and familiar landmarks to establish direction. A new transition view should clarify the layout or change the player’s perspective. One intermediate view is enough for a short climb or passage.
 - Place invisible hotspots over the illustrated object. Give every hotspot an accessible name and visible keyboard focus. Keep the optional hotspot highlight in the Field Satchel. Reserve visible direction arrows for turns or routes the artwork cannot communicate on its own.
 - Make Back retrace the route the player just used. Save intermediate locations so a restored checkpoint resumes at the same view. Keep instrument retries and clue revisits quick.
-- Keep each scene’s main route and working surface legible on a narrow phone. Check hotspot alignment at both phone and laptop sizes, including cropped approach views. Where a statue has an engraving, carve distinct Greek lettering into a raised stone panel on the visible plinth. Scale the panel with the camera crop. Use the inscription close-up for the English reading.
+- Keep each scene’s main route and working surface legible on a narrow phone. Check hotspot alignment at both phone and laptop sizes, including cropped approach views. Keep statue inspection on the figures and their pedestals. Put trail guidance on staked signs at ground level.
 - When a repair opens a new route, name the destination and point to a recognizable door, stair, or hatch. Put instructions on the apparatus, a nearby discoverable clue, or the instrument’s readout or receipt. Keep room views clear of floating instruction boxes. Signal a locked door through its latch and an accessible announcement.
 - In route maps, show the player’s position and the places already visited. Style the map as a field blueprint and preserve a readable list for navigation without the diagram.
 

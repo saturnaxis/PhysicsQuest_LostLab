@@ -1053,25 +1053,6 @@ body {
   font:italic 1rem/1.55 Georgia,serif; box-shadow:1px 3px 4px #120e094d;
 }
 .arrival-paper:has(>.left-note) { background:none; padding:0; }
-.pantheon-plaque {
-  z-index:2; --left:var(--plaque-x); --top:var(--plaque-y);
-  width:clamp(40px,13%,145px); height:clamp(34px,8%,85px); min-width:0;
-  transform:translate(-50%,-50%); overflow:visible;
-}
-.stone-inscription {
-  position:absolute; inset:21% 7%; display:grid; place-content:center; pointer-events:none;
-  transform:scale(var(--plaque-scale,1)) skewY(var(--plaque-slope,0deg));
-  border-radius:3% 5% 4% 3%;
-  background:
-    repeating-linear-gradient(119deg,#403b281a 0 1px,transparent 1px 4px),
-    radial-gradient(ellipse at 23% 21%,#c4bca48c,transparent 65%),
-    linear-gradient(157deg,#a49b87,#827c68 63%,#665f50);
-  box-shadow:inset 1px 1px 1px #e1d8bcba,inset -1px -1px 2px #463e2e,1px 3px 3px #241c15a8;
-  color:#302c24; text-shadow:0 1px #e6ddbe8c;
-  font:700 clamp(.5rem,1.05cqw,1rem)/1 Georgia,serif; letter-spacing:.065em;
-}
-.pantheon-scene[data-art="hall-steps"] [data-plaque="1"] { --plaque-slope:3deg; }
-.pantheon-scene[data-art="stone-crossing"] [data-plaque="0"] { --plaque-slope:-4deg; }
 #houseFitForm { justify-items:stretch; }
 #houseFitForm :is(.mechanical-handle,#takeCollar) { justify-self:start; }
 .fitting-machine { height:auto; min-width:0; padding:0; overflow:hidden; }
@@ -1186,8 +1167,6 @@ body {
 
 /* Landmarks and instrument status share the painted scene's frame. */
 .pantheon-scene { aspect-ratio:3/2; background-size:100% 100%; background-position:center; }
-.pantheon-plaque { width:max(34px,var(--plaque-width)); }
-.pantheon-plaque .stone-inscription { inset:31% 1%; font-size:clamp(.42rem,1.02cqw,.92rem); }
 .pantheon-scene[data-art="house-lane"] .pantheon-forward { --left:42%; --top:46%; --width:17%; --height:31%; }
 .route-clue { z-index:3; --width:3rem; --height:2.75rem; }
 .route-clue::after { content:""; display:block; width:54%; height:32%; margin:auto; border-radius:2px; border:1px solid #bdac80; background:linear-gradient(#989071,#524934); box-shadow:0 2px 4px #1b1713; opacity:.86; }
@@ -1223,3 +1202,28 @@ body {
   .pendulum-window:has(.swing) .pendulum-witness { animation:witness-flash .65s 3; }
   @keyframes witness-flash { 0%, 99% { background:#9c7941; } 25% { background:#d9f0a7; box-shadow:0 0 .5rem #a6d095; } }
 }
+
+.trail-sign {
+  z-index:3; --width:3.25rem; --height:3.25rem;
+  transform:translate(-50%,-100%); isolation:isolate;
+}
+.trail-sign::before {
+  content:""; position:absolute; width:.35rem; height:76%; left:calc(50% - .175rem); bottom:2%;
+  background:linear-gradient(90deg,#3d2616,#997443 55%,#5a3e24);
+  border-radius:1px; box-shadow:1px 2px 2px #251608aa;
+}
+.trail-sign span {
+  position:absolute; inset:13% 5% auto; padding:.06rem .2rem;
+  color:#f0deb0; background:linear-gradient(174deg,#8a673c,#5d4127);
+  border:2px ridge #b6935b; border-radius:2px; text-align:center;
+  font:700 .85rem/1.25 system-ui; box-shadow:0 2px 4px #251608aa;
+}
+.timing-route-cue { z-index:2; display:grid; place-items:center; }
+.timing-route-cue span {
+  display:inline-block; padding:.2rem .34rem; color:#ffe5a5; background:#302719ef;
+  border:2px ridge #a88b57; border-radius:3px;
+  font:700 clamp(.65rem,2vmin,.9rem)/1.2 system-ui; text-align:center;
+}
+.timing-route-cue:disabled span { opacity:.55; }
+[data-room="stair-to-timing-workshop"] .timing-route-cue { align-items:end; padding-bottom:12%; }
+.timing-route-cue::after { content:none; }

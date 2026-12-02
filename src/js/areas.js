@@ -1,7 +1,7 @@
 'use strict';
 const houseFlights = [
     ['clock-hall', 'fitting-workshop', 'Workshop stair', true],
-    ['fitting-workshop', 'timing-workshop', 'Timing stair'],
+    ['fitting-workshop', 'timing-workshop', 'Timing stair', true],
     ['timing-workshop', 'certification-office', 'Certification stair'],
     ['certification-office', 'generator-room', 'Generator stair'],
     ['generator-room', 'tram-platform', 'Roof stair', true]

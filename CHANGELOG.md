@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.24
+
+- Removed visible Pantheon nameplates and kept the eight statue discoveries. Placed the four route clues on staked signs.
+- Restored the right turn onto the Timing staircase and added a direct return from the repaired clock to the Fitting Workshop.
+
 ## 0.1.23
 
 - Reduced repeated travel on the Pantheon Walk, the Instrument House stairs, and the Coastal Signal Station approach and branches.
