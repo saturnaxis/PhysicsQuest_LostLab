@@ -35,3 +35,20 @@ test('displayed pulse count and service target solve every timer scenario at dis
     assert.throws(() => model.time(spec, 1, 0));
     assert.throws(() => model.fit(spec, 'D'));
 });
+
+
+test('reference instrument selection uses specified uncertainty rather than resolution',()=>{
+ assert.equal(model.referenceTrial('rule').accepted,false);
+ assert.equal(model.referenceTrial('caliper').accepted,false);
+ assert.equal(model.referenceTrial('micrometer').accepted,true);
+ assert.equal(model.referenceTrial('caliper').resolution,model.referenceTrial('micrometer').resolution);
+ assert.throws(()=>model.referenceTrial('missing'));
+});
+test('independent clearance uncertainty uses quadrature and both stated screening limits',()=>{
+ const ok=model.clearanceUncertainty(25.10,25,.02,.01);
+ assert.ok(Math.abs(ok.uncertainty-Math.sqrt(.0005))<1e-12);
+ assert.equal(ok.accepted,true);
+ assert.equal(model.clearanceUncertainty(25.06,25,.02,.01).accepted,false);
+ assert.equal(model.clearanceUncertainty(25.14,25,.02,.01).accepted,false);
+ assert.throws(()=>model.clearanceUncertainty(25.1,25,-.02,.01));
+});

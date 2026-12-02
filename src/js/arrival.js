@@ -25,9 +25,9 @@ function bookSpread(pages, binding = 'manual') {
         `<section><h3>${esc(title)}</h3><p>${esc(body)}</p>${number ? `<small>${number}</small>` : ''}</section>`).join('')}</div>`;
 }
 function documentBook(title, text) {
-    const sentences = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
+    const sentences = text.trim().split(/(?<=[.!?])\s+/);
     const cut = Math.max(1, Math.ceil(sentences.length / 2));
-    return bookSpread([[title, sentences.slice(0,cut).join('').trim()], ['Continued', sentences.slice(cut).join('').trim() || '—']]);
+    return bookSpread([[title, sentences.slice(0,cut).join(' ').trim()], ['Continued', sentences.slice(cut).join(' ').trim() || '—']]);
 }
 function clueDocument(kind,title,text) {
     return kind === 'book' ? documentBook(title,text) : `<div class="${kind === 'postit'?'doc-sticky':'doc-scrap'}">${esc(text)}</div>`;

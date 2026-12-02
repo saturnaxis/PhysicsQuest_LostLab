@@ -68,11 +68,11 @@ function validHouse(progress) {
         typeof progress.notes !== 'string' || !['', 'A', 'B', 'C'].includes(progress.collar) ||
         typeof progress.divider !== 'string' || !/^\d{0,2}$/.test(progress.divider) ||
         !Number.isInteger(progress.prediction) || progress.prediction < 0 || progress.prediction > 999 ||
-        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled','clockCabinetOpen','clockRecordRead','timingRecordRead','couplingSeated','generatorRecordRead'].every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
+        !['fitSlip', 'timeSlip', 'generator', 'departed', 'collarPacked', 'clockCollarInstalled','clockCabinetOpen','clockRecordRead','timingRecordRead','couplingSeated','generatorRecordRead','uncertaintyPassed','uncertaintyExtension'].every(key => progress[key] === undefined || typeof progress[key] === 'boolean') ||
         (progress.collarPacked && !progress.fit) ||
         (progress.clockCollarInstalled === true && (!progress.fit || !progress.collarPacked)) ||
         (progress.timing && progress.clockCollarInstalled === false) || (progress.fitSlip && !progress.fit) || (progress.timeSlip && !progress.timing) ||
-        (progress.generator && !progress.certified) || (progress.departed && !progress.generator) ||
+        (progress.uncertaintyExtension && !progress.uncertaintyPassed) || (progress.generator && !progress.certified) || (progress.departed && !progress.generator) ||
         (progress.timerCoverOpen !== undefined && typeof progress.timerCoverOpen !== 'boolean') ||
         typeof progress.certified !== 'boolean' || typeof progress.archive !== 'boolean' ||
         ![progress.lastFit, progress.lastTime].every(result => result === null ||
@@ -589,17 +589,57 @@ function houseTime() {
         }
     });
 }
+function referenceCaseMarkup() {
+    return `<section class="reference-case" aria-labelledby="referenceCaseTitle">
+      <h3 id="referenceCaseTitle">Inspector’s reference case</h3>
+      <div class="arrival-brass"><strong>REFERENCE SPECIMEN · IH-03</strong><p>Required standard uncertainty: no larger than 0.02 mm.</p></div>
+      <p class="machine-legend">Choose an instrument from its service label and seat it on the separate reference cylinder. Resolution is the smallest displayed increment; uncertainty describes the reliability of the measurement. The service labels give specified standard uncertainties.</p>
+      <div class="reference-instruments" role="group" aria-label="Reference instruments">${HousePhysics.referenceInstruments.map(item=>`<button type="button" data-reference-instrument="${item.id}" aria-pressed="${Boolean(houseState.uncertaintyPassed&&item.id==='micrometer')}" ${houseState.uncertaintyPassed?'disabled':''}><svg viewBox="0 0 120 48" aria-hidden="true">${item.id==='rule'?'<rect x="6" y="18" width="108" height="16" rx="2" fill="#d6d5c3" stroke="#776f59"/>'+Array.from({length:16},(_,i)=>`<path d="M${10+i*6.6} 18v${i%5===0?10:6}" stroke="#45463c"/>`).join(''):item.id==='caliper'?'<path d="M8 5h10v28h94v9H8zM47 5h10v28H47z" fill="#d6d5c3" stroke="#776f59"/><rect x="43" y="27" width="29" height="18" fill="#9ea9a2"/>':'<path d="M48 5H26C-2 5 -2 43 26 43H48V34H26C12 34 12 14 26 14H48Z" fill="#c4a36c" stroke="#e5ce95"/><rect x="48" y="19" width="61" height="12" rx="2" fill="#bfc6bf" stroke="#777"/><rect x="79" y="14" width="23" height="22" rx="2" fill="#959c94"/>'}</svg><strong>${item.name}</strong><span>Resolution ${item.resolution} mm</span><span>u = ${item.uncertainty.toFixed(2)} mm</span></button>`).join('')}</div>
+      <div class="reference-specimen" id="referenceSpecimen" data-tool="${houseState.uncertaintyPassed?'micrometer':''}" aria-hidden="true"><span class="specimen-cylinder"></span><span class="specimen-jaw"></span></div>
+      <button type="button" id="referenceTrial" class="mechanical-handle" ${houseState.uncertaintyPassed?'disabled':''}>Seat instrument and check specification</button>
+      <p id="referenceResult" class="feedback ${houseState.uncertaintyPassed?'good':''}" role="status">${houseState.uncertaintyPassed?'Reference case passed: precision micrometer, u = 0.01 mm.':''}</p>
+      <details id="uncertaintyExtension" ${houseState.uncertaintyPassed?'':'hidden'}><summary>Optional: inspector’s clearance calculation</summary>
+        <div class="doc-scrap">Independent standard uncertainties: u<sub>C</sub> = √(u<sub>bore</sub>² + u<sub>shaft</sub>²). Use the stated decision rule: release the separate specimen only when the entire C ± u<sub>C</sub> interval is inside 0.05–0.15 mm. This is a one-standard-uncertainty screening rule, not a guarantee of conformance.</div>
+        <p>Bore: 25.10 mm, u = 0.02 mm. Shaft: 25.00 mm, u = 0.01 mm.</p>
+        <label for="clearanceU">Combined standard uncertainty (mm), round to 0.01 mm</label><input id="clearanceU" type="text" inputmode="decimal" maxlength="6" ${houseState.uncertaintyExtension?'value="0.02" disabled':''}>
+        <div class="reference-decision"><button type="button" data-uncertainty-decision="release" ${houseState.uncertaintyExtension?'disabled':''}>Release reference specimen</button><button type="button" data-uncertainty-decision="hold" ${houseState.uncertaintyExtension?'disabled':''}>Hold reference specimen</button></div>
+        <p id="uncertaintyResult" class="feedback ${houseState.uncertaintyExtension?'good':''}" role="status">${houseState.uncertaintyExtension?'Optional screening passed.':''}</p>
+      </details>
+    </section>`;
+}
+function bindReferenceCase() {
+    let selected=houseState.uncertaintyPassed?'micrometer':null;
+    const buttons=[...houseDetail.querySelectorAll('[data-reference-instrument]')];
+    for(const button of buttons) button.onclick=()=>{selected=button.dataset.referenceInstrument;for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));$('referenceSpecimen').dataset.tool=selected;stationAmbient.cue('detent');};
+    $('referenceTrial').onclick=()=>{
+        if(!selected){houseFeedback('referenceResult',{ok:false,text:'Select a reference instrument first.'});return;}
+        const trial=HousePhysics.referenceTrial(selected);
+        $('referenceSpecimen').classList.remove('reference-seated');void $('referenceSpecimen').offsetWidth;$('referenceSpecimen').classList.add('reference-seated');
+        houseFeedback('referenceResult',{ok:trial.accepted,text:trial.accepted?'The micrometer meets the 0.02 mm uncertainty limit. Reference check passed.':`Specified uncertainty ${trial.uncertainty.toFixed(2)} mm exceeds the 0.02 mm limit. Try another instrument.`});
+        houseLog('Trial','Reference instrument uncertainty',{instrument:trial.name,'Standard uncertainty (mm)':trial.uncertainty,accepted:trial.accepted});
+        if(trial.accepted){houseState.uncertaintyPassed=true;saveHouse();$('referenceTrial').disabled=true;buttons.forEach(b=>b.disabled=true);$('uncertaintyExtension').hidden=false;$('houseCertify').disabled=houseState.certified||!(houseState.fitSlip&&houseState.timeSlip);stationAmbient.cue('hit');}
+    };
+    for(const button of houseDetail.querySelectorAll('[data-uncertainty-decision]'))button.onclick=()=>{
+        const answer=$('clearanceU').value.trim(), n=Number(answer), result=HousePhysics.clearanceUncertainty(25.10,25.00,.02,.01);
+        const valid=answer!==''&&Number.isFinite(n)&&Math.abs(n-Number(result.uncertainty.toFixed(2)))<1e-9;
+        const decision=button.dataset.uncertaintyDecision, ok=valid&&(decision==='release')===result.accepted;
+        houseFeedback('uncertaintyResult',{ok,text:!valid?'Check the quadrature sum; report the combined standard uncertainty to 0.01 mm.':ok?`C = 0.10 mm; uC ≈ ${result.uncertainty.toFixed(3)} mm. Unrounded interval ${result.lower.toFixed(3)}–${result.upper.toFixed(3)} mm is within both limits.`:'Compare both ends of the uncertainty interval with the stated limits.'});
+        houseLog('Trial','Optional clearance uncertainty',{'Combined uncertainty (mm)':Number.isFinite(n)?n:answer,decision,accepted:ok});
+        if(ok){houseState.uncertaintyExtension=true;saveHouse();$('clearanceU').disabled=true;houseDetail.querySelectorAll('[data-uncertainty-decision]').forEach(b=>b.disabled=true);stationAmbient.cue('hit');}
+    };
+}
 function houseCertify() {
     const spec = HousePhysics.scenario(houseState.seed);
     const fit = houseState.clockCollarInstalled && houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
     const timing = houseState.timing && HousePhysics.time(spec, houseState.timing.divider, houseState.timing.predicted);
     openHouseDetail('Instrument certification press', `
-        <div id="housePress" class="house-press"><div class="press-die" aria-hidden="true"><i></i></div><p class="machine-legend">Load both slips before pulling the seal press.</p><div class="lab-receipt-stack">
+        ${referenceCaseMarkup()}<div id="housePress" class="house-press"><div class="press-die" aria-hidden="true"><i></i></div><p class="machine-legend">Check the reference instrument and load both slips before pulling the seal press.</p><div class="lab-receipt-stack">
           ${slipSlot('fitSlip', 'Fitting slip', fit?.accepted)}
           ${slipSlot('timeSlip', 'Timing slip', timing?.accepted)}
         </div>
-        <button class="mechanical-handle press-handle" id="houseCertify" ${houseState.certified || !houseState.fitSlip || !houseState.timeSlip ? 'disabled' : ''}>Pull seal press</button></div>
+        <button class="mechanical-handle press-handle" id="houseCertify" ${houseState.certified || !houseState.fitSlip || !houseState.timeSlip || !houseState.uncertaintyPassed ? 'disabled' : ''}>Pull seal press</button></div>
         <div id="houseCertificate" role="status"></div>`);
+    bindReferenceCase();
     function slipSlot(id, name, available) {
         const inserted = houseState[id] || houseState.certified;
         return `<div class="slip-slot" data-inserted="${Boolean(inserted)}"><strong>${name}</strong>
@@ -616,7 +656,7 @@ function houseCertify() {
             $(id).disabled = true;
             $(id).closest('.slip-slot').dataset.inserted = 'true';
             $(id + 'Status').textContent = 'Slip inserted';
-            $('houseCertify').disabled = !(houseState.fitSlip && houseState.timeSlip);
+            $('houseCertify').disabled = !(houseState.fitSlip && houseState.timeSlip && houseState.uncertaintyPassed) || houseState.certified;
             ($(id === 'fitSlip' ? 'timeSlip' : 'fitSlip').disabled ? $('houseCertify') :
                 $(id === 'fitSlip' ? 'timeSlip' : 'fitSlip')).focus();
             stationAmbient.cue('paper');
@@ -642,12 +682,13 @@ function houseCertify() {
     }
     if (houseState.certified) showCertificate();
     $('houseCertify').onclick = () => {
-        if (houseState.certified || !houseState.fitSlip || !houseState.timeSlip) return;
+        if (houseState.certified || !houseState.fitSlip || !houseState.timeSlip || !houseState.uncertaintyPassed) return;
         $('housePress').classList.add('stamped');
         houseState.certified = true;
         houseLog('Milestone', 'Instrument certificate', {
             'Clearance (mm)': fmt(fit.clearance / 100),
             'Output interval (s)': fmt(timing.measured / 100),
+            'Reference instrument': 'Precision micrometer · u = 0.01 mm',
             status: 'Released for service'
         });
         stationAmbient.cue('stamp');

@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.43
+Last reviewed release: v0.1.45
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -36,6 +36,8 @@ Use the coastal station as the reference for new areas. Keep its first-person ex
 - Record each distinct discovery once in the Research Journal and carry it through checkpoints. The red and blue books offer competing firsthand and official accounts. Use the brass loupe for optional secondary details while keeping essential readings plainly accessible.
 
 ## Puzzles and instruments
+
+- Aim for a first-play chapter duration of 45–60 minutes, including calculations and retries. Do not add mandatory navigation to polish a room. Keep optional discovery and uncertainty propagation independent of progression. Use specified instrument uncertainty rather than equating it to display resolution.
 
 - Give the player a practical reason to take a reading or make a prediction. Place the coordinates, limits, or conventions where the player would find them in a working station, such as a specification plate, handbook, chart, or receipt.
 - Use signed dials for adjustable settings and digit cylinders for fixed-place entries. Show units, sign conventions, and precision where the player enters the value. Support touch and keyboard, with direct adjustments and coarser steps where useful.

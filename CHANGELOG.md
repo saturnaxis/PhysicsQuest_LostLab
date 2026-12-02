@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.45
+
+- Finish the integration pass, preserve decimal text in document spreads, add document and discovery regression tests, and update certification playthrough coverage.
+
+## 0.1.44
+
+- Integrate a short reference-instrument uncertainty check into certification, add an optional independent clearance-uncertainty investigation, and preserve previously certified saves.
+
 ## 0.1.43
 
 - Add separate boarding, crossing and arrival views with a short non-blocking transition, retained skip action and chapter-completion journal access.

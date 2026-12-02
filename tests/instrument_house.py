@@ -212,6 +212,8 @@ with sync_playwright() as playwright:
     expect(page.locator('#fitSlipStatus')).to_have_text('Slip inserted')
     expect(page.locator('#houseCertify')).to_be_disabled()
     page.locator('#timeSlip').click()
+    page.locator('[data-reference-instrument="micrometer"]').click()
+    page.locator('#referenceTrial').click()
     page.locator('#houseCertify').click()
     expect(page.locator('#houseCertificate')).to_contain_text('MEASURE-TEST')
     close_detail()

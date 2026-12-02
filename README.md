@@ -79,3 +79,7 @@ The laboratory opens onto the optional **Roof instrument deck**. Use the specifi
 ### Playing on a phone
 
 Rotate your phone for the landscape layout. Tap **Play full screen** when available, or use **Menu → Display options** to reopen the prompt. You can dismiss it and continue in portrait, or leave fullscreen from the in-game menu.
+
+### Inspector’s reference case
+
+At the certification press, choose a reference instrument that meets the stated measurement uncertainty. The optional clearance calculation is independent of the main fitting experiment. The intended first Chapter 1 playthrough is approximately 45–60 minutes; side discoveries are optional, and there is no enforced timer.

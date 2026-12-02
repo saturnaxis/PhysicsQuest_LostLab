@@ -38,6 +38,23 @@ const HousePhysics = (() => {
         const meetsTarget = measured === scenario.target;
         return { measured, predictionMatches, meetsTarget, accepted: predictionMatches && meetsTarget };
     }
-    return { scenario, fit, time };
+    // Explicit fictional specifications; these are standard uncertainties, not resolution.
+    const referenceInstruments = Object.freeze([
+        Object.freeze({id:'rule', name:'Steel rule', resolution:1, uncertainty:0.50}),
+        Object.freeze({id:'caliper', name:'Service caliper', resolution:0.01, uncertainty:0.03}),
+        Object.freeze({id:'micrometer', name:'Precision micrometer', resolution:0.01, uncertainty:0.01})
+    ]);
+    function referenceTrial(id) {
+        const instrument=referenceInstruments.find(item=>item.id===id);
+        if(!instrument) throw Error('Select an instrument.');
+        return {...instrument, accepted:instrument.uncertainty<=0.02};
+    }
+    function clearanceUncertainty(bore,shaft,uBore,uShaft) {
+        if(![bore,shaft,uBore,uShaft].every(Number.isFinite)||uBore<0||uShaft<0) throw Error('Use finite measurements and nonnegative standard uncertainties.');
+        const clearance=bore-shaft, uncertainty=Math.hypot(uBore,uShaft);
+        const lower=clearance-uncertainty,upper=clearance+uncertainty;
+        return {clearance,uncertainty,lower,upper,accepted:lower>=0.05-1e-10&&upper<=0.15+1e-10};
+    }
+    return { scenario, fit, time, referenceInstruments, referenceTrial, clearanceUncertainty };
 })();
 if (typeof module === 'object') module.exports = HousePhysics;
