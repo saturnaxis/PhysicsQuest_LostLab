@@ -41,6 +41,9 @@
     "assets/polish/portal.webp": "image/webp",
     "assets/polish/switchboard.webp": "image/webp",
     "assets/polish/clock.webp": "image/webp",
-    "assets/polish/bench.webp": "image/webp"
+    "assets/polish/bench.webp": "image/webp",
+    "assets/polish/timer.webp": "image/webp",
+    "assets/polish/press.webp": "image/webp",
+    "assets/polish/archive.webp": "image/webp"
   }
 }

@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.33
+Last reviewed release: v0.1.34
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -89,3 +89,7 @@ Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by a
 ### Instrument scales and mechanical targets
 
 - The main caliper scale and jaw travel use the same coordinate conversion. A precise digital reading is available; do not present a schematic scale as a calibrated vernier. Preserve keyboard controls alongside dragging.
+
+### Physical evidence output
+
+- Show accepted experiment records emerging from the apparatus. Keep the same readable values in the journal, and restore the paper state without rerunning the trial.

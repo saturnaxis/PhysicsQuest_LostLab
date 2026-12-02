@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.34
+
+- Add scene-derived instrument art behind the divider, certification press and dimensional register.
+- Animate a readable timing receipt emerging from a printer slot; keep it visible on revisits.
+- Improve receipt insertion, engraved register faces and press controls without introducing another required calculation.
+
 ## 0.1.33
 
 - Use matching clock and workbench artwork in instrument close-ups; give the service hatch and hidden compartment physical latch details.

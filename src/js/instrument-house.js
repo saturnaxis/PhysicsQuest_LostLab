@@ -467,7 +467,7 @@ function houseTime() {
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
           <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
           </div>
-        </form><p id="houseTimeResult" role="status"></p><button type="button" class="clock-compartment" id="timingArchiveDrawer" ${solved?'':'hidden'}>Open released timing strip drawer</button><div id="timingArchiveNote" class="drawer-note" hidden></div>`);
+        </form><p id="houseTimeResult" role="status"></p><div class="timing-print" id="timingPrint" ${solved?"":"hidden"}><span class="print-slot" aria-hidden="true"></span><div class="printed-timing" id="printedTiming">${solved?`Reference interval · ${fmt(HousePhysics.time(spec,solved.divider,solved.predicted).measured/100)} s`:""}</div></div><button type="button" class="clock-compartment" id="timingArchiveDrawer" ${solved?'':'hidden'}>Open released timing strip drawer</button><div id="timingArchiveNote" class="drawer-note" hidden></div>`);
     houseFeedback('houseTimeResult', houseState.lastTime);
     $('timingArchiveDrawer').onclick=()=>{const text='18 October · The bench timer counted an extra interval before the carriage shutter opened. Compare the original carriage marks before assigning a cause. — M. Vale';$('timingArchiveNote').hidden=false;$('timingArchiveNote').textContent=text;if(!houseState.timingRecordRead){houseState.timingRecordRead=true;houseLog('Observation','Archived timing strip',text);}stationAmbient.cue('paper');};
     setLoupe(loupeEnabled);
@@ -548,6 +548,7 @@ function houseTime() {
         if (result.accepted) {
             for (const control of form.querySelectorAll('input, button, select')) control.disabled = true;
             $('timingArchiveDrawer').hidden=false;
+            $('timingPrint').hidden=false; $('printedTiming').textContent=`Reference interval · ${fmt(result.measured/100)} s`; stationAmbient.cue('printer');
             updateHouseRoom();
             $('houseTimeResult').tabIndex = -1;
             $('houseTimeResult').focus();
