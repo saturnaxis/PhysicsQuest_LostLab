@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.36
+Last reviewed release: v0.1.37
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -55,7 +55,7 @@ Use the coastal station as the reference for new areas. Keep its first-person ex
 
 ## Release review
 
-Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by apparatus and identify where each instruction belongs.
+Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 - Review this guide for every release. Fold changes to visuals, clue presentation, controls, navigation, sound, or accessibility into the relevant sections.
 - Set **Last reviewed release** to the release version once the review is complete. If the release includes no style changes, advance the review version after checking the diff and changelog.
@@ -101,3 +101,8 @@ Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by a
 ### Closing sequence and packaging
 
 - Travel animations have a skip path and reduced-motion equivalent. Do not add navigation screens solely for travel. Test actual Pages packaging commands, version marker, changelog and standalone build for every release.
+
+## Interconnected discovery routes
+- Each added room must offer a new perspective, a useful discovery or a shortcut, rather than an extra compulsory transition. Link visible doors to reciprocal routes; use edge turns only where the next view lies off camera. Keep return history persistent and preserve existing assignment checkpoints.
+- Optional discovery puzzles should have a physical reason for their mechanism and reveal an object, evidence, or a new understanding of a system. Do not gate the physics exercises on optional discoveries. Provide at least three local clues per new room; use readable close-ups for all essential information.
+- Generate unique environment art and crop only matching close-ups from it where appropriate. Keep controls and readable inscriptions separate from generated images. Test desktop and touch hotspot alignment and each route around a loop.

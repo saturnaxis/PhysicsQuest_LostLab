@@ -14,6 +14,7 @@ const routeMap = $('routeMapDialog');
 const blueprintLayouts = {
     'instrument-house': {
         approach:[0,0,'Approach'], 'clock-hall':[0,1,'Clock Hall'], 'reference-archive':[1,2,'Archive'],
+        'service-gallery':[2,1,'Service gallery'], 'archive-passage':[2,2,'Archive passage'], 'stock-room':[2,3,'Stock room'], 'timing-rear':[2,5,'Timing rear'],
         'stair-to-fitting-workshop':[0,2,'Workshop stair'], 'fitting-workshop':[0,3,'Fitting'],
         'stair-to-timing-workshop':[0,4,'Timing stair'], 'timing-workshop':[0,5,'Timing'],
         'stair-to-certification-office':[0,6,'Certification stair'], 'certification-office':[0,7,'Certification'],
@@ -29,7 +30,8 @@ const blueprintLayouts = {
 };
 function drawBlueprint(active, rooms, current, exits) {
     const layout = blueprintLayouts[active.id];
-    const point = id => [layout[id][0] ? 221 : 77, 30 + 36 * layout[id][1]];
+    const wide = active.id === 'instrument-house';
+    const point = id => [77 + 144 * layout[id][0], 30 + 36 * layout[id][1]];
     const continuation = exits(current).some(id => layout[id][0] === 0 && !rooms.some(room => room.id === id));
     const lines = rooms.flatMap(({id}) => exits(id).filter(to => rooms.some(room => room.id === to)).map(to => {
         const [x, y] = point(id), [tx, ty] = point(to);
@@ -40,7 +42,7 @@ function drawBlueprint(active, rooms, current, exits) {
         lines.push(`<path class="map-continuation" d="M${x} ${y}v29"/>`);
     }
     const height = Math.max(...rooms.map(room => point(room.id)[1]), 30) + 43;
-    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 300 ${height}" width="300" height="${height}">
+    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${wide?444:300} ${height}" width="${wide?444:300}" height="${height}">
       <g class="map-lines">${lines.join('')}</g>
       ${rooms.map(({id}) => {
         const [x, y] = point(id);

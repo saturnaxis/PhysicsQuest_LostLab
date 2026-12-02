@@ -1289,3 +1289,39 @@ body {
 /* Drawer is full-width on narrow displays; handle remains on the physical front when open. */
 .drawer-closeup{position:relative}.drawer-photo{width:100%;aspect-ratio:1.05;background-position:center;background-size:cover}.drawer-closeup[data-open=false] #drawerHandle{left:39%;top:39%;width:25%;height:22%}.drawer-closeup[data-open=true] .drawer-photo{position:static;width:100%;height:clamp(100px,24vw,160px);max-height:none;aspect-ratio:auto;background-position:50% 35%;background-size:cover}.drawer-closeup[data-open=true] #drawerHandle{z-index:2;top:auto;bottom:6px;left:calc(50% - 32px);width:64px;height:32px;background:none;border:0;display:grid;place-items:center}.drawer-closeup[data-open=true] #drawerHandle::after{content:'';display:block;width:40px;height:12px;border:4px solid #c8a267;border-top:0;border-radius:0 0 50% 50%;box-shadow:0 2px 3px #0008}.drawer-front{height:40px}.drawer-closeup[data-open=true] .drawer-photo{min-width:100%}
 
+
+/* Discovery machinery: physical close-ups, anchored controls and persistent reveals. */
+.discovery-machine {position:relative;isolation:isolate;min-height:250px;padding:clamp(12px,3vw,28px);border:2px solid #9d8051;border-radius:8px;background:#342a20 center/cover no-repeat;box-shadow:inset 0 0 20px #130f0a;color:#f1e1bc;display:grid;gap:12px;align-content:center;}
+.discovery-machine button {min-height:44px;touch-action:manipulation;}
+.gallery-cabinet {background-image:linear-gradient(#19120b66,#19120bbb),url('assets/instrument-house/cabinet-detail.webp');}
+.dispatch-drawers {background-image:linear-gradient(#19120b66,#19120bbb),url('assets/instrument-house/dispatch-detail.webp');}
+.trace-board {background-image:linear-gradient(#19120b99,#19120bbb),url('assets/instrument-house/trace-detail.webp');}
+.rear-grille {background-image:linear-gradient(#19120b66,#19120bbb),url('assets/instrument-house/grille-detail.webp');}
+.discovery-bolts,.grille-catches,.dispatch-row,.trace-contacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.dispatch-row,.trace-contacts {grid-template-columns:repeat(3,minmax(0,1fr));}
+.cabinet-bolt,.grille-catches button,.dispatch-handle {position:relative;background:linear-gradient(110deg,#403321,#775c39,#3f301e);border:1px solid #be9c5f;color:#f4e1b3;box-shadow:inset 0 1px 2px #e3c18c66;}
+.cabinet-bolt i,.grille-catches i,.dispatch-handle i {display:block;width:65%;height:12px;border-radius:5px;background:linear-gradient(#e2c88d,#98713d 55%,#684b29);border:1px solid #e9d49f;margin:auto;transition:transform .25s;box-shadow:0 3px 3px #120e0b99;}
+.cabinet-bolt:first-child[aria-pressed=true] i {transform:translateX(-20%)}
+.cabinet-bolt:last-child[aria-pressed=true] i {transform:translateX(20%)}
+.grille-catches [aria-pressed=true] i {transform:rotate(55deg)}
+.cabinet-pull {background:linear-gradient(#b3965d,#6b4a2b);border:1px solid #c7a66e;color:#211a12;font-weight:bold;}
+.cabinet-interior {padding:14px;background:#20180f;border:2px inset #8c633a;box-shadow:inset 0 6px 16px #0009;text-align:center;}
+.cabinet-interior[hidden],.discovery-machine [hidden] {display:none!important;}
+.service-tag {border-radius:45%;background:linear-gradient(130deg,#e0c383,#9a703d);color:#35291a;min-width:90px;font:bold 1.2rem Georgia,serif;}
+.dispatch-paper {background:#e6d4ad;color:#433824;border:1px solid #ae9360;padding:12px;font-family:Georgia,serif;}
+.dispatch-handle span {display:block;font-family:monospace;margin-bottom:7px;}
+.trace-board svg {width:100%;max-height:160px;background:#342818a8;border:1px solid #ad9259;}
+.trace-contacts [aria-pressed=true] {background:#ad965b;color:#1e1b12;}
+.inlet-lamp {display:inline-block;width:18px;height:18px;border-radius:50%;background:#4c5547;border:3px solid #ab925f;}
+.inlet-lamp.live {background:#d3ed9c;box-shadow:0 0 16px #bce88c;}
+@media(prefers-reduced-motion:reduce){.discovery-machine *{transition:none!important;}}
+
+/* Small turn chevrons only where a new direction is not depicted in the main view. */
+.house-scene:is([data-room="clock-hall"],[data-room="fitting-workshop"],[data-room="reference-archive"],[data-room="timing-workshop"]) .discovery-target[data-turn]:not([data-turn=""])::after,
+.house-scene[data-room="archive-passage"] [data-house-target="reference-archive"]::after,
+.house-scene[data-room="stock-room"] [data-house-target="archive-passage"]::after {content:'‹';position:absolute;inset:0;display:grid;place-items:center;color:#f3dbad;font:700 clamp(22px,4vw,42px) Georgia,serif;text-shadow:0 2px 5px #0c0a07;pointer-events:none;}
+.house-scene .discovery-target[data-turn="right"]::after {content:'›' !important;}
+.house-scene .discovery-target[data-turn="back"]::after {content:'↶' !important;}
+/* The new clue plates and scraps are tangible objects; their full readings are accessible on inspection. */
+.house-scene:is([data-room="service-gallery"],[data-room="archive-passage"],[data-room="stock-room"],[data-room="timing-rear"]) .house-evidence-target::before {content:'';position:absolute;inset:26% 12%;background:repeating-linear-gradient(0deg,transparent 0 3px,#51432d80 3px 4px,transparent 4px 6px),linear-gradient(125deg,#bda578,#e0cea4 45%,#a18a5c);border:1px solid #77623d;box-shadow:0 2px 3px #140e0880;transform:rotate(-2deg);opacity:.9;pointer-events:none;}
+.house-scene:is([data-room="service-gallery"],[data-room="archive-passage"],[data-room="stock-room"],[data-room="timing-rear"]) .house-evidence-target:is([data-house-target$="pipe"],[data-house-target$="conduit"],[data-house-target$="shelf"])::before {content:none;}

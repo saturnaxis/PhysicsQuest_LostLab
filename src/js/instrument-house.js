@@ -27,6 +27,8 @@ for (const {id, from, to, retained} of houseFlights) {
 const houseParents = Object.fromEntries(Object.entries(houseRoutes)
     .filter(([parent]) => parent !== 'tram-ride' && !houseFlights.some(flight => flight.id === parent && !flight.retained))
     .flatMap(([parent, children]) => children.map(child => [child, parent])));
+for (const id of discoveryRooms) houseRoutes[id] = [];
+for (const [a,b] of discoveryLinks) { houseRoutes[a].push(b); houseRoutes[b].push(a); }
 function houseCanEnter(room, progress) {
     if (!house.rooms.some(entry => entry.id === room)) return false;
     const flight = houseFlights.find(item => item.id === room);
@@ -44,7 +46,7 @@ function houseLocation(room, view = 0) {
 function newHouse(seed = 'DEMO-01') {
     return {
         schema: 1, seed, location: houseLocation('approach'), visitedRooms: ['approach'],
-        clues: {}, notes: '', entries: [], collar: '', divider: '1', prediction: 0,
+        routeHistory: [], clues: {}, notes: '', entries: [], collar: '', divider: '1', prediction: 0,
         fit: null, collarPacked: false, clockCollarInstalled: false, timing: null, certified: false, archive: false, lastFit: null, lastTime: null
     };
 }
@@ -53,6 +55,7 @@ function validHouse(progress) {
     if (progress?.schema !== 1 || typeof progress.seed !== 'string' || !/^[A-Z0-9_-]{1,32}$/.test(progress.seed) ||
         !houseCanEnter(progress.location?.room, progress) || progress.location.area !== house.id ||
         !house.rooms.find(room => room.id === progress.location.room).views.includes(progress.location.viewpoint) ||
+        !validDiscovery(progress) || (progress.routeHistory !== undefined && (!Array.isArray(progress.routeHistory) || progress.routeHistory.length > 100 || !progress.routeHistory.every(id => house.rooms.some(r=>r.id===id) && houseCanEnter(id,progress)))) ||
         !Array.isArray(progress.visitedRooms) || !progress.visitedRooms.includes(progress.location.room) ||
         !progress.visitedRooms.every(room => house.rooms.some(entry => entry.id === room)) ||
         !progress.clues || typeof progress.clues !== 'object' || Array.isArray(progress.clues) ||
@@ -115,7 +118,7 @@ function normalizeHouse(progress) {
         const destination = flight && (!flight.retained || viewpoint !== 'entry') ?
                 (viewpoint === 'landing' && houseCanEnter(flight.to, progress) ? flight.to : flight.from) : room;
         const visited = progress.visitedRooms.filter(id => !houseFlights.some(item => item.id === id && !item.retained));
-        return {...progress, location:houseLocation(destination),
+        return {...progress, routeHistory:(progress.routeHistory??[]).filter(id=>!houseFlights.some(f=>f.id===id&&!f.retained)), location:houseLocation(destination),
             visitedRooms:[...new Set([...visited, destination])],
             ...(progress.clockCollarInstalled === undefined ? {clockCollarInstalled:Boolean(progress.fit), collarPacked:Boolean(progress.fit)} : {})};
     }
@@ -156,7 +159,22 @@ function fittingShortcut(from, to) {
 function houseGo(room) {
     const from = houseState.location.room;
     if (!houseCanEnter(room, houseState) || !(houseRoutes[from].includes(room) || houseParents[from] === room || fittingShortcut(from, room))) return;
+    houseState.routeHistory = [...(houseState.routeHistory??[]),from].slice(-100);
     setHouseLocation(room, 0);
+}
+function houseBack() {
+    const room=houseState.location.room;
+    const history=houseState.routeHistory??[];
+    if(room==='fitting-workshop' && fittingShortcut(room,'clock-hall') && history.at(-1)!=='stock-room') {
+        const index=history.lastIndexOf('clock-hall');
+        houseState.routeHistory=index>=0?history.slice(0,index):[];
+        setHouseLocation('clock-hall',0);return;
+    }
+    if(history.length){const previous=history.pop();setHouseLocation(previous,0);return;}
+    if(room==='clock-hall'&&arrivalHouseActive){movePantheon(pantheonLength);return;}
+    if(houseParents[room]) {setHouseLocation(houseParents[room],0);return;}
+    if(discoveryRooms.includes(room)){const previous=houseRoutes[room].find(id=>houseCanEnter(id,houseState));if(previous)setHouseLocation(previous,0);return;}
+    if(arrivalHouseActive) movePantheon(pantheonLength);
 }
 function setHouseLocation(room, view) {
     houseState.location = houseLocation(room, view);
@@ -215,6 +233,7 @@ const houseClues = {
     'ih-roof-lamp': ['Tram supply lamp', () => 'GREEN: generator supply available. This same lamp is visible from the roof stair.'],
     'ih-archive': ['Pendulum maker’s notebook', () => 'This independent bench reference checks the time scale used by clock makers. For a small swing, period depends on length L (m) and gravitational acceleration g (m/s²). A dimensionless constant may multiply the result. Find the relationship whose units reduce to time.']
 };
+Object.assign(houseClues, discoveryClues);
 const houseFormulas = [
     ['ih-clearance', 'Diametral clearance', 'Clearance = bore diameter − shaft diameter. 1 cm = 10 mm.'],
     ['ih-timer-manual', 'Pulse divider', 'T = N/f, where T is interval in s, N is pulses per output and f is input pulses per second.'],
@@ -247,7 +266,7 @@ function houseEvidence(id) {
         houseLog('Observation', title, data);
     }
     stationAmbient.cue('paper');
-    const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification'].includes(id) ? 'paper' :
+    const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification','ih-gallery-ledger','ih-passage-note','ih-stock-note','ih-rear-log'].includes(id) ? 'paper' :
         ['ih-timer-manual', 'ih-archive'].includes(id) ? 'book' : 'brass';
     const manual = id === 'ih-timer-manual' ? bookSpread([
         ['Count the incoming pulses', 'The clock sends an even train of pulses. Divide the count in the clock log by the logged time to find the input rate f in pulses per second. The divider sends one output for every N input pulses. Its output interval is T = N ÷ f.'],
@@ -715,9 +734,14 @@ const houseScenes = {
             ['Investigate pendulum dimensions', 'archive', 68, 46, 36, 57, 5]]
     }
 };
-Object.assign(houseScenes, extensionScenes);
+Object.assign(houseScenes, extensionScenes, discoveryScenes);
+// Edge turns lead to new real views, not duplicate transition frames.
+houseScenes['clock-hall'].targets.push(['Turn left toward the clock service gallery','service-gallery',7,87,12,15]);
+houseScenes['reference-archive'].targets.push(['Turn left into the archive passage','archive-passage',7,48,12,25]);
+houseScenes['fitting-workshop'].targets.push(['Turn left into the stock room','stock-room',7,48,12,20]);
+houseScenes['timing-workshop'].targets.push(['Turn right to inspect the timing service wall','timing-rear',93,87,12,15]);
 const houseActions = {'clock-service':openReferenceClock, fit: houseFit, time: houseTime, certify: houseCertify, archive: houseArchive,
-    generator: openGenerator, tram: openTram, towernote: showTowerArrival};
+    generator: openGenerator, tram: openTram, towernote: showTowerArrival, ...discoveryActions};
 const houseRepairViews = {
     'timing-workshop': ['timing', 'The escapement is idle.', 'The escapement is engaged and the timing wheel is lit.'],
     'generator-room': ['generator', 'The generator flywheel is stopped.', 'The generator flywheel is engaged and the coil is live.'],
@@ -762,7 +786,7 @@ function updateHouseRoom() {
         const target = button.dataset.houseTarget;
         if (houseRoutes[room].includes(target)) {
             button.disabled = !houseCanEnter(target, houseState);
-            button.dataset.cursor = button.disabled ? 'inspect' : target === 'stair-to-timing-workshop' ? 'right' : 'forward';
+            button.dataset.cursor = button.disabled ? 'inspect' : button.dataset.turn || (target === 'stair-to-timing-workshop' ? 'right' : 'forward');
         }
     }
 }
@@ -779,10 +803,11 @@ function renderHouse() {
         const onward = houseRoutes[room].includes(target) || target === 'climb';
         const cursor = onward ? (houseCanEnter(target, houseState) || target === 'climb' ? 'forward' : 'inspect') :
             (Object.hasOwn(houseClues, target) || target === 'towernote' ? 'inspect' : 'operate');
+        const turn=label.startsWith('Turn left')?'left':label.startsWith('Turn right')?'right':label.startsWith('Turn back')?'back':'';
         const timingTurn = target === 'stair-to-timing-workshop';
         const timingClimb = target === 'climb' && room === 'stair-to-timing-workshop';
         const cue = timingTurn || timingClimb ? 'Timing Workshop' : '';
-        return `<button type="button" class="discovery-target ${cue ? 'timing-route-cue' : ''} ${Object.hasOwn(houseClues, target) ? 'house-evidence-target' : ''}" data-house-target="${target}" data-cursor="${cursor}"
+        return `<button type="button" class="discovery-target ${cue ? 'timing-route-cue' : ''} ${Object.hasOwn(houseClues, target) ? 'house-evidence-target' : ''}" data-house-target="${target}" data-turn="${turn}" data-cursor="${turn || cursor}"
             style="--left:${x - w / 2}%;--top:${y - h / 2}%;--width:${w}%;--height:${h}%" aria-label="${label}">${cue ? `<span aria-hidden="true">${cue}</span>` : ''}</button>`;
     };
     const available = def.targets.filter(([, , , , , , stage = 1]) => stage <= houseStage).map(target => {
@@ -804,7 +829,7 @@ function renderHouse() {
           ${room === 'clock-hall' ? '<i class="reference-clock" aria-hidden="true"></i>' : ''}
           ${room === 'certification-office' ? '<i class="permit-jewel" aria-hidden="true"></i>' : ''}
           ${room === 'generator-room' || room === 'tram-platform' || flight?.to === 'tram-platform' ? '<i class="tram-jewel" aria-hidden="true"></i>' : ''}
-          ${houseParents[room] || arrivalHouseActive && room === 'approach' ? '<button type="button" class="discovery-target edge-back" data-cursor="back" id="roomBack" aria-label="Back"></button>' : ''}
+          ${houseParents[room] || houseState.routeHistory?.length || discoveryRooms.includes(room) || arrivalHouseActive && room === 'approach' ? '<button type="button" class="discovery-target edge-back" data-cursor="back" id="roomBack" aria-label="Back"></button>' : ''}
         </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>`;
     for (const target of $('room').querySelectorAll('[data-house-target]')) {
         target.onclick = () => {
@@ -817,12 +842,7 @@ function renderHouse() {
         };
     }
     if ($('skipTramJourney')) $('skipTramJourney').onclick = () => houseGo('tower-landing');
-    if ($('roomBack')) $('roomBack').onclick = () => {
-        if (room === 'fitting-workshop' && fittingShortcut(room, 'clock-hall')) houseGo('clock-hall');
-        else if (room === 'clock-hall' && arrivalHouseActive) movePantheon(pantheonLength);
-        else if (houseParents[room]) houseGo(houseParents[room]);
-        else movePantheon(pantheonLength);
-    };
+    if ($('roomBack')) $('roomBack').onclick = houseBack;
     updateHouseRoom();
     if (room === 'clock-hall' || flight?.from === 'timing-workshop') stationAmbient.cue(houseState.fit && houseState.clockCollarInstalled !== false ? 'clock-steady' : 'clock-miss');
 }

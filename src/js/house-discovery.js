@@ -1,0 +1,73 @@
+'use strict';
+// Optional discoveries use the same checkpoint/journal as the scientific apparatus.
+const discoveryRooms = ['service-gallery','archive-passage','stock-room','timing-rear'];
+const discoveryLinks = [
+    ['clock-hall','service-gallery'], ['service-gallery','archive-passage'],
+    ['archive-passage','reference-archive'], ['archive-passage','stock-room'],
+    ['stock-room','fitting-workshop'], ['stock-room','timing-rear'], ['timing-rear','timing-workshop']
+];
+const discoveryFlags = ['galleryOpen','serviceToken','stockOpen','stockRecord','signalTrace','rearCover','rearRecord'];
+function validDiscovery(progress) {
+    return discoveryFlags.every(k => progress[k] === undefined || typeof progress[k] === 'boolean') &&
+        (!progress.serviceToken || progress.galleryOpen === true) && (!progress.stockOpen || progress.serviceToken === true) &&
+        (!progress.stockRecord || progress.stockOpen === true) && (!progress.rearRecord || progress.rearCover === true && progress.clockCollarInstalled === true);
+}
+const discoveryClues = {
+    'ih-gallery-bolts':['Cabinet keeper marks',()=> 'Both horizontal bolts engage the frame. Slide each away from the meeting edge before pulling the handle.'],
+    'ih-gallery-ledger':['Service gallery ledger',()=> 'The brass tag marked S-02 opens the stock-room dispatch drawer. The cabinet is where the spare tag is kept.'],
+    'ih-gallery-pipe':['Clock service line',()=> 'The upper brass conduit carries the reference signal toward the timing workshop. The gallery also leads to the archive passage.'],
+    'ih-passage-map':['Service route diagram',()=> 'Signal travels from the reference clock to the divider and then to the certification press. The brass board was used to trace the three stations in that order.'],
+    'ih-passage-note':['Archive margin note',()=> 'The route diagram traces signals, not the mains supply. The clock channel must be checked before the divider channel.'],
+    'ih-passage-door':['Library door plate',()=> 'The reference archive opens off this passage; the stock-room is through the opposite doorway.'],
+    'ih-stock-stamp':['Dispatch drawer stamp',()=> 'The narrow drawer with the S-02 brass escutcheon is reserved for service records. It takes the matching tag from the service gallery.'],
+    'ih-stock-note':['Stores ledger',()=> 'The spare collar shipment was checked on 17 October. The dispatch slip is filed in the locked service drawer, not with the loose stock.'],
+    'ih-stock-shelf':['Stock-room inventory',()=> 'Tools and stock parts are kept here. The fitting bench is through the left door, and the service stair leads toward the timing room.'],
+    'ih-rear-plate':['Inspection grille plate',()=> 'The inspection cover is held by two catches. Swing them clear to see the reference signal indicator.'],
+    'ih-rear-conduit':['Signal conduit',()=> 'A steady beat at the inlet is evidence that the clock has been restored. The output controller is on the other side of the wall.'],
+    'ih-rear-log':['Shift note',()=> 'The old inlet record is held by the inspection cover. A live reference signal releases its retaining clip.']
+};
+const discoveryScenes = {
+ 'service-gallery':{art:'assets/instrument-house/service-gallery.webp',description:'A service cabinet between a library doorway and a clock-side arch.',targets:[
+   ['Turn left through the library doorway','archive-passage',16,54,25,61],['Turn right toward the clock','clock-hall',85,55,25,64],
+   ['Inspect the cabinet keeper marks','ih-gallery-bolts',55,49,20,7],['Read the service ledger','ih-gallery-ledger',50,23,17,9],['Follow the brass conduit','ih-gallery-pipe',32,33,10,21],['Open the service cabinet','gallery-cabinet',54,63,24,25]]},
+ 'archive-passage':{art:'assets/instrument-house/archive-passage.webp',description:'A brass tracing board hangs between two doors in a book-lined passage.',targets:[
+   ['Turn left to the service gallery','service-gallery',22,57,23,59],['Turn right to the stock room','stock-room',86,55,19,60],['Turn left toward the reference archive','reference-archive',7,28,12,30],
+   ['Read the service route diagram','ih-passage-map',54,31,26,8],['Read the archive margin note','ih-passage-note',13,87,22,14],['Inspect the library door plate','ih-passage-door',69,64,9,10],['Trace the signal route','signal-board',54,48,28,24]]},
+ 'stock-room':{art:'assets/instrument-house/stock-room.webp',description:'A bank of oak drawers and tools between a workroom and an iron stair.',targets:[
+   ['Turn left into Fitting Workshop','fitting-workshop',13,51,22,58],['Turn right up the service stair','timing-rear',92,43,15,57],['Turn back toward the archive passage','archive-passage',8,84,12,12],
+   ['Read the dispatch drawer stamp','ih-stock-stamp',55,51,22,7],['Read the stores ledger','ih-stock-note',42,17,18,9],['Inspect the stock shelves','ih-stock-shelf',65,32,25,20],['Inspect the dispatch drawers','stock-drawer',54,64,45,22]]},
+ 'timing-rear':{art:'assets/instrument-house/timing-rear.webp',description:'A service wall with a belt drive and a three-panel inspection grille.',targets:[
+   ['Turn left toward the stock room','stock-room',12,59,21,59],['Turn right into the Timing Workshop','timing-workshop',92,58,15,60],
+   ['Read the inspection grille plate','ih-rear-plate',47,42,22,7],['Inspect the signal conduit','ih-rear-conduit',55,25,48,20],['Read the shift note','ih-rear-log',48,76,22,9],['Open the inspection grille','rear-grille',51,55,43,18]]}
+};
+function discoveryNote(flag,title,text) {
+    if (!houseState[flag]) {houseState[flag]=true;houseLog('Observation',title,text);}
+    return text;
+}
+function galleryCabinet() {
+    let left=Boolean(houseState.galleryOpen),right=left;
+    openHouseDetail('Service cabinet',`<div class="discovery-machine gallery-cabinet"><div class="discovery-bolts"><button type="button" id="galleryLeft" class="cabinet-bolt" aria-label="Slide left cabinet bolt" aria-pressed="${left}"><i></i></button><button type="button" id="galleryRight" class="cabinet-bolt" aria-label="Slide right cabinet bolt" aria-pressed="${right}"><i></i></button></div><button type="button" id="galleryHandle" class="cabinet-pull" ${left&&right?'':'aria-disabled="true"'}>Pull cabinet handle</button><div id="galleryInterior" class="cabinet-interior" ${houseState.galleryOpen?'':'hidden'}><button type="button" id="takeServiceTag" class="service-tag" ${houseState.serviceToken?'hidden':''}>S–02</button><span id="galleryEmpty" ${houseState.serviceToken?'':'hidden'}>Empty tag hook</span><p>Stock-room dispatch drawer</p></div></div><p id="galleryStatus" role="status"></p>`);
+    const refresh=()=>{ $('galleryLeft').setAttribute('aria-pressed',String(left));$('galleryRight').setAttribute('aria-pressed',String(right));$('galleryHandle').setAttribute('aria-disabled',String(!(left&&right)));};
+    $('galleryLeft').onclick=()=>{if(houseState.galleryOpen)return;left=!left;refresh();stationAmbient.cue('latch');};
+    $('galleryRight').onclick=()=>{if(houseState.galleryOpen)return;right=!right;refresh();stationAmbient.cue('latch');};
+    $('galleryHandle').onclick=()=>{if(!left||!right){$('galleryStatus').textContent='A keeper still holds the cabinet shut.';return;}houseState.galleryOpen=true;saveHouse();$('galleryInterior').hidden=false;stationAmbient.cue('drawer');};
+    $('takeServiceTag').onclick=()=>{discoveryNote('serviceToken','Dispatch service tag','S-02 · stock-room dispatch drawer.');$('takeServiceTag').hidden=true;$('galleryEmpty').hidden=false;$('galleryStatus').textContent='Service tag collected.';stationAmbient.cue('key');};
+}
+function stockDrawer() {
+    openHouseDetail('Dispatch drawers',`<div class="discovery-machine dispatch-drawers"><div class="dispatch-row">${['S-01','S-02','S-03'].map(id=>`<button type="button" class="dispatch-handle" data-dispatch="${id}"><span>${id}</span><i></i></button>`).join('')}</div><div id="dispatchInterior" class="cabinet-interior" ${houseState.stockOpen?'':'hidden'}><button type="button" id="dispatchRecord" class="dispatch-paper">17 October · Dispatch slip</button><p id="dispatchText" ${houseState.stockRecord?'':'hidden'}>A worn collar was reported before the demonstration. The replacement shipment arrived too late to install.</p></div></div><p id="dispatchStatus" role="status">${houseState.serviceToken?'The S-02 service tag is in your satchel.':'The service drawers have stamped locks.'}</p>`);
+    for(const drawer of houseDetail.querySelectorAll('[data-dispatch]')) drawer.onclick=()=>{if(drawer.dataset.dispatch!=='S-02'||!houseState.serviceToken){$('dispatchStatus').textContent=houseState.serviceToken?'The tag does not fit this lock.':'The drawer is locked. Its stamp identifies the service tag.';return;}houseState.stockOpen=true;saveHouse();$('dispatchInterior').hidden=false;stationAmbient.cue('drawer');};
+    $('dispatchRecord').onclick=()=>{$('dispatchText').textContent=discoveryNote('stockRecord','Delayed collar shipment','17 October · A worn collar was reported before the demonstration. The replacement shipment arrived too late to install.');$('dispatchText').hidden=false;stationAmbient.cue('paper');};
+}
+function signalBoard() {
+    let sequence=[]; const expected=['clock','divider','press'];
+    openHouseDetail('Signal tracing board',`<div class="discovery-machine trace-board"><svg viewBox="0 0 320 145" aria-hidden="true"><path d="M45 105H160V40H275V105" stroke="#33291e" stroke-width="12" fill="none"/><path id="traceLine" d="M45 105H160V40H275V105" stroke="${houseState.signalTrace?'#dce79d':'#93754a'}" stroke-width="5" fill="none"/><circle cx="45" cy="105" r="10" fill="#c7aa67"/><circle cx="160" cy="40" r="10" fill="#c7aa67"/><circle cx="275" cy="105" r="10" fill="#c7aa67"/></svg><div class="trace-contacts">${[['press','Press'],['clock','Clock'],['divider','Divider']].map(([id,label])=>`<button type="button" data-trace="${id}" aria-pressed="false">${label}</button>`).join('')}</div><p id="traceRecord" ${houseState.signalTrace?'':'hidden'} class="dispatch-paper">Trace verified · The reference input, divider and certification channel are independently logged.</p></div><p id="traceStatus" role="status">Touch the contacts in signal-flow order.</p>`);
+    for(const contact of houseDetail.querySelectorAll('[data-trace]')) contact.onclick=()=>{if(houseState.signalTrace)return;const next=contact.dataset.trace;if(next!==expected[sequence.length]){sequence=[];for(const b of houseDetail.querySelectorAll('[data-trace]'))b.setAttribute('aria-pressed','false');$('traceStatus').textContent='The trace breaks. Start again at the signal source.';return;}sequence.push(next);contact.setAttribute('aria-pressed','true');stationAmbient.cue('detent');$('traceStatus').textContent=sequence.length===3?'Trace complete.':'Contact engaged.';if(sequence.length===3){discoveryNote('signalTrace','Service signal trace','Clock → divider → certification press. The channels are independently logged.');$('traceLine').setAttribute('stroke','#dce79d');$('traceRecord').hidden=false;stationAmbient.cue('latch');}};
+}
+function rearGrille() {
+    let catches=[false,false];
+    openHouseDetail('Inspection grille',`<div class="discovery-machine rear-grille"><div class="grille-catches">${[0,1].map(i=>`<button type="button" data-catch="${i}" aria-pressed="${Boolean(houseState.rearCover)}" aria-label="Swing ${i?'right':'left'} catch clear"><i></i></button>`).join('')}</div><button type="button" id="rearOpen" class="cabinet-pull">Lift inspection cover</button><div class="cabinet-interior" id="rearInterior" ${houseState.rearCover?'':'hidden'}><span class="inlet-lamp ${houseState.clockCollarInstalled?'live':''}"></span><p>${houseState.clockCollarInstalled?'Steady reference beat':'No reference beat'}</p><button type="button" id="rearRecord" class="dispatch-paper" ${houseState.clockCollarInstalled?'':'disabled'}>Release inlet record</button><p id="rearRecordText" ${houseState.rearRecord?'':'hidden'}>The inlet registered missed pulses before the emergency stop. This establishes a timing fault, not its sole cause.</p></div></div><p id="rearStatus" role="status"></p>`);
+    for(const b of houseDetail.querySelectorAll('[data-catch]'))b.onclick=()=>{if(houseState.rearCover)return;let i=Number(b.dataset.catch);catches[i]=!catches[i];b.setAttribute('aria-pressed',String(catches[i]));stationAmbient.cue('latch');};
+    $('rearOpen').onclick=()=>{if(!houseState.rearCover&&!catches.every(Boolean)){$('rearStatus').textContent='The catches still hold the cover.';return;}houseState.rearCover=true;saveHouse();$('rearInterior').hidden=false;stationAmbient.cue('drawer');};
+    $('rearRecord').onclick=()=>{if(!houseState.clockCollarInstalled||!houseState.rearCover)return;$('rearRecordText').textContent=discoveryNote('rearRecord','Timing inlet incident record','The inlet registered missed pulses before the emergency stop. This establishes a timing fault, not its sole cause.');$('rearRecordText').hidden=false;stationAmbient.cue('paper');};
+}
+const discoveryActions={'gallery-cabinet':galleryCabinet,'stock-drawer':stockDrawer,'signal-board':signalBoard,'rear-grille':rearGrille};

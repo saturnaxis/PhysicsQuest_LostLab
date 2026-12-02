@@ -401,6 +401,7 @@ function paintPhysicalInventory() {
     box.hidden = !h && !a;
     if (box.hidden) return;
     const items = [['loupe','Brass loupe','Examine markings on instruments']];
+    if (h?.serviceToken) items.push(['tool','S-02 dispatch tag','Stock-room service drawer']);
     if (a?.serviceTool) items.push(['tool','Service key','Warden’s maintenance tool']);
     if (h?.collarPacked && !h.clockCollarInstalled) items.push(['collar','Collar '+h.fit.collar,'Tested replacement for the clock']);
     if (h?.fit && !h.fitSlip && !h.certified) items.push(['paper','Fitting receipt','Clearance test record']);

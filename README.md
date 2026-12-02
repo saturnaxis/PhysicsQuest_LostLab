@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.30**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
+Current version: **0.1.37**. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
 
 **A scientific mystery for University Physics I**
 
@@ -12,7 +12,7 @@ Choose **New Campaign** to enter the Arrival Hall. Investigate the hall, examine
 
 ## Play
 
-Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline.
+Open the [online game](https://saturnaxis.github.io/PhysicsQuest_LostLab/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest_LostLab/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline.
 
 Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap the path to reach the station threshold, then enter the Survey Office. Inspect objects as you find them. Operate dials with the mouse, touch, keyboard arrow keys, or adjustment buttons. In the Survey Office, open the chart, handbook and technician’s note to plan your alignment. Inspect the console to set the dials and pull the lever. When the receiver beacon lights, use the office door to enter the Test Laboratory. In the Test Laboratory, turn left for the flight timer. Turn right for the roof staircase, then right again for the speed bench. Click the stairs to reach the roof. Take the printed receipts and feed both into the station computer to unlock the launcher door. Take the laboratory door to the launcher. There, inspect the desk and drafting table for the launch parameters and trajectory clues. File a plan at the drafting table and use it to set the launch speed. You can also test-fire and observe the result before drafting. Follow the room exits to advance and use the back arrow to retrace your route. Turn to inspect equipment and use the digit cylinders to enter predictions and drafting calculations. Follow the rear passage to the departure dock. Inspect the ferry clues, then select the wheelhouse to board. Open Working Notes from the Field Satchel and press Enter to save each note.
 
@@ -20,7 +20,7 @@ Enter the investigation code supplied by your instructor, or use `DEMO-04` to ex
 
 Choose **Select Chapter → Chapter 1 · Instrument House**. Enter your investigation code at the approach, or use `DEMO-01`.
 
-Explore the clock hall, workshops and archive to restore the Instrument House. Inspect machinery, collect parts and records, and use the Field Satchel to see what you are carrying. The building’s instruments depend on one another; if a machine is idle, investigate its supply or input. The rooftop tram connects to the next district.
+Explore the clock hall, workshops and archive to restore the Instrument House. Inspect machinery, collect parts and records, and use the Field Satchel to see what you are carrying. The building’s instruments depend on one another; if a machine is idle, investigate its supply or input. Look left and right for alternate routes through the building; optional discoveries reveal more of its history. The rooftop tram connects to the next district.
 
 Click objects in each scene, use Tab to focus them, or open **Room objects and doors** for named buttons. **Field Satchel → Research journal** keeps evidence, trials, notes and discovered formulas. The field book selector switches between available chapters in the current mode. Instrument House exports include a Markdown journal and a CSV of apparatus trials.
 

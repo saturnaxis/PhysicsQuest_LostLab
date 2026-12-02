@@ -47,6 +47,14 @@
     "assets/polish/stair-middle.webp": "image/webp",
     "assets/polish/stair-upper.webp": "image/webp",
     "assets/polish/tram-crossing.webp": "image/webp",
-    "assets/polish/tower-arrival.webp": "image/webp"
+    "assets/polish/tower-arrival.webp": "image/webp",
+    "assets/instrument-house/service-gallery.webp": "image/webp",
+    "assets/instrument-house/stock-room.webp": "image/webp",
+    "assets/instrument-house/archive-passage.webp": "image/webp",
+    "assets/instrument-house/timing-rear.webp": "image/webp",
+    "assets/instrument-house/cabinet-detail.webp": "image/webp",
+    "assets/instrument-house/dispatch-detail.webp": "image/webp",
+    "assets/instrument-house/trace-detail.webp": "image/webp",
+    "assets/instrument-house/grille-detail.webp": "image/webp"
   }
 }

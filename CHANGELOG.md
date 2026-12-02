@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.37
+
+- Add four illustrated Instrument House views and reciprocal service routes, including a loop through the archive and stock room.
+- Add optional cabinet, dispatch drawer, signal trace and inspection grille discoveries with persistent objects and journal evidence.
+- Preserve the original physics route, chapter assignments, and checkpoint compatibility; add navigation history and new map locations.
+- Add generated WebP scenes and matching cropped close-ups; remove unreferenced assets, unused legacy JavaScript and superseded planning documents.
+- Verify the custom Pages build and release package; update user-facing documentation.
+
 ## 0.1.36
 
 - Separate the tram crossing and tower landing framing, preserve the painted carriage edge and provide a skip/disembark action.
