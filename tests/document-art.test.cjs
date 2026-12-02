@@ -15,3 +15,11 @@ test('merged release retains discovery module, generated document assets and inv
  assert.match(css,/house-evidence-target::before,\.house-scene \.house-evidence-target::after\{content:none!important;display:none!important\}/);
  assert.ok(css.includes('.show-hotspots .discovery-target'));assert.ok(css.includes('.discovery-target:focus-visible'));
 });
+test('worn note variants are bundled and tied to fixed clue locations',()=>{
+ const manifest=JSON.parse(read('src/asset-manifest.json')).assets,css=read('src/style.css');
+ for(const asset of ['sticky-note','sticky-note-torn','sticky-note-taped']){
+  const path='assets/paper/'+asset+'.webp'; assert.equal(manifest[path],'image/webp');assert.ok(css.includes(path));assert.ok(fs.statSync(require('node:path').join(__dirname,'../src',path)).size>1000);
+ }
+ assert.match(css,/#houseDetail \.doc-sticky, \.arrival-postit \{ --doc-sticky:var\(--doc-sticky-taped\)/);
+ assert.match(css,/#ferryEvidence \.doc-sticky, #launchClue\.evidence-postit \{ --doc-sticky:var\(--doc-sticky-torn\)/);
+});

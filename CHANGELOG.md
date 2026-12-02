@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.47
+
+- Integrate four distinct generated wooden trail signs with faded cursive markings into the original Pantheon Walk scenes. Plant each beside the route with scene-scaled proportions and contact shadows. Replace CSS sign placeholders with invisible, accessible inspection hotspots aligned to the artwork. Preserve all clue messages, statue interactions, routes and saved evidence.
+
+## 0.1.46
+
+- Replace the clean sticky note with three faded, worn paper surfaces: nicked, torn, and taped with a curled corner. Assign stable variants to the Survey Office, Instrument House, launcher and ferry. Keep clue text live, readable and separate from the artwork. No puzzle, route or checkpoint changes.
+
 ## 0.1.45
 
 - Finish the integration pass, preserve decimal text in document spreads, add document and discovery regression tests, and update certification playthrough coverage.

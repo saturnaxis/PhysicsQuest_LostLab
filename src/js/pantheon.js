@@ -41,11 +41,12 @@ const statueTargets = [
     [[1, 10, 20, 81], [77, 15, 22, 77]]
 ];
 const pantheonLength = pantheonSections.length;
+// The artwork includes a planted sign in each view. Bounds are in source-image percentages.
 const pantheonMarkers = [
-    ['Warden’s trail marker', 'Follow the stone figures to the bridge. The workshop tower stands on the far bank.', 35, 89],
-    ['Groundskeeper’s mark', 'The worn lane to the crossing is the service route. The upper path was closed after the surge.', 68, 87],
-    ['Bridge service crest', 'Instrument House service route · Across the bridge, follow the tower clock.', 62, 82],
-    ['Service entrance sign', 'Instrument House · Reference Clock Hall. Repairs and calibration through this door.', 66, 87]
+    ['Warden’s trail marker', 'Follow the stone figures to the bridge. The workshop tower stands on the far bank.', 27.86, 80.66, 7.29, 16.8],
+    ['Groundskeeper’s mark', 'The worn lane to the crossing is the service route. The upper path was closed after the surge.', 21.74, 78.12, 7.55, 17.97],
+    ['Bridge service crest', 'Instrument House service route · Across the bridge, follow the tower clock.', 71.35, 81.45, 6.38, 16.02],
+    ['Service entrance sign', 'Instrument House · Reference Clock Hall. Repairs and calibration through this door.', 25.13, 80.66, 8.07, 16.6]
 ];
 
 function renderPantheon() {
@@ -55,7 +56,7 @@ function renderPantheon() {
     const section = pantheonSections[stretch];
     stationAmbient.setRoom('pantheon', section.art === 'stone-crossing');
     const finalView = step === pantheonLength;
-    const [markerTitle, markerText, markerX, markerY] = pantheonMarkers[stretch];
+    const [markerTitle, markerText, markerX, markerY, markerWidth, markerHeight] = pantheonMarkers[stretch];
     const label = finalView ? 'Enter Instrument House' : 'Walk onward';
     $('room').innerHTML = `<div class="room-head"><h2>${section.title}</h2></div>
         <div class="scene-frame"><div class="arrival-scene pantheon-scene" data-art="${section.art}" data-step="${step}" role="group" aria-label="View ${step} of ${pantheonLength}. ${section.views[0]}">
@@ -66,7 +67,7 @@ function renderPantheon() {
                     style="--left:${x}%;--top:${y}%;--width:${width}%;--height:${height}%"></button>`;
             }).join('')}
             <button id="pantheonMarker" class="discovery-target trail-sign" data-cursor="inspect" type="button" aria-label="${markerTitle}"
-                style="--left:${markerX}%;--top:${markerY}%"><span aria-hidden="true"><svg viewBox="0 0 64 31"><path d="M6 8q4-5 7 0t7 0m3 0q4-4 6 0t7 0m3 0q4-5 8 0t9-1M9 15q3-4 6 0t7 0m4 0q5-5 9 0t8 0m3 0l9-1M7 22q3-5 7 0t9 0m4 0q3-4 8 0t10 0" fill="none" stroke="#302617" stroke-width="1.7" stroke-linecap="round"/></svg></span></button>
+                style="--left:${markerX}%;--top:${markerY}%;--width:${markerWidth}%;--height:${markerHeight}%"></button>
             <button id="pantheonBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="${step === 1 ? 'Return to Arrival Hall' : 'Back along the path'}"></button>
         </div></div>`;
     for (const button of $('room').querySelectorAll('[data-statue]')) {

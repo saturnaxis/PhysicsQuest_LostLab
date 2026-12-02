@@ -67,6 +67,8 @@
     "assets/apparatus/archive.webp": "image/webp",
     "assets/apparatus/generator.webp": "image/webp",
     "assets/apparatus/tram.webp": "image/webp",
-    "assets/polish/tram-boarding.webp": "image/webp"
+    "assets/polish/tram-boarding.webp": "image/webp",
+    "assets/paper/sticky-note-torn.webp": "image/webp",
+    "assets/paper/sticky-note-taped.webp": "image/webp"
   }
 }

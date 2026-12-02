@@ -26,8 +26,15 @@ with sync_playwright() as p:
         click('#closeArrivalNote'); click('[data-arrival-note="ring"]'); click('[data-portal-part="0"]'); expect(page.locator('#portalPart0')).to_be_visible()
         click('#closeArrivalNote'); click('#switchboardView'); click('#transferHotspot'); click('#reserveBolt'); click('#isolateShort'); click('#routeLatch'); click('#arrivalDoorHotspot')
         for i in range(4):
-            expect(page.locator('#pantheonMarker svg')).to_be_visible()
-            assert '➜' not in page.locator('#pantheonMarker').inner_text()
+            expect(page.locator('#pantheonMarker')).to_be_visible()
+            expect(page.locator('#pantheonMarker')).to_be_empty()
+            marker=page.locator('#pantheonMarker')
+            assert marker.evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(el,'::before').content === 'none'")
+            click('#pantheonMarker'); expect(page.locator('#arrivalNote')).to_be_visible()
+            expect(page.locator('#arrivalNoteBody')).not_to_be_empty()
+            click('#closeArrivalNote')
+            for statue in page.locator('[data-statue]').all():
+                statue.click(); expect(page.locator('#arrivalNote')).to_be_visible(); click('#closeArrivalNote')
             click('#pantheonNext')
         expect(page.locator('#houseScene')).to_have_attribute('data-room','clock-hall')
         assert not errors,errors
