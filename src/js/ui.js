@@ -9,20 +9,15 @@ function updateChrome() {
     $('progress').value = n;
     $('seedText').textContent = `Investigation: ${state.seed}${storageOK ? '' : ' · session only'}`;
 }
-const doorHintTimers = new WeakMap();
-function showDoorHint(doorId, statusId, message) {
+const doorKnockTimers = new WeakMap();
+function signalLockedDoor(doorId, statusId, message) {
     const door = $(doorId);
-    const scene = door.closest('.scene');
-    const hint = scene.querySelector('.door-hint');
-    clearTimeout(doorHintTimers.get(hint));
+    clearTimeout(doorKnockTimers.get(door));
     $(statusId).textContent = message;
-    hint.textContent = message;
-    hint.hidden = false;
     door.classList.remove('door-knock');
     void door.offsetWidth;
     door.classList.add('door-knock');
-    doorHintTimers.set(hint, setTimeout(() => {
-        hint.hidden = true;
+    doorKnockTimers.set(door, setTimeout(() => {
         door.classList.remove('door-knock');
     }, 2000));
 }

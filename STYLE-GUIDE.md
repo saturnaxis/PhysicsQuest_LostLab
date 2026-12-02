@@ -1,5 +1,7 @@
 # The Lost Laboratory area style guide
 
+Last reviewed release: v0.1.22
+
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
 ## Scene and route design
@@ -8,14 +10,25 @@ Use the coastal station as the reference for new areas. Keep its first-person ex
 - Show connected spaces from consistent viewpoints. Use doors, stairs, window views, lighting, and familiar landmarks to establish direction. A new transition view should clarify the layout or change the player’s perspective. One intermediate view is enough for a short climb or passage.
 - Place invisible hotspots over the illustrated object. Give every hotspot an accessible name and visible keyboard focus. Keep the optional hotspot highlight in the Field Satchel. Reserve visible direction arrows for turns or routes the artwork cannot communicate on its own.
 - Make Back retrace the route the player just used. Save intermediate locations so a restored checkpoint resumes at the same view. Keep instrument retries and clue revisits quick.
-- Keep each scene’s main route and working surface legible on a narrow phone. Check hotspot alignment at both phone and laptop sizes.
+- Keep each scene’s main route and working surface legible on a narrow phone. Check hotspot alignment at both phone and laptop sizes, including cropped approach views. Where a statue has an engraving, carve distinct Greek lettering into a raised stone panel on the visible plinth. Scale the panel with the camera crop. Use the inscription close-up for the English reading.
+- When a repair opens a new route, name the destination and point to a recognizable door, stair, or hatch. Put instructions on the apparatus, a nearby discoverable clue, or the instrument’s readout or receipt. Keep room views clear of floating instruction boxes. Signal a locked door through its latch and an accessible announcement.
+- In route maps, show the player’s position and the places already visited. Style the map as a field blueprint and preserve a readable list for navigation without the diagram.
 
 ## Art direction
 
 - Start with believable materials, modest wear, and an identifiable source of light. The coastal station uses worn oak, cream plaster, aged brass, olive enamel, and cool ocean light.
 - Carry prominent objects and lighting across adjacent views. Use a repeated window, doorway, or instrument to give the player a point of reference.
 - Build instrument markings, values, status lamps, and accessible controls in the interface. Keep background art free of floating captions and generated lettering.
-- Match the scale and contrast of physical traces to their scene. A beacon should sit on its receiver, and motion visible through a window should stay inside the window opening.
+- Match the scale and contrast of physical traces to their scene. A beacon should sit on its receiver. Mask rain, mist, and repair effects to the relevant window, landscape, or mechanism. Keep repaired states recognizable under reduced motion and after checkpoint restore.
+- Use higher-resolution art when it adds visible detail at play size. Preserve the framing of interactive objects and recheck their targets whenever art changes.
+- Ground the title screen in the setting. The Arrival Hall illustration frames the starting choices with warm light and a compact brass title plate.
+
+## Clues, books, and journals
+
+- Anchor click targets to painted furnishings or apparatus. Use the book spine, instrument face, or door hardware as the interactive object. Keep the scene free of floating rectangles that resemble generic placeholders.
+- Present paper clues as legible handwritten notes a worker could have left on site. Use a natural voice, a modest paper edge, and a readable ink color. Use engraved brass for fixed ratings and specifications, and use stone for inscriptions.
+- Open books as two facing pages with a visible center spine. Carry the binding color into the spread. Give manuals room to explain a mechanism and its controls. Let readers turn pages when a longer account warrants it.
+- Record each distinct discovery once in the Research Journal and carry it through checkpoints. The red and blue books offer competing firsthand and official accounts. Use the brass loupe for optional secondary details while keeping essential readings plainly accessible.
 
 ## Puzzles and instruments
 
@@ -23,6 +36,11 @@ Use the coastal station as the reference for new areas. Keep its first-person ex
 - Use signed dials for adjustable settings and digit cylinders for fixed-place entries. Show units, sign conventions, and precision where the player enters the value. Support touch and keyboard, with direct adjustments and coarser steps where useful.
 - Let players conduct a trial, observe the physical result, and adjust. Preserve the setting on a miss. Report where the trial differed from the target and keep the instrument easy to reopen.
 - Show success in the room with a lamp, instrument response, receipt, or unlocked route. Record significant evidence and accepted results in the Research Journal. Reveal formulas as players discover them.
+- Use materials that identify the instrument. The Instrument House uses wood frames with aged brass hardware. Coastal consoles use olive enamel. Draw mechanical pieces at a useful scale and show how gauges, gears, collars, and shafts relate.
+- Make a physical sequence read from inspection through use. Show where a part seats, distinguish a bind from a loose fit, and tell the player where to take a usable part. Show carried parts in the Field Satchel and make an installation visibly affect the destination equipment.
+- Give each instrument a coherent face with functional hardware, engraved references, and readable controls. Show electrical routing as continuous runs from feed to branch. Give moving machinery a visible point of contact and show optics through a bounded field of view.
+- Tie decorative layers to the same state as the readout or control. Make the resting pose distinguish a partial fit, a jam, and a completed action. Keep measurements as selectable text or accessible output.
+- Give rotary controls a draggable rim and keyboard equivalents. Label what a control changes in the apparatus. Show the selected line, gate position, or brake state where the player can verify it before operating the machine.
 - Keep extensions optional when they deepen a topic without supporting the main route. Use the roof rotor and buoy scope as examples. Verify generated problems at the precision shown in the interface.
 
 ## Sound and interface
@@ -31,6 +49,14 @@ Use the coastal station as the reference for new areas. Keep its first-person ex
 - Keep Ambient at 10%, Effects at 20%, and Music at 5% as the station defaults. Honor saved settings and allow each channel to reach 0%.
 - Keep investigation tools in the Field Satchel and save, load, sound, and reset in the Menu. Return focus to the opener when a panel closes. Use in-game confirmations for replacing or clearing progress.
 - Respect reduced motion and preserve the outcome of each trial when animations are shortened or disabled.
+
+## Release review
+
+Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by apparatus and identify where each instruction belongs.
+
+- Review this guide for every release. Fold changes to visuals, clue presentation, controls, navigation, sound, or accessibility into the relevant sections.
+- Set **Last reviewed release** to the release version once the review is complete. If the release includes no style changes, advance the review version after checking the diff and changelog.
+- Commit the updated guide with the version and changelog, then include it in the source package.
 
 ## Before releasing another area
 

@@ -51,6 +51,12 @@ The workflow installs, tests, builds and deploys the exact web artifact. After s
 
 For each new patch, run `npm version patch --no-git-tag-version`, add the padded version heading to `CHANGELOG.md`, and run `npm test` and `npm run build` before committing. npm `0.0.8` maps to display `0.0.08` and tag `v0.0.08`. A minor milestone uses `npm version minor --no-git-tag-version` (e.g. `0.1.00`). No manual tag is necessary.
 
+## Release checklist
+
+1. Compare the release diff and changelog against [STYLE-GUIDE.md](STYLE-GUIDE.md). Add any new style conventions to the relevant sections, then set its **Last reviewed release** line to the release version. Advance the review version after checking a release with no style changes.
+2. Update the package version and changelog, run the tests and offline build, and include the guide in the root-level source ZIP.
+3. Commit the guide with the release changes before deploying. The Pages workflow checks that its review version matches the release version before packaging.
+
 ## Source map
 
 - `src/js/state.js`: investigation state, migrations, and checkpoints.

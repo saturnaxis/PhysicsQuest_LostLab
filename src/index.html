@@ -64,11 +64,19 @@
 </dialog>
 <dialog id="reserveDialog" class="survey-detail" aria-labelledby="reserveTitle">
   <div class="dialog-head"><h2 id="reserveTitle">Reserve power panel</h2><button id="closeReserve" type="button" autofocus>Close</button></div>
-  <div class="reserve-board">
+  <div class="reserve-board"><span class="metal-tag reserve-serial">A-01 · Reserve distribution</span>
     <svg class="reserve-traces" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
-      <path class="bus lamp-bus" d="M300 98V171H143V275"/>
-      <path class="bus latch-bus" d="M300 98V171H459V275"/>
-      <circle cx="300" cy="171" r="9"/><circle cx="143" cy="275" r="8"/><circle cx="459" cy="275" r="8"/>
+      <defs><linearGradient id="reserve-brass"><stop stop-color="#6f502e"/><stop offset=".45" stop-color="#dbbd78"/><stop offset="1" stop-color="#8c6438"/></linearGradient></defs>
+      <path class="reserve-feed" d="M300 55V171"/>
+      <path class="bus lamp-bus" d="M300 171H143V275"/>
+      <path class="bus latch-bus" d="M300 171H459V275"/>
+      <path class="reserve-return" d="M143 275V312H459V275"/>
+      <g class="ceramic-lugs">
+        <circle cx="300" cy="82" r="12"/><circle cx="300" cy="171" r="12"/>
+        <circle cx="143" cy="171" r="12"/><circle cx="459" cy="171" r="12"/>
+        <circle cx="143" cy="275" r="12"/><circle cx="459" cy="275" r="12"/>
+      </g>
+      <path class="reserve-fasteners" d="M295 82h10m-10 89h10m-167 0h10m306 0h10m-326 104h10m306 0h10"/>
     </svg>
     <div class="reserve-head">
       <strong class="metal-tag">Reserve cell</strong>

@@ -4,6 +4,7 @@
 function bindTactileDrag(button, {preview, clear, drop, activate}) {
     let drag = null;
     let suppressClick = false;
+    button.ondragstart = event => event.preventDefault();
     button.onpointerdown = event => {
         if (!event.isPrimary || event.button !== 0 || button.disabled || drag) return;
         suppressClick = false;

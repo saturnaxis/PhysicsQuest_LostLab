@@ -63,7 +63,7 @@ function ferryScene() {
       ${state.done[2] ? `<circle class="station-beacon" cx="${landmarks.dockX}" cy="${landmarks.dockY}" r=".62" fill="#d3ffc8"/>` : ''}
       </g>
     </svg>
-    <p id="riverOutcome" class="window-outcome" role="status">${dockStep === 2 && state.lastFerry ? ferryOutcome(state.lastFerry) : ''}</p>` : ''}
+    <p id="riverOutcome" class="sr" role="status">${dockStep === 2 && state.lastFerry ? ferryOutcome(state.lastFerry) : ''}</p>` : ''}
     ${dockStep === 1 ? `<button type="button" id="inspect" class="discovery-target dock-plate" aria-label="Read tide and ferry readings"></button>
       <button type="button" class="discovery-target dock-book" data-evidence="relay-manual" aria-label="Read navigation handbook"></button>
       <button type="button" class="discovery-target dock-note" data-evidence="relay-memo" aria-label="Read dockmaster’s note"></button><button type="button" id="openDock" class="discovery-target dock-board" aria-label="Board ferry controls"></button>` :

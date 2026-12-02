@@ -39,6 +39,10 @@ jobs:
           fi
           IFS=. read -r major milestone patch <<< "$version"
           printf -v display '%s.%s.%02d' "$major" "$milestone" "$patch"
+          if ! grep -Fxq "Last reviewed release: v$display" STYLE-GUIDE.md; then
+            echo "Review STYLE-GUIDE.md and set Last reviewed release to v$display" >&2
+            exit 1
+          fi
           mkdir release
           if ! awk -v version="$display" '
             /^## / { if (matched) exit; matched = ($2 == version); next }

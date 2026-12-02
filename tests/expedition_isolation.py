@@ -124,11 +124,13 @@ with sync_playwright() as playwright:
     expect(player.get_by_role('heading', name='Rear threshold')).to_be_visible()
     player.locator('#startPantheon').click()
     seen = []
+    inscriptions = set()
     for step in range(1, 13):
         expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', str(step))
         expect(player.locator('#pantheonNext')).to_be_empty()
         if step in (1, 4, 7, 10):
             for plaque in player.locator('[data-plaque]').all():
+                inscriptions.add(plaque.locator('.stone-inscription[lang="el"]').inner_text())
                 plaque.click()
                 check_note(player.locator('.arrival-stone'))
                 seen.append(player.locator('#arrivalNoteTitle').inner_text())
@@ -141,6 +143,7 @@ with sync_playwright() as playwright:
             expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '6')
             player.locator('#pantheonNext').click()
         player.locator('#pantheonNext').click()
+    assert len(inscriptions) == 8
     assert seen == ['Zeus', 'Hera', 'Artemis', 'Hermes', 'Poseidon', 'Athena', 'Apollo', 'Hephaestus']
     expect(player.locator('#houseScene')).to_have_attribute('data-room', 'approach')
     player.locator('#roomBack').click()

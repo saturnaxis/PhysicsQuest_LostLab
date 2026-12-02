@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.22
+
+- Upgraded the artwork for all 17 audited apparatus across the Arrival Hall, Instrument House, and Coastal Signal Station.
+- Connected apparatus visuals to the existing trial state, including reserve branch routing, collar contact, clock escapement, divider pulses, press travel, and tram interlocks.
+- Added dedicated coastal instrument faces, receipt ports, a guarded rotor, and a buoy-scope eyepiece.
+
+## 0.1.21
+
+- Added raised stone panels with individual Greek inscriptions to the Pantheon Walk.
+- Moved directions from floating scene boxes to apparatus faces, receipts, and local clues. Locked doors signal through the latch.
+- Audited playable apparatus and flagged artistic upgrades in APPARATUS-ART-AUDIT.md.
+
 ## 0.1.20
 
 - Anchored Arrival Hall discoveries to furnishings and statue engravings to their plinths. Added bound book spreads and persistent prologue journal discoveries.

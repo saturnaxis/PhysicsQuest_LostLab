@@ -46,12 +46,14 @@ function flightNote(flight, view) {
 function openGenerator() {
     openHouseDetail('Generator coupling', `
 
-        <p class="left-note">Check the service plate beside the dynamo. The spanner opening must match the distance across the coupling’s two flat faces. Select a tool from the tray, then seat it and turn the coupling.</p>
-        <div class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${driveGear()}<span class="shaft"></span>${couplingArtwork}</div>
+        <div class="dynamo-face"><p class="machine-legend">Service plate · Match the spanner opening to the coupling flats before starting the drive.</p>
+        <div data-tool-fit="${houseState.generator ? 'running' : ''}" class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${driveGear()}<span class="shaft"></span><span class="coupling-bezel"></span>${couplingArtwork}</div>
         <div class="collar-tray" role="group" aria-label="Coupling tools">
-          ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}>${size.toFixed(1)} mm</button>`).join('')}
+          ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}><svg class="spanner-profile" viewBox="0 0 80 30" aria-hidden="true">
+            <path d="M8 4H27L36 11H74v8H36l-9 7H8l-4-5h20v-${size}H4z" fill="#b4bbb5" stroke="#333b38" stroke-width="2"/>
+          </svg>${size.toFixed(1)} mm</button>`).join('')}
         </div>
-        <button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator ? 'disabled' : ''}>Seat coupling and start drive</button>
+        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator ? 'disabled' : ''}>Seat coupling and start drive</button>
         <p id="generatorStatus" class="feedback ${houseState.generator ? 'good' : ''}" role="status">${houseState.generator ? 'Drive running. Power is available at the roof tram.' : ''}</p>`);
     let selected = null;
     const tools = [...houseDetail.querySelectorAll('[data-tool]')];
@@ -66,7 +68,7 @@ function openGenerator() {
         drive.dataset.toolFit = '';
         void drive.offsetWidth;
         if (selected !== null) drive.dataset.toolFit = ok ? 'seated' : selected < 12 ? 'blocked' : 'slipping';
-        const text = ok ? 'The tool seats squarely. The generator starts and the rooftop supply lamp lights.' :
+        const text = ok ? 'The tool seats squarely. The generator starts and the rooftop supply lamp lights. Take the roof stair to the tram.' :
             selected === null ? 'Select a tool from the tray first.' :
             selected < 12 ? 'The jaws stop at the outer corners. This tool is too small.' :
                 'The jaws slip without gripping both flats. This tool is too large.';
@@ -91,9 +93,8 @@ function openTram() {
     const departed = houseState.departed === true;
     openHouseDetail('Southbound tram interlock', `
 
-        <p class="left-note">For Cartography Tower, select the south line. Lock the platform gate before releasing the brake, then apply traction. An open gate resets the brake. — Tram keeper</p>
-        ${departed ? '<button id="applyTraction" type="button">Board the southbound tram</button>' : `<div class="tram-controls">
-          <div class="tram-actuators">
+        ${departed ? '<button id="applyTraction" type="button">Board the southbound tram</button>' : `<div class="tram-controls"><p class="machine-legend">South · Cartography Tower. Lock the gate before releasing the brake. Apply traction with both interlocks clear.</p>
+          <div class="tram-actuators"><div class="tram-linkage" aria-hidden="true"><i></i><i></i><i></i></div>
             <button id="tramLine" type="button" class="transfer-switch" aria-label="Select line, north" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">NORTH</span></button>
             <button id="tramGate" type="button" class="knife-switch" aria-label="Close platform gate" aria-pressed="false"><span class="knife-blade" aria-hidden="true"></span><span class="tram-tag">Gate open</span></button>
             <button id="tramBrake" type="button" class="transfer-switch" aria-label="Release brake" aria-pressed="false"><span class="transfer-arm" aria-hidden="true"></span><span class="tram-tag">Brake on</span></button>

@@ -42,7 +42,7 @@ with sync_playwright() as p:
   assert tip in turn.evaluate('(el) => getComputedStyle(el).cursor')
  assert not page.locator('.lab-scene .door-hint').is_visible()
  page.locator('#labExit').click()
- assert page.locator('.lab-scene .door-hint').is_visible()
+ assert page.locator('#labExit').evaluate("(door) => door.classList.contains('door-knock')")
  assert 'computer controls' in page.locator('#labRoomStatus').inner_text()
  for _ in range(2): page.get_by_role('button',name='Turn right').click()
  page.get_by_role('button',name='Inspect Speed calibration bench').click()

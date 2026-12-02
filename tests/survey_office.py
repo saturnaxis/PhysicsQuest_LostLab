@@ -44,19 +44,13 @@ with sync_playwright() as playwright:
     assert scene.get_attribute('data-restored') == 'false'
     assert scene.locator('.receiver-beacon').evaluate('(el) => getComputedStyle(el).opacity') == '0'
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    hint = page.locator('.survey-scene .door-hint')
-    assert not hint.is_visible()
+    assert scene.locator('.door-hint').count() == 0
     page.emulate_media(reduced_motion='reduce')
     page.locator('#surveyDoor').tap()
     assert 'interlock' in page.locator('#surveyRoomStatus').inner_text()
-    assert hint.is_visible()
     assert page.locator('#surveyDoor').evaluate(
-        "(door) => getComputedStyle(door, '::before').content") == 'none'
-    page.wait_for_timeout(1200)
-    page.locator('#surveyDoor').tap()
-    page.wait_for_timeout(1000)
-    assert hint.is_visible()
-    hint.wait_for(state='hidden')
+        "(door) => getComputedStyle(door, '::before').animationName") == 'none'
+    assert page.locator('#surveyDoor').evaluate("(door) => door.classList.contains('door-knock')")
     page.emulate_media(reduced_motion='no-preference')
     chart = page.get_by_role('button', name='Survey chart', exact=True)
     assert scene.locator('.chart-note-prop .prop-ink').is_visible()
