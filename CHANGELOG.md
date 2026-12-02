@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.51
+
+- Integrate photographic components into the certification press, reference instrument case, and dimensional register. The selected instrument moves to the bench; the press ram and lever move together; the archive uses realistic pendulum parts and textured engraved plates. Remove duplicate apparatus photographs. Retain uncertainty criteria, dimensions, receipts, accessibility, and progression.
+
 ## 0.1.50
 
 - Integrate generated photographic clockwork into the reference clock and pulse divider. Remove duplicate hero photos and machine backgrounds; animate the cabinet door, gears, pendulum and dial in place. Reuse the collar and shaft art with a through-shaft occlusion transition during clock installation. Preserve the live calibrated timing register, controls, physics, and progression.

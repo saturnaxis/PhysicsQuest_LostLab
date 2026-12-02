@@ -39,8 +39,6 @@
     "assets/polish/portal.webp": "image/webp",
     "assets/polish/switchboard.webp": "image/webp",
     "assets/polish/bench.webp": "image/webp",
-    "assets/polish/press.webp": "image/webp",
-    "assets/polish/archive.webp": "image/webp",
     "assets/polish/stair-lower.webp": "image/webp",
     "assets/polish/stair-middle.webp": "image/webp",
     "assets/polish/stair-upper.webp": "image/webp",
@@ -57,8 +55,6 @@
     "assets/paper/paper-scrap.webp": "image/webp",
     "assets/paper/open-book.webp": "image/webp",
     "assets/paper/sticky-note.webp": "image/webp",
-    "assets/apparatus/press.webp": "image/webp",
-    "assets/apparatus/archive.webp": "image/webp",
     "assets/apparatus/generator.webp": "image/webp",
     "assets/apparatus/tram.webp": "image/webp",
     "assets/polish/tram-boarding.webp": "image/webp",
@@ -79,6 +75,13 @@
     "assets/apparatus/clock-door.webp": "image/webp",
     "assets/apparatus/clock-panel.webp": "image/webp",
     "assets/apparatus/clock-pendulum-rod.webp": "image/webp",
-    "assets/apparatus/clock-pendulum-bob.webp": "image/webp"
+    "assets/apparatus/clock-pendulum-bob.webp": "image/webp",
+    "assets/apparatus/press-frame.webp": "image/webp",
+    "assets/apparatus/press-ram.webp": "image/webp",
+    "assets/apparatus/press-lever.webp": "image/webp",
+    "assets/apparatus/reference-rule.webp": "image/webp",
+    "assets/apparatus/micrometer-frame.webp": "image/webp",
+    "assets/apparatus/micrometer-spindle.webp": "image/webp",
+    "assets/apparatus/register-brass.webp": "image/webp"
   }
 }

@@ -1270,7 +1270,7 @@ body {
 
 
 /* 0.1.34: photographic context and mechanical paper output. */
-.timer-face{background:linear-gradient(145deg,#241d14e8,#483823e8),url(assets/apparatus/clock-panel.webp) center/cover;border:4px ridge #ad8c5d;box-shadow:inset 0 0 16px #0008}.timer-access .house-gear-train svg{filter:drop-shadow(0 3px 3px #0007)}.pulse-register{border:2px ridge #a38a58;padding:.4rem;background:#242e23}.pulse-strip i{border-radius:50%;box-shadow:inset 0 2px 3px #0007}.timing-print{position:relative;margin:.4rem auto 0;max-width:250px;text-align:center}.print-slot{display:block;border:4px ridge #ab9264;height:12px;border-radius:3px;background:#110e09;box-shadow:0 3px 4px #0007;position:relative;z-index:1}.printed-timing{width:85%;margin:-3px auto 0;padding:.8rem .3rem;background:repeating-linear-gradient(#e4d6b3 0 23px,#c6b68e 24px);color:#342e24;font:600 .9rem/1.5 monospace;box-shadow:2px 4px 5px #0007;transform-origin:top;animation:paper-exit .55s ease-out both}@keyframes paper-exit{from{transform:scaleY(.02)}to{transform:scaleY(1)}}.timing-print[hidden]{display:none}.house-press{background:linear-gradient(#2a2117d9,#2a2117e8),url(assets/polish/press.webp) center/cover;border:4px ridge #9b8050}.slip-slot[data-inserted=true] .receipt-mouth::after{content:'';display:block;margin:auto;width:68%;height:24px;background:repeating-linear-gradient(#f0e2c1 0 6px,#a99b7e 7px 8px);box-shadow:0 2px 3px #0007}.pendulum-console{background:linear-gradient(#2c2319e8,#2c2319ed),url(assets/polish/archive.webp) center/cover;padding:.65rem;border:3px ridge #a78956}.dimension-fraction span{border:2px ridge #c2a66a;background:linear-gradient(110deg,#beaa7d,#eadab3,#bca372);color:#30281c;text-shadow:0 1px #fff3d1}.dimension-window{border:3px inset #927445;font-family:Georgia,serif}.archive-register{border:3px ridge #a88c56}.timer-plunger,.press-handle{background:linear-gradient(#dfc38a,#aa7b42);border:2px ridge #d1ae70}
+.timer-face{background:linear-gradient(145deg,#241d14e8,#483823e8),url(assets/apparatus/clock-panel.webp) center/cover;border:4px ridge #ad8c5d;box-shadow:inset 0 0 16px #0008}.timer-access .house-gear-train svg{filter:drop-shadow(0 3px 3px #0007)}.pulse-register{border:2px ridge #a38a58;padding:.4rem;background:#242e23}.pulse-strip i{border-radius:50%;box-shadow:inset 0 2px 3px #0007}.timing-print{position:relative;margin:.4rem auto 0;max-width:250px;text-align:center}.print-slot{display:block;border:4px ridge #ab9264;height:12px;border-radius:3px;background:#110e09;box-shadow:0 3px 4px #0007;position:relative;z-index:1}.printed-timing{width:85%;margin:-3px auto 0;padding:.8rem .3rem;background:repeating-linear-gradient(#e4d6b3 0 23px,#c6b68e 24px);color:#342e24;font:600 .9rem/1.5 monospace;box-shadow:2px 4px 5px #0007;transform-origin:top;animation:paper-exit .55s ease-out both}@keyframes paper-exit{from{transform:scaleY(.02)}to{transform:scaleY(1)}}.timing-print[hidden]{display:none}.house-press{background:linear-gradient(#2a2117,#3a2b1c);border:4px ridge #9b8050}.slip-slot[data-inserted=true] .receipt-mouth::after{content:'';display:block;margin:auto;width:68%;height:24px;background:repeating-linear-gradient(#f0e2c1 0 6px,#a99b7e 7px 8px);box-shadow:0 2px 3px #0007}.pendulum-console{background:linear-gradient(#2c2319,#382b1e);padding:.65rem;border:3px ridge #a78956}.dimension-fraction span{border:2px ridge #c2a66a;background:linear-gradient(110deg,#beaa7d,#eadab3,#bca372);color:#30281c;text-shadow:0 1px #fff3d1}.dimension-window{border:3px inset #927445;font-family:Georgia,serif}.archive-register{border:3px ridge #a88c56}.timer-plunger,.press-handle{background:linear-gradient(#dfc38a,#aa7b42);border:2px ridge #d1ae70}
 
 
 /* 0.1.35: distinguish landings and make restoration visible beyond the close-up. */
@@ -1412,4 +1412,46 @@ body {
  @keyframes clock-collar-slide{from{transform:translate(62px,0)}to{transform:translate(0,0)}}
  @keyframes clock-collar-before{0%{visibility:visible}66%,100%{visibility:hidden}}
  @keyframes clock-collar-after{0%{visibility:hidden}66%,100%{visibility:visible}}
+}
+
+/* 0.1.51 — integrated certification and archive mechanisms. */
+.press-workstation{position:relative;max-width:520px;margin:auto;aspect-ratio:420/280;overflow:hidden;border:3px ridge #a58c59;background:#2c2118}
+.press-art{display:block;width:100%;height:100%}.press-caption{text-align:center;font-size:.85rem;color:#e9d6af;margin:.35rem 0}
+.press-lever-target{position:absolute;left:46%;top:18%;width:34%;height:20%;border:0;padding:0;background:transparent;box-shadow:none;min-height:0!important;border-radius:8px;touch-action:manipulation}
+.press-lever-target:enabled:hover{background:#efd29c19}.press-lever-target:focus-visible{outline:2px solid #ffdb91;outline-offset:2px}.press-lever-target:disabled{opacity:1;cursor:default;background:transparent}
+.press-paper,.press-certificate-art{visibility:hidden}.house-press:has(.slip-slot[data-inserted=true] #fitSlip) .press-paper-fit,.house-press:has(.slip-slot[data-inserted=true] #timeSlip) .press-paper-time{visibility:visible}
+.house-press[data-certified=true] .press-certificate-art{visibility:visible}.house-press[data-certified=true] .press-paper{visibility:hidden!important}
+.press-ram-art{transform:translateY(0)}.press-lever-art{transform-origin:0 0;transform-box:view-box}
+.reference-instruments button svg{height:auto;max-height:78px;aspect-ratio:360/174}.reference-instruments{padding:.4rem;background:#292e24;border:3px ridge #856b42;border-radius:.25rem}
+.reference-instruments button[aria-pressed=true] svg{visibility:hidden}.reference-instruments button[aria-pressed=true]::before{content:'At bench';grid-row:1;grid-column:1;align-self:center;font-size:.72rem;color:#f0dba7}.reference-instruments button svg{grid-row:1;grid-column:1}
+.reference-specimen{height:auto;aspect-ratio:360/174;max-width:500px;margin:.5rem auto}.reference-specimen svg{display:block;width:100%;height:100%}.reference-specimen svg>g{display:none}
+.reference-specimen[data-tool=""] .reference-work-empty,.reference-specimen[data-tool=rule] .reference-work-rule,.reference-specimen[data-tool=caliper] .reference-work-caliper,.reference-specimen[data-tool=micrometer] .reference-work-micrometer{display:inline}
+.reference-moving-jaw{transform:translateX(115px)}.reference-specimen[data-seated=true] .reference-moving-jaw{transform:translateX(90px)}
+.reference-moving-spindle{transform:translateX(18px)}.reference-specimen[data-seated=true] .reference-moving-spindle{transform:translateX(-5px)}
+.reference-work-rule .reference-tool-rule{transform:translateY(-12px)}.reference-specimen[data-seated=true] .reference-work-rule .reference-tool-rule{transform:translateY(2px)}
+.pendulum-window{height:auto;aspect-ratio:2/1;max-width:520px;margin:auto;border:3px ridge #a88c56;overflow:hidden}.pendulum-window svg{display:block;width:100%;height:100%}
+#pendulumArm{position:static;width:auto;height:auto;background:none;transform-box:view-box;transform-origin:210px 30px}#pendulumArm::after{content:none}#pendulumArm.swing{animation:none}
+.dimension-machine{width:100%;background:linear-gradient(130deg,#423321,#201c15);border:3px ridge #987d50}.dimension-fraction span{background:linear-gradient(#f6dfa040,#f5dba340),url(assets/apparatus/register-brass.webp) center/cover;color:#241d14;text-shadow:0 1px #f9e3aa;border:3px ridge #b59a64;min-height:2.2rem}
+.dimension-machine .register-swap,.dimension-machine .register-root{background:linear-gradient(#e3c98fbb,#b28a50bb),url(assets/apparatus/register-brass.webp) center/cover;border:3px ridge #af8b50;min-height:44px;box-shadow:0 3px 5px #0005}.dimension-machine .register-root[aria-pressed=true]{transform:translateY(3px);background:#735329;color:#fff2c8}
+@media(prefers-reduced-motion:no-preference){
+ .house-press.stamped .press-ram-art{animation:photo-press-ram .65s ease-in-out both}.house-press.stamped .press-lever-art{animation:photo-press-lever .65s ease-in-out both}
+ .house-press.stamped .press-certificate-art{animation:photo-press-reveal .65s step-end both}.house-press.stamped .press-paper{visibility:visible!important;animation:photo-press-hide .65s step-end both}
+ @keyframes photo-press-ram{0%,100%{transform:translateY(0)}50%{transform:translateY(52px)}}
+ @keyframes photo-press-lever{0%,100%{transform:translate(200px,75px) rotate(0deg)}50%{transform:translate(200px,75px) rotate(24deg)}}
+ @keyframes photo-press-reveal{0%,54%{opacity:0}55%,100%{opacity:1}}@keyframes photo-press-hide{0%,54%{opacity:1}55%,100%{opacity:0}}
+ .reference-moving-jaw,.reference-moving-spindle,.reference-work-rule .reference-tool-rule{transition:transform .35s ease-out}
+ #pendulumArm.swing{animation:photo-pendulum-test .65s ease-in-out 3 alternate}@keyframes photo-pendulum-test{0%,100%{transform:rotate(-19deg)}50%{transform:rotate(19deg)}}
+}
+
+/* Match the reference surfaces and move the actual engraved plates between the slots. */
+.dimension-fraction{grid-template-rows:repeat(2,2.6rem);gap:.25rem;position:relative}
+.dimension-fraction span{display:grid;place-items:center;grid-column:1;padding:.25rem .35rem;min-height:0;border-bottom:3px ridge #b59a64}
+#dimensionTop{grid-row:1}#dimensionBottom{grid-row:2}
+.dimension-fraction[data-inverted=true] #dimensionTop{transform:translateY(2.85rem)}
+.dimension-fraction[data-inverted=true] #dimensionBottom{transform:translateY(-2.85rem)}
+@media(prefers-reduced-motion:no-preference){
+ .dimension-fraction span{transition:transform .3s ease-in-out}
+ .press-paper-fit.feeding{animation:press-feed-left .36s ease-out both}.press-paper-time.feeding{animation:press-feed-right .36s ease-out both}
+ @keyframes press-feed-left{from{transform:translateX(-65px);opacity:0}to{transform:translateX(0);opacity:1}}
+ @keyframes press-feed-right{from{transform:translateX(65px);opacity:0}to{transform:translateX(0);opacity:1}}
 }

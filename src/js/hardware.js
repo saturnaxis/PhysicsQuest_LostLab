@@ -66,15 +66,18 @@ function clockEscapement() {
 }
 
 function pendulumStand() {
-    return `<svg viewBox="0 0 420 170" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M60 144h300l19 15H41z" fill="#503724" stroke="#b3925d"/>
-      <path d="M113 145V28h194v117M113 33h194" fill="none" stroke="#a88956" stroke-width="9"/>
-      <path d="M210 28v123" stroke="#759083" stroke-dasharray="4 4"/>
-      <path d="M157 130A69 69 0 0 0 263 130" fill="none" stroke="#ead4a1"/>
-      <path d="M210 149v-12m-46 0 5-7m82 0 5 7" stroke="#e6c983" stroke-width="2"/>
-      <path d="M282 43v84m-5-84h10m-10 84h10" stroke="#d1bb85"/>
-      <text x="291" y="89" fill="#e7d3a4" font-size="15">L</text>
-      <circle cx="210" cy="27" r="9" fill="#caab6b" stroke="#44351e" stroke-width="2"/>
+    return `<svg viewBox="0 0 420 210" aria-hidden="true">
+      <image href="assets/apparatus/clock-panel.webp" width="420" height="210" preserveAspectRatio="xMidYMid slice"/>
+      <image href="assets/apparatus/workbench-wood.webp" x="0" y="184" width="420" height="26" preserveAspectRatio="none"/>
+      <image href="assets/apparatus/register-brass.webp" x="107" y="22" width="12" height="164" preserveAspectRatio="none"/>
+      <image href="assets/apparatus/register-brass.webp" x="301" y="22" width="12" height="164" preserveAspectRatio="none"/>
+      <image href="assets/apparatus/register-brass.webp" x="107" y="17" width="206" height="16" preserveAspectRatio="none"/>
+      <path d="M210 30v155" stroke="#a8b5a3" stroke-dasharray="4 4"/>
+      <path d="M164.7 161.4A139 139 0 0 0 255.3 161.4" fill="none" stroke="#ead4a1"/>
+      <path d="M210 178v-12M164.7 161.4l4-8M255.3 161.4l-4-8" stroke="#e6c983" stroke-width="2"/>
+      <path d="M282 30v139m-5-139h10m-10 139h10" stroke="#e7d3a4"/><text x="291" y="102" fill="#e7d3a4" font-size="15">L</text>
+      <g id="pendulumArm"><image href="assets/apparatus/clock-pendulum-rod.webp" x="205" y="27" width="10" height="125" preserveAspectRatio="none"/><image href="assets/apparatus/clock-pendulum-bob.webp" x="193" y="150" width="34" height="39"/></g>
+      <circle cx="210" cy="30" r="6" fill="#b89a63" stroke="#44351e" stroke-width="2"/>
     </svg>`;
 }
 

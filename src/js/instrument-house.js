@@ -251,8 +251,6 @@ function houseHints() {
     ].slice(0, houseStage >= 3 ? 2 : 1);
 }
 const houseApparatusArt = {
-    "Instrument certification press": "assets/apparatus/press.webp",
-    "Pendulum investigation": "assets/apparatus/archive.webp",
     "Generator coupling": "assets/apparatus/generator.webp",
     "Southbound tram interlock": "assets/apparatus/tram.webp"
 };
@@ -590,13 +588,38 @@ function houseTime() {
         }
     });
 }
+function referenceToolArtwork(id) {
+    if(id==='rule') return `<g class="reference-tool-rule"><image href="assets/apparatus/reference-rule.webp" x="40" y="48" width="280" height="50"/>${Array.from({length:26},(_,i)=>`<path d="M${50+i*10} 50v${i%5===0?14:8}" stroke="#333832" stroke-width="1"/>${i%5===0?`<text x="${50+i*10}" y="83" font-size="10" fill="#30332c" text-anchor="middle">${i}</text>`:''}`).join('')}</g>`;
+    if(id==='caliper') return `<g class="reference-tool-caliper"><image href="assets/apparatus/caliper-fixed.webp" x="15" y="4" width="330" height="152.7" preserveAspectRatio="none"/>${Array.from({length:56},(_,i)=>`<path d="M${32.5+i*5} 76v${i%5===0?12:6}" stroke="#292f2b" stroke-width=".75"/>`).join('')}<g class="reference-moving-jaw"><image href="assets/apparatus/caliper-moving.webp" x="18" y="4" width="121.8" height="152.1" preserveAspectRatio="none"/></g></g>`;
+    return `<g class="reference-tool-micrometer"><image href="assets/apparatus/micrometer-frame.webp" x="40" y="14" width="158.4" height="139"/><g class="reference-moving-spindle"><image href="assets/apparatus/micrometer-spindle.webp" x="140" y="12" width="190" height="48"/></g></g>`;
+}
+function referenceWorkstation() {
+    return `<div class="reference-specimen" id="referenceSpecimen" data-tool="${houseState.uncertaintyPassed?'micrometer':''}" data-seated="${Boolean(houseState.uncertaintyPassed)}" aria-hidden="true"><svg viewBox="0 0 360 174">
+      <image href="assets/apparatus/workbench-wood.webp" width="360" height="174" preserveAspectRatio="xMidYMid slice"/>
+      <g class="reference-work-rule"><image href="assets/apparatus/steel-shaft.webp" x="50" y="100" width="250" height="59"/>${referenceToolArtwork('rule')}</g>
+      <g class="reference-work-caliper"><image href="assets/apparatus/caliper-specimen.webp" x="32.5" y="119" width="90" height="38" preserveAspectRatio="none"/>${referenceToolArtwork('caliper')}</g>
+      <g class="reference-work-micrometer"><image href="assets/apparatus/caliper-specimen.webp" x="99" y="28" width="36" height="77" preserveAspectRatio="none"/>${referenceToolArtwork('micrometer')}</g>
+      <g class="reference-work-empty"><image href="assets/apparatus/steel-shaft.webp" x="80" y="61" width="200" height="48"/></g>
+    </svg></div>`;
+}
+function pressArtwork() {
+    return `<svg class="press-art" viewBox="0 0 420 280" aria-hidden="true">
+      <image href="assets/apparatus/workbench-wood.webp" width="420" height="280" preserveAspectRatio="xMidYMid slice"/>
+      <g class="press-ram-art"><image href="assets/apparatus/press-ram.webp" x="168" y="34" width="64" height="130"/></g>
+      <image href="assets/apparatus/press-frame.webp" x="72" y="12" width="256" height="254"/>
+      <g class="press-paper press-paper-fit"><path d="M152 211h58l-6 17h-58z" fill="#e9d9b5" stroke="#917c57"/><path d="M158 216h39m-40 5h30" stroke="#7e6f57"/></g>
+      <g class="press-paper press-paper-time"><path d="M199 209h58l-4 17h-61z" fill="#e9d9b5" stroke="#917c57"/><path d="M205 214h38m-40 5h30" stroke="#7e6f57"/></g>
+      <g class="press-certificate-art"><path d="M164 205h78l-5 24h-79z" fill="#f0dfb7" stroke="#a68b60"/><ellipse cx="215" cy="217" rx="9" ry="5" fill="#a55636" stroke="#d8a56b"/><path d="M170 211h28m-30 6h22" stroke="#746144"/></g>
+      <g class="press-lever-art" transform="translate(200 75)"><image href="assets/apparatus/press-lever.webp" x="-13" y="-12" width="142" height="29"/></g>
+    </svg>`;
+}
 function referenceCaseMarkup() {
     return `<section class="reference-case" aria-labelledby="referenceCaseTitle">
       <h3 id="referenceCaseTitle">Inspector’s reference case</h3>
       <div class="arrival-brass"><strong>REFERENCE SPECIMEN · IH-03</strong><p>Required standard uncertainty: no larger than 0.02 mm.</p></div>
       <p class="machine-legend">Choose an instrument from its service label and seat it on the separate reference cylinder. Resolution is the smallest displayed increment; uncertainty describes the reliability of the measurement. The service labels give specified standard uncertainties.</p>
-      <div class="reference-instruments" role="group" aria-label="Reference instruments">${HousePhysics.referenceInstruments.map(item=>`<button type="button" data-reference-instrument="${item.id}" aria-pressed="${Boolean(houseState.uncertaintyPassed&&item.id==='micrometer')}" ${houseState.uncertaintyPassed?'disabled':''}><svg viewBox="0 0 120 48" aria-hidden="true">${item.id==='rule'?'<rect x="6" y="18" width="108" height="16" rx="2" fill="#d6d5c3" stroke="#776f59"/>'+Array.from({length:16},(_,i)=>`<path d="M${10+i*6.6} 18v${i%5===0?10:6}" stroke="#45463c"/>`).join(''):item.id==='caliper'?'<path d="M8 5h10v28h94v9H8zM47 5h10v28H47z" fill="#d6d5c3" stroke="#776f59"/><rect x="43" y="27" width="29" height="18" fill="#9ea9a2"/>':'<path d="M48 5H26C-2 5 -2 43 26 43H48V34H26C12 34 12 14 26 14H48Z" fill="#c4a36c" stroke="#e5ce95"/><rect x="48" y="19" width="61" height="12" rx="2" fill="#bfc6bf" stroke="#777"/><rect x="79" y="14" width="23" height="22" rx="2" fill="#959c94"/>'}</svg><strong>${item.name}</strong><span>Resolution ${item.resolution} mm</span><span>u = ${item.uncertainty.toFixed(2)} mm</span></button>`).join('')}</div>
-      <div class="reference-specimen" id="referenceSpecimen" data-tool="${houseState.uncertaintyPassed?'micrometer':''}" aria-hidden="true"><span class="specimen-cylinder"></span><span class="specimen-jaw"></span></div>
+      <div class="reference-instruments" role="group" aria-label="Reference instruments">${HousePhysics.referenceInstruments.map(item=>`<button type="button" data-reference-instrument="${item.id}" aria-pressed="${Boolean(houseState.uncertaintyPassed&&item.id==='micrometer')}" ${houseState.uncertaintyPassed?'disabled':''}><svg viewBox="0 0 360 174" aria-hidden="true">${referenceToolArtwork(item.id)}</svg><strong>${item.name}</strong><span>Resolution ${item.resolution} mm</span><span>u = ${item.uncertainty.toFixed(2)} mm</span></button>`).join('')}</div>
+      ${referenceWorkstation()}
       <button type="button" id="referenceTrial" class="mechanical-handle" ${houseState.uncertaintyPassed?'disabled':''}>Seat instrument and check specification</button>
       <p id="referenceResult" class="feedback ${houseState.uncertaintyPassed?'good':''}" role="status">${houseState.uncertaintyPassed?'Reference case passed: precision micrometer, u = 0.01 mm.':''}</p>
       <details id="uncertaintyExtension" ${houseState.uncertaintyPassed?'':'hidden'}><summary>Optional: inspector’s clearance calculation</summary>
@@ -611,11 +634,11 @@ function referenceCaseMarkup() {
 function bindReferenceCase() {
     let selected=houseState.uncertaintyPassed?'micrometer':null;
     const buttons=[...houseDetail.querySelectorAll('[data-reference-instrument]')];
-    for(const button of buttons) button.onclick=()=>{selected=button.dataset.referenceInstrument;for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));$('referenceSpecimen').dataset.tool=selected;stationAmbient.cue('detent');};
+    for(const button of buttons) button.onclick=()=>{selected=button.dataset.referenceInstrument;for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));$('referenceSpecimen').dataset.tool=selected;$('referenceSpecimen').dataset.seated='false';$('referenceSpecimen').classList.remove('reference-seated');stationAmbient.cue('detent');};
     $('referenceTrial').onclick=()=>{
         if(!selected){houseFeedback('referenceResult',{ok:false,text:'Select a reference instrument first.'});return;}
         const trial=HousePhysics.referenceTrial(selected);
-        $('referenceSpecimen').classList.remove('reference-seated');void $('referenceSpecimen').offsetWidth;$('referenceSpecimen').classList.add('reference-seated');
+        $('referenceSpecimen').classList.remove('reference-seated');void $('referenceSpecimen').offsetWidth;$('referenceSpecimen').classList.add('reference-seated');$('referenceSpecimen').dataset.seated='true';
         houseFeedback('referenceResult',{ok:trial.accepted,text:trial.accepted?'The micrometer meets the 0.02 mm uncertainty limit. Reference check passed.':`Specified uncertainty ${trial.uncertainty.toFixed(2)} mm exceeds the 0.02 mm limit. Try another instrument.`});
         houseLog('Trial','Reference instrument uncertainty',{instrument:trial.name,'Standard uncertainty (mm)':trial.uncertainty,accepted:trial.accepted});
         if(trial.accepted){houseState.uncertaintyPassed=true;saveHouse();$('referenceTrial').disabled=true;buttons.forEach(b=>b.disabled=true);$('uncertaintyExtension').hidden=false;$('houseCertify').disabled=houseState.certified||!(houseState.fitSlip&&houseState.timeSlip);stationAmbient.cue('hit');}
@@ -634,11 +657,11 @@ function houseCertify() {
     const fit = houseState.clockCollarInstalled && houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
     const timing = houseState.timing && HousePhysics.time(spec, houseState.timing.divider, houseState.timing.predicted);
     openHouseDetail('Instrument certification press', `
-        ${referenceCaseMarkup()}<div id="housePress" class="house-press"><div class="press-die" aria-hidden="true"><i></i></div><p class="machine-legend">Check the reference instrument and load both slips before pulling the seal press.</p><div class="lab-receipt-stack">
+        ${referenceCaseMarkup()}<div id="housePress" class="house-press" data-certified="${Boolean(houseState.certified)}"><p class="machine-legend">Check the reference instrument and load both slips before pulling the seal press.</p><div class="press-workstation">${pressArtwork()}<button type="button" class="press-lever-target" id="houseCertify" aria-label="Pull seal press" title="Pull seal press" ${houseState.certified || !houseState.fitSlip || !houseState.timeSlip || !houseState.uncertaintyPassed ? 'disabled' : ''}></button></div><p class="press-caption" id="pressCaption" role="status">${houseState.certified?'Certificate stamped · Released for service.':'Pull the wooden handle to stamp the certificate.'}</p><div class="lab-receipt-stack">
           ${slipSlot('fitSlip', 'Fitting slip', fit?.accepted)}
           ${slipSlot('timeSlip', 'Timing slip', timing?.accepted)}
         </div>
-        <button class="mechanical-handle press-handle" id="houseCertify" ${houseState.certified || !houseState.fitSlip || !houseState.timeSlip || !houseState.uncertaintyPassed ? 'disabled' : ''}>Pull seal press</button></div>
+        </div>
         <div id="houseCertificate" role="status"></div>`);
     bindReferenceCase();
     function slipSlot(id, name, available) {
@@ -656,6 +679,7 @@ function houseCertify() {
             saveHouse();
             $(id).disabled = true;
             $(id).closest('.slip-slot').dataset.inserted = 'true';
+            houseDetail.querySelector(id === 'fitSlip' ? '.press-paper-fit' : '.press-paper-time').classList.add('feeding');
             $(id + 'Status').textContent = 'Slip inserted';
             $('houseCertify').disabled = !(houseState.fitSlip && houseState.timeSlip && houseState.uncertaintyPassed) || houseState.certified;
             ($(id === 'fitSlip' ? 'timeSlip' : 'fitSlip').disabled ? $('houseCertify') :
@@ -684,7 +708,7 @@ function houseCertify() {
     if (houseState.certified) showCertificate();
     $('houseCertify').onclick = () => {
         if (houseState.certified || !houseState.fitSlip || !houseState.timeSlip || !houseState.uncertaintyPassed) return;
-        $('housePress').classList.add('stamped');
+        $('housePress').classList.add('stamped');$('housePress').dataset.certified='true';
         houseState.certified = true;
         houseLog('Milestone', 'Instrument certificate', {
             'Clearance (mm)': fmt(fit.clearance / 100),
@@ -697,15 +721,16 @@ function houseCertify() {
         $('houseCertify').disabled = true;
         updateHouseRoom();
         $('houseCertificate').tabIndex = -1;
-        $('houseCertificate').focus();
+        $('pressCaption').textContent='Certificate stamped · Released for service.';
+        $('houseCertificate').focus({preventScroll:true});
     };
 }
 function houseArchive() {
     openHouseDetail('Pendulum investigation', `
         <form id="houseArchiveForm" class="house-apparatus pendulum-console">
             <p class="machine-legend">L in metres · g in metres per second squared. Arrange the ratio and square root to produce seconds, then release the bob. The witness mark counts the return in the same direction.</p>
-            <div class="pendulum-window" aria-hidden="true">${pendulumStand()}<span id="pendulumArm"></span><span class="pendulum-witness"></span></div>
-            <div class="divider-housing archive-register"><div class="dimension-machine"><div class="dimension-fraction"><span id="dimensionTop">L · m</span><span id="dimensionBottom">g · m/s²</span></div><button type="button" id="swapDimensions" class="mechanical-handle" aria-label="Swap numerator and denominator" ${houseState.archive?'disabled':''}>↕ Swap</button><button type="button" id="rootLever" class="mechanical-handle" aria-pressed="${Boolean(houseState.archive)}" ${houseState.archive?'disabled':''}>√</button><span class="dimension-window" id="dimensionOutput">s²</span></div>
+            <div class="pendulum-window" aria-hidden="true">${pendulumStand()}</div>
+            <div class="divider-housing archive-register"><div class="dimension-machine"><div class="dimension-fraction" id="dimensionFraction" data-inverted="false"><span id="dimensionTop">L · m</span><span id="dimensionBottom">g · m/s²</span></div><button type="button" id="swapDimensions" class="mechanical-handle register-swap" aria-label="Swap numerator and denominator" ${houseState.archive?'disabled':''}>↕ Swap</button><button type="button" id="rootLever" class="mechanical-handle register-root" aria-pressed="${Boolean(houseState.archive)}" ${houseState.archive?'disabled':''}>√</button><span class="dimension-window" id="dimensionOutput">s²</span></div>
                 <label>Ratio <select id="pendulumRatio" ${houseState.archive ? 'disabled' : ''}>
                     <option value="length">L ÷ g</option><option value="gravity">g ÷ L</option>
                 </select></label>
@@ -724,8 +749,8 @@ function houseArchive() {
         const denominator = inverse() ? 'm' : 'm/s²';
         $('pendulumCancellation').textContent = inverse() ? 'Length cancels. The time factor stays in the denominator.' : 'Length cancels. Dividing by m/s² is multiplying by s²/m.';
         const reduced = inverse() ? 's⁻²' : 's²';
-        $('dimensionTop').textContent=inverse()?'g · m/s²':'L · m'; $('dimensionBottom').textContent=inverse()?'L · m':'g · m/s²';
-        $('dimensionTop').classList.remove('plate-motion'); $('dimensionBottom').classList.remove('plate-motion'); void $('dimensionTop').offsetWidth; $('dimensionTop').classList.add('plate-motion'); $('dimensionBottom').classList.add('plate-motion');
+        $('dimensionFraction').dataset.inverted=String(inverse());
+        $('dimensionFraction').setAttribute('aria-label',inverse()?'g divided by L':'L divided by g');
         $('dimensionOutput').textContent=root.checked?(inverse()?'s⁻¹':'s'):reduced; $('rootLever').setAttribute('aria-pressed',String(root.checked));
         $('pendulumSetting').textContent = root.checked
             ? `${expression()} = √(${numerator} ÷ (${denominator})) = √(${reduced}) = ${inverse() ? 's⁻¹' : 's'}`
