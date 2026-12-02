@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.31
+
+- Align the warden’s drawer with the illustrated brass handles; show the drawer contents, collectible key and independent service slip with persistent empty state.
+- Replace Pantheon arrows with handwritten wooden signs; retain all statue discoveries and existing routes.
+- Refine Arrival Hall hotspot placement.
+
 ## 0.1.30
 
 - Generator restoration now seats the coupling before engaging the main drive, with interlocks and a recoverable incident trace.

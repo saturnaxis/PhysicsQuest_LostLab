@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.30
+Last reviewed release: v0.1.31
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -69,7 +69,15 @@ Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by a
 
 ## Adventure-game interaction standards (Arrival Hall and Instrument House)
 
+- Let players inspect rooms and dormant equipment before completing upstream repairs. Gate operation by the physical prerequisite, not by a room checklist. Keep necessary backtracking short and meaningful.
 - Each major apparatus should have a close-up with at least one tangible manipulation: a cabinet, component, instrument reading, or mechanical control. Provide keyboard and touch equivalents; never require pixel hunting.
-- Let repairs change visible machinery and reveal occasional records or compartments. New evidence may complicate the story rather than prove a final cause prematurely.
 - Use physical inventory only for objects with a clear purpose. Derive carried state from collected, installed or filed flags; reopening and saving must not duplicate objects.
-- Use discovered tools for identifiable physical mechanisms. Make dormant portal assemblies inspectable and preserve collected objects and drawer state in checkpoints.
+- Clues should supply distinct facts: physical evidence, model or convention, and operational constraints. Avoid documents that spell out every step. Keep explicit hints optional and all required data locally available.
+- Let repairs change visible machinery and reveal occasional records or compartments. New evidence may complicate the story rather than prove a final cause prematurely.
+- Keep Chapter 1 models limited to measurement, units, dimensional analysis and timing; the generator is a consequence of restoration, not a premature E&M assignment. Preserve exact displayed-precision acceptance.
+- Preserve independent chapter saves and previous checkpoint migrations. Check failed attempts, early exploration, key and part persistence, successful physical outcomes, and optional discoveries. Keep README user-facing.
+
+
+### Opening interaction polish
+
+- Anchor drawer actions to the visible handle and keep collected objects absent from the drawer. Staked signs carry handwriting, never navigation arrows.

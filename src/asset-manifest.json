@@ -36,6 +36,7 @@
     "assets/instrument-house/tram.webp": "image/webp",
     "assets/instrument-house/tower.webp": "image/webp",
     "assets/arrival-switchboard.webp": "image/webp",
-    "assets/arrival-switchboard-open.webp": "image/webp"
+    "assets/arrival-switchboard-open.webp": "image/webp",
+    "assets/polish/desk.webp": "image/webp"
   }
 }

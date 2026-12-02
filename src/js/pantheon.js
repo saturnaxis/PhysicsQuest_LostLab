@@ -66,7 +66,7 @@ function renderPantheon() {
                     style="--left:${x}%;--top:${y}%;--width:${width}%;--height:${height}%"></button>`;
             }).join('')}
             <button id="pantheonMarker" class="discovery-target trail-sign" data-cursor="inspect" type="button" aria-label="${markerTitle}"
-                style="--left:${markerX}%;--top:${markerY}%"><span aria-hidden="true">➜</span></button>
+                style="--left:${markerX}%;--top:${markerY}%"><span aria-hidden="true"><svg viewBox="0 0 64 31"><path d="M6 8q4-5 7 0t7 0m3 0q4-4 6 0t7 0m3 0q4-5 8 0t9-1M9 15q3-4 6 0t7 0m4 0q5-5 9 0t8 0m3 0l9-1M7 22q3-5 7 0t9 0m4 0q3-4 8 0t10 0" fill="none" stroke="#302617" stroke-width="1.7" stroke-linecap="round"/></svg></span></button>
             <button id="pantheonBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="${step === 1 ? 'Return to Arrival Hall' : 'Back along the path'}"></button>
         </div></div>`;
     for (const button of $('room').querySelectorAll('[data-statue]')) {

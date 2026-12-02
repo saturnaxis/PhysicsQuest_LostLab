@@ -1252,3 +1252,19 @@ body {
 .clock-cabinet[hidden],.clock-compartment[hidden],.physical-inventory[hidden],.clock-mechanism[hidden],#drawerContents[hidden],.portal-part-note[hidden],.drawer-note[hidden]{display:none!important}
 
 .portal-power-jewel{position:absolute;left:39%;top:24%;width:1.4%;aspect-ratio:1;border-radius:50%;background:#c9e9a2;box-shadow:0 0 10px 5px #a8e29d99;pointer-events:none;z-index:2}
+
+/* 0.1.31: scene-aligned drawer and non-directional trail inscriptions. */
+#wardenDrawer{--left:24%;--top:77%;--width:10%;--height:19%}
+.arrival-hotspot[data-arrival-note="scroll"]{--left:0%;--top:64%;--width:12%;--height:12%}
+.arrival-hotspot[data-arrival-note="book"]{--left:11%;--top:67%;--width:19%;--height:9%}
+#switchboardView{--left:56%;--top:39%;--width:12%;--height:23%}
+#arrivalDoorHotspot{--left:69%;--top:32%;--width:12%;--height:31%}
+.drawer-closeup{padding:0;overflow:hidden;background:#35291d;max-width:480px;margin:auto}.drawer-photo{position:relative;aspect-ratio:1.05;background:url(assets/polish/desk.webp) center / cover;}
+#drawerHandle{position:absolute;left:44%;top:42%;width:39%;height:31%;background:transparent;border:0;box-shadow:none;touch-action:none;cursor:grab}.drawer-closeup[data-open=true] #drawerHandle{top:65%;height:28%}.drawer-closeup[data-open=true] .drawer-photo{max-height:160px;background-position:50% 25%}
+.drawer-closeup #drawerContents{margin:0;padding:0;border:0}.drawer-interior{position:relative;aspect-ratio:2.4;background:linear-gradient(160deg,#100c08,#58412b);border:12px ridge #9a7243;box-shadow:inset 0 8px 18px #0009;display:flex;align-items:center;justify-content:space-around;gap:12px;padding:12px}.drawer-interior #takeServiceTool{width:44%;min-height:64px;background:none;border:0;transform:rotate(-12deg);filter:drop-shadow(3px 4px 2px #0008)}.drawer-interior #takeServiceTool svg{width:100%}.drawer-interior .drawer-note{width:43%;min-height:64px;transform:rotate(5deg);font-family:Georgia,serif;font-style:italic;box-shadow:3px 4px 4px #0008}.drawer-front{height:38px;background:linear-gradient(#926741,#51371f);border:4px ridge #ae8755}.drawer-closeup [hidden]{display:none!important}
+.trail-sign span{padding:.08rem .15rem;transform:rotate(-4deg);background:repeating-linear-gradient(1deg,#a48755 0 5px,#8e7449 6px 7px);border:1px solid #695033}.trail-sign span svg{width:100%;display:block}.pantheon-scene[data-step="2"] .trail-sign span{transform:rotate(6deg)}.pantheon-scene[data-step="3"] .trail-sign span{transform:rotate(-9deg)}
+
+
+/* Drawer is full-width on narrow displays; handle remains on the physical front when open. */
+.drawer-closeup{position:relative}.drawer-photo{width:100%;aspect-ratio:1.05;background-position:center;background-size:cover}.drawer-closeup[data-open=false] #drawerHandle{left:39%;top:39%;width:25%;height:22%}.drawer-closeup[data-open=true] .drawer-photo{position:static;width:100%;height:clamp(100px,24vw,160px);max-height:none;aspect-ratio:auto;background-position:50% 35%;background-size:cover}.drawer-closeup[data-open=true] #drawerHandle{z-index:2;top:auto;bottom:6px;left:calc(50% - 32px);width:64px;height:32px;background:none;border:0;display:grid;place-items:center}.drawer-closeup[data-open=true] #drawerHandle::after{content:'';display:block;width:40px;height:12px;border:4px solid #c8a267;border-top:0;border-radius:0 0 50% 50%;box-shadow:0 2px 3px #0008}.drawer-front{height:40px}.drawer-closeup[data-open=true] .drawer-photo{min-width:100%}
+

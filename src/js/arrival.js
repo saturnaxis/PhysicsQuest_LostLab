@@ -257,7 +257,7 @@ function renderArrival() {
     const back = `<button id="arrivalBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="Return to the portal desk"></button>`;
     const board = `<button type="button" class="discovery-target" data-cursor="operate" id="transferHotspot" aria-label="Inspect power transfer panel"></button><span class="arrival-console-jewel" aria-hidden="true"></span>`;
     const contents = {
-        desk: `${['scroll', 'book', 'ring'].map(hallClue).join('')}<button type="button" id="wardenDrawer" class="discovery-target" data-cursor="operate" aria-label="Inspect the warden’s desk drawer"></button>
+        desk: `${['scroll', 'book', 'ring'].map(hallClue).join('')}<button type="button" id="wardenDrawer" class="discovery-target" data-cursor="operate" aria-label="Inspect the brass drawer handle"></button>
             <button type="button" class="discovery-target" data-cursor="right" id="bookcaseHotspot" aria-label="Explore the bookcase alcove"></button>
             <button type="button" class="discovery-target" data-cursor="forward" id="switchboardView" aria-label="Approach the rear switchboard wall"></button>${door}`,
         books: `<button type="button" class="discovery-target" data-cursor="inspect" id="redBook" data-book="red" aria-label="Read the red book"></button>
@@ -388,13 +388,17 @@ $('startCampaign').onclick = () => {
 
 
 function openWardenDrawer() {
-    $('arrivalNoteTitle').textContent = 'Warden’s desk';
-    $('arrivalNoteBody').innerHTML = `<div class="warden-drawer" data-open="${Boolean(arrival.deskDrawerOpen)}"><button type="button" class="mechanical-handle" id="drawerHandle">${arrival.deskDrawerOpen?'Close drawer':'Pull drawer handle'}</button><div id="drawerContents" ${arrival.deskDrawerOpen?'':'hidden'}><p class="drawer-note">Service key · A-01 reserve cabinet. Keep with the warden’s desk.</p><button type="button" id="takeServiceTool" ${arrival.serviceTool?'disabled':''}><i class="inventory-icon tool" aria-hidden="true"></i>${arrival.serviceTool?'Key in Field Satchel':'Take brass service key'}</button></div></div>`;
+    $('arrivalNoteTitle').textContent = 'Warden’s drawer';
+    $('arrivalNoteBody').innerHTML = `<div class="warden-drawer drawer-closeup" data-open="${Boolean(arrival.deskDrawerOpen)}" data-collected="${Boolean(arrival.serviceTool)}">
+      <div class="drawer-photo"><button type="button" id="drawerHandle" aria-label="Pull drawer handle" aria-expanded="${Boolean(arrival.deskDrawerOpen)}"><span class="sr">Pull drawer handle</span></button></div>
+      <div id="drawerContents" ${arrival.deskDrawerOpen?'':'hidden'}><div class="drawer-interior"><button type="button" id="takeServiceTool" aria-label="Take brass service key" ${arrival.serviceTool?'hidden':''}><svg viewBox="0 0 120 48" aria-hidden="true"><defs><linearGradient id="keymetal" x2="0" y2="1"><stop stop-color="#805b2a"/><stop offset=".45" stop-color="#e2c280"/><stop offset="1" stop-color="#9a733c"/></linearGradient></defs><circle cx="23" cy="23" r="15" fill="none" stroke="url(#keymetal)" stroke-width="9"/><path d="M40 23H104V36H94V29H84V36H75V23" fill="none" stroke="url(#keymetal)" stroke-width="8" stroke-linejoin="round"/><text x="53" y="20" fill="#ddc18b" font-size="7">A-01</text></svg></button><button type="button" id="drawerSlip" class="drawer-note" aria-label="Read the folded service note"><span aria-hidden="true">A–01<br>Cabinet service</span></button></div><div class="drawer-front" aria-hidden="true"></div></div>
+      <p id="drawerStatus" class="sr" role="status"></p></div>`;
     $('arrivalNote').showModal();
     const handle=$('drawerHandle');
-    function toggle(){arrival.deskDrawerOpen=!arrival.deskDrawerOpen;saveArrival();$('drawerContents').hidden=!arrival.deskDrawerOpen;handle.textContent=arrival.deskDrawerOpen?'Close drawer':'Pull drawer handle';handle.closest('.warden-drawer').dataset.open=String(arrival.deskDrawerOpen);stationAmbient.cue('latch');}
+    function toggle(){arrival.deskDrawerOpen=!arrival.deskDrawerOpen;saveArrival();$('drawerContents').hidden=!arrival.deskDrawerOpen;handle.setAttribute('aria-expanded',String(arrival.deskDrawerOpen));handle.setAttribute('aria-label',arrival.deskDrawerOpen?'Close drawer':'Pull drawer handle');handle.closest('.warden-drawer').dataset.open=String(arrival.deskDrawerOpen);stationAmbient.cue('latch');}
     bindTactileDrag(handle,{activate:toggle,preview(_e,dx,dy){handle.style.transform=`translateY(${Math.max(0,dy)}px)`;},clear(){handle.style.removeProperty('transform');},drop(_e,dx,dy){if(Math.abs(dy)>20||Math.abs(dx)>20)toggle();}});
-    $('takeServiceTool').onclick=()=>{if(!arrival.deskDrawerOpen||arrival.serviceTool)return;arrival.serviceTool=true;saveHallEvidence('service-key','Warden’s service key','Stamped A-01 · reserve switchboard access.');$('takeServiceTool').disabled=true;$('takeServiceTool').textContent='Key in Field Satchel';saveArrival();stationAmbient.cue('detent');};
+    $('drawerSlip').onclick=()=>{const text='A-01 reserve cabinet. Return its service key to the warden’s drawer.'; $('drawerSlip').textContent=text;saveHallEvidence('service-key-note','Warden’s service note',text);stationAmbient.cue('paper');};
+    $('takeServiceTool').onclick=()=>{if(!arrival.deskDrawerOpen||arrival.serviceTool)return;arrival.serviceTool=true;saveHallEvidence('service-key','Warden’s service key','Stamped A-01 · reserve switchboard access.');$('takeServiceTool').hidden=true;handle.closest('.warden-drawer').dataset.collected='true';$('drawerStatus').textContent='Service key added to the Field Satchel.';saveArrival();stationAmbient.cue('detent');$('drawerSlip').focus();};
 }
 function openPortalAssembly(){
     const powered=Boolean(arrival.house?.generator);
