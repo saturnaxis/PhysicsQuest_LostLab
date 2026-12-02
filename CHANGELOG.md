@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.28
+
+- Opened the timing and certification areas for early exploration while keeping their apparatus dependent on actual repair results.
+- Reduced walkthrough-like instructions in work orders and service plates.
+- Kept short routes and optional archive; no extra corridor clicks.
+
 ## 0.1.27
 
 - Warden’s desk has a working drawer and a collectible maintenance key that opens the reserve cabinet.

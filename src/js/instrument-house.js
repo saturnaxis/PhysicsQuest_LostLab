@@ -35,8 +35,7 @@ function houseCanEnter(room, progress) {
     if (room === 'tram-platform') return progress.generator === true;
     if (room === 'tram-ride' || room === 'tower-landing') return progress.departed === true;
     if (room === 'reference-archive') return houseStage >= 5;
-    if (room === 'timing-workshop') return houseStage < 2 || Boolean(progress.fit && progress.clockCollarInstalled !== false);
-    if (room === 'certification-office') return houseStage < 3 || Boolean(progress.fit && progress.timing);
+    if (room === 'timing-workshop' || room === 'certification-office') return true;
     return true;
 }
 function houseLocation(room, view = 0) {
@@ -194,17 +193,17 @@ const houseClues = {
     'ih-service-door': ['Service entrance plate', () => 'Green doors · Instrument House receiving entrance. Calibration work begins at the clock.'],
     'ih-exterior-notice': ['Clock repair notice', () => 'The reference beat is skipping. Report to the Clock Hall before attempting to calibrate the divider.'],
     'ih-shaft-mark': ['Clock shaft witness mark', () => 'The witness line shows where the collar seats. The worn collar was removed, leaving the shaft unable to drive the escapement reliably.'],
-    'ih-clock-route': ['Clock maintenance route plate', () => 'Test the replacement on the Fitting Workshop shaft. Bring it back to this hatch. Once the beat is steady, return to the workshop and take the right stair to Timing.'],
+    'ih-clock-route': ['Clock maintenance route plate', () => 'Reference drive → Fitting Workshop test shaft → Timing Workshop input. Witness marks indicate the collar seat.'],
     'ih-tower-crew': ['Alignment crew note', () => 'The crew records direction and magnitude separately. Take the alignment work inside the tower once the survey room opens.'],
     'ih-tower-map': ['South platform chart', () => 'North returns to Instrument House. The tower survey line leads toward the next laboratory.'],
-    'ih-work-order': ['Workshop work order', () => 'The reference clock keeps skipping. Check a stock collar on the test shaft, then bring the one that fits back to the lower door of this clock. Once it runs, take the right-hand stair beside the fitting bench to check the divider and file both your receipts at the certification desk. — E. Okafor'],
+    'ih-work-order': ['Workshop work order', () => 'The reference beat skips under load. The workshop keeps the matching stock parts and a test shaft. The divider depends on this clock’s output. — E. Okafor'],
     'ih-caliper': ['Caliper reading', s => `The closed caliper reads 0.00 mm. The two jaws across the clean shaft read ${fmt(s.shaft / 100)} mm. The scale resolves 0.01 mm.`],
     'ih-stock': ['Stock bore stamps', s => `Stock bores in cm: ${s.collars.map(c => c.id + ' = ' + fmt(c.bore / 1000, 3)).join(', ')}. Read each bore in centimetres.`],
     'ih-clock': ['Reference clock log', s => `The optical sensor counted ${s.pulses} pulses in ${s.referenceSeconds} s. Treat the count and reference gate as exact. The gear sends one output pulse for each whole group selected on the divider.`],
     'ih-timer-manual': ['Divider handbook', s => `Output interval = divider count ÷ input pulse rate. The sensor compares readings to 0.01 s.`],
-    'ih-certification': ['Certification docket', () => 'Submit the accepted fitting and timing receipts together. The desk checks clearance, measurement, and prediction. Once the press stamps the certificate, the stair at the right leads up to the generator.'],
+    'ih-certification': ['Certification docket', () => 'Service docket: accepted clearance and timing records required. A stamped certificate releases the generator access interlock.'],
     'ih-clearance': ['Maker’s clearance plate', () => 'The bore minus shaft diameter must be 0.05–0.15 mm, inclusive. One centimetre equals ten millimetres.'],
-    'ih-target': ['Target interval plate', s => `The required interval is ${fmt(s.target / 100)} s. The divider accepts whole pulses from 1 to 99. Carry its accepted timing slip up the right-hand stair to the certification press.`],
+    'ih-target': ['Target interval plate', s => `The required interval is ${fmt(s.target / 100)} s. The divider accepts whole pulses from 1 to 99.`],
     'ih-slot': ['Seal press nameplate', () => 'The left slot accepts the fitting receipt. The right slot accepts the timing receipt. Both slots release the seal handle.'],
     'ih-inspector': ['Inspector’s log · 20 October', () => 'E. Okafor — The caliper in the Fitting Workshop still zeros cleanly. I trust its readings over the old stock labels. The generator landing remains sealed until both slips are filed.'],
     'ih-scale': ['Pendulum length scale', () => 'Length L is marked along the rod from the pivot to the centre of the bob, in metres. The gravity scale labels g in m/s², or length divided by time squared.'],
@@ -444,6 +443,10 @@ function openReferenceClock() {
     if (install) bindTactileDrag(install, {activate:seat, preview(_e,dx,dy){install.style.transform=`translate(${dx}px,${dy}px)`;},clear(){install.style.removeProperty('transform');},drop(e){const r=$('clockShaft').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)seat();}});
 }
 function houseTime() {
+    if (!houseState.fit || !houseState.clockCollarInstalled) {
+        openHouseDetail('Pulse divider controller', `<div class="timer-face"><div class="house-gear-train">${timerGearTrain()}</div><p class="machine-legend">INPUT SHAFT · NO REFERENCE PULSES</p><p>The mechanical feed from the hall clock is idle. The controller can be inspected, but no comparison can run until the reference clock is repaired.</p></div>`);
+        return;
+    }
     const spec = HousePhysics.scenario(houseState.seed);
     const solved = houseState.timing;
     const coverOpen = houseState.timerCoverOpen ?? Boolean(solved);
@@ -548,7 +551,7 @@ function houseTime() {
 }
 function houseCertify() {
     const spec = HousePhysics.scenario(houseState.seed);
-    const fit = houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
+    const fit = houseState.clockCollarInstalled && houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
     const timing = houseState.timing && HousePhysics.time(spec, houseState.timing.divider, houseState.timing.predicted);
     openHouseDetail('Instrument certification press', `
         <div id="housePress" class="house-press"><div class="press-die" aria-hidden="true"><i></i></div><p class="machine-legend">Load both slips before pulling the seal press.</p><div class="lab-receipt-stack">
@@ -730,7 +733,7 @@ function updateHouseRoom() {
     scene.classList.toggle('tram-powered', Boolean(houseState.generator));
     $('houseRoomStatus').textContent = room === 'clock-hall'
         ? installed ? 'The reference clock beats steadily.' : 'The reference clock skips beats. Inspect the lower service hatch.'
-        : done ? status : '';
+        : room === 'timing-workshop' && !installed ? 'No input pulses reach the timing wheel.' : done ? status : '';
     if (room === 'fitting-workshop' && fittingShortcut(room, 'clock-hall'))
         $('roomBack')?.setAttribute('aria-label', 'Return directly to the Reference Clock Hall');
     const carried = $('carriedCollar');

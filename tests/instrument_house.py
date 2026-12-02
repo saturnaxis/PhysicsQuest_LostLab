@@ -82,7 +82,7 @@ with sync_playwright() as playwright:
 
     climb('fitting-workshop', reload_on_turn=True)
     local_clues()
-    expect(target('stair-to-timing-workshop')).to_be_disabled()
+    expect(target('stair-to-timing-workshop')).to_be_enabled()
     caliper = evidence('ih-caliper')
     expect(target('ih-caliper')).to_be_focused()
     assert 'shaft read' in evidence('ih-caliper')
@@ -129,7 +129,7 @@ with sync_playwright() as playwright:
     page.locator('#takeCollar').click()
     expect(page.locator('#houseFitResult')).to_contain_text('lower service hatch')
     close_detail()
-    expect(target('stair-to-timing-workshop')).to_be_disabled()
+    expect(target('stair-to-timing-workshop')).to_be_enabled()
     page.reload()
     page.locator('#selectChapter').click()
     page.locator('[data-direct="1"]').click()
@@ -156,7 +156,7 @@ with sync_playwright() as playwright:
     target('climb').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'timing-workshop')
     local_clues()
-    expect(target('certification-office')).to_be_disabled()
+    expect(target('certification-office')).to_be_enabled()
     count, seconds = map(int, re.search(r'counted (\d+) pulses in (\d+) s', evidence('ih-clock')).groups())
     required = re.search(r'required interval is (\d+\.\d+) s', evidence('ih-target'))[1]
     divider = round(count / seconds * float(required))
