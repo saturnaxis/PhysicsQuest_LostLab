@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.47
+Last reviewed release: v0.1.48
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -112,3 +112,6 @@ Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEV
 - Each added room must offer a new perspective, a useful discovery or a shortcut, rather than an extra compulsory transition. Link visible doors to reciprocal routes; use edge turns only where the next view lies off camera. Keep return history persistent and preserve existing assignment checkpoints.
 - Optional discovery puzzles should have a physical reason for their mechanism and reveal an object, evidence, or a new understanding of a system. Do not gate the physics exercises on optional discoveries. Provide at least three local clues per new room; use readable close-ups for all essential information.
 - Generate unique environment art and crop only matching close-ups from it where appropriate. Keep controls and readable inscriptions separate from generated images. Test desktop and touch hotspot alignment and each route around a loop.
+
+### Integrated apparatus artwork
+- Use one working apparatus view instead of a decorative photograph followed by a separate schematic. Separate stationary surfaces from movable transparent photographic components; keep values, scales, accessible controls, and physics in code. Retain schematic diagrams only when they communicate distinct scientific information.

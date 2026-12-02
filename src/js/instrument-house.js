@@ -252,8 +252,6 @@ function houseHints() {
 }
 const houseApparatusArt = {
     "Reference clock service hatch": "assets/apparatus/clock.webp",
-    "Caliper reading": "assets/apparatus/caliper.webp",
-    "Collar fitting bench": "assets/apparatus/fitting.webp",
     "Pulse divider controller": "assets/apparatus/divider.webp",
     "Instrument certification press": "assets/apparatus/press.webp",
     "Pendulum investigation": "assets/apparatus/archive.webp",
@@ -285,7 +283,7 @@ function houseEvidence(id) {
     ]) : '';
     if (surface === 'book') { openHouseDetail(title, manual || documentBook(title,data), false); return; }
     if (surface === 'postit') { openHouseDetail(title,clueDocument('postit',title,data),false); return; }
-    openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p class="${surface === 'paper' ? 'left-note' : ''}">${esc(data)}</p>${manual}${id === 'ih-caliper' ? caliperArtwork(fmt(HousePhysics.scenario(houseState.seed).shaft / 100)) + loupeFrame('caliper') : ''}</div>`, false);
+    openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p class="${surface === 'paper' ? 'left-note' : ''}">${esc(data)}</p>${manual}</div>`, false);
     setLoupe(loupeEnabled);
 }
 function houseFeedback(id, result) {
@@ -312,22 +310,11 @@ function houseFit() {
         <form id="houseFitForm" class="house-apparatus">
           <div class="fitting-machine" id="fittingMachine" data-selected="${Boolean(houseState.collar)}" data-fit="${solved ? 'seated' : ''}" aria-hidden="true">
             <svg viewBox="0 0 500 138" aria-hidden="true">
-              <defs><linearGradient id="bench-steel" x2="0" y2="1"><stop stop-color="#46535b"/><stop offset=".43" stop-color="#e4edf0"/><stop offset="1" stop-color="#506068"/></linearGradient>
-              <linearGradient id="bench-brass" x2="0" y2="1"><stop stop-color="#876333"/><stop offset=".4" stop-color="#f6d58d"/><stop offset="1" stop-color="#966b30"/></linearGradient></defs>
-              <path d="M34 108h426l14 15H20Z" fill="#604430" stroke="#b69564"/>
-              <path d="M20 123h454v9H20z" fill="#34251b" stroke="#977547"/>
-              <path d="M52 105h56l8 11H44zM182 105h52l8 11h-68z" fill="#796447" stroke="#b7a279"/>
-              <path d="M60 114h11m20 0h10m88 0h11m19 0h9" stroke="#231e16" stroke-width="3"/>
-              <path d="M86 67h297v23H86z" fill="url(#bench-steel)" stroke="#202728"/>
-              <path d="M261 66h18v25h-18z" fill="url(#bench-steel)" stroke="#485659"/>
-              <path d="M278 67v23m91-22v21m4-21v21" stroke="#525e5e"/>
-              <ellipse cx="383" cy="78.5" rx="7" ry="11.5" fill="#8e9ca0" stroke="#343b3b"/>
-              <path d="M61 51h37v59H61zM193 53h33v57h-33z" fill="url(#bench-brass)" stroke="#61451f"/>
-              <path d="M74 104h14m113 0h16" stroke="#423023" stroke-width="4"/>
-              <g class="bench-collar"><path d="M-24-18H6v36h-30z" fill="url(#bench-brass)" stroke="#684621"/>
-              <ellipse cx="-24" cy="0" rx="10" ry="18" fill="#b38950" stroke="#e8c580"/>
-              <ellipse cx="6" cy="0" rx="11" ry="18" fill="url(#bench-brass)" stroke="#f5d08f"/>
-              <ellipse class="bench-bore" cx="6" cy="0" rx="6" ry="11" fill="#34291c" stroke="#815b29"/></g>
+              <image href="assets/apparatus/workbench-wood.webp" width="500" height="138" preserveAspectRatio="none"/>
+              <image href="assets/apparatus/steel-shaft.webp" x="85" y="63" width="300" height="26" preserveAspectRatio="none"/>
+              <image href="assets/apparatus/bench-bearing.webp" x="48" y="36" width="63" height="88" preserveAspectRatio="none"/>
+              <image href="assets/apparatus/bench-bearing.webp" x="174" y="36" width="63" height="88" preserveAspectRatio="none"/>
+              <g class="bench-collar"><image href="assets/apparatus/brass-collar.webp" x="-25" y="-23" width="40" height="46" preserveAspectRatio="none"/></g>
             </svg><span id="collarDrop" class="collar-drop"></span>
           </div>
           <div class="bench-controls">
@@ -944,7 +931,14 @@ function openWorkingCaliper() {
     const spec = HousePhysics.scenario(houseState.seed), measured = Boolean(houseState.clues['ih-caliper']);
     let zeroed = measured, contact = measured, shaftPlaced = measured;
     openHouseDetail('Caliper reading', `<div class="caliper-workstation"><p class="machine-legend">CALIPER · 0.01 mm readout · Reference shaft</p>
-      <div class="working-caliper" id="workingCaliper"><svg viewBox="0 0 360 126" aria-hidden="true"><defs><linearGradient id="jawmetal" x2="0" y2="1"><stop stop-color="#777a71"/><stop offset=".42" stop-color="#e6e2cd"/><stop offset="1" stop-color="#929287"/></linearGradient></defs><rect x="23" y="68" width="313" height="25" rx="2" fill="url(#jawmetal)" stroke="#424d47"/><path d="M23 70V24H38V70" fill="url(#jawmetal)" stroke="#48534e"/><g id="caliperJaw"><path d="M38 70V24H53V70H80V95H38Z" fill="url(#jawmetal)" stroke="#49554d"/></g><rect id="caliperShaft" x="38" y="28" width="${spec.shaft/100*5}" height="38" rx="4" fill="#677c80" stroke="#d2d4c3"/>${Array.from({length:56},(_,i)=>`<path d="M${38+i*5} 70v${i%5===0?12:6}" stroke="#39463e"/>${i%10===0?`<text x="${38+i*5}" y="90" font-size="8" text-anchor="middle" fill="#233129">${i}</text>`:""}`).join('')}<text x="319" y="90" font-size="8" fill="#233129">mm</text><path d="M38 104H330" stroke="#d1b27a" stroke-width="2"/></svg></div>
+      <div class="working-caliper" id="workingCaliper"><svg viewBox="0 0 360 174" aria-hidden="true">
+      <image href="assets/apparatus/workbench-wood.webp" width="360" height="174" preserveAspectRatio="none"/>
+      <image href="assets/apparatus/caliper-fixed.webp" x="15" y="4" width="330" height="152.7" preserveAspectRatio="none"/>
+      ${Array.from({length:56},(_,i)=>`<path d="M${32.5+i*5} 76v${i%5===0?12:6}" stroke="#292f2b" stroke-width=".75"/>${i%10===0?`<text x="${32.5+i*5}" y="99" font-size="8" text-anchor="middle" fill="#232923">${i}</text>`:""}`).join('')}
+      <text x="326" y="100" font-size="8" fill="#232923">mm</text>
+      <image id="caliperShaft" href="assets/apparatus/caliper-specimen.webp" x="32.5" y="119" width="${spec.shaft/100*5}" height="38" preserveAspectRatio="none"/>
+      <g id="caliperJaw"><image href="assets/apparatus/caliper-moving.webp" x="18" y="4" width="121.8" height="152.1" preserveAspectRatio="none"/><path d="M32.5 111v8" stroke="#f8e4a5" stroke-width="1.5"/></g>
+      </svg></div>
       <div class="caliper-actions"><button type="button" id="caliperZero" class="mechanical-handle">Close empty jaws · zero check</button><button type="button" id="caliperPlace" class="mechanical-handle">Place shaft between jaws</button><button type="button" id="caliperMeasure" class="mechanical-handle">Seat jaws on shaft</button></div>
       <label for="caliperSlide">Slide moving jaw (mm)</label><input id="caliperSlide" type="range" min="0" max="25" step="0.01" value="${measured?spec.shaft/100:25}" aria-label="Moving caliper jaw, millimetres">
       <output id="caliperReadout" class="caliper-readout" aria-live="polite"></output><p id="caliperInstruction" role="status"></p>${loupeFrame('caliper')}</div>`, false);

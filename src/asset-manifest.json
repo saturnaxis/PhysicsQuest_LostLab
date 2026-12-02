@@ -60,8 +60,6 @@
     "assets/paper/open-book.webp": "image/webp",
     "assets/paper/sticky-note.webp": "image/webp",
     "assets/apparatus/clock.webp": "image/webp",
-    "assets/apparatus/caliper.webp": "image/webp",
-    "assets/apparatus/fitting.webp": "image/webp",
     "assets/apparatus/divider.webp": "image/webp",
     "assets/apparatus/press.webp": "image/webp",
     "assets/apparatus/archive.webp": "image/webp",
@@ -69,6 +67,13 @@
     "assets/apparatus/tram.webp": "image/webp",
     "assets/polish/tram-boarding.webp": "image/webp",
     "assets/paper/sticky-note-torn.webp": "image/webp",
-    "assets/paper/sticky-note-taped.webp": "image/webp"
+    "assets/paper/sticky-note-taped.webp": "image/webp",
+    "assets/apparatus/caliper-fixed.webp": "image/webp",
+    "assets/apparatus/caliper-moving.webp": "image/webp",
+    "assets/apparatus/steel-shaft.webp": "image/webp",
+    "assets/apparatus/caliper-specimen.webp": "image/webp",
+    "assets/apparatus/brass-collar.webp": "image/webp",
+    "assets/apparatus/workbench-wood.webp": "image/webp",
+    "assets/apparatus/bench-bearing.webp": "image/webp"
   }
 }

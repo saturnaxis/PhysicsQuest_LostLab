@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.48
+
+- Pilot integrated photographic component artwork for the working caliper and collar fitting bench, replacing their duplicate photographs with a single interactive view. Reuse the collar in the stock tray and satchel. Retain numerical validation, calibrated live scale, existing controls and accessible fallback.
+
 ## 0.1.47
 
 - Integrate four distinct generated wooden trail signs with faded cursive markings into the original Pantheon Walk scenes. Plant each beside the route with scene-scaled proportions and contact shadows. Replace CSS sign placeholders with invisible, accessible inspection hotspots aligned to the artwork. Preserve all clue messages, statue interactions, routes and saved evidence.

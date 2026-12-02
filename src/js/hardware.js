@@ -49,24 +49,6 @@ const couplingArtwork = `<svg class="coupling-head" viewBox="0 0 32 32">
   <path d="M8 19q4 11 14 14l1 44M37 20q-3 7-9 10" fill="none" stroke="#e5eceb" stroke-width="2" stroke-linecap="round"/>
 </svg>`;
 
-function caliperArtwork(reading) {
-    return `<figure class="caliper-inset">
-      <svg viewBox="0 0 540 170" aria-hidden="true">
-        <defs><linearGradient id="caliper-steel" x2="0" y2="1"><stop stop-color="#556261"/><stop offset=".4" stop-color="#e4e5cd"/><stop offset="1" stop-color="#818575"/></linearGradient></defs>
-        <path d="M30 22h465l16 120H19z" fill="#382b22" stroke="#9f7e54"/>
-        <path d="M58 58H496V87H58zM58 58h22v54l16 19H77l-19-17z" fill="url(#caliper-steel)" stroke="#313732"/>
-        <path d="M137 56h104v45h-78v15l-18 15h-16l14-21v-9h-6z" fill="url(#caliper-steel)" stroke="#313732"/>
-        <path d="M97 105h29v38H97z" fill="#596569" stroke="#9aa7a3"/>
-        <ellipse cx="111.5" cy="105" rx="14.5" ry="5" fill="#a9b4ad"/>
-        ${Array.from({length:33}, (_, i) => `<path d="M${249+i*7} 59v${i%5===0 ? 15 : 8}" stroke="#343d36"/>`).join('')}
-        ${Array.from({length:11}, (_, i) => `<path d="M${155+i*7} 98v-${i%5===0 ? 13 : 7}" stroke="#343d36"/>`).join('')}
-        <path d="M155 85l-3 5h6z" fill="#8b3e28"/><path d="M74 111l9 5m45-1 8-5" stroke="#cab481"/>
-        <path d="M251 116h52m-26 0v9" stroke="#d8b97f" fill="none"/>
-        <text x="311" y="121" fill="#f1dfb6" font-size="13">VERNIER · 0.01 mm</text>
-      </svg><figcaption>Reference shaft · <strong>${reading} mm</strong></figcaption>
-    </figure>`;
-}
-
 function clockEscapement() {
     return `<svg viewBox="0 0 400 170" aria-hidden="true">
       <rect x="17" y="12" width="366" height="145" rx="9" fill="#201b16" stroke="#a78658" stroke-width="5"/>
@@ -74,7 +56,7 @@ function clockEscapement() {
       <path d="M65 72h267v19H65z" fill="#a2acaa" stroke="#3e4643"/>
       <g transform="translate(112 82)">${gearArtwork(24, 28, 'clock-wheel')}</g>
       <g class="clock-anchor"><path d="M87 48q24-28 53 0l-8 11-4-13q-15-10-30 2l-3 12z" fill="#c6a65f" stroke="#765630"/><circle cx="113" cy="33" r="4" fill="#e9ca87"/></g>
-      <g class="clock-retainer"><rect x="236" y="65" width="23" height="33" rx="4" fill="#b08547" stroke="#efcd83"/><ellipse cx="259" cy="81.5" rx="6" ry="16" fill="#987042" stroke="#e0bc74"/></g>
+      <g class="clock-retainer"><image href="assets/apparatus/brass-collar.webp" x="236" y="65" width="29" height="33" preserveAspectRatio="none"/></g>
       <path d="M163 91v24h119V91" fill="none" stroke="#937249" stroke-width="5"/>
       <circle cx="42" cy="36" r="4" fill="#cab07b"/><circle cx="358" cy="36" r="4" fill="#cab07b"/>
       <circle cx="42" cy="131" r="4" fill="#cab07b"/><circle cx="358" cy="131" r="4" fill="#cab07b"/>
@@ -99,7 +81,7 @@ let inventoryArtSerial=0;
 function inventoryArtwork(icon) {
     const serial=++inventoryArtSerial;
     if(icon==='tool') return serviceKeyArtwork('satchel');
-    if(icon==='collar') return `<svg viewBox="0 0 100 80"><defs><linearGradient id="satchel-brass-${serial}" x2="0" y2="1"><stop stop-color="#755020"/><stop offset=".35" stop-color="#efcb83"/><stop offset=".6" stop-color="#a77e42"/><stop offset="1" stop-color="#5a391b"/></linearGradient></defs><path d="M28 14H65V66H28Z" fill="url(#satchel-brass-${serial})" stroke="#5a3d24"/><ellipse cx="28" cy="40" rx="16" ry="26" fill="#95713d" stroke="#d8ac65"/><ellipse cx="65" cy="40" rx="19" ry="26" fill="url(#satchel-brass-${serial})" stroke="#ead2a1"/><ellipse cx="65" cy="40" rx="11" ry="17" fill="#211b14" stroke="#6e502f"/></svg>`;
+    if(icon==='collar') return `<svg viewBox="0 0 100 80" aria-hidden="true"><image href="assets/apparatus/brass-collar.webp" x="18" y="3" width="64" height="74" preserveAspectRatio="xMidYMid meet"/></svg>`;
     if(icon==='loupe')return `<svg viewBox="0 0 100 80"><circle cx="39" cy="30" r="24" fill="#819b94" fill-opacity=".65" stroke="#d4b47c" stroke-width="7"/><circle cx="39" cy="30" r="27" fill="none" stroke="#72512d" stroke-width="2"/><path d="M56 49L78 72" stroke="#76532c" stroke-width="13" stroke-linecap="round"/><path d="M56 49L78 72" stroke="#c69d5f" stroke-width="7" stroke-linecap="round"/><path d="M27 19q8-9 18-6" stroke="#e8e9db" stroke-width="3" fill="none"/></svg>`;
     return `<svg viewBox="0 0 100 80"><path d="M26 5H76V73L70 69L64 73L58 69L52 73L46 69L40 73L34 69L26 73Z" fill="#e9d9b5" stroke="#9f875c"/>${[16,23,30,42,49,56].map(y=>`<path d="M33 ${y}H68" stroke="#817664" stroke-width="1"/>`).join('')}${icon==='seal'?'<circle cx="63" cy="59" r="11" fill="#9c5640" stroke="#d5a879" stroke-width="2"/><circle cx="63" cy="59" r="7" fill="none" stroke="#d5a879"/>':''}</svg>`;
 }

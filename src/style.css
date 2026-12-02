@@ -1365,3 +1365,8 @@ body {
 .doc-sticky .researcher-note,.survey-evidence.evidence-postit .researcher-note { color:#30291d; }
 .survey-evidence.evidence-postit :is(details,summary,math) {color:inherit;background:transparent;}
 @media(max-width:500px){.doc-sticky,.arrival-postit,.survey-evidence.evidence-postit {padding:2.3rem 2.15rem; font-size:1rem;}}
+
+/* 0.1.48: the working apparatus is its own artwork; no second machine photograph. */
+.working-caliper svg,.fitting-machine{background:#382a20;border-color:#857051}.fitting-machine svg{background:none}.held-collar{background:center/contain no-repeat url(assets/apparatus/brass-collar.webp);border:0;border-radius:0;text-shadow:0 1px 3px #000,0 1px 3px #000;line-height:2.15rem}.stock-collar-art svg image{pointer-events:none}
+
+.install-part .inventory-collar{display:inline-block;width:1.9rem;height:1.9rem;background:center/contain no-repeat url(assets/apparatus/brass-collar.webp);border:0;border-radius:0;box-shadow:none;vertical-align:middle}
