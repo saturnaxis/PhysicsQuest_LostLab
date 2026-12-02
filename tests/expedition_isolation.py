@@ -94,13 +94,13 @@ with sync_playwright() as playwright:
     expect(player.locator('.arrival-scene')).to_have_class('arrival-scene latch-open')
     expect(player.locator('#arrivalDoorHotspot')).to_be_focused()
     player.locator('#arrivalDoorHotspot').press('Enter')
-    expect(player.get_by_role('heading', name='Rear threshold')).to_be_visible()
+    expect(player.get_by_role('heading', name='Hall steps')).to_be_visible()
     player.locator('#menuButton').click()
     player.locator('#saveCheckpointButton').click()
     with player.expect_download() as exported:
         player.locator('#exportCheckpoint').click()
     saved = exported.value.path()
-    assert json.loads(saved.read_text())['progress']['room'] == 'threshold'
+    assert json.loads(saved.read_text())['progress']['room'] == 'walk'
     player.locator('#closeSaveCheckpoint').click()
     player.locator('#returnTitle').click()
 
@@ -113,43 +113,43 @@ with sync_playwright() as playwright:
     player.locator('#menuButton').click()
     player.locator('#returnTitle').click()
     player.locator('#resumeCampaign').click()
-    expect(player.get_by_role('heading', name='Rear threshold')).to_be_visible()
-    player.locator('#arrivalBack').click()
+    expect(player.get_by_role('heading', name='Hall steps')).to_be_visible()
+    player.locator('#pantheonBack').click()
     expect(player.locator('#arrivalDoorHotspot')).to_be_enabled()
 
     player.locator('#arrivalDoorHotspot').click()
-    player.locator('#startPantheon').click()
     expect(player.get_by_role('heading', name='Hall steps')).to_be_visible()
     player.locator('#pantheonBack').click()
-    expect(player.get_by_role('heading', name='Rear threshold')).to_be_visible()
-    player.locator('#startPantheon').click()
+    player.locator('#arrivalDoorHotspot').click()
     seen = []
     inscriptions = set()
-    for step in range(1, 13):
+    for step in range(1, 5):
         expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', str(step))
         expect(player.locator('#pantheonNext')).to_be_empty()
-        if step in (1, 4, 7, 10):
+        if step in (1, 2, 3, 4):
             for plaque in player.locator('[data-plaque]').all():
                 inscriptions.add(plaque.locator('.stone-inscription[lang="el"]').inner_text())
                 plaque.click()
                 check_note(player.locator('.arrival-stone'))
                 seen.append(player.locator('#arrivalNoteTitle').inner_text())
                 player.keyboard.press('Escape')
-        if step == 7:
+        player.locator('#pantheonMarker').click()
+        expect(player.locator('#arrivalNote')).to_be_visible()
+        player.keyboard.press('Escape')
+        if step == 3:
             player.reload()
             player.locator('#resumeCampaign').click()
             expect(player.get_by_role('heading', name='Stone crossing')).to_be_visible()
             player.locator('#pantheonBack').click()
-            expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '6')
+            expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '2')
             player.locator('#pantheonNext').click()
         player.locator('#pantheonNext').click()
     assert len(inscriptions) == 8
     assert seen == ['Zeus', 'Hera', 'Artemis', 'Hermes', 'Poseidon', 'Athena', 'Apollo', 'Hephaestus']
-    expect(player.locator('#houseScene')).to_have_attribute('data-room', 'approach')
+    expect(player.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
     player.locator('#roomBack').click()
-    expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '12')
+    expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '4')
     player.locator('#pantheonNext').click()
-    player.locator('.house-scene [data-house-target="clock-hall"]').click()
     player.reload()
     player.locator('#resumeCampaign').click()
     expect(player.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
@@ -163,9 +163,9 @@ with sync_playwright() as playwright:
     phone.goto(url)
     phone.locator('#titleLoad').tap()
     phone.locator('#importCheckpoint').set_input_files(saved)
-    expect(phone.get_by_role('heading', name='Rear threshold')).to_be_visible()
-    phone.locator('#arrivalBack').tap()
-    phone.locator('#switchboardView').tap()
+    expect(phone.get_by_role('heading', name='Hall steps')).to_be_visible()
+    phone.locator('#pantheonBack').tap()
+    expect(phone.locator('.arrival-scene')).to_have_attribute('data-hall-view', 'switchboard')
     phone.locator('[data-arrival-note="switchlog"]').tap()
     expect(phone.locator('#arrivalNote')).to_be_visible()
     phone.locator('#closeArrivalNote').tap()
@@ -179,7 +179,6 @@ with sync_playwright() as playwright:
     phone.locator('#closeArrivalNote').tap()
     phone.locator('#arrivalBack').tap()
     phone.locator('#arrivalDoorHotspot').tap()
-    phone.locator('#startPantheon').tap()
     phone.locator('[data-plaque="0"]').tap()
     expect(phone.locator('#arrivalNoteTitle')).to_have_text('Zeus')
     phone.locator('#closeArrivalNote').tap()
@@ -199,6 +198,19 @@ with sync_playwright() as playwright:
     })
     expect(old_player.locator('.arrival-scene')).to_have_attribute('data-hall-view', 'desk')
     expect(old_player.locator('#arrivalDoorHotspot')).to_have_attribute('data-cursor', 'forward')
+    legacy['progress'].update(room='walk', step=12)
+    legacy['progress'].pop('walkRevision', None)
+    old_player.locator('#menuButton').click()
+    old_player.locator('#returnTitle').click()
+    old_player.locator('#titleLoad').click()
+    old_player.locator('#importCheckpoint').set_input_files({
+        'name': 'old-frontage.json', 'mimeType': 'application/json',
+        'buffer': json.dumps(legacy).encode()
+    })
+    old_player.locator('#confirmLoad').click()
+    expect(old_player.locator('.pantheon-scene')).to_have_attribute('data-step', '4')
+    old_player.locator('#pantheonNext').click()
+    expect(old_player.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
     low_motion = browser.new_page(offline=True, reduced_motion='reduce')
     low_motion.goto(url)
     low_motion.locator('#newCampaign').click()

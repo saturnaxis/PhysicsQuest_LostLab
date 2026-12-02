@@ -1,5 +1,6 @@
 from note_contrast import check_note
 """Play the Instrument House offline using only player-visible measurements."""
+import json
 import os
 import re
 from pathlib import Path
@@ -20,16 +21,14 @@ with sync_playwright() as playwright:
         return page.locator(f'#room [data-house-target="{name}"]').first
 
     def climb(destination, reload_on_turn=False):
-        target('stair-to-' + destination).click()
-        expect(page.locator('#houseScene')).to_have_attribute('data-view', '0')
-        target('climb').click()
-        if reload_on_turn:
-            page.reload()
-            page.locator('#selectChapter').click()
-            page.locator('[data-direct="1"]').click()
-            expect(page.locator('#houseScene')).to_have_attribute('data-view', '1')
-        target('climb').click()
-        target('climb').click()
+        stair = target('stair-to-' + destination)
+        (stair if stair.count() else target(destination)).click()
+        if page.locator('#houseScene').get_attribute('data-room').startswith('stair-to-'):
+            if reload_on_turn:
+                page.reload()
+                page.locator('#selectChapter').click()
+                page.locator('[data-direct="1"]').click()
+            target('climb').click()
         expect(page.locator('#houseScene')).to_have_attribute('data-room', destination)
 
     def close_detail():
@@ -63,16 +62,16 @@ with sync_playwright() as playwright:
     local_clues()
     evidence('ih-archive')
     target('archive').click()
-    expect(page.locator('#pendulumSetting')).to_have_text('L ÷ g')
+    expect(page.locator('#pendulumSetting')).to_contain_text('s²')
     page.get_by_role('button', name='Release pendulum').click()
     expect(page.locator('#houseArchiveResult')).to_contain_text('units s²')
-    dial = page.locator('#pendulumSelector').bounding_box()
-    x, y, radius = dial['x'] + dial['width'] / 2, dial['y'] + dial['height'] / 2, dial['width'] * .42
-    page.mouse.move(x, y - radius)
-    page.mouse.down()
-    page.mouse.move(x + .72 * radius, y - .70 * radius, steps=6)
-    page.mouse.up()
-    expect(page.locator('#pendulumSetting')).to_have_text('√(L ÷ g)')
+    page.locator('#pendulumRatio').select_option('gravity')
+    page.locator('#pendulumRoot').check()
+    expect(page.locator('#pendulumSetting')).to_contain_text('s⁻¹')
+    page.get_by_role('button', name='Release pendulum').click()
+    expect(page.locator('#houseArchiveResult')).to_contain_text('inverted ratio')
+    page.locator('#pendulumRatio').select_option('length')
+    expect(page.locator('#pendulumSetting')).to_contain_text('√(s²) = s')
     page.get_by_role('button', name='Release pendulum').click()
     expect(page.locator('#houseArchiveResult')).to_contain_text('multiplier')
     close_detail()
@@ -80,7 +79,7 @@ with sync_playwright() as playwright:
 
     climb('fitting-workshop', reload_on_turn=True)
     local_clues()
-    expect(target('stair-to-timing-workshop')).to_be_disabled()
+    expect(target('timing-workshop')).to_be_disabled()
     caliper = evidence('ih-caliper')
     expect(target('ih-caliper')).to_be_focused()
     assert caliper == evidence('ih-caliper')
@@ -127,14 +126,14 @@ with sync_playwright() as playwright:
     page.locator('#takeCollar').click()
     expect(page.locator('#houseFitResult')).to_contain_text('lower service hatch')
     close_detail()
-    expect(target('stair-to-timing-workshop')).to_be_disabled()
+    expect(target('timing-workshop')).to_be_disabled()
     page.reload()
     page.locator('#selectChapter').click()
     page.locator('[data-direct="1"]').click()
     page.locator('#satchelButton').click()
     expect(page.locator('#carriedCollar')).to_contain_text('Carrying collar')
     page.locator('#closeSatchel').click()
-    for _ in range(4): page.locator('#roomBack').click()
+    page.locator('#roomBack').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
     target('clock-service').click()
     page.locator('#installClockCollar').click()
@@ -145,7 +144,7 @@ with sync_playwright() as playwright:
     expect(page.locator('#houseRouteSign')).to_have_count(0)
     climb('timing-workshop')
     local_clues()
-    expect(target('stair-to-certification-office')).to_be_disabled()
+    expect(target('certification-office')).to_be_disabled()
     count, seconds = map(int, re.search(r'counted (\d+) pulses in (\d+) s', evidence('ih-clock')).groups())
     required = re.search(r'required interval is (\d+\.\d+) s', evidence('ih-target'))[1]
     divider = round(count / seconds * float(required))
@@ -188,7 +187,7 @@ with sync_playwright() as playwright:
     expect(page.locator('#houseRepairStatus')).to_contain_text('escapement is engaged')
     climb('certification-office')
     local_clues()
-    expect(target('stair-to-generator-room')).to_be_disabled()
+    expect(target('generator-room')).to_be_disabled()
     evidence('ih-certification')
     target('certify').click()
     expect(page.locator('#houseCertify')).to_be_disabled()
@@ -210,7 +209,7 @@ with sync_playwright() as playwright:
     page.locator('#workingInput').press('Enter')
     page.locator('#closeWorking').click()
     page.locator('#routeMapButton').click()
-    expect(page.locator('#routeMap')).to_contain_text('Timing Workshop → Certification stair')
+    expect(page.locator('#routeMap')).to_contain_text('Timing Workshop → Certification Office')
     page.locator('#closeRouteMap').click()
     page.locator('#journal').click()
     expect(page.get_by_role('heading', name='Caliper reading', exact=True)).to_have_count(1)
@@ -266,7 +265,6 @@ with sync_playwright() as playwright:
     expect(page.locator('#tramStatus')).to_contain_text('Brake engaged')
     page.locator('#tramBrake').click()
     page.locator('#applyTraction').click()
-    target('tower-landing').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'tower-landing')
     page.reload()
     page.locator('#selectChapter').click()
@@ -292,12 +290,26 @@ with sync_playwright() as playwright:
     assert page.locator('.house-indicator').is_visible()
     assert not errors, errors
 
+    legacy = json.loads(checkpoint.value.path().read_text())
+    legacy['gameVersion'] = '0.1.22'
+    progress = legacy['areas']['instrument-house']
+    progress['location'].update(room='stair-to-certification-office', viewpoint='landing')
+    progress['visitedRooms'].append('stair-to-certification-office')
+    older = browser.new_page(offline=True)
+    older.goto(url)
+    older.locator('#titleLoad').click()
+    older.locator('#importCheckpoint').set_input_files({
+        'name':'old-stair.json', 'mimeType':'application/json', 'buffer':json.dumps(legacy).encode()
+    })
+    expect(older.locator('#houseScene')).to_have_attribute('data-room', 'certification-office')
+    older.close()
+
     phone = browser.new_page(offline=True, has_touch=True, is_mobile=True,
                              reduced_motion='reduce', viewport={'width': 390, 'height': 844})
     phone.goto(url)
     for selector in ['#selectChapter', '[data-direct="1"]', '.house-scene [data-house-target="clock-hall"]',
                      '.house-scene [data-house-target="stair-to-fitting-workshop"]',
-                     *['.house-scene [data-house-target="climb"]'] * 3, '.house-scene [data-house-target="ih-caliper"]']:
+                     '.house-scene [data-house-target="climb"]', '.house-scene [data-house-target="ih-caliper"]']:
         phone.locator(selector).tap()
     expect(phone.locator('#houseDetail')).to_be_visible()
     assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')

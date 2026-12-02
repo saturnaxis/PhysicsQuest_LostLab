@@ -32,3 +32,15 @@ test('checkpoint reader rejects unknown areas, invalid views, and impossible rou
     }
     assert.equal(original.notes, fixture.investigation.notes);
 });
+
+test('retired station stops migrate to the playable destinations and retain their origin', () => {
+    const origin = { area: 'coastal-signal-station', room: 'test-lab', viewpoint: 'stairs' };
+    const fixtureProgress = fixture.investigation;
+    for (const [previousRoom, expectedRoom] of [[6, 5], [7, 3]]) {
+        const backup = writeCheckpoint({...fixtureProgress, room: previousRoom, view:0, routeHistory:[origin]}, '0.1.22');
+        const restored = readCheckpoint(JSON.stringify(backup));
+        assert.equal(restored.room, expectedRoom);
+        assert.equal(restored.seed, fixtureProgress.seed);
+        assert.equal(restored.routeHistory[0].viewpoint, 'stairs');
+    }
+});

@@ -35,34 +35,40 @@ const pantheonSections = [
 ];
 // Coordinates are on the vertical stone faces below the figures, in source-image percent.
 const plaquePositions = [
-    [[22, 79], [82, 82]],
-    [[16, 69], [87, 71]],
-    [[13, 85], [88, 84]],
-    [[12, 81], [88, 83]]
+    [[20, 80], [84, 83]],
+    [[14, 73], [87, 74]],
+    [[11, 87], [89, 87]],
+    [[10, 83], [89, 85]]
 ];
-const pantheonLength = pantheonSections.reduce((count, section) => count + section.views.length, 0);
+const plaqueWidths = [[9, 10], [9, 10], [11, 11], [8, 11]];
+const pantheonLength = pantheonSections.length;
+const pantheonMarkers = [
+    ['Warden’s trail marker', 'Follow the stone figures to the bridge. The workshop tower stands on the far bank.', 62, 55],
+    ['Groundskeeper’s mark', 'The worn lane to the crossing is the service route. The upper path was closed after the surge.', 65, 66],
+    ['Bridge service crest', 'Instrument House service route · Across the bridge, follow the tower clock.', 33, 69],
+    ['Service entrance plate', 'Instrument House · Reference Clock Hall. Repairs and calibration through this door.', 50, 39]
+];
 
 function renderPantheon() {
     showGame(true);
     const step = arrival.step;
-    const index = (step - 1) % 3;
-    const stretch = Math.floor((step - 1) / 3);
+    const stretch = step - 1;
     const section = pantheonSections[stretch];
     stationAmbient.setRoom('pantheon', section.art === 'stone-crossing');
     const finalView = step === pantheonLength;
+    const [markerTitle, markerText, markerX, markerY] = pantheonMarkers[stretch];
     const label = finalView ? 'Enter Instrument House' : 'Walk onward';
     $('room').innerHTML = `<div class="room-head"><h2>${section.title}</h2></div>
-        <div class="scene-frame"><div class="arrival-scene pantheon-scene" data-art="${section.art}" data-view="${index}" data-step="${step}" role="group" aria-label="View ${step} of ${pantheonLength}. ${section.views[index]}">
+        <div class="scene-frame"><div class="arrival-scene pantheon-scene" data-art="${section.art}" data-step="${step}" role="group" aria-label="View ${step} of ${pantheonLength}. ${section.views[0]}">
             <button id="pantheonNext" class="discovery-target pantheon-forward" data-cursor="forward" type="button" aria-label="${label}"></button>
-            ${finalView ? '' : section.statues.map(([name, inscription], i) => {
+            ${section.statues.map(([name, inscription], i) => {
                 const [x, y] = plaquePositions[stretch][i];
-                const scale = [1, 1.12, 1.25][index];
-                const pivotX = [50, 48, 53][index];
-                const pivotY = [50, 57, 61][index];
+
                 return `<button class="discovery-target pantheon-plaque" data-cursor="inspect" type="button" data-plaque="${i}" aria-label="Read ${name}’s plaque"
-                    style="--plaque-scale:${scale};--plaque-x:${pivotX + (x - pivotX) * scale}%;--plaque-y:${pivotY + (y - pivotY) * scale}%"><span class="stone-inscription" lang="el" aria-hidden="true">${inscription}</span></button>`;
+                    style="--plaque-x:${x}%;--plaque-y:${y}%;--plaque-width:${plaqueWidths[stretch][i]}%"><span class="stone-inscription" lang="el" aria-hidden="true">${inscription}</span></button>`;
             }).join('')}
-            <button id="pantheonBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="${step === 1 ? 'Return to rear threshold' : 'Back along the path'}"></button>
+            <button id="pantheonMarker" class="discovery-target route-clue" data-cursor="inspect" type="button" aria-label="${markerTitle}" style="--left:${markerX}%;--top:${markerY}%"></button>
+            <button id="pantheonBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="${step === 1 ? 'Return to Arrival Hall' : 'Back along the path'}"></button>
         </div></div>`;
     for (const button of $('room').querySelectorAll('[data-plaque]')) {
         button.onclick = () => {
@@ -72,13 +78,18 @@ function renderPantheon() {
             showArrivalNote(title, text, 'stone');
         };
     }
+    $('pantheonMarker').onclick = () => {
+        saveHallEvidence('trail-marker-' + step, markerTitle, markerText);
+        showArrivalNote(markerTitle, markerText, 'stone');
+    };
     $('pantheonNext').onclick = () => finalView ? enterCampaignHouse() : movePantheon(step + 1);
-    $('pantheonBack').onclick = () => step === 1 ? moveArrival('threshold') : movePantheon(step - 1);
+    $('pantheonBack').onclick = () => step === 1 ? moveArrival('hall') : movePantheon(step - 1);
     $('room').focus();
 }
 function movePantheon(step) {
     arrival.room = 'walk';
     arrival.step = step;
+    arrival.walkRevision = 1;
     saveArrival();
     renderPantheon();
     $('pantheonNext').focus({focusVisible: false});
@@ -86,5 +97,10 @@ function movePantheon(step) {
 }
 function enterCampaignHouse() {
     arrival.room = 'house';
+    arrival.house ??= newHouse();
+    if (arrival.house.location.room === 'approach') {
+        arrival.house.location = houseLocation('clock-hall');
+        if (!arrival.house.visitedRooms.includes('clock-hall')) arrival.house.visitedRooms.push('clock-hall');
+    }
     openHouse('campaign', true);
 }

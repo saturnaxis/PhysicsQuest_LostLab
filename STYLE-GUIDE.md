@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.22
+Last reviewed release: v0.1.23
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -13,6 +13,9 @@ Use the coastal station as the reference for new areas. Keep its first-person ex
 - Keep each scene’s main route and working surface legible on a narrow phone. Check hotspot alignment at both phone and laptop sizes, including cropped approach views. Where a statue has an engraving, carve distinct Greek lettering into a raised stone panel on the visible plinth. Scale the panel with the camera crop. Use the inscription close-up for the English reading.
 - When a repair opens a new route, name the destination and point to a recognizable door, stair, or hatch. Put instructions on the apparatus, a nearby discoverable clue, or the instrument’s readout or receipt. Keep room views clear of floating instruction boxes. Signal a locked door through its latch and an accessible announcement.
 - In route maps, show the player’s position and the places already visited. Style the map as a field blueprint and preserve a readable list for navigation without the diagram.
+
+- Use a single viewpoint per landmark when the next image would only repeat a crop. Preserve travel at meaningful reveals and give repeat routes shorter links after the player establishes the connection.
+- Provide three independently inspectable clues per playable subarea across its viewpoints. Assign stable evidence IDs and keep required measurements and operating cues at the apparatus or nearby.
 
 ## Art direction
 

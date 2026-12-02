@@ -19,17 +19,17 @@ with sync_playwright() as playwright:
     page.set_content(html)
     open_station(page)
     assert page.locator('#map').count()==0
-    for step in range(6):
+    for step in (0, 5):
         assert page.locator('.approach-scene').get_attribute('data-step') == str(step)
         assert page.locator('.station-ink .prop-ink').is_visible()
-        if step == 3:
+        if step == 5:
             for _ in range(2):
                 page.locator('#inspect').tap()
                 assert page.get_by_role('dialog', name='Station notice').is_visible()
                 page.locator('#closeNotice').tap()
             page.set_content(html)
             open_station(page)
-            assert page.locator('.approach-scene').get_attribute('data-step') == '3'
+            assert page.locator('.approach-scene').get_attribute('data-step') == '5'
             page.locator('#inspect').tap()
             page.locator('#closeNotice').tap()
         page.locator('#begin').tap()

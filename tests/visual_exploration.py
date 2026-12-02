@@ -31,7 +31,7 @@ with sync_playwright() as playwright:
         expect(page.locator('#routeMap')).not_to_contain_text('Roof')
         page.locator('#closeRouteMap').click()
         page.locator('#closeSatchel').click()
-        for _ in range(6):
+        for _ in range(2):
             page.locator('#begin').click()
         assert page.locator('.survey-rain').evaluate("(e) => getComputedStyle(e,'::before').animationName") == 'none'
         if method == 'touch':

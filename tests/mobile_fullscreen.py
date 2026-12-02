@@ -69,9 +69,10 @@ with sync_playwright() as playwright:
             expect(panel).to_be_hidden()
         if not page.locator('#gameWorkspace').is_visible():
             open_station(page)
-        for step in (1, 2):
-            page.locator('#begin').click()
-            expect(page.locator('.approach-scene')).to_have_attribute('data-step', str(step))
+        page.locator('#begin').click()
+        expect(page.locator('.approach-scene')).to_have_attribute('data-step', '5')
+        page.locator('#begin').click()
+        expect(page.locator('.survey-scene')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         if touch and available:
             page.locator('#menuButton').click()

@@ -23,12 +23,14 @@ function go(i, view, direction = 'forward') {
     labDevice = null;
     launchFacing = i === 3 ? view ?? 1 : 1;
     launchFlying = false;
-    dockStep = i === 4 ? view ?? 0 : 0;
+    dockStep = i === 4 ? Math.max(1, view ?? 1) : 0;
     clearTimeout(labAnimation);
     state.room = i;
     save();
     render();
     sceneEntrance();
+    if (direction === 'forward' && from.room === 'test-lab' && to.room === 'launcher')
+        sceneEntrance('passage');
     stationAmbient.cue('step');
     $('room').focus();
 }
@@ -56,13 +58,13 @@ function render() {
     const {scene, details, bind} = roomViews[currentLocation().room];
     const back = backLocation(currentLocation(), state.routeHistory);
     const destination = numericLocation(back);
-    $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i + 1).padStart(2, '0')}</div><h2>${i === 4 ? ['Rear stairs', 'Departure dock', rooms[i][1]][dockStep] : rooms[i][1]}</h2></div></div><div class="scene-frame">${scene()}</div><div class="room-content${i === 1 ? ' survey-detail-host' : ''}">${details()}<div class="next-row" id="nextRow">${i > 0 ? `<button type="button" class="secondary room-back" id="roomBack" aria-label="${i === 4 && dockStep ? (dockStep === 2 ? 'Back to departure dock' : 'Back to rear stairs') : 'Back to ' + rooms[destination.room][1]}">← Back</button>` : ''}</div>${state.done.every(Boolean) ? `<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}` : ''}</div>`;
+    $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i + 1).padStart(2, '0')}</div><h2>${i === 4 ? ['Rear stairs', 'Departure dock', rooms[i][1]][dockStep] : rooms[i][1]}</h2></div></div><div class="scene-frame">${scene()}</div><div class="room-content${i === 1 ? ' survey-detail-host' : ''}">${details()}<div class="next-row" id="nextRow">${i > 0 ? `<button type="button" class="secondary room-back" id="roomBack" aria-label="${i === 4 && dockStep === 2 ? (dockStep === 2 ? 'Back to departure dock' : 'Back to rear stairs') : 'Back to ' + rooms[destination.room][1]}">← Back</button>` : ''}</div>${state.done.every(Boolean) ? `<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}` : ''}</div>`;
     bindDigitReels();
     if ($('stationFinale'))
         bindFinale();
     if ($('roomBack'))
         $('roomBack').onclick = () => {
-            if (i === 4 && dockStep)
+            if (i === 4 && dockStep === 2)
                 showDock(dockStep - 1);
             else if (destination)
                 go(destination.room, destination.view, 'back');

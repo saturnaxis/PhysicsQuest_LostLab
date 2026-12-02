@@ -91,5 +91,12 @@ function readCheckpoint(json) {
             Math.abs(rotor.acceleration - measured.acceleration) > 1e-9)
             throw Error('The checkpoint contains invalid roof calibration data.');
     }
-    return { ...saved, routeHistory: history, roof: saved.roof ?? null };
+    const retired = ['roof-staircase', 'launcher-passage'];
+    const visits = saved.visitedRooms?.filter(id => !retired.includes(id));
+    const migrated = saved.room === 6 ? {room:5, view:0} : saved.room === 7 ? {room:3, view:1} :
+        saved.room === 4 && !saved.view ? {view:1} : {};
+    history = history.filter(entry => !retired.includes(entry.room));
+    if (saved.room === 0 && saved.approach > 0) saved = {...saved, approach:5};
+    return { ...saved, ...migrated, ...(visits ? {visitedRooms:visits} : {}),
+        routeHistory: history, roof: saved.roof ?? null };
 }

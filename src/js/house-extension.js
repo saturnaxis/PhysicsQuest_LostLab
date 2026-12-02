@@ -25,7 +25,8 @@ const extensionScenes = {
     'tower-landing': {
         art: 'assets/instrument-house/tower.webp',
         description: 'The tram is at the Cartography Tower landing.',
-        targets: [['Read the landing notice', 'towernote', 51, 58, 58, 64]]
+        targets: [['Read the landing notice', 'towernote', 51, 53, 36, 26],
+            ['Read alignment crew note', 'ih-tower-crew', 30, 73, 18, 13], ['Read south platform chart', 'ih-tower-map', 69, 73, 18, 13]]
     }
 };
 function stairScene(flight) {
@@ -144,10 +145,15 @@ function openTram() {
             houseLog('Milestone', 'Southbound departure', 'Tram dispatched to Cartography Tower.');
         }
         houseDetail.close();
-        houseGo('tram-ride');
+        houseGo('tower-landing');
         stationAmbient.cue('generator-start');
     };
 }
 function showTowerArrival() {
-    showArrivalNote('Cartography Tower', 'South platform. The alignment instruments are inside the tower.');
+    const text = 'South platform. The alignment instruments are inside the tower.';
+    if (!houseState.clues['ih-tower-notice']) {
+        houseState.clues['ih-tower-notice'] = true;
+        houseLog('Observation', 'Landing notice', text);
+    }
+    showArrivalNote('Cartography Tower', text);
 }

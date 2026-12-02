@@ -30,7 +30,7 @@ with sync_playwright() as p:
  assert page.get_by_role('dialog', name='Menu', exact=True).is_visible()
  page.keyboard.press('Escape')
  assert menu.evaluate('(el) => el === document.activeElement')
- for _ in range(6):page.locator('#begin').click()
+ for _ in range(2):page.locator('#begin').click()
  assert page.locator('.scene-frame').evaluate('(el) => el.clientHeight / innerHeight') >= .85
  page.locator('#inspect').click();page.locator('#closeEvidence').click();page.locator('#openSurvey').click();s=page.evaluate("LabPhysics.scenario('DEMO-04')");page.locator('#wheel-dx').focus()
  for _ in range(s['dx']//5):page.keyboard.press('PageUp')
@@ -102,14 +102,11 @@ with sync_playwright() as p:
  page.set_viewport_size({'width':390,'height':844})
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
  page.locator('#labExit').click()
- assert page.locator('.room-head h2').inner_text() == 'Launcher passage'
+ assert page.locator('.room-head h2').inner_text() == 'Coastal platform'
  page.set_content(html)
  open_station(page)
- page.locator('#continueRoute').click()
- page.get_by_role('button',name='Back to Launcher passage').click()
  page.get_by_role('button',name='Back to Test laboratory').click()
  page.locator('#labExit').click()
- page.locator('#continueRoute').click()
  page.get_by_role('button',name='Inspect launcher console').click()
  page.locator('#actionRun').click()
  page.locator('#windowImpact[data-kind="short"]').wait_for()
@@ -180,7 +177,6 @@ with sync_playwright() as p:
  assert page.locator('#next').is_visible()
  assert page.evaluate('document.documentElement.scrollHeight<=innerHeight')
  page.locator('#next').click()
- page.locator('#openDock').click()
  page.locator('#inspect').click()
  check_note(page.locator('#clue'))
  page.locator('#closeEvidence').click()

@@ -21,8 +21,6 @@ with sync_playwright() as p:
         page.evaluate('''room => {const key='lost-laboratory:assignment:coastal-signal-station:v1'; const saved=JSON.parse(localStorage.getItem(key)); saved.room=room; delete saved.view; localStorage.setItem(key,JSON.stringify(saved));}''',i)
         page.set_content(html)
         open_station(page)
-        if i == 4:
-            page.locator('#openDock').click()
         if i == 3:
             page.get_by_role('button',name='Turn left').click()
             for name in ('Read scribbled launch parameters','Read kinematics notebook','Read substitution note','Read receiver chart'):

@@ -96,9 +96,9 @@ function validArrival(data) {
     return data && ['hall', 'threshold', 'walk', 'house'].includes(data.room) && typeof data.unlocked === 'boolean' &&
         (data.room === 'hall' || data.unlocked) &&
         (data.view === undefined || Object.hasOwn(hallViews, data.view)) &&
-        (data.room !== 'walk' || Number.isInteger(data.step) && data.step >= 1 && data.step <= pantheonLength) &&
+        (data.room !== 'walk' || Number.isInteger(data.step) && data.step >= 1 && data.step <= (data.walkRevision === 1 ? pantheonLength : 12)) &&
         (data.room !== 'house' || data.house !== undefined) &&
-        (data.house === undefined || validHouse(data.house)) &&
+        (data.house === undefined || normalizeHouse(data.house)) &&
         ['', 'portal', 'lamps', 'latch'].includes(data.circuit) &&
         (data.reserveCoverOpen === undefined || typeof data.reserveCoverOpen === 'boolean') &&
         (data.shortCleared === undefined || typeof data.shortCleared === 'boolean') &&
@@ -121,14 +121,17 @@ function saveArrival() {
     }
 }
 function normalizeArrival(saved) {
-    return {...saved, view: saved.view ?? 'desk', circuit: saved.unlocked ? 'latch' : 'lamps', reserveCoverOpen: Boolean(saved.reserveCoverOpen || saved.shortCleared || saved.unlocked), shortCleared: saved.unlocked || saved.shortCleared === true};
+    const walk = saved.room === 'walk' || saved.room === 'threshold';
+    const step = saved.room === 'threshold' ? 1 : saved.walkRevision === 1 ? saved.step : Math.ceil(saved.step / 3);
+    return {...saved, ...(walk ? {room:'walk', step, walkRevision:1} : {}),
+        ...(saved.house ? {house:normalizeHouse(saved.house)} : {}), view: saved.view ?? 'desk', circuit: saved.unlocked ? 'latch' : 'lamps', reserveCoverOpen: Boolean(saved.reserveCoverOpen || saved.shortCleared || saved.unlocked), shortCleared: saved.unlocked || saved.shortCleared === true};
 }
 function readArrivalCheckpoint(checkpoint) {
     const saved = checkpoint.progress;
     if (checkpoint.format !== checkpointFormat || checkpoint.activeArea !== arrivalArea || !validArrival(saved))
         throw Error('This checkpoint contains invalid Arrival Hall data.');
     return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, view: saved.view, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared, reserveCoverOpen: saved.reserveCoverOpen, discoveries: saved.discoveries,
-        ...(saved.room === 'walk' ? {step: saved.step} : {}),
+        ...(saved.room === 'walk' ? {step: saved.step, walkRevision:saved.walkRevision} : {}),
         ...(saved.house ? {house: saved.house} : {})})};
 }
 function setGameScreen(show) {
@@ -275,7 +278,7 @@ function renderArrival() {
         button.onclick = () => openCatastropheBook(button.dataset.book);
     }
     if ($('arrivalDoorHotspot')) $('arrivalDoorHotspot').onclick = () => {
-        if (arrival.unlocked) moveArrival('threshold');
+        if (arrival.unlocked) movePantheon(1);
         else {
             stationAmbient.cue('lever');
             $('arrivalDoorStatus').textContent = 'The rear door is locked.';
@@ -365,7 +368,6 @@ $('routeLatch').onclick = () => {
 };
 function moveArrival(room) {
     arrival.room = room;
-    if (room === 'hall') arrival.view = 'desk';
     saveArrival();
     renderArrival();
     stationAmbient.cue('step');

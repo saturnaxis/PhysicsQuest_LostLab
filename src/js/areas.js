@@ -1,11 +1,11 @@
 'use strict';
 const houseFlights = [
-    ['clock-hall', 'fitting-workshop', 'Workshop stair'],
+    ['clock-hall', 'fitting-workshop', 'Workshop stair', true],
     ['fitting-workshop', 'timing-workshop', 'Timing stair'],
     ['timing-workshop', 'certification-office', 'Certification stair'],
     ['certification-office', 'generator-room', 'Generator stair'],
-    ['generator-room', 'tram-platform', 'Roof stair']
-].map(([from, to, title]) => ({id: 'stair-to-' + to, from, to, title}));
+    ['generator-room', 'tram-platform', 'Roof stair', true]
+].map(([from, to, title, retained]) => ({retained, id: 'stair-to-' + to, from, to, title}));
 const areas = [
     {
         id: 'instrument-house', chapter: 1, title: 'Instrument House', scenarioVersion: 1, exportPrefix: 'ch01',
@@ -34,7 +34,7 @@ const areas = [
             { id: 'survey-office', short: 'Survey', title: 'Survey office', views: ['office'], defaultView: 0 },
             { id: 'test-lab', short: 'Calibration', title: 'Test laboratory', views: ['rig', 'apparatus', 'notes', 'stairs'], defaultView: 1 },
             { id: 'launcher', short: 'Launcher', title: 'Coastal platform', views: ['memo', 'console', 'worksheet'], defaultView: 1 },
-            { id: 'ferry', short: 'Relay', title: 'Ferry control', views: ['rear-stairs', 'departure-dock', 'helm'], defaultView: 0 },
+            { id: 'ferry', short: 'Relay', title: 'Ferry control', views: ['rear-stairs', 'departure-dock', 'helm'], defaultView: 1 },
             { id: 'roof-deck', short: 'Roof', title: 'Roof instrument deck', views: ['deck'], defaultView: 0 },
             { id: 'roof-staircase', short: 'Stairs', title: 'Roof staircase', views: ['climb'], defaultView: 0 },
             { id: 'launcher-passage', short: 'Passage', title: 'Launcher passage', views: ['passage'], defaultView: 0 }
@@ -97,10 +97,10 @@ function numericLocation(location) {
 const stationRoutes = {
     approach: { next: ['survey-office'] },
     'survey-office': { next: ['test-lab'], back: ['approach', 'threshold'], approachComplete: true },
-    'test-lab': { next: ['roof-staircase', 'launcher-passage'], back: ['survey-office'], milestone: 0 },
-    launcher: { next: ['ferry'], back: ['launcher-passage'], milestone: 1 },
+    'test-lab': { next: ['roof-deck', 'launcher', 'roof-staircase', 'launcher-passage'], back: ['survey-office'], milestone: 0 },
+    launcher: { next: ['ferry'], back: ['test-lab', 'apparatus'], milestone: 1 },
     ferry: { next: [], back: ['launcher'], milestone: 2 },
-    'roof-deck': { next: [], back: ['roof-staircase'], milestone: 0 },
+    'roof-deck': { next: [], back: ['test-lab', 'stairs'], milestone: 0 },
     'roof-staircase': { next: ['roof-deck'], back: ['test-lab', 'stairs'], milestone: 0 },
     'launcher-passage': { next: ['launcher'], back: ['test-lab'], milestone: 1 }
 };

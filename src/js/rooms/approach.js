@@ -14,7 +14,7 @@ function advanceApproach() {
             s = station.scenario(seed);
         }
     }
-    state.approach = Math.min(approachSteps, state.approach + 1);
+    state.approach = state.approach === 0 ? approachSteps - 1 : approachSteps;
     if (state.approach === approachSteps)
         go(1);
     else {
@@ -42,6 +42,7 @@ function approachScene() {
       <span class="station-ink" aria-hidden="true">${propInk}</span>
       ${step >= 3 ? '<button type="button" id="inspect" class="discovery-target station-notice" aria-label="Read station notice"></button>' : ''}
     </div>
+    ${step >= 3 ? '<button type="button" class="discovery-target approach-duty route-clue" data-cursor="inspect" data-approach-evidence="duty" aria-label="Read entrance duty board"></button><button type="button" class="discovery-target approach-datum route-clue" data-cursor="inspect" data-approach-evidence="datum" aria-label="Inspect exterior survey datum"></button>' : ''}
     <button type="button" id="begin" class="discovery-target approach-forward" aria-label="${step === approachSteps - 1 ? 'Enter Survey Office' : 'Walk toward the station'}"></button>
   </div>`;
 }
@@ -56,11 +57,22 @@ function bindApproach() {
     const trigger = $('inspect');
     if (!trigger)
         return;
-    trigger.onclick = () => {
-        record(0, 'Station notice', clue(0));
+    const original = notice.querySelector('.survey-evidence p');
+    const heading = $('stationNoticeTitle');
+    const read = (id, title, text) => {
+        record(id, title, text);
+        heading.textContent = title;
+        original.textContent = text;
         stationAmbient.cue('paper');
         notice.showModal();
     };
+    trigger.onclick = () => read(0, 'Station notice', clue(0));
+    const entries = {
+        duty:['Entrance duty board', 'Survey office first. The receiver alignment has to be restored before the Test Laboratory can verify the launcher.'],
+        datum:['Exterior survey datum', 'The survey datum marks the common coordinate origin. Position readings on the survey chart share that origin.']
+    };
+    for (const button of document.querySelectorAll('[data-approach-evidence]'))
+        button.onclick = () => read('entrance-' + button.dataset.approachEvidence, ...entries[button.dataset.approachEvidence]);
     $('closeNotice').onclick = () => notice.close();
     notice.addEventListener('close', () => trigger.focus());
 }

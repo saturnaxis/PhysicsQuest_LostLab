@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.22**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
+Current version: **0.1.23**. The campaign opens in the playable Arrival Hall and continues through the Pantheon Walk to the Instrument House. See the [campaign development plan](DEVELOPMENT-PLAN.md) for the next districts.
 
 **A scientific mystery for University Physics I**
 
@@ -14,7 +14,7 @@ Choose **New Campaign** to enter the Arrival Hall. Read the room's objects, trac
 
 Open the [online game](https://saturnaxis.github.io/PhysicsQuest-LostLaboratory/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline.
 
-Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap the path ahead to approach the station. Inspect objects as you find them. Operate dials with the mouse, touch, keyboard arrow keys, or adjustment buttons. In the Survey Office, open the chart, handbook and technician’s note to plan your alignment. Inspect the console to set the dials and pull the lever. When the receiver beacon lights, use the office door to enter the Test Laboratory. In the Test Laboratory, turn left for the flight timer. Turn right for the roof staircase, then right again for the speed bench. Click the stairs and then the open door to reach the roof. Take the printed receipts and feed both into the station computer to unlock the launcher door. Continue through the sheltered passage to reach the launcher. There, inspect the desk and drafting table for the launch parameters and trajectory clues. File a plan at the drafting table and use it to set the launch speed. You can also test-fire and observe the result before drafting. Follow the room exits to advance and use the back arrow to retrace your route. Turn to inspect equipment and use the digit cylinders to enter predictions and drafting calculations. Follow the rear passage and go down the stairs to the departure dock. Inspect the ferry clues, then select the wheelhouse to board. Open Working Notes from the Field Satchel and press Enter to save each note.
+Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap the path to reach the station threshold, then enter the Survey Office. Inspect objects as you find them. Operate dials with the mouse, touch, keyboard arrow keys, or adjustment buttons. In the Survey Office, open the chart, handbook and technician’s note to plan your alignment. Inspect the console to set the dials and pull the lever. When the receiver beacon lights, use the office door to enter the Test Laboratory. In the Test Laboratory, turn left for the flight timer. Turn right for the roof staircase, then right again for the speed bench. Click the stairs to reach the roof. Take the printed receipts and feed both into the station computer to unlock the launcher door. Take the laboratory door to the launcher. There, inspect the desk and drafting table for the launch parameters and trajectory clues. File a plan at the drafting table and use it to set the launch speed. You can also test-fire and observe the result before drafting. Follow the room exits to advance and use the back arrow to retrace your route. Turn to inspect equipment and use the digit cylinders to enter predictions and drafting calculations. Follow the rear passage to the departure dock. Inspect the ferry clues, then select the wheelhouse to board. Open Working Notes from the Field Satchel and press Enter to save each note.
 
 ## Chapter 1 — The Instrument House
 
@@ -22,8 +22,8 @@ Choose **Select Chapter → Chapter 1 · Instrument House**. Enter your investig
 
 | Location | Objective |
 | --- | --- |
-| Reference Clock Hall | Read the work order and take the workshop door. |
-| Fitting Workshop | Compare the caliper measurement with stock collar bores and test a fitting. |
+| Reference Clock Hall | Inspect the work order and lower hatch, then take the workshop door. |
+| Fitting Workshop | Compare the caliper measurement with stock collar bores, test a fitting, then bring the collar back to the clock. |
 | Timing Workshop | Set the pulse divider, predict the interval and run the controller. |
 | Certification Office | File both accepted slips and print the service certificate. |
 | Reference Archive | Investigate pendulum dimensions on an optional branch off the hall. |

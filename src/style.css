@@ -416,7 +416,7 @@ main { width: 100%; flex: 1; min-height: 0; margin: 0 auto; padding: .25rem; dis
 
 .transition-scene .lab-art { background-position: center; background-size: cover; }
 .transition-scene[data-route="roof"] .lab-art { background-image: url("assets/roof-climb.webp"); }
-.transition-scene[data-route="launcher"] .lab-art { background-image: url("assets/launcher-passage.webp"); }
+.transition-scene[data-route="launcher"] .lab-art { background-image: var(--launcher-passage-art); }
 .transition-door { --left: 33%; --top: 8%; --width: 34%; --height: 55%; }
 .transition-scene[data-route="launcher"] .transition-door { --top: 21%; --height: 55%; }
 
@@ -1181,4 +1181,45 @@ body {
   @keyframes pulse-run { from { stroke-dashoffset:15; opacity:1; } to { stroke-dashoffset:-113; opacity:.35; } }
   @keyframes press-contact { 50% { transform:translateY(.55rem); } }
   @keyframes coupling-seat { from { transform:rotate(-38deg); } }
+}
+
+
+/* Landmarks and instrument status share the painted scene's frame. */
+.pantheon-scene { aspect-ratio:3/2; background-size:100% 100%; background-position:center; }
+.pantheon-plaque { width:max(34px,var(--plaque-width)); }
+.pantheon-plaque .stone-inscription { inset:31% 1%; font-size:clamp(.42rem,1.02cqw,.92rem); }
+.pantheon-scene[data-art="house-lane"] .pantheon-forward { --left:42%; --top:46%; --width:17%; --height:31%; }
+.route-clue { z-index:3; --width:3rem; --height:2.75rem; }
+.route-clue::after { content:""; display:block; width:54%; height:32%; margin:auto; border-radius:2px; border:1px solid #bdac80; background:linear-gradient(#989071,#524934); box-shadow:0 2px 4px #1b1713; opacity:.86; }
+.approach-duty { --left:20%; --top:69%; }
+.approach-datum { --left:71%; --top:73%; }
+.roof-range-plate { --left:17%; --top:69%; }
+.clock-diagnosis { color:#f2cf88; }
+.clock-hatch[data-installed="true"] + .clock-diagnosis { color:#b8dc8e; }
+.archive-register { display:grid; width:100%; }
+.archive-register output { overflow-wrap:anywhere; font-size:clamp(.83rem,2.5vw,1.12rem); }
+.archive-register label:has(input[type="checkbox"]) { display:flex; align-items:center; }
+@media (prefers-reduced-motion:no-preference) {
+  .clock-hatch[data-installed="false"] .clock-anchor { animation: missed-clock-beat 2.6s steps(1) infinite; }
+  @keyframes missed-clock-beat { 0%, 60% { transform:rotate(-7deg); } 20%, 100% { transform:rotate(7deg); } }
+}
+@media (prefers-reduced-motion:reduce) {
+  .reference-clock, .clock-restored .reference-clock, #pendulumArm.swing { animation:none; }
+}
+
+:root { --launcher-passage-art:url("assets/launcher-passage.webp"); }
+@media (prefers-reduced-motion:no-preference) {
+  .launch-scene.scene-passage::after {
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:var(--launcher-passage-art) center/cover;
+    animation:passage-dissolve .35s ease-out forwards;
+  }
+  @keyframes passage-dissolve { from { opacity:.7; } to { opacity:0; } }
+}
+
+.pendulum-witness { position:absolute; left:50%; bottom:10%; width:.5rem; aspect-ratio:1; border-radius:50%; background:#9c7941; translate:-50%; }
+.pendulum-window:has(.swing) .pendulum-witness { background:#a6d095; }
+@media (prefers-reduced-motion:no-preference) {
+  .pendulum-window:has(.swing) .pendulum-witness { animation:witness-flash .65s 3; }
+  @keyframes witness-flash { 0%, 99% { background:#9c7941; } 25% { background:#d9f0a7; box-shadow:0 0 .5rem #a6d095; } }
 }

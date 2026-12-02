@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.23
+
+- Reduced repeated travel on the Pantheon Walk, the Instrument House stairs, and the Coastal Signal Station approach and branches.
+- Made the clock’s missing collar and restored beat visible, and added a live ratio and square-root register to the Archive pendulum.
+- Repositioned the Greek nameplates and filled clue gaps in the entrances, clock hall, tower landing, walk, and roof deck.
+- Migrated checkpoints from the retired viewpoints while preserving progress and route origins.
+
 ## 0.1.22
 
 - Upgraded the artwork for all 17 audited apparatus across the Arrival Hall, Instrument House, and Coastal Signal Station.
