@@ -302,7 +302,7 @@ function houseFit() {
           <p class="machine-legend">Match the caliper and clearance plate. Seat the collar from the open end of the test shaft.</p>
           <div class="collar-tray" role="group" aria-label="Stock collars">${spec.collars.map(c =>
               `<button type="button" class="stock-collar" data-collar="${c.id}" aria-pressed="${houseState.collar === c.id}" ${solved ? 'disabled' : ''}>
-                <span aria-hidden="true"></span><strong>${c.id}</strong> ${fmt(c.bore / 1000, 3)} cm</button>`).join('')}</div>
+                <span class="stock-collar-art" aria-hidden="true">${inventoryArtwork("collar")}</span><strong>${c.id}</strong> ${fmt(c.bore / 1000, 3)} cm</button>`).join('')}</div>
           <button class="mechanical-handle" ${solved || !houseState.collar ? 'disabled' : ''}>Seat collar</button>
           <button type="button" id="takeCollar" hidden>${houseState.collarPacked ? 'Collar in Field Satchel' : 'Take fitted collar'}</button>
           <p id="houseFitResult" role="status"></p></div>
@@ -399,7 +399,7 @@ function openReferenceClock() {
     const fitted = houseState.fit && houseState.clockCollarInstalled !== false;
     const carrying = houseState.fit && houseState.collarPacked;
     openHouseDetail('Reference clock service hatch', `
-      <div class="clock-hatch" data-installed="${Boolean(fitted)}" id="clockShaft"><div class="clock-mechanism" ${fitted || houseState.clockCabinetOpen ? '' : 'hidden'}>${clockEscapement()}</div><button type="button" id="clockCabinet" class="clock-cabinet" ${fitted || houseState.clockCabinetOpen ? 'hidden' : ''}>Turn brass latch · open lower cabinet</button></div>
+      <div class="clock-hatch" data-installed="${Boolean(fitted)}" id="clockShaft"><div class="clock-mechanism" ${fitted || houseState.clockCabinetOpen ? '' : 'hidden'}>${clockEscapement()}<span id="clockShaftTarget" aria-hidden="true"></span></div><button type="button" id="clockCabinet" class="clock-cabinet" ${fitted || houseState.clockCabinetOpen ? 'hidden' : ''} aria-label="Turn brass latch and open lower cabinet"><span class="clock-latch-art" aria-hidden="true"></span><span class="sr">Open lower cabinet</span></button></div>
       <p class="machine-legend clock-diagnosis" aria-hidden="true">${fitted ? 'REFERENCE PULSE STABLE' : 'REFERENCE BEAT INTERRUPTED'}</p>
       <p id="clockServiceStatus" class="machine-legend" role="status">${fitted ? 'Collar installed. The reference clock is running.' : carrying ? 'Collar ' + houseState.fit.collar + ' is in your satchel.' : houseState.clockCabinetOpen ? 'Bare shaft. The escapement misses beats.' : 'An irregular beat comes from behind the lower cabinet.'}</p>
       ${fittingShortcut('clock-hall', 'fitting-workshop') ? `<button type="button" id="returnToFitting" ${fitted ? '' : 'hidden'}>Return to Fitting Workshop</button>` : ''}
@@ -439,7 +439,7 @@ function openReferenceClock() {
         stationAmbient.cue('clock-steady');
         updateHouseRoom();
     };
-    if (install) bindTactileDrag(install, {activate:seat, preview(_e,dx,dy){install.style.transform=`translate(${dx}px,${dy}px)`;},clear(){install.style.removeProperty('transform');},drop(e){const r=$('clockShaft').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)seat();}});
+    if (install) bindTactileDrag(install, {activate:seat, preview(_e,dx,dy){install.style.transform=`translate(${dx}px,${dy}px)`;},clear(){install.style.removeProperty('transform');},drop(e){const r=$('clockShaftTarget').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)seat();}});
 }
 function houseTime() {
     if (!houseState.fit || !houseState.clockCollarInstalled) {
@@ -860,8 +860,8 @@ function houseJournalCsv(progress) {
 function openWorkingCaliper() {
     const spec = HousePhysics.scenario(houseState.seed), measured = Boolean(houseState.clues['ih-caliper']);
     let zeroed = measured, contact = measured, shaftPlaced = measured;
-    openHouseDetail('Caliper reading', `<div class="caliper-workstation"><p class="machine-legend">VERNIER · 0.01 mm · Reference shaft</p>
-      <div class="working-caliper" id="workingCaliper"><svg viewBox="0 0 360 126" aria-hidden="true"><rect x="23" y="68" width="313" height="25" rx="2" fill="#aaa99a" stroke="#424d47"/><path d="M23 70V24H38V70" fill="#d4d5c7" stroke="#48534e"/><g id="caliperJaw"><path d="M38 70V24H53V70H80V95H38Z" fill="#b5bcb7" stroke="#49554d"/></g><rect id="caliperShaft" x="38" y="28" width="${spec.shaft/100*5}" height="38" rx="4" fill="#677c80" stroke="#d2d4c3"/>${Array.from({length:29},(_,i)=>`<path d="M${38+i*10} 70v${i%5===0?12:6}" stroke="#39463e"/>`).join('')}<path d="M38 104H330" stroke="#d1b27a" stroke-width="2"/></svg></div>
+    openHouseDetail('Caliper reading', `<div class="caliper-workstation"><p class="machine-legend">CALIPER · 0.01 mm readout · Reference shaft</p>
+      <div class="working-caliper" id="workingCaliper"><svg viewBox="0 0 360 126" aria-hidden="true"><defs><linearGradient id="jawmetal" x2="0" y2="1"><stop stop-color="#777a71"/><stop offset=".42" stop-color="#e6e2cd"/><stop offset="1" stop-color="#929287"/></linearGradient></defs><rect x="23" y="68" width="313" height="25" rx="2" fill="url(#jawmetal)" stroke="#424d47"/><path d="M23 70V24H38V70" fill="url(#jawmetal)" stroke="#48534e"/><g id="caliperJaw"><path d="M38 70V24H53V70H80V95H38Z" fill="url(#jawmetal)" stroke="#49554d"/></g><rect id="caliperShaft" x="38" y="28" width="${spec.shaft/100*5}" height="38" rx="4" fill="#677c80" stroke="#d2d4c3"/>${Array.from({length:56},(_,i)=>`<path d="M${38+i*5} 70v${i%5===0?12:6}" stroke="#39463e"/>${i%10===0?`<text x="${38+i*5}" y="90" font-size="8" text-anchor="middle" fill="#233129">${i}</text>`:""}`).join('')}<text x="319" y="90" font-size="8" fill="#233129">mm</text><path d="M38 104H330" stroke="#d1b27a" stroke-width="2"/></svg></div>
       <div class="caliper-actions"><button type="button" id="caliperZero" class="mechanical-handle">Close empty jaws · zero check</button><button type="button" id="caliperPlace" class="mechanical-handle">Place shaft between jaws</button><button type="button" id="caliperMeasure" class="mechanical-handle">Seat jaws on shaft</button></div>
       <label for="caliperSlide">Slide moving jaw (mm)</label><input id="caliperSlide" type="range" min="0" max="25" step="0.01" value="${measured?spec.shaft/100:25}" aria-label="Moving caliper jaw, millimetres">
       <output id="caliperReadout" class="caliper-readout" aria-live="polite"></output><p id="caliperInstruction" role="status"></p>${loupeFrame('caliper')}</div>`, false);
@@ -883,6 +883,13 @@ function openWorkingCaliper() {
     $('caliperPlace').onclick = () => { shaftPlaced = true; contact = false; slider.min = String(spec.shaft/100); slider.value = '25'; paint(); };
     $('caliperMeasure').onclick = () => { if (zeroed) { shaftPlaced = true; slider.min = String(spec.shaft/100); slider.value = String(spec.shaft/100); record(); } };
     slider.oninput = () => { if (zeroed && shaftPlaced && Number(slider.value) <= spec.shaft/100) { slider.value = String(spec.shaft/100); record(); } else { contact = false; paint(); } };
+    // The main scale is 5 SVG units per millimetre; use the same coordinate transform for the movable jaw.
+    const jaw=$('caliperJaw'), caliper=$('workingCaliper'), svg=caliper.querySelector('svg');
+    jaw.style.cursor='ew-resize'; jaw.style.touchAction='none';
+    let drag=null;
+    jaw.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,value:Number(slider.value)};jaw.setPointerCapture(e.pointerId);});
+    jaw.addEventListener('pointermove',e=>{if(!drag)return;const units=360/svg.getBoundingClientRect().width;slider.value=String(Math.max(Number(slider.min),Math.min(25,drag.value+(e.clientX-drag.x)*units/5)));slider.dispatchEvent(new Event('input'));});
+    for(const name of ['pointerup','pointercancel','lostpointercapture'])jaw.addEventListener(name,()=>{drag=null;});
     if (measured) slider.min = String(spec.shaft/100);
     paint(); setLoupe(loupeEnabled);
 }

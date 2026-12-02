@@ -303,7 +303,7 @@ function updateReserveBoard() {
     $('reserveMechanism').inert = !arrival.reserveCoverOpen;
     $('reserveBolt').setAttribute('aria-expanded', String(arrival.reserveCoverOpen));
     $('reserveBolt').disabled = arrival.reserveCoverOpen;
-    $('reserveBolt').textContent = arrival.reserveCoverOpen ? 'Service cover open' : arrival.serviceTool ? 'Insert service key and slide bolt' : 'Inspect locked A-01 bolt';
+    $('reserveBolt').innerHTML = `<span class="service-keyway" aria-hidden="true">${arrival.reserveCoverOpen ? serviceKeyArtwork('lock') : '<i></i>'}</span><span>${arrival.reserveCoverOpen ? 'Service cover open' : arrival.serviceTool ? 'Insert service key and slide bolt' : 'Inspect locked A-01 bolt'}</span>`;
     $('isolateShort').disabled = arrival.shortCleared || !arrival.reserveCoverOpen;
     $('routeLatch').disabled = arrival.unlocked;
 }
@@ -387,11 +387,12 @@ $('startCampaign').onclick = () => {
 };
 
 
+function serviceKeyArtwork(id) { return `<svg viewBox="0 0 120 48" aria-hidden="true"><defs><linearGradient id="keymetal-${id}" x2="0" y2="1"><stop stop-color="#805b2a"/><stop offset=".45" stop-color="#e2c280"/><stop offset="1" stop-color="#9a733c"/></linearGradient></defs><circle cx="23" cy="23" r="15" fill="none" stroke="url(#keymetal-${id})" stroke-width="9"/><path d="M40 23H104V36H94V29H84V36H75V23" fill="none" stroke="url(#keymetal-${id})" stroke-width="8" stroke-linejoin="round"/><text x="53" y="20" fill="#ddc18b" font-size="7">A-01</text></svg>`; }
 function openWardenDrawer() {
     $('arrivalNoteTitle').textContent = 'Warden’s drawer';
     $('arrivalNoteBody').innerHTML = `<div class="warden-drawer drawer-closeup" data-open="${Boolean(arrival.deskDrawerOpen)}" data-collected="${Boolean(arrival.serviceTool)}">
       <div class="drawer-photo"><button type="button" id="drawerHandle" aria-label="Pull drawer handle" aria-expanded="${Boolean(arrival.deskDrawerOpen)}"><span class="sr">Pull drawer handle</span></button></div>
-      <div id="drawerContents" ${arrival.deskDrawerOpen?'':'hidden'}><div class="drawer-interior"><button type="button" id="takeServiceTool" aria-label="Take brass service key" ${arrival.serviceTool?'hidden':''}><svg viewBox="0 0 120 48" aria-hidden="true"><defs><linearGradient id="keymetal" x2="0" y2="1"><stop stop-color="#805b2a"/><stop offset=".45" stop-color="#e2c280"/><stop offset="1" stop-color="#9a733c"/></linearGradient></defs><circle cx="23" cy="23" r="15" fill="none" stroke="url(#keymetal)" stroke-width="9"/><path d="M40 23H104V36H94V29H84V36H75V23" fill="none" stroke="url(#keymetal)" stroke-width="8" stroke-linejoin="round"/><text x="53" y="20" fill="#ddc18b" font-size="7">A-01</text></svg></button><button type="button" id="drawerSlip" class="drawer-note" aria-label="Read the folded service note"><span aria-hidden="true">A–01<br>Cabinet service</span></button></div><div class="drawer-front" aria-hidden="true"></div></div>
+      <div id="drawerContents" ${arrival.deskDrawerOpen?'':'hidden'}><div class="drawer-interior"><button type="button" id="takeServiceTool" aria-label="Take brass service key" ${arrival.serviceTool?'hidden':''}>${serviceKeyArtwork("drawer")}</button><button type="button" id="drawerSlip" class="drawer-note" aria-label="Read the folded service note"><span aria-hidden="true">A–01<br>Cabinet service</span></button></div><div class="drawer-front" aria-hidden="true"></div></div>
       <p id="drawerStatus" class="sr" role="status"></p></div>`;
     $('arrivalNote').showModal();
     const handle=$('drawerHandle');
@@ -405,7 +406,8 @@ function openPortalAssembly(){
     const data=`POWER ${powered?'available':'dark'} · ALIGNMENT dark · TIMING dark. Three independent systems meet at the ring.`;
     saveHallEvidence('ring','Dormant portal',data);
     $('arrivalNoteTitle').textContent='Portal ring';
-    $('arrivalNoteBody').innerHTML=`<div class="portal-inspection"><svg viewBox="0 0 340 210" aria-hidden="true"><circle cx="170" cy="105" r="94" fill="#211f1b" stroke="#b39a61" stroke-width="9"/><circle cx="170" cy="105" r="76" fill="#192720" stroke="#665b42" stroke-width="8"/><circle cx="170" cy="105" r="62" fill="#111b18" stroke="#ac9364" stroke-width="2"/>${[[-90,'POWER',powered],[30,'ALIGNMENT',false],[150,'TIMING',false]].map(([a,name,on])=>`<g transform="translate(170 105) rotate(${a}) translate(87 0) rotate(${-a})"><circle r="12" fill="${on?'#a9e69a':'#3d4036'}" stroke="#d1b579" stroke-width="3"/></g>`).join('')}</svg><div class="portal-assemblies">${[['POWER',powered?'Supply available from Instrument House.':'Supply conduit enters the north wall. The reserve cell cannot feed the ring.'],['ALIGNMENT','The bearing assembly is disengaged; its survey line runs to Cartography Tower.'],['TIMING','The timing receiver has no verified demonstration record.']].map(([name,text],i)=>`<button type="button" data-portal-part="${i}">${name}</button><p class="portal-part-note" id="portalPart${i}" hidden>${text}</p>`).join('')}</div></div>`;
+    const parts=[['POWER',powered?'Supply available from Instrument House.':'Supply conduit enters the north wall. The reserve cell cannot feed the ring.'],['ALIGNMENT','The bearing assembly is disengaged; its survey line runs to Cartography Tower.'],['TIMING','The timing receiver has no verified demonstration record.']];
+    $('arrivalNoteBody').innerHTML=`<div class="portal-inspection"><div class="portal-photo" data-powered="${powered}">${parts.map(([name],i)=>`<button type="button" class="portal-mount" data-portal-part="${i}" aria-label="Inspect ${name.toLowerCase()} assembly" aria-expanded="false"><i aria-hidden="true"></i><span>${name}</span></button>`).join('')}</div><div class="portal-assemblies">${parts.map(([name,text],i)=>`<p class="portal-part-note" id="portalPart${i}" hidden><strong>${name}</strong> · ${text}</p>`).join('')}</div></div>`;
     $('arrivalNote').showModal();
     for(const b of $('arrivalNoteBody').querySelectorAll('[data-portal-part]')) b.onclick=()=>{const p=$('portalPart'+b.dataset.portalPart);p.hidden=!p.hidden; b.setAttribute('aria-expanded',String(!p.hidden));stationAmbient.cue('detent');};
 }

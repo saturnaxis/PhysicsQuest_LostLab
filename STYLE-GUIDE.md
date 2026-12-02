@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.31
+Last reviewed release: v0.1.33
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -81,3 +81,11 @@ Use the [apparatus art audit](APPARATUS-ART-AUDIT.md) to track art upgrades by a
 ### Opening interaction polish
 
 - Anchor drawer actions to the visible handle and keep collected objects absent from the drawer. Staked signs carry handwriting, never navigation arrows.
+
+### Close-up and inventory continuity
+
+- Reuse a collected object’s artwork in its source, inventory and destination. Use a scene crop when a new rendered close-up is not available; keep all dynamic indicators and controls accessible.
+
+### Instrument scales and mechanical targets
+
+- The main caliper scale and jaw travel use the same coordinate conversion. A precise digital reading is available; do not present a schematic scale as a calibrated vernier. Preserve keyboard controls alongside dragging.

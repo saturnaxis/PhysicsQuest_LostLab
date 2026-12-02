@@ -94,3 +94,12 @@ function pendulumStand() {
       <circle cx="210" cy="27" r="9" fill="#caab6b" stroke="#44351e" stroke-width="2"/>
     </svg>`;
 }
+
+let inventoryArtSerial=0;
+function inventoryArtwork(icon) {
+    const serial=++inventoryArtSerial;
+    if(icon==='tool') return serviceKeyArtwork('satchel');
+    if(icon==='collar') return `<svg viewBox="0 0 100 80"><defs><linearGradient id="satchel-brass-${serial}" x2="0" y2="1"><stop stop-color="#755020"/><stop offset=".35" stop-color="#efcb83"/><stop offset=".6" stop-color="#a77e42"/><stop offset="1" stop-color="#5a391b"/></linearGradient></defs><path d="M28 14H65V66H28Z" fill="url(#satchel-brass-${serial})" stroke="#5a3d24"/><ellipse cx="28" cy="40" rx="16" ry="26" fill="#95713d" stroke="#d8ac65"/><ellipse cx="65" cy="40" rx="19" ry="26" fill="url(#satchel-brass-${serial})" stroke="#ead2a1"/><ellipse cx="65" cy="40" rx="11" ry="17" fill="#211b14" stroke="#6e502f"/></svg>`;
+    if(icon==='loupe')return `<svg viewBox="0 0 100 80"><circle cx="39" cy="30" r="24" fill="#819b94" fill-opacity=".65" stroke="#d4b47c" stroke-width="7"/><circle cx="39" cy="30" r="27" fill="none" stroke="#72512d" stroke-width="2"/><path d="M56 49L78 72" stroke="#76532c" stroke-width="13" stroke-linecap="round"/><path d="M56 49L78 72" stroke="#c69d5f" stroke-width="7" stroke-linecap="round"/><path d="M27 19q8-9 18-6" stroke="#e8e9db" stroke-width="3" fill="none"/></svg>`;
+    return `<svg viewBox="0 0 100 80"><path d="M26 5H76V73L70 69L64 73L58 69L52 73L46 69L40 73L34 69L26 73Z" fill="#e9d9b5" stroke="#9f875c"/>${[16,23,30,42,49,56].map(y=>`<path d="M33 ${y}H68" stroke="#817664" stroke-width="1"/>`).join('')}${icon==='seal'?'<circle cx="63" cy="59" r="11" fill="#9c5640" stroke="#d5a879" stroke-width="2"/><circle cx="63" cy="59" r="7" fill="none" stroke="#d5a879"/>':''}</svg>`;
+}

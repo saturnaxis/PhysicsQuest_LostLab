@@ -37,6 +37,10 @@
     "assets/instrument-house/tower.webp": "image/webp",
     "assets/arrival-switchboard.webp": "image/webp",
     "assets/arrival-switchboard-open.webp": "image/webp",
-    "assets/polish/desk.webp": "image/webp"
+    "assets/polish/desk.webp": "image/webp",
+    "assets/polish/portal.webp": "image/webp",
+    "assets/polish/switchboard.webp": "image/webp",
+    "assets/polish/clock.webp": "image/webp",
+    "assets/polish/bench.webp": "image/webp"
   }
 }

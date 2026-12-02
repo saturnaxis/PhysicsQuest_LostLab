@@ -406,6 +406,6 @@ function paintPhysicalInventory() {
     if (h?.fit && !h.fitSlip && !h.certified) items.push(['paper','Fitting receipt','Clearance test record']);
     if (h?.timing && !h.timeSlip && !h.certified) items.push(['paper','Timing strip','Reference interval record']);
     if (h?.certified) items.push(['seal','Service certificate','Verified instrument records']);
-    box.innerHTML = `<h3>Carried objects</h3><div class="inventory-tray">${items.map(([icon,name,description])=>`<div class="inventory-slot"><i class="inventory-icon ${icon}" aria-hidden="true"></i><strong>${esc(name)}</strong><small>${esc(description)}</small></div>`).join('')}</div>`;
+    box.innerHTML = `<h3>Carried objects</h3><div class="inventory-tray">${items.map(([icon,name,description])=>`<div class="inventory-slot"><span class="inventory-art ${icon}" aria-hidden="true">${inventoryArtwork(icon)}</span><strong>${esc(name)}</strong><small>${esc(description)}</small></div>`).join('')}</div>`;
 }
 

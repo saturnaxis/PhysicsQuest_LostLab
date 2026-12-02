@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.33
+
+- Use matching clock and workbench artwork in instrument close-ups; give the service hatch and hidden compartment physical latch details.
+- Restrict collar drag-and-drop to the shaft vicinity.
+- Add direct pointer-driven caliper jaw movement and a main scale with correct millimetre spacing; retain the 0.01 mm readout and keyboard slider.
+- Reuse shaded collar artwork in stock selection.
+
+## 0.1.32
+
+- Place the portal assembly controls on a close-up of the original portal, with persistent power indication.
+- Show the A-01 keyway and inserted service key in the reserve mechanism; reuse key artwork in the satchel.
+- Replace CSS inventory silhouettes with shaded vector objects.
+
 ## 0.1.31
 
 - Align the warden’s drawer with the illustrated brass handles; show the drawer contents, collectible key and independent service slip with persistent empty state.
