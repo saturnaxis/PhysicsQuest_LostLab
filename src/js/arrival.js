@@ -459,7 +459,7 @@ $('startCampaign').onclick = () => {
 };
 
 
-function serviceKeyArtwork(id) { return `<svg viewBox="0 0 120 48" aria-hidden="true"><defs><linearGradient id="keymetal-${id}" x2="0" y2="1"><stop stop-color="#805b2a"/><stop offset=".45" stop-color="#e2c280"/><stop offset="1" stop-color="#9a733c"/></linearGradient></defs><circle cx="23" cy="23" r="15" fill="none" stroke="url(#keymetal-${id})" stroke-width="9"/><path d="M40 23H104V36H94V29H84V36H75V23" fill="none" stroke="url(#keymetal-${id})" stroke-width="8" stroke-linejoin="round"/><text x="53" y="20" fill="#ddc18b" font-size="7">A-01</text></svg>`; }
+function serviceKeyArtwork(id) { return `<svg class="real-service-key" viewBox="0 0 120 48" aria-hidden="true"><image href="assets/apparatus/service-key.webp" x="0" y="0" width="120" height="48" preserveAspectRatio="xMidYMid meet"/></svg>`; }
 function openWardenDrawer() {
     $('arrivalNoteTitle').textContent = 'Warden’s drawer';
     $('arrivalNoteBody').innerHTML = `<div class="warden-drawer drawer-closeup" data-open="${Boolean(arrival.deskDrawerOpen)}" data-collected="${Boolean(arrival.serviceTool)}">

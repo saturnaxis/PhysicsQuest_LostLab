@@ -60,7 +60,7 @@ const houseMoveRegions = {
     'clock-hall': {forward:[61,31,80,72],left:[17,32,33,70],right:[88,30,100,72]},
     'stair-to-fitting-workshop': {forward:[30,18,79,77]},
     'fitting-workshop': {left:[1,17,17,61],right:[85,15,100,62]},
-    'stair-to-timing-workshop': {forward:[30,18,79,77]},
+    'stair-to-timing-workshop': {forward:[16,27,57,84]},
     'timing-workshop': {left:[0,23,14,78],right:[84,25,100,70]},
     'certification-office': {left:[0,20,16,61],forward:[79,18,100,73]},
     'generator-room': {forward:[77,19,98,63],back:[68,86,97,100]},

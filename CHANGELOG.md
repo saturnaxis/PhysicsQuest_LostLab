@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.67
+
+- Replace the service key with a transparent photographic-style brass key, reused in the drawer, satchel and reserve keyway. Rebuild the service cabinet as a fixed-volume recess with an oak hinged door and movable brass keepers; the dispatch tag hangs inside, and blocked/open/empty states give accurate feedback. Restore a larger native middle-stair image and align the climbing cursor. Other priority environments remain pending; unsuitable infographic outputs were rejected. No changes to scientific requirements or routes.
+
 ## 0.1.66
 
 - Replace the disconnected generator drive illustration with a coaxial split-clamp shaft assembly, a captive screw that turns with the properly sized wrench, and a guarded running state. Retain the 1.20 cm to 12.0 mm conversion, existing two actions, timing and certificate interlocks, and saved coupling state.

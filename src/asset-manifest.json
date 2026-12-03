@@ -93,6 +93,8 @@
     "assets/instrument-house/clock-hall-running.webp": "image/webp",
     "assets/apparatus/generator-housing.webp": "image/webp",
     "assets/apparatus/generator-bearing.webp": "image/webp",
-    "assets/apparatus/generator-brass-texture.webp": "image/webp"
+    "assets/apparatus/generator-brass-texture.webp": "image/webp",
+    "assets/apparatus/service-key.webp": "image/webp",
+    "assets/apparatus/cabinet-oak.webp": "image/webp"
   }
 }

@@ -1462,7 +1462,7 @@ body {
 .discovery-cabinet-face .cabinet-bolt i{width:80%;height:10px;border:0;background:url(assets/apparatus/industrial-contact.webp) center/contain no-repeat;transform:rotate(90deg);box-shadow:none}
 .discovery-cabinet-face #galleryLeft[aria-pressed=true] i{transform:translateX(-22px) rotate(90deg)}.discovery-cabinet-face #galleryRight[aria-pressed=true] i{transform:translateX(22px) rotate(90deg)}
 .discovery-cabinet-face #galleryHandle{position:absolute;left:40%;top:66%;width:40%;height:20%;background:none;border:0;box-shadow:none;cursor:grab}
-.gallery-cabinet[data-open=true] .discovery-cabinet-face{transform:perspective(500px) rotateY(-70deg);max-height:155px;opacity:.8;pointer-events:none}.gallery-cabinet[data-open=true] .discovery-cabinet-face button{visibility:hidden}
+
 .photo-discovery .cabinet-interior{background:linear-gradient(#17110dd9,#342719a6),url(assets/apparatus/workbench-wood.webp) center/cover}
 .photo-discovery .service-tag{border-radius:3px;background:url(assets/apparatus/register-brass.webp) center/100% 100%;border:2px ridge #b89861;color:#2e2316;box-shadow:2px 4px 6px #0009}
 .photo-discovery .dispatch-row{display:block;position:relative;aspect-ratio:348/218;background:url(assets/instrument-house/dispatch-detail.webp) center/100% 100%}
@@ -1639,3 +1639,25 @@ body {
 }
 
 .generator-drive.tightening .generator-service-label{visibility:hidden}
+
+/* v0.1.67 — one fixed cabinet volume. The door rotates about its left hinge;
+   the tag stays on a hook inside the recess, never in a separate lower panel. */
+.gallery-cabinet-v67{display:block;padding:clamp(1rem,3vw,1.5rem);overflow:hidden;min-height:0;background:radial-gradient(ellipse at center,#57412c,#201912)}
+.gallery-cabinet-v67 .gallery-case{position:relative;width:min(100%,310px);aspect-ratio:355/480;margin:auto;isolation:isolate;perspective:2200px;border:10px solid #65462c;border-image:url(assets/apparatus/cabinet-oak.webp) 20 stretch;box-shadow:0 3px 8px #0009,inset 0 0 12px #000;box-sizing:border-box}
+.gallery-recess{position:absolute;inset:0;background:linear-gradient(90deg,#150c08d9 0%,#1a100a72 24%,#1e110b7a 76%,#160e08e6 100%),url(assets/apparatus/cabinet-oak.webp) center/cover;box-shadow:inset 0 9px 25px #000e,inset 7px 0 12px #0009,inset -7px 0 12px #0009}
+.gallery-shelf{position:absolute;left:2%;right:2%;bottom:13%;height:7%;background:url(assets/apparatus/cabinet-oak.webp) center/cover;border-top:2px solid #a77a47;box-shadow:0 8px 9px #000a;transform:skewX(-5deg)}
+.gallery-cabinet-v67 .discovery-cabinet-face{position:absolute;inset:0;margin:0;width:100%;height:100%;aspect-ratio:auto;background:url(assets/apparatus/clock-door.webp) center/100% 100% no-repeat;transform-origin:left center;z-index:3;overflow:hidden;box-shadow:2px 2px 7px #0008;transition:transform .48s ease-in-out;max-height:none}
+.gallery-cabinet-v67 .cabinet-bolt{left:67%;width:31%;height:14%;min-height:44px;top:0}
+.gallery-cabinet-v67 #galleryLeft{top:25%}.gallery-cabinet-v67 #galleryRight{top:66%}
+.gallery-cabinet-v67 .cabinet-bolt i{width:100%;height:27px;filter:drop-shadow(1px 2px 2px #000b);background-size:100% auto}
+.gallery-cabinet-v67 #galleryLeft[aria-pressed=true] i,.gallery-cabinet-v67 #galleryRight[aria-pressed=true] i{transform:translateX(-52%)}
+.gallery-cabinet-v67 #galleryHandle{left:73%;top:43%;width:27%;height:22%;min-height:44px;background:none;filter:none}
+.gallery-cabinet-v67 #galleryHandle:enabled:hover{background:#ffe3ab10}
+.gallery-cabinet-v67[data-open=true] .discovery-cabinet-face{transform:rotateY(-78deg);pointer-events:none;box-shadow:9px 4px 14px #0009}
+.gallery-cabinet-v67 #galleryInterior{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:12% 5% 10% 18%;z-index:2;gap:.4rem}
+.gallery-cabinet-v67 .gallery-hook{display:block;width:12px;height:17px;border:3px solid #c6a675;border-top:0;border-radius:0 0 50% 50%;box-shadow:1px 2px 2px #0009;margin-bottom:-.6rem;z-index:2}
+.gallery-cabinet-v67 .service-tag{position:relative;min-width:84px;min-height:44px;max-width:80%;padding:.35rem .6rem;box-shadow:2px 4px 7px #000b;transform:rotate(-3deg);border-radius:3px}
+.gallery-cabinet-v67 .service-tag::before{content:'';position:absolute;left:calc(50% - 3px);top:2px;width:6px;height:6px;border-radius:50%;background:#2a2014;box-shadow:inset 0 1px 2px #000}
+.gallery-cabinet-v67 #galleryInterior p{font-size:clamp(.74rem,2vw,.94rem);margin:.3rem 0;color:#e8d3aa;text-shadow:0 1px 3px #000}
+.gallery-cabinet-v67 #galleryEmpty{margin-top:.8rem;color:#e0cb9f;font-style:italic}
+@media(prefers-reduced-motion:reduce){.gallery-cabinet-v67 .discovery-cabinet-face{transition:none!important}}

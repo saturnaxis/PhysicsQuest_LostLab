@@ -1,6 +1,6 @@
 # Instrument House — authoritative internal floor plan
 
-Revision v0.1.66. Developer reference for scene composition. This is a schematic topology, not a scale architectural drawing. The runtime source of truth is `houseFloorPlan` and `houseConnections` in `src/js/instrument-house.js`; the player's visited-room map uses those same coordinates. All room IDs are retained, including older checkpoint IDs for retired transition views (normalized on load).
+Revision v0.1.67. Developer reference for scene composition. This is a schematic topology, not a scale architectural drawing. The runtime source of truth is `houseFloorPlan` and `houseConnections` in `src/js/instrument-house.js`; the player's visited-room map uses those same coordinates. All room IDs are retained, including older checkpoint IDs for retired transition views (normalized on load).
 
 ## Fixed layout
 

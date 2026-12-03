@@ -1,0 +1,7 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+test('real service key is shared and cabinet keeps the collectible inside a stable hinged recess',()=>{
+ const arrival=read('src/js/arrival.js'), hardware=read('src/js/hardware.js'), gallery=read('src/js/house-discovery.js'),css=read('src/style.css'),manifest=JSON.parse(read('src/asset-manifest.json')).assets;
+ for(const name of ['service-key','cabinet-oak']) {const k=`assets/apparatus/${name}.webp`;assert.equal(manifest[k],'image/webp');assert.ok(fs.statSync(path.join(__dirname,'../src',k)).size>1000);}
+ assert.match(arrival,/function serviceKeyArtwork\(id\).*assets\/apparatus\/service-key\.webp/);assert.match(hardware,/serviceKeyArtwork\('satchel'\)/);assert.match(arrival,/serviceKeyArtwork\('lock'\)/);assert.match(arrival,/serviceKeyArtwork\("drawer"\)/);
+ assert.match(gallery,/class="gallery-case"><div class="gallery-recess"/);assert.match(gallery,/id="galleryInterior".*id="takeServiceTag".*class="discovery-cabinet-face"/);assert.match(gallery,/if\(!left\|\|!right\).*A keeper still holds the cabinet shut/);assert.match(gallery,/galleryOpen=true;saveHouse\(\)/);assert.match(gallery,/discoveryNote\('serviceToken'/);assert.match(css,/\.gallery-cabinet-v67\[data-open=true\] \.discovery-cabinet-face\{transform:rotateY\(-78deg\)/);assert.ok(!css.includes('max-height:155px;opacity:.8;pointer-events:none'));
+});
