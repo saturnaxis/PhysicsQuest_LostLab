@@ -59,7 +59,7 @@ $('routeMapButton').onclick = () => {
     const visited = new Set((houseState ?? state).visitedRooms);
     const current = (houseState?.location ?? currentLocation()).room;
     const exits = id => houseState
-        ? [...houseRoutes[id], ...(['clock-hall', 'fitting-workshop'].filter(to => fittingShortcut(id, to)))]
+        ? Object.values(houseExits(id,houseState,arrivalHouseActive)).filter(to=>to!=='pantheon')
         : stationRoutes[id].next.filter(to => !['roof-staircase', 'launcher-passage'].includes(to));
     const rooms = active.rooms.filter(room => visited.has(room.id));
     $('routeMapTitle').textContent = houseState ? 'Instrument House route map' : 'Station route map';

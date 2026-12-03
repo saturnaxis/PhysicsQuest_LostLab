@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.57
+Last reviewed release: v0.1.60
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -133,3 +133,10 @@ Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEV
 - Keep geographic revelations gradual; Unit I restores infrastructure and recovers no portal cores. Preserve the difference between witnessed claims and measured evidence. Do not add mandatory lore collection or extra scientific steps.
 
 - Summarize only inspected historical records at completion. Preserve checkpoint location and independent assignment progress. Display actual pulse frequencies as text; avoid rapid high-contrast flashing.
+
+### Directional navigation
+- Define each room's local forward, back, left and right destinations explicitly in `houseDirections`. Back is a physical exit rather than a route-history undo. Keep one arrow per direction, all in a dedicated perimeter outside the image, with keyboard focus and a 44-pixel touch target. Do not paint navigation arrows into backgrounds. The established collar shortcut updates immediately when the part is packed. Equipment and clue hotspots stay separate from movement; maintain the existing room graph and locked-route prerequisites.
+
+### Environmental artwork and source resolution
+- Prefer standalone square source renders at native high resolution. Preserve exact framing and inspect every object region when replacing art. Never accept baked navigation controls or release posters as room art. Native-resolution restoration of legacy images is only an interim improvement, not a substitute for a new source render. The new Clock Hall is 1254 × 1254; the other six principal rooms remain 512 × 512 pending dedicated replacement. Keep the actual interactive clock pendulum in the mechanism rather than overlaying a second bob on the room photograph.
+- For transition views, restore available native detail without reusing identical stair scenes; keep landscape assets proportionate and remap inspection regions to the actual contained image. Lower staircase (519 square) and crossing (717 square) are recovered older original art; roof stair (600 square) is a clean crop of one new architectural render, not a full independent replacement. Middle stair, boarding and tower landing still need dedicated larger originals. The forward arrow is the single disembark control.

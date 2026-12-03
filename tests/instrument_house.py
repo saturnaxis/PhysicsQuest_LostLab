@@ -328,16 +328,16 @@ with sync_playwright() as playwright:
     phone = browser.new_page(offline=True, has_touch=True, is_mobile=True,
                              reduced_motion='reduce', viewport={'width': 390, 'height': 844})
     phone.goto(url)
-    for selector in ['#selectChapter', '[data-direct="1"]', '.house-scene [data-house-target="clock-hall"]',
-                     '.house-scene [data-house-target="stair-to-fitting-workshop"]',
-                     '.house-scene [data-house-target="climb"]', '.house-scene [data-house-target="ih-caliper"]']:
+    for selector in ['#selectChapter', '[data-direct="1"]', '#room [data-house-target="clock-hall"]',
+                     '#room [data-house-target="stair-to-fitting-workshop"]',
+                     '#room [data-house-target="climb"]', '#room [data-house-target="ih-caliper"]']:
         phone.locator(selector).tap()
     expect(phone.locator('#houseDetail')).to_be_visible()
     assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')
     phone.locator('#closeHouseDetail').tap()
     phone.evaluate('document.fullscreenElement && document.exitFullscreen()')
     phone.set_viewport_size({'width': 844, 'height': 390})
-    phone.locator('.house-scene [data-house-target="fit"]').tap()
+    phone.locator('#room [data-house-target="fit"]').tap()
     assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')
     browser.close()
 

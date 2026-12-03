@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.60
+
+- Restore larger native staircase and tram-crossing art from an earlier source archive; replace the upper stair with a clean architectural crop; sharpen discovery rooms at native resolution and preserve remaining landscape scene proportions. Use the directional forward arrow for disembarking and update the route map. Dedicated high-resolution discovery and remaining transit renders are still outstanding.
+
+## 0.1.59
+
+- Replace the Clock Hall with a dedicated 1254-square render and realign the inspection areas; retain other six principal scenes at native resolution with conservative contrast and sharpness restoration. Avoid duplicate pendulum artwork. Full native-resolution regeneration of the remaining principal rooms is outstanding.
+
+## 0.1.58
+
+- Use a fixed four-direction navigation table, with perimeter controls that do not overlap room artwork or inspection targets. Preserve the existing loops, gates and collar shortcut, including updating its destination immediately on collection. Keep room IDs, checkpoint history and physics unchanged.
+
 ## 0.1.57
 
 - Connect historical dispatch and timing records to the competing accounts; display the true reference frequency with a steady indicator and provide a conditional Chapter 1 completion logbook and journal export.
