@@ -149,7 +149,7 @@ with sync_playwright() as playwright:
     target('stair-to-fitting-workshop').click()
     target('climb').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'fitting-workshop')
-    assert page.locator('.house-indicator').is_visible()
+    expect(page.locator('#houseRoomStatus')).not_to_be_empty()
     expect(page.locator('#houseRouteSign')).to_have_count(0)
     turn = page.get_by_role('button', name='Turn right to the Timing staircase')
     expect(turn).to_be_enabled()
@@ -311,7 +311,7 @@ with sync_playwright() as playwright:
     expect(page.locator('#loadStatus')).to_contain_text('invalid Instrument House data')
     page.locator('#importCheckpoint').set_input_files(checkpoint.value.path())
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'certification-office')
-    assert page.locator('.house-indicator').is_visible()
+    expect(page.locator('#houseRoomStatus')).not_to_be_empty()
     assert not errors, errors
 
     legacy = json.loads(checkpoint.value.path().read_text())

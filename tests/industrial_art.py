@@ -4,7 +4,7 @@ from pathlib import Path
 import re, os
 path=Path(__file__).resolve().parents[1] / 'dist/index.html'
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); q=b.new_page(viewport={'width':int(os.environ.get('TEST_WIDTH','1280')),'height':900 if os.environ.get('TEST_WIDTH','1280')=='1280' else 844},is_mobile=os.environ.get('TEST_WIDTH')=='390',has_touch=os.environ.get('TEST_WIDTH')=='390',reduced_motion='no-preference' if os.environ.get('PRESS_PREVIEWS') else 'reduce'); q.set_default_timeout(3500); errors=[]; q.on('pageerror',lambda e:errors.append(str(e)))
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); q=b.new_page(viewport={'width':int(os.environ.get('TEST_WIDTH','1280')),'height':900 if os.environ.get('TEST_WIDTH','1280')=='1280' else 844},is_mobile=os.environ.get('TEST_WIDTH')=='390',has_touch=os.environ.get('TEST_WIDTH')=='390',reduced_motion='no-preference' if os.environ.get('PRESS_PREVIEWS') or os.environ.get('LIVE_LOUPE_TEST') and os.environ.get('TEST_WIDTH','1280')=='1280' else 'reduce'); q.set_default_timeout(3500); errors=[]; q.on('pageerror',lambda e:errors.append(str(e)))
  html=path.read_text().replace('<head>','<head><script>const mem={};Object.defineProperty(window,"localStorage",{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=String(v),removeItem:k=>delete mem[k]}})</script>',1)
  # Insert probes only in the test fixture, not in the distributed HTML.
  probe = """window.narrativeProbe={
@@ -26,9 +26,28 @@ with sync_playwright() as p:
  for _ in range(4): click('#pantheonNext')
  room('clock-hall'); print('arrival passed',flush=True)
  target('clock-service'); click('#clockCabinet'); close(); target('stair-to-fitting-workshop'); target('climb'); room('fitting-workshop'); target('stair-to-timing-workshop');target('climb');room('timing-workshop');target('time');expect(q.locator('#houseDetailBody')).to_contain_text('NO REFERENCE PULSES');close(); target('certification-office');room('certification-office');target('certify');expect(q.locator('#houseCertify')).to_have_attribute('data-ready','false');click('#houseCertify');expect(q.locator('#pressCaption')).to_contain_text('The handle will not move');expect(q.locator('#pressCaption')).to_contain_text('fitting slip');expect(q.locator('#pressCaption')).to_contain_text('timing slip');expect(q.locator('#housePress')).to_have_attribute('data-certified','false');close();target('timing-workshop');click('#roomBack');click('#roomBack'); room('fitting-workshop');
- target('ih-caliper');click('#caliperZero');expect(q.locator('#caliperReadout')).to_have_text('0.00 mm'); click('#caliperPlace'); q.locator('#caliperSlide').press('Home'); text=q.locator('#caliperInstruction').inner_text(); print(text,flush=True); shaft=float(re.search(r'shaft read (\d+\.\d+) mm',text)[1]);close();target('ih-stock'); stock=[(n,float(v)) for n,v in re.findall(r'([ABC]) = (\d+\.\d+)',q.locator('#houseDetailBody').inner_text())];close(); selected=next(n for n,v in stock if .05<=round(10*v-shaft,2)<=.15); target('fit');click(f'[data-collar="{selected}"]');click('#houseFitForm .mechanical-handle');click('#takeCollar');close();click('#roomBack');room('stair-to-fitting-workshop');click('#roomBack');room('clock-hall');target('clock-service');click('#installClockCollar');click('#clockSecret');expect(q.locator('#clockRecord')).to_contain_text('missed pulses');click('#returnToFitting');room('clock-hall');target('stair-to-fitting-workshop');target('climb');room('fitting-workshop');target('stair-to-timing-workshop');target('climb');room('timing-workshop');
+ target('ih-caliper');
+ if os.environ.get('LIVE_LOUPE_TEST'):
+  q.keyboard.press('l');expect(q.locator('#workingCaliper.loupe-active')).to_be_visible();assert q.locator('#workingCaliper .loupe-magnified svg').count()==1;assert q.locator('#caliperJaw').count()==1;assert q.locator('#workingCaliper .loupe-magnified [id]').count()==0
+  for _ in range(4):q.locator('#workingCaliper').press('ArrowLeft')
+  expect(q.locator('.loupe-reading')).to_contain_text('matching scratches');click('#caliperZero');expect(q.locator('#workingCaliper .loupe-magnified svg > g').last).to_have_attribute('transform','translate(0 0)')
+  if os.environ.get('LOUPE_PREVIEW'):q.locator('#workingCaliper').screenshot(path=os.environ['LOUPE_PREVIEW'])
+  q.keyboard.press('l');expect(q.locator('.loupe-magnified')).to_have_count(0)
+ click('#caliperZero');expect(q.locator('#caliperReadout')).to_have_text('0.00 mm'); click('#caliperPlace'); q.locator('#caliperSlide').press('Home'); text=q.locator('#caliperInstruction').inner_text(); print(text,flush=True); shaft=float(re.search(r'shaft read (\d+\.\d+) mm',text)[1]);close();target('ih-stock'); stock=[(n,float(v)) for n,v in re.findall(r'([ABC]) = (\d+\.\d+)',q.locator('#houseDetailBody').inner_text())];close(); selected=next(n for n,v in stock if .05<=round(10*v-shaft,2)<=.15); target('fit');click(f'[data-collar="{selected}"]');click('#houseFitForm .mechanical-handle');click('#takeCollar');close();click('#roomBack');room('stair-to-fitting-workshop');click('#roomBack');room('clock-hall');target('clock-service');click('#installClockCollar');click('#clockSecret');expect(q.locator('#clockRecord')).to_contain_text('missed pulses');click('#returnToFitting');room('clock-hall');
+ if os.environ.get('LIVE_LOUPE_TEST'):
+  expect(q.locator('#houseRoomStatus')).to_contain_text('beats steadily')
+  if os.environ.get('TEST_WIDTH','1280')=='1280':expect(q.locator('.room-clock-running')).to_be_visible();assert q.locator('.clock-moving-pendulum').evaluate('e=>e.getAnimations().length')>0
+  else:expect(q.locator('.room-clock-running')).to_be_hidden()
+  if os.environ.get('CLOCK_PREVIEW'):q.locator('#houseScene').screenshot(path=os.environ['CLOCK_PREVIEW'])
+  target('reference-archive');room('reference-archive');target('ih-archive');close();target('ih-scale');close();target('ih-period-mark');close();target('clock-hall');room('clock-hall')
+ target('stair-to-fitting-workshop');target('climb');room('fitting-workshop');target('stair-to-timing-workshop');target('climb');room('timing-workshop');
  target('timing-rear');target('rear-grille');click('[data-catch="0"]');click('[data-catch="1"]');click('#rearOpen');click('#rearRecord');visible('#rearRecordText');close();target('timing-workshop');room('timing-workshop');
  target('ih-clock');count,sec=map(int,re.search(r'counted (\d+) pulses in (\d+) s',q.locator('#houseDetailBody').inner_text()).groups());close();target('ih-target');required=re.search(r'required interval is (\d+\.\d+) s',q.locator('#houseDetailBody').inner_text())[1];close(); divider=round(count/sec*float(required));target('time');click('#timerBolt');
+ if os.environ.get('LIVE_LOUPE_TEST'):
+  q.keyboard.press('l');expect(q.locator('#houseGearTrain.loupe-active')).to_be_visible();assert q.locator('#houseGearTrain .loupe-magnified svg').count()==1
+  for _ in range(4):q.locator('#houseGearTrain').press('ArrowRight')
+  expect(q.locator('.loupe-reading')).to_contain_text('service tick');q.keyboard.press('l');expect(q.locator('.loupe-magnified')).to_have_count(0)
+ 
  for _ in range(divider-1):q.locator('#houseDividerKnob').press('ArrowUp')
  expect(q.locator('#pulseCountReadout')).to_contain_text(f'{divider} input');
  for c,d in zip(q.locator('#houseTimeForm [role=spinbutton]').all(),required.replace('.','')):

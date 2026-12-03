@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.65
+
+- Integrate the loupe into the actual caliper and timing gear artwork; preserve live instrument controls and survey inspection. Animate the extracted Clock Hall pendulum after repair, align restoration lighting to physical features, improve title and status styling, and replace Reference Archive with a dedicated 1254-pixel square environment aligned to the established floor plan.
+
+## 0.1.64
+
+- Replace the Timing Workshop with dedicated high-resolution room artwork, align the two doorways and scientific clue hotspots, and relocate the restored-gear light. Give both narrative books their own textured colored leather binding and ribbon while preserving live text, page navigation, and evidence. Retain existing environment compositions when generation returns unusable promotional layouts. No physics or floor-plan changes.
+
 ## 0.1.63
 
 - Provide immediate local feedback when the certification seal handle is pulled before the reference instrument check and both slips are complete; preserve the original interlock. Add a dedicated high-resolution Fitting Workshop with repositioned invisible hotspots and recover a wider native roof-stair crop. Retain the fixed floor plan and existing science, saves, and progression. Other low-resolution environmental replacements remain outstanding.

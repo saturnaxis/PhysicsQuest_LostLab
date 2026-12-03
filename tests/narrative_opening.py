@@ -15,7 +15,13 @@ with sync_playwright() as p:
         for i,shape in enumerate(('hexagon','rectangle','triangle')):
             el=q.locator(f'[data-portal-part="{i}"]');expect(el).to_have_attribute('data-shape',shape);el.click();expect(q.locator(f'#portalPart{i}')).to_be_visible()
         click('#closeArrivalNote')
-        click('#bookcaseHotspot');click('#redBook');expect(q.locator('#arrivalNoteTitle')).to_contain_text('Harlan');expect(q.locator('#bookLeaves')).to_contain_text('before the flash');click('#bookNext');expect(q.locator('#bookLeaves')).to_contain_text('Order of closure');click('#closeArrivalNote');click('#blueBook');expect(q.locator('#arrivalNoteTitle')).to_contain_text('Vale');expect(q.locator('#bookLeaves')).to_contain_text('after the flash');click('#bookNext');expect(q.locator('#bookLeaves')).to_contain_text('I removed the three inserts');click('#closeArrivalNote');click('#arrivalBack')
+        click('#bookcaseHotspot');click('#redBook');expect(q.locator('#arrivalNoteTitle')).to_contain_text('Harlan');
+        red=q.locator('#bookLeaves .open-book');expect(red).to_have_attribute('data-binding','red');red_art=red.evaluate('e=>getComputedStyle(e).backgroundImage');assert red_art.startswith('url(');assert red.evaluate('e=>getComputedStyle(e).getPropertyValue("--book-ribbon").trim()')=='#982d39'
+        if os.environ.get('BOOK_PREVIEWS'):red.screenshot(path=str(Path(os.environ['BOOK_PREVIEWS'])/f'v0.1.64-red-book-{width}.png'))
+        expect(q.locator('#bookLeaves')).to_contain_text('before the flash');click('#bookNext');expect(q.locator('#bookLeaves')).to_contain_text('Order of closure');click('#closeArrivalNote');click('#blueBook');expect(q.locator('#arrivalNoteTitle')).to_contain_text('Vale');
+        blue=q.locator('#bookLeaves .open-book');expect(blue).to_have_attribute('data-binding','blue');assert blue.evaluate('e=>getComputedStyle(e).backgroundImage')!=red_art;assert blue.evaluate('e=>getComputedStyle(e).getPropertyValue("--book-ribbon").trim()')=='#294f88'
+        if os.environ.get('BOOK_PREVIEWS'):blue.screenshot(path=str(Path(os.environ['BOOK_PREVIEWS'])/f'v0.1.64-blue-book-{width}.png'))
+        expect(q.locator('#bookLeaves')).to_contain_text('after the flash');click('#bookNext');expect(q.locator('#bookLeaves')).to_contain_text('I removed the three inserts');click('#closeArrivalNote');click('#arrivalBack')
         assert q.evaluate('Object.values(JSON.parse(localStorage.getItem("lost-laboratory-arrival-v1")).discoveries).filter(e=>e.kind==="Witness claim").length')==8
         click('#menuButton');click('#returnTitle');click('#resumeCampaign');expect(q.locator('#arrivalNote')).to_be_hidden()
         saved=q.evaluate('JSON.parse(localStorage.getItem("lost-laboratory-arrival-v1"))');assert saved['portalCores']==[]

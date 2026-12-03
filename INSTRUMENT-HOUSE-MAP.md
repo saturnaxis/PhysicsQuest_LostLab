@@ -1,6 +1,6 @@
 # Instrument House — authoritative internal floor plan
 
-Revision v0.1.63. Developer reference for scene composition. This is a schematic topology, not a scale architectural drawing. The runtime source of truth is `houseFloorPlan` and `houseConnections` in `src/js/instrument-house.js`; the player's visited-room map uses those same coordinates. All room IDs are retained, including older checkpoint IDs for retired transition views (normalized on load).
+Revision v0.1.65. Developer reference for scene composition. This is a schematic topology, not a scale architectural drawing. The runtime source of truth is `houseFloorPlan` and `houseConnections` in `src/js/instrument-house.js`; the player's visited-room map uses those same coordinates. All room IDs are retained, including older checkpoint IDs for retired transition views (normalized on load).
 
 ## Fixed layout
 
@@ -65,3 +65,7 @@ The v0.1.62 topology is unchanged. In v0.1.63, the Fitting Workshop is a dedicat
 ## Changes from v0.1.61
 
 Retired three confusing optional cross-links: archive passage ↔ reference archive, archive passage ↔ stock room, stock room ↔ timing rear. All optional rooms and their records remain accessible from the main route, but players return to the actual connecting room instead of entering visually inconsistent loops. The collar shortcut previously changed the physical doorway destination after pickup; it is now removed. The hatch close button returns to the Clock Hall; the same workshop stair is used in both directions. This adds two ordinary movement clicks to the collar round trip, no calculations or mandatory rooms. Older visited rooms, discovery flags, and saved notes remain valid; historic route history is not used to infer movement.
+
+The v0.1.64 Timing Workshop preserves the existing two side passages and rear stair relation. Its central gear bench, left drawing, foreground plate and log now use updated inspection coordinates.
+
+The v0.1.65 Reference Archive has a left doorway looking directly back toward the Clock Hall, foreground notebook, and a right-hand pendulum bench. Navigation and inspection regions are registered to these features; no topology changes.

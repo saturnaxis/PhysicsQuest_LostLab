@@ -1572,3 +1572,49 @@ body {
 
 /* Certification press interlock feedback stays beside the handle. */
 #pressCaption[data-state="blocked"]{color:#f3d39c}#pressCaption.press-blocked-attempt{border-left:3px solid #e5b46c;padding:.5rem;background:#69432138}#pressCaption[data-state="ready"],#pressCaption[data-state="certified"]{color:#c6dfa6}.press-lever-target:not(:disabled){cursor:grab}
+
+/* v0.1.64: real colored leather skins, not a tinted dialog or a second book. */
+.open-book[data-binding="red"]{--doc-book:url('assets/paper/open-book-red.webp');--binding:#78282d;--book-ribbon:#982d39;--book-edge:#9a3940;filter:drop-shadow(0 5px 6px #0008);}
+.open-book[data-binding="blue"]{--doc-book:url('assets/paper/open-book-blue.webp');--binding:#25446c;--book-ribbon:#294f88;--book-edge:#385b92;filter:drop-shadow(0 5px 6px #0008);}
+.open-book:is([data-binding="red"],[data-binding="blue"]){border:0;background:var(--doc-book) center/100% 100% no-repeat;}
+/* The ribbon occupies the blank upper margin, not the readable body text. */
+.open-book:is([data-binding="red"],[data-binding="blue"])::before{content:"";position:absolute;z-index:2;top:5.5%;right:20%;width:3.6%;height:7%;background:linear-gradient(90deg,#0003,transparent 25%,#fff2 52%,transparent 78%,#0003),var(--book-ribbon);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);filter:drop-shadow(1px 2px 1px #0008);pointer-events:none;}
+.open-book[data-binding="red"] h3{color:#742b2b;}.open-book[data-binding="blue"] h3{color:#29466a;}
+/* Align the state-driven room effect with the new physical gear. */
+[data-room="timing-workshop"] .repair-motion{top:37%;left:44.5%;width:12.5%;height:15%;transform:none;}
+
+/* v0.1.65: the loupe magnifies the live instrument, not a duplicate schematic. */
+.integrated-loupe{position:relative;isolation:isolate;overflow:hidden}
+.integrated-loupe.loupe-active{cursor:crosshair}
+.integrated-loupe .integrated-reveal{position:absolute;inset:0;z-index:5;pointer-events:none;background:transparent;clip-path:circle(clamp(38px,13vw,72px) at var(--loupe-x,50%) var(--loupe-y,50%))}
+.loupe-magnified{position:absolute;inset:0;transform:scale(1.85);pointer-events:none;background:#382a20}
+.integrated-loupe .integrated-ring{z-index:6;width:clamp(76px,26vw,144px);pointer-events:none;box-shadow:inset 0 0 0 1px #fff3c9,0 2px 7px #0008}
+.integrated-loupe .loupe-magnified svg{pointer-events:none!important;display:block;filter:none!important}
+.integrated-loupe:focus-visible{outline:2px solid #f5d18d;outline-offset:-3px}
+.integrated-loupe + .loupe-reading:not(:empty){padding:.4rem .65rem;background:#282d24;border-left:3px solid #b89b63;color:#f2e5c4;font-size:.9rem;line-height:1.4}
+/* A matching cleared clock face and extracted pendulum, never a second bob. */
+.room-clock-running{position:absolute;inset:0;display:none;pointer-events:none}
+.room-clock-running .clock-cleared-face{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.room-clock-running .clock-moving-pendulum{position:absolute;left:43.3014%;top:30.7018%;width:7.4163%;height:27.9107%;transform-origin:50% 1%;object-fit:fill}
+@media(prefers-reduced-motion:no-preference){
+ .clock-restored .room-clock-running{display:block}
+ .clock-restored .clock-moving-pendulum{animation:room-pendulum-swing 1.5s ease-in-out infinite alternate}
+ @keyframes room-pendulum-swing{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+}
+/* Restrict restoration lighting to actual physical machinery and carriage windows. */
+.house-scene .house-supply-glow,.house-scene .house-indicator,.house-scene .reference-clock,.house-scene .permit-jewel,.house-scene .tram-jewel{display:none!important}
+[data-room="timing-workshop"] .repair-motion{left:44.5%;top:37%;width:12.5%;height:15%;border:0;background:radial-gradient(ellipse,#ffe0a135,transparent 65%);transform:none}
+[data-room="generator-room"] .repair-motion{left:6%;top:25%;width:27%;height:36%;border:0;background:radial-gradient(ellipse,#ffc77930,transparent 70%);transform:none}
+[data-room="generator-room"] .repair-light{left:90%;top:18%;width:4%;height:7%;background:radial-gradient(ellipse,#d4f6b0cf,#78d16b65 35%,transparent 72%)}
+[data-room="tram-platform"] .repair-motion{left:25%;top:42%;width:51%;height:23%;clip-path:none;background:radial-gradient(ellipse at 22% 40%,#ffd68c60,transparent 30%),radial-gradient(ellipse at 65% 40%,#ffd68c60,transparent 33%)}
+[data-room="tram-platform"] .repair-light{left:25%;top:18%;width:6%;height:9%;transform:none;background:radial-gradient(ellipse,#c7f4a5cc,#8cde7650 45%,transparent 75%)}
+/* Accessible, compact interface polish. Status text is readable but does not overlay clues. */
+#houseRoomStatus:not(:empty){position:static;width:auto;height:auto;clip-path:none;overflow:visible;margin:.25rem 0;padding:.32rem .55rem;color:#e6d6b5;background:#202820;border-left:2px solid #a78a58;font:.85rem/1.35 Georgia,serif;max-width:100%;box-sizing:border-box}
+.title-screen{border:1px solid #927349;box-shadow:inset 0 0 36px #0d100eb0,0 5px 22px #0004;overflow:hidden}
+.title-home h2{background:transparent;border:0;padding:0;text-shadow:0 2px 5px #080c09,0 0 18px #000;letter-spacing:.015em}
+.title-home .title-choices{max-width:38rem}.title-home .title-tools button{min-height:44px}
+@media(prefers-reduced-motion:no-preference){.title-home{animation:title-intro .35s ease-out both}@keyframes title-intro{from{opacity:.75}to{opacity:1}}}
+@media(orientation:landscape) and (max-height:500px){#houseRoomStatus:not(:empty){font-size:.72rem;padding:.15rem .3rem;margin:0}.title-home h2{font-size:clamp(1.4rem,4.7vw,2.35rem)}}
+#houseRoomStatus:empty{display:none}
+@media(hover:hover) and (pointer:fine){#room:has(.house-scene){grid-template-rows:auto minmax(0,1fr) auto}}
+@media(any-pointer:coarse) and (orientation:landscape) and (max-height:540px){#room:has(.house-scene)>#houseRoomStatus:not(:empty){grid-area:2/2;align-self:start;overflow:auto;max-height:100%;overflow-wrap:anywhere}}

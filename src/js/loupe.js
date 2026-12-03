@@ -11,11 +11,8 @@ let loupeEnabled = false;
 let loupeCleanup;
 function loupeFrame(id) {
     const {x, y} = loupeMarks[id];
-    const drawing = {
-        survey:'<path d="M9 38H92M15 42V6M19 33L81 11M30 7V40M45 7V40M60 7V40M75 7V40"/><path d="m74 11 7 0-4 5"/>',
-        caliper:'<path d="M14 32V13h7v9h66v6H34v9h-6V22H21v10z"/><path d="M39 22v3m8-3v3m8-3v3m8-3v3m8-3v3m8-3v3"/>',
-        timer:'<g transform="translate(56 23) scale(1 .87)"><circle r="18"/><circle r="14"/><circle r="6"/><path d="M0 -14v8m14 0H6m-6 6v8m-14-8h8m-4-10 6 6m14 14-6-6m6-14-6 6m-14 14 6-6"/></g>'
-    }[id];
+    if(id !== 'survey') throw Error('Instrument loupe must use live artwork');
+    const drawing = '<path d="M9 38H92M15 42V6M19 33L81 11M30 7V40M45 7V40M60 7V40M75 7V40"/><path d="m74 11 7 0-4 5"/>';
     return `<div class="loupe-apparatus" data-loupe="${id}">
       <svg viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true">
         ${drawing}
@@ -31,12 +28,39 @@ function setLoupe(enabled) {
     const frame = document.querySelector('dialog:modal [data-loupe]:not([inert] *)');
     loupeCleanup?.();
     loupeCleanup = undefined;
-    if (enabled && frame) activateLoupe(frame);
+    if (enabled && frame && !frame.closest('[data-open="false"]')) activateLoupe(frame);
 }
 function activateLoupe(frame) {
     const mark = loupeMarks[frame.dataset.loupe];
     const dialog = frame.closest('dialog');
     const reading = frame.nextElementSibling;
+    const integrated = frame.classList.contains('integrated-loupe');
+    const source = integrated ? frame.querySelector(':scope > svg') : null;
+    let lens, surface, observer;
+    if (source) {
+        lens = document.createElement('div'); lens.className = 'loupe-reveal integrated-reveal'; lens.setAttribute('aria-hidden','true');
+        surface = document.createElement('div'); surface.className = 'loupe-magnified'; lens.append(surface);
+        const ring = document.createElement('i'); ring.className = 'loupe-ring integrated-ring'; ring.setAttribute('aria-hidden','true');
+        frame.append(lens,ring);
+        const sync = () => {
+            const copy = source.cloneNode(true);
+            // Clone only the current drawing, never duplicate interactive IDs or controls.
+            copy.removeAttribute('id'); copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+            copy.querySelectorAll('[tabindex]').forEach(n=>n.removeAttribute('tabindex'));
+            copy.setAttribute('aria-hidden','true');
+            // The tiny witness mark is a live vector over the actual instrument, visible only in the lens.
+            const witness = document.createElementNS('http://www.w3.org/2000/svg','path');
+            const box = source.viewBox.baseVal, px=box.x+box.width*mark.x/100, py=box.y+box.height*mark.y/100;
+            witness.setAttribute('d', frame.dataset.loupe==='caliper' ? `M${px-3} ${py-4}l7 5m-7 0 7 5` : `M${px-5} ${py+4}l10 -8`);
+            witness.setAttribute('stroke','#e9d4a3'); witness.setAttribute('stroke-width','1.3'); witness.setAttribute('fill','none');copy.append(witness);
+            surface.replaceChildren(copy);
+            const a=source.getBoundingClientRect(), b=frame.getBoundingClientRect();
+            Object.assign(copy.style,{position:'absolute',left:(a.left-b.left-frame.clientLeft)+'px',top:(a.top-b.top-frame.clientTop)+'px',width:a.width+'px',height:a.height+'px',maxWidth:'none',margin:'0',border:'0'});
+        };
+        sync(); observer = new MutationObserver(sync); observer.observe(source,{attributes:true,subtree:true,childList:true});
+        // Keep the lens registered when a responsive layout changes size.
+        surface._sync = sync;
+    }
     const events = new AbortController();
     const options = {signal:events.signal};
     let x = 50, y = 50, dwell, scanned = false, discovered = false;
@@ -45,8 +69,15 @@ function activateLoupe(frame) {
     function paint() {
         frame.style.setProperty('--loupe-x', x + '%');
         frame.style.setProperty('--loupe-y', y + '%');
-        const inside = () => scanned && available() &&
-            Math.hypot((x - mark.x) * frame.clientWidth / 100, (y - mark.y) * frame.clientHeight / 100) <= 72;
+        if (surface) {surface.style.transformOrigin=`${x}% ${y}%`;}
+        const inside = () => {
+            if (!scanned || !available()) return false;
+            const box=frame.getBoundingClientRect(), art=source?.getBoundingClientRect();
+            const mx=art ? art.left-box.left-frame.clientLeft+art.width*mark.x/100 : frame.clientWidth*mark.x/100;
+            const my=art ? art.top-box.top-frame.clientTop+art.height*mark.y/100 : frame.clientHeight*mark.y/100;
+            const radius=integrated ? frame.querySelector('.integrated-ring').offsetWidth/2 : 72;
+            return Math.hypot(x*frame.clientWidth/100-mx,y*frame.clientHeight/100-my)<=radius;
+        };
         if (!inside()) stopDwell();
         else if (!discovered && dwell === undefined) {
             dwell = setTimeout(() => {
@@ -55,8 +86,8 @@ function activateLoupe(frame) {
                 discovered = true;
                 reading.textContent = mark.text;
                 const id = 'loupe-' + frame.dataset.loupe;
-                if (!houseState) record(id, mark.title, mark.text);
-                else if (!houseState.clues[id]) {
+                if (frame.dataset.loupe === 'survey') record(id, mark.title, mark.text);
+                else if (houseState && !houseState.clues[id]) {
                     houseState.clues[id] = true;
                     houseLog('Observation', mark.title, mark.text);
                 }
@@ -71,11 +102,12 @@ function activateLoupe(frame) {
         paint();
     }
     frame.classList.add('loupe-active');
+    const oldTab=frame.getAttribute('tabindex'), oldLabel=frame.getAttribute('aria-label');
     frame.tabIndex = 0;
     frame.setAttribute('aria-label', 'Brass loupe. Use arrow keys to scan the faint marks.');
     frame.addEventListener('pointermove', move, options);
     frame.addEventListener('pointerdown', event => {
-        if (event.pointerType !== 'mouse') frame.setPointerCapture(event.pointerId);
+        if (!integrated && event.pointerType !== 'mouse') frame.setPointerCapture(event.pointerId);
         move(event);
     }, options);
     frame.addEventListener('pointerleave', stopDwell, options);
@@ -89,7 +121,7 @@ function activateLoupe(frame) {
         y = Math.max(0, Math.min(100, y + delta[1]));
         paint();
     }, options);
-    const resize = new ResizeObserver(paint);
+    const resize = new ResizeObserver(()=>{surface?._sync?.();paint();});
     resize.observe(frame);
     dialog.addEventListener('close', () => setLoupe(loupeEnabled), options);
     loupeCleanup = () => {
@@ -97,8 +129,9 @@ function activateLoupe(frame) {
         events.abort();
         resize.disconnect();
         frame.classList.remove('loupe-active');
-        frame.removeAttribute('tabindex');
-        frame.removeAttribute('aria-label');
+        observer?.disconnect(); lens?.remove(); frame.querySelector('.integrated-ring')?.remove();
+        if(oldTab===null) frame.removeAttribute('tabindex'); else frame.setAttribute('tabindex',oldTab);
+        if(oldLabel===null) frame.removeAttribute('aria-label'); else frame.setAttribute('aria-label',oldLabel);
     };
 }
 $('loupeButton').onclick = () => {

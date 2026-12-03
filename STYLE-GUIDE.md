@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.63
+Last reviewed release: v0.1.65
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -144,3 +144,9 @@ Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEV
 ### Interlock feedback
 - Do not silently disable the only physical action on a machine when a prerequisite is missing. A player may attempt the certification handle, but the mechanism must remain locked and explain exactly which prerequisite is missing in a local live status message. Update the message as each prerequisite is satisfied. A completed press remains stamped and cannot issue duplicate certificates.
 - Verify every environmental replacement against the fixed Instrument House floor plan, using genuine native detail and no baked-in UI or navigation arrows. Preserve the existing room art when generation fails to deliver a coherent replacement.
+
+### Colored narrative bindings
+The Red and Blue Books use separate textured leather skins derived from the same blank open-book master. Preserve paper contrast, live text, colored binding and ribbon across every spread and at mobile sizes. Never bake narrative text into an asset.
+
+### Live inspection and repair states
+- Magnify the same working apparatus via a noninteractive clipped lens. Keep keyboard and touch adjustment available, and never duplicate instrument controls or IDs. A lens must not alter the numerical model. For room repair animation, remove the original moving object from the stationary plate, then animate its aligned photographic layer; reduced motion retains the original still. Restrict lighting to actual equipment, and provide readable state feedback outside the artwork.

@@ -61,14 +61,14 @@ const houseMoveRegions = {
     'stair-to-fitting-workshop': {forward:[30,18,79,77]},
     'fitting-workshop': {left:[1,17,17,61],right:[85,15,100,62]},
     'stair-to-timing-workshop': {forward:[30,18,79,77]},
-    'timing-workshop': {left:[0,53,15,78],right:[81,30,100,74]},
+    'timing-workshop': {left:[0,23,14,78],right:[84,25,100,70]},
     'certification-office': {left:[0,20,16,61],forward:[79,18,100,73]},
     'generator-room': {forward:[59,8,82,51]},
     'stair-to-tram-platform': {forward:[34,15,65,76]},
     'tram-platform': {forward:[37,15,77,48]},
     'tram-ride': {forward:[20,17,83,77]},
     'tower-landing': {},
-    'reference-archive': {left:[0,20,16,55]},
+    'reference-archive': {left:[3,25,22,67]},
     'service-gallery': {left:[4,24,28,82],right:[74,25,100,84]},
     'archive-passage': {right:[77,25,96,82]},
     'stock-room': {right:[84,15,100,71]},
@@ -546,12 +546,11 @@ function houseTime() {
           <div class="timer-face"><div class="metal-tag divider-serial">IH-02 · Pulse divider</div><div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
           <p class="machine-legend">Reference input · Divider · Interval preset</p>
           <div id="timerAccess" class="access-housing timer-access" data-open="${coverOpen}">
-            <div id="houseGearTrain" class="house-gear-train" aria-hidden="true">${timerGearTrain()}</div><div class="pulse-register" id="pulseRegister"><span class="metal-tag">INPUT → DIVIDER → OUTPUT</span><div id="pulseStrip" class="pulse-strip" aria-hidden="true"></div><output id="pulseCountReadout" aria-live="polite"></output></div>
+            <div id="houseGearTrain" class="house-gear-train integrated-loupe" data-loupe="timer">${timerGearTrain()}</div><p class="loupe-reading" role="status"></p><div class="pulse-register" id="pulseRegister"><span class="metal-tag">INPUT → DIVIDER → OUTPUT</span><div id="pulseStrip" class="pulse-strip" aria-hidden="true"></div><output id="pulseCountReadout" aria-live="polite"></output></div>
             <div class="access-cover hinged-cover" aria-hidden="true"><span>Divider inspection</span></div>
           </div>
           <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
           <div class="divider-housing"><span class="metal-tag">Input pulses per output</span><output id="houseDivider" for="houseDividerKnob"></output>
-          ${loupeFrame('timer')}
           <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}>${knobArtwork()}</button>
           </div>
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
@@ -567,6 +566,7 @@ function houseTime() {
         $('timerAccess').dataset.open = 'true';
         $('timerBolt').setAttribute('aria-expanded', 'true');
         $('timerBolt').disabled = true;
+        setLoupe(loupeEnabled);
         (solved ? $('closeHouseDetail') : $('houseDividerKnob')).focus();
         stationAmbient.cue('latch');
     };
@@ -883,9 +883,9 @@ const houseScenes = {
             ['Open fitting bench', 'fit', 76, 51, 13, 10, 2], ['Turn right to the Timing staircase', 'stair-to-timing-workshop', 90, 44, 18, 22]]
     },
     'timing-workshop': {
-        art: 'assets/instrument-house/timing-workshop.webp', description: 'Brass clockwork pulse controller and interval wheel beside engineering drawings.',
-        targets: [['Read reference clock log', 'ih-clock', 68, 85, 34, 19, 3], ['Read divider manual', 'ih-timer-manual', 13, 31, 24, 42, 3], ['Read target interval plate', 'ih-target', 46, 76, 20, 13],
-            ['Open timing controller', 'time', 52, 42, 51, 49, 3], ['Proceed to Certification Office', 'certification-office', 89, 52, 18, 44]]
+        art: 'assets/instrument-house/timing-workshop.webp', description: 'A brass pulse controller on the central oak bench, a divider drawing on the left wall, and the clock log and interval plate on the foreground desk. The left doorway leads to the service wall; the right leads to certification.',
+        targets: [['Read reference clock log', 'ih-clock', 86, 91, 26, 14, 3], ['Read divider manual', 'ih-timer-manual', 27, 31, 15, 22, 3], ['Read target interval plate', 'ih-target', 68, 83, 13, 6],
+            ['Open timing controller', 'time', 58, 47, 33, 19, 3], ['Proceed to Certification Office', 'certification-office', 92, 48, 16, 45]]
     },
     'certification-office': {
         art: 'assets/instrument-house/certification-office.webp', description: 'A brass receipt press on an oak desk. A green departure door stands to the right.',
@@ -893,17 +893,17 @@ const houseScenes = {
             ['Open certification press', 'certify', 49, 46, 45, 45, 4], ['Climb toward the Generator Room', 'generator-room', 89, 45, 20, 57]]
     },
     'reference-archive': {
-        art: 'assets/instrument-house/reference-archive.webp', description: 'An archive table holds a book of instrument designs and a brass pendulum.',
-        targets: [['Read pendulum notebook', 'ih-archive', 23, 75, 38, 18, 5], ['Inspect pendulum length scale', 'ih-scale', 70, 16, 20, 13], ['Read period reference mark', 'ih-period-mark', 85, 76, 20, 13],
-            ['Investigate pendulum dimensions', 'archive', 68, 46, 36, 57, 5]]
+        art: 'assets/instrument-house/reference-archive.webp', description: 'An open notebook on the foreground desk, brass pendulum on the right bench and shelves of scientific records. The left doorway returns to the Clock Hall.',
+        targets: [['Read pendulum notebook', 'ih-archive', 17, 81, 34, 15, 5], ['Inspect pendulum length scale', 'ih-scale', 86, 39, 10, 9], ['Read period reference mark', 'ih-period-mark', 76, 49, 10, 14],
+            ['Investigate pendulum dimensions', 'archive', 86, 51, 11, 15, 5]]
     }
 };
 Object.assign(houseScenes, extensionScenes, discoveryScenes);
 const houseActions = {'clock-service':openReferenceClock, fit: houseFit, time: houseTime, certify: houseCertify, archive: houseArchive,
     generator: openGenerator, tram: openTram, towernote: showTowerArrival, ...discoveryActions};
 const houseRepairViews = {
-    'timing-workshop': ['timing', 'The escapement is idle.', 'The escapement is engaged and the timing wheel is lit.'],
-    'generator-room': ['generator', 'The generator flywheel is stopped.', 'The generator flywheel is engaged and the coil is live.'],
+    'timing-workshop': ['timing', 'The timing comparison has not been verified.', 'The timing comparison is verified; the reference register is ready.'],
+    'generator-room': ['generator', 'The generator flywheel is stopped.', 'The generator is running and the supply lamp is lit.'],
     'tram-platform': ['generator', 'The tram cabin is unpowered.', 'The tram cabin is lit and the wet rails reflect its light.']
 };
 function houseRepairOverlay(room) {
@@ -924,6 +924,7 @@ function updateHouseRoom() {
     scene.classList.toggle('restored', Boolean(done));
     scene.classList.toggle('clock-restored', Boolean(houseState.fit && houseState.clockCollarInstalled !== false));
     scene.classList.toggle('tram-powered', Boolean(houseState.generator));
+    scene.dataset.certified=String(Boolean(houseState.certified));
     $('houseRoomStatus').textContent = room === 'clock-hall'
         ? installed ? 'The reference clock beats steadily.' : 'The reference clock skips beats. Inspect the lower service hatch.'
         : room === 'timing-workshop' && !installed ? 'No input pulses reach the timing wheel.' : done ? status : '';
@@ -938,6 +939,7 @@ function updateHouseRoom() {
             scene.classList.add('repair-start');
         scene.dataset.repairPowered = String(powered);
         $('houseRepairStatus').textContent = powered ? repaired : idle;
+        if (room !== 'timing-workshop' || installed) $('houseRoomStatus').textContent = powered ? repaired : idle;
     }
     for (const button of $('room').querySelectorAll('[data-house-exit]')) {
         const destination=houseExits(room,houseState,arrivalHouseActive)[button.dataset.direction];
@@ -982,7 +984,7 @@ function renderHouse() {
           ${flight ? `<span class="landing-plaque" aria-hidden="true">${house.rooms.find(entry=>entry.id===flight.to).title}</span>` : ""}
           ${["clock-hall","fitting-workshop","timing-workshop","certification-office","generator-room","tram-platform"].includes(room) ? '<span class="house-supply-glow" aria-hidden="true"></span>' : ""}
           ${room === 'tram-ride' ? '<img class="tram-boarding-art" src="assets/polish/tram-boarding.webp" alt="Inside the boarding carriage" aria-hidden="true"><span class="tram-crossing-vignette" aria-hidden="true"></span><span class="tram-arrival-sign">Southbound · Cartography Tower</span>' : ''}
-          ${room === 'clock-hall' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
+          ${room === 'clock-hall' ? '<div class="room-clock-running" aria-hidden="true"><img class="clock-cleared-face" src="assets/instrument-house/clock-hall-running.webp" alt=""><img class="clock-moving-pendulum" src="assets/instrument-house/clock-pendulum-moving.webp" alt=""></div><span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
           ${Object.entries(exits).map(movement).join('')}
           ${available.map(button).join('')}
           <span class="house-indicator" aria-hidden="true"></span>
@@ -1057,17 +1059,17 @@ function openWorkingCaliper() {
     const spec = HousePhysics.scenario(houseState.seed), measured = Boolean(houseState.clues['ih-caliper']);
     let zeroed = measured, contact = measured, shaftPlaced = measured;
     openHouseDetail('Caliper reading', `<div class="caliper-workstation"><p class="machine-legend">CALIPER · 0.01 mm readout · Reference shaft</p>
-      <div class="working-caliper" id="workingCaliper"><svg viewBox="0 0 360 174" aria-hidden="true">
+      <div class="working-caliper integrated-loupe" id="workingCaliper" data-loupe="caliper"><svg viewBox="0 0 360 174" aria-hidden="true">
       <image href="assets/apparatus/workbench-wood.webp" width="360" height="174" preserveAspectRatio="none"/>
       <image href="assets/apparatus/caliper-fixed.webp" x="15" y="4" width="330" height="152.7" preserveAspectRatio="none"/>
       ${Array.from({length:56},(_,i)=>`<path d="M${32.5+i*5} 76v${i%5===0?12:6}" stroke="#292f2b" stroke-width=".75"/>${i%10===0?`<text x="${32.5+i*5}" y="99" font-size="8" text-anchor="middle" fill="#232923">${i}</text>`:""}`).join('')}
       <text x="326" y="100" font-size="8" fill="#232923">mm</text>
       <image id="caliperShaft" href="assets/apparatus/caliper-specimen.webp" x="32.5" y="119" width="${spec.shaft/100*5}" height="38" preserveAspectRatio="none"/>
       <g id="caliperJaw"><image href="assets/apparatus/caliper-moving.webp" x="18" y="4" width="121.8" height="152.1" preserveAspectRatio="none"/><path d="M32.5 111v8" stroke="#f8e4a5" stroke-width="1.5"/></g>
-      </svg></div>
+      </svg></div><p class="loupe-reading" role="status"></p>
       <div class="caliper-actions"><button type="button" id="caliperZero" class="mechanical-handle">Close empty jaws · zero check</button><button type="button" id="caliperPlace" class="mechanical-handle">Place shaft between jaws</button><button type="button" id="caliperMeasure" class="mechanical-handle">Seat jaws on shaft</button></div>
       <label for="caliperSlide">Slide moving jaw (mm)</label><input id="caliperSlide" type="range" min="0" max="25" step="0.01" value="${measured?spec.shaft/100:25}" aria-label="Moving caliper jaw, millimetres">
-      <output id="caliperReadout" class="caliper-readout" aria-live="polite"></output><p id="caliperInstruction" role="status"></p>${loupeFrame('caliper')}</div>`, false);
+      <output id="caliperReadout" class="caliper-readout" aria-live="polite"></output><p id="caliperInstruction" role="status"></p></div>`, false);
     const slider = $('caliperSlide');
     function paint() {
         const gap = Number(slider.value);

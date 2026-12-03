@@ -89,6 +89,10 @@
     "assets/apparatus/gallery-keeper-face.webp": "image/webp",
     "assets/apparatus/grille-catch-1.webp": "image/webp",
     "assets/apparatus/grille-catch-2.webp": "image/webp",
-    "assets/apparatus/grille-catch-face.webp": "image/webp"
+    "assets/apparatus/grille-catch-face.webp": "image/webp",
+    "assets/paper/open-book-red.webp": "image/webp",
+    "assets/paper/open-book-blue.webp": "image/webp",
+    "assets/instrument-house/clock-pendulum-moving.webp": "image/webp",
+    "assets/instrument-house/clock-hall-running.webp": "image/webp"
   }
 }
