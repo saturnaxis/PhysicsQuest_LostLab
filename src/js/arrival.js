@@ -294,20 +294,20 @@ function startArrival() {
     arrival = {room:'hall', view:'desk', reserveCoverOpen:false, unlocked:false, circuit:'lamps', shortCleared:false, portalCores:[], discoveries:{}};
     saveArrival();
     renderArrival();
-    showArrivalNote('Awakening', "You awaken on a cold stone floor. A towering bronze ring stands before you, its surface dark and silent. Papers lie scattered across a nearby desk, but there is no sign of their owner. You cannot remember passing through a doorway. Perhaps the ring is how you arrived.", 'paper');
+    showArrivalNote('Awakening', "You awaken on a cold stone floor. A towering bronze ring stands before you, its surface dark and silent. Papers lie scattered across a nearby desk, but there is no sign of their owner. You cannot remember passing through a doorway. Perhaps the ring is how you arrived.", 'awakening');
 }
 function openArrivalDocument(key) {
     if (key === "ring") { openPortalAssembly(); return; }
     const {title, text, style} = arrivalDocuments[key];
     saveHallEvidence(key, title, text);
     stationAmbient.cue(style === 'stone' ? 'stone' : 'paper');
-    showArrivalNote(title, text, style);
+    showArrivalNote(title, text, key === 'switchlog' ? 'field-record' : key === 'scroll' ? 'official-record' : style);
 }
 function showArrivalNote(title, text, style = 'paper') {
     $('arrivalNoteTitle').textContent = title;
     if (style === 'book') { $('arrivalNoteBody').innerHTML = documentBook(title,text); $('arrivalNote').showModal(); return; }
     const paragraph = document.createElement('p');
-    paragraph.className = 'arrival-' + style + (style === 'paper' ? ' left-note' : '');
+    paragraph.className = 'arrival-' + (style || 'paper') + (style === 'paper' || !style ? ' left-note' : '');
     paragraph.textContent = text;
     $('arrivalNoteBody').replaceChildren(paragraph);
     $('arrivalNote').showModal();
@@ -482,7 +482,7 @@ function openPortalAssembly(){
         'A rectangular recess interrupts the bronze rim. Its mounting contacts are intact, but the insert is absent.',
         'A triangular recess is missing its matching insert. The ring must remain dormant until all three are recovered.'
     ];
-    $('arrivalNoteBody').innerHTML=`<div class="portal-inspection"><div class="portal-photo portal-relic-face" aria-label="Dormant bronze ring with three empty sockets">${portalSockets.map((part,i)=>`<button type="button" class="portal-mount relic-socket" data-portal-part="${i}" data-core="${part.id}" data-shape="${part.shape}" aria-label="Inspect ${part.name}, empty" aria-expanded="false"><i aria-hidden="true"></i><span>${part.name.split(' · ')[0]}</span></button>`).join('')}</div><p class="portal-core-count" role="status">Portal cores recovered: ${count} of 3. The ring is dormant.</p><div class="portal-assemblies">${portalSockets.map((part,i)=>`<p class="portal-part-note" id="portalPart${i}" hidden><strong>${part.name}</strong> · ${notes[i]}</p>`).join('')}</div><p class="portal-diagnostic">The Instrument House supplies local infrastructure. Electricity, alignment and timing are separate from the missing cores.</p></div>`;
+    $('arrivalNoteBody').innerHTML=`<div class="portal-inspection"><div class="portal-photo portal-relic-face" aria-label="Dormant bronze ring with three empty sockets">${portalSockets.map((part,i)=>`<button type="button" class="portal-mount relic-socket" data-portal-part="${i}" data-core="${part.id}" data-shape="${part.shape}" aria-label="Inspect ${part.name}, empty" aria-expanded="false"><span class="sr">${part.name}</span></button>`).join('')}</div><p class="portal-core-count" role="status">Portal cores recovered: ${count} of 3. The ring is dormant.</p><div class="portal-assemblies">${portalSockets.map((part,i)=>`<p class="portal-part-note" id="portalPart${i}" hidden><strong>${part.name}</strong> · ${notes[i]}</p>`).join('')}</div><p class="portal-diagnostic">The Instrument House supplies local infrastructure. Electricity, alignment and timing are separate from the missing cores.</p></div>`;
     $('arrivalNote').showModal();
     for(const b of $('arrivalNoteBody').querySelectorAll('[data-portal-part]')) b.onclick=()=>{const p=$('portalPart'+b.dataset.portalPart);p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));stationAmbient.cue('detent');};
 }

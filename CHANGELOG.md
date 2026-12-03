@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.69
+
+- Integrate three shaped empty socket recesses into the existing portal photograph, using accessible transparent inspection targets. The ring remains dormant. Give the research journal and chapter finale a flexible field-book texture; style official orders, field records, dispatch slips, inlet records and statue inscriptions with distinct material treatments. Present the awakening against the hall instead of on a paper scrap. Preserve all lore, evidence gates, text and exports. No promotional graphics included.
+
+## 0.1.68
+
+- Add a dedicated 1254 × 1254 Certification Office background and align its inspection and movement hotspots with the press, desk and two doors. Close misleading unused left-hand passages in Archive Passage, Stock Room and Timing Service Wall using perspective-matched door artwork. Preserve every room connection and discovery prerequisite. Other low-resolution environments remain pending.
+
 ## 0.1.67
 
 - Replace the service key with a transparent photographic-style brass key, reused in the drawer, satchel and reserve keyway. Rebuild the service cabinet as a fixed-volume recess with an oak hinged door and movable brass keepers; the dispatch tag hangs inside, and blocked/open/empty states give accurate feedback. Restore a larger native middle-stair image and align the climbing cursor. Other priority environments remain pending; unsuitable infographic outputs were rejected. No changes to scientific requirements or routes.

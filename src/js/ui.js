@@ -335,7 +335,7 @@ function renderJournal(book, initial = 'evidence') {
             : journalData(entry.data);
         const result = typeof entry.data?.accepted === 'boolean' && isHouse
             ? entry.data.accepted ? ' · Accepted' : ' · Retry needed' : '';
-        sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
+        sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}" data-record-kind="${esc(entry.kind)}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
     });
     sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(progress.notes || 'No notes entered.')}</p></article>`);
     $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;

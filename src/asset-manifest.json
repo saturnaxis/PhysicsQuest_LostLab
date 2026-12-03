@@ -95,6 +95,8 @@
     "assets/apparatus/generator-bearing.webp": "image/webp",
     "assets/apparatus/generator-brass-texture.webp": "image/webp",
     "assets/apparatus/service-key.webp": "image/webp",
-    "assets/apparatus/cabinet-oak.webp": "image/webp"
+    "assets/apparatus/cabinet-oak.webp": "image/webp",
+    "assets/paper/field-paper.webp": "image/webp",
+    "assets/paper/stone-grain.webp": "image/webp"
   }
 }

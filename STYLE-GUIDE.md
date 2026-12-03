@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.67
+Last reviewed release: v0.1.69
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -155,3 +155,6 @@ The Red and Blue Books use separate textured leather skins derived from the same
 Show a visible power path from the input shaft to the output shaft. A wrench operates a real captive fastener, never the coupling body itself. Keep both shafts stationary during service, rotate the matching wrench around the screw head, remove the tool before starting, and show the guarded assembly rotating about its common shaft axis. The service action is an illustrative fastening operation, not a torque-calculation exercise. Preserve direct feedback for wrong tool sizes.
 
 - Hinged cabinets retain fixed dimensions during opening. Move the door about its physical hinge, leave the recess fixed, and place the collectible on an interior hook or shelf; do not shrink or rotate the whole cabinet photograph. Use the same realistic carried key in all views.
+
+### Narrative surfaces
+Use physically integrated recesses and invisible labeled targets, and do not show a portal activation before the campaign earns all three cores. Reuse page/material textures without stretching artwork behind long entries. Keep live selectable text, readable numerical values, and document-family distinctions. Awakening is a recollection, not a found document. Reject promotional layouts as source assets.

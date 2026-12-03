@@ -1661,3 +1661,35 @@ body {
 .gallery-cabinet-v67 #galleryInterior p{font-size:clamp(.74rem,2vw,.94rem);margin:.3rem 0;color:#e8d3aa;text-shadow:0 1px 3px #000}
 .gallery-cabinet-v67 #galleryEmpty{margin-top:.8rem;color:#e0cb9f;font-style:italic}
 @media(prefers-reduced-motion:reduce){.gallery-cabinet-v67 .discovery-cabinet-face{transition:none!important}}
+
+/* v0.1.69: physical narrative surfaces. The portal recesses are part of the photograph. */
+.portal-relic-face .relic-socket{width:12%;height:10%;min-width:44px;min-height:44px;cursor:help;overflow:hidden;}
+.portal-relic-face .relic-socket[data-portal-part="0"]{left:53.88%;top:22.98%}
+.portal-relic-face .relic-socket[data-portal-part="1"]{left:19.03%;top:55.78%}
+.portal-relic-face .relic-socket[data-portal-part="2"]{left:84.47%;top:57.95%}
+.portal-relic-face .relic-socket span.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;padding:0;top:0;left:0;transform:none;background:none}
+.portal-relic-face .relic-socket:hover{box-shadow:inset 0 0 0 1px #d7bc8350}.portal-relic-face .relic-socket[aria-expanded=true]{outline:1px solid #d5b279;outline-offset:2px}
+/* An internal recollection is not a discovered letter. */
+.arrival-awakening{position:relative;margin:0;padding:clamp(2rem,8vw,5rem) clamp(1rem,5vw,3rem);min-height:240px;display:grid;align-content:center;color:#fff0d1;font:italic clamp(1rem,2.5vw,1.23rem)/1.75 Georgia,serif;text-shadow:0 2px 4px #000;background:radial-gradient(ellipse at center,#121716b8,#100e0cea),url(assets/arrival-hall.webp) center/cover;border:0;box-shadow:inset 0 0 40px #0009;}
+@media(prefers-reduced-motion:no-preference){.arrival-awakening{animation:awakening-reveal .7s ease-out both}@keyframes awakening-reveal{from{opacity:.35}to{opacity:1}}}
+/* Flexible paper texture: the actual text stays in HTML; no tall stretched book images. */
+#journalDialog{background:linear-gradient(130deg,#4c382a,#281d16);border:3px double #ac8a53;border-radius:8px;}
+#journalBody,.open-book[data-binding=field]{background:linear-gradient(90deg,#a48b624d 0,transparent 4%,transparent 47%,#68543755 49.5%,#80613e66 50%,#fff1ca48 51.2%,transparent 54%,transparent 96%,#967b4d36 100%),url(assets/paper/field-paper.webp) center/704px 1240px repeat;color:#2b3b47;border:7px solid #5e402a;border-radius:5px 10px 10px 5px;box-shadow:inset 0 0 0 1px #c4a776,0 3px 0 #a48a59,0 5px 0 #6d5234,0 9px 12px #0006;padding:clamp(.8rem,3vw,1.65rem)}
+#journalBody .notebook-title{border-bottom:1px solid #857354;letter-spacing:.015em;text-align:left;padding-left:.3rem}#journalBody .notebook-title h3{font:italic 1.55rem/1.25 Georgia,serif}
+#journalBody .journal-entry{border:0;border-bottom:1px solid #907b5750;border-radius:0;box-shadow:none;background:repeating-linear-gradient(transparent 0 25px,#8fa4ab25 25px 26px);padding:.6rem .6rem .9rem .85rem;border-left:1px solid #a4615a60;line-height:1.625}
+#journalBody .journal-entry::before{display:none}#journalBody .journal-entry[data-record-kind="Historical record"]{background:linear-gradient(#ffefd65c,#ffefd65c),url(assets/paper/field-paper.webp) center/cover;border:1px solid #ab916c;box-shadow:2px 3px 4px #6b56352b;}
+#journalBody .journal-entry[data-record-kind="Witness claim"] small{color:#773d34}#journalBody .journal-entry[data-record-kind="Historical record"] small{color:#684d28}
+.open-book[data-binding=field]{gap:clamp(1.1rem,4vw,2.3rem);min-height:0;margin-bottom:1rem;filter:none;}
+.open-book[data-binding=field] section{font-family:'Segoe Print','Bradley Hand',Georgia,serif;line-height:1.6;color:#283b49;padding:.4rem .3rem .9rem;}
+.open-book[data-binding=field] h3{color:#2e4b5a;border-bottom:1px solid #967a4a;padding-bottom:.35rem;font-style:italic;}
+.chapter-finale-actions button{border:2px ridge #a68b56;background:linear-gradient(#614b2e,#392c1d);color:#f8e7be;font-family:Georgia,serif;border-radius:3px;}
+.chapter-finale-actions button:hover,.chapter-finale-actions button:focus-visible{background:#735638}
+/* Distinct archival material families, with live readable prose. */
+.arrival-official-record,.arrival-field-record{margin:.65rem 0;color:#332b20;background:linear-gradient(#fff0cd36,#e7d3a13b),url(assets/paper/field-paper.webp) center/cover;padding:clamp(1.25rem,4vw,2.2rem);box-shadow:2px 4px 8px #0006;font:1rem/1.65 Georgia,serif;overflow-wrap:anywhere;}
+.arrival-official-record{border:1px solid #927a49;outline:1px solid #987c4b80;outline-offset:-9px;padding-top:1.8rem;}
+.arrival-field-record{font-family:'Segoe Print','Bradley Hand',Georgia,serif;background:repeating-linear-gradient(transparent 0 26px,#8399a32b 26px 27px),url(assets/paper/field-paper.webp) center/cover;border-left:3px solid #9b625b70;color:#344957;}
+.arrival-field-record p,.arrival-official-record p{margin:0;}
+#dispatchText{background:linear-gradient(#f4e6c64d,#f0d9ad38),url(assets/paper/field-paper.webp) center/cover;border:1px solid #91764b;box-shadow:2px 3px 5px #0006;padding:1.3rem;}
+#rearRecordText{background:repeating-linear-gradient(transparent 0 22px,#8799a62c 22px 23px),url(assets/paper/field-paper.webp) center/cover;border:1px solid #9f8c69;color:#3b4346;font: .96rem/1.55 Georgia,serif;padding:1.15rem;}
+.arrival-stone{background:linear-gradient(145deg,#d5d2bfbe,#a8a18ca8),url(assets/paper/stone-grain.webp) 0 0/182px 112px repeat;color:#282a24;border:5px ridge #9b927a;box-shadow:inset 0 0 12px #544b3c70,0 4px 8px #0007;text-shadow:0 1px #f9f2d688;font-family:Georgia,serif;padding:clamp(1.15rem,4vw,2rem);}
+@media(max-width:650px){#journalBody,.open-book[data-binding=field]{background:linear-gradient(90deg,#a48b6233,transparent 7%,transparent 94%,#a48b6233),url(assets/paper/field-paper.webp) center/704px 1240px repeat;padding:.8rem;border-width:5px}.open-book[data-binding=field]{grid-template-columns:1fr;gap:.5rem}.open-book[data-binding=field] section{padding:.25rem .2rem}.arrival-awakening{min-height:0;padding:1.4rem 1rem}}

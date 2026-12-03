@@ -62,7 +62,7 @@ const houseMoveRegions = {
     'fitting-workshop': {left:[1,17,17,61],right:[85,15,100,62]},
     'stair-to-timing-workshop': {forward:[16,27,57,84]},
     'timing-workshop': {left:[0,23,14,78],right:[84,25,100,70]},
-    'certification-office': {left:[0,20,16,61],forward:[79,18,100,73]},
+    'certification-office': {left:[5,24,23,62],forward:[70,19,84,62]},
     'generator-room': {forward:[77,19,98,63],back:[68,86,97,100]},
     'stair-to-tram-platform': {forward:[34,15,65,76]},
     'tram-platform': {forward:[37,15,77,48]},
@@ -335,7 +335,8 @@ function houseEvidence(id) {
     ]) : '';
     if (surface === 'book') { openHouseDetail(title, manual || documentBook(title,data), false); return; }
     if (surface === 'postit') { openHouseDetail(title,clueDocument('postit',title,data),false); return; }
-    openHouseDetail(title, `<div class="arrival-${surface}${surface === 'brass' ? ' evidence-plate' : ''}"><p class="${surface === 'paper' ? 'left-note' : ''}">${esc(data)}</p>${manual}</div>`, false);
+    const recordStyle = surface === 'paper' ? (['ih-certification','ih-inspector','ih-work-order'].includes(id) ? 'official-record' : 'field-record') : surface;
+    openHouseDetail(title, `<div class="arrival-${recordStyle}${surface === 'brass' ? ' evidence-plate' : ''}"><p>${esc(data)}</p>${manual}</div>`, false);
     setLoupe(loupeEnabled);
 }
 function houseFeedback(id, result) {
@@ -888,9 +889,9 @@ const houseScenes = {
             ['Open timing controller', 'time', 58, 47, 33, 19, 3], ['Proceed to Certification Office', 'certification-office', 92, 48, 16, 45]]
     },
     'certification-office': {
-        art: 'assets/instrument-house/certification-office.webp', description: 'A brass receipt press on an oak desk. A green departure door stands to the right.',
-        targets: [['Read certification docket', 'ih-certification', 17, 74, 30, 16, 4], ['Read seal press nameplate', 'ih-slot', 45, 72, 24, 13], ['Read inspector’s log', 'ih-inspector', 30, 86, 24, 13],
-            ['Open certification press', 'certify', 49, 46, 45, 45, 4], ['Climb toward the Generator Room', 'generator-room', 89, 45, 20, 57]]
+        art: 'assets/instrument-house/certification-office.webp', description: 'An iron seal press and open reference-instrument case on the oak desk. The left arch returns to Timing; the green door ahead leads to Generator.',
+        targets: [['Read certification docket', 'ih-certification', 59, 60, 10, 5, 4], ['Read seal press nameplate', 'ih-slot', 50, 56.3, 12, 3, 4], ['Read inspector’s log', 'ih-inspector', 32, 59.4, 12, 6],
+            ['Open certification press', 'certify', 50.5, 49.7, 15, 10.5, 4], ['Enter the Generator Room', 'generator-room', 77, 40, 15, 42]]
     },
     'reference-archive': {
         art: 'assets/instrument-house/reference-archive.webp', description: 'An open notebook on the foreground desk, brass pendulum on the right bench and shelves of scientific records. The left doorway returns to the Clock Hall.',

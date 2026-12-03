@@ -169,3 +169,9 @@ The generator uses a side elevation of two coaxial shafts connected by a split c
 ## v0.1.67 service hardware and middle staircase
 
 The new generated transparent service key is shared by drawer, inventory and reserve keyway. The optional cabinet uses the existing photographic clock-door asset and a matching oak texture crop, with separate brass keepers and a fixed recess. This is a composite, not a new matched cabinet render. The middle staircase uses the original 542 × 542 view recovered from the earlier source archive, replacing 370 × 281; forward movement is aligned to the visible stair. Certification Office, rooftop tram platform, boarding interior and tower landing remain at their earlier resolutions; generated infographics were rejected. No map or puzzle-state changes; no file removals in this release.
+
+## v0.1.68 environment continuity
+Certification Office is a dedicated native 1254-square render. Three unused discovery-room openings have been closed using perspective-warped matching door art, at their original 623-square resolution. Existing exits, clues, physics and saves are unchanged. Remaining tram platform, boarding, landing, discovery rooms and stairs still need dedicated high-resolution art. No promotional images or upsampled collage crops included. No file removals.
+
+## v0.1.69 narrative surfaces
+Portal recesses are composited into the original 657 × 692 ring photograph at its existing mounts; no new core, location, glow, or activation. Existing blank book and masonry textures provide flexible field-book sheets and carved-inscription presentation; these are texture composites, not new high-resolution generated backgrounds. The awakening uses the existing darkened Arrival Hall with reduced-motion support. All content stays live and exportable. Outstanding native high-resolution environments from v0.1.68 remain outstanding. No new promotional artwork, file retirements, or physics changes.
