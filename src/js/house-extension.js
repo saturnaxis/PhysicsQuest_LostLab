@@ -161,10 +161,29 @@ function openTram() {
     };
 }
 function showTowerArrival() {
-    const text = 'South platform. The alignment instruments are inside the tower.';
+    if (houseState.location.room !== 'tower-landing' || !houseDone(houseState).every(Boolean)) return;
+    const text='Reference clock repaired, timing verified, instruments certified, generator restored and southbound tram dispatched. The tower may preserve the alignment records.';
     if (!houseState.clues['ih-tower-notice']) {
-        houseState.clues['ih-tower-notice'] = true;
-        houseLog('Observation', 'Landing notice', text);
+        houseState.clues['ih-tower-notice']=true;
+        houseLog('Observation','Landing notice',text);
     }
-    showArrivalNote('Cartography Tower', text);
+    // Only records actually read appear here. A cabinet being opened is not proof that its record was read.
+    const evidence=houseState.entries.filter(e=>!e.title.startsWith('Archived · ') && typeof e.data==='string' && /Dispatch S-02|Timing inlet strip|Service cabinet ledger|Signal trace ·|Concealed clock service record/i.test(e.title+' '+e.data));
+    const details=[];
+    if(evidence.some(e=>/Dispatch S-02/.test(e.data))) details.push('The dispatch slip records a countermanded collar order and a separate shipment.');
+    if(evidence.some(e=>/Timing inlet strip/.test(e.data))) details.push('The inlet strip records missed pulses before the flash and conflicting authorizations.');
+    if(evidence.some(e=>/Service cabinet ledger/.test(e.data))) details.push('A maintenance warning predates the demonstration.');
+    if(evidence.some(e=>/Signal trace ·/.test(e.data))) details.push('The tracing board preserves an unsigned isolation order.');
+    if(evidence.some(e=>/Concealed clock service record/.test(e.title))) details.push('The concealed clock record documents missed pulses.');
+    const observed=(details.length?details.join(' ')+' ':'')+'The restoration demonstrates a working reference system now. It does not establish who caused the earlier failure.';
+    const campaign=arrivalHouseActive;
+    const oldRecords=houseState.entries.some(e=>e.title.startsWith('Archived · '));
+    const archiveNote=oldRecords?' Older records remain in the journal; revisit their sources for the current transcription.':'';
+    const coreNote=campaign?'Portal cores recovered: '+portalCoreCount()+' of 3.':expeditionMode==='assignment'?'Independent Chapter 1 assignment complete.':'Chapter 1 campaign complete.';
+    $('arrivalNoteTitle').textContent='Chapter 1 complete · Field log';
+    $('arrivalNoteBody').innerHTML=bookSpread([['Restoration verified',text],['What remains uncertain',observed+archiveNote]])+`<p class="chapter-finale-core">${esc(coreNote)}</p><p class="chapter-finale-next">Cartography Tower lies ahead. Its rooms are not yet open.</p><div class="chapter-finale-actions"><button type="button" id="finaleExport">Export Journal</button><button type="button" id="finaleContinue">Continue exploring</button><button type="button" id="finaleTitle">Chapter Select</button></div>`;
+    $('finaleExport').onclick=()=>exportJournalMarkdown({area:house,progress:houseState});
+    $('finaleContinue').onclick=()=>$('arrivalNote').close();
+    $('finaleTitle').onclick=()=>{$('arrivalNote').close();saveHouse();showTitle(true);};
+    $('arrivalNote').showModal();
 }

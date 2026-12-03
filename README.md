@@ -1,10 +1,10 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.54**. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
+Current version: **0.1.57**. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
 
 **A scientific mystery for University Physics I**
 
-A storm has cut off a coastal research station. The equipment is still there, but its systems are offline and the researchers have left behind only their notebooks, survey charts and scattered instructions. Can you restore the station using physics?
+You awaken in an unfamiliar hall before a silent bronze ring. Its three missing pieces are the key to reopening it. Explore abandoned laboratories, restore their scientific instruments, and investigate the conflicting accounts left behind.
 
 *The Lost Laboratory* is a first-person, point-and-click adventure for students learning classical mechanics. Explore the station, inspect clues, make predictions, operate scientific equipment and observe the results. You do not need quick reflexes, and unsuccessful experiments carry no penalty.
 

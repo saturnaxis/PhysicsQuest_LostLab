@@ -14,7 +14,7 @@ with sync_playwright() as p:
         page.set_default_timeout(5000)
         page.set_content(html,timeout=20000)
         def click(selector): page.locator(selector).click()
-        click('#newCampaign'); click('#wardenDrawer'); click('#drawerHandle')
+        click('#newCampaign'); click('#closeArrivalNote'); click('#wardenDrawer'); click('#drawerHandle')
         expect(page.locator('#drawerContents')).to_be_visible()
         click('#drawerSlip'); click('#takeServiceTool'); expect(page.locator('#takeServiceTool')).to_be_hidden()
         click('#closeArrivalNote'); click('#wardenDrawer')

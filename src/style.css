@@ -1525,3 +1525,30 @@ body {
 .generator-drive .industrial-tool{pointer-events:none}
 @media(max-width:520px){.photo-tram-console .photo-tram-arm,.photo-tram-console .photo-traction .photo-tram-arm{transform:rotate(-15deg);height:70px}.photo-tram-console [aria-pressed=true] .photo-tram-arm,.photo-tram-console .photo-traction:active .photo-tram-arm{transform:rotate(15deg)}}
 .dynamo-face [data-tool="10"] .spanner-profile{max-width:88px}.dynamo-face [data-tool="12"] .spanner-profile{max-width:105px}.dynamo-face [data-tool="14"] .spanner-profile{max-width:122px}
+
+/* 0.1.55 — physical sockets mounted on the existing photographed ring. */
+.portal-relic-face{aspect-ratio:657/692;background-size:100% 100%;position:relative}
+.portal-relic-face .relic-socket{width:15%;height:14%;min-width:44px;min-height:44px;transform:translate(-50%,-50%);padding:0;display:grid;place-items:center;background:transparent;border:0;box-shadow:none;overflow:visible;isolation:isolate}
+.portal-relic-face .relic-socket[data-portal-part="0"]{left:53%;top:23%;right:auto}
+.portal-relic-face .relic-socket[data-portal-part="1"]{left:20%;top:56%;right:auto}
+.portal-relic-face .relic-socket[data-portal-part="2"]{left:84%;top:58%;right:auto}
+.portal-relic-face .relic-socket i{position:relative;width:65%;height:61%;border:0;border-radius:0;display:block;background:linear-gradient(135deg,#d0aa6b,#594229 48%,#bb985e);box-shadow:1px 2px 5px #0009}
+.portal-relic-face .relic-socket i::after{content:'';position:absolute;inset:16%;background:linear-gradient(145deg,#100e0a,#30271b 65%,#1a1812);clip-path:inherit;box-shadow:inset 2px 3px 5px #000}
+.portal-relic-face .relic-socket[data-shape=hexagon] i{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.portal-relic-face .relic-socket[data-shape=triangle] i{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.portal-relic-face .relic-socket[data-shape=rectangle] i{border-radius:2px}
+.portal-relic-face .relic-socket span{font-size:clamp(.55rem,1.5vw,.78rem);white-space:nowrap;color:#f3e0b8;text-shadow:0 1px 3px #000,0 1px 3px #000;background:#312419b0;padding:.12em .28em;border-radius:2px}
+.portal-relic-face .relic-socket:focus-visible,.portal-relic-face .relic-socket[aria-expanded=true]{outline:2px solid #f2cf85;outline-offset:2px}
+.portal-core-count{text-align:center;font-weight:bold;color:#e2c994;margin:.6rem 0}.portal-diagnostic{font-size:.9rem;line-height:1.45}
+
+/* 0.1.57 — actual frequency is numerical; keep the visual lamp steady. */
+.inlet-lamp{animation:none!important;transition:none!important}.inlet-frequency{font-size:.85rem;line-height:1.4;margin:.3rem 0}.chapter-finale-core,.chapter-finale-next{line-height:1.45}.chapter-finale-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}.chapter-finale-actions button{min-height:44px}
+
+/* Seat the empty sockets on the photographed mounting plates. The hit region is larger than the recess. */
+.portal-relic-face .relic-socket[data-portal-part="0"]{left:54%;top:23%}
+.portal-relic-face .relic-socket[data-portal-part="1"]{left:19%;top:56%}
+.portal-relic-face .relic-socket[data-portal-part="2"]{left:84%;top:58%}
+.portal-relic-face .relic-socket i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54%;height:auto;aspect-ratio:1;background:linear-gradient(135deg,#c7a66b,#766040 42%,#bb995c 64%,#4b3522);filter:drop-shadow(1px 2px 2px #0008)}
+.portal-relic-face .relic-socket i::after{inset:13%;background:linear-gradient(145deg,#080907,#171812 65%,#393027)}
+.portal-relic-face .relic-socket[data-shape=rectangle] i{aspect-ratio:1.25}
+.portal-relic-face .relic-socket span{position:absolute;top:86%;left:50%;transform:translateX(-50%);padding:.1em .3em}

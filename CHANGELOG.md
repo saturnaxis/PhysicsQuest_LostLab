@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.57
+
+- Connect historical dispatch and timing records to the competing accounts; display the true reference frequency with a steady indicator and provide a conditional Chapter 1 completion logbook and journal export.
+
+## 0.1.56
+
+- Introduce competing Harlan and Vale accounts, retain contradictory observations, revise eight optional Pantheon inscriptions and classify book statements as witness claims.
+
+## 0.1.55
+
+- Add a dismissible new-campaign awakening, three empty physical core sockets and persistent campaign-only core state. Preserve old checkpoints and distinguish infrastructure repairs from portal pieces.
+
 ## 0.1.54
 
 - Complete the Chapter 1 apparatus integration pass: align generator and tram scene hotspots, refine belt and spanner clearance, place all four tram controls on one physical console with additional mobile lever clearance, remove the unused duplicate photograph renderer and superseded art files, and update the player README. Add regression coverage for integrated faces, fit failures, and interlocks. Preserve chapter scope, calibrated physics, checkpoint compatibility and the Pages workflow.

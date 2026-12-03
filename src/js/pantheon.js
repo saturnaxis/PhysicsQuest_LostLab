@@ -5,32 +5,32 @@ const pantheonSections = [
         'The steps descend between two figures carved from pale stone.',
         'The stair ends where the woodland lane begins.'
     ], statues: [
-        ['Zeus', 'Zeus holds a thunderbolt above the stairs. Rain has softened the lettering on his plinth.'],
-        ['Hera', 'Hera watches the entrance. A peacock shelters in the folds of her robe.']
+        ['Zeus', "He who commands the thunder must answer for it. No crown excuses a broken promise."],
+        ['Hera', "An oath once bound two keepers together. When trust is broken, even stone remembers."]
     ]},
     {title: 'Wooded lane', art: 'wooded-lane', views: [
         'The lane bends under the trees.',
         'Two statues face the path between the trunks.',
         'Beyond the bend, moving water is audible through the trees.'
     ], statues: [
-        ['Artemis', 'Artemis carries a bow. Her plinth stands at the edge of the woods.'],
-        ['Hermes', 'Hermes, the messenger, marks the bend toward the workshops.']
+        ['Artemis', "The road beyond the trees belongs to the careful observer. Follow the signs, not the voices that call from afar."],
+        ['Hermes', "A messenger crosses where the old road fails. Beyond the eastern mist, another crossing waits."]
     ]},
     {title: 'Stone crossing', art: 'stone-crossing', views: [
         'A stone bridge crosses the stream. The clock tower rises beyond it.',
         'From the middle of the crossing, the full height of the old Instrument House comes into view.',
         'On the far bank, light catches the stained glass above the workshop entrance.'
     ], statues: [
-        ['Poseidon', 'Poseidon holds his trident above the stream. Water has darkened the base of the stone.'],
-        ['Athena', 'Athena stands helmeted near the far bank, facing the road to the Instrument House.']
+        ['Poseidon', "Beneath distant waters, old foundations lie silent. The patient traveler hears what the surface conceals."],
+        ['Athena', "Wisdom does not belong to the loudest voice. Set claim against measure before you judge."]
     ]},
     {title: 'Instrument House approach', art: 'house-lane', views: [
         'The upper stained-glass windows catch the light above the lane.',
         'Past Hephaestus, narrow stairwell windows climb the patched brick wall.',
         'The doorway fills the view. The stories above it rise beyond the frame.'
     ], statues: [
-        ['Apollo', 'Apollo stands near the sundial. The marks on the dial are shallow from years of weather.'],
-        ['Hephaestus', 'Hephaestus holds a hammer above an anvil. His plinth faces the workshop doors.']
+        ['Apollo', "Measure the light before you trust the shadow. A single missing beat may change the account."],
+        ['Hephaestus', "The finest craft is betrayed by a flawed instrument. Restore the forge before you set the great work in motion."]
     ]}
 ];
 // Each target covers the figure and its pedestal in source-image percentages.

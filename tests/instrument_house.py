@@ -284,6 +284,8 @@ with sync_playwright() as playwright:
     page.locator('#applyTraction').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'tram-ride')
     target('tower-landing').click()
+    expect(page.locator('.chapter-finale-core')).to_contain_text('Independent Chapter 1 assignment complete')
+    page.locator('#finaleContinue').click()
     expect(page.locator('#houseScene')).to_have_attribute('data-room', 'tower-landing')
     page.reload()
     page.locator('#selectChapter').click()

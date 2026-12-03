@@ -15,7 +15,7 @@ with sync_playwright() as playwright:
     player.goto(url)
     expect(player.locator('#titleHeading')).to_have_text('The Lost Laboratory')
     expect(player.locator('#resumeCampaign')).to_be_disabled()
-    player.locator('#newCampaign').press('Enter')
+    player.locator('#newCampaign').press('Enter'); player.locator('#closeArrivalNote').click()
     expect(player.get_by_role('heading', name='Arrival Hall')).to_be_visible()
     player.locator('#arrivalDoorHotspot').click()
     expect(player.locator('#arrivalDoorStatus')).to_have_text('The rear door is locked.')
@@ -33,8 +33,8 @@ with sync_playwright() as playwright:
 
     check_view('desk', [
         ('[data-arrival-note="scroll"]', 'demonstration'),
-        ('[data-arrival-note="book"]', 'Museum of Motion'),
-        ('[data-arrival-note="ring"]', 'ALIGNMENT'),
+        ('[data-arrival-note="book"]', 'three removable cores'),
+        ('[data-arrival-note="ring"]', 'Portal cores recovered: 0 of 3'),
     ])
     player.locator('#wardenDrawer').click()
     player.locator('#drawerHandle').click()
@@ -42,7 +42,7 @@ with sync_playwright() as playwright:
     player.locator('#closeArrivalNote').click()
     player.locator('#bookcaseHotspot').click()
     check_view('books', [
-        ('#redBook', 'Cartography Tower responsible'),
+        ('#redBook', 'Vale has taken the three cores'),
         ('#blueBook', 'after the flash'),
         ('[data-arrival-note="chart"]', 'stone gods'),
     ])
@@ -215,7 +215,7 @@ with sync_playwright() as playwright:
     expect(old_player.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
     low_motion = browser.new_page(offline=True, reduced_motion='reduce')
     low_motion.goto(url)
-    low_motion.locator('#newCampaign').click()
+    low_motion.locator('#newCampaign').click(); low_motion.locator('#closeArrivalNote').click()
     low_motion.locator('#wardenDrawer').click()
     low_motion.locator('#drawerHandle').click()
     low_motion.locator('#takeServiceTool').click()

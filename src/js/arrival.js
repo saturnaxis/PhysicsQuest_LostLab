@@ -1,24 +1,84 @@
 'use strict';
 const arrivalKey = 'lost-laboratory-arrival-v1';
 const arrivalArea = 'arrival-hall';
+// Campaign-level relic state. Unit I cannot award any cores. Later units may extend this schema.
+const portalSockets = Object.freeze([
+    {id:'core-1',name:'Socket I · Anchor',shape:'hexagon'},
+    {id:'core-2',name:'Socket II · Resonator',shape:'rectangle'},
+    {id:'core-3',name:'Socket III · Crown',shape:'triangle'}
+]);
+function validPortalCores(value) {
+    return value === undefined || Array.isArray(value) && value.length === 0;
+}
+function portalCoreCount() { return arrival?.portalCores?.length ?? 0; }
+function versionHallEvidence(id) {
+    return /^(scroll|book|ring|switchlog|red-\d+-\d+|blue-\d+-\d+|statue-.+)$/.test(id) ? 'lore-v2:'+id : id;
+}
+function migrateHallLore(discoveries) {
+    const entries={...discoveries};
+    for(const [id,entry] of Object.entries(entries)) {
+        if(versionHallEvidence(id)!==id && !entry.title.startsWith('Archived · '))
+            entries[id]={...entry,title:'Archived · '+entry.title};
+    }
+    return entries;
+}
+
 const hallViews = {
     desk: {title: 'Arrival Hall', description: 'The portal ring and warden’s desk face the bookcase alcove and the rear switchboard wall.'},
     books: {title: 'Bookcase alcove', description: 'Two leather-bound accounts stand above a volume containing the district route chart.'},
     switchboard: {title: 'Rear switchboard wall', description: 'A reserve switchboard and its plates stand beside the rear door.'}
 };
 const catastropheBooks = {
-    red: {title:'Red book · Official inquiry', spreads:[
-        [['Opening of the inquiry', 'The demonstrators followed the laboratory’s schedule. A witness in the front row saw the direction needle jump before the hall flashed. The board recorded that movement as the first disturbance.'],
-         ['The majority finding', 'The tower had sent a revised alignment earlier that day. The board treated the revision as evidence that the previous bearing was unstable. We find Cartography Tower responsible. The tower keeper declined to sign.']],
-        [['Evidence withheld', 'The carriage log arrived after the hearing. Its time marks were struck from the record because the clock that stamped them had stopped. The original was returned to the Museum of Motion.'],
-         ['Order of closure', 'The warden was instructed to lock the portal ring. The lamp circuit was left on reserve power while the crews left by the rear door. No further demonstration was authorized.']]
-    ]},
-    blue: {title:'Blue book · Mechanic’s private ledger', spreads:[
-        [['The mechanic’s account', 'The direction needle moved after the flash. I was watching the carriage. The shutter clicked while the carriage was still short of the painted trigger mark. I wrote this down before the board began interviewing witnesses.'],
-         ['A note in the margin', 'The public clock and my bench timer disagreed by one pulse. I had reported the worn collar that morning. The foreman said we could finish one demonstration before taking the clock apart.']],
-        [['What the museum kept', 'I slipped a tracing of the carriage marks into the workshop log at the Museum of Motion. The marks survive even if neither clock can tell us when they were made.'],
-         ['For the next keeper', 'Start at the Instrument House. Check the clock at its shaft, then compare the divider upstairs. Bring readings from both before signing off on power. Make the third measurement before choosing which of us to believe.']]
-    ]}
+  "red": {
+    "title": "Red book · Director Harlan’s sealed record",
+    "spreads": [
+      [
+        [
+          "To the finder",
+          "If you found this hall deserted, do not mistake silence for proof that our work was wrong. Vale has taken the three cores. I believe he meant to stop the demonstration and close our routes. Restore the Instrument House; follow what remains of the network."
+        ],
+        [
+          "The disputed witness",
+          "A witness saw the direction needle jump before the flash. Cartography Tower sent a revised bearing earlier that day. Vale calls it irrelevant. I am not convinced. The original alignment records may settle this."
+        ]
+      ],
+      [
+        [
+          "The withheld record",
+          "The carriage log reached us late. Its clock had stopped, and I would not certify its time marks. I sent the original to the Museum of Motion. Vale says I suppressed evidence. Find it and judge for yourself."
+        ],
+        [
+          "Order of closure",
+          "The warden locked the ring after the surge. I will not abandon the work because Vale demands it. Recover the missing cores, but do not take his margin notes as fact. — Harlan"
+        ]
+      ]
+    ]
+  },
+  "blue": {
+    "title": "Blue book · M. Vale’s field journal",
+    "spreads": [
+      [
+        [
+          "I warned him",
+          "The direction needle moved after the flash. I watched the carriage: the shutter clicked before it reached the painted trigger mark. Harlan tells a different story. I wrote this before the inquiry."
+        ],
+        [
+          "One missing beat",
+          "The public clock and my bench timer disagreed by one pulse. I reported a worn collar. Harlan insisted the demonstration proceed. Check the clock, then the divider. Do not let a seal or a signature substitute for a measurement."
+        ]
+      ],
+      [
+        [
+          "The missing cores",
+          "I removed the three inserts to prevent another crossing before we understood what had happened. I will not write their locations here. Harlan has reasons for continuing that he has not shared with the crew."
+        ],
+        [
+          "For the next keeper",
+          "I left a tracing of the carriage marks at the Museum of Motion. Look for the service records as you restore the Instrument House. I ask you to examine the evidence, not simply to believe me. — M. Vale"
+        ]
+      ]
+    ]
+  }
 };
 function bookSpread(pages, binding = 'manual') {
     return `<div class="open-book" data-binding="${binding}">${pages.map(([title, body, number]) =>
@@ -34,9 +94,10 @@ function clueDocument(kind,title,text) {
 }
 function saveHallEvidence(id, title, data) {
     if (!arrival) return;
+    id = versionHallEvidence(id);
     arrival.discoveries ??= {};
     if (Object.hasOwn(arrival.discoveries, id)) return;
-    arrival.discoveries[id] = {title, data};
+    arrival.discoveries[id] = {title, data, kind:/^lore-v2:(red|blue)-/.test(id)?'Witness claim':'Observation'};
     saveArrival();
 }
 function openCatastropheBook(binding) {
@@ -68,11 +129,11 @@ function openCatastropheBook(binding) {
 const arrivalDocuments = {
     scroll: {
         title: 'Warden’s scroll · 18 October', style: 'paper',
-        text: 'A surge tore through the hall during the public demonstration. The shock cut the power, knocked the alignment out of true, and broke the road south. I locked the main ring down before the second surge. If you are reading this, take the rear door. The Instrument House can still be reached on foot.'
+        text: "18 October. The public demonstration ended in a surge. I locked the ring and put the rear door on reserve power. Three core mounts are empty. Someone has already taken the inserts. If you find this hall deserted, reach the Instrument House on foot; the transport network may still be repaired. — The Warden"
     },
     book: {
         title: 'Portal service book', style: 'book',
-        text: 'A safe crossing requires three systems to agree. The Instrument House supplies the power, Cartography Tower determines where the portal points, and the Museum of Motion holds the original records for its timing mechanism. Restore them before trying to open the portal home.'
+        text: "Portal crossing requires three removable cores. All three are absent. Recovery is essential; the local power, bearing and timing systems cannot substitute for them. Start at the Instrument House to restore transport, then follow the surviving routes east. Do not attempt to energize the ring without its inserts."
     },
     chart: {
         title: 'District route chart',
@@ -88,11 +149,11 @@ const arrivalDocuments = {
     },
     switchlog: {
         title: 'Switchboard test log · 19 October', style: 'paper',
-        text: 'E. Okafor — The ammeter kicked into red when I tried the latch branch with its shorted bypass still closed. The lamps stayed on. The POWER mark on the portal ring across the hall stayed dark; the reserve circuit never reached the ring.'
+        text: "E. Okafor — The ammeter kicked into red when I tried the latch branch with its shorted bypass still closed. The lamps stayed on. The reserve circuit never reached the portal ring across the hall."
     },
     ring: {
         title: 'Dormant portal', style: 'stone',
-        text: 'Three labels are etched around the dark ring: POWER, ALIGNMENT, TIMING. All three indicators are dark.'
+        text: "Three shaped recesses lie empty in the bronze rim. The dormant portal cannot be opened by restoring local power alone."
     }
 };
 let arrivalActive = false;
@@ -102,6 +163,7 @@ const titleScreen = $('titleScreen');
 
 function validArrival(data) {
     return data && ['hall', 'threshold', 'walk', 'house'].includes(data.room) && typeof data.unlocked === 'boolean' &&
+        validPortalCores(data.portalCores) &&
         (data.room === 'hall' || data.unlocked) &&
         (data.view === undefined || Object.hasOwn(hallViews, data.view)) &&
         (data.room !== 'walk' || Number.isInteger(data.step) && data.step >= 1 && data.step <= (data.walkRevision === 1 ? pantheonLength : 12)) &&
@@ -133,14 +195,14 @@ function saveArrival() {
 function normalizeArrival(saved) {
     const walk = saved.room === 'walk' || saved.room === 'threshold';
     const step = saved.room === 'threshold' ? 1 : saved.walkRevision === 1 ? saved.step : Math.ceil(saved.step / 3);
-    return {...saved, ...(walk ? {room:'walk', step, walkRevision:1} : {}),
+    return {...saved, portalCores: [...(saved.portalCores ?? [])], discoveries: migrateHallLore(saved.discoveries), ...(walk ? {room:'walk', step, walkRevision:1} : {}),
         ...(saved.house ? {house:normalizeHouse(saved.house)} : {}), view: saved.view ?? 'desk', circuit: saved.unlocked ? 'latch' : 'lamps', reserveCoverOpen: Boolean(saved.reserveCoverOpen || saved.shortCleared || saved.unlocked), shortCleared: saved.unlocked || saved.shortCleared === true};
 }
 function readArrivalCheckpoint(checkpoint) {
     const saved = checkpoint.progress;
     if (checkpoint.format !== checkpointFormat || checkpoint.activeArea !== arrivalArea || !validArrival(saved))
         throw Error('This checkpoint contains invalid Arrival Hall data.');
-    return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, view: saved.view, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared, reserveCoverOpen: saved.reserveCoverOpen, serviceTool: saved.serviceTool, deskDrawerOpen: saved.deskDrawerOpen, discoveries: saved.discoveries,
+    return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, view: saved.view, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared, reserveCoverOpen: saved.reserveCoverOpen, serviceTool: saved.serviceTool, deskDrawerOpen: saved.deskDrawerOpen, discoveries: saved.discoveries, portalCores: saved.portalCores,
         ...(saved.room === 'walk' ? {step: saved.step, walkRevision:saved.walkRevision} : {}),
         ...(saved.house ? {house: saved.house} : {})})};
 }
@@ -229,9 +291,10 @@ function resumeArrival() {
     else renderArrival();
 }
 function startArrival() {
-    arrival = {room: 'hall', view: 'desk', reserveCoverOpen: false, unlocked: false, circuit: 'lamps', shortCleared: false};
+    arrival = {room:'hall', view:'desk', reserveCoverOpen:false, unlocked:false, circuit:'lamps', shortCleared:false, portalCores:[], discoveries:{}};
     saveArrival();
     renderArrival();
+    showArrivalNote('Awakening', "You awaken on a cold stone floor. A towering bronze ring stands before you, its surface dark and silent. Papers lie scattered across a nearby desk, but there is no sign of their owner. You cannot remember passing through a doorway. Perhaps the ring is how you arrived.", 'paper');
 }
 function openArrivalDocument(key) {
     if (key === "ring") { openPortalAssembly(); return; }
@@ -277,7 +340,7 @@ function renderArrival() {
         <div class="scene-frame"><div class="arrival-scene${outside ? ' arrival-outside' : ''}${arrival.unlocked ? ' latch-open' : ''}" data-hall-view="${outside ? 'threshold' : arrival.view}" role="group"
             aria-label="${outside ? 'A wooded lane leads toward the Instrument House clock tower.' : view.description}">
             ${outside ? `<button id="startPantheon" type="button" class="discovery-target pantheon-forward" data-cursor="forward" aria-label="Take the woodland path"></button>${back}` :
-                `<span class="gallery-glow" aria-hidden="true"></span>${arrival.view === 'desk' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' + (arrival.house?.generator ? '<span class="portal-power-jewel" role="img" aria-label="Portal power indicator illuminated"></span>' : '') : ''}${contents[arrival.view]}`}
+                `<span class="gallery-glow" aria-hidden="true"></span>${arrival.view === 'desk' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}${contents[arrival.view]}`}
         </div></div><p id="arrivalDoorStatus" class="scene-status" role="status"></p>`;
     if ($('wardenDrawer')) $('wardenDrawer').onclick = openWardenDrawer;
     if ($('arrivalBack')) $('arrivalBack').onclick = () => outside ? moveArrival('hall') : turnHall('desk');
@@ -411,13 +474,16 @@ function openWardenDrawer() {
     $('takeServiceTool').onclick=()=>{if(!arrival.deskDrawerOpen||arrival.serviceTool)return;arrival.serviceTool=true;saveHallEvidence('service-key','Warden’s service key','Stamped A-01 · reserve switchboard access.');$('takeServiceTool').hidden=true;handle.closest('.warden-drawer').dataset.collected='true';$('drawerStatus').textContent='Service key added to the Field Satchel.';saveArrival();stationAmbient.cue('key');$('drawerSlip').focus();};
 }
 function openPortalAssembly(){
-    const powered=Boolean(arrival.house?.generator);
-    const data=`POWER ${powered?'available':'dark'} · ALIGNMENT dark · TIMING dark. Three independent systems meet at the ring.`;
-    saveHallEvidence('ring','Dormant portal',data);
+    const count=portalCoreCount();
+    saveHallEvidence('ring','Dormant portal','Three empty physical core sockets. Local power restoration does not recover a core.');
     $('arrivalNoteTitle').textContent='Portal ring';
-    const parts=[['POWER',powered?'Supply available from Instrument House.':'Supply conduit enters the north wall. The reserve cell cannot feed the ring.'],['ALIGNMENT','The bearing assembly is disengaged; its survey line runs to Cartography Tower.'],['TIMING','The timing receiver has no verified demonstration record.']];
-    $('arrivalNoteBody').innerHTML=`<div class="portal-inspection"><div class="portal-photo" data-powered="${powered}">${parts.map(([name],i)=>`<button type="button" class="portal-mount" data-portal-part="${i}" aria-label="Inspect ${name.toLowerCase()} assembly" aria-expanded="false"><i aria-hidden="true"></i><span>${name}</span></button>`).join('')}</div><div class="portal-assemblies">${parts.map(([name,text],i)=>`<p class="portal-part-note" id="portalPart${i}" hidden><strong>${name}</strong> · ${text}</p>`).join('')}</div></div>`;
+    const notes=[
+        'The hexagonal recess is empty. The missing insert is a physical component, not a power indicator.',
+        'A rectangular recess interrupts the bronze rim. Its mounting contacts are intact, but the insert is absent.',
+        'A triangular recess is missing its matching insert. The ring must remain dormant until all three are recovered.'
+    ];
+    $('arrivalNoteBody').innerHTML=`<div class="portal-inspection"><div class="portal-photo portal-relic-face" aria-label="Dormant bronze ring with three empty sockets">${portalSockets.map((part,i)=>`<button type="button" class="portal-mount relic-socket" data-portal-part="${i}" data-core="${part.id}" data-shape="${part.shape}" aria-label="Inspect ${part.name}, empty" aria-expanded="false"><i aria-hidden="true"></i><span>${part.name.split(' · ')[0]}</span></button>`).join('')}</div><p class="portal-core-count" role="status">Portal cores recovered: ${count} of 3. The ring is dormant.</p><div class="portal-assemblies">${portalSockets.map((part,i)=>`<p class="portal-part-note" id="portalPart${i}" hidden><strong>${part.name}</strong> · ${notes[i]}</p>`).join('')}</div><p class="portal-diagnostic">The Instrument House supplies local infrastructure. Electricity, alignment and timing are separate from the missing cores.</p></div>`;
     $('arrivalNote').showModal();
-    for(const b of $('arrivalNoteBody').querySelectorAll('[data-portal-part]')) b.onclick=()=>{const p=$('portalPart'+b.dataset.portalPart);p.hidden=!p.hidden; b.setAttribute('aria-expanded',String(!p.hidden));stationAmbient.cue('detent');};
+    for(const b of $('arrivalNoteBody').querySelectorAll('[data-portal-part]')) b.onclick=()=>{const p=$('portalPart'+b.dataset.portalPart);p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));stationAmbient.cue('detent');};
 }
 

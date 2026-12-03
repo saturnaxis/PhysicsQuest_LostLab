@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.54
+Last reviewed release: v0.1.57
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -128,3 +128,8 @@ Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEV
 ### Discovery mechanisms
 - Use actual room-derived detail artwork as the working face. Extract movable hardware from the stationary image where possible so the same bolt or catch is not drawn twice. Match hidden hit regions to visible handles and hardware, preserve local clues, and reveal interior records only after the required physical state is reached. Carried tags and keys must be distinguishable.
 - Keep related levers on the same panel with legible live state labels. A tool must not overlap indicators or remain engaged when powered machinery begins moving. Align scene hotspots to the actual painted equipment; do not leave obsolete photographic hero layers in the detail renderer or unused images in the manifest.
+
+### Campaign narrative
+- Keep geographic revelations gradual; Unit I restores infrastructure and recovers no portal cores. Preserve the difference between witnessed claims and measured evidence. Do not add mandatory lore collection or extra scientific steps.
+
+- Summarize only inspected historical records at completion. Preserve checkpoint location and independent assignment progress. Display actual pulse frequencies as text; avoid rapid high-contrast flashing.

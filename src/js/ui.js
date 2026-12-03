@@ -307,7 +307,7 @@ function openJournal(initial = 'evidence') {
     if (arrival && (arrivalActive || arrivalHouseActive)) {
         books.set(hall.id, {area:hall, progress:{
             clues:{}, notes:'', done:[arrival.unlocked],
-            entries:Object.values(arrival.discoveries ?? {}).map(entry => ({...entry, kind:'Observation'}))
+            entries:Object.values(arrival.discoveries ?? {}).map(entry => ({...entry, kind:entry.kind ?? 'Observation'}))
         }});
     }
     const filter = $('journalArea');
@@ -329,7 +329,7 @@ function renderJournal(book, initial = 'evidence') {
     const sections = { evidence: [], experiments: [], notes: [], formulas: formulaPages(area, progress) };
     const done = isHouse ? houseDone(progress) : progress.done;
     progress.entries.forEach((entry, index) => {
-        const category = entry.kind === 'Observation' ? 'evidence' : 'experiments';
+        const category = ['Observation','Witness claim','Historical record'].includes(entry.kind) ? 'evidence' : 'experiments';
         const contents = entry.kind === 'Receipts'
             ? Object.entries(entry.data).map(([title, lines]) => receiptCard(esc(title), lines.split(' · '))).join('')
             : journalData(entry.data);
@@ -364,7 +364,7 @@ function download(name, text, type) {
 function exportJournalMarkdown({area, progress}) {
     if (area.id === arrivalArea) {
         download('arrival-hall-journal.md', ['# Arrival Hall', ...progress.entries.flatMap(entry =>
-            ['', '## ' + entry.title, entry.data])].join('\n'), 'text/markdown');
+            ['', '## ' + (entry.kind ?? 'Observation') + ': ' + entry.title, entry.data])].join('\n'), 'text/markdown');
         return;
     }
     if (area === house) {

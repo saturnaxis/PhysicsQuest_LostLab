@@ -87,7 +87,7 @@ with sync_playwright() as playwright:
         page.goto(url)
         expect(page.locator('#mobileDisplay')).to_be_hidden()
         if chapter == 0:
-            page.locator('#newCampaign').click()
+            page.locator('#newCampaign').click(); page.locator('#closeArrivalNote').click()
         else:
             page.locator('#selectChapter').click()
             page.locator('[data-direct="1"]').click()

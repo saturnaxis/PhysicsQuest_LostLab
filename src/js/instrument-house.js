@@ -61,7 +61,7 @@ function validHouse(progress) {
         !progress.clues || typeof progress.clues !== 'object' || Array.isArray(progress.clues) ||
         !Object.keys(progress.clues).every(id => (Object.hasOwn(houseClues, id) || ['loupe-caliper', 'loupe-timer', 'ih-tower-notice'].includes(id)) && progress.clues[id] === true) ||
         !Array.isArray(progress.entries) || !progress.entries.every(entry =>
-            ['Observation', 'Trial', 'Milestone', 'Hint'].includes(entry?.kind) &&
+            ['Observation', 'Historical record', 'Trial', 'Milestone', 'Hint'].includes(entry?.kind) &&
             typeof entry.title === 'string' && typeof entry.at === 'string' &&
             (typeof entry.data === 'string' || (entry.data && typeof entry.data === 'object' &&
                 !Array.isArray(entry.data) && Object.values(entry.data).every(scalar)))) ||
@@ -118,7 +118,9 @@ function normalizeHouse(progress) {
         const destination = flight && (!flight.retained || viewpoint !== 'entry') ?
                 (viewpoint === 'landing' && houseCanEnter(flight.to, progress) ? flight.to : flight.from) : room;
         const visited = progress.visitedRooms.filter(id => !houseFlights.some(item => item.id === id && !item.retained));
-        return {...progress, routeHistory:(progress.routeHistory??[]).filter(id=>!houseFlights.some(f=>f.id===id&&!f.retained)), location:houseLocation(destination),
+        const superseded = new Set(['Delayed collar shipment','Timing inlet incident record','Service signal trace']);
+        const entries = progress.entries.map(e => e.kind==='Observation' && (superseded.has(e.title) || e.title==='Service gallery ledger' && typeof e.data==='string' && !e.data.includes('Service cabinet ledger ·')) ? {...e,title:'Archived · '+e.title} : e);
+        return {...progress, entries, routeHistory:(progress.routeHistory??[]).filter(id=>!houseFlights.some(f=>f.id===id&&!f.retained)), location:houseLocation(destination),
             visitedRooms:[...new Set([...visited, destination])],
             ...(progress.clockCollarInstalled === undefined ? {clockCollarInstalled:Boolean(progress.fit), collarPacked:Boolean(progress.fit)} : {})};
     }
@@ -184,6 +186,7 @@ function setHouseLocation(room, view) {
     sceneEntrance();
     stationAmbient.cue('step');
     $('room').focus();
+    if (room==='tower-landing' && !houseState.clues['ih-tower-notice']) showTowerArrival();
 }
 function houseCheckpoint() {
     return {
@@ -261,9 +264,9 @@ function houseEvidence(id) {
     if (id === "ih-caliper") { openWorkingCaliper(); return; }
     const [title, text] = houseClues[id];
     const data = text(HousePhysics.scenario(houseState.seed));
-    if (!houseState.clues[id]) {
+    if (!houseState.clues[id] || id==='ih-gallery-ledger' && !houseState.entries.some(e=>e.title===title && e.data===data)) {
         houseState.clues[id] = true;
-        houseLog('Observation', title, data);
+        houseLog(id==='ih-gallery-ledger'?'Historical record':'Observation', title, data);
     }
     stationAmbient.cue('paper');
     const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification','ih-passage-note','ih-rear-log','ih-tower-crew'].includes(id) ? 'paper' :
@@ -908,7 +911,7 @@ function renderHouse() {
           ${room === 'certification-office' ? '<i class="permit-jewel" aria-hidden="true"></i>' : ''}
           ${room === 'generator-room' || room === 'tram-platform' || flight?.to === 'tram-platform' ? '<i class="tram-jewel" aria-hidden="true"></i>' : ''}
           ${houseParents[room] || houseState.routeHistory?.length || discoveryRooms.includes(room) || arrivalHouseActive && room === 'approach' ? '<button type="button" class="discovery-target edge-back" data-cursor="back" id="roomBack" aria-label="Back"></button>' : ''}
-        </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>${room==='tower-landing'&&houseState.departed?'<div class="chapter-arrival"><strong>Chapter 1 · Instrument House complete</strong><button type="button" id="arrivalJournal">Open Research Journal</button></div>':''}`;
+        </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>${room==='tower-landing'&&houseState.departed?'<div class="chapter-arrival"><strong>Chapter 1 · Instrument House complete</strong><button type="button" id="arrivalJournal">Open Chapter 1 Logbook</button></div>':''}`;
     for (const target of $('room').querySelectorAll('[data-house-target]')) {
         target.onclick = () => {
             const action = target.dataset.houseTarget;
@@ -919,7 +922,7 @@ function renderHouse() {
             else houseGo(action);
         };
     }
-    if ($('arrivalJournal')) $('arrivalJournal').onclick=()=>openJournal('experiments');
+    if ($('arrivalJournal')) $('arrivalJournal').onclick=showTowerArrival;
     if ($('skipTramJourney')) $('skipTramJourney').onclick = () => houseGo('tower-landing');
     if ($('roomBack')) $('roomBack').onclick = houseBack;
     updateHouseRoom();
