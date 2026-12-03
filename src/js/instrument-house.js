@@ -58,6 +58,53 @@ function houseExits(room, progress, inCampaign) {
     if (progress.collarPacked && progress.visitedRooms.includes('clock-hall') && room==='fitting-workshop') exits.back='clock-hall';
     return exits;
 }
+// Preferred scene-relative movement regions [left, top, right, bottom].
+// Direction is determined only by houseExits; the bounds follow visible routes.
+const houseMoveRegions = {
+    approach: {forward:[36,40,60,70]},
+    'clock-hall': {forward:[61,31,80,72],left:[17,32,33,70],right:[88,30,100,72]},
+    'stair-to-fitting-workshop': {forward:[30,18,79,77]},
+    'fitting-workshop': {left:[0,39,15,72],right:[86,29,100,50]},
+    'stair-to-timing-workshop': {forward:[30,18,79,77]},
+    'timing-workshop': {left:[0,53,15,78],right:[81,30,100,74]},
+    'certification-office': {right:[79,18,100,73]},
+    'generator-room': {right:[59,8,82,51]},
+    'stair-to-tram-platform': {forward:[30,18,79,77]},
+    'tram-platform': {forward:[37,15,77,48]},
+    'tram-ride': {forward:[20,17,83,77]},
+    'tower-landing': {},
+    'reference-archive': {left:[0,20,16,55]},
+    'service-gallery': {left:[4,24,28,82]},
+    'archive-passage': {left:[0,12,16,48],right:[77,25,96,82]},
+    'stock-room': {left:[2,22,24,80],right:[84,15,100,71]},
+    'timing-rear': {left:[1,29,23,88],right:[84,28,100,87]}
+};
+const houseDefaultRegions = {forward:[30,4,70,42],back:[22,86,78,100],left:[0,25,18,75],right:[82,25,100,75]};
+function houseInspectionBounds(room, target) {
+    let [, , x, y, w, h] = target;
+    if (room==='tower-landing') {const ratio=129/230;y=50+(y-50)*ratio;h*=ratio;}
+    return [Math.max(0,x-w/2),Math.max(0,y-h/2),Math.min(100,x+w/2),Math.min(100,y+h/2)];
+}
+function houseBoundsOverlap(a,b) {
+    return a[0]<b[2] && a[2]>b[0] && a[1]<b[3] && a[3]>b[1];
+}
+function houseMovementBounds(room, direction, occupied) {
+    const preferred=houseMoveRegions[room]?.[direction] ?? houseDefaultRegions[direction];
+    // Find a rectangular, contiguous hit target within the route region, never
+    // stealing any part of a clue, machine, or another direction's hit target.
+    const blockers=occupied.filter(b=>houseBoundsOverlap(preferred,b));
+    const xs=[...new Set([preferred[0],preferred[2],...blockers.flatMap(b=>[Math.max(preferred[0],b[0]),Math.min(preferred[2],b[2])])])].sort((a,b)=>a-b);
+    const ys=[...new Set([preferred[1],preferred[3],...blockers.flatMap(b=>[Math.max(preferred[1],b[1]),Math.min(preferred[3],b[3])])])].sort((a,b)=>a-b);
+    let best=null, area=0;
+    for(let i=0;i<xs.length;i++) for(let j=i+1;j<xs.length;j++)
+      for(let k=0;k<ys.length;k++) for(let l=k+1;l<ys.length;l++) {
+        const rect=[xs[i],ys[k],xs[j],ys[l]],w=rect[2]-rect[0],h=rect[3]-rect[1];
+        if(w>=9 && h>=9 && w*h>area && !blockers.some(b=>houseBoundsOverlap(rect,b))) {best=rect;area=w*h;}
+      }
+    if(!best) throw Error('No clear movement target: '+room+' / '+direction);
+    return best;
+}
+function houseBoundsStyle([l,t,r,b]) {return `--left:${l}%;--top:${t}%;--width:${r-l}%;--height:${b-t}%`;}
 function houseCanEnter(room, progress) {
     if (!house.rooms.some(entry => entry.id === room)) return false;
     const flight = houseFlights.find(item => item.id === room);
@@ -883,7 +930,7 @@ function updateHouseRoom() {
         const name=destination==='pantheon'?'Pantheon Walk':house.rooms.find(r=>r.id===destination)?.title;
         button.setAttribute('aria-label',button.dataset.direction[0].toUpperCase()+button.dataset.direction.slice(1)+' · '+name);
         button.disabled=destination!=='pantheon' && !houseCanEnter(destination,houseState);
-        button.title=button.getAttribute('aria-label')+(button.disabled?' · Locked until restoration':'');
+        if(button.disabled) button.setAttribute('aria-label',button.getAttribute('aria-label')+' · Locked until restoration');
     }
 
 }
@@ -896,37 +943,37 @@ function renderHouse() {
     const flight = houseFlights.find(item => item.id === room);
     const def = flight ? stairScene(flight) : houseScenes[room];
     const title = house.rooms.find(item => item.id === room).title;
-    const button = ([label,target,x,y,w,h]) => {
+    const button = (item) => {
+        const [label,target]=item;
         const cursor = Object.hasOwn(houseClues,target) || target==='towernote' ? 'inspect' : 'operate';
-        // The landing artwork is 230 x 129, contained in a square scene.
-        if(room==='tower-landing'){const ratio=129/230;y=50+(y-50)*ratio;h*=ratio;}
-        const l=Math.max(0,x-w/2), t=Math.max(0,y-h/2), r=Math.min(100,x+w/2), bottom=Math.min(100,y+h/2);
-        return `<button type="button" class="discovery-target ${Object.hasOwn(houseClues,target)?'house-evidence-target':''}" data-house-target="${target}" data-cursor="${cursor}" style="--left:${l}%;--top:${t}%;--width:${r-l}%;--height:${bottom-t}%" aria-label="${esc(label)}"></button>`;
+        return `<button type="button" class="discovery-target ${Object.hasOwn(houseClues,target)?'house-evidence-target':''}" data-house-target="${target}" data-cursor="${cursor}" style="${houseBoundsStyle(houseInspectionBounds(room,item))}" aria-label="${esc(label)}"></button>`;
     };
-    const available=def.targets.filter(([,target,,,,,stage=1])=>stage<=houseStage && (Object.hasOwn(houseClues,target)||Object.hasOwn(houseActions,target)));
+    const available=def.targets.filter(([,target,x,,,,stage=1])=>x && stage<=houseStage && (Object.hasOwn(houseClues,target)||Object.hasOwn(houseActions,target)));
     const exits=houseExits(room,houseState,arrivalHouseActive);
-    const arrow=([direction,destination])=>{
+    const occupied=available.map(item=>houseInspectionBounds(room,item));
+    const movement=([direction,destination])=>{
         const target=flight && direction==='forward'?'climb':destination;
         const name=destination==='pantheon'?'Pantheon Walk':house.rooms.find(r=>r.id===destination)?.title;
-        const rotation={forward:0,right:90,back:180,left:270}[direction];
         const label=direction[0].toUpperCase()+direction.slice(1)+' · '+name;
-        return `<button type="button" class="house-direction" data-direction="${direction}" data-house-exit="${destination}" data-house-target="${target}" ${direction==='back'?'id="roomBack"':''} aria-label="${esc(label)}" title="${esc(label)}"><svg viewBox="0 0 32 32" aria-hidden="true"><path transform="rotate(${rotation} 16 16)" d="M16 4 5 16h7v12h8V16h7Z" fill="currentColor" stroke="#2b2115" stroke-width="1.2" stroke-linejoin="round"/></svg></button>`;
+        const bounds=houseMovementBounds(room,direction,occupied); occupied.push(bounds);
+        return `<button type="button" class="discovery-target house-direction" data-direction="${direction}" data-cursor="${direction}" data-house-exit="${destination}" data-house-target="${target}" ${direction==='back'?'id="roomBack"':''} style="${houseBoundsStyle(bounds)}" aria-label="${esc(label)}"></button>`;
     };
     const view = house.rooms.find(entry => entry.id === room).views.indexOf(houseState.location.viewpoint);
     $('room').innerHTML = `<div class="room-head"><h2>${title}</h2></div>
-        <div class="scene-frame"><div class="house-nav-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
+        <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
           <img src="${def.art}" alt="${def.description}${flight ? ' ' + flightNote(flight, view) : ''}" width="1536" height="1536">
           ${houseRepairOverlay(room)}
           ${flight ? `<span class="landing-plaque" aria-hidden="true">${house.rooms.find(entry=>entry.id===flight.to).title}</span>` : ""}
           ${["clock-hall","fitting-workshop","timing-workshop","certification-office","generator-room","tram-platform"].includes(room) ? '<span class="house-supply-glow" aria-hidden="true"></span>' : ""}
           ${room === 'tram-ride' ? '<img class="tram-boarding-art" src="assets/polish/tram-boarding.webp" alt="Inside the boarding carriage" aria-hidden="true"><span class="tram-crossing-vignette" aria-hidden="true"></span><span class="tram-arrival-sign">Southbound · Cartography Tower</span>' : ''}
           ${room === 'clock-hall' ? '<span class="hall-atmosphere" aria-hidden="true"></span>' : ''}
-          ${available.filter(item => item[2]).map(button).join('')}
+          ${Object.entries(exits).map(movement).join('')}
+          ${available.map(button).join('')}
           <span class="house-indicator" aria-hidden="true"></span>
           ${room === 'clock-hall' ? '<i class="reference-clock" aria-hidden="true"></i>' : ''}
           ${room === 'certification-office' ? '<i class="permit-jewel" aria-hidden="true"></i>' : ''}
           ${room === 'generator-room' || room === 'tram-platform' || flight?.to === 'tram-platform' ? '<i class="tram-jewel" aria-hidden="true"></i>' : ''}
-        </div>${Object.entries(exits).map(arrow).join('')}</div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>${room==='tower-landing'&&houseState.departed?'<div class="chapter-arrival"><strong>Chapter 1 · Instrument House complete</strong><button type="button" id="arrivalJournal">Open Chapter 1 Logbook</button></div>':''}`;
+        </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>${room==='tower-landing'&&houseState.departed?'<div class="chapter-arrival"><strong>Chapter 1 · Instrument House complete</strong><button type="button" id="arrivalJournal">Open Chapter 1 Logbook</button></div>':''}`;
     for (const target of $('room').querySelectorAll('[data-house-target]')) {
         target.onclick = () => {
             const action = target.dataset.houseTarget;
@@ -943,6 +990,17 @@ function renderHouse() {
     updateHouseRoom();
     if (room === 'clock-hall' || flight?.from === 'timing-workshop') stationAmbient.cue(houseState.fit && houseState.clockCollarInstalled !== false ? 'clock-steady' : 'clock-miss');
 }
+// Arrow keys mirror the same enabled directional hotspots; modal apparatus keys
+// remain independent. Tab and Enter also activate the accessible buttons.
+$('room').addEventListener('keydown',event=>{
+    if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]')) return;
+    const scene=$('houseScene');
+    if(!scene || (event.target!==$('room') && !scene.contains(event.target))) return;
+    const direction={ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'left',ArrowRight:'right'}[event.key];
+    const target=scene.querySelector(`[data-direction="${direction}"]:not(:disabled)`);
+    event.preventDefault();
+    if(target && !event.repeat) target.click();
+});
 $('openHouseSeed').onclick = () => {
     const input = $('houseSeed');
     input.value = houseState.seed;

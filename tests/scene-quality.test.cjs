@@ -5,6 +5,6 @@ module.exports={size};
 test('transition artwork preserves recovered native detail and avoids stretched legacy landscapes',()=>{
  assert.deepEqual(size('polish/stair-lower.webp'),[519,519]);assert.deepEqual(size('polish/stair-upper.webp'),[600,600]);assert.deepEqual(size('polish/tram-crossing.webp'),[717,717]);
  assert.deepEqual(size('polish/stair-middle.webp'),[370,281]);assert.deepEqual(size('polish/tram-boarding.webp'),[372,282]);assert.deepEqual(size('polish/tower-arrival.webp'),[230,129]);
- assert.match(fs.readFileSync(path.join(__dirname,'../src/style.css'),'utf8'),/\.house-nav-frame \.house-scene>img\{object-fit:contain!important/);
+ assert.match(fs.readFileSync(path.join(__dirname,'../src/style.css'),'utf8'),/\.house-scene>img\{object-fit:contain!important/);
  const source=fs.readFileSync(path.join(__dirname,'../src/js/instrument-house.js'),'utf8');assert.match(source,/progress\.departed\) exits\.forward='tram-ride'/);assert.ok(!source.includes('id="skipTramJourney"'));
 });

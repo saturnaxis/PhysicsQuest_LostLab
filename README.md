@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.60**. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
+Current version: **0.1.61**. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
 
 **A scientific mystery for University Physics I**
 
@@ -11,6 +11,8 @@ You awaken in an unfamiliar hall before a silent bronze ring. Its three missing 
 Choose **New Campaign** to enter the Arrival Hall. Investigate the hall, examine its furniture and instruments, and discover a way through the rear door. **Resume Campaign** reopens the last campaign location, including each walk viewpoint and the Instrument House. Choose **Select Chapter** to play the Instrument House or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
 
 ## Play
+
+In the Instrument House, move the pointer over doors, stairs and the scene edges to discover directional movement cursors. Click or tap the scene to travel; the four arrow keys also move when the room has focus. If using touch or needing help, enable Highlight interactive objects in the Field Satchel.
 
 Open the [online game](https://saturnaxis.github.io/PhysicsQuest_LostLab/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest_LostLab/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline.
 

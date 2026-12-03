@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.61
+
+- Restore immersive cursor-only movement in the Instrument House. Preserve explicit cardinal route definitions, align invisible movement regions with the scene, exclude clue and apparatus bounds, and remove permanent navigation rails. Add matching keyboard movement and retain optional hotspot assistance and touch interaction.
+
 ## 0.1.60
 
 - Restore larger native staircase and tram-crossing art from an earlier source archive; replace the upper stair with a clean architectural crop; sharpen discovery rooms at native resolution and preserve remaining landscape scene proportions. Use the directional forward arrow for disembarking and update the route map. Dedicated high-resolution discovery and remaining transit renders are still outstanding.
