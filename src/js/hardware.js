@@ -18,21 +18,50 @@ function timerGearTrain() {
 function knobArtwork() {
     return `<svg viewBox="0 0 52 52" aria-hidden="true"><g class="knob-rotor"><image href="assets/apparatus/clock-knob.webp" x="1" y="1" width="50" height="50"/></g></svg>`;
 }
-// Belt and wheels share a single viewBox. The tool is removed before the drive rotates.
+// Side elevation: one common horizontal rotation axis. The split sleeve clamps
+// the two coaxial shaft ends. One captive transverse screw needs final tightening;
+// the other is already secured. The bolt turns about its own axis ONLY during service.
 function industrialDriveArtwork() {
- return `<svg class="photo-industrial-drive" viewBox="0 0 420 220" aria-hidden="true">
- <image href="assets/apparatus/clock-panel.webp" width="420" height="220" preserveAspectRatio="none"/>
- <rect x="8" y="8" width="404" height="204" rx="6" fill="#181a17" fill-opacity=".7" stroke="#9e8056"/>
- <image href="assets/apparatus/steel-shaft.webp" x="256" y="100" width="88" height="20" preserveAspectRatio="none"/>
- <path d="M90 32 L256 65 A45 45 0 0 1 256 155 L90 188 A78 78 0 0 1 90 32Z" fill="none" stroke="#33271e" stroke-width="13"/>
- <path class="industrial-belt" d="M90 32 L256 65 A45 45 0 0 1 256 155 L90 188 A78 78 0 0 1 90 32Z" fill="none" stroke="#8e7660" stroke-opacity=".45" stroke-width="1.7" stroke-dasharray="2 5"/>
- <g transform="translate(90 110)"><g class="industrial-wheel"><image href="assets/apparatus/industrial-flywheel.webp" x="-78" y="-78" width="156" height="156" preserveAspectRatio="none"/></g></g>
- <g transform="translate(256 110)"><g class="industrial-pulley"><image href="assets/apparatus/industrial-pulley.webp" x="-45" y="-45" width="90" height="90" preserveAspectRatio="none"/></g></g>
- <image href="assets/apparatus/bench-bearing.webp" x="285" y="95" width="48" height="54"/>
- <g transform="translate(340 110)"><g class="industrial-coupling"><image href="assets/apparatus/industrial-coupling.webp" x="-23" y="-23" width="46" height="46" preserveAspectRatio="none"/></g></g>
- <g transform="translate(340 110)"><g class="industrial-tool"><image href="assets/apparatus/industrial-spanner.webp" x="-22" y="-17" width="113" height="34" preserveAspectRatio="none"/></g></g>
- <circle class="industrial-supply-lamp" cx="385" cy="30" r="8" fill="#313d2b" stroke="#b7a26f" stroke-width="3"/>
- <text x="385" y="51" font-size="8" text-anchor="middle" fill="#ddd0b1">SUPPLY</text>
+ return `<svg class="photo-industrial-drive" viewBox="0 0 520 270" role="img" aria-label="Generator shaft on the left and input drive shaft on the right joined by a split clamp sleeve. A wrench tightens its captive screw before both shafts rotate together.">
+ <defs>
+  <linearGradient id="genCylinder" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#21160f"/><stop offset=".22" stop-color="#967040"/><stop offset=".42" stop-color="#f0d09a"/><stop offset=".65" stop-color="#9b7445"/><stop offset="1" stop-color="#352518"/></linearGradient>
+  <linearGradient id="genBolt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfdbcd"/><stop offset=".45" stop-color="#97978c"/><stop offset="1" stop-color="#494d47"/></linearGradient>
+  <clipPath id="genShaftClip"><rect x="106" y="115" width="354" height="38" rx="4"/></clipPath>
+  <clipPath id="genSleeveClip"><rect x="207" y="95" width="106" height="78" rx="7"/></clipPath>
+  <pattern id="genGuardMesh" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0L13 13M13 0L0 13" stroke="#b4ad89" stroke-width=".7" opacity=".58"/></pattern>
+ </defs>
+ <image href="assets/apparatus/clock-panel.webp" width="520" height="270" preserveAspectRatio="none"/>
+ <rect x="7" y="7" width="506" height="256" rx="6" fill="#151a16" fill-opacity=".83" stroke="#887150"/>
+ <image href="assets/apparatus/workbench-wood.webp" x="13" y="208" width="494" height="40" preserveAspectRatio="xMidYMid slice"/>
+ <image href="assets/apparatus/steel-shaft.webp" x="100" y="115" width="160" height="38" preserveAspectRatio="none"/>
+ <image href="assets/apparatus/steel-shaft.webp" x="260" y="115" width="200" height="38" preserveAspectRatio="none"/>
+ <g clip-path="url(#genShaftClip)" class="generator-running-only"><g class="generator-shaft-motion" opacity=".43"><path d="M95 121H460M95 140H460M95 159H460" stroke="#dfc59a" stroke-width="2.6"/></g></g>
+ <image href="assets/apparatus/generator-housing.webp" x="18" y="34" width="128.9" height="174.7" preserveAspectRatio="none"/>
+ <image href="assets/apparatus/generator-bearing.webp" x="382" y="79" width="68.9" height="129.8" preserveAspectRatio="none"/>
+ <!-- The sleeve straddles the join. Its longitudinal seam separates the two halves. -->
+ <rect x="207" y="95" width="106" height="78" rx="7" fill="url(#genCylinder)" stroke="#bd965b" stroke-width="1.7"/>
+ <image href="assets/apparatus/generator-brass-texture.webp" x="207" y="95" width="106" height="78" preserveAspectRatio="none" opacity=".25" clip-path="url(#genSleeveClip)"/>
+ <path d="M213 97V171M307 97V171" stroke="#48321d" stroke-width="4"/><path d="M217 98V170M303 98V170" stroke="#e1be82" stroke-width="1.6"/>
+ <g class="generator-running-only" clip-path="url(#genSleeveClip)"><g class="generator-sleeve-motion"><path d="M207 104H313M207 143H313M207 182H313" stroke="#e0b975" opacity=".53" stroke-width="5"/></g></g>
+ <!-- Clamp ears and the captive screw are projected on the near half. During rotation
+      they orbit the shaft horizontally in projection (not about the screw head). -->
+ <g class="generator-clamp-face">
+  <path d="M208 134H312" stroke="#24180e" stroke-width="4"/>
+  <rect x="216" y="121" width="29" height="29" rx="5" fill="url(#genCylinder)" stroke="#c2a170"/>
+  <rect x="275" y="121" width="29" height="29" rx="5" fill="url(#genCylinder)" stroke="#c2a170"/>
+  <g transform="translate(230.5 135.5)"><path d="M-9 -5L0 -10L9 -5V5L0 10L-9 5Z" fill="url(#genBolt)" stroke="#33382e" stroke-width="1.1"/><path d="M-4 -4L4 4" stroke="#d8bd80" stroke-width="1.5"/></g>
+  <g transform="translate(289.5 135.5)"><circle class="generator-bolt-seat" r="13" fill="#302317" stroke="#b18c55" stroke-width="1.5"/><g class="generator-service-bolt"><path d="M-9 -5L0 -10L9 -5V5L0 10L-9 5Z" fill="url(#genBolt)" stroke="#454740" stroke-width="1"/><path d="M-4 -4L4 4" stroke="#e0bb75" stroke-width="1.5"/></g></g>
+ </g>
+ <!-- The real spanner's open jaws surround the captive bolt, not the sleeve itself. -->
+ <g transform="translate(289.5 135.5)"><g class="industrial-tool"><image href="assets/apparatus/industrial-spanner.webp" x="-15" y="-19" width="118" height="38" preserveAspectRatio="none"/></g></g>
+ <g class="generator-running-only generator-guard"><rect x="148" y="79" width="232" height="112" rx="6" fill="url(#genGuardMesh)" stroke="#a89569" stroke-width="3"/><path d="M150 83V189M378 83V189" stroke="#d0ac6d" stroke-width="3"/></g>
+ <g fill="#e6d6b4" font-size="11" text-anchor="middle"><text x="80" y="28">GENERATOR</text><text x="260" y="28">SPLIT CLAMP SLEEVE</text><text x="432" y="28">TO INPUT DRIVE</text></g>
+ <path d="M260 34V87" stroke="#baa17a" stroke-width="1" stroke-dasharray="3 3"/>
+ <g class="generator-service-label"><path d="M289 152L270 185" stroke="#d8ba82"/><text x="235" y="197" text-anchor="middle" font-size="10" fill="#ecd4a6">CAPTIVE SCREW</text></g>
+ <circle class="industrial-supply-lamp" cx="485" cy="53" r="9" fill="#313d2b" stroke="#b7a26f" stroke-width="3"/>
+ <text x="485" y="70" font-size="8" text-anchor="middle" fill="#ddd0b1">SUPPLY</text>
+ <text class="generator-idle-label" x="260" y="235" text-anchor="middle" font-size="11" fill="#f2dfb6">DRIVE ISOLATED · SERVICE GUARD OPEN</text>
+ <text class="generator-running-only" x="260" y="235" text-anchor="middle" font-size="11" fill="#dceab9">GUARD CLOSED · SHAFTS ROTATE TOGETHER</text>
  </svg>`;
 }
 

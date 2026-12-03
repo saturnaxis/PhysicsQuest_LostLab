@@ -2,12 +2,12 @@
 const extensionScenes = {
     'generator-room': {
         art: 'assets/instrument-house/generator.webp',
-        description: 'A guarded dynamo, a coupling bench and a roof indicator.',
-        targets: [['Read coupling service plate', 'ih-coupling', 22, 28, 24, 16],
-            ['Inspect tool tray markings', 'ih-tool-tray', 67, 78, 29, 20],
-            ['Read generator shift log', 'ih-generator-log', 83, 62, 22, 14],
-            ['Inspect generator coupling', 'generator', 32, 55, 43, 37],
-            ['Climb to the roof', 'tram-platform', 70, 30, 23, 47]]
+        description: 'A guarded dynamo on the left, a split coupling on the shaft, tool tray and records in the foreground, and the roof stair ahead on the right.',
+        targets: [['Read coupling service plate', 'ih-coupling', 50, 36, 18, 15],
+            ['Inspect tool tray markings', 'ih-tool-tray', 43, 70, 25, 9],
+            ['Read generator shift log', 'ih-generator-log', 32, 78, 25, 10],
+            ['Inspect generator coupling', 'generator', 45, 52, 22, 15],
+            ['Climb to the roof', 'tram-platform', 86, 40, 23, 47]]
     },
     'tram-platform': {
         art: 'assets/instrument-house/tram.webp',
@@ -47,12 +47,12 @@ function flightNote(flight, view) {
 function openGenerator() {
     openHouseDetail('Generator coupling', `
 
-        <div class="dynamo-face"><p class="machine-legend">Coupling · Timing interlock · Main drive</p><div class="generator-interlocks"><span>Reference ${houseState.timing?"steady":"idle"}</span><span>Certificate ${houseState.certified?"accepted":"missing"}</span><span>Coupling ${houseState.generator||houseState.couplingSeated?"seated":"open"}</span></div>
-        <div data-tool-fit="${houseState.generator ? 'running' : houseState.couplingSeated?'seated':''}" class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive" aria-hidden="true">${industrialDriveArtwork()}</div>
-        <div class="collar-tray" role="group" aria-label="Coupling tools">
+        <div class="dynamo-face"><p class="machine-legend">Split-clamp coupling · Timing interlock · Main drive</p><div class="generator-interlocks"><span>Reference ${houseState.timing?"steady":"idle"}</span><span>Certificate ${houseState.certified?"accepted":"missing"}</span><span>Coupling ${houseState.generator||houseState.couplingSeated?"tightened":"loose"}</span></div>
+        <div data-tool-fit="${houseState.generator ? 'running' : houseState.couplingSeated?'seated':''}" class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive">${industrialDriveArtwork()}</div>
+        <p class="machine-legend">The sleeve joins two aligned shafts. One clamp screw is secure; tighten the remaining captive screw with the matching wrench, then engage the drive.</p><div class="collar-tray" role="group" aria-label="Coupling tools">
           ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}><img class="spanner-profile" src="assets/apparatus/industrial-spanner.webp" alt="">${size.toFixed(1)} mm</button>`).join('')}
         </div>
-        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Seat coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator||!houseState.couplingSeated?'disabled':''}>Engage main drive</button><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button><div id="generatorRecordNote" class="drawer-note" hidden></div>
+        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Tighten coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator||!houseState.couplingSeated?'disabled':''}>Engage main drive</button><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button><div id="generatorRecordNote" class="drawer-note" hidden></div>
         <p id="generatorStatus" class="feedback ${houseState.generator ? 'good' : ''}" role="status">${houseState.generator ? 'Drive running. Power is available at the roof tram.' : ''}</p>`);
     let selected = null;
     const tools = [...houseDetail.querySelectorAll('[data-tool]')];
@@ -69,7 +69,7 @@ function openGenerator() {
         drive.dataset.toolFit = '';
         void drive.offsetWidth;
         if (selected !== null) drive.dataset.toolFit = ok ? 'seated' : selected < 12 ? 'blocked' : 'slipping';
-        const text = ok ? 'The tool seats squarely. The coupling is ready for the main drive.' :
+        const text = ok ? 'The wrench grips the flats and tightens the captive clamp screw. The coupling is ready for the main drive.' :
             selected === null ? 'Select a tool from the tray first.' :
             selected < 12 ? 'The jaws stop at the outer corners. This tool is too small.' :
                 'The jaws slip without gripping both flats. This tool is too large.';
@@ -79,16 +79,20 @@ function openGenerator() {
             stationAmbient.cue('lever');
             return;
         }
-        houseState.couplingSeated=true; saveHouse(); $('engageGenerator').disabled=false;
+        houseState.couplingSeated=true; saveHouse();
+        // The saved state records the completed tightening, not a wrench left attached.
+        const engage=$('engageGenerator');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) engage.disabled=false;
+        else { drive.classList.add('tightening'); setTimeout(()=>{if(drive.isConnected){drive.classList.remove('tightening');engage.disabled=false;}},1000); }
         $('testGenerator').disabled=true; for(const tool of tools)tool.disabled=true;
-        houseDetail.querySelector('.generator-interlocks span:last-child').textContent='Coupling seated'; stationAmbient.cue('latch');
+        houseDetail.querySelector('.generator-interlocks span:last-child').textContent='Coupling tightened'; stationAmbient.cue('latch');
     };
     $('generatorRecord').onclick=()=>{const text='18 October · The main supply log records normal output until the emergency shutdown. The timing relay and bearing channel were logged separately. This does not establish which failed first. — E. Okafor';$('generatorRecordNote').hidden=false;$('generatorRecordNote').textContent=text;if(!houseState.generatorRecordRead){houseState.generatorRecordRead=true;houseLog('Observation','Generator incident trace',text);}stationAmbient.cue('paper');};
     $('engageGenerator').onclick=()=>{
         if(houseState.generator||!houseState.couplingSeated||!houseState.certified||!houseState.timing)return;
         houseState.generator = true;
         $('generatorRecord').hidden=false; $('engageGenerator').disabled=true;
-        houseFeedback('generatorStatus',{ok:true,text:'The drive engages. The flywheel accelerates and the rooftop supply lamp lights.'});
+        houseFeedback('generatorStatus',{ok:true,text:'The service guard closes. Both shafts rotate together through the secured coupling, and the rooftop supply lamp lights.'});
         houseLog('Milestone', 'Generator restored', 'The tram supply circuit is live.');
         $('generatorDrive').dataset.toolFit='running';
         $('generatorDrive').classList.add('running','drive-starting');

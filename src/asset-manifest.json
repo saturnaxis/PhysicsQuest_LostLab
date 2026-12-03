@@ -78,12 +78,9 @@
     "assets/apparatus/micrometer-frame.webp": "image/webp",
     "assets/apparatus/micrometer-spindle.webp": "image/webp",
     "assets/apparatus/register-brass.webp": "image/webp",
-    "assets/apparatus/industrial-pulley.webp": "image/webp",
     "assets/apparatus/industrial-spanner.webp": "image/webp",
-    "assets/apparatus/industrial-flywheel.webp": "image/webp",
     "assets/apparatus/industrial-contact.webp": "image/webp",
     "assets/apparatus/industrial-lever.webp": "image/webp",
-    "assets/apparatus/industrial-coupling.webp": "image/webp",
     "assets/apparatus/gallery-keeper-1.webp": "image/webp",
     "assets/apparatus/gallery-keeper-2.webp": "image/webp",
     "assets/apparatus/gallery-keeper-face.webp": "image/webp",
@@ -93,6 +90,9 @@
     "assets/paper/open-book-red.webp": "image/webp",
     "assets/paper/open-book-blue.webp": "image/webp",
     "assets/instrument-house/clock-pendulum-moving.webp": "image/webp",
-    "assets/instrument-house/clock-hall-running.webp": "image/webp"
+    "assets/instrument-house/clock-hall-running.webp": "image/webp",
+    "assets/apparatus/generator-housing.webp": "image/webp",
+    "assets/apparatus/generator-bearing.webp": "image/webp",
+    "assets/apparatus/generator-brass-texture.webp": "image/webp"
   }
 }

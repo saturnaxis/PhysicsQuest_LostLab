@@ -63,7 +63,7 @@ const houseMoveRegions = {
     'stair-to-timing-workshop': {forward:[30,18,79,77]},
     'timing-workshop': {left:[0,23,14,78],right:[84,25,100,70]},
     'certification-office': {left:[0,20,16,61],forward:[79,18,100,73]},
-    'generator-room': {forward:[59,8,82,51]},
+    'generator-room': {forward:[77,19,98,63],back:[68,86,97,100]},
     'stair-to-tram-platform': {forward:[34,15,65,76]},
     'tram-platform': {forward:[37,15,77,48]},
     'tram-ride': {forward:[20,17,83,77]},
@@ -286,9 +286,9 @@ const houseClues = {
     'ih-inspector': ['Inspector’s log · 20 October', () => 'E. Okafor — The caliper in the Fitting Workshop still zeros cleanly. I trust its readings over the old stock labels. The generator landing remains sealed until both slips are filed.'],
     'ih-scale': ['Pendulum length scale', () => 'Length L is marked along the rod from the pivot to the centre of the bob, in metres. The gravity scale labels g in m/s², or length divided by time squared.'],
     'ih-period-mark': ['Reference clock witness mark', () => 'A complete period returns the bob to the same mark moving in the same direction. The reference clock reports the interval in seconds.'],
-    'ih-coupling': ['Coupling service plate', () => 'Coupling flats: 1.20 cm. Tool jaws must seat squarely before the drive restarts. 1 cm = 10 mm.'],
+    'ih-coupling': ['Coupling service plate', () => 'Captive clamp screw · width across flats: 1.20 cm. Convert to millimeters and choose a wrench that grips both flats. The split sleeve joins the aligned input and generator shafts; tighten the remaining screw before starting the drive. 1 cm = 10 mm.'],
     'ih-tool-tray': ['Tool tray markings', () => 'The coupling tools have stamped spans of 10.0 mm, 12.0 mm, and 14.0 mm.'],
-    'ih-generator-log': ['Generator shift log · 21 October', () => 'M. Vale — The coupling slipped when the jaws rocked. After seating it squarely, the roof supply lamp lit. That lamp is visible through the stair grille. Take the roof stair to the tram when the lamp is lit.'],
+    'ih-generator-log': ['Generator shift log · 21 October', () => 'M. Vale — The sleeve slipped before its final clamp screw was tightened. A correctly fitting wrench secures the screw; withdraw the wrench before engaging the drive. The supply lamp lights when the coupled shafts turn together. Take the roof stair to the tram once the drive is running.'],
     'ih-route': ['Tram route plate', () => 'NORTH: Maintenance siding. SOUTH: Cartography Tower.'],
     'ih-interlock': ['Brake and gate interlock plate', () => 'The gate must be closed before the brake releases. Traction cuts out with an open gate or engaged brake.'],
     'ih-roof-lamp': ['Tram supply lamp', () => 'GREEN: generator supply available. This same lamp is visible from the roof stair.'],
@@ -903,7 +903,7 @@ const houseActions = {'clock-service':openReferenceClock, fit: houseFit, time: h
     generator: openGenerator, tram: openTram, towernote: showTowerArrival, ...discoveryActions};
 const houseRepairViews = {
     'timing-workshop': ['timing', 'The timing comparison has not been verified.', 'The timing comparison is verified; the reference register is ready.'],
-    'generator-room': ['generator', 'The generator flywheel is stopped.', 'The generator is running and the supply lamp is lit.'],
+    'generator-room': ['generator', 'The generator shaft is stopped. Inspect the coupling.', 'The coupled shafts are turning together and the supply lamp is lit.'],
     'tram-platform': ['generator', 'The tram cabin is unpowered.', 'The tram cabin is lit and the wet rails reflect its light.']
 };
 function houseRepairOverlay(room) {

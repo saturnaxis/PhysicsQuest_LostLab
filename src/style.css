@@ -1430,10 +1430,6 @@ body {
 .dynamo-face,.tram-controls{width:100%;box-sizing:border-box;min-width:0}
 .generator-drive{padding:0;min-height:0;overflow:hidden;background:#27251f}
 .photo-industrial-drive{width:100%;height:auto;display:block}
-.industrial-tool{display:none;transform-origin:0 0;transform:rotate(58deg)}
-.generator-drive[data-tool-fit=blocked] .industrial-tool{display:block;transform:translate(12px,18px) rotate(58deg) scale(.82)}
-.generator-drive[data-tool-fit=seated] .industrial-tool{display:block}
-.generator-drive[data-tool-fit=slipping] .industrial-tool{display:block;transform:rotate(49deg) scale(1.13)}
 .generator-drive.running .industrial-tool{display:none!important}
 .generator-drive.running .industrial-supply-lamp{fill:#c3ed9a;filter:drop-shadow(0 0 5px #9be16b)}
 .dynamo-face .spanner-profile{width:100%;max-width:115px;height:42px;object-fit:contain;filter:drop-shadow(1px 3px 2px #0008)}
@@ -1446,10 +1442,6 @@ body {
 .photo-tram-console .tram-tag{position:static;font-size:clamp(.65rem,2vw,.85rem);text-align:center;color:#f6e6bd;white-space:normal}
 .photo-traction{display:flex;gap:.5rem;align-items:center;justify-content:center;min-height:44px;width:100%}.photo-traction img{height:55px;width:25px;object-fit:contain;transform:rotate(28deg)}
 @media(prefers-reduced-motion:no-preference){
- .generator-drive.running .industrial-wheel{animation:gear-turn 2.4s linear infinite}.generator-drive.running .industrial-pulley,.generator-drive.running .industrial-coupling{animation:gear-turn 1.385s linear infinite}
- .generator-drive.running .industrial-belt{animation:industrial-belt-motion .36s linear infinite}@keyframes industrial-belt-motion{to{stroke-dashoffset:-7}}
- .generator-drive[data-tool-fit=seated] .industrial-tool{animation:industrial-seat .55s ease-out both}@keyframes industrial-seat{from{transform:translate(21px,24px) rotate(58deg)}to{transform:rotate(58deg)}}
- .generator-drive[data-tool-fit=slipping] .industrial-tool{animation:industrial-slip .35s ease-in-out 2 alternate}@keyframes industrial-slip{from{transform:rotate(42deg) scale(1.13)}to{transform:rotate(64deg) scale(1.13)}}
  .photo-tram-arm{transition:transform .25s ease-out}
 }
 
@@ -1618,3 +1610,32 @@ body {
 #houseRoomStatus:empty{display:none}
 @media(hover:hover) and (pointer:fine){#room:has(.house-scene){grid-template-rows:auto minmax(0,1fr) auto}}
 @media(any-pointer:coarse) and (orientation:landscape) and (max-height:540px){#room:has(.house-scene)>#houseRoomStatus:not(:empty){grid-area:2/2;align-self:start;overflow:auto;max-height:100%;overflow-wrap:anywhere}}
+
+/* v0.1.66 — one coaxial shaft assembly, actual bolt tightening, then guarded rotation. */
+.industrial-tool{display:none;transform-origin:0 0;transform:rotate(52deg)}
+.generator-drive[data-tool-fit=blocked] .industrial-tool{display:block;transform:translate(17px,25px) rotate(52deg) scale(.83)}
+.generator-drive[data-tool-fit=slipping] .industrial-tool{display:block;transform:rotate(52deg) scale(1.17)}
+.generator-service-bolt{transform-origin:0 0;transform:scale(1.13)}
+.generator-drive:is([data-tool-fit=seated],[data-tool-fit=running]) .generator-service-bolt{transform:rotate(60deg);}
+.generator-drive:is([data-tool-fit=seated],[data-tool-fit=running]) .generator-bolt-seat{stroke:#d4b47a;fill:#76572e}
+.generator-running-only{display:none}.generator-drive.running .generator-running-only{display:inline}
+.generator-drive.running :is(.generator-idle-label,.generator-service-label){display:none}
+.generator-clamp-face{transform-origin:260px 134px;transform-box:view-box}
+[data-room="generator-room"] .repair-motion{background:none}
+[data-room="generator-room"] .repair-light{left:53%;top:34%;width:3%;height:4%}
+@media(prefers-reduced-motion:no-preference){
+ .generator-drive[data-tool-fit=slipping] .industrial-tool{animation:generator-slip .28s ease-in-out 2 alternate}
+ .generator-drive.tightening .industrial-tool{display:block;animation:generator-tighten-tool 1s ease-in-out both}
+ .generator-drive.tightening .generator-service-bolt{animation:generator-tighten-bolt 1s ease-in-out both}
+ .generator-drive.running .generator-shaft-motion{animation:generator-shaft-roll .48s linear infinite}
+ .generator-drive.running .generator-sleeve-motion{animation:generator-sleeve-roll .96s linear infinite}
+ .generator-drive.running .generator-clamp-face{animation:generator-clamp-orbit .96s linear infinite}
+ @keyframes generator-slip{from{transform:rotate(43deg) scale(1.17)}to{transform:rotate(61deg) scale(1.17)}}
+ @keyframes generator-tighten-tool{0%{transform:translate(21px,27px) rotate(52deg)}24%{transform:rotate(52deg)}68%{transform:rotate(112deg)}99%{transform:translate(-17px,42px) rotate(112deg);opacity:1}100%{transform:translate(-17px,42px) rotate(112deg);opacity:0}}
+ @keyframes generator-tighten-bolt{0%,24%{transform:scale(1.13)}68%,100%{transform:rotate(60deg)}}
+ @keyframes generator-shaft-roll{to{transform:translateY(19px)}}
+ @keyframes generator-sleeve-roll{to{transform:translateY(39px)}}
+ @keyframes generator-clamp-orbit{0%,100%{transform:scaleY(1);opacity:1}25%{transform:translateY(30px) scaleY(.03);opacity:.6}26%,74%{opacity:0}75%{transform:translateY(-30px) scaleY(.03);opacity:.6}}
+}
+
+.generator-drive.tightening .generator-service-label{visibility:hidden}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.66
+
+- Replace the disconnected generator drive illustration with a coaxial split-clamp shaft assembly, a captive screw that turns with the properly sized wrench, and a guarded running state. Retain the 1.20 cm to 12.0 mm conversion, existing two actions, timing and certificate interlocks, and saved coupling state.
+- Add a native 1254×1254 Generator Room background with scene-derived machine housings and corrected clue, stair and supply indicator positions. Retire the three superseded drive illustrations.
+- Extend regression tests for wrong-sized tools, tightening, guard closure and revisiting the secured coupling.
+
 ## 0.1.65
 
 - Integrate the loupe into the actual caliper and timing gear artwork; preserve live instrument controls and survey inspection. Animate the extracted Clock Hall pendulum after repair, align restoration lighting to physical features, improve title and status styling, and replace Reference Archive with a dedicated 1254-pixel square environment aligned to the established floor plan.

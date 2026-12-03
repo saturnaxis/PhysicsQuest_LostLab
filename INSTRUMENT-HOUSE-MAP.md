@@ -1,6 +1,6 @@
 # Instrument House — authoritative internal floor plan
 
-Revision v0.1.65. Developer reference for scene composition. This is a schematic topology, not a scale architectural drawing. The runtime source of truth is `houseFloorPlan` and `houseConnections` in `src/js/instrument-house.js`; the player's visited-room map uses those same coordinates. All room IDs are retained, including older checkpoint IDs for retired transition views (normalized on load).
+Revision v0.1.66. Developer reference for scene composition. This is a schematic topology, not a scale architectural drawing. The runtime source of truth is `houseFloorPlan` and `houseConnections` in `src/js/instrument-house.js`; the player's visited-room map uses those same coordinates. All room IDs are retained, including older checkpoint IDs for retired transition views (normalized on load).
 
 ## Fixed layout
 
@@ -69,3 +69,5 @@ Retired three confusing optional cross-links: archive passage ↔ reference arch
 The v0.1.64 Timing Workshop preserves the existing two side passages and rear stair relation. Its central gear bench, left drawing, foreground plate and log now use updated inspection coordinates.
 
 The v0.1.65 Reference Archive has a left doorway looking directly back toward the Clock Hall, foreground notebook, and a right-hand pendulum bench. Navigation and inspection regions are registered to these features; no topology changes.
+
+The v0.1.66 Generator Room uses a 1254-square image: guarded generator and coupling to the left, gauge panel above, tray and log on the foreground bench, and a forward stair on the right. Back is the unobstructed lower-right aisle. No topology changes.
