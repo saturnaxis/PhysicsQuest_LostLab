@@ -1566,3 +1566,6 @@ body {
 .house-scene{background:#141713}
 .house-scene[data-room="stair-to-timing-workshop"] .landing-plaque{top:9%;left:6%}
 .house-scene[data-room="tram-ride"] .tram-arrival-sign{top:6%}
+
+/* Floor plan can scroll inside the existing dialog; scene navigation remains invisible. */
+#routeBlueprint .house-floor-blueprint{width:100%;max-width:616px;height:auto}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.62
+
+- Establish a fixed, floor-aligned Instrument House plan and reciprocal door connections as the sole navigation source. Forward cursors follow the open Clock Hall arch, certification door and roof stairs; invisible left/right/back hotspots remain consistent. Remove progress-dependent collar teleport and redundant optional cross-links, preserving every investigation and checkpoint room. The Field Satchel map uses the same plan.
+
 ## 0.1.61
 
 - Restore immersive cursor-only movement in the Instrument House. Preserve explicit cardinal route definitions, align invisible movement regions with the scene, exclude clue and apparatus bounds, and remove permanent navigation rails. Add matching keyboard movement and retain optional hotspot assistance and touch interaction.
