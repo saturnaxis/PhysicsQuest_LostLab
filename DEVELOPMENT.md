@@ -175,3 +175,27 @@ Certification Office is a dedicated native 1254-square render. Three unused disc
 
 ## v0.1.69 narrative surfaces
 Portal recesses are composited into the original 657 × 692 ring photograph at its existing mounts; no new core, location, glow, or activation. Existing blank book and masonry textures provide flexible field-book sheets and carved-inscription presentation; these are texture composites, not new high-resolution generated backgrounds. The awakening uses the existing darkened Arrival Hall with reduced-motion support. All content stays live and exportable. Outstanding native high-resolution environments from v0.1.68 remain outstanding. No new promotional artwork, file retirements, or physics changes.
+
+## v0.1.70 mechanical immersion
+Two short photographic texture strips derived from the existing full-resolution rooms animate the visible timing rim and a shaft surface only after restoration. The rim animation is illustrative, not an exact simulation of the gear train or reference frequency; the shaft texture roll preserves the housing and does not imply a new engineering model. Both are registered to the original scene pixels and hidden in reduced-motion mode. Room animations pause during modal inspection. Locked certification and roof passages now report the missing requirement when attempted by mouse, touch or keyboard; actual movement remains gated. Remaining low-resolution tram, stair, landing and discovery room masters are not replaced in this pass. No new promotional or summary art is included. No file retirements.
+
+## v0.1.71 Chapter 1 release candidate
+Repeated CSS background URLs now share a single custom property per image in the standalone build; the development stylesheet and manifest stay unchanged. Certification and Timing Workshop WebP recompressions preserve 1254-square dimensions and passed SSIM >= 0.985 and edge PSNR >= 35 dB versus the v0.1.70 assets; timing motion was recomputed to match. The Brass Caliper is 80 kb/s stereo at 44.1 kHz: decoded sample count unchanged, RMS -0.44 dB, waveform correlation 0.99924, boundary sample jump zero. Solitary Waltz candidates failed the peak guard and were rejected; Chapter 4 audio unchanged. No claim of a human audio audition. The asset manifest is authoritative; unregistered legacy files are not embedded. Retired files (delete from existing checkout for cleanup; not needed for building):
+- `src/assets/apparatus/archive.webp`
+- `src/assets/apparatus/caliper.webp`
+- `src/assets/apparatus/clock.webp`
+- `src/assets/apparatus/divider.webp`
+- `src/assets/apparatus/fitting.webp`
+- `src/assets/apparatus/generator.webp`
+- `src/assets/apparatus/press.webp`
+- `src/assets/apparatus/tram.webp`
+- `src/assets/polish/archive.webp`
+- `src/assets/polish/clock.webp`
+- `src/assets/polish/press.webp`
+- `src/assets/polish/timer.webp`
+
+### Classroom acceptance (not yet performed)
+- Run the Chapter 1 campaign and independent assignment with first-time representative students; target approximately 45–60 min including calculations and investigation, without a walkthrough or forced extra travel. Record completion times, incorrect attempts, hints used, optional exploration time, and any correct rounded response rejected. Review confusing transitions before adding content.
+- Verify actual iOS and Android touch, rotation/fullscreen, sound and save/load in a normal browser, including native persistence and offline checkpoint download/import. Run both reduced and normal motion. Listen to loop seams and compare compressed music against v0.1.70.
+- Outstanding environment masters: rooftop tram platform (512 square), four discovery rooms (623 square), lower/middle/upper stairs (519/542/850 square), tram boarding (372×282), crossing (717 square), tower landing (230×129). Preserve artwork and fixed map until suitable dedicated room renders are available. No promotional layouts or collage crops. These are not high-resolution replacements.
+- This is a candidate, not a classroom-validated final release. Obtain owner acceptance before v0.2.00. Chapters 2–3 are deferred; Chapter 4 mechanics and media remain intact.

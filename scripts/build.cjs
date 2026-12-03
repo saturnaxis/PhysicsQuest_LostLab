@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { Script } = require('node:vm');
+const {deduplicateCssAssets} = require('./asset-css.cjs');
 const root = path.resolve(__dirname, '..');
 const {version} = require('../package.json');
 
@@ -32,6 +33,7 @@ for (const reference of references) {
   if (!Object.hasOwn(manifest.assets, reference))
     throw Error(`Unregistered asset reference: ${reference}`);
 }
+css=deduplicateCssAssets(css,assetEntries);
 let page = source;
 let physicsInline = physics;
 for (const [name, mime] of assetEntries) {

@@ -97,6 +97,8 @@
     "assets/apparatus/service-key.webp": "image/webp",
     "assets/apparatus/cabinet-oak.webp": "image/webp",
     "assets/paper/field-paper.webp": "image/webp",
-    "assets/paper/stone-grain.webp": "image/webp"
+    "assets/paper/stone-grain.webp": "image/webp",
+    "assets/instrument-house/timing-rim-motion.webp": "image/webp",
+    "assets/instrument-house/generator-shaft-motion.webp": "image/webp"
   }
 }

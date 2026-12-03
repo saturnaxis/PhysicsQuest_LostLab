@@ -52,7 +52,7 @@ function openGenerator() {
         <p class="machine-legend">The sleeve joins two aligned shafts. One clamp screw is secure; tighten the remaining captive screw with the matching wrench, then engage the drive.</p><div class="collar-tray" role="group" aria-label="Coupling tools">
           ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}><img class="spanner-profile" src="assets/apparatus/industrial-spanner.webp" alt="">${size.toFixed(1)} mm</button>`).join('')}
         </div>
-        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Tighten coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator||!houseState.couplingSeated?'disabled':''}>Engage main drive</button><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button><div id="generatorRecordNote" class="drawer-note" hidden></div>
+        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Tighten coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator?'disabled':''} aria-disabled="${Boolean(houseState.generator||!houseState.couplingSeated)}">Engage main drive</button><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button><div id="generatorRecordNote" class="drawer-note" hidden></div>
         <p id="generatorStatus" class="feedback ${houseState.generator ? 'good' : ''}" role="status">${houseState.generator ? 'Drive running. Power is available at the roof tram.' : ''}</p>`);
     let selected = null;
     const tools = [...houseDetail.querySelectorAll('[data-tool]')];
@@ -82,14 +82,19 @@ function openGenerator() {
         houseState.couplingSeated=true; saveHouse();
         // The saved state records the completed tightening, not a wrench left attached.
         const engage=$('engageGenerator');
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) engage.disabled=false;
-        else { drive.classList.add('tightening'); setTimeout(()=>{if(drive.isConnected){drive.classList.remove('tightening');engage.disabled=false;}},1000); }
+        const releaseDrive=()=>{engage.disabled=false;engage.setAttribute('aria-disabled','false');};
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) releaseDrive();
+        else { drive.classList.add('tightening'); setTimeout(()=>{if(drive.isConnected){drive.classList.remove('tightening');releaseDrive();}},1000); }
         $('testGenerator').disabled=true; for(const tool of tools)tool.disabled=true;
         houseDetail.querySelector('.generator-interlocks span:last-child').textContent='Coupling tightened'; stationAmbient.cue('latch');
     };
     $('generatorRecord').onclick=()=>{const text='18 October · The main supply log records normal output until the emergency shutdown. The timing relay and bearing channel were logged separately. This does not establish which failed first. — E. Okafor';$('generatorRecordNote').hidden=false;$('generatorRecordNote').textContent=text;if(!houseState.generatorRecordRead){houseState.generatorRecordRead=true;houseLog('Observation','Generator incident trace',text);}stationAmbient.cue('paper');};
     $('engageGenerator').onclick=()=>{
-        if(houseState.generator||!houseState.couplingSeated||!houseState.certified||!houseState.timing)return;
+        if(houseState.generator)return;
+        if(!houseState.couplingSeated||!houseState.certified||!houseState.timing||$('generatorDrive').classList.contains('tightening')) {
+            const text=!houseState.couplingSeated?'The main drive is locked. Tighten the captive clamp screw first.':!houseState.certified?'The main drive is locked. A certified instrument is required.':!houseState.timing?'The main drive is locked. Verify the reference timing first.':'The wrench is still engaged. Wait for it to withdraw before starting the drive.';
+            houseFeedback('generatorStatus',{ok:false,text});stationAmbient.cue('latch');return;
+        }
         houseState.generator = true;
         $('generatorRecord').hidden=false; $('engageGenerator').disabled=true;
         houseFeedback('generatorStatus',{ok:true,text:'The service guard closes. Both shafts rotate together through the secured coupling, and the rooftop supply lamp lights.'});

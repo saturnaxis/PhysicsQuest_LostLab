@@ -909,7 +909,7 @@ const houseRepairViews = {
 };
 function houseRepairOverlay(room) {
     if (!houseRepairViews[room]) return '';
-    return `<div class="repair-effects" aria-hidden="true"><i class="repair-motion"></i><i class="repair-light"></i></div>
+    return `<div class="repair-effects" aria-hidden="true"><i class="repair-motion"></i><i class="repair-light"></i>${room==='timing-workshop'?'<span class="room-running-photo timing-rim-motion"></span>':room==='generator-room'?'<span class="room-running-photo generator-shaft-motion"></span>':''}</div>
         <span id="houseRepairStatus" class="sr" role="status"></span>`;
 }
 function updateHouseRoom() {
@@ -948,8 +948,9 @@ function updateHouseRoom() {
         button.dataset.houseTarget=houseFlights.some(f=>f.id===room)&&button.dataset.direction==='forward'?'climb':destination;
         const name=destination==='pantheon'?'Pantheon Walk':house.rooms.find(r=>r.id===destination)?.title;
         button.setAttribute('aria-label',button.dataset.direction[0].toUpperCase()+button.dataset.direction.slice(1)+' · '+name);
-        button.disabled=destination!=='pantheon' && !houseCanEnter(destination,houseState);
-        if(button.disabled) button.setAttribute('aria-label',button.getAttribute('aria-label')+' · Locked until restoration');
+        const locked=destination!=='pantheon' && !houseCanEnter(destination,houseState);
+        button.setAttribute('aria-disabled',String(locked));
+        if(locked) button.setAttribute('aria-label',button.getAttribute('aria-label')+' · Locked until restoration');
     }
 
 }
@@ -996,6 +997,12 @@ function renderHouse() {
     for (const target of $('room').querySelectorAll('[data-house-target]')) {
         target.onclick = () => {
             const action = target.dataset.houseTarget;
+            if (target.dataset.houseExit && target.getAttribute('aria-disabled')==='true') {
+                const destination=target.dataset.houseExit;
+                $('houseRoomStatus').textContent=destination==='generator-room'?'The green door is locked. Complete the certification press first.':destination==='stair-to-tram-platform'?'The roof access is locked. Secure the coupling and engage the main drive first.':'This passage is not ready for service.';
+                stationAmbient.cue('latch');
+                return;
+            }
             if (target.dataset.houseExit==='pantheon') {
                 movePantheon(pantheonLength);
             } else if (target.dataset.houseExit) {

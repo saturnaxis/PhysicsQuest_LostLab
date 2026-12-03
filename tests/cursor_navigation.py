@@ -11,7 +11,7 @@ with sync_playwright() as p:
   def room(r):expect(q.locator('#houseScene')).to_have_attribute('data-room',r)
   def check():
    nav=q.locator('#houseScene [data-direction]');assert nav.count()>0
-   values=nav.evaluate_all('els=>els.map(e=>({direction:e.dataset.direction,cursor:e.dataset.cursor,css:getComputedStyle(e).cursor,background:getComputedStyle(e).backgroundColor,before:getComputedStyle(e,"::before").content,after:getComputedStyle(e,"::after").content,inside:!!e.closest("#houseScene"),svg:!!e.querySelector("svg"),disabled:e.disabled,hit:(()=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e})()}))')
+   values=nav.evaluate_all('els=>els.map(e=>({direction:e.dataset.direction,cursor:e.dataset.cursor,css:getComputedStyle(e).cursor,background:getComputedStyle(e).backgroundColor,before:getComputedStyle(e,"::before").content,after:getComputedStyle(e,"::after").content,inside:!!e.closest("#houseScene"),svg:!!e.querySelector("svg"),disabled:e.disabled||e.getAttribute("aria-disabled")==="true",hit:(()=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e})()}))')
    assert len({v['direction'] for v in values})==len(values)
    for v in values:
     assert v['direction']==v['cursor'] and v['inside'] and not v['svg'],v
@@ -27,7 +27,7 @@ with sync_playwright() as p:
   click('[data-house-target="clock-service"]');expect(q.locator('#houseDetail')).to_be_visible();click('#closeHouseDetail');room('clock-hall');check()
   if mobile:move('forward','stair-to-fitting-workshop')
   else:q.locator('#room').focus();q.keyboard.press('ArrowUp');room('stair-to-fitting-workshop');check()
-  move('forward','fitting-workshop');move('right','stair-to-timing-workshop');move('forward','timing-workshop');move('right','certification-office');expect(q.locator('[data-direction="forward"]')).to_be_disabled();q.locator('#room').focus();q.keyboard.press('ArrowUp');room('certification-office');check()
+  move('forward','fitting-workshop');move('right','stair-to-timing-workshop');move('forward','timing-workshop');move('right','certification-office');expect(q.locator('[data-direction="forward"]')).to_be_disabled();q.locator('#room').focus();q.keyboard.press('ArrowUp');room('certification-office');expect(q.locator('#houseRoomStatus')).to_contain_text('Complete the certification press');check()
   # Highlighting is optional and restores the unobstructed scene when disabled.
   q.evaluate('document.body.classList.add("show-hotspots")');assert q.locator('[data-direction="left"]').evaluate('e=>getComputedStyle(e,"::after").content')=='"left"';q.evaluate('document.body.classList.remove("show-hotspots")');check();move('left','timing-workshop');assert not errs,errs
   print(('Mobile touch' if mobile else 'Desktop cursor/keyboard')+' navigation passed',flush=True);q.close()

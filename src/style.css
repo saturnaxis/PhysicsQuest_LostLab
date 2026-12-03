@@ -1693,3 +1693,19 @@ body {
 #rearRecordText{background:repeating-linear-gradient(transparent 0 22px,#8799a62c 22px 23px),url(assets/paper/field-paper.webp) center/cover;border:1px solid #9f8c69;color:#3b4346;font: .96rem/1.55 Georgia,serif;padding:1.15rem;}
 .arrival-stone{background:linear-gradient(145deg,#d5d2bfbe,#a8a18ca8),url(assets/paper/stone-grain.webp) 0 0/182px 112px repeat;color:#282a24;border:5px ridge #9b927a;box-shadow:inset 0 0 12px #544b3c70,0 4px 8px #0007;text-shadow:0 1px #f9f2d688;font-family:Georgia,serif;padding:clamp(1.15rem,4vw,2rem);}
 @media(max-width:650px){#journalBody,.open-book[data-binding=field]{background:linear-gradient(90deg,#a48b6233,transparent 7%,transparent 94%,#a48b6233),url(assets/paper/field-paper.webp) center/704px 1240px repeat;padding:.8rem;border-width:5px}.open-book[data-binding=field]{grid-template-columns:1fr;gap:.5rem}.open-book[data-binding=field] section{padding:.25rem .2rem}.arrival-awakening{min-height:0;padding:1.4rem 1rem}}
+
+/* v0.1.70: registered photo-based room motion; never animate fixed housing. */
+.room-running-photo{position:absolute;display:none;pointer-events:none;background-repeat:no-repeat;background-size:1200% 100%;}
+.timing-rim-motion{left:44.258373%;top:36.523126%;width:13.237640%;height:14.274322%;background-image:url(assets/instrument-house/timing-rim-motion.webp)}
+.room-running-photo.generator-shaft-motion{left:33.094099%;top:49.840510%;width:6.539075%;height:4.704944%;background-image:url(assets/instrument-house/generator-shaft-motion.webp)}
+[data-room="timing-workshop"] .repair-motion{display:none}
+@media(prefers-reduced-motion:no-preference){
+ [data-repair-powered="true"] .room-running-photo{display:block;}
+ [data-repair-powered="true"] .timing-rim-motion{animation:room-photo-roll 1.8s steps(12,end) infinite}
+ [data-repair-powered="true"] .room-running-photo.generator-shaft-motion{animation:room-photo-roll .96s steps(12,end) infinite}
+ @keyframes room-photo-roll{from{background-position:0 0}to{background-position:109.090909% 0}}
+ body:has(dialog[open]) .room-running-photo{animation-play-state:paused}
+}
+.house-scene .house-direction[aria-disabled="true"]{cursor:not-allowed;pointer-events:auto;opacity:1}
+.house-scene .house-direction[aria-disabled="true"]:focus-visible{outline:2px dashed #d8af77}
+.show-hotspots .house-scene .house-direction[aria-disabled="true"]::after{content:"locked"!important}

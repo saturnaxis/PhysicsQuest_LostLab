@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.71
+
+- Prepare the Chapter 1 release candidate: share repeated embedded CSS images, retain native scene dimensions, reduce the Instrument House music bitrate after objective decoding checks, retire twelve unregistered legacy artwork files, and preserve offline behavior. Include explicit deployment cleanup and a classroom acceptance checklist in DEVELOPMENT.md.
+
+## 0.1.70
+
+- Add state-linked photographic motion to the visible timing rim and generator shaft, with stationary supports, reduced-motion stills, paused room motion during inspections, and local feedback on locked certification and roof doors. Preserve fixed routes and all physics.
+
 ## 0.1.69
 
 - Integrate three shaped empty socket recesses into the existing portal photograph, using accessible transparent inspection targets. The ring remains dormant. Give the research journal and chapter finale a flexible field-book texture; style official orders, field records, dispatch slips, inlet records and statue inscriptions with distinct material treatments. Present the awakening against the hall instead of on a paper scrap. Preserve all lore, evidence gates, text and exports. No promotional graphics included.

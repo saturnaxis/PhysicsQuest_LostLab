@@ -23,3 +23,5 @@ Instrument and interaction cues are synthesized in the game from noise and a sin
 - The walk uses only outdoor ambience. The forest loop is band-limited and re-encoded. The crossing uses the existing river bed.
 
 The Instrument House and Arrival Hall use the existing room tone and synthesized interaction cues.
+
+v0.1.71: The Brass Caliper is re-encoded at 80 kb/s stereo, 44.1 kHz. Decoded length is unchanged; RMS is approximately 0.44 dB lower, and the measured end/start sample discontinuity remains zero. Solitary Waltz and Timber and Tide retain their previous encodings. Human listening comparison remains outstanding.

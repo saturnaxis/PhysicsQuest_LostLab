@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.69
+Last reviewed release: v0.1.71
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -158,3 +158,5 @@ Show a visible power path from the input shaft to the output shaft. A wrench ope
 
 ### Narrative surfaces
 Use physically integrated recesses and invisible labeled targets, and do not show a portal activation before the campaign earns all three cores. Reuse page/material textures without stretching artwork behind long entries. Keep live selectable text, readable numerical values, and document-family distinctions. Awakening is a recollection, not a found document. Reject promotional layouts as source assets.
+- Room-scale motion must be registered to the photographed mechanism, respect foreground occlusion, and leave fixed supports stationary. Do not use animation frequency as a scientific reading. Preserve the original still for reduced motion and pause nonessential room motion during inspections. Locked doors should provide local feedback without permitting passage or adding permanent arrows.
+- Optimize source assets without resampling calibrated scale imagery or increasing compression merely to meet a target size. Test image fidelity, decoded music duration and loop boundaries; do not claim listening or physical-device verification without performing it. Shared CSS images may be deduplicated in the offline bundler without changing the development stylesheet.
