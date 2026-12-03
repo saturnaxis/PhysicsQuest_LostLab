@@ -67,7 +67,7 @@ const houseMoveRegions = {
     'stair-to-tram-platform': {forward:[34,15,65,76]},
     'tram-platform': {forward:[37,15,77,48]},
     'tram-ride': {forward:[20,17,83,77]},
-    'tower-landing': {},
+    'tower-landing': {back:[34,56,50,77]},
     'reference-archive': {left:[3,25,22,67]},
     'service-gallery': {left:[4,24,28,82],right:[74,25,100,84]},
     'archive-passage': {right:[77,25,96,82]},
@@ -77,7 +77,6 @@ const houseMoveRegions = {
 const houseDefaultRegions = {forward:[30,4,70,42],back:[22,86,78,100],left:[0,25,18,75],right:[82,25,100,75]};
 function houseInspectionBounds(room, target) {
     let [, , x, y, w, h] = target;
-    if (room==='tower-landing') {const ratio=129/230;y=50+(y-50)*ratio;h*=ratio;}
     return [Math.max(0,x-w/2),Math.max(0,y-h/2),Math.min(100,x+w/2),Math.min(100,y+h/2)];
 }
 function houseBoundsOverlap(a,b) {
@@ -983,6 +982,7 @@ function renderHouse() {
         <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
           <img src="${def.art}" alt="${def.description}${flight ? ' ' + flightNote(flight, view) : ''}" width="1536" height="1536">
           ${houseRepairOverlay(room)}
+          ${room === 'tower-landing' ? '<div class="tower-landing-documents" aria-hidden="true"><span class="tower-door-notice"></span><span class="tower-crew-slip"></span><span class="tower-platform-chart"></span></div>' : ''}
           ${flight ? `<span class="landing-plaque" aria-hidden="true">${house.rooms.find(entry=>entry.id===flight.to).title}</span>` : ""}
           ${["clock-hall","fitting-workshop","timing-workshop","certification-office","generator-room","tram-platform"].includes(room) ? '<span class="house-supply-glow" aria-hidden="true"></span>' : ""}
           ${room === 'tram-ride' ? '<img class="tram-boarding-art" src="assets/polish/tram-boarding.webp" alt="Inside the boarding carriage" aria-hidden="true"><span class="tram-crossing-vignette" aria-hidden="true"></span><span class="tram-arrival-sign">Southbound · Cartography Tower</span>' : ''}

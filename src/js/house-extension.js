@@ -24,9 +24,9 @@ const extensionScenes = {
     },
     'tower-landing': {
         art: 'assets/polish/tower-arrival.webp',
-        description: 'The tram is at the Cartography Tower landing.',
-        targets: [['Read the landing notice', 'towernote', 51, 53, 36, 26],
-            ['Read alignment crew note', 'ih-tower-crew', 30, 73, 18, 13], ['Read south platform chart', 'ih-tower-map', 69, 73, 18, 13]]
+        description: 'The green and brass tram rests beside the stone Cartography Tower entrance. A landing notice is on the door, a crew slip on the carriage panel, and a route chart on the stone pier.',
+        targets: [['Read the landing notice', 'towernote', 73, 56, 13, 12],
+            ['Read alignment crew note', 'ih-tower-crew', 24, 63, 13, 12], ['Read south platform chart', 'ih-tower-map', 86, 52, 10, 12]]
     }
 };
 function stairScene(flight) {

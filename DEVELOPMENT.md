@@ -199,3 +199,7 @@ Repeated CSS background URLs now share a single custom property per image in the
 - Verify actual iOS and Android touch, rotation/fullscreen, sound and save/load in a normal browser, including native persistence and offline checkpoint download/import. Run both reduced and normal motion. Listen to loop seams and compare compressed music against v0.1.70.
 - Outstanding environment masters: rooftop tram platform (512 square), four discovery rooms (623 square), lower/middle/upper stairs (519/542/850 square), tram boarding (372×282), crossing (717 square), tower landing (230×129). Preserve artwork and fixed map until suitable dedicated room renders are available. No promotional layouts or collage crops. These are not high-resolution replacements.
 - This is a candidate, not a classroom-validated final release. Obtain owner acceptance before v0.2.00. Chapters 2–3 are deferred; Chapter 4 mechanics and media remain intact.
+
+### v0.1.72 targeted artwork fixes
+- Four Pantheon trail-marker close-ups use the new 1448 × 1086 nailed-paper board asset. Existing environmental signposts, statue inscriptions and saved evidence IDs remain unchanged.
+- Tower landing now uses the supplied native square 1254 × 1254 image instead of the 230 × 129 crop. Removed the legacy letterbox hotspot correction for that scene and aligned three records and the tram return. No other room or puzzle changes.

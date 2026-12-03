@@ -309,7 +309,12 @@ function showArrivalNote(title, text, style = 'paper') {
     const paragraph = document.createElement('p');
     paragraph.className = 'arrival-' + (style || 'paper') + (style === 'paper' || !style ? ' left-note' : '');
     paragraph.textContent = text;
-    $('arrivalNoteBody').replaceChildren(paragraph);
+    if (style === 'trail-marker') {
+        const board = document.createElement('div');
+        board.className = 'trail-marker-board';
+        board.append(paragraph);
+        $('arrivalNoteBody').replaceChildren(board);
+    } else $('arrivalNoteBody').replaceChildren(paragraph);
     $('arrivalNote').showModal();
 }
 function hallClue(key) {

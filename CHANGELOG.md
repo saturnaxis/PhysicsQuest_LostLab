@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.72
+
+- Replace the four Pantheon trail-marker inspection surfaces with weathered paper nailed to wooden boards, keeping text and evidence unchanged. Replace the low-resolution Cartography Tower tram landing with a native 1254 × 1254 background and align the notice, crew slip, route chart and return target. Preserve statue inscriptions, the chapter finale and existing routes.
+
 ## 0.1.71
 
 - Prepare the Chapter 1 release candidate: share repeated embedded CSS images, retain native scene dimensions, reduce the Instrument House music bitrate after objective decoding checks, retire twelve unregistered legacy artwork files, and preserve offline behavior. Include explicit deployment cleanup and a classroom acceptance checklist in DEVELOPMENT.md.

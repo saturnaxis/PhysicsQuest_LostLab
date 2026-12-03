@@ -80,7 +80,8 @@ function renderPantheon() {
     }
     $('pantheonMarker').onclick = () => {
         saveHallEvidence('trail-marker-' + step, markerTitle, markerText);
-        showArrivalNote(markerTitle, markerText, 'stone');
+        stationAmbient.cue('paper');
+        showArrivalNote(markerTitle, markerText, 'trail-marker');
     };
     $('pantheonNext').onclick = () => finalView ? enterCampaignHouse() : movePantheon(step + 1);
     $('pantheonBack').onclick = () => step === 1 ? moveArrival('hall') : movePantheon(step - 1);

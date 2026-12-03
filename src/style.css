@@ -1709,3 +1709,16 @@ body {
 .house-scene .house-direction[aria-disabled="true"]{cursor:not-allowed;pointer-events:auto;opacity:1}
 .house-scene .house-direction[aria-disabled="true"]:focus-visible{outline:2px dashed #d8af77}
 .show-hotspots .house-scene .house-direction[aria-disabled="true"]::after{content:"locked"!important}
+
+/* v0.1.72: readable, live trail notes on the photographed nailed paper. */
+.trail-marker-board{position:relative;display:grid;place-items:center;aspect-ratio:4/3;width:100%;margin:.5rem auto 0;background:url(assets/paper/trail-marker.webp) center/100% 100% no-repeat;box-sizing:border-box;padding:21% 16% 17%}
+.arrival-trail-marker{margin:0;color:#36291c;font:italic clamp(.88rem,2.4vw,1.27rem)/1.45 Georgia,serif;text-shadow:0 1px 1px #f3e1b366;overflow-wrap:break-word;text-align:left;width:100%;}
+@media(max-width:550px){.trail-marker-board{padding:19% 15% 16%}.arrival-trail-marker{font-size:clamp(.78rem,3.35vw,1rem);line-height:1.38}}
+/* Discreet physical paper records, attached to the new scene, not navigation overlays. */
+.tower-landing-documents{position:absolute;inset:0;pointer-events:none;z-index:0}
+.tower-landing-documents span{position:absolute;transform:translate(-50%,-50%);background:url(assets/paper/paper-scrap.webp) center/100% 100% no-repeat;filter:brightness(.79) sepia(.16) drop-shadow(1px 2px 1px #1a140f99);opacity:.93}
+.tower-door-notice{left:73%;top:56%;width:7.5%;height:4.5%;}
+.tower-crew-slip{left:24%;top:63%;width:6%;height:4.3%;rotate:-5deg}
+.tower-platform-chart{left:86%;top:52%;width:4.4%;height:5.8%;rotate:2deg}
+.tower-landing-documents span::after{content:'';position:absolute;inset:22% 18%;background:repeating-linear-gradient(0deg,transparent 0 3px,#51412e88 3px 4px,transparent 4px 6px);opacity:.65}
+.tower-platform-chart::after{background:linear-gradient(35deg,transparent 44%,#54483899 45% 49%,transparent 50%),linear-gradient(125deg,transparent 45%,#54483899 46% 49%,transparent 50%)!important}

@@ -31,10 +31,13 @@ with sync_playwright() as p:
             marker=page.locator('#pantheonMarker')
             assert marker.evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)' && getComputedStyle(el,'::before').content === 'none'")
             click('#pantheonMarker'); expect(page.locator('#arrivalNote')).to_be_visible()
-            expect(page.locator('#arrivalNoteBody')).not_to_be_empty()
+            expect(page.locator('.trail-marker-board > .arrival-trail-marker')).to_be_visible()
+            assert page.locator('.trail-marker-board').evaluate("el => getComputedStyle(el).backgroundImage.includes('data:image/webp')")
+            assert page.locator('.trail-marker-board').evaluate("el => {const a=el.getBoundingClientRect(),b=el.firstElementChild.getBoundingClientRect();return b.top>a.top+a.height*.23 && b.bottom<a.top+a.height*.82 && b.left>a.left+a.width*.10 && b.right<a.left+a.width*.90}")
+            if i==0 and os.environ.get('TRAIL_PREVIEWS'): page.locator('#arrivalNote').screenshot(path=f'/tmp/trail72-{mobile}.png')
             click('#closeArrivalNote')
             for statue in page.locator('[data-statue]').all():
-                statue.click(); expect(page.locator('#arrivalNote')).to_be_visible(); click('#closeArrivalNote')
+                statue.click(); expect(page.locator('#arrivalNote')).to_be_visible(); expect(page.locator('.arrival-stone')).to_be_visible(); click('#closeArrivalNote')
             click('#pantheonNext')
         expect(page.locator('#houseScene')).to_have_attribute('data-room','clock-hall')
         assert not errors,errors
