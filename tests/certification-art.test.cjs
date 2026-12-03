@@ -7,7 +7,7 @@ test('certification and archive use single integrated photo mechanisms with stat
  }
  for(const key of ['assets/apparatus/press.webp','assets/apparatus/archive.webp','assets/polish/press.webp','assets/polish/archive.webp'])assert.ok(!Object.hasOwn(assets,key));
  assert.match(source,/referenceSpecimen'\)\.dataset\.seated='true'/);assert.match(source,/referenceSpecimen'\)\.dataset\.seated='false'/);
- assert.match(source,/housePress'\)\.dataset\.certified='true'/);assert.match(source,/houseState\.fitSlip && houseState\.timeSlip && houseState\.uncertaintyPassed/);
+ assert.match(source,/housePress'\)\.dataset\.certified='true'/);assert.match(source,/if \(!pressReadiness\(houseState\)\.ready\)/);
  assert.match(css,/photo-press-ram/);assert.match(css,/photo-press-lever/);assert.match(css,/transform-origin:210px 30px/);
  assert.match(source,/dimensionFraction'\)\.dataset\.inverted=String\(inverse\(\)\)/);assert.match(css,/data-inverted=true\] #dimensionTop\{transform:translateY/);
  assert.match(source,/HousePhysics\.referenceTrial\(selected\)/);assert.match(source,/HousePhysics\.clearanceUncertainty\(25\.10,25\.00,\.02,\.01\)/);

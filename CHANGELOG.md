@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.63
+
+- Provide immediate local feedback when the certification seal handle is pulled before the reference instrument check and both slips are complete; preserve the original interlock. Add a dedicated high-resolution Fitting Workshop with repositioned invisible hotspots and recover a wider native roof-stair crop. Retain the fixed floor plan and existing science, saves, and progression. Other low-resolution environmental replacements remain outstanding.
+
 ## 0.1.62
 
 - Establish a fixed, floor-aligned Instrument House plan and reciprocal door connections as the sole navigation source. Forward cursors follow the open Clock Hall arch, certification door and roof stairs; invisible left/right/back hotspots remain consistent. Remove progress-dependent collar teleport and redundant optional cross-links, preserving every investigation and checkpoint room. The Field Satchel map uses the same plan.

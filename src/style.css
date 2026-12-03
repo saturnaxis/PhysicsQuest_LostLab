@@ -1569,3 +1569,6 @@ body {
 
 /* Floor plan can scroll inside the existing dialog; scene navigation remains invisible. */
 #routeBlueprint .house-floor-blueprint{width:100%;max-width:616px;height:auto}
+
+/* Certification press interlock feedback stays beside the handle. */
+#pressCaption[data-state="blocked"]{color:#f3d39c}#pressCaption.press-blocked-attempt{border-left:3px solid #e5b46c;padding:.5rem;background:#69432138}#pressCaption[data-state="ready"],#pressCaption[data-state="certified"]{color:#c6dfa6}.press-lever-target:not(:disabled){cursor:grab}

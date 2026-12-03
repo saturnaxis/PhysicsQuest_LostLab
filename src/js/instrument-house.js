@@ -59,12 +59,12 @@ const houseMoveRegions = {
     approach: {forward:[36,40,60,70]},
     'clock-hall': {forward:[61,31,80,72],left:[17,32,33,70],right:[88,30,100,72]},
     'stair-to-fitting-workshop': {forward:[30,18,79,77]},
-    'fitting-workshop': {left:[0,39,15,72],right:[86,29,100,50]},
+    'fitting-workshop': {left:[1,17,17,61],right:[85,15,100,62]},
     'stair-to-timing-workshop': {forward:[30,18,79,77]},
     'timing-workshop': {left:[0,53,15,78],right:[81,30,100,74]},
     'certification-office': {left:[0,20,16,61],forward:[79,18,100,73]},
     'generator-room': {forward:[59,8,82,51]},
-    'stair-to-tram-platform': {forward:[30,18,79,77]},
+    'stair-to-tram-platform': {forward:[34,15,65,76]},
     'tram-platform': {forward:[37,15,77,48]},
     'tram-ride': {forward:[20,17,83,77]},
     'tower-landing': {},
@@ -279,10 +279,10 @@ const houseClues = {
     'ih-stock': ['Stock bore stamps', s => `Stock bores in cm: ${s.collars.map(c => c.id + ' = ' + fmt(c.bore / 1000, 3)).join(', ')}. Read each bore in centimetres.`],
     'ih-clock': ['Reference clock log', s => `The optical sensor counted ${s.pulses} pulses in ${s.referenceSeconds} s. Treat the count and reference gate as exact. The gear sends one output pulse for each whole group selected on the divider.`],
     'ih-timer-manual': ['Divider handbook', s => `Output interval = divider count ÷ input pulse rate. The sensor compares readings to 0.01 s.`],
-    'ih-certification': ['Certification docket', () => 'Service docket: accepted clearance and timing records required. A stamped certificate releases the generator access interlock.'],
+    'ih-certification': ['Certification docket', () => 'Service docket: accepted clearance and timing records plus a seated reference instrument check at or below 0.02 mm standard uncertainty are required. A stamped certificate releases the generator access interlock.'],
     'ih-clearance': ['Maker’s clearance plate', () => 'The bore minus shaft diameter must be 0.05–0.15 mm, inclusive. One centimetre equals ten millimetres.'],
     'ih-target': ['Target interval plate', s => `The required interval is ${fmt(s.target / 100)} s. The divider accepts whole pulses from 1 to 99.`],
-    'ih-slot': ['Seal press nameplate', () => 'The left slot accepts the fitting receipt. The right slot accepts the timing receipt. Both slots release the seal handle.'],
+    'ih-slot': ['Seal press nameplate', () => 'The left slot accepts the fitting receipt. The right slot accepts the timing receipt. Both slips and a successful seated reference instrument check are required to release the seal handle.'],
     'ih-inspector': ['Inspector’s log · 20 October', () => 'E. Okafor — The caliper in the Fitting Workshop still zeros cleanly. I trust its readings over the old stock labels. The generator landing remains sealed until both slips are filed.'],
     'ih-scale': ['Pendulum length scale', () => 'Length L is marked along the rod from the pivot to the centre of the bob, in metres. The gravity scale labels g in m/s², or length divided by time squared.'],
     'ih-period-mark': ['Reference clock witness mark', () => 'A complete period returns the bob to the same mark moving in the same direction. The reference clock reports the interval in seconds.'],
@@ -698,7 +698,7 @@ function bindReferenceCase() {
         $('referenceSpecimen').classList.remove('reference-seated');void $('referenceSpecimen').offsetWidth;$('referenceSpecimen').classList.add('reference-seated');$('referenceSpecimen').dataset.seated='true';
         houseFeedback('referenceResult',{ok:trial.accepted,text:trial.accepted?'The micrometer meets the 0.02 mm uncertainty limit. Reference check passed.':`Specified uncertainty ${trial.uncertainty.toFixed(2)} mm exceeds the 0.02 mm limit. Try another instrument.`});
         houseLog('Trial','Reference instrument uncertainty',{instrument:trial.name,'Standard uncertainty (mm)':trial.uncertainty,accepted:trial.accepted});
-        if(trial.accepted){houseState.uncertaintyPassed=true;saveHouse();$('referenceTrial').disabled=true;buttons.forEach(b=>b.disabled=true);$('uncertaintyExtension').hidden=false;$('houseCertify').disabled=houseState.certified||!(houseState.fitSlip&&houseState.timeSlip);stationAmbient.cue('hit');}
+        if(trial.accepted){houseState.uncertaintyPassed=true;saveHouse();$('referenceTrial').disabled=true;buttons.forEach(b=>b.disabled=true);$('uncertaintyExtension').hidden=false;updatePressReadiness();stationAmbient.cue('hit');}
     };
     for(const button of houseDetail.querySelectorAll('[data-uncertainty-decision]'))button.onclick=()=>{
         const answer=$('clearanceU').value.trim(), n=Number(answer), result=HousePhysics.clearanceUncertainty(25.10,25.00,.02,.01);
@@ -709,18 +709,37 @@ function bindReferenceCase() {
         if(ok){houseState.uncertaintyExtension=true;saveHouse();$('clearanceU').disabled=true;houseDetail.querySelectorAll('[data-uncertainty-decision]').forEach(b=>b.disabled=true);stationAmbient.cue('hit');}
     };
 }
+// A blocked press is still inspectable: a pull explains the interlock without bypassing it.
+function pressReadiness(state) {
+    if (state.certified) return {ready:false, missing:[], message:'Certificate stamped · Released for service.'};
+    const missing=[];
+    if (!state.uncertaintyPassed) missing.push('Seat a reference instrument that meets the 0.02 mm uncertainty limit and check its specification');
+    if (!state.fitSlip) missing.push('Insert the verified fitting slip');
+    if (!state.timeSlip) missing.push('Insert the verified timing slip');
+    return {ready:missing.length===0,missing,message:missing.length?'Press locked — '+missing.join('. ')+'.':'Press ready — pull the wooden handle to stamp the certificate.'};
+}
+function updatePressReadiness(attempted=false) {
+    const readiness=pressReadiness(houseState),caption=$('pressCaption'),handle=$('houseCertify');
+    caption.textContent=(attempted && readiness.missing.length?'The handle will not move. ':'')+readiness.message;
+    caption.dataset.state=houseState.certified?'certified':readiness.ready?'ready':'blocked';
+    caption.classList.toggle('press-blocked-attempt',attempted && readiness.missing.length>0);
+    if(attempted && readiness.missing.length) caption.scrollIntoView({block:'nearest',behavior:'instant'});
+    handle.disabled=Boolean(houseState.certified);
+    handle.dataset.ready=String(readiness.ready);
+}
 function houseCertify() {
     const spec = HousePhysics.scenario(houseState.seed);
     const fit = houseState.clockCollarInstalled && houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
     const timing = houseState.timing && HousePhysics.time(spec, houseState.timing.divider, houseState.timing.predicted);
     openHouseDetail('Instrument certification press', `
-        ${referenceCaseMarkup()}<div id="housePress" class="house-press" data-certified="${Boolean(houseState.certified)}"><p class="machine-legend">Check the reference instrument and load both slips before pulling the seal press.</p><div class="press-workstation">${pressArtwork()}<button type="button" class="press-lever-target" id="houseCertify" aria-label="Pull seal press" title="Pull seal press" ${houseState.certified || !houseState.fitSlip || !houseState.timeSlip || !houseState.uncertaintyPassed ? 'disabled' : ''}></button></div><p class="press-caption" id="pressCaption" role="status">${houseState.certified?'Certificate stamped · Released for service.':'Pull the wooden handle to stamp the certificate.'}</p><div class="lab-receipt-stack">
+        ${referenceCaseMarkup()}<div id="housePress" class="house-press" data-certified="${Boolean(houseState.certified)}"><p class="machine-legend">Check the reference instrument and load both slips before pulling the seal press.</p><div class="press-workstation">${pressArtwork()}<button type="button" class="press-lever-target" id="houseCertify" aria-describedby="pressCaption" aria-label="Pull seal press" title="Pull seal press" ${houseState.certified ? 'disabled' : ''}></button></div><p class="press-caption" id="pressCaption" role="status">${esc(pressReadiness(houseState).message)}</p><div class="lab-receipt-stack">
           ${slipSlot('fitSlip', 'Fitting slip', fit?.accepted)}
           ${slipSlot('timeSlip', 'Timing slip', timing?.accepted)}
         </div>
         </div>
         <div id="houseCertificate" role="status"></div>`);
     bindReferenceCase();
+    updatePressReadiness();
     function slipSlot(id, name, available) {
         const inserted = houseState[id] || houseState.certified;
         return `<div class="slip-slot" data-inserted="${Boolean(inserted)}"><strong>${name}</strong>
@@ -738,7 +757,7 @@ function houseCertify() {
             $(id).closest('.slip-slot').dataset.inserted = 'true';
             houseDetail.querySelector(id === 'fitSlip' ? '.press-paper-fit' : '.press-paper-time').classList.add('feeding');
             $(id + 'Status').textContent = 'Slip inserted';
-            $('houseCertify').disabled = !(houseState.fitSlip && houseState.timeSlip && houseState.uncertaintyPassed) || houseState.certified;
+            updatePressReadiness();
             ($(id === 'fitSlip' ? 'timeSlip' : 'fitSlip').disabled ? $('houseCertify') :
                 $(id === 'fitSlip' ? 'timeSlip' : 'fitSlip')).focus();
             stationAmbient.cue('paper');
@@ -759,12 +778,17 @@ function houseCertify() {
             `Docket ${houseState.seed} · Instrument House`,
             `Clearance ${fmt(fit.clearance / 100)} mm`,
             `Output interval ${fmt(timing.measured / 100)} s`,
-            'Released for service · Generator stair at right'
+            'Released for service · Generator through the forward door'
         ]) + '<span class="certificate-seal" aria-hidden="true">IH</span>';
     }
     if (houseState.certified) showCertificate();
     $('houseCertify').onclick = () => {
-        if (houseState.certified || !houseState.fitSlip || !houseState.timeSlip || !houseState.uncertaintyPassed) return;
+        if (houseState.certified) return;
+        if (!pressReadiness(houseState).ready) {
+            updatePressReadiness(true);
+            stationAmbient.cue('detent');
+            return;
+        }
         $('housePress').classList.add('stamped');$('housePress').dataset.certified='true';
         houseState.certified = true;
         houseLog('Milestone', 'Instrument certificate', {
@@ -778,7 +802,7 @@ function houseCertify() {
         $('houseCertify').disabled = true;
         updateHouseRoom();
         $('houseCertificate').tabIndex = -1;
-        $('pressCaption').textContent='Certificate stamped · Released for service.';
+        updatePressReadiness();
         $('houseCertificate').focus({preventScroll:true});
     };
 }
@@ -854,9 +878,9 @@ const houseScenes = {
             ['Enter Reference Archive (optional)', 'reference-archive', 80, 54, 21, 44, 5]]
     },
     'fitting-workshop': {
-        art: 'assets/instrument-house/fitting-workshop.webp', description: 'Brass caliper and stock collars on an oak workbench, with drawings pinned to the wall.',
-        targets: [['Read caliper', 'ih-caliper', 54, 77, 83, 17, 2], ['Read stock cabinet and maker’s plate', 'ih-stock', 21, 21, 40, 33, 2], ['Read maker’s clearance plate', 'ih-clearance', 53, 32, 22, 16],
-            ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Turn right to the Timing staircase', 'stair-to-timing-workshop', 90, 44, 18, 22]]
+        art: 'assets/instrument-house/fitting-workshop.webp', description: 'A worn oak bench holds a caliper and three brass collars. The stock room opens to the left; the timing staircase rises through the right-hand arch.',
+        targets: [['Read caliper', 'ih-caliper', 49, 65, 42, 8, 2], ['Inspect stock collar bore stamps', 'ih-stock', 55, 57.8, 18, 6.2, 2], ['Read maker’s clearance plate', 'ih-clearance', 36, 27, 17, 14],
+            ['Open fitting bench', 'fit', 76, 51, 13, 10, 2], ['Turn right to the Timing staircase', 'stair-to-timing-workshop', 90, 44, 18, 22]]
     },
     'timing-workshop': {
         art: 'assets/instrument-house/timing-workshop.webp', description: 'Brass clockwork pulse controller and interval wheel beside engineering drawings.',

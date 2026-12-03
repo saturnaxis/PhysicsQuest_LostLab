@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.62
+Last reviewed release: v0.1.63
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -140,3 +140,7 @@ Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEV
 ### Environmental artwork and source resolution
 - Prefer standalone square source renders at native high resolution. Preserve exact framing and inspect every object region when replacing art. Never accept baked navigation controls or release posters as room art. Native-resolution restoration of legacy images is only an interim improvement, not a substitute for a new source render. The new Clock Hall is 1254 × 1254; the other six principal rooms remain 512 × 512 pending dedicated replacement. Keep the actual interactive clock pendulum in the mechanism rather than overlaying a second bob on the room photograph.
 - For transition views, restore available native detail without reusing identical stair scenes; keep landscape assets proportionate and remap inspection regions to the actual contained image. Lower staircase (519 square) and crossing (717 square) are recovered older original art; roof stair (600 square) is a clean crop of one new architectural render, not a full independent replacement. Middle stair, boarding and tower landing still need dedicated larger originals. The forward cursor hotspot is the single disembark control.
+
+### Interlock feedback
+- Do not silently disable the only physical action on a machine when a prerequisite is missing. A player may attempt the certification handle, but the mechanism must remain locked and explain exactly which prerequisite is missing in a local live status message. Update the message as each prerequisite is satisfied. A completed press remains stamped and cannot issue duplicate certificates.
+- Verify every environmental replacement against the fixed Instrument House floor plan, using genuine native detail and no baked-in UI or navigation arrows. Preserve the existing room art when generation fails to deliver a coherent replacement.

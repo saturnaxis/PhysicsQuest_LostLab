@@ -1,6 +1,6 @@
 # Instrument House — authoritative internal floor plan
 
-Revision v0.1.62. Developer reference for scene composition. This is a schematic topology, not a scale architectural drawing. The runtime source of truth is `houseFloorPlan` and `houseConnections` in `src/js/instrument-house.js`; the player's visited-room map uses those same coordinates. All room IDs are retained, including older checkpoint IDs for retired transition views (normalized on load).
+Revision v0.1.63. Developer reference for scene composition. This is a schematic topology, not a scale architectural drawing. The runtime source of truth is `houseFloorPlan` and `houseConnections` in `src/js/instrument-house.js`; the player's visited-room map uses those same coordinates. All room IDs are retained, including older checkpoint IDs for retired transition views (normalized on load).
 
 ## Fixed layout
 
@@ -60,7 +60,7 @@ No permanent arrows or rails. Cursor arrows appear only over valid navigation re
 
 ## Artwork continuity and limits
 
-No new backgrounds are included in this topology release. Some legacy views contain a second painted opening that no longer leads anywhere (archive passage, stock room, timing rear). Treat these as closed or non-public passages in future artwork: replace with a closed door or wall detail rather than assign a misleading route. Align active doorway positions with the door table and move normalized clue regions if the replacement artwork requires it. Keep existing apparatus silhouettes and at least three local clues. Do not regenerate all views from an identical template; each room needs a recognizable apparatus, window arrangement, and furniture. The 512 px interior and provisional transition image resolution work remains outstanding.
+The v0.1.62 topology is unchanged. In v0.1.63, the Fitting Workshop is a dedicated 1254 px square scene with the actual stock doorway at left and timing staircase at right. The upper stair uses a wider 850 px native crop. Other lower-resolution views retain their existing compositions. Some legacy views contain a second painted opening that no longer leads anywhere (archive passage, stock room, timing rear). Treat these as closed or non-public passages in future artwork: replace with a closed door or wall detail rather than assign a misleading route. Align active doorway positions with the door table and move normalized clue regions if the replacement artwork requires it. Keep existing apparatus silhouettes and at least three local clues. Do not regenerate all views from an identical template; each room needs a recognizable apparatus, window arrangement, and furniture. The 512 px interior and provisional transition image resolution work remains outstanding.
 
 ## Changes from v0.1.61
 
