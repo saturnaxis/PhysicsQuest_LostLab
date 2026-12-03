@@ -150,6 +150,7 @@ with sync_playwright() as playwright:
     assert seen == ['Zeus', 'Hera', 'Artemis', 'Hermes', 'Poseidon', 'Athena', 'Apollo', 'Hephaestus']
     expect(player.locator('#houseScene')).to_have_attribute('data-room', 'clock-hall')
     player.locator('#roomBack').click()
+    player.locator('#roomBack').click()
     expect(player.locator('.pantheon-scene')).to_have_attribute('data-step', '4')
     player.locator('#pantheonNext').click()
     player.reload()

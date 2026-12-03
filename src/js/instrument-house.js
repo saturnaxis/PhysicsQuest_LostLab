@@ -8,54 +8,49 @@ const houseGoals = ['Fit and install the reference clock collar', 'Calibrate the
 const houseDetail = $('houseDetail');
 $('closeHouseDetail').onclick = () => houseDetail.close();
 
-const houseRoutes = {
-    approach: ['clock-hall'],
-    'clock-hall': ['fitting-workshop', 'reference-archive'],
-    'fitting-workshop': ['timing-workshop'],
-    'timing-workshop': ['certification-office'],
-    'certification-office': ['generator-room'],
-    'generator-room': ['tram-platform'],
-    'tram-platform': ['tram-ride'],
-    'tram-ride': ['tower-landing'],
-    'tower-landing': [],
-    'reference-archive': []
+// Canonical building plan. All room views face the same plan north; stairs
+// have their own forward/up and back/down view. Coordinates align across floors; the tram is a separate exterior journey.
+// Each link has two explicit physical ends; no progress-dependent shortcuts.
+const houseFloorPlan = {
+    approach: [0,2,2,'Approach'],
+    'clock-hall': [0,2,1,'Clock Hall'], 'service-gallery':[0,1,1,'Service gallery'],
+    'archive-passage':[0,0,1,'Archive passage'], 'reference-archive':[0,3,1,'Archive'],
+    'stair-to-fitting-workshop':[0,2,0,'Workshop stair'],
+    'fitting-workshop':[1,2,0,'Fitting'], 'stock-room':[1,1,0,'Stock room'],
+    'stair-to-timing-workshop':[1,3,0,'Timing stair'],
+    'timing-workshop':[2,3,0,'Timing'], 'timing-rear':[2,2,0,'Timing rear'],
+    'certification-office':[2,4,0,'Certification'], 'generator-room':[2,4,-1,'Generator'],
+    'stair-to-tram-platform':[2,4,-2,'Roof stair'], 'tram-platform':[3,4,-2,'Tram platform'],
+    'tram-ride':[4,4,-2,'Sky tram'], 'tower-landing':[4,4,-3,'Tower landing']
 };
-for (const {id, from, to, retained} of houseFlights) {
-    if (retained) houseRoutes[from] = houseRoutes[from].map(destination => destination === to ? id : destination);
-    houseRoutes[id] = [to];
+// [room, exit direction, destination, reciprocal direction, connector kind]
+const houseConnections = [
+    ['approach','forward','clock-hall','back','door'],
+    ['clock-hall','left','service-gallery','right','side'],
+    ['service-gallery','left','archive-passage','right','side'],
+    ['clock-hall','right','reference-archive','left','side'],
+    ['clock-hall','forward','stair-to-fitting-workshop','back','door'],
+    ['stair-to-fitting-workshop','forward','fitting-workshop','back','stair'],
+    ['fitting-workshop','left','stock-room','right','side'],
+    ['fitting-workshop','right','stair-to-timing-workshop','back','stair-entry'],
+    ['stair-to-timing-workshop','forward','timing-workshop','back','stair'],
+    ['timing-workshop','left','timing-rear','right','side'],
+    ['timing-workshop','right','certification-office','left','side'],
+    ['certification-office','forward','generator-room','back','door'],
+    ['generator-room','forward','stair-to-tram-platform','back','door'],
+    ['stair-to-tram-platform','forward','tram-platform','back','stair'],
+    ['tram-platform','forward','tram-ride','back','tram'],
+    ['tram-ride','forward','tower-landing','back','tram']
+];
+const houseDirections = Object.fromEntries(Object.keys(houseFloorPlan).map(id=>[id,{}]));
+for(const [from,d,to,reverse] of houseConnections){
+    if(houseDirections[from][d] || houseDirections[to][reverse]) throw Error('Conflicting Instrument House door');
+    houseDirections[from][d]=to; houseDirections[to][reverse]=from;
 }
-const houseParents = Object.fromEntries(Object.entries(houseRoutes)
-    .filter(([parent]) => parent !== 'tram-ride' && !houseFlights.some(flight => flight.id === parent && !flight.retained))
-    .flatMap(([parent, children]) => children.map(child => [child, parent])));
-for (const id of discoveryRooms) houseRoutes[id] = [];
-for (const [a,b] of discoveryLinks) { houseRoutes[a].push(b); houseRoutes[b].push(a); }
-// Fixed, viewpoint-local exits. Back is a physical route, not undo history.
-// The two retained workshop stairs and roof stair remain the same rooms.
-const houseDirections = {
-    approach: {forward:'clock-hall',back:'pantheon'},
-    'clock-hall': {forward:'service-gallery',back:'approach',left:'stair-to-fitting-workshop',right:'reference-archive'},
-    'stair-to-fitting-workshop': {forward:'fitting-workshop',back:'clock-hall'},
-    'fitting-workshop': {back:'stair-to-fitting-workshop',left:'stock-room',right:'stair-to-timing-workshop'},
-    'stair-to-timing-workshop': {forward:'timing-workshop',back:'fitting-workshop'},
-    'timing-workshop': {back:'stair-to-timing-workshop',left:'timing-rear',right:'certification-office'},
-    'certification-office': {back:'timing-workshop',right:'generator-room'},
-    'generator-room': {back:'certification-office',right:'stair-to-tram-platform'},
-    'stair-to-tram-platform': {forward:'tram-platform',back:'generator-room'},
-    'tram-platform': {back:'stair-to-tram-platform'},
-    'tram-ride': {forward:'tower-landing',back:'tram-platform'},
-    'tower-landing': {back:'tram-ride'},
-    'reference-archive': {back:'clock-hall',left:'archive-passage'},
-    'service-gallery': {back:'clock-hall',left:'archive-passage'},
-    'archive-passage': {back:'service-gallery',left:'reference-archive',right:'stock-room'},
-    'stock-room': {back:'archive-passage',left:'fitting-workshop',right:'timing-rear'},
-    'timing-rear': {left:'stock-room',right:'timing-workshop'}
-};
 function houseExits(room, progress, inCampaign) {
     const exits = {...houseDirections[room]};
-    if (!inCampaign && room==='approach') delete exits.back;
-    if (room==='tram-platform' && progress.departed) exits.forward='tram-ride';
-    if (progress.collarPacked && progress.visitedRooms.includes('fitting-workshop') && room==='clock-hall') exits.left='fitting-workshop';
-    if (progress.collarPacked && progress.visitedRooms.includes('clock-hall') && room==='fitting-workshop') exits.back='clock-hall';
+    if (inCampaign && room==='approach') exits.back='pantheon';
+    if (room==='tram-platform' && !progress.departed) delete exits.forward;
     return exits;
 }
 // Preferred scene-relative movement regions [left, top, right, bottom].
@@ -67,17 +62,17 @@ const houseMoveRegions = {
     'fitting-workshop': {left:[0,39,15,72],right:[86,29,100,50]},
     'stair-to-timing-workshop': {forward:[30,18,79,77]},
     'timing-workshop': {left:[0,53,15,78],right:[81,30,100,74]},
-    'certification-office': {right:[79,18,100,73]},
-    'generator-room': {right:[59,8,82,51]},
+    'certification-office': {left:[0,20,16,61],forward:[79,18,100,73]},
+    'generator-room': {forward:[59,8,82,51]},
     'stair-to-tram-platform': {forward:[30,18,79,77]},
     'tram-platform': {forward:[37,15,77,48]},
     'tram-ride': {forward:[20,17,83,77]},
     'tower-landing': {},
     'reference-archive': {left:[0,20,16,55]},
-    'service-gallery': {left:[4,24,28,82]},
-    'archive-passage': {left:[0,12,16,48],right:[77,25,96,82]},
-    'stock-room': {left:[2,22,24,80],right:[84,15,100,71]},
-    'timing-rear': {left:[1,29,23,88],right:[84,28,100,87]}
+    'service-gallery': {left:[4,24,28,82],right:[74,25,100,84]},
+    'archive-passage': {right:[77,25,96,82]},
+    'stock-room': {right:[84,15,100,71]},
+    'timing-rear': {right:[84,28,100,87]}
 };
 const houseDefaultRegions = {forward:[30,4,70,42],back:[22,86,78,100],left:[0,25,18,75],right:[82,25,100,75]};
 function houseInspectionBounds(room, target) {
@@ -230,13 +225,9 @@ function openHouse(mode, inArrivalCampaign = false) {
     render();
     $('room').focus();
 }
-function fittingShortcut(from, to) {
-    return houseState.collarPacked && houseState.visitedRooms.includes(to) &&
-        ((from === 'clock-hall' && to === 'fitting-workshop') || (from === 'fitting-workshop' && to === 'clock-hall'));
-}
 function houseGo(room) {
     const from = houseState.location.room;
-    if (!houseCanEnter(room, houseState) || !(houseRoutes[from].includes(room) || houseParents[from] === room || fittingShortcut(from, room) || Object.values(houseExits(from,houseState,arrivalHouseActive)).includes(room))) return;
+    if (!houseCanEnter(room, houseState) || !Object.values(houseExits(from,houseState,arrivalHouseActive)).includes(room)) return;
     houseState.routeHistory = [...(houseState.routeHistory??[]),from].slice(-100);
     setHouseLocation(room, 0);
 }
@@ -495,13 +486,14 @@ function openReferenceClock() {
       <div class="clock-hatch" data-installed="${Boolean(fitted)}" id="clockShaft"><div class="clock-mechanism" ${fitted || houseState.clockCabinetOpen ? '' : 'hidden'}>${clockEscapement()}<span id="clockShaftTarget" aria-hidden="true"></span></div><button type="button" id="clockCabinet" class="clock-cabinet" ${fitted || houseState.clockCabinetOpen ? 'hidden' : ''} aria-label="Turn brass latch and open lower cabinet"><span class="sr">Open lower cabinet</span></button><img class="clock-door-art" src="assets/apparatus/clock-door.webp" alt="" aria-hidden="true" ${fitted || houseState.clockCabinetOpen ? 'hidden' : ''}></div>
       <p class="machine-legend clock-diagnosis" aria-hidden="true">${fitted ? 'REFERENCE PULSE STABLE' : 'REFERENCE BEAT INTERRUPTED'}</p>
       <p id="clockServiceStatus" class="machine-legend" role="status">${fitted ? 'Collar installed. The reference clock is running.' : carrying ? 'Collar ' + houseState.fit.collar + ' is in your satchel.' : houseState.clockCabinetOpen ? 'Bare shaft. The escapement misses beats.' : 'An irregular beat comes from behind the lower cabinet.'}</p>
-      ${fittingShortcut('clock-hall', 'fitting-workshop') ? `<button type="button" id="returnToFitting" ${fitted ? '' : 'hidden'}>Return to Fitting Workshop</button>` : ''}
+      ${carrying ? `<button type="button" id="returnToFitting" ${fitted ? '' : 'hidden'}>Leave hatch · Workshop stair ahead</button>` : ''}
       ${!fitted && carrying ? `<button type="button" class="mechanical-handle install-part" id="installClockCollar" ${houseState.clockCabinetOpen ? '' : 'disabled'}><span class="inventory-collar" aria-hidden="true"></span>Fit collar to clock shaft</button>` : ''}
       <button type="button" id="clockSecret" class="clock-compartment" ${fitted ? '' : 'hidden'}>Inspect released service compartment</button><div id="clockRecord" hidden></div>`);
     const returnToFitting = $('returnToFitting');
     if (returnToFitting) returnToFitting.onclick = () => {
         houseDetail.close();
-        houseGo('fitting-workshop');
+        // Return to the same room view; the workshop is reached via its stair.
+        $('room').focus();
     };
     $('clockCabinet').onclick = () => {
         houseState.clockCabinetOpen = true; saveHouse();
@@ -524,7 +516,7 @@ function openReferenceClock() {
     const seat = () => {
         if (!install || install.disabled || !houseState.clockCabinetOpen || houseState.clockCollarInstalled) return;
         houseState.clockCollarInstalled = true;
-        $('clockServiceStatus').textContent = 'The collar seats. The clock ticks steadily. Return to the Fitting Workshop, turn right, then climb the Timing staircase.';
+        $('clockServiceStatus').textContent = 'The collar seats. The clock ticks steadily. Use the open arch ahead and climb to the Fitting Workshop, then turn right toward the Timing staircase.';
         houseLog('Milestone', 'Reference clock repaired', 'Installed collar ' + houseState.fit.collar + ' on the clock shaft.');
         install.disabled = true;
         $('clockSecret').hidden = false;
@@ -853,18 +845,18 @@ const houseScenes = {
             ['Read the clock repair notice', 'ih-exterior-notice', 69, 57, 15, 17]]
     },
     'clock-hall': {
-        art: 'assets/instrument-house/clock-hall.webp', description: 'A tall oak regulator clock stands beside the left workshop door, an open service gallery arch and a right archive door.',
+        art: 'assets/instrument-house/clock-hall.webp', description: 'A tall oak regulator clock stands between the left service-gallery door, the open workshop-stair arch ahead and the right archive door.',
         targets: [['Read work order', 'ih-work-order', 7, 67, 13, 10],
             ['Inspect the shaft witness mark', 'ih-shaft-mark', 46, 45, 12, 19],
             ['Read clock maintenance route plate', 'ih-clock-route', 46, 8, 15, 6],
             ['Inspect reference clock service hatch', 'clock-service', 47, 65, 23, 14],
-            ['Enter Fitting Workshop', 'fitting-workshop', 20, 56, 21, 47],
+            ['Enter workshop stair', 'stair-to-fitting-workshop', 70, 51, 19, 41],
             ['Enter Reference Archive (optional)', 'reference-archive', 80, 54, 21, 44, 5]]
     },
     'fitting-workshop': {
         art: 'assets/instrument-house/fitting-workshop.webp', description: 'Brass caliper and stock collars on an oak workbench, with drawings pinned to the wall.',
         targets: [['Read caliper', 'ih-caliper', 54, 77, 83, 17, 2], ['Read stock cabinet and maker’s plate', 'ih-stock', 21, 21, 40, 33, 2], ['Read maker’s clearance plate', 'ih-clearance', 53, 32, 22, 16],
-            ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Turn right to the Timing staircase', 'timing-workshop', 90, 44, 18, 22]]
+            ['Open fitting bench', 'fit', 65, 59, 61, 18, 2], ['Turn right to the Timing staircase', 'stair-to-timing-workshop', 90, 44, 18, 22]]
     },
     'timing-workshop': {
         art: 'assets/instrument-house/timing-workshop.webp', description: 'Brass clockwork pulse controller and interval wheel beside engineering drawings.',

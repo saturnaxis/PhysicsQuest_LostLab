@@ -3,8 +3,7 @@
 const discoveryRooms = ['service-gallery','archive-passage','stock-room','timing-rear'];
 const discoveryLinks = [
     ['clock-hall','service-gallery'], ['service-gallery','archive-passage'],
-    ['archive-passage','reference-archive'], ['archive-passage','stock-room'],
-    ['stock-room','fitting-workshop'], ['stock-room','timing-rear'], ['timing-rear','timing-workshop']
+    ['stock-room','fitting-workshop'], ['timing-rear','timing-workshop']
 ];
 const discoveryFlags = ['galleryOpen','serviceToken','stockOpen','stockRecord','signalTrace','rearCover','rearRecord'];
 function validDiscovery(progress) {
@@ -22,26 +21,26 @@ const discoveryClues = {
     'ih-gallery-pipe':['Clock service line',()=> 'The upper brass conduit carries the reference signal toward the timing workshop. The gallery also leads to the archive passage.'],
     'ih-passage-map':['Service route diagram',()=> 'Signal travels from the reference clock to the divider and then to the certification press. The brass board was used to trace the three stations in that order.'],
     'ih-passage-note':['Archive margin note',()=> 'The route diagram traces signals, not the mains supply. The clock channel must be checked before the divider channel.'],
-    'ih-passage-door':['Library door plate',()=> 'The reference archive opens off this passage; the stock-room is through the opposite doorway.'],
+    'ih-passage-door':['Library door plate',()=> 'Return through the right doorway to the service gallery. The reference archive is reached from the Clock Hall.'],
     'ih-stock-stamp':['Dispatch drawer stamp',()=> 'The narrow drawer with the S-02 brass escutcheon is reserved for service records. It takes the matching tag from the service gallery.'],
     'ih-stock-note':['Stores ledger',()=> 'The spare collar shipment was checked on 17 October. The dispatch slip is filed in the locked service drawer, not with the loose stock.'],
-    'ih-stock-shelf':['Stock-room inventory',()=> 'Tools and stock parts are kept here. The fitting bench is through the left door, and the service stair leads toward the timing room.'],
+    'ih-stock-shelf':['Stock-room inventory',()=> 'Tools and stock parts are kept here. Return through the right-hand arch to the fitting bench; the Timing stair is reached from the workshop.'],
     'ih-rear-plate':['Inspection grille plate',()=> 'The inspection cover is held by two catches. Swing them clear to see the reference signal indicator.'],
     'ih-rear-conduit':['Signal conduit',()=> 'A steady beat at the inlet is evidence that the clock has been restored. The output controller is on the other side of the wall.'],
     'ih-rear-log':['Shift note',()=> 'The old inlet record is held by the inspection cover. A live reference signal releases its retaining clip.']
 };
 const discoveryScenes = {
- 'service-gallery':{art:'assets/instrument-house/service-gallery.webp',description:'A service cabinet between a library doorway and a clock-side arch.',targets:[
+ 'service-gallery':{art:'assets/instrument-house/service-gallery.webp',description:'A service cabinet between the left archive-passage doorway and the right clock-side arch.',targets:[
    ['Turn left through the library doorway','archive-passage',16,54,25,61],['Turn right toward the clock','clock-hall',85,55,25,64],
    ['Inspect the cabinet keeper marks','ih-gallery-bolts',55,49,20,7],['Read the service ledger','ih-gallery-ledger',50,23,17,9],['Follow the brass conduit','ih-gallery-pipe',32,33,10,21],['Open the service cabinet','gallery-cabinet',54,63,24,25]]},
- 'archive-passage':{art:'assets/instrument-house/archive-passage.webp',description:'A brass tracing board hangs between two doors in a book-lined passage.',targets:[
-   ['Turn left to the service gallery','service-gallery',22,57,23,59],['Turn right to the stock room','stock-room',86,55,19,60],['Turn left toward the reference archive','reference-archive',7,28,12,30],
+ 'archive-passage':{art:'assets/instrument-house/archive-passage.webp',description:'A brass tracing board hangs in a quiet book-lined passage. Return through the right doorway to the gallery.',targets:[
+   ['Turn right to the service gallery','service-gallery',86,55,19,60],
    ['Read the service route diagram','ih-passage-map',54,31,26,8],['Read the archive margin note','ih-passage-note',13,87,22,14],['Inspect the library door plate','ih-passage-door',69,64,9,10],['Trace the signal route','signal-board',54,48,28,24]]},
- 'stock-room':{art:'assets/instrument-house/stock-room.webp',description:'A bank of oak drawers and tools between a workroom and an iron stair.',targets:[
-   ['Turn left into Fitting Workshop','fitting-workshop',13,51,22,58],['Turn right up the service stair','timing-rear',92,43,15,57],['Turn back toward the archive passage','archive-passage',8,84,12,12],
+ 'stock-room':{art:'assets/instrument-house/stock-room.webp',description:'A bank of oak drawers and tools; the right-hand arch returns to the Fitting Workshop.',targets:[
+   ['Turn right into Fitting Workshop','fitting-workshop',92,43,15,57],
    ['Read the dispatch drawer stamp','ih-stock-stamp',55,51,22,7],['Read the stores ledger','ih-stock-note',42,17,18,9],['Inspect the stock shelves','ih-stock-shelf',65,32,25,20],['Inspect the dispatch drawers','stock-drawer',54,64,45,22]]},
  'timing-rear':{art:'assets/instrument-house/timing-rear.webp',description:'A service wall with a belt drive and a three-panel inspection grille.',targets:[
-   ['Turn left toward the stock room','stock-room',12,59,21,59],['Turn right into the Timing Workshop','timing-workshop',92,58,15,60],
+   ['Turn right into the Timing Workshop','timing-workshop',92,58,15,60],
    ['Read the inspection grille plate','ih-rear-plate',47,42,22,7],['Inspect the signal conduit','ih-rear-conduit',55,25,48,20],['Read the shift note','ih-rear-log',48,76,22,9],['Open the inspection grille','rear-grille',51,55,43,18]]}
 };
 function discoveryNote(flag,title,text) {

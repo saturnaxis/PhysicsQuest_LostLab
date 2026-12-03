@@ -12,23 +12,29 @@ function openExpedition(mode) {
 
 const routeMap = $('routeMapDialog');
 const blueprintLayouts = {
-    'instrument-house': {
-        approach:[0,0,'Approach'], 'clock-hall':[0,1,'Clock Hall'], 'reference-archive':[1,2,'Archive'],
-        'service-gallery':[2,1,'Service gallery'], 'archive-passage':[2,2,'Archive passage'], 'stock-room':[2,3,'Stock room'], 'timing-rear':[2,5,'Timing rear'],
-        'stair-to-fitting-workshop':[0,2,'Workshop stair'], 'fitting-workshop':[0,3,'Fitting'],
-        'stair-to-timing-workshop':[0,4,'Timing stair'], 'timing-workshop':[0,5,'Timing'],
-        'stair-to-certification-office':[0,6,'Certification stair'], 'certification-office':[0,7,'Certification'],
-        'stair-to-generator-room':[0,8,'Generator stair'], 'generator-room':[0,9,'Generator'],
-        'stair-to-tram-platform':[0,10,'Roof stair'], 'tram-platform':[0,11,'Tram platform'],
-        'tram-ride':[0,12,'Sky tram'], 'tower-landing':[0,13,'Tower landing']
-    },
     'coastal-signal-station': {
         approach:[0,0,'Entrance'], 'survey-office':[0,1,'Survey'], 'test-lab':[0,2,'Test lab'],
         'launcher-passage':[0,3,'Passage'], launcher:[0,4,'Launcher'], ferry:[0,5,'Ferry'],
         'roof-staircase':[1,3,'Roof stair'], 'roof-deck':[1,4,'Roof deck']
     }
 };
+// Render the same authoritative floor coordinates that define the doors.
+// Cross-floor connectors are identified at both ends rather than drawing a
+// diagonal through unrelated rooms. Only visited rooms appear on the player map.
+function drawHouseFloorPlan(rooms,current) {
+    const visited=new Set(rooms.map(r=>r.id));
+    const floors=[...new Set(rooms.map(r=>houseFloorPlan[r.id]?.[0]).filter(f=>f!==undefined))].sort((a,b)=>b-a);
+    const names=['Ground floor','Fitting floor','Timing and generator floor','Roof','Tram journey'];
+    const width=616, band=155;
+    const point=id=>{const [floor,x,y]=houseFloorPlan[id];const peers=Object.values(houseFloorPlan).filter(p=>p[0]===floor);const minX=Math.min(...peers.map(p=>p[1])),maxX=Math.max(...peers.map(p=>p[1])),minY=Math.min(...peers.map(p=>p[2]));return [width/2+(x-(minX+maxX)/2)*145, floors.indexOf(floor)*band+51+(y-minY)*35];};
+    const links=houseConnections.filter(([a,,b])=>visited.has(a)&&visited.has(b));
+    const panels=floors.map((floor,i)=>`<g><rect x="3" y="${i*band+3}" width="610" height="149" rx="5" fill="none" stroke="#9b8661"/><text x="15" y="${i*band+23}" fill="#59452e" font-size="13">${names[floor]}</text></g>`).join('');
+    const lines=links.filter(([a,,b])=>houseFloorPlan[a][0]===houseFloorPlan[b][0]).map(([a,,b])=>{const [x,y]=point(a),[xx,yy]=point(b);return `<path d="M${x} ${y}L${xx} ${yy}"/>`;}).join('');
+    const marks=rooms.filter(r=>houseFloorPlan[r.id]).map(({id})=>{const [x,y]=point(id),[floor,,,name]=houseFloorPlan[id];const stair=id.includes('stair');const cross=houseConnections.filter(([a,,b])=>(a===id||b===id)&&houseFloorPlan[a][0]!==houseFloorPlan[b][0]).map(([a,,b])=>{const other=a===id?b:a;const level=houseFloorPlan[other][0];return (level>floor?'↑':'↓')+' '+['G','1','2','Roof','Tram'][level];}).join(' · ');return `<g transform="translate(${x} ${y})" class="map-mark"><rect x="-69" y="-11" width="138" height="22" rx="${stair?2:7}"/>${id===current?'<rect class="map-current" x="-72" y="-14" width="144" height="28" rx="8"/>':''}<text y="4" text-anchor="middle">${esc(name)}</text>${cross?`<text y="23" text-anchor="middle" font-size="9">${cross}</text>`:''}</g>`;}).join('');
+    $('routeBlueprint').innerHTML=`<svg class="house-floor-blueprint" viewBox="0 0 ${width} ${floors.length*band}" role="img" aria-label="Visited rooms arranged by floor; paired vertical arrows indicate stairs or tram transfers"><g>${panels}</g><g class="map-lines">${lines}</g>${marks}</svg>`;
+}
 function drawBlueprint(active, rooms, current, exits) {
+    if (active.id==='instrument-house') {drawHouseFloorPlan(rooms,current);return;}
     const layout = blueprintLayouts[active.id];
     const wide = active.id === 'instrument-house';
     const point = id => [77 + 144 * layout[id][0], 30 + 36 * layout[id][1]];
@@ -62,7 +68,7 @@ $('routeMapButton').onclick = () => {
         ? Object.values(houseExits(id,houseState,arrivalHouseActive)).filter(to=>to!=='pantheon')
         : stationRoutes[id].next.filter(to => !['roof-staircase', 'launcher-passage'].includes(to));
     const rooms = active.rooms.filter(room => visited.has(room.id));
-    $('routeMapTitle').textContent = houseState ? 'Instrument House route map' : 'Station route map';
+    $('routeMapTitle').textContent = houseState ? 'Instrument House floor plan' : 'Station route map';
     drawBlueprint(active, rooms, current, exits);
     $('routeMap').replaceChildren(...rooms.map(room => {
         const item = document.createElement('li');

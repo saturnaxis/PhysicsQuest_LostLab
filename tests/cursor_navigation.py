@@ -25,10 +25,10 @@ with sync_playwright() as p:
   if os.environ.get('NAV_PREVIEW') and not mobile:q.locator('#houseScene').screenshot(path=os.environ['NAV_PREVIEW'])
   # Inspection retains its separate pointer and does not move the player.
   click('[data-house-target="clock-service"]');expect(q.locator('#houseDetail')).to_be_visible();click('#closeHouseDetail');room('clock-hall');check()
-  if mobile:move('left','stair-to-fitting-workshop')
-  else:q.locator('#room').focus();q.keyboard.press('ArrowLeft');room('stair-to-fitting-workshop');check()
-  move('forward','fitting-workshop');move('right','stair-to-timing-workshop');move('forward','timing-workshop');move('right','certification-office');expect(q.locator('[data-direction="right"]')).to_be_disabled();q.locator('#room').focus();q.keyboard.press('ArrowRight');room('certification-office');check()
+  if mobile:move('forward','stair-to-fitting-workshop')
+  else:q.locator('#room').focus();q.keyboard.press('ArrowUp');room('stair-to-fitting-workshop');check()
+  move('forward','fitting-workshop');move('right','stair-to-timing-workshop');move('forward','timing-workshop');move('right','certification-office');expect(q.locator('[data-direction="forward"]')).to_be_disabled();q.locator('#room').focus();q.keyboard.press('ArrowUp');room('certification-office');check()
   # Highlighting is optional and restores the unobstructed scene when disabled.
-  q.evaluate('document.body.classList.add("show-hotspots")');assert q.locator('[data-direction="back"]').evaluate('e=>getComputedStyle(e,"::after").content')=='"back"';q.evaluate('document.body.classList.remove("show-hotspots")');check();move('back','timing-workshop');assert not errs,errs
+  q.evaluate('document.body.classList.add("show-hotspots")');assert q.locator('[data-direction="left"]').evaluate('e=>getComputedStyle(e,"::after").content')=='"left"';q.evaluate('document.body.classList.remove("show-hotspots")');check();move('left','timing-workshop');assert not errs,errs
   print(('Mobile touch' if mobile else 'Desktop cursor/keyboard')+' navigation passed',flush=True);q.close()
  b.close()
