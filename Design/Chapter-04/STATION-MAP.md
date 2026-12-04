@@ -1,0 +1,12 @@
+# Coastal Signal Station — existing v0.1.75 route map
+Source `src/js/areas.js` (`station.rooms`, `stationRoutes`, `legacyLocation`, `backLocation`) and `src/js/rooms/`. The JSON alongside is extracted from the actual registry/routes. Unlike Instrument House, this older implementation uses recorded arrivals and legacy fallback back locations, not a verified cardinal grid. Preserve it; the definitive future architectural plan requires a dedicated design pass.
+
+```text
+Approach (road → track → bluff → path → yard → door → threshold)
+  → Survey Office [receiver alignment]
+  → Test Lab [flight timer, apparatus, notes, stairs; verification]
+     ├ Roof staircase → Roof deck (optional)
+     └ Launcher passage → Launcher [memo, console, worksheet]
+                           → Ferry [rear stairs, departure dock, helm]
+```
+Registry also permits direct Test Lab → Launcher and Roof deck edges; actual gates and displayed links follow current views and milestones. Survey office requires completed approach; lab branches require first milestone; launcher passage/launcher require lab milestone; ferry requires delivery milestone. Back uses recorded arrivals or mapped fallback, as encoded; do not reinterpret as cardinal doors. Registry includes eight rooms; numeric legacy checkpoints map to named room/view. Runtime map snapshot retains those IDs and default views exactly.

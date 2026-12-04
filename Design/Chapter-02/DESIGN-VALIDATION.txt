@@ -1,0 +1,2 @@
+Design only, not runtime testing.
+37 logical rooms, 5 stair views. All nodes reachable ignoring locks; all same-floor links cardinal and reciprocal; one ordinary cycle; all five stairs vertically aligned; external ports free. After collapse only B2B–B2E reachable (escape gate considered solvable). Numeric pilot independently checked: B=(-3.0, 4.0, -2), R=(12.0, 5.0, 0), dot=120 m², cross z=119 m², angle=44.760°, projection=9.2308 m.

@@ -1,31 +1,3 @@
-# Ambient sound credits
+# Documentation relocated
 
-All five source recordings are published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The edits use the public high-quality MP3 previews served by Freesound. Source timestamps refer to those previews.
-
-| Game file | Recording and creator | Freesound ID | Source clip | Final loop | Use |
-| --- | --- | --- | --- | --- | --- |
-| `coastal-surf.mp3` | [Ocean Waves Ambience](https://freesound.org/people/jcdeegs123/sounds/757115/) by **jcdeegs123** (@jcdeeganYT) | 757115 | 0:12–0:36 | 22 s | Coastal approach and muffled surf in the launcher room |
-| `window-rain.mp3` | [Rain_Hitting_Window_9](https://freesound.org/people/SignatureSoundsOrg/sounds/869851/) by **SignatureSoundsOrg** | 869851 | 0:08–0:34 | 24 s | Survey office window rain |
-| `lab-room-tone.mp3` | [Room Tone Small Apartment](https://freesound.org/people/artemditkovsky/sounds/860933/) by **artemditkovsky** | 860933 | 0:15–0:34 | 17 s | Test laboratory interior hum |
-| `river-flow.mp3` | [River Flow 1](https://freesound.org/people/deadrobotmusic/sounds/591733/) by **deadrobotmusic** | 591733 | 0:12–0:36 | 22 s | Rear stairs, ferry dock, ferry controls, and the Pantheon Walk stone crossing |
-| `pantheon-forest.mp3` | [Ambiance Natural Forest Birds Wind Loop Stereo](https://freesound.org/people/Nox_Sound/sounds/570492/) by **Nox_Sound** | 570492 | Full HQ preview | ≈30 s | Pantheon Walk woodland, steps, and house approach |
-
-The four original room clips were high- and low-pass filtered, leveled toward −23 dBFS RMS with a peak ceiling, and edited with a two-second raised-cosine overlap between tail and head. Loops are encoded at 32 kHz. Coastal surf retains the source mono format, and the other beds are stereo. The game fades between recordings over approximately 0.8 seconds and adjusts gain and filtering between the indoor ferry station and the exposed dock.
-
-Instrument and interaction cues are synthesized in the game from noise and a sine tone. They do not use additional recordings.
-
-## Music
-
-- **Timber and Tide** — soundtrack supplied by Billy Quarles. The game edit trims trailing silence and crossfades the loop boundary.
-
-- **A Solitary Waltz** — Arrival Hall soundtrack supplied by Billy Quarles. Re-encoded for the offline build.
-- **The Brass Caliper** — Instrument House soundtrack supplied by Billy Quarles. Re-encoded for the offline build.
-- The walk uses only outdoor ambience. The forest loop is band-limited and re-encoded. The crossing uses the existing river bed.
-
-The Instrument House and Arrival Hall use the existing room tone and synthesized interaction cues.
-
-v0.1.71: The Brass Caliper is re-encoded at 80 kb/s stereo, 44.1 kHz. Decoded length is unchanged; RMS is approximately 0.44 dB lower, and the measured end/start sample discontinuity remains zero. Solitary Waltz and Timber and Tide retain their previous encodings. Human listening comparison remains outstanding.
-
-v0.1.74: A Solitary Waltz and The Brass Caliper re-encoded at 64 kb/s, 32 kHz stereo, with 1.5 dB input attenuation for headroom. Both retain their decoded sample counts at a common 32 kHz reference; loop-boundary sample jumps remain below 0.00001. These are objective checks, not a subjective listening test. Timber and Tide unchanged.
-
-v0.1.75: No recorded assets or encodings changed. Local clock, timing, generator and moving tram beds are synthesized by the game from deterministic noise and oscillatory components; wrench, gate, brake and arrival cues are also synthesized. Chapter 1 regional music and ambience source gains were rebalanced; see DEVELOPMENT.md for the measurements and STYLE-GUIDE.md for the reusable sound standards.
+The authoritative document is now [SOUND-ATTRIBUTION.md](Design/SOUND-ATTRIBUTION.md). This file is a navigation redirect only; edit the file in `Design/`, not this redirect.

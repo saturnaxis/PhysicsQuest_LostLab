@@ -1,0 +1,176 @@
+{
+  "status": "v0.1.75 runtime route snapshot; not cardinal coordinates",
+  "station": {
+    "id": "coastal-signal-station",
+    "chapter": 4,
+    "title": "Coastal Signal Station",
+    "scenarioVersion": 1,
+    "exportPrefix": "ch04",
+    "goals": [
+      "Align survey receiver",
+      "Verify test-shot measurements",
+      "Deliver the signal capsule",
+      "Return the ferry safely"
+    ],
+    "rooms": [
+      {
+        "id": "approach",
+        "short": "Arrival",
+        "title": "Station entrance",
+        "views": [
+          "road",
+          "track",
+          "bluff",
+          "path",
+          "yard",
+          "door",
+          "threshold"
+        ],
+        "defaultView": 0
+      },
+      {
+        "id": "survey-office",
+        "short": "Survey",
+        "title": "Survey office",
+        "views": [
+          "office"
+        ],
+        "defaultView": 0
+      },
+      {
+        "id": "test-lab",
+        "short": "Calibration",
+        "title": "Test laboratory",
+        "views": [
+          "rig",
+          "apparatus",
+          "notes",
+          "stairs"
+        ],
+        "defaultView": 1
+      },
+      {
+        "id": "launcher",
+        "short": "Launcher",
+        "title": "Coastal platform",
+        "views": [
+          "memo",
+          "console",
+          "worksheet"
+        ],
+        "defaultView": 1
+      },
+      {
+        "id": "ferry",
+        "short": "Relay",
+        "title": "Ferry control",
+        "views": [
+          "rear-stairs",
+          "departure-dock",
+          "helm"
+        ],
+        "defaultView": 1
+      },
+      {
+        "id": "roof-deck",
+        "short": "Roof",
+        "title": "Roof instrument deck",
+        "views": [
+          "deck"
+        ],
+        "defaultView": 0
+      },
+      {
+        "id": "roof-staircase",
+        "short": "Stairs",
+        "title": "Roof staircase",
+        "views": [
+          "climb"
+        ],
+        "defaultView": 0
+      },
+      {
+        "id": "launcher-passage",
+        "short": "Passage",
+        "title": "Launcher passage",
+        "views": [
+          "passage"
+        ],
+        "defaultView": 0
+      }
+    ]
+  },
+  "routes": {
+    "approach": {
+      "next": [
+        "survey-office"
+      ]
+    },
+    "survey-office": {
+      "next": [
+        "test-lab"
+      ],
+      "back": [
+        "approach",
+        "threshold"
+      ],
+      "approachComplete": true
+    },
+    "test-lab": {
+      "next": [
+        "roof-deck",
+        "launcher",
+        "roof-staircase",
+        "launcher-passage"
+      ],
+      "back": [
+        "survey-office"
+      ],
+      "milestone": 0
+    },
+    "launcher": {
+      "next": [
+        "ferry"
+      ],
+      "back": [
+        "test-lab",
+        "apparatus"
+      ],
+      "milestone": 1
+    },
+    "ferry": {
+      "next": [],
+      "back": [
+        "launcher"
+      ],
+      "milestone": 2
+    },
+    "roof-deck": {
+      "next": [],
+      "back": [
+        "test-lab",
+        "stairs"
+      ],
+      "milestone": 0
+    },
+    "roof-staircase": {
+      "next": [
+        "roof-deck"
+      ],
+      "back": [
+        "test-lab",
+        "stairs"
+      ],
+      "milestone": 0
+    },
+    "launcher-passage": {
+      "next": [
+        "launcher"
+      ],
+      "back": [
+        "test-lab"
+      ],
+      "milestone": 1
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Campaign development map and release sequence
+Design baseline v0.1.75; this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+
+```text
+Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
+    → Cartography Tower (Ch2, four-floor descent)
+       ├ Harlan: overland gate → Museum front
+       └ Vale: survey vault → collapse → escape shaft → Museum service entrance
+    → Museum of Motion (Ch3, common investigation)
+    → Coastal Signal Station (Ch4, coastal reveal and departure)
+    → Unit 2 / eastern island (Ch5–8; Core I)
+    → Unit 3 / far eastern coast (Ch9–11; Core II)
+    → Unit 4 / submarine + undersea city (Ch12–14; Core III)
+    → Return to Arrival Hall, portal closure
+```
+
+| Scope | Educational / narrative dependency | Status and milestone |
+|---|---|---|
+| Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Frozen v0.1.75; Chapter 1 complete as development baseline; student pilot outstanding |
+| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00–0.2.09 proposed |
+| Ch3 | Motion in one dimension; receive either entrance and reconstruct carriage event | [Concept](Chapter-03/README.md); fixed map and contracts pending |
+| Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); protect standalone saves, connect campaign after Ch3 |
+| Ch5–8 | Course alignment pending; island and first core | Reserved, not specified |
+| Ch9–11 | Course alignment pending; eastern coast and second core | Reserved, not specified |
+| Ch12–14 | Course alignment pending; submarine/undersea city and third core | Reserved, not specified |
+| Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
+
+## Next release gate
+The documentation-only organization does not change v0.1.75. Start v0.2.00 with a vertical slice at the Crown datum; then survey, drafting, comparator/main route, Vale route, narrative refinement, principal art, secondary art, audio/reactions, release candidate. The chapter roadmap controls detail; split patches when needed. No Chapter 4 modifications incidental to Chapter 2. Revisit the global development map when new dependencies, chapters or route boundaries are approved. Do not invent dates or promise milestones as implemented.
+
+## Chapter-completion checklist
+Update canonical puzzle log (model, state, evidence, tests), local map and style/asset files; review global guide and sound provenance; promote only shipped story facts; update [faculty narrative](GAME-DEVELOPMENT-NARRATIVE.md) introduction, contents, chapter account, course links, design rationale and evidence limitations; update source metadata and changelog. Keep earlier history rather than condense it.

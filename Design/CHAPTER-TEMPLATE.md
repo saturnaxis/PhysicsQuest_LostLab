@@ -1,0 +1,14 @@
+# Chapter authoring checklist (copy into a scheduled chapter folder)
+
+Status / source baseline / target release / course chapter URL and sections: TBD until verified.
+
+1. README: describe scope, status, prerequisite and exit, authoritative files.
+2. MAP: fixed room IDs, positions, doors and cardinal directions, stair ports, gates and exceptional one-way events. Attach machine-readable topology and map validation.
+3. CHAPTER-STYLE: unique architecture, materials, lighting, surfaces, navigation and presentation choices; inherit global standards.
+4. PUZZLE-CONTRACTS: objectives, model/assumptions, givens, precision, controls, local operation/physics/data clues, trial feedback, physical response, evidence IDs, acceptance tests, optional vs required, timing budget. Link master puzzle log.
+5. LORE: revelations, exact evidence and authors, date, witness claim vs measured result, spoiler boundary, route consequence; link Story Bible.
+6. ART-AUDIO-ANIMATION (or MEDIA-TOOLS): per-view asset brief, moving layers/pivots, tools and inventory, actual runtime path, artwork provenance, music brief/loop, recorded ambience/license, synthesized sound cues and lifecycle, reduced-motion state.
+7. DEVELOPMENT-ROADMAP: vertical slice, incremental milestones, regression protection and test criteria; after implementation record release and actual verification.
+8. At chapter release update game-wide style review marker, mechanics, puzzle log, story bible, development map, technical history and faculty narrative (including introduction and overview).
+
+Do not populate undefined chapters with invented content. Keep runtime binaries in src/assets/ and register them in the manifest; do not duplicate them in Design.

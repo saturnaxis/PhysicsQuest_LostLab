@@ -1,0 +1,4 @@
+# Chapter 7 — reserved design slot
+**Status:** not designed or implemented. Planned Unit 2: eastern island. Exact area, chapter-specific physics, art, music, tools and narrative revelations are not approved. Do not create a fictional map or copy a previous puzzle merely to fill this folder.
+
+When this chapter is scheduled, reopen the PHYS 2425 course notes, establish objectives and the fixed map, specify local style, puzzle contracts, clues/lore, asset/sound/tool/animation inventory and release roadmap. Start with the [game-wide design library](../README.md), [campaign map](../DEVELOPMENT-MAP.md) and [Story Bible](../STORY-BIBLE.md). Keep the core acquisition event consistent with the unit boundary; exact mechanism remains undecided. Update faculty narrative only with clearly labeled design or implemented results.

@@ -1,0 +1,723 @@
+{
+  "schema": "design-draft-1",
+  "baseline": "0.1.75",
+  "coordinateNote": "x east, y north, north-facing room views, stair views face down-flight; grid cells topological, not meters",
+  "rooms": {
+    "CT-4A": {
+      "name": "Tram Landing",
+      "floor": 4,
+      "x": 0,
+      "y": -2,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "F": {
+          "to": "CT-4B"
+        }
+      }
+    },
+    "CT-4B": {
+      "name": "Receiving Hall",
+      "floor": 4,
+      "x": 0,
+      "y": -1,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "B": {
+          "to": "CT-4A"
+        },
+        "F": {
+          "to": "CT-4C"
+        },
+        "R": {
+          "to": "CT-4D"
+        }
+      }
+    },
+    "CT-4C": {
+      "name": "Crown Rotunda",
+      "floor": 4,
+      "x": 0,
+      "y": 0,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "B": {
+          "to": "CT-4B"
+        },
+        "F": {
+          "to": "CT-4E"
+        }
+      }
+    },
+    "CT-4D": {
+      "name": "Signal Alcove",
+      "floor": 4,
+      "x": 1,
+      "y": -1,
+      "facing": "N",
+      "role": "optional",
+      "exits": {
+        "L": {
+          "to": "CT-4B"
+        }
+      }
+    },
+    "CT-4E": {
+      "name": "Upper Stair Landing",
+      "floor": 4,
+      "x": 0,
+      "y": 1,
+      "facing": "N",
+      "role": "landing",
+      "exits": {
+        "B": {
+          "to": "CT-4C"
+        },
+        "F": {
+          "to": "CT-S43",
+          "gate": "datumVerified"
+        }
+      }
+    },
+    "CT-3A": {
+      "name": "Meridian Hall",
+      "floor": 3,
+      "x": 0,
+      "y": 0,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "F": {
+          "to": "CT-3E"
+        },
+        "R": {
+          "to": "CT-3B"
+        },
+        "B": {
+          "to": "CT-3F"
+        }
+      }
+    },
+    "CT-3B": {
+      "name": "Bearing Room",
+      "floor": 3,
+      "x": 1,
+      "y": 0,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "L": {
+          "to": "CT-3A"
+        },
+        "R": {
+          "to": "CT-3C"
+        },
+        "F": {
+          "to": "CT-3D"
+        }
+      }
+    },
+    "CT-3C": {
+      "name": "Map Archive",
+      "floor": 3,
+      "x": 2,
+      "y": 0,
+      "facing": "N",
+      "role": "optional",
+      "exits": {
+        "L": {
+          "to": "CT-3B"
+        }
+      }
+    },
+    "CT-3D": {
+      "name": "Observation Gallery",
+      "floor": 3,
+      "x": 1,
+      "y": 1,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "B": {
+          "to": "CT-3B"
+        }
+      }
+    },
+    "CT-3E": {
+      "name": "North Landing",
+      "floor": 3,
+      "x": 0,
+      "y": 1,
+      "facing": "N",
+      "role": "landing",
+      "exits": {
+        "B": {
+          "to": "CT-3A"
+        },
+        "F": {
+          "to": "CT-S43"
+        }
+      }
+    },
+    "CT-3F": {
+      "name": "South Landing",
+      "floor": 3,
+      "x": 0,
+      "y": -1,
+      "facing": "N",
+      "role": "landing",
+      "exits": {
+        "F": {
+          "to": "CT-3A"
+        },
+        "B": {
+          "to": "CT-S32",
+          "gate": "bearingVerified"
+        }
+      }
+    },
+    "CT-2A": {
+      "name": "Drafting Studio",
+      "floor": 2,
+      "x": -1,
+      "y": 0,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "R": {
+          "to": "CT-2D"
+        },
+        "F": {
+          "to": "CT-2B"
+        }
+      }
+    },
+    "CT-2B": {
+      "name": "Projection Room",
+      "floor": 2,
+      "x": -1,
+      "y": 1,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "B": {
+          "to": "CT-2A"
+        },
+        "R": {
+          "to": "CT-2E"
+        }
+      }
+    },
+    "CT-2C": {
+      "name": "Survey Workshop",
+      "floor": 2,
+      "x": 1,
+      "y": 0,
+      "facing": "N",
+      "role": "optional",
+      "exits": {
+        "L": {
+          "to": "CT-2D"
+        }
+      }
+    },
+    "CT-2D": {
+      "name": "Central Landing",
+      "floor": 2,
+      "x": 0,
+      "y": 0,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "B": {
+          "to": "CT-2F"
+        },
+        "L": {
+          "to": "CT-2A"
+        },
+        "F": {
+          "to": "CT-2E"
+        },
+        "R": {
+          "to": "CT-2C"
+        }
+      }
+    },
+    "CT-2E": {
+      "name": "Records Nook",
+      "floor": 2,
+      "x": 0,
+      "y": 1,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "L": {
+          "to": "CT-2B"
+        },
+        "B": {
+          "to": "CT-2D"
+        },
+        "R": {
+          "to": "CT-2G"
+        }
+      }
+    },
+    "CT-2F": {
+      "name": "South Landing",
+      "floor": 2,
+      "x": 0,
+      "y": -1,
+      "facing": "N",
+      "role": "landing",
+      "exits": {
+        "F": {
+          "to": "CT-2D"
+        },
+        "B": {
+          "to": "CT-S32"
+        }
+      }
+    },
+    "CT-2G": {
+      "name": "East Stair Landing",
+      "floor": 2,
+      "x": 1,
+      "y": 1,
+      "facing": "N",
+      "role": "landing",
+      "exits": {
+        "L": {
+          "to": "CT-2E"
+        },
+        "F": {
+          "to": "CT-S21",
+          "gate": "traverseVerified"
+        }
+      }
+    },
+    "CT-1A": {
+      "name": "Ground Rotunda",
+      "floor": 1,
+      "x": 1,
+      "y": 0,
+      "facing": "N",
+      "role": "main",
+      "exits": {
+        "F": {
+          "to": "CT-1G"
+        },
+        "L": {
+          "to": "CT-1C"
+        },
+        "B": {
+          "to": "CT-1D"
+        },
+        "R": {
+          "to": "CT-1B",
+          "gate": "productsVerified"
+        }
+      }
+    },
+    "CT-1B": {
+      "name": "Overland Gate",
+      "floor": 1,
+      "x": 2,
+      "y": 0,
+      "facing": "N",
+      "role": "harlan",
+      "exits": {
+        "L": {
+          "to": "CT-1A"
+        },
+        "R": {
+          "to": "CT-1H"
+        }
+      }
+    },
+    "CT-1C": {
+      "name": "Warden Office",
+      "floor": 1,
+      "x": 0,
+      "y": 0,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "R": {
+          "to": "CT-1A"
+        },
+        "B": {
+          "to": "CT-1E"
+        }
+      }
+    },
+    "CT-1D": {
+      "name": "Service Corridor",
+      "floor": 1,
+      "x": 1,
+      "y": -1,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "F": {
+          "to": "CT-1A"
+        },
+        "B": {
+          "to": "CT-1F",
+          "gate": "valeAccess"
+        }
+      }
+    },
+    "CT-1E": {
+      "name": "Field Locker",
+      "floor": 1,
+      "x": 0,
+      "y": -1,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "F": {
+          "to": "CT-1C"
+        }
+      }
+    },
+    "CT-1F": {
+      "name": "Undercroft Access",
+      "floor": 1,
+      "x": 1,
+      "y": -2,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "F": {
+          "to": "CT-1D"
+        },
+        "B": {
+          "to": "CT-S10",
+          "gate": "valeAccess"
+        }
+      }
+    },
+    "CT-1G": {
+      "name": "North Landing",
+      "floor": 1,
+      "x": 1,
+      "y": 1,
+      "facing": "N",
+      "role": "landing",
+      "exits": {
+        "B": {
+          "to": "CT-1A"
+        },
+        "F": {
+          "to": "CT-S21"
+        }
+      }
+    },
+    "CT-1H": {
+      "name": "Overland Road",
+      "floor": 1,
+      "x": 3,
+      "y": 0,
+      "facing": "N",
+      "role": "harlan",
+      "exits": {
+        "L": {
+          "to": "CT-1B"
+        }
+      }
+    },
+    "CT-B1A": {
+      "name": "Undercroft Landing",
+      "floor": 0,
+      "x": 1,
+      "y": -2,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "L": {
+          "to": "CT-B1B"
+        },
+        "B": {
+          "to": "CT-B1C"
+        },
+        "F": {
+          "to": "CT-S10"
+        }
+      }
+    },
+    "CT-B1B": {
+      "name": "Survey Vault",
+      "floor": 0,
+      "x": 0,
+      "y": -2,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "R": {
+          "to": "CT-B1A"
+        }
+      }
+    },
+    "CT-B1C": {
+      "name": "Service Junction",
+      "floor": 0,
+      "x": 1,
+      "y": -3,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "F": {
+          "to": "CT-B1A"
+        },
+        "R": {
+          "to": "CT-B1E"
+        },
+        "B": {
+          "to": "CT-B1D"
+        }
+      }
+    },
+    "CT-B1D": {
+      "name": "Cracked Bend",
+      "floor": 0,
+      "x": 1,
+      "y": -4,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "F": {
+          "to": "CT-B1C"
+        },
+        "B": {
+          "to": "CT-B1F",
+          "gate": "vaultRecord"
+        }
+      }
+    },
+    "CT-B1E": {
+      "name": "Drain Gallery",
+      "floor": 0,
+      "x": 2,
+      "y": -3,
+      "facing": "N",
+      "role": "optional",
+      "exits": {
+        "L": {
+          "to": "CT-B1C"
+        }
+      }
+    },
+    "CT-B1F": {
+      "name": "Lower Passage Landing",
+      "floor": 0,
+      "x": 1,
+      "y": -5,
+      "facing": "N",
+      "role": "landing",
+      "exits": {
+        "F": {
+          "to": "CT-B1D"
+        },
+        "B": {
+          "to": "CT-S0B",
+          "gate": "vaultRecord"
+        }
+      }
+    },
+    "CT-B2A": {
+      "name": "Transit Tunnel",
+      "floor": -1,
+      "x": 1,
+      "y": -5,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "R": {
+          "to": "CT-B2B"
+        },
+        "B": {
+          "to": "CT-S0B"
+        }
+      }
+    },
+    "CT-B2B": {
+      "name": "Collapse Chamber",
+      "floor": -1,
+      "x": 2,
+      "y": -5,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "L": {
+          "to": "CT-B2A",
+          "gate": "notCollapsed"
+        },
+        "R": {
+          "to": "CT-B2C"
+        }
+      }
+    },
+    "CT-B2C": {
+      "name": "Buried Gallery",
+      "floor": -1,
+      "x": 3,
+      "y": -5,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "L": {
+          "to": "CT-B2B"
+        },
+        "R": {
+          "to": "CT-B2D",
+          "gate": "escapeRouteVerified"
+        }
+      }
+    },
+    "CT-B2D": {
+      "name": "Escape Passage",
+      "floor": -1,
+      "x": 4,
+      "y": -5,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "L": {
+          "to": "CT-B2C"
+        },
+        "R": {
+          "to": "CT-B2E"
+        }
+      }
+    },
+    "CT-B2E": {
+      "name": "Museum Service Emergence",
+      "floor": -1,
+      "x": 5,
+      "y": -5,
+      "facing": "N",
+      "role": "vale",
+      "exits": {
+        "L": {
+          "to": "CT-B2D"
+        }
+      }
+    }
+  },
+  "stairs": [
+    {
+      "id": "CT-S43",
+      "upper": "CT-4E",
+      "lower": "CT-3E",
+      "upperPort": "F",
+      "lowerPort": "F",
+      "facing": "down-flight",
+      "exits": {
+        "F": {
+          "to": "CT-3E"
+        },
+        "B": {
+          "to": "CT-4E"
+        }
+      }
+    },
+    {
+      "id": "CT-S32",
+      "upper": "CT-3F",
+      "lower": "CT-2F",
+      "upperPort": "B",
+      "lowerPort": "B",
+      "facing": "down-flight",
+      "exits": {
+        "F": {
+          "to": "CT-2F"
+        },
+        "B": {
+          "to": "CT-3F"
+        }
+      }
+    },
+    {
+      "id": "CT-S21",
+      "upper": "CT-2G",
+      "lower": "CT-1G",
+      "upperPort": "F",
+      "lowerPort": "F",
+      "facing": "down-flight",
+      "exits": {
+        "F": {
+          "to": "CT-1G"
+        },
+        "B": {
+          "to": "CT-2G"
+        }
+      }
+    },
+    {
+      "id": "CT-S10",
+      "upper": "CT-1F",
+      "lower": "CT-B1A",
+      "upperPort": "B",
+      "lowerPort": "F",
+      "facing": "down-flight",
+      "exits": {
+        "F": {
+          "to": "CT-B1A"
+        },
+        "B": {
+          "to": "CT-1F"
+        }
+      }
+    },
+    {
+      "id": "CT-S0B",
+      "upper": "CT-B1F",
+      "lower": "CT-B2A",
+      "upperPort": "B",
+      "lowerPort": "B",
+      "facing": "down-flight",
+      "exits": {
+        "F": {
+          "to": "CT-B2A"
+        },
+        "B": {
+          "to": "CT-B1F"
+        }
+      }
+    }
+  ],
+  "externalTransitions": [
+    {
+      "from": "CT-4A",
+      "port": "B",
+      "to": "chapter1-tram-ride",
+      "mode": "campaign only; reuse existing landing bridge, no fictitious second platform"
+    },
+    {
+      "from": "CT-1H",
+      "port": "R",
+      "to": "incline-railway:front-entry",
+      "gate": "productsVerified",
+      "commit": "overland completion"
+    },
+    {
+      "from": "CT-B2E",
+      "port": "R",
+      "to": "incline-railway:service-entry",
+      "gate": "escapeRouteVerified",
+      "commit": "underground completion"
+    }
+  ],
+  "collapse": {
+    "trigger": "first arrival CT-B2B after vaultRecord and productsVerified",
+    "blockedEdge": [
+      "CT-B2B",
+      "CT-B2A"
+    ],
+    "blockedPort": "L",
+    "persist": true,
+    "outboundEdge": "CT-B2A -> CT-B2B remains in topology but is unreachable after collapse in normal play; load validates location/flag consistency"
+  }
+}

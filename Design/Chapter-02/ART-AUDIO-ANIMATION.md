@@ -1,0 +1,86 @@
+# Cartography Tower — asset, audio and environmental reaction plan
+
+Design phase; no assets generated yet. All IDs correspond to the fixed map. Each actual asset receives an approved per-view composition, and a scene registration pass after generation. Reuse established materials and artwork; build scientific models and graybox first. Dedicated scene image only, no promotional layouts, fake UI, captions or collage crops.
+
+## Environmental asset inventory and framing
+
+Priority A: core mandatory environments and four apparatuses; B: necessary travel and alternate route; C: optional atmospheric polish. Square 1254×1254 target (or 1024+ if sharp); use original scene proportions on wider establishing views. WebP trial q76–85, measure quality and size. Artwork must not alter the floor map. A logical landing can be composed as a distinct angle of adjacent architecture using the same source master where it preserves doorway semantics and sharpness; do not add extra clicks merely to show another picture.
+
+| View(s) | Required composition and distinct landmark | Priority / source |
+|---|---|---|
+| CT-4A | Existing v0.1.72 tower landing with recognizable tram, forward interior threshold; maintain Ch1 return | Reuse, A |
+| CT-4B | Narrow iron receiving hall, onward arch ahead, right signal alcove, rear tram threshold, dispatch shelf | A |
+| CT-4C | High circular rotunda, central compass datum table, north stairs beyond, brass floor inlays | A |
+| CT-4D | Small signal shelf, instrument and maintenance slip, only west exit | C |
+| CT-4E/S43/3E | Matching upper stairs and landing; stone steps, brass handrail, visible high windows; no conflicting passage | B |
+| CT-3A | Long asymmetric meridian hallway, east wing opening, north return and south descending stair | A |
+| CT-3B | Survey scope stand, signed component carriage, right archive and forward observation gallery | A |
+| CT-3D | Gallery sight line to physical fiducial, window and staff, return behind; not a separate required lock | A |
+| CT-3C | Archive with single west exit, map cabinet and folded copy jacket | C |
+| CT-3F/S32/2F | Descending switchback, same railing/stair identifiers, lower ceiling and warmer light | B |
+| CT-2D | Central landing, distinct left studio/right workshop/forward records doors, back stair | A |
+| CT-2A | Large oak drawing bench with geometric rails and north projection door, right return | A |
+| CT-2B | Projection frame and elevation screen, east records doorway, rear studio | A |
+| CT-2E | Narrow ledger nook with south central landing, west projection, east stair | A |
+| CT-2C | Small tool bench and copy jacket, west exit only | C |
+| CT-2G/S21/1G | Lower stair to broad ground rotunda; align east core coordinate | B |
+| CT-1A | Broad departure rotunda, two-arm comparator, east daylight gate, west office, south service corridor, north stair | A |
+| CT-1B/1H | Weathered iron gate and short wooded path toward museum entrance, back view of tower when appropriate, no premature coast reveal | B |
+| CT-1C/1E | Warden office, note in readable drawer; adjacent locker reached south, matching physical key/hook | B |
+| CT-1D/1F/S10/B1A | South service corridor and hatch, keyway, downward stone stair and distinct basement landing | B |
+| CT-B1B | Narrow vault with shelves, independent survey copy and mechanical keeper if necessary (no additional calculation) | B |
+| CT-B1C/B1D | Tunnel junction, east drain niche, south cracked bend and warning, visibly older masonry and timber supports | B |
+| CT-B1E | Drain gallery, optional pump record, west return | C |
+| CT-B1F/S0B/B2A | Short descending ramp/landing into old transit passage, consistent rock/timber details | B |
+| CT-B2B | Collapse chamber: identical intact and blocked-west-return framing, east continuation; separate debris/dust layers | B |
+| CT-B2C | Buried gallery with backup chart, route register, east locked escape passage and west return to collapse chamber | B |
+| CT-B2D/B2E | Escape passage and natural light at lower workshop service entrance; no Chapter 3 interior until later | B |
+
+## Apparatus production checklist
+
+| Mechanism | Static plate | Moving parts and calibrated overlay | State to render and verify |
+|---|---|---|---|
+| P1 datum | Brass table, engraved axes, support and clamp base | Rotating datum ring, two arrow rails, resultant sight arm, clamp lever; exact vectors and scale drawn with SVG | Misaligned, placed, clamped; seal/door latch; persisted |
+| P2 scope | Tripod/stand, reference sight housing and bench | Pivoted scope and azimuth ring, staff, independent signed component slides, magnifier region; live tick labels | Missed target, correct sight, signed settings, locked carriage, receipt |
+| P3 trace | Oak board with fixed rail supports and projection frame | Repositionable strips, pen carriage and overlay shutter; actual plan/elevation vectors, not baked arrows | Unseated, partial trace, endpoint mismatch, zero elevation, dual traces |
+| P4 comparator | Brass housing, origin and projection screen | Two pivoted arms, projection slider, normal indicator, area plate, lever/shutter; accurate angle/projected distance/oriented area | Swapped order, wrong sign, projection miss, verified split projection, gate open |
+| P5 service hatch/register | Stone frame/lock, old register housing | Same key in locker/inventory/keyway; door leaf pivot; signed route wheels/latch, trace diagram; matched rubble overlay | Locked/key inserted/open, collapse behind, register mismatch, verified shaft open |
+
+Use transparent cutouts or native assets separated from stationary plate; retouch the part out of background before animating. Real pivots and occlusion; no toy model over decorative photograph. All overlays are calibrated from model, not image-generator numbers. Use existing accessible dials, reels, sliders and lever logic from v0.1.75. Document asset names, dims, compression and normalized hotspot bounds per view. Focus order must match control sequence. Touch targets remain large and never overlap doors.
+
+## Documents and inventory
+
+Reuse open red/blue book assets and neutral manuals, paper scraps and nailed note templates, official dispatch forms, field notebook and Research Journal surfaces. Need new live text layouts rather than new images for each document. Distinct art identity: formal stamped red directives, rough blue pencil margins, neutral survey strips, brass data plates, field key, provenance mark, original/revised receipt strips, exit chart. Keep generated backgrounds textless; all numbers and clues live accessible text. Reuse Chapter 1 portal loupe for one optional provenance mark in map archive only if justified; not a required key. No mandatory hidden text behind fine cursor precision.
+
+## Audio — use v0.1.75 shared audio engine
+
+`src/ambient.js` handles channel gain and procedural beds. Extend with a tower-specific derived room/state interface rather than piggyback on `setHouseMachines`. Preserve existing Ambient/Effects/Music defaults 10/20/5 and saved preferences. Calibrate new assets relative to existing indoor/forest/river beds, not just their slider percentages. Aim music about 5–8 dB below environmental bed as a starting mix, then listen. Internal trims source-specific. Avoid added recordings where synthesis/reuse sufficient. All new real recordings must be offline, licensed (CC0 preferred) and credited. No external audio requests, no autoplay before user unlock.
+
+| Zone | Ambient bed (loop) | Specific effects | When it changes |
+|---|---|---|---|
+| Tram Crown | Existing distant cable/tram fade + high wind, faint indoor tone | Gate, compass detents, brass clamp | Stop moving tram bed immediately on landing; datum completion unlatches stair |
+| Survey Floor | Indoor bed + localized window breeze | Scope rotation, staff slide, gear detents, sight latch, receipt | Gallery wind rises; verified apparatus quiet after latch, no continuous tick unless mechanism moves |
+| Drafting Floor | Quiet indoor ambience, faint paper/rustle | Pen scrape, rail slide, strip insertion, tracing shutter | Short finite motion, no perpetual machinery if stopped |
+| Ground Rotunda | Quiet stone-room tone, localized open-gate birds/wind | Comparator detents, beam shutter, seal and gate release | Outdoor road uses existing forest bed; no new duplicate loops |
+| Undercroft | Low filtered room tone, spaced drips and subtle pipe creaks | Key turn, hatch hinge, paper, latch | Fade out tower music approaching vault; keep subdued |
+| Collapse tunnel | Sparse drip/reverberant stone ambience | Short distant rumble, falling dust/debris, then muffled quiet; register click, shaft latch | Play collapse cue once, never replay on saved reload; sound cannot be only indicator of blocked path |
+| Exit | Outdoor forest or lower service shaft air | Exit gate, gentle completion cue | Crossfade to Chapter 3 boundary and stop all tower-specific beds on title |
+
+### Music brief (for future music generation)
+
+**Cue A — The Meridian Register.** Instrumental mysterious Victorian chamber score, approximately 90–120 seconds seamless loop; sparse felt piano, low strings, restrained woodwind and occasional soft celesta, subtle recurring four-note contour; reflective and investigative, no heroic climax, vocals, drums or loud stingers. Understated at beginning and end, matching harmonic bed/ambience for clean crossfade, no fade-to-silence tail. Original motif, not an imitation of a named copyrighted track. Used throughout L4–L1; do not create separate music for each floor. Generate once, trim loop seam, audition at 64 kbps 32 kHz if acceptable, preserve master separately, measure decoded duration, peak and boundary discontinuity, listen on speakers/headphones.
+
+**Cue B — Beneath the Meridian (optional).** 60–90 seconds, sparse original low strings and distant soft woodwind, occasional single notes, very quiet, no big percussion or jump scare, seamless non-climactic loop. Only after vault entry or post-collapse if helpful; prefer no music in the undercroft when ambience conveys the tension. Avoid disguising an emergency cue as music. A short optional original completion cue can reuse A's motif, but does not require a separate track. Use 0.5–1.0 s regional crossfade or the existing tested controller fade; duck briefly only on significant commits and restore safely. Confirm human listening before accepting. Do not add music solely because a release needs an asset.
+
+## Reaction and animation contract
+
+- P1: rotate datum ring and slide rails, then clamp physically contacts plate, seal appears and staircase latch retracts. Retain completed pose on reopen. Do not animate fixed table or shift frame.
+- P2: scope pans around fixed pivot; projection lines move with reading; x/y/z carriage moves independently. Successful sight lever locks carriage, small lamp/receipt appears. All numeric labels represent actual settings, not arbitrary animation frames.
+- P3: tip-to-tail strips move without rescaling; pen follows resultant, overlay slides into place; distinct original/official ink; elevation closure line, not a decorative spinning gear. Receipt available without waiting for animation.
+- P4: arms turn about common origin; projection ruler slides; normal indicator flips in visible signed orientation; two light lines appear in plane, gate latch releases. No scientific claim of real-world portal beam operation.
+- Tunnel: warning markings before entrance; on first entry to B2B atomically save state, brief optional vibration/dust then replace rear passage with rubble; no flashing, timed chase, camera disorientation or death. Reduced motion uses immediate still + same message. Reopen shows blockage immediately, no replay. Exit register lever aligns route mark and shaft opens; daylight reveals service entrance.
+- Travel: subtle crossfade between rooms only, no imposed walking animation delay. Add restrained window light, gentle flag or hanging chain in Crown if needed; no idle animation clutter. Physical movement must correlate to state. Stop animation/timers when view exits. Motion preference applies to nonessential motion; keyboard and touch produce same results. A valid setting cannot be lost due to an animation running.
+
+## Art acceptance and budget
+
+Do not request all images at once. Commission core view and moving asset set for one playable investigation, integrate, verify before next floor. Priority A first; B next when route implemented; C optional if time. Keep separate master assets and register only needed optimized exports. Match visual readability to mobile view; crop with explicit coordinate transforms, never stretch. Track incremental HTML byte cost: v0.1.75 reported ~24.36 MB; target efficient assets and asset deduplication, not an arbitrary limit that destroys quality. New procedural cues add negligible bytes; two recorded music cues may add ~1–2 MB total depending on duration and bitrate. Exact total depends on accepted image count, not yet measured. Verify offline manifest and root-level archive; reject unused art and list intentional deletions. The current chapter's artwork need not be re-generated as part of this milestone.

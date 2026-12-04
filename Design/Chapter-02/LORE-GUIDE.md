@@ -1,0 +1,46 @@
+# Cartography Tower — lore and narrative continuity
+
+Developer reference; proposed Chapter 2 canon, not implemented. Preserve the established campaign story and v0.1.75 journal. Use the map IDs in CARTOGRAPHY-TOWER-MAP.md. Do not reveal the island, far shore, submerged city or final cause of the catastrophe yet. No portal core is acquired in Unit 1.
+
+## Chapter purpose
+
+The Instrument House established a damaged timing system and disputed authorization. The tower asks whether an alignment was actually changed. The player recovers an original traverse, then compares its direction against an amended official traverse using a shared datum. The measurements demonstrate a genuine difference in recorded directions, not the motive, time of alteration, or physical cause of the catastrophe. Harlan argues the corrected survey compensated for questionable instruments; Vale argues the revision concealed an unresolved discrepancy. Both have credible reasons to protect their interpretation. Neither gets an omniscient narration.
+
+The player follows either the authorized surface instructions or the older route described in Vale's concealed record. This is an action in the world, not a faction picker, moral test, or required dialogue. Chapter 3 receives route-specific evidence but both routes earn the same academic completion credit.
+
+## Evidence discipline
+
+Use four visible evidence categories: witness claim, historical record, present observation, verified result. A signed order proves the document bears a signature; it does not prove intent or authenticity. A reconstructed survey proves the numerical relationship between the supplied records, not which line was physically followed. Keep the dated documents consistent with the existing 17–19 October incident records; use relative wording ('before the demonstration', 'after the closure') until the private full chronology is approved. Never invent dates that contradict Chapter 1. Preserve student Working Notes. The journal records only inspected sources and successful trials, with stable IDs and a source/quantity/unit/convention; no automatic award of optional lore.
+
+## Reveal sequence and draft text
+
+| Location | Source and evidence type | Suggested short text / content | Reveal limits |
+|---|---|---|---|
+| 4A/4B | Receiving manifest, historical record | 'Alignment crew: retain the original bearing alongside the amended register. Dispatch copies to the tower.' | The two records exist. No destinations named beyond museum. |
+| 4C | Datum plaque, historical record; red margin note, witness claim | Harlan: 'A reversed or shifted datum can make sound observations appear contradictory. Establish the reference before judging the correction.' | His advice is scientifically reasonable; not evidence he was right about the old instrument. |
+| 4D | Optional signal alcove slip | A technician confirms that the two versions arrived separately; receipt time not preserved. | No chronology proven. |
+| 3B | Instrument log, historical record | Vale: 'Do not erase a bearing simply because the reference clock is suspect. Record the components, and retain the sign of the descent.' | Keep actual observation separate from claim. |
+| 3C | Optional map archive jacket | 'Amended trace issued under Director's order. Original to be retained pending reconciliation.' | No accusation of forgery. |
+| 3D | Survey plate and sight line, observation | One actual present-day reference marker confirms which direction is positive; sighting can be verified. | Present observation is not a witness to catastrophe. |
+| 2A/2B | Traverses, historical record | Two strips and recovered bearing reconstruct the original vector; official sheet uses identical origin and units. | No arbitrary rotated axes or different scales in comparison. |
+| 2E | Drafting marginalia, claim | Harlan: 'The amendment was required; the original trace is not the authorized one.' Vale: 'The amendment changes direction, not merely the notation.' | Actual comparison still to be done. |
+| 2C | Optional assistant note | A tracing sheet shows that copies were made before the register was closed; one went to the service vault. | Does not give the vault key automatically. |
+| 1A | Departure comparator, verified result | 'Both traces share the same datum. Their equal magnitudes conceal a directional difference.' | No culprit or intent implied. |
+| 1B/1H | Official dispatch, historical record | Harlan: 'Use the maintained road to the museum. The old passage is closed for good reason. Consult the carriage trace before making further accusations.' | Credible route and a useful clue to Ch3. |
+| 1C/1E | Vale's private folded note + locker mark | 'I kept a copy below the tower, where it could not be discarded with the revised charts. The service key is in the field locker. Compare the original trace with the museum's carriage register. Inspect the supports before entering.' | Vale acknowledges risk. Player chooses whether to follow. |
+| B1B | Vault copy, historical record | Independent copy of original bearings and tunnel survey segments, with provenance mark. | Confirms existence of copy, not cause or author. |
+| B1C/B1D | Maintenance warning / cracked masonry | 'Supports displaced; old passage closed beyond the bend.' Visible dust and timber distress. | Fair warning without predicting exact collapse timing. |
+| B2B | Collapse, present observation | 'The passage behind is blocked. Vale's service chart shows an onward shaft.' | No failure blame; no permanent dead end. |
+| B2C/B2D | Exit plate, chart and independent record | A repair order corroborates that Harlan's closure warning had a legitimate basis. | Vale may be right about records and wrong about access risk. |
+| B2E | Service exit, verified result | Museum lower workshop entrance; original copy and route evidence retained. | End of Chapter 2; not a playable Chapter 3 yet. |
+
+## Consistency rules for the final choice
+
+- At ground level the verified comparator result unlocks both educationally equivalent options. The surface gate is clearly available. Vale's note gives an actionable route via a key in the locker, an ordinary lock and the vault; do not require a hidden pixel or guess.
+- The player can return before the collapse. Once beyond the vault and in B2B, a short rumble and persistent rubble prevent returning. All necessary escape information is available forward (including a duplicate route strip at B2C), even if the player skipped optional records. No timed input, health, or score penalty. Menu and checkpoint export remain available. Replay in assignment mode resets only that assignment.
+- Harlan route reward: authorized dispatch and rationale for amendment/closure. Vale route reward: provenance copy plus corroborating closure warning. No 'correct choice' badge, no missing academic requirement. Both arrive at Museum of Motion with an unresolved question about the carriage shutter and timing trace. Route and optional records persist, but later story does not lock the player into either faction.
+- Chapter logbook reports actual results, selected route, and only acquired documents. The next chapter asks whether the carriage position and event chronology support the recorded claims. In standalone Chapter 2, present the logbook and return to Chapter Select, without awarding campaign cores or modifying Chapter 1.
+
+## Continuing the campaign
+
+Harlan generally favors the maintained official record; Vale preserves alternative observations and overlooked facilities. Later evidence can support or challenge either. Do not make one character a caricature, or assume that all red documents are false and all blue documents true. The player is an investigator, not a recruit. Core identities, true catastrophe timeline, motives, character fates and final portal mechanics remain open decisions from the Story Bible. Add new facts to the living story bible only when approved, keeping plot spoilers outside playable bundles.

@@ -62,11 +62,11 @@ npm run build
 npm start
 ```
 
-Visit http://localhost:8000. You can also open the generated `dist/index.html` directly. See [DEVELOPMENT.md](DEVELOPMENT.md) for repository deployment, releases and contributor guidance, and [CHANGELOG.md](CHANGELOG.md) for version history.
+Visit http://localhost:8000. You can also open the generated `dist/index.html` directly. See [technical development reference](Design/DEVELOPMENT.md) for repository deployment, releases and contributor guidance, and [CHANGELOG.md](CHANGELOG.md) for version history.
 
 Watch the capsule from the launcher window after firing. A successful shot lights the receiver beacon and opens the marked rear exit.
 
-Ambient sound starts after interaction. Ambient defaults to 10%, Effects to 20%, and Music to 5%. Choose **Menu → Sound** to adjust Ambient, Effects, and Music independently. Set a channel to 0% to silence it. See [sound credits](SOUND-ATTRIBUTION.md) for the CC0 recordings and loop edits.
+Ambient sound starts after interaction. Ambient defaults to 10%, Effects to 20%, and Music to 5%. Choose **Menu → Sound** to adjust Ambient, Effects, and Music independently. Set a channel to 0% to silence it. See [sound credits](Design/SOUND-ATTRIBUTION.md) for the CC0 recordings and loop edits.
 
 Watch the ferry from the river-helm window. A successful crossing lights the opposite dock and opens the closing station log with export buttons.
 
@@ -85,3 +85,7 @@ Rotate your phone for the landscape layout. Tap **Play full screen** when availa
 ### Inspector’s reference case
 
 At the certification press, choose a reference instrument that meets the stated measurement uncertainty. The optional clearance calculation is independent of the main fitting experiment. The intended first Chapter 1 playthrough is approximately 45–60 minutes; side discoveries are optional, and there is no enforced timer.
+
+## Design and faculty development documentation
+
+[Design library](Design/README.md) · [Game development narrative for faculty](Design/GAME-DEVELOPMENT-NARRATIVE.md) · [Chapter 2 design package](Design/Chapter-02/README.md). This developer-facing material contains puzzle answers and narrative spoilers. It is not part of the deployed student game.

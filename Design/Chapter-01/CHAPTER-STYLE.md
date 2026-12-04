@@ -1,0 +1,11 @@
+# Chapter 1 local style — Arrival Hall, Pantheon, Instrument House
+Applies to the shipped baseline v0.1.75; follow [whole-game standards](../STYLE-GUIDE.md) for shared controls, accessibility and scale. Preserve the accumulated examples in the global guide rather than treating this sheet as a replacement.
+
+| Area | Local design language | Composition / continuity |
+|---|---|---|
+| Title / Arrival Hall | Weathered brass, dark slate, oak and aged stone; warm lantern light, quiet solitude | Portal ring and three empty sockets; desk drawer key; colored books with two facing pages; dark vignette title uses existing hall art, slow 18 s breathing disabled for reduced motion |
+| Pantheon Walk | Weathered woodland statues, stone bridge, moss, greenery and daylight | Repeat landmarks in successive viewpoints, engraved stone text, worn paper nailed to wood for Warden notes; no floating nameplates or generic clue boxes |
+| Instrument House | Tall Victorian workshop, green doors, stained glass and spiral stair; oak/brass/olive machinery | Reference hall, fitting, timing, certification, generator and roof; fixed doorway directions as mapped, distinct room views and optional discovery niches |
+| Tram | Green/brass cable carriage, supply lamp, brake and route plates | Gate and interlock reflect state; rooftop platform and final landing native high-resolution scenes |
+
+Use photographic fixed housing with realistic moving pieces and programmatic scales. The clock pendulum pivots at the rod support; the replacement collar seats on the actual shaft; wrench engages captive coupling screw, withdraws and guard closes before drive rotation. Preserve repair state in room-scale artwork and close-ups. Certification press must explain unseated receipt/reference prerequisites. Shared worn note, open-book, journal, receipts and loupe materials are reusable game-wide. All principal rooms have dedicated high-resolution art; some secondary views are lower resolution. Native art is not replaced merely by resampling. Test hotspots when changing any composition. Mobile landscape uses side-by-side apparatus and controls where space allows; long reading stays scrollable. Music is subordinate to machinery and room tone; audio sheet gives the actual state-dependent beds.

@@ -1,0 +1,31 @@
+# Story Bible — The Lost Laboratory
+**Reconstructed canonical reference, v0.1.75 + proposed Chapter 2.** The original standalone bible was not in the available repository. This document is grounded in shipped `src/js/arrival.js`, `house-discovery.js`, `instrument-house.js`, `house-extension.js`, the recovered [campaign plan](Archive/ORIGINAL-CAMPAIGN-PLAN.md), [opening finish plan](Archive/CHAPTER-01-FINISH-PLAN.md), and [Chapter 2 lore design](Chapter-02/LORE-GUIDE.md). The latter is proposed, not shipped. If an original bible is recovered, reconcile against these sources instead of overwriting silently.
+
+## Premise and long arc (creator's design)
+The player awakens in an unfamiliar hall, facing a dormant bronze portal. The route home requires restoration of the network and recovery of three physical cores. The surroundings are initially mysterious; the first four chapters lie along a coastline, not explicitly revealed until the coastal station. In Unit 2 an eastern island holds the first core; Unit 3 takes the player to a far eastern coast and second core; Unit 4 leads by submarine toward an Atlantis-like undersea city and third core. Return to Arrival Hall is the closure of the campaign. Exact site names, chapter maps, acquisition mechanisms and ultimate responsibility remain to be designed. Do not reveal these destinations in Unit 1. The portal ring's shaped sockets in the shipped code: I Anchor (hexagon), II Resonator (rectangle), III Crown (triangle). These labels do not imply local repair equals core recovery. All Unit 1 saves have zero cores. The optional portal loupe inscription hints at three stations east; no geography spoiled.
+
+## Canonical witnesses and dated events
+- **Director Harlan:** red sealed record; argues Vale removed the cores to stop the demonstration, cites witness who saw direction needle jump before flash, questions the validity of carriage timestamps, authorized revised bearing and continued demonstration under observation. His position is a claim, not proof. He also has plausible reasons for safety orders.
+- **M. Vale:** blue field journal; claims needle moved after flash, shutter clicked before carriage reached mark, clock and bench timer differed by a pulse; acknowledges removing three inserts to prevent another crossing. He preserved independent records and urges checking measurements. Do not rename him or Harlan based on spelling slips; do not make Vale infallible.
+- **Warden:** entry and route keeper; 18 October scroll reports surge, locking ring, empty mounts and rear latch reserve supply. No established identity or fate beyond actual evidence.
+- **E. Okafor:** maintenance/inspection records. 17 October service warning unsigned acknowledgment; 20 October inspector records blank reference-check field on demonstration docket, not proof it was omitted. Generator incident trace reports normal main supply until shutdown; channels logged separately.
+- **17 October:** replacement collar countermanded by Harlan; separate shipment cleared east by Vale; disputed hold/run instructions. No proven motive. **18 October:** public demonstration ends in surge; optional timing strip establishes earlier missed pulse but not cause. **20–21 October:** inspection and generator records, Vale's shift log describes coupling repair and tram precaution. Preserve document dates; no invented year or causal chronology.
+
+## Evidence boundary
+Shipped Chapter 1: current clock, timer, certification and generator can be restored; this does not reproduce the accident or prove culpability. Optional stock ledger, service tag, inlet strip, signal trace and hidden clock mark support the mystery but are not prerequisites for progression. Pantheon inscriptions reward observation and judgment. The red/blue bindings carry recognizable voices and competing perspectives. The Chapter 1 completion asks whether timing error distorted alignment or whether alignment changed independently.
+
+## Reveal plan by chapter
+| Area | What the player investigates | What remains unresolved |
+|---|---|---|
+| Arrival Hall/Pantheon | Dormant portal, missing inserts, conflicting books, surviving route | Who removed all cores, where they are, why crossing failed |
+| Instrument House (shipped) | Reference fault and restored transport | Who caused fault, whether changed bearing was related |
+| Cartography Tower (designed) | Original and revised vectors differ even at same length; Harlan's rationale vs Vale's independent copy | Why change was authorized, order relative to surge |
+| Museum of Motion (concept) | Carriage records and timing of trigger; compare measured motion to claims | Whether a timing mismatch alone caused catastrophe |
+| Coastal Signal Station (prototype) | Practical signal delivery, ferry crossing, coast reveal on eventual campaign integration | Missing cores still beyond Unit 1 |
+| Units 2–4 (planned) | Recovery and contextual interpretation of each core | Exact locations, guardians, revelations and final interpretation undecided |
+
+## Chapter 2 branch rule
+All four core vector investigations precede departure. Harlan's official route leads east to the museum front. Following Vale's concealed note and service access leads to the survey vault and independent copy; the unstable tunnel collapses behind the player after commitment. Duplicate escape clues remain ahead; persist collapse locally, never penalize physics or require permanent allegiance. Harlan's safety warning can be justified even when Vale preserves valuable evidence. Both paths converge at the same Chapter 3 investigation, with distinct journal records and entrance. Exact draft wording is in the local lore guide, not yet canon. Do not require following Vale to receive full scientific credit.
+
+## Writing and continuity rules
+Write short diegetic notes, not omniscient exposition. Attribute testimony, distinguish verified measurements and inference, date records only when timeline supports it. Each floor advances a question; do not disclose later locations or settle blame prematurely. Avoid a moral-choice screen or faction scoring. Keep independent assignments self-contained and prevent them from awarding campaign cores. Update this bible at chapter release with changed evidence, unresolved question, new canonical facts and spoiler boundary. Keep historical plans intact in Archive.

@@ -1,0 +1,28 @@
+# Master puzzle log — course alignment and implementation status
+Developer/instructor only. Stable catalog IDs here are documentation identifiers, not runtime IDs. Details and numerical fixtures live in local chapter contracts; do not use these entries as student solutions. Status: **shipped** (v0.1.75 runtime), **prototype** (existing standalone Chapter 4), **designed** (not runtime), **concept**, **reserved**. Test status is inherited from baseline verification unless explicitly recorded; no new student learning data.
+
+| ID | Chapter / location | Student action and physical concept | State / evidence | Status / detailed source |
+|---|---|---|---|---|
+| A0 | Arrival Hall | Recover service key, correct reserve transfer and release latch; inspect circuit and identify load | Door opens, local evidence; prologue not graded E&M | Shipped; `src/js/arrival.js` |
+| 1A | Clock Hall | Inspect reference clock and exposed shaft; recognize units on later readings (no standalone SI selector) | Reference preparation | Shipped; `instrument-house.js` |
+| 1B | Fitting Workshop | Read caliper, convert cm to mm, select and seat collar with specified clearance | Verified fit receipt, repaired clock | Shipped; `HousePhysics.fit` |
+| 1C | Timing Workshop | Derive interval N/f from pulse count and gate time, predict and test divider; order-of-magnitude estimation is an optional instructional extension | Timing receipt | Shipped; `HousePhysics.time` |
+| 1D | Certification Office | Compare reference instrument uncertainties, seat checks and receipts, operate press | Certified generator access | Shipped; `HousePhysics.referenceTrial`, house certify |
+| 1E | Reference Archive | Dimensional analysis of pendulum time; inspect L/g, optional uncertainty propagation in reference case | Concept/evidence; optional extensions | Shipped; house archive/reference case |
+| 1F | Generator | Convert 1.20 cm across flats, choose tool and tighten captive screw before drive | Restored generator | Shipped; `house-extension.js` |
+| 1G | Roof / tram | Select route, gate, brake, traction in valid order | Dispatch and Chapter 1 boundary | Shipped; `house-extension.js` |
+| 1O | Side rooms / loupe | Cabinet keepers, dispatch tag, signal trace, grille and optional magnification | Historical provenance, not required | Shipped; `house-discovery.js`, `loupe.js` |
+| 2A | Crown | Set datum and graphical resultant | A, unlock stair | Designed; [P1](Chapter-02/PUZZLE-CONTRACTS.md) |
+| 2B | Survey | Resolve signed components from range/bearing/elevation | B, verify carriage | Designed; P2 |
+| 2C | Drafting | Combine A/B/C, compare original R and revised H | Traverse receipt | Designed; P3 |
+| 2D | Ground | Dot/cross, projection, orientation comparison | Both routes unlocked | Designed; P4 |
+| 2E | Vale tunnel | Reconstruct separate signed traverse to intact shaft | Vault copy, collapse, escape, optional route | Designed; P5 |
+| 3A | Museum | Compare level/incline motion, predict trigger time using position/time data | Timing module concept | Concept; not a fixed puzzle |
+| 4A | Survey Office | Relative coordinates and receiver alignment | Receiver beacon | Prototype; `surveyAlignment` |
+| 4B | Test Lab | Horizontal test flight time, range/time speed, transfer both receipts | Verified lab report | Prototype; `horizontalTest`, `speedTest` |
+| 4C | Launcher | Predict target flight and set projectile speed; observe descending receiver intersection | Delivered capsule; trajectory CSV | Prototype; `requiredSpeed`, `projectile` |
+| 4D | Ferry | Relative velocity and heading with current; cross safely | Ferry success, station log | Prototype; `helmCrossing` |
+| 4O | Roof | Optional 3D buoy displacement/range and circular-motion period | Optional readings | Prototype; `roofRange`, `roofRotor` |
+| 5–14 | Reserved | Course analysis and puzzle design pending | No data yet | Reserved |
+
+Chapter detail: [01](Chapter-01/PUZZLE-LOG.md), [02](Chapter-02/PUZZLE-CONTRACTS.md), [03](Chapter-03/README.md), [04](Chapter-04/PUZZLE-LOG.md). Keep records of failed approaches as engineering notes, not required tasks. New entry fields: ID, chapter and room, course section/source, observable player action, given quantities and model, precision/acceptance, local evidence, response and gate, optional or required, scenario version, accessibility, tests, measured playtime, status and last release. Update at each milestone; after chapter release add an accessible faculty explanation to the narrative.

@@ -1,0 +1,6 @@
+Documentation reorganization, executable baseline v0.1.75
+75/75 Node unit tests passed. npm ci and npm run build passed.
+Generated dist/index.html: 24362801 bytes; SHA-256 83118b3e82b99f218f7e9632300a0d0c24617b349c85f04317a6134907cea1a7
+Byte-identical to v0.1.75 playable HTML. All previous source files remain; only four root documentation redirects, README and Pages style-guide path changed; all runtime code, assets, tests, package metadata and changelog byte-identical.
+Local Markdown relative link scan passed. Pages exact review marker and release notes extraction passed.
+Original standalone Story Bible unavailable; reconstructed from shipped story and preserved historical plans. Chapter 2 design-level validation retained, not rerun as gameplay. No browser or physical-device tests necessary for byte-identical runtime; no remote deployment or new release.
