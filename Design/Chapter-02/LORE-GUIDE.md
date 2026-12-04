@@ -44,3 +44,6 @@ Use four visible evidence categories: witness claim, historical record, present 
 ## Continuing the campaign
 
 Harlan generally favors the maintained official record; Vale preserves alternative observations and overlooked facilities. Later evidence can support or challenge either. Do not make one character a caricature, or assume that all red documents are false and all blue documents true. The player is an investigator, not a recruit. Core identities, true catastrophe timeline, motives, character fates and final portal mechanics remain open decisions from the Story Bible. Add new facts to the living story bible only when approved, keeping plot spoilers outside playable bundles.
+
+## Shipped v0.2.01 clue refinement
+Vale’s signed worked example in the Rotunda gives a separate 4 m east / 3 m north traverse, shows its resultant with two coordinate choices, and points to the Signal Alcove axis plate. The survey manual supplies an original technical blueprint. The plate explains fixed cardinal fiducials and the freely selected mathematical reference. These records establish Vale’s insistence on consistent methods without implying either historical survey is correct.

@@ -2,7 +2,7 @@
 
 *A running account for faculty interested in designing a course-aligned scientific adventure*
 
-**Edition:** v0.2.00; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown pilot playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
+**Edition:** v0.2.02; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown pilot playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
 
 ## 1. Introduction and motivation
 
@@ -128,3 +128,11 @@ An instructor pilot could collect voluntary, appropriately handled feedback abou
 4. Update the global puzzle log, story bible and development map together; maintain version and attribution. Keep the reader-facing narrative accessible to faculty unfamiliar with the code.
 
 **Editorial note:** This initial narrative is prepared from the v0.1.75 repository and recovered design history. It describes project rationale and decisions in a neutral authorial voice; it does not attribute personal classroom findings or unreported observations to the instructor. The faculty author can add first-person reflections and actual study results after each chapter release.
+
+### Chapter 2 pilot refinement (v0.2.01)
+Feedback on the first interactive prototype led to a stronger treatment of coordinate invariance. Rather than force a particular axis choice, the datum table permits the learner to cycle among equivalent cardinal reference frames while the physical vectors remain fixed. The reference-dependent angle and signed components change, but path and displacement magnitude do not. A worked example communicated by Vale uses a different traverse, and the blueprint manual and discoverable Signal Alcove plate scaffold the investigation without giving the required result. Paired dials provide precision alongside direct manipulation. These are design changes intended to improve scientific reasoning and usability; classroom learning effects are not yet established.
+
+
+### Chapter 2 precision-control refinement (v0.2.02)
+
+The sight arm originally used two rotary controls with fixed decimal steps. We replaced those with three combination-lock cylinders and a movable decimal to make numerical settings more deliberate and to connect the interface to significant figures in physics. The same physical vector can require different decimal placement for its angle after a change of reference axes. The clamp recognizes that correctly rounded representation rather than treating a particular number of decimal places as an invariant physical property. The canonical historical survey record is retained for subsequent floors. This is an interface and educational design refinement, not evidence of measured student learning.

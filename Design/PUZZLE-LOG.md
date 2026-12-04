@@ -26,3 +26,10 @@ Developer/instructor only. Stable catalog IDs here are documentation identifiers
 | 5–14 | Reserved | Course analysis and puzzle design pending | No data yet | Reserved |
 
 Chapter detail: [01](Chapter-01/PUZZLE-LOG.md), [02](Chapter-02/PUZZLE-CONTRACTS.md), [03](Chapter-03/README.md), [04](Chapter-04/PUZZLE-LOG.md). Keep records of failed approaches as engineering notes, not required tasks. New entry fields: ID, chapter and room, course section/source, observable player action, given quantities and model, precision/acceptance, local evidence, response and gate, optional or required, scenario version, accessibility, tests, measured playtime, status and last release. Update at each milestone; after chapter release add an accessible faculty explanation to the narrative.
+
+**2A refinement (v0.2.01):** same vector objective and verified record; four equivalent coordinate frames, live tail manipulation, precision dials, Vale’s independent example and discovery plate/manual. P2–P5 remain planned.
+
+
+## v0.2.02 — Three-digit sight registers
+
+The Crown sight registers use three independent combination-lock digit cylinders and a movable decimal point. Tap to advance, swipe vertically to increment/decrement, or use arrow keys or a digit key. Decimal placement cycles through X.XX, XX.X and XXX; leading zeros are intermediate settings, not additional significant figures. The two final readings use three significant digits (length 10.0 m; azimuth 53.1°, 323°, 233° or 143° in the four cardinal frames). The apparatus explicitly rejects out-of-range registers. Direct sight manipulation updates the same registers. Verification accepts the correctly rounded reading for the chosen frame and retains compatibility with legacy tenth-degree settings; on sealing, the arm seats at the canonical recorded direction (53.1° from east) and later coordinate changes display three significant digits without changing the canonical record. This preserves existing checkpoints and all later survey inputs. The historical component record remains unchanged. No new artwork or Survey Floor gameplay is included.

@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.00
+Last reviewed release: v0.2.02
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -276,3 +276,11 @@ Use `tests/mechanical-audio.test.cjs` as the mocked-Web-Audio lifecycle referenc
 ### v0.2.00 reusable pilot practice
 
 Before final artwork, use a functional illustrated room with spatially correct ports and physical objects. Render scientific overlays from the same model as acceptance; never require exact pointing precision when a keyboard/typed alternative can set the displayed ticks. Pointer capture on a stable container keeps draggable grips usable across redraws. Visible clamp mismatch feedback distinguishes reference, orientation, placement and length. Visited maps use the fixed room graph; a future release boundary is clearly labeled and not counted as full chapter completion. Preserve the verified receipt and lock state on reopen. Existing responsive layouts remain the production baseline.
+
+### v0.2.01 reusable investigation refinement
+For vector/reference investigations, distinguish a passive change of coordinate basis from a physical rotation of a mechanism. When cycling equivalent frames, re-express angles and signed components without moving the physical configuration or changing accepted physics. Keep canonical historical data for later tasks. A physically moved component follows the pointer live, with an explicit snap target on release; provide keyboard/precision alternatives. Use shared dial interaction conventions and small worked examples with different numbers from the required task. Keep discoverable plates in their actual rooms, and use a two-page blueprint book for illustrated instruction. Preserve previous checkpoints and avoid mandatory clue flags as substitutes for scientific verification.
+
+
+## v0.2.02 — Three-digit sight registers
+
+The Crown sight registers use three independent combination-lock digit cylinders and a movable decimal point. Tap to advance, swipe vertically to increment/decrement, or use arrow keys or a digit key. Decimal placement cycles through X.XX, XX.X and XXX; leading zeros are intermediate settings, not additional significant figures. The two final readings use three significant digits (length 10.0 m; azimuth 53.1°, 323°, 233° or 143° in the four cardinal frames). The apparatus explicitly rejects out-of-range registers. Direct sight manipulation updates the same registers. Verification accepts the correctly rounded reading for the chosen frame and retains compatibility with legacy tenth-degree settings; on sealing, the arm seats at the canonical recorded direction (53.1° from east) and later coordinate changes display three significant digits without changing the canonical record. This preserves existing checkpoints and all later survey inputs. The historical component record remains unchanged. No new artwork or Survey Floor gameplay is included.

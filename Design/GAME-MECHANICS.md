@@ -33,3 +33,11 @@ Read [DEVELOPMENT.md](DEVELOPMENT.md) for actual build and testing procedures. T
 ## v0.2.00 Crown pilot additions
 
 The shared title, route-map and journal interfaces dispatch to `Cartography` (model) and `ctState` (progress). Standalone checkpoint envelope 5 is distinct from the historical versions; embedded campaign v4 carries the optional `tower` record. Pointer movement and keyboard/typed controls change the same calibrated instrument state. Rail tail snaps to the first endpoint; the sight grip can be dragged and the angle/length set at displayed resolution. Successful datum clamp records one verified A receipt, retains settings, and gates S43; the North Landing is a pilot boundary, not chapter completion.
+
+### v0.2.01 datum controls
+Reference cycle applies a passive cardinal basis rotation to relative angles. World-fixed rail directions and canonical evidence remain unchanged. The blue rail supports live pointer movement and snap seating; the two sight dials reuse bindDialPointer, fine step controls and keyboard/typed fallback. Discovered local documents may be reopened inline. Verified datum allows reference comparison but prohibits apparatus changes.
+
+
+## v0.2.02 — Three-digit sight registers
+
+The Crown sight registers use three independent combination-lock digit cylinders and a movable decimal point. Tap to advance, swipe vertically to increment/decrement, or use arrow keys or a digit key. Decimal placement cycles through X.XX, XX.X and XXX; leading zeros are intermediate settings, not additional significant figures. The two final readings use three significant digits (length 10.0 m; azimuth 53.1°, 323°, 233° or 143° in the four cardinal frames). The apparatus explicitly rejects out-of-range registers. Direct sight manipulation updates the same registers. Verification accepts the correctly rounded reading for the chosen frame and retains compatibility with legacy tenth-degree settings; on sealing, the arm seats at the canonical recorded direction (53.1° from east) and later coordinate changes display three significant digits without changing the canonical record. This preserves existing checkpoints and all later survey inputs. The historical component record remains unchanged. No new artwork or Survey Floor gameplay is included.

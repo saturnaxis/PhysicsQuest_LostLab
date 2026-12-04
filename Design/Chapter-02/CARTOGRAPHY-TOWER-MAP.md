@@ -121,3 +121,5 @@ L4 iron canopy, high windows, compass rose; L3 sight windows and narrow gallery 
 ## Validation already performed (design only)
 
 All room coordinate tuples unique; all same-floor edges cardinal and reciprocal; each room has at most one exit per port; all five stair pairs vertically aligned; all nodes connected ignoring locks; only intentional ordinary circulation loop is on L2. JSON validation is a design sanity check, not a tested game. Runtime tests must cover availability gates, pre/post-collapse reachability, saved states, hit regions, keyboard/touch and Chapter 3 boundary conditions.
+
+**v0.2.01 clue placement:** CT-4D Signal Alcove houses the engraved datum reference plate and the separate signal receipt. CT-4C Crown Rotunda houses Vale’s example note, survey manual with blueprint, calibration slip, Harlan’s note and datum table. Room coordinates and connections are unchanged.

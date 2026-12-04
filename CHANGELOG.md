@@ -1,4 +1,12 @@
 # Changelog
+## 0.2.02
+
+- Crown sight angle and length use three-digit combination cylinders with a selectable decimal point. Apply three-significant-digit rounding in each coordinate frame; retain canonical survey evidence and previous checkpoints. Survey Floor remains deferred.
+
+## 0.2.01
+
+- Refine Crown datum interaction: continuously movable blue rail tail, cyclic equivalent reference axes, paired precision sight dials, Signal Alcove axis plate, Vale’s independent worked example and survey-manual blueprint. Preserve canonical datum record and v0.2.00 checkpoints; Survey Floor remains deferred.
+
 ## 0.2.00
 
 - Open Cartography Tower Crown datum pilot: fixed map, calibrated vector rails, compass plate, sight arm, clamp feedback, journal and checkpoint persistence, independent and campaign entry. Provisional art; Level 3 North Landing is the explicit demo boundary. Remaining investigations and final media are deferred.

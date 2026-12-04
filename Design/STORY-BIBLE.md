@@ -29,3 +29,5 @@ All four core vector investigations precede departure. Harlan's official route l
 
 ## Writing and continuity rules
 Write short diegetic notes, not omniscient exposition. Attribute testimony, distinguish verified measurements and inference, date records only when timeline supports it. Each floor advances a question; do not disclose later locations or settle blame prematurely. Avoid a moral-choice screen or faction scoring. Keep independent assignments self-contained and prevent them from awarding campaign cores. Update this bible at chapter release with changed evidence, unresolved question, new canonical facts and spoiler boundary. Keep historical plans intact in Archive.
+
+**v0.2.01 shipped Crown record:** Vale’s worked example explains coordinate consistency and identifies the Signal Alcove plate. The illustrated manual and plate establish scientific conventions, not a new historical verdict.
