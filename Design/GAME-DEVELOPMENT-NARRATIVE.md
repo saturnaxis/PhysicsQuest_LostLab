@@ -2,7 +2,7 @@
 
 *A running account for faculty interested in designing a course-aligned scientific adventure*
 
-**Edition:** v0.2.02; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown pilot playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
+**Edition:** v0.2.03; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown pilot playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
 
 ## 1. Introduction and motivation
 
@@ -136,3 +136,8 @@ Feedback on the first interactive prototype led to a stronger treatment of coord
 ### Chapter 2 precision-control refinement (v0.2.02)
 
 The sight arm originally used two rotary controls with fixed decimal steps. We replaced those with three combination-lock cylinders and a movable decimal to make numerical settings more deliberate and to connect the interface to significant figures in physics. The same physical vector can require different decimal placement for its angle after a change of reference axes. The clamp recognizes that correctly rounded representation rather than treating a particular number of decimal places as an invariant physical property. The canonical historical survey record is retained for subsequent floors. This is an interface and educational design refinement, not evidence of measured student learning.
+
+
+### Chapter 2 playtest-driven usability refinement (v0.2.03)
+
+Feedback on the Crown pilot showed that a torn-paper texture obscured portions of Vale’s note, rail colors were too similar, and a button labeled as seated actually reset the second vector. The revised apparatus uses a more legible sheet, a true ±15 m grid, a contrasting labeled vector palette and a small origin mark. The player rotates directions with cycle buttons and physically seats or releases the second rail without losing its location. This makes the head-to-tail construction more visible while preserving the independence of the coordinate reference. The instrument no longer reveals where the clues are found: students must discover the measurements and explanations in the environment and can revisit them in the journal. These changes address observed usability issues rather than establish measured learning gains. The scientific model and four reference conventions remain the same.

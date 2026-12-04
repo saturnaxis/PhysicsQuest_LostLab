@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.02
+Last reviewed release: v0.2.03
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -284,3 +284,7 @@ For vector/reference investigations, distinguish a passive change of coordinate 
 ## v0.2.02 — Three-digit sight registers
 
 The Crown sight registers use three independent combination-lock digit cylinders and a movable decimal point. Tap to advance, swipe vertically to increment/decrement, or use arrow keys or a digit key. Decimal placement cycles through X.XX, XX.X and XXX; leading zeros are intermediate settings, not additional significant figures. The two final readings use three significant digits (length 10.0 m; azimuth 53.1°, 323°, 233° or 143° in the four cardinal frames). The apparatus explicitly rejects out-of-range registers. Direct sight manipulation updates the same registers. Verification accepts the correctly rounded reading for the chosen frame and retains compatibility with legacy tenth-degree settings; on sealing, the arm seats at the canonical recorded direction (53.1° from east) and later coordinate changes display three significant digits without changing the canonical record. This preserves existing checkpoints and all later survey inputs. The historical component record remains unchanged. No new artwork or Survey Floor gameplay is included.
+
+## v0.2.03 — Crown usability refinement
+
+For readable long notes containing diagrams, use a rectangular field-paper surface that grows with content; reserve irregular torn paper for short notes that fit its opaque region. Verify containment in portrait and landscape. Scientific diagrams must have an explicit viewport and unit scale: on the Crown board, east and north each span −15 to +15 m, with one-meter squares and five-meter major lines. Use dark amber for Rail I, deep blue for Rail II, and a dashed rose sight arm, with labeled legends rather than relying on color alone. Small origin marks must not obscure the vectors. Replace short finite-state dropdowns with clearly labeled cycle buttons when appropriate. Physical seats and latches are idempotent; unlocking is an explicit separate action and never resets a part to an arbitrary starting position. Keep discovery hints in-world, not in the instrument interface; the journal provides access to discovered records.

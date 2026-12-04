@@ -47,3 +47,7 @@ Harlan generally favors the maintained official record; Vale preserves alternati
 
 ## Shipped v0.2.01 clue refinement
 Vale’s signed worked example in the Rotunda gives a separate 4 m east / 3 m north traverse, shows its resultant with two coordinate choices, and points to the Signal Alcove axis plate. The survey manual supplies an original technical blueprint. The plate explains fixed cardinal fiducials and the freely selected mathematical reference. These records establish Vale’s insistence on consistent methods without implying either historical survey is correct.
+
+## v0.2.03 — Crown usability refinement
+
+The Crown apparatus no longer lists the locations of the clues or presents the calibration slip automatically. The records remain in the approved rooms: Vale’s example and survey manual in the Rotunda, datum plate in Signal Alcove, calibration slip at the Rotunda table. The journal supports later review. Vale’s signed example still provides an in-world lead to the plate; no additional story revelations.

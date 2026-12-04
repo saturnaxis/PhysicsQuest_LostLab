@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.03
+
+- Polish the Crown datum pilot: rectangular readable field-paper example, true ±15 m graph with one-meter squares, contrasting amber/blue/rose vectors, a small hollow datum origin, cyclic direction buttons, persistent Rail II latch and explicit release. Remove apparatus clue shortcuts and location hints; inspect records in the environment and journal. Preserve reference invariance, three-digit registers, map, physics and checkpoints. Survey Floor moves to v0.2.04.
+
 ## 0.2.02
 
 - Crown sight angle and length use three-digit combination cylinders with a selectable decimal point. Apply three-significant-digit rounding in each coordinate frame; retain canonical survey evidence and previous checkpoints. Survey Floor remains deferred.

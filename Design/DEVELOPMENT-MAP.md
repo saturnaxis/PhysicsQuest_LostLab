@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current pilot v0.2.02 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current pilot v0.2.03 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -17,7 +17,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Scope | Educational / narrative dependency | Status and milestone |
 |---|---|---|
 | Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Frozen v0.1.75; Chapter 1 complete as development baseline; student pilot outstanding |
-| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03–0.2.11 proposed |
+| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04–0.2.12 proposed |
 | Ch3 | Motion in one dimension; receive either entrance and reconstruct carriage event | [Concept](Chapter-03/README.md); fixed map and contracts pending |
 | Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); protect standalone saves, connect campaign after Ch3 |
 | Ch5–8 | Course alignment pending; island and first core | Reserved, not specified |
