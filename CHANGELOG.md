@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.73
+
+- Reflow mobile investigation dialogs around the available dynamic viewport, compact apparatus artwork and feedback, and use side-by-side controls in short landscape views. Keep touch controls, scrolling fallback, physics and journal content intact.
+
 ## 0.1.72
 
 - Replace the four Pantheon trail-marker inspection surfaces with weathered paper nailed to wooden boards, keeping text and evidence unchanged. Replace the low-resolution Cartography Tower tram landing with a native 1254 × 1254 background and align the notice, crew slip, route chart and return target. Preserve statue inscriptions, the chapter finale and existing routes.

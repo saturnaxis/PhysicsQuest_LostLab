@@ -1722,3 +1722,118 @@ body {
 .tower-platform-chart{left:86%;top:52%;width:4.4%;height:5.8%;rotate:2deg}
 .tower-landing-documents span::after{content:'';position:absolute;inset:22% 18%;background:repeating-linear-gradient(0deg,transparent 0 3px,#51412e88 3px 4px,transparent 4px 6px);opacity:.65}
 .tower-platform-chart::after{background:linear-gradient(35deg,transparent 44%,#54483899 45% 49%,transparent 50%),linear-gradient(125deg,transparent 45%,#54483899 46% 49%,transparent 50%)!important}
+
+/* v0.1.73 — compact investigation workspaces. Reflow, never scale the entire UI.
+   Keep overflow available for long results, optional evidence, zoom and keyboards. */
+@media (max-width:600px), (orientation:landscape) and (max-height:600px) {
+  :is(#houseDetail,#reserveDialog,#surveyDetail.apparatus-frame,#labDetail,#launchControl,#ferryHelm) {
+    width:min(980px,calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    max-height:calc(100vh - 12px); max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    padding:.4rem .55rem; font-size:.9rem; line-height:1.35; overflow:auto; overscroll-behavior:contain;
+  }
+  :is(#houseDetail,#reserveDialog,#surveyDetail.apparatus-frame,#labDetail,#launchControl,#ferryHelm) .dialog-head {top:-.4rem;padding:.2rem .3rem;gap:.4rem;z-index:6;}
+  :is(#houseDetail,#reserveDialog,#surveyDetail.apparatus-frame,#labDetail,#launchControl,#ferryHelm) .dialog-head h2 {font-size:1rem;line-height:1.2;margin:0;}
+  :is(#houseDetail,#reserveDialog,#surveyDetail.apparatus-frame,#labDetail,#launchControl,#ferryHelm) .dialog-head button {min-height:44px;padding:.2rem .65rem;flex-shrink:0;}
+  :is(#houseDetail,#reserveDialog,#surveyDetail.apparatus-frame,#labDetail,#launchControl,#ferryHelm) :is(button,input,select,summary,[role=slider]) {scroll-margin-block:3.5rem .5rem;}
+  #houseDetailBody > p {margin-top:.3rem;}
+  #houseDetailBody :is(.house-apparatus,.reference-case,.house-press,.caliper-workstation,.timer-face,.bench-controls,.dynamo-face,.tram-controls,.divider-housing) {gap:.3rem;padding:.4rem;margin-block:.25rem;min-width:0;}
+  #houseDetailBody .machine-legend {font-size:.86rem;line-height:1.3;padding:.2rem .3rem;}
+  #houseDetailBody :is(.mechanical-handle,.receipt-handle,.access-bolt,#takeCollar,.clock-compartment,#returnToFitting) {min-height:44px;padding:.25rem .5rem;}
+  #houseDetailBody .feedback,#reserveDialog .feedback,.apparatus-frame .feedback {padding:.35rem .45rem;margin:.25rem 0;line-height:1.35;}
+  #houseDetailBody .feedback:empty,#reserveDialog .feedback:empty,.apparatus-frame .feedback:empty {display:none;}
+  #houseDetailBody .collar-tray {padding:.25rem;gap:.25rem;flex-wrap:nowrap;}
+  #houseDetailBody .stock-collar {min-width:0;min-height:44px;padding:.2rem .3rem;gap:.1rem;}
+  #houseDetailBody .stock-collar-art {width:1.8rem;height:1.8rem;}
+  #houseDetailBody .spanner-profile {height:30px;}
+  #houseDetailBody .caliper-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;}
+  #houseDetailBody .caliper-actions button {width:100%;font-size:.82rem;line-height:1.25;}
+  #houseDetailBody .caliper-workstation input[type=range] {min-height:44px; margin:0;}
+  #houseDetailBody .caliper-readout {font-size:1.2rem;padding:.2rem;}
+  #houseDetailBody .clock-hatch {width:min(100%,220px,34dvh);aspect-ratio:360/440;min-height:0;}
+  #houseDetailBody .timer-face .house-gear-train {min-height:0;padding:.2rem;}
+  #houseDetailBody .timer-face .house-gear-train svg {width:min(100%,270px,46dvh);height:auto;}
+  #houseDetailBody .timer-face .divider-knob {width:52px;min-height:52px;}
+  #houseDetailBody .pulse-register {padding:.25rem;gap:.15rem;}
+  #houseDetailBody .pulse-strip {min-height:1.3rem;}
+  #houseDetailBody .digit-control {gap:.15rem;}
+  #houseDetailBody .digit-cylinder {min-height:44px;width:44px;}
+  #houseDetailBody .reference-case h3 {margin:0;font-size:1rem;}
+  #houseDetailBody .reference-case .arrival-brass {padding:.3rem;margin:.2rem 0;font-size:.85rem;}
+  #houseDetailBody .reference-instruments {gap:.25rem;padding:.25rem;}
+  #houseDetailBody .reference-instruments button {padding:.25rem;font-size:.81rem;min-height:44px;}
+  #houseDetailBody .reference-instruments button svg {max-height:42px;}
+  #houseDetailBody .reference-specimen {width:min(100%,280px,40dvh);margin:.25rem auto;}
+  #houseDetailBody .press-workstation {width:min(100%,290px,50dvh);}
+  #houseDetailBody .press-caption {margin:.2rem 0;}
+  #houseDetailBody .house-press .lab-receipt-stack {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;padding:.25rem;}
+  #houseDetailBody .slip-slot {padding:.25rem;gap:.15rem;font-size:.82rem;min-width:0;}
+  #houseDetailBody .slip-slot button {white-space:normal;}
+  #houseDetailBody .receipt-mouth {min-height:0;height:.35rem;}
+  #houseDetailBody .photo-tram-console .tram-actuators > button {min-height:105px;}
+  #houseDetailBody .photo-tram-console .photo-tram-arm {height:54px;}
+  #houseDetailBody .photo-tram-console .tram-tag {font-size:.75rem;}
+  #houseDetailBody .pendulum-window {width:min(100%,320px,48dvh);}
+  #reserveDialog .reserve-board {gap:.35rem;padding:.35rem;}
+  #reserveDialog .load-gauge {width:100px;}
+  #reserveDialog .reserve-switches :is(.knife-switch,.transfer-switch) {min-height:58px;}
+  #reserveDialog :is(.reserve-photo-contact,.reserve-photo-lever) {height:48px;}
+  .apparatus-frame :is(.survey-console,.lab-stage) {padding:.4rem;gap:.35rem;}
+  .apparatus-frame .console-heading h3 {margin:0;font-size:1rem;}
+  .apparatus-frame .console-heading .eyebrow {margin:0;font-size:.65rem;}
+  .apparatus-frame .dial-wheel {width:clamp(64px,20dvh,110px);}
+  .apparatus-frame .dial-buttons button,.apparatus-frame .speed-buttons button {min-height:44px;}
+  .apparatus-frame .lever-button svg {max-width:58px;}
+  .apparatus-frame .lab-displays {gap:.25rem;margin-block:.25rem;}
+  .apparatus-frame .lab-displays > div {padding:.25rem;}
+  .apparatus-frame .lab-displays output {font-size:1.05rem;}
+  .apparatus-frame :is(.lab-instrument,.action-display,.survey-machine) svg {max-height:clamp(80px,25dvh,200px);width:100%;height:auto;}
+  .apparatus-frame :is(.survey-dial,.survey-lever) {padding:.3rem;gap:.2rem;}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:620px) {
+  #houseDetailBody:has(> .reference-case) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:.35rem;}
+  #houseDetailBody:has(> .reference-case) #houseCertificate {grid-column:1/-1;}
+  #houseDetailBody:has(> .reference-case) .reference-case .machine-legend {font-size:.8rem;}
+  #houseDetailBody:has(> .reference-case) .reference-specimen {width:min(100%,170px,35dvh);}
+  #houseDetailBody:has(> .reference-case) .press-workstation {width:min(100%,210px,46dvh);}
+  #houseDetailBody:has(> .reference-case) .reference-case details {margin-top:.2rem;}
+  #houseFitForm {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;}
+  #houseFitForm .bench-controls {width:100%;}
+  #houseDetailBody:has(> .clock-hatch) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;gap:.3rem;}
+  #houseDetailBody > .clock-hatch {grid-column:1;grid-row:1/span 6;width:min(100%,220px,50dvh);}
+  #houseDetailBody:has(> .clock-hatch) > :not(.clock-hatch) {grid-column:2;}
+  #houseDetailBody:has(> .caliper-workstation) .caliper-workstation {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.3rem;}
+  .caliper-workstation > .machine-legend,.caliper-workstation > #caliperInstruction {grid-column:1/-1;}
+  .caliper-workstation > .working-caliper {grid-column:1;grid-row:2/span 4;}
+  .caliper-workstation > :is(.caliper-actions,label,input,output) {grid-column:2;}
+  .caliper-workstation > .loupe-reading {grid-column:1;grid-row:6;}
+  #houseTimeForm .timer-face {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;}
+  #houseTimeForm :is(.divider-serial,.pulse-comparison,.machine-legend) {grid-column:1/-1;}
+  #houseTimeForm .timer-access {grid-column:1;grid-row:4/span 3;}
+  #houseTimeForm :is(#timerBolt,.divider-housing,.digit-control,.timer-plunger) {grid-column:2;}
+  #houseTimeForm .timer-plunger {grid-column:1/-1;justify-self:center;}
+  #houseDetailBody .dynamo-face {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;}
+  .dynamo-face > .generator-interlocks,.dynamo-face > .machine-legend:first-child {grid-column:1/-1;}
+  .dynamo-face > .generator-drive {grid-column:1;grid-row:3/span 2;}
+  .dynamo-face > .machine-legend:not(:first-child),.dynamo-face > .collar-tray {grid-column:2;}
+  #houseArchiveForm {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;}
+  #houseArchiveForm > .machine-legend {grid-column:1/-1;}
+  #houseArchiveForm > .pendulum-window {width:100%;}
+  #houseArchiveForm > button {grid-column:1/-1;justify-self:center;}
+  #reserveDialog .reserve-board {grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;}
+  #reserveDialog .reserve-serial {grid-column:1/-1;}
+  #reserveDialog .reserve-head {grid-column:1;grid-row:2;}
+  #reserveDialog .reserve-branches {grid-column:1;grid-row:3;}
+  #reserveDialog .reserve-switches {grid-column:2;grid-row:2/span 2;}
+  #reserveDialog .reserve-traces {opacity:.25;}
+  .apparatus-frame .survey-console {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start;}
+  .apparatus-frame .survey-console > :is(.console-heading,.feedback,.control-hint) {grid-column:1/-1;}
+  .apparatus-frame .survey-console > :is(.survey-machine,.action-display) {grid-column:1;grid-row:2;}
+  .apparatus-frame .survey-console > :is(.survey-controls,.action-controls) {grid-column:2;grid-row:2/span 3;}
+  .apparatus-frame .survey-console > :is(.survey-datum,.lab-displays) {grid-column:1;}
+  .apparatus-frame .survey-controls {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .apparatus-frame .survey-controls .survey-lever {grid-column:auto;display:flex;}
+  .apparatus-frame .lab-stage:not([hidden]):is([data-lab-panel=timer],[data-lab-panel=bench]) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;}
+  .apparatus-frame .lab-stage > :is(.console-heading,.instrument-label,.lab-result,.feedback,.lab-printer-slot,.lab-receipt) {grid-column:1/-1;}
+  .apparatus-frame .lab-stage > .lab-instrument {grid-column:1;grid-row:3/span 2;}
+  .apparatus-frame .lab-stage > :is(form,fieldset,.lab-feed-port) {grid-column:2;}
+}

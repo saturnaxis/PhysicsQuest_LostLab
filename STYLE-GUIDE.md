@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.72
+Last reviewed release: v0.1.73
 
 Use the coastal station as the reference for new areas. Keep its first-person exploration, physically grounded instruments, and evidence-led puzzles. Let each new location bring its own architecture, weather, materials, and sound.
 
@@ -162,3 +162,6 @@ Use physically integrated recesses and invisible labeled targets, and do not sho
 - Optimize source assets without resampling calibrated scale imagery or increasing compression merely to meet a target size. Test image fidelity, decoded music duration and loop boundaries; do not claim listening or physical-device verification without performing it. Shared CSS images may be deduplicated in the offline bundler without changing the development stylesheet.
 
 - Trail markers use a weathered paper sheet nailed to wood; statue inscriptions remain stone. Keep text live and readable. When replacing a legacy landscape with square native artwork, remove legacy aspect-ratio hotspot corrections and re-register the physical targets.
+
+### Mobile investigation workspaces
+- Prefer viewport-aware reflow and proportional artwork constraints over shrinking the entire interface. Keep primary actions readable, touch targets usable, feedback accessible, and scrolling available for long evidence and short viewports. Do not change apparatus geometry or puzzle requirements to save screen space.
