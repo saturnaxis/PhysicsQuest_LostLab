@@ -190,9 +190,10 @@ function showTowerArrival() {
     const archiveNote=oldRecords?' Older records remain in the journal; revisit their sources for the current transcription.':'';
     const coreNote=campaign?'Portal cores recovered: '+portalCoreCount()+' of 3.':expeditionMode==='assignment'?'Independent Chapter 1 assignment complete.':'Chapter 1 campaign complete.';
     $('arrivalNoteTitle').textContent='Chapter 1 complete · Field log';
-    $('arrivalNoteBody').innerHTML=bookSpread([['Restoration verified',text],['What remains uncertain',observed+archiveNote]],'field')+`<p class="chapter-finale-core">${esc(coreNote)}</p><p class="chapter-finale-next">Cartography Tower lies ahead. Its rooms are not yet open.</p><div class="chapter-finale-actions"><button type="button" id="finaleExport">Export Journal</button><button type="button" id="finaleContinue">Continue exploring</button><button type="button" id="finaleTitle">Chapter Select</button></div>`;
+    $('arrivalNoteBody').innerHTML=bookSpread([['Restoration verified',text],['What remains uncertain',observed+archiveNote]],'field')+`<p class="chapter-finale-core">${esc(coreNote)}</p><p class="chapter-finale-next">Cartography Tower lies ahead. The Crown datum investigation is now open.</p><div class="chapter-finale-actions"><button type="button" id="finaleExport">Export Journal</button><button type="button" id="finaleContinue">Continue exploring</button><button type="button" id="finaleTower">Enter Cartography Tower</button><button type="button" id="finaleTitle">Chapter Select</button></div>`;
     $('finaleExport').onclick=()=>exportJournalMarkdown({area:house,progress:houseState});
     $('finaleContinue').onclick=()=>$('arrivalNote').close();
+    $('finaleTower').onclick=()=>{$('arrivalNote').close();enterTowerFromHouse();};
     $('finaleTitle').onclick=()=>{$('arrivalNote').close();saveHouse();showTitle(true);};
     $('arrivalNote').showModal();
 }

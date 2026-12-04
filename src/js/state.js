@@ -12,6 +12,7 @@ const fresh = seed => ({ schema: 3, seed, approach: 0, launchSetting: 10, helmSe
 const modeKey = 'lost-laboratory-expedition-mode';
 let expeditionMode = defaultExpedition;
 let storageOK = true, state;
+let ctState=null, ctInArrival=false;
 const sessionExpeditions = new Map();
 try {
     const preferred = localStorage.getItem(modeKey);
@@ -123,12 +124,13 @@ $('saveCheckpointButton').onclick = () => {
 };
 $('closeSaveCheckpoint').onclick = () => $('saveCheckpointDialog').close();
 $('exportCheckpoint').onclick = () => {
-    if (arrivalActive || arrivalHouseActive) saveArrival();
+    if (ctState) saveTower();
+    else if (arrivalActive || arrivalHouseActive) saveArrival();
     else if (houseState) saveHouse();
     else save();
-    const checkpoint = arrivalActive || arrivalHouseActive ? {format: checkpointFormat, version: 4, gameVersion: VERSION, activeArea: arrivalArea, progress: arrival} :
+    const checkpoint = ctState && !ctInArrival ? towerCheckpoint() : arrivalActive || arrivalHouseActive || ctInArrival ? {format: checkpointFormat, version: 4, gameVersion: VERSION, activeArea: arrivalArea, progress: arrival} :
         houseState ? houseCheckpoint() : writeCheckpoint(state, VERSION);
-    const name = arrivalActive || arrivalHouseActive ? arrivalArea : (houseState ?? state).seed;
+    const name = ctState ? ctState.seed : arrivalActive || arrivalHouseActive ? arrivalArea : (houseState ?? state).seed;
     download(`lost-laboratory-${name}-checkpoint.json`, JSON.stringify(checkpoint, null, 2), 'application/json');
     $('saveCheckpointStatus').textContent = 'Checkpoint downloaded. Keep it for the next version.';
 };
@@ -142,6 +144,9 @@ function clearPendingCheckpoint() {
     loadConfirmation.hidden = true;
 }
 function restoreCheckpoint(restored) {
+    if (restored.location?.area === "cartography-tower") {
+        const mode=ctState&&!ctInArrival?expeditionMode:"assignment";loadDialog.close();menu.close();openTower(mode,false,restored);return;
+    }
     if (restored.activeArea === arrivalArea) {
         arrival = restored.progress;
         saveArrival();
@@ -150,7 +155,7 @@ function restoreCheckpoint(restored) {
         resumeArrival();
         return;
     }
-    if (arrivalActive || arrivalHouseActive || !titleScreen.hidden) expeditionMode = 'assignment';
+    if (arrivalActive || arrivalHouseActive || ctInArrival || !titleScreen.hidden) expeditionMode = 'assignment';
     showGame();
     if (restored.location?.area === house.id) {
         houseState = restored;
@@ -204,16 +209,16 @@ $('importCheckpoint').onchange = async (event) => {
         if (read !== checkpointRead || !loadDialog.open)
             return;
         const backup = JSON.parse(contents);
-        const restored = backup?.version === 4 ? readArrivalCheckpoint(backup) :
+        const restored = backup?.version === 5 ? parseTowerCheckpoint(backup) : backup?.version === 4 ? readArrivalCheckpoint(backup) :
             backup?.version === 3 ? parseHouseCheckpoint(backup) : readCheckpoint(contents);
         const hallFile = restored.activeArea === arrivalArea;
-        const mode = arrivalActive || arrivalHouseActive || !titleScreen.hidden ? 'assignment' : expeditionMode;
-        const destination = hallFile ? null : restored.location?.area === house.id ? loadHouse(mode) : stationProgress(mode);
+        const mode = arrivalActive || arrivalHouseActive || ctInArrival || !titleScreen.hidden ? 'assignment' : expeditionMode;
+        const destination = hallFile ? null : restored.location?.area === "cartography-tower" ? loadTower(mode) : restored.location?.area === house.id ? loadHouse(mode) : stationProgress(mode);
         if ((hallFile && arrival) || destination?.entries.length || destination?.notes || destination?.approach > 0 ||
             destination?.visitedRooms?.length > 1) {
             pendingCheckpoint = restored;
             loadStatus.textContent = hallFile ? 'Replace the current Arrival Hall checkpoint?' :
-                `Replace the ${restored.location?.area === house.id ? house.title : station.title} investigation in this mode with the checkpoint for ${restored.seed}?`;
+                `Replace the ${restored.location?.area === "cartography-tower" ? tower.title : restored.location?.area === house.id ? house.title : station.title} investigation in this mode with the checkpoint for ${restored.seed}?`;
             loadConfirmation.hidden = false;
             $('cancelLoad').focus();
         }

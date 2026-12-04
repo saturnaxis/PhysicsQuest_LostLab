@@ -162,12 +162,14 @@ let arrival = null;
 const titleScreen = $('titleScreen');
 
 function validArrival(data) {
-    return data && ['hall', 'threshold', 'walk', 'house'].includes(data.room) && typeof data.unlocked === 'boolean' &&
+    return data && ['hall', 'threshold', 'walk', 'house', 'tower'].includes(data.room) && typeof data.unlocked === 'boolean' &&
         validPortalCores(data.portalCores) &&
         (data.room === 'hall' || data.unlocked) &&
         (data.view === undefined || Object.hasOwn(hallViews, data.view)) &&
         (data.room !== 'walk' || Number.isInteger(data.step) && data.step >= 1 && data.step <= (data.walkRevision === 1 ? pantheonLength : 12)) &&
-        (data.room !== 'house' || data.house !== undefined) &&
+        (!['house','tower'].includes(data.room) || data.house !== undefined) &&
+        (data.room !== 'tower' || (Cartography.validate(data.tower) && data.house?.location?.room === 'tower-landing' && data.house?.departed===true)) &&
+        (data.tower === undefined || Cartography.validate(data.tower)) &&
         (data.house === undefined || normalizeHouse(data.house)) &&
         ['', 'portal', 'lamps', 'latch'].includes(data.circuit) &&
         (data.serviceTool === undefined || typeof data.serviceTool === 'boolean') &&
@@ -204,7 +206,7 @@ function readArrivalCheckpoint(checkpoint) {
         throw Error('This checkpoint contains invalid Arrival Hall data.');
     return {activeArea: arrivalArea, progress: normalizeArrival({room: saved.room, view: saved.view, circuit: saved.circuit, unlocked: saved.unlocked, shortCleared: saved.shortCleared, reserveCoverOpen: saved.reserveCoverOpen, serviceTool: saved.serviceTool, deskDrawerOpen: saved.deskDrawerOpen, discoveries: saved.discoveries, portalCores: saved.portalCores,
         ...(saved.room === 'walk' ? {step: saved.step, walkRevision:saved.walkRevision} : {}),
-        ...(saved.house ? {house: saved.house} : {})})};
+        ...(saved.house ? {house: saved.house} : {}), ...(saved.tower ? {tower:saved.tower} : {})})};
 }
 function setGameScreen(show) {
     titleScreen.hidden = show;
@@ -213,6 +215,9 @@ function setGameScreen(show) {
     $('skipRoom').hidden = !show;
 }
 function showGame(inArrival = false, inCampaignHouse = false) {
+    ctState=null;ctInArrival=false;
+    $('chapterNotes').href='https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html';
+    $('chapterNotes').textContent='Chapter 4 course notes ↗';
     arrivalActive = inArrival;
     arrivalHouseActive = inCampaignHouse;
     $('satchelButton').hidden = false;
@@ -224,6 +229,7 @@ function showGame(inArrival = false, inCampaignHouse = false) {
 }
 function legacyCampaign() {
     try {
+        if(towerLegacyActive()) return tower;
         const houseSave = localStorage.getItem(expeditionKey('campaign', house.id));
         const savedHouse = houseSave && normalizeHouse(JSON.parse(houseSave));
         if (savedHouse && localStorage.getItem(activeHouseKey) === 'true' &&
@@ -236,6 +242,7 @@ function legacyCampaign() {
     return null;
 }
 function showTitle(chapters = false) {
+    ctState=null;ctInArrival=false;
     clearTimeout(labAnimation);
     stationAmbient.clearRoom();
     menu.close();
@@ -248,7 +255,7 @@ function showTitle(chapters = false) {
             <h2 id="titleHeading" tabindex="-1">Select Chapter</h2>
             <ul class="opening-chapters">
                 <li><button data-direct="1" class="secondary"><strong>Chapter 1 · Instrument House</strong><span>Units and measurement</span></button></li>
-                <li><button disabled class="secondary"><strong>Chapter 2 · Cartography Tower</strong><span>Vectors · In development</span></button></li>
+                <li><button data-direct="2" class="secondary"><strong>Chapter 2 · Cartography Tower</strong><span>Vectors · Datum investigation demo</span></button></li>
                 <li><button disabled class="secondary"><strong>Chapter 3 · Museum of Motion</strong><span>One-dimensional kinematics · In development</span></button></li>
                 <li><button data-direct="4" class="secondary"><strong>Chapter 4 · Coastal Signal Station</strong><span>Motion in two and three dimensions</span></button></li>
             </ul>
@@ -260,7 +267,7 @@ function showTitle(chapters = false) {
             <div class="title-choices">
                 <button id="newCampaign">New Campaign</button>
                 <button id="resumeCampaign" class="secondary" ${arrival || legacy ? 'aria-describedby="resumeAt"' : 'disabled'}>Resume Campaign</button>
-                ${arrival || legacy ? `<p id="resumeAt">${arrival ? ({hall: 'Arrival Hall', threshold: 'Rear threshold', walk: 'Pantheon Walk', house: 'Instrument House'})[arrival.room] : legacy.title}</p>` : ''}
+                ${arrival || legacy ? `<p id="resumeAt">${arrival ? ({hall: 'Arrival Hall', threshold: 'Rear threshold', walk: 'Pantheon Walk', house: 'Instrument House', tower: 'Cartography Tower'})[arrival.room] : legacy.title}</p>` : ''}
                 <button id="selectChapter" class="secondary">Select Chapter</button>
             </div>
             <div class="title-tools">
@@ -271,11 +278,13 @@ function showTitle(chapters = false) {
     if (chapters) {
         $('backToTitle').onclick = () => showTitle();
         titleScreen.querySelector('[data-direct="1"]').onclick = () => openHouse('assignment');
+        titleScreen.querySelector('[data-direct="2"]').onclick = () => openTower('assignment');
         titleScreen.querySelector('[data-direct="4"]').onclick = () => openExpedition('assignment');
     } else {
         $('newCampaign').onclick = () => arrival || legacy ? $('newCampaignDialog').showModal() : startArrival();
         $('resumeCampaign').onclick = () => {
             if (arrival) resumeArrival();
+            else if (legacy === tower) openTower('campaign');
             else if (legacy === house) openHouse('campaign');
             else if (legacy === station) openExpedition('campaign');
         };
@@ -286,11 +295,13 @@ function showTitle(chapters = false) {
     $('titleHeading').focus();
 }
 function resumeArrival() {
-    if (arrival.room === 'walk') renderPantheon();
+    if (arrival.room === 'tower') openTower('campaign',true);
+    else if (arrival.room === 'walk') renderPantheon();
     else if (arrival.room === 'house') enterCampaignHouse();
     else renderArrival();
 }
 function startArrival() {
+    try{localStorage.removeItem('lost-laboratory-tower-active');}catch{}
     arrival = {room:'hall', view:'desk', reserveCoverOpen:false, unlocked:false, circuit:'lamps', shortCleared:false, portalCores:[], discoveries:{}};
     saveArrival();
     renderArrival();

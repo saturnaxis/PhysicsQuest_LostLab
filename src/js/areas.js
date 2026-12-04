@@ -27,7 +27,7 @@ const areas = [
             { id: 'tower-landing', title: 'Cartography Tower Landing', views: ['arrival'], defaultView: 0 }
         ]
     },
-    { id: 'cartography-tower', chapter: 2, title: 'Cartography Tower' },
+    { id: 'cartography-tower', chapter: 2, title: 'Cartography Tower', scenarioVersion: 1, exportPrefix: 'ch02', rooms: Object.entries(typeof Cartography !== 'undefined' ? Cartography.map : typeof require === 'function' ? require('./cartography-model.js').map : {'ct-4a':{name:'Tram Landing'}}).map(([id,r])=>({id,title:r.name,views:['scene'],defaultView:0})) },
     { id: 'incline-railway', chapter: 3, title: 'Museum of Motion' },
     {
         id: 'coastal-signal-station', chapter: 4, title: 'Coastal Signal Station',

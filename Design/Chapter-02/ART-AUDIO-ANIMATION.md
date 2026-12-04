@@ -1,6 +1,6 @@
 # Cartography Tower — asset, audio and environmental reaction plan
 
-Design phase; no assets generated yet. All IDs correspond to the fixed map. Each actual asset receives an approved per-view composition, and a scene registration pass after generation. Reuse established materials and artwork; build scientific models and graybox first. Dedicated scene image only, no promotional layouts, fake UI, captions or collage crops.
+v0.2.00: reuse the existing tram landing and indoor/forest recordings, with original SVG graybox environments and programmatic datum board; no new photographic or recorded music assets. Remaining inventory is the final-art production plan. All IDs correspond to the fixed map. Each actual asset receives an approved per-view composition, and a scene registration pass after generation. Reuse established materials and artwork; build scientific models and graybox first. Dedicated scene image only, no promotional layouts, fake UI, captions or collage crops.
 
 ## Environmental asset inventory and framing
 

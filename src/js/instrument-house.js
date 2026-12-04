@@ -215,6 +215,7 @@ function loadHouse(mode) {
     return normalizeHouse(progress) ?? newHouse();
 }
 function openHouse(mode, inArrivalCampaign = false) {
+    if(mode==='campaign'&&!inArrivalCampaign)try{localStorage.removeItem('lost-laboratory-tower-active');}catch{}
     showGame(false, inArrivalCampaign);
     expeditionMode = mode;
     houseState = inArrivalCampaign ? normalizeHouse(arrival.house) ?? newHouse() : loadHouse();
@@ -994,7 +995,7 @@ function renderHouse() {
           ${room === 'clock-hall' ? '<i class="reference-clock" aria-hidden="true"></i>' : ''}
           ${room === 'certification-office' ? '<i class="permit-jewel" aria-hidden="true"></i>' : ''}
           ${room === 'generator-room' || room === 'tram-platform' || flight?.to === 'tram-platform' ? '<i class="tram-jewel" aria-hidden="true"></i>' : ''}
-        </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>${room==='tower-landing'&&houseState.departed?'<div class="chapter-arrival"><strong>Chapter 1 · Instrument House complete</strong><button type="button" id="arrivalJournal">Open Chapter 1 Logbook</button></div>':''}`;
+        </div></div><p id="houseRoomStatus" class="scene-status" role="status"></p>${room==='tower-landing'&&houseState.departed?'<div class="chapter-arrival"><strong>Chapter 1 · Instrument House complete</strong><button type="button" id="arrivalJournal">Open Chapter 1 Logbook</button><button type="button" id="enterTower">Enter Cartography Tower</button></div>':''}`;
     for (const target of $('room').querySelectorAll('[data-house-target]')) {
         target.onclick = () => {
             const action = target.dataset.houseTarget;
@@ -1014,6 +1015,7 @@ function renderHouse() {
         };
     }
     if ($('arrivalJournal')) $('arrivalJournal').onclick=showTowerArrival;
+    if ($('enterTower')) $('enterTower').onclick=enterTowerFromHouse;
     updateHouseRoom();
 }
 // Arrow keys mirror the same enabled directional hotspots; modal apparatus keys

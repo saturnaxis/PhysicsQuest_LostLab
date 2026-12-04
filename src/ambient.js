@@ -374,10 +374,11 @@ var stationAmbient = (() => {
       const house = room === 'instrument-house';
       if (!house) {machineRoom=null;setMachine(null);stopLocalCues();}
       const hall = room === 'arrival-hall';
+      const tower = room === 'cartography-tower';
       const outdoors = room === 'pantheon';
-      musicTrack = outdoors ? null : hall ? 'hallMusic' : house ? houseScore ? 'houseMusic' : null : 'music';
+      musicTrack = outdoors || tower ? null : hall ? 'hallMusic' : house ? houseScore ? 'houseMusic' : null : 'music';
       startMusic();
-      const next = outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .30 : 3.0, cutoff:10000} :
+      const next = tower ? dockStep==='ct-4a'?{track:'forest',level:1.2,cutoff:7000}:{track:'lab',level:.60,cutoff:5000} : outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .30 : 3.0, cutoff:10000} :
         hall || house ? {track:'lab', level:.60, cutoff:dockStep==='approach' ? 7200 : 4000} :
         room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
       if (!next || (next.track===profile?.track && next.level===profile.level && next.cutoff===profile.cutoff)) return;

@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.00
+
+- Open Cartography Tower Crown datum pilot: fixed map, calibrated vector rails, compass plate, sight arm, clamp feedback, journal and checkpoint persistence, independent and campaign entry. Provisional art; Level 3 North Landing is the explicit demo boundary. Remaining investigations and final media are deferred.
+
 
 ## 0.1.75
 

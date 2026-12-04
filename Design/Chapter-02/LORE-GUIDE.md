@@ -1,6 +1,6 @@
 # Cartography Tower — lore and narrative continuity
 
-Developer reference; proposed Chapter 2 canon, not implemented. Preserve the established campaign story and v0.1.75 journal. Use the map IDs in CARTOGRAPHY-TOWER-MAP.md. Do not reveal the island, far shore, submerged city or final cause of the catastrophe yet. No portal core is acquired in Unit 1.
+Developer reference; the Crown manifest, Harlan and Vale notes and optional signal receipt are implemented in v0.2.00; later revelations remain proposed. Preserve the established campaign story and v0.1.75 journal. Use the map IDs in CARTOGRAPHY-TOWER-MAP.md. Do not reveal the island, far shore, submerged city or final cause of the catastrophe yet. No portal core is acquired in Unit 1.
 
 ## Chapter purpose
 

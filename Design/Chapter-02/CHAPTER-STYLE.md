@@ -1,5 +1,5 @@
 # Chapter 2 local style — Cartography Tower
-Design only. Inherits all [game-wide standards](../STYLE-GUIDE.md). Use the detailed map and [media inventory](ART-AUDIO-ANIMATION.md) as the production specification; this concise sheet records local decisions without shortening the comprehensive original.
+Pilot implemented with provisional illustrated environments; final chapter style remains a design specification. Inherits all [game-wide standards](../STYLE-GUIDE.md). Use the detailed map and [media inventory](ART-AUDIO-ANIMATION.md) as the production specification; this concise sheet records local decisions without shortening the comprehensive original.
 
 | Level | Spatial character | Visual / audio character |
 |---|---|---|

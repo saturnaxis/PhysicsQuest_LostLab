@@ -214,12 +214,12 @@ function setupJournalHints() {
     const picker = $('hintTopic');
     const reveal = $('revealHint');
     const list = $('hintList');
-    const notes = houseState ? houseHints() : marginNotes();
+    const notes = ctState ? [['Datum table','Displacement joins start to finish, not the total distance walked.','Use √(x²+y²) and atan2(y,x) in degrees.','Use the two perpendicular lengths on the calibration slip.']] : houseState ? houseHints() : marginNotes();
     let level = 0;
     const labels = ['Concept', 'Equation', 'Substitution check'];
     picker.innerHTML = notes.map(([name], index) => `<option value="${index}">${esc(name)}</option>`).join('');
     const topicRoom = state.room === roofClimbRoom ? roofRoomIndex : state.room === launcherPassageRoom ? 3 : state.room;
-    picker.value = String(houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
+    picker.value = String(ctState ? 0 : houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
     function resetHints() {
         level = 0;
         list.replaceChildren();
@@ -233,7 +233,8 @@ function setupJournalHints() {
         const hint = document.createElement('li');
         hint.textContent = `${labels[level]} · ${notes[Number(picker.value)][level + 1]}`;
         list.append(hint);
-        if (houseState) houseLog('Hint', notes[Number(picker.value)][0], labels[level]);
+        if(ctState)ctLog('Hint',notes[Number(picker.value)][0],labels[level]);
+        else if (houseState) houseLog('Hint', notes[Number(picker.value)][0], labels[level]);
         level++;
         reveal.disabled = level === labels.length;
         reveal.textContent = reveal.disabled ? 'All hints revealed' : `Reveal ${labels[level].toLowerCase()}`;
@@ -242,6 +243,7 @@ function setupJournalHints() {
     resetHints();
 }
 $('objectivesButton').onclick = () => {
+    if(ctState){$('missionChapter').textContent='CHAPTER 2 · VECTORS';$('missionTitle').textContent='Restore the survey datum';$('missionDescription').textContent='Recover the calibration instructions and seat the datum clamp to release the stair.';$('progress').max=1;$('progress').value=Number(ctState.datumVerified);$('progressText').textContent=ctState.datumVerified?'1 / 1 pilot investigations verified':'0 / 1 pilot investigations verified';$('seedText').textContent=ctState.seed;$('objectiveList').innerHTML='<li>'+ (ctState.datumVerified?'✓ ':'')+'Verify datum A</li>';$('roofObjective').textContent='The remaining tower investigations are not yet open.';$('objectivesDialog').showModal();return;}
     $('missionChapter').textContent = houseState ? 'CHAPTER 1 · UNITS AND MEASUREMENT' : 'CHAPTER 4 · MOTION IN 2D AND 3D';
     $('missionTitle').textContent = houseState ? 'Return the instrument to service' : 'Restore the coastal signal station';
     $('missionDescription').textContent = houseState ? 'Fit the shaft collar, verify the output interval and file the service certificate.' : 'Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.';
@@ -265,7 +267,7 @@ $('objectivesButton').onclick = () => {
     $('objectivesDialog').showModal();
 };
 function updateWorkingNotes() {
-    $('workingList').textContent = (houseState ?? state).notes || 'No notes yet.';
+    $('workingList').textContent = (ctState ?? houseState ?? state).notes || 'No notes yet.';
 }
 $('workingButton').onclick = () => {
     updateWorkingNotes();
@@ -278,10 +280,11 @@ $('workingInput').onkeydown = event => {
     const note = event.currentTarget.value.trim();
     if (!note)
         return;
-    const progress = houseState ?? state;
-    const location = houseState ? house.rooms.find(room => room.id === houseState.location.room).title : rooms[state.room][1];
+    const progress = ctState ?? houseState ?? state;
+    const location = ctState ? Cartography.map[ctState.location.room].name : houseState ? house.rooms.find(room => room.id === houseState.location.room).title : rooms[state.room][1];
     progress.notes = [progress.notes, `${location} — ${note}`].filter(Boolean).join('\n');
-    if (houseState) saveHouse();
+    if(ctState)saveTower();
+    else if (houseState) saveHouse();
     else save();
     updateWorkingNotes();
     event.currentTarget.value = '';
@@ -290,7 +293,7 @@ $('workingInput').onkeydown = event => {
 $('closeObjectives').onclick = () => $('objectivesDialog').close();
 $('closeWorking').onclick = () => $('workingDialog').close();
 function formulaPages(area, progress) {
-    const discovered = (area.id === arrivalArea ? [] : area === house ? houseFormulas : station.formulas)
+    const discovered = (area.id === arrivalArea ? [] : area === tower ? ctFormulas : area === house ? houseFormulas : station.formulas)
         .filter(([id]) => progress.clues[id])
         .map(([, title, equations]) => ['Discovered equation', title, equations]);
     if (area === station) discovered.unshift(['Constant', 'Standard gravity', 'g = 9.81 m/s²']);
@@ -300,18 +303,19 @@ let journalSelection;
 function openJournal(initial = 'evidence') {
     stationAmbient.cue('paper');
     const hall = {id:arrivalArea, title:'Arrival Hall'};
-    const active = arrivalActive ? hall : houseState ? house : station;
+    const active = ctState ? tower : arrivalActive ? hall : houseState ? house : station;
     const stationBook = houseState ? stationProgress(expeditionMode) : state;
-    const houseBook = houseState ?? loadHouse();
+    const houseBook = houseState ?? (ctInArrival?arrival.house:null) ?? loadHouse();
     const books = new Map([[house.id, {area: house, progress: houseBook}], [station.id, {area: station, progress: stationBook}]]);
-    if (arrival && (arrivalActive || arrivalHouseActive)) {
+    if(ctState)books.set(tower.id,{area:tower,progress:ctState});
+    if (arrival && (arrivalActive || arrivalHouseActive || ctInArrival)) {
         books.set(hall.id, {area:hall, progress:{
             clues:{}, notes:'', done:[arrival.unlocked],
             entries:Object.values(arrival.discoveries ?? {}).map(entry => ({...entry, kind:entry.kind ?? 'Observation'}))
         }});
     }
     const filter = $('journalArea');
-    $('journalAreaLabel').hidden = houseStage < 6;
+    $('journalAreaLabel').hidden = !ctState && houseStage < 6;
     filter.innerHTML = [...books.values()].map(({area, progress}) =>
         `<option value="${area.id}" ${progress ? '' : 'disabled'}>${area.title}</option>`).join('');
     filter.value = active.id;
@@ -323,7 +327,7 @@ function renderJournal(book, initial = 'evidence') {
     journalSelection = book;
     const {area, progress} = book;
     const isHouse = area === house;
-    const currentBook = area === (houseState ? house : station);
+    const currentBook = area === (ctState ? tower : houseState ? house : station);
     $('marginNotes').hidden = !currentBook;
     if (currentBook) setupJournalHints();
     const sections = { evidence: [], experiments: [], notes: [], formulas: formulaPages(area, progress) };
@@ -338,7 +342,7 @@ function renderJournal(book, initial = 'evidence') {
         sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}" data-record-kind="${esc(entry.kind)}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
     });
     sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(progress.notes || 'No notes entered.')}</p></article>`);
-    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
+    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${area===tower?'pilot investigations verified':isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
     function select(key) {
         for (const button of $('journalTabs').querySelectorAll('button')) {
             const active = button.dataset.page === key;
@@ -348,8 +352,8 @@ function renderJournal(book, initial = 'evidence') {
     }
     for (const button of $('journalTabs').querySelectorAll('button'))
         button.onclick = () => select(button.dataset.page);
-    $('exportCsv').textContent = isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
-    $('exportCsv').disabled = isHouse ? !progress.entries.some(entry => entry.kind === 'Trial') : !progress.lastLaunch;
+    $('exportCsv').textContent = area===tower?'Export datum trials CSV':isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
+    $('exportCsv').disabled = area===tower?!progress.entries.some(e=>e.kind==='Trial'):isHouse ? !progress.entries.some(entry => entry.kind === 'Trial') : !progress.lastLaunch;
     select(initial);
 }
 function download(name, text, type) {
@@ -362,6 +366,7 @@ function download(name, text, type) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportJournalMarkdown({area, progress}) {
+    if(area===tower){download('ch02-'+progress.seed+'-journal.md',[`# Chapter 2 · Cartography Tower — ${progress.seed}`,`Version: ${VERSION}`,`Datum investigation: ${progress.datumVerified?'verified':'not verified'} (pilot only)`, '', '## Field record',...progress.entries.flatMap(e=>['### '+e.kind+': '+e.title,formatData(e.data),'']), '## Working notes',progress.notes].join('\n'),'text/markdown');return;}
     if (area.id === arrivalArea) {
         download('arrival-hall-journal.md', ['# Arrival Hall', ...progress.entries.flatMap(entry =>
             ['', '## ' + (entry.kind ?? 'Observation') + ': ' + entry.title, entry.data])].join('\n'), 'text/markdown');
@@ -381,6 +386,7 @@ function exportJournalMarkdown({area, progress}) {
     download(`${station.exportPrefix}-${progress.seed}-journal.md`, lines.join('\n'), 'text/markdown');
 }
 function exportJournalCsv({area, progress}) {
+    if(area===tower){download('ch02-datum-trials.csv',['plate_deg,rail1_deg,rail2_deg,joined,angle_deg,length_m,accepted',...progress.entries.filter(e=>e.kind==='Trial').map(({data:d})=>[d.plate,d.a,d.b,d.joined,d.angle,d.length,d.accepted].join(','))].join('\n'),'text/csv');return;}
     if (area === house) {
         download(`${house.exportPrefix}-${progress.seed}-trials.csv`, houseJournalCsv(progress), 'text/csv');
         return;
@@ -396,6 +402,7 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 
 function paintPhysicalInventory() {
     const box = $('physicalInventory');
+    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.datumVerified?ctReceipt():'');return;}
     const h = arrivalHouseActive ? arrival?.house : !arrivalActive ? houseState : null;
     const a = arrivalActive || arrivalHouseActive ? arrival : null;
     box.hidden = !h && !a;

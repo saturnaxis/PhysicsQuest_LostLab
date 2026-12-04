@@ -1,0 +1,17 @@
+# v0.2.00 — Crown datum pilot
+
+## Playable scope
+
+From Chapter Select choose Chapter 2, or complete Chapter 1 and enter from its tower landing. The seven registered locations correspond to CT-4A (reused tram landing), 4B (receiving hall), 4D (optional signal alcove), 4C (Crown Rotunda), 4E (upper stair landing), S43 (descending stair), and 3E (North Landing). The later Meridian Hall door remains closed. All pilot internal doors match the approved topology, including the lower landing's forward return to the stair. No completed chapter, alternate route, core or P2 evidence is awarded.
+
+## Model and interactions
+
+Pure model: `src/js/cartography-model.js`. Scene, progress, clues and controls: `src/js/cartography.js`. One deterministic scenario CT-DATUM-01. Plate and two calibrated rail directions select quarter-turns; second rail can be dragged/snapped or placed with a button. Sight arm can be dragged or set through degree and meter inputs. Angles use +x east as zero and positive counterclockwise; length uses hundredths of a meter. Three local clues (axis plate, manual, calibration slip) are also accessible inside the apparatus. The receiving manifest, Harlan and Vale notes and optional signal receipt establish two survey records without resolving motive. Wrong trials provide mismatch-specific feedback; no penalty. Correct clamp records A=(6,8,0) m, path 14 m, displacement 10 m, 53.1°; the stair releases and the completed apparatus stays sealed. Journal contains inspected evidence, trials, hints and working notes, plus Markdown/CSV exports. Independent pilot export uses envelope version 5; embedded campaign retains Arrival Hall and Chapter 1 evidence within extended v4. Existing saves continue to load under their original dispatch.
+
+## Provisional art and audio
+
+The landing uses the existing high-resolution photo-style environment. The six remaining scenes are original programmatic SVG grayboxes with doors and records aligned to fixed ports; the scientific diagram is rendered on a common scale. No final artwork, new recordings or regional music. Existing forest/indoor ambience and detent, paper, step and latch cues; visible seal and latch status. Dragging is directly reflected in geometry; reduced motion remains supported. Final photographic scene layers, precise rotating mechanical art, music and additional localized sounds belong to later passes. No Chapter 4 geometry or physics changes.
+
+## Verification
+
+`npm test` (79 passing tests, including four new model/map/state checks); `npm run build` succeeds. `LAB_EMBEDDED_TEST=1 python tests/cartography_pilot.py` passes desktop 1280×800, mobile viewport 844×390 and 390×844, including blocked stair, wrong settings, successful trial, revisit, export/import and notes; desktop direct pointer drags tested. `LAB_EMBEDDED_TEST=1 TEST_TOWER_HANDOFF=1 python tests/adventure_campaign.py` passes Chapter 1 and campaign-to-tower handoff, resume and independent assignment isolation. `python tests/opening_polish.py` passes desktop/mobile opening. Native file-origin navigation is blocked by the execution environment; the browser checks load the same standalone HTML with a deterministic storage shim. Real mobile touch drag, physical-device and student testing, final media and live deployment remain outstanding. No measured gameplay duration is claimed. Next milestone: Survey Floor P2, using the verified A record without redundant entry.

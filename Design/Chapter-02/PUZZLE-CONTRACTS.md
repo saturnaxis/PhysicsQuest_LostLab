@@ -1,6 +1,6 @@
 # Cartography Tower — linked vector investigations
 
-Baseline v0.1.75; design only. Course reference: PHYS 2425, [Chapter 2 Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html), sections 2.1–2.4, worked practice 2.5–2.7. Course skills: scalar/vector distinction, geometric addition, Cartesian and polar components, signed unit vectors, 3D algebra, dot and cross products. This is an original game scenario aligned to the notes, not a reproduction of their exercises. Python/NumPy verification belongs to instructor tests or optional notebook export, not a coding lock.
+Baseline v0.1.75; P1 implemented in v0.2.00, P2–P5 remain design contracts. Course reference: PHYS 2425, [Chapter 2 Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html), sections 2.1–2.4, worked practice 2.5–2.7. Course skills: scalar/vector distinction, geometric addition, Cartesian and polar components, signed unit vectors, 3D algebra, dot and cross products. This is an original game scenario aligned to the notes, not a reproduction of their exercises. Python/NumPy verification belongs to instructor tests or optional notebook export, not a coding lock.
 
 ## Shared survey dataset (deterministic pilot)
 

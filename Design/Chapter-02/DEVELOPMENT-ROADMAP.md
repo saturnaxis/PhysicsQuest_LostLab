@@ -1,6 +1,6 @@
 # Cartography Tower — Chapter 2 development roadmap
 
-**Baseline:** v0.1.75 (freeze Chapter 1). **Target:** v0.2.00 playable pilot, then a complete graybox investigation before expensive artwork. This is a developer design package, not a code release. Keep the approved Chapter 1 ../STYLE-GUIDE.md and ../DEVELOPMENT.md intact; append durable reusable improvements as they are implemented. Follow the actual PHYS 2425 [Chapter 2 course notes](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html). Companion files: CARTOGRAPHY-TOWER-MAP.md and cartography-map.json (fixed topology), LORE-GUIDE.md (proposed narrative), PUZZLE-CONTRACTS.md (scientific and interaction specifications), ART-AUDIO-ANIMATION.md (production inventory). No changes to Chapter 4, Chapter 1 gameplay, numerical models or existing checkpoint schemas except explicit backward-compatible dispatch extensions.
+**Baseline:** v0.1.75 (freeze Chapter 1). **Target:** v0.2.00 playable pilot, then a complete graybox investigation before expensive artwork. v0.2.00 has implemented the first pilot; subsequent phases remain plans. See PILOT-IMPLEMENTATION.md for the actual scope and verification. Keep the approved Chapter 1 ../STYLE-GUIDE.md and ../DEVELOPMENT.md intact; append durable reusable improvements as they are implemented. Follow the actual PHYS 2425 [Chapter 2 course notes](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html). Companion files: CARTOGRAPHY-TOWER-MAP.md and cartography-map.json (fixed topology), LORE-GUIDE.md (proposed narrative), PUZZLE-CONTRACTS.md (scientific and interaction specifications), ART-AUDIO-ANIMATION.md (production inventory). No changes to Chapter 4, Chapter 1 gameplay, numerical models or existing checkpoint schemas except explicit backward-compatible dispatch extensions.
 
 ## Goals and scope
 
@@ -10,7 +10,7 @@ Four required investigations, one on each above-ground floor, connected by a sin
 
 | Release | Working outcome | Scope and gate |
 |---|---|---|
-| **0.2.00** | First playable vertical slice | Registry, mode isolation, stable map, reused landing, receiving hall/crown, local clues, P1 datum apparatus, verified record, stair unlock, clear pilot ending at L3 landing. Placeholder environments are honest; all save/restore and input paths work. |
+| **0.2.00 (implemented)** | First playable vertical slice | Registry, mode isolation, stable map, reused landing, receiving hall/crown, local clues, P1 datum apparatus, verified record, stair unlock, clear pilot ending at L3 landing. Placeholder environments are honest; all save/restore and input paths work. |
 | **0.2.01** | Survey Floor playable | P2 azimuth/elevation scope, components carriage and B receipt; local manual; first Harlan/Vale dispute; descend S32. Verify negative components and 3D signs. |
 | **0.2.02** | Drafting Floor playable | P3 one genuine loop; tracing table, projection register and original/revised strips; R/H comparison record; descend S21. No redo of P1/P2 numerical work. |
 | **0.2.03** | Complete main-route graybox | P4 projection/normal comparator; common chapter completion, Harlan gate and road; journal export and museum-front boundary. Full 4-floor playable demo. |

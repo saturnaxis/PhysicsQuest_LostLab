@@ -1,5 +1,5 @@
 # Master puzzle log — course alignment and implementation status
-Developer/instructor only. Stable catalog IDs here are documentation identifiers, not runtime IDs. Details and numerical fixtures live in local chapter contracts; do not use these entries as student solutions. Status: **shipped** (v0.1.75 runtime), **prototype** (existing standalone Chapter 4), **designed** (not runtime), **concept**, **reserved**. Test status is inherited from baseline verification unless explicitly recorded; no new student learning data.
+Developer/instructor only. Stable catalog IDs here are documentation identifiers, not runtime IDs. Details and numerical fixtures live in local chapter contracts; do not use these entries as student solutions. Status: **shipped** (runtime; v0.1.75 Chapter 1 and v0.2.00 Crown pilot), **prototype** (existing standalone Chapter 4), **designed** (not runtime), **concept**, **reserved**. Test status is inherited from baseline verification unless explicitly recorded; no new student learning data.
 
 | ID | Chapter / location | Student action and physical concept | State / evidence | Status / detailed source |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ Developer/instructor only. Stable catalog IDs here are documentation identifiers
 | 1F | Generator | Convert 1.20 cm across flats, choose tool and tighten captive screw before drive | Restored generator | Shipped; `house-extension.js` |
 | 1G | Roof / tram | Select route, gate, brake, traction in valid order | Dispatch and Chapter 1 boundary | Shipped; `house-extension.js` |
 | 1O | Side rooms / loupe | Cabinet keepers, dispatch tag, signal trace, grille and optional magnification | Historical provenance, not required | Shipped; `house-discovery.js`, `loupe.js` |
-| 2A | Crown | Set datum and graphical resultant | A, unlock stair | Designed; [P1](Chapter-02/PUZZLE-CONTRACTS.md) |
+| 2A | Crown | Set datum and graphical resultant | A, unlock stair | Shipped in v0.2.00; [P1](Chapter-02/PUZZLE-CONTRACTS.md) |
 | 2B | Survey | Resolve signed components from range/bearing/elevation | B, verify carriage | Designed; P2 |
 | 2C | Drafting | Combine A/B/C, compare original R and revised H | Traverse receipt | Designed; P3 |
 | 2D | Ground | Dot/cross, projection, orientation comparison | Both routes unlocked | Designed; P4 |

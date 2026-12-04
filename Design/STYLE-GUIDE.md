@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.1.75
+Last reviewed release: v0.2.00
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -272,3 +272,7 @@ Before each release: validate physics and routes, inspect all new artwork in the
 `setHouseMachines(room, {clock,timing,generator,departed})` takes derived booleans and is idempotent on repeated room renders. `updateHouseRoom()` invokes it after repair and restoration. Reuse the architecture for Chapter 2: derive local roles from existing state, one active procedural bed per viewpoint, cache generated buffers, crossfade transitions, and keep physics independent. Clock ticks are illustrative, not a frequency reference. The tram bed lasts only in the tram-ride viewpoint and stops on landing, return or mode change. Distinct wrench failure and success sequences, gate/brake and arrival cues use Effects; major actions briefly attenuate regional music. No new audio assets, checkpoint fields or physics changes.
 
 Use `tests/mechanical-audio.test.cjs` as the mocked-Web-Audio lifecycle reference. Check repeated renders, mute/unmute, hidden-tab transitions, disposal, route changes and saved preferences. Real listening on phones and speakers remains required; do not infer perceptual loudness from RMS alone.
+
+### v0.2.00 reusable pilot practice
+
+Before final artwork, use a functional illustrated room with spatially correct ports and physical objects. Render scientific overlays from the same model as acceptance; never require exact pointing precision when a keyboard/typed alternative can set the displayed ticks. Pointer capture on a stable container keeps draggable grips usable across redraws. Visible clamp mismatch feedback distinguishes reference, orientation, placement and length. Visited maps use the fixed room graph; a future release boundary is clearly labeled and not counted as full chapter completion. Preserve the verified receipt and lock state on reopen. Existing responsive layouts remain the production baseline.

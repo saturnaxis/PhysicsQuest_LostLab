@@ -29,3 +29,7 @@ Mobile investigation dialogs adapt width/height, keep critical controls accessib
 
 ## Release acceptance
 Read [DEVELOPMENT.md](DEVELOPMENT.md) for actual build and testing procedures. Test numerical models, topology, gates and backwards checkpoint parsing; desktop and mobile interaction, keyboard, reduced motion, journal/export, audio lifecycle and offline assets. Verify both independent and campaign routes, old chapters unchanged, clean vs overlay build. Use the chapter puzzle contract to record tests and explicit exceptions. First-play target 45–60 minutes per chapter, including retries; actual timings require student testing.
+
+## v0.2.00 Crown pilot additions
+
+The shared title, route-map and journal interfaces dispatch to `Cartography` (model) and `ctState` (progress). Standalone checkpoint envelope 5 is distinct from the historical versions; embedded campaign v4 carries the optional `tower` record. Pointer movement and keyboard/typed controls change the same calibrated instrument state. Rail tail snaps to the first endpoint; the sight grip can be dragged and the angle/length set at displayed resolution. Successful datum clamp records one verified A receipt, retains settings, and gates S43; the North Landing is a pilot boundary, not chapter completion.

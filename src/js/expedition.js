@@ -1,5 +1,6 @@
 'use strict';
 function openExpedition(mode) {
+    if(mode==='campaign')try{localStorage.removeItem('lost-laboratory-tower-active');}catch{}
     menu.close();
     showGame();
     houseState = null;
@@ -61,6 +62,7 @@ function drawBlueprint(active, rooms, current, exits) {
       }).join('')}</svg>`;
 }
 $('routeMapButton').onclick = () => {
+    if(ctState){showTowerMap();return;}
     const active = houseState ? house : station;
     const visited = new Set((houseState ?? state).visitedRooms);
     const current = (houseState?.location ?? currentLocation()).room;

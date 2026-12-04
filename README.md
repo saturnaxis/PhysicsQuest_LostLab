@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.75**. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
+Current version: **0.2.00**. The first Cartography Tower investigation is playable; this is a Crown datum pilot, not the complete Chapter 2. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
 
 **A scientific mystery for University Physics I**
 
@@ -8,7 +8,7 @@ You awaken in an unfamiliar hall before a silent bronze ring. Its three missing 
 
 *The Lost Laboratory* is a first-person, point-and-click adventure for students learning classical mechanics. Explore the station, inspect clues, make predictions, operate scientific equipment and observe the results. You do not need quick reflexes, and unsuccessful experiments carry no penalty.
 
-Choose **New Campaign** to enter the Arrival Hall. Investigate the hall, examine its furniture and instruments, and discover a way through the rear door. **Resume Campaign** reopens the last campaign location, including each walk viewpoint and the Instrument House. Choose **Select Chapter** to play the Instrument House or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
+Choose **New Campaign** to enter the Arrival Hall. Investigate the hall, examine its furniture and instruments, and discover a way through the rear door. **Resume Campaign** reopens the last campaign location, including each walk viewpoint, the Instrument House and the Cartography Tower pilot. Choose **Select Chapter** to play the Instrument House, Cartography Tower pilot or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
 
 ## Play
 
@@ -25,6 +25,10 @@ Choose **Select Chapter → Chapter 1 · Instrument House**. Enter your investig
 Explore the clock hall, workshops and archive to restore the Instrument House. Inspect machinery, collect parts and records, and use the Field Satchel to see what you are carrying. The building’s instruments depend on one another; if a machine is idle, investigate its supply or input. Look left and right for alternate routes through the building; optional discoveries reveal more of its history. The rooftop tram connects to the next district.
 
 Click objects in each scene, use Tab to focus them, or open **Room objects and doors** for named buttons. **Field Satchel → Research journal** keeps evidence, trials, notes and discovered formulas. The field book selector switches between available chapters in the current mode. Instrument House exports include a Markdown journal and a CSV of apparatus trials.
+
+## Chapter 2 — Cartography Tower (first playable pilot)
+
+Choose **Select Chapter → Chapter 2 · Cartography Tower**, or enter the tower after completing Chapter 1. Follow the receiving hall into the Crown Rotunda. Read the local records, align the datum plate, arrange the calibrated rails and operate the sight arm and clamp. The route map shows visited rooms. The stair opens only after verification. The North Landing is the end of this pilot; later investigations are not yet available. Independent progress, journal exports and downloadable checkpoints are supported. See [PHYS 2425 Chapter 2: Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html) for course context. Provisional artwork is intentional.
 
 ## Chapter 4: The Coastal Signal Station
 
