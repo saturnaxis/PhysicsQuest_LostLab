@@ -65,7 +65,7 @@ const houseMoveRegions = {
     'certification-office': {left:[5,24,23,62],forward:[70,19,84,62]},
     'generator-room': {forward:[77,19,98,63],back:[68,86,97,100]},
     'stair-to-tram-platform': {forward:[34,15,65,76]},
-    'tram-platform': {forward:[37,15,77,48]},
+    'tram-platform': {forward:[43,29,58,61]},
     'tram-ride': {forward:[20,17,83,77]},
     'tower-landing': {back:[34,56,50,77]},
     'reference-archive': {left:[3,25,22,67]},
@@ -271,9 +271,9 @@ const houseClues = {
     'ih-exterior-notice': ['Clock repair notice', () => 'The reference beat is skipping. Report to the Clock Hall before attempting to calibrate the divider.'],
     'ih-shaft-mark': ['Clock shaft witness mark', () => 'The witness line shows where the collar seats. The worn collar was removed, leaving the shaft unable to drive the escapement reliably.'],
     'ih-clock-route': ['Clock maintenance route plate', () => 'Reference drive → Fitting Workshop test shaft → Timing Workshop input. Witness marks indicate the collar seat.'],
-    'ih-tower-crew': ['Alignment crew note', () => 'The crew records direction and magnitude separately. Take the alignment work inside the tower once the survey room opens.'],
+    'ih-tower-crew': ['Alignment crew note', () => 'The crew records direction and magnitude separately. Take the alignment work inside the tower once the survey room opens. Earlier instruction: Harlan requested the revised bearing; Vale asked that the original bearing be retained beside it. Compare both records before deciding why they differ.'],
     'ih-tower-map': ['South platform chart', () => 'North returns to Instrument House. The tower survey line leads toward the next laboratory.'],
-    'ih-work-order': ['Workshop work order', () => 'The reference beat skips under load. The workshop keeps the matching stock parts and a test shaft. The divider depends on this clock’s output. — E. Okafor'],
+    'ih-work-order': ['Workshop work order', () => 'The reference beat skips under load. The workshop keeps the matching stock parts and a test shaft. The divider depends on this clock’s output. — E. Okafor. Margin, 17 October: Vale requested a halt until the collar was replaced. Harlan replied that the demonstration could proceed under observation.'],
     'ih-caliper': ['Caliper reading', s => `The closed caliper reads 0.00 mm. The two jaws across the clean shaft read ${fmt(s.shaft / 100)} mm. The scale resolves 0.01 mm.`],
     'ih-stock': ['Stock bore stamps', s => `Stock bores in cm: ${s.collars.map(c => c.id + ' = ' + fmt(c.bore / 1000, 3)).join(', ')}. Read each bore in centimetres.`],
     'ih-clock': ['Reference clock log', s => `The optical sensor counted ${s.pulses} pulses in ${s.referenceSeconds} s. Treat the count and reference gate as exact. The gear sends one output pulse for each whole group selected on the divider.`],
@@ -282,12 +282,12 @@ const houseClues = {
     'ih-clearance': ['Maker’s clearance plate', () => 'The bore minus shaft diameter must be 0.05–0.15 mm, inclusive. One centimetre equals ten millimetres.'],
     'ih-target': ['Target interval plate', s => `The required interval is ${fmt(s.target / 100)} s. The divider accepts whole pulses from 1 to 99.`],
     'ih-slot': ['Seal press nameplate', () => 'The left slot accepts the fitting receipt. The right slot accepts the timing receipt. Both slips and a successful seated reference instrument check are required to release the seal handle.'],
-    'ih-inspector': ['Inspector’s log · 20 October', () => 'E. Okafor — The caliper in the Fitting Workshop still zeros cleanly. I trust its readings over the old stock labels. The generator landing remains sealed until both slips are filed.'],
+    'ih-inspector': ['Inspector’s log · 20 October', () => 'E. Okafor — The caliper in the Fitting Workshop still zeros cleanly. I trust its readings over the old stock labels. The generator landing remains sealed until both slips are filed. The demonstration docket carries Harlan’s initials, but its reference-check space is blank. A blank space does not prove the check was omitted.'],
     'ih-scale': ['Pendulum length scale', () => 'Length L is marked along the rod from the pivot to the centre of the bob, in metres. The gravity scale labels g in m/s², or length divided by time squared.'],
     'ih-period-mark': ['Reference clock witness mark', () => 'A complete period returns the bob to the same mark moving in the same direction. The reference clock reports the interval in seconds.'],
     'ih-coupling': ['Coupling service plate', () => 'Captive clamp screw · width across flats: 1.20 cm. Convert to millimeters and choose a wrench that grips both flats. The split sleeve joins the aligned input and generator shafts; tighten the remaining screw before starting the drive. 1 cm = 10 mm.'],
     'ih-tool-tray': ['Tool tray markings', () => 'The coupling tools have stamped spans of 10.0 mm, 12.0 mm, and 14.0 mm.'],
-    'ih-generator-log': ['Generator shift log · 21 October', () => 'M. Vale — The sleeve slipped before its final clamp screw was tightened. A correctly fitting wrench secures the screw; withdraw the wrench before engaging the drive. The supply lamp lights when the coupled shafts turn together. Take the roof stair to the tram once the drive is running.'],
+    'ih-generator-log': ['Generator shift log · 21 October', () => 'M. Vale — The sleeve slipped before its final clamp screw was tightened. A correctly fitting wrench secures the screw; withdraw the wrench before engaging the drive. The supply lamp lights when the coupled shafts turn together. Take the roof stair to the tram once the drive is running. Margin: I asked for the tram to be kept available if the reference failed again. Harlan called that an unnecessary precaution. — M. Vale'],
     'ih-route': ['Tram route plate', () => 'NORTH: Maintenance siding. SOUTH: Cartography Tower.'],
     'ih-interlock': ['Brake and gate interlock plate', () => 'The gate must be closed before the brake releases. Traction cuts out with an open gate or engaged brake.'],
     'ih-roof-lamp': ['Tram supply lamp', () => 'GREEN: generator supply available. This same lamp is visible from the roof stair.'],
@@ -321,9 +321,10 @@ function houseEvidence(id) {
     if (id === "ih-caliper") { openWorkingCaliper(); return; }
     const [title, text] = houseClues[id];
     const data = text(HousePhysics.scenario(houseState.seed));
-    if (!houseState.clues[id] || id==='ih-gallery-ledger' && !houseState.entries.some(e=>e.title===title && e.data===data)) {
+    const historical = ['ih-gallery-ledger','ih-work-order','ih-inspector','ih-generator-log','ih-tower-crew'].includes(id);
+    if (!houseState.clues[id] || historical && !houseState.entries.some(e=>e.title===title && e.data===data)) {
         houseState.clues[id] = true;
-        houseLog(id==='ih-gallery-ledger'?'Historical record':'Observation', title, data);
+        houseLog(historical?'Historical record':'Observation', title, data);
     }
     stationAmbient.cue('paper');
     const surface = ['ih-work-order', 'ih-clock', 'ih-inspector', 'ih-generator-log', 'ih-certification','ih-passage-note','ih-rear-log','ih-tower-crew'].includes(id) ? 'paper' :
@@ -526,7 +527,6 @@ function openReferenceClock() {
         houseDetail.querySelector('.clock-hatch').dataset.installed = true;
         $('clockShaft').classList.add('collar-seating');
         houseDetail.querySelector('.clock-diagnosis').textContent = 'REFERENCE PULSE STABLE';
-        stationAmbient.cue('clock-steady');
         updateHouseRoom();
     };
     if (install) bindTactileDrag(install, {activate:seat, preview(_e,dx,dy){install.style.transform=`translate(${dx}px,${dy}px)`;},clear(){install.style.removeProperty('transform');},drop(e){const r=$('clockShaftTarget').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)seat();}});
@@ -914,6 +914,7 @@ function houseRepairOverlay(room) {
 function updateHouseRoom() {
     const {room} = houseState.location;
     const installed = houseState.fit && houseState.clockCollarInstalled !== false;
+    stationAmbient.setHouseMachines(room,{clock:Boolean(installed),timing:Boolean(houseState.timing),generator:Boolean(houseState.generator),departed:Boolean(houseState.departed)});
     const milestones = {
         'fitting-workshop': [houseState.fit, 'Collar seated · drive released'],
         'timing-workshop': [houseState.timing, 'Reference relay locked'],
@@ -1014,7 +1015,6 @@ function renderHouse() {
     }
     if ($('arrivalJournal')) $('arrivalJournal').onclick=showTowerArrival;
     updateHouseRoom();
-    if (room === 'clock-hall' || flight?.from === 'timing-workshop') stationAmbient.cue(houseState.fit && houseState.clockCollarInstalled !== false ? 'clock-steady' : 'clock-miss');
 }
 // Arrow keys mirror the same enabled directional hotspots; modal apparatus keys
 // remain independent. Tab and Enter also activate the accessible buttons.

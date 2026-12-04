@@ -30,7 +30,7 @@ with sync_playwright() as p:
  if os.environ.get('LIVE_LOUPE_TEST'):
   q.keyboard.press('l');expect(q.locator('#workingCaliper.loupe-active')).to_be_visible();assert q.locator('#workingCaliper .loupe-magnified svg').count()==1;assert q.locator('#caliperJaw').count()==1;assert q.locator('#workingCaliper .loupe-magnified [id]').count()==0
   for _ in range(4):q.locator('#workingCaliper').press('ArrowLeft')
-  expect(q.locator('.loupe-reading')).to_contain_text('matching scratches');click('#caliperZero');expect(q.locator('#workingCaliper .loupe-magnified svg > g').last).to_have_attribute('transform','translate(0 0)')
+  expect(q.locator('dialog:modal .loupe-reading')).to_contain_text('matching scratches');click('#caliperZero');expect(q.locator('#workingCaliper .loupe-magnified svg > g').last).to_have_attribute('transform','translate(0 0)')
   if os.environ.get('LOUPE_PREVIEW'):q.locator('#workingCaliper').screenshot(path=os.environ['LOUPE_PREVIEW'])
   q.keyboard.press('l');expect(q.locator('.loupe-magnified')).to_have_count(0)
  click('#caliperZero');expect(q.locator('#caliperReadout')).to_have_text('0.00 mm'); click('#caliperPlace'); q.locator('#caliperSlide').press('Home'); text=q.locator('#caliperInstruction').inner_text(); print(text,flush=True); shaft=float(re.search(r'shaft read (\d+\.\d+) mm',text)[1]);close();target('ih-stock'); stock=[(n,float(v)) for n,v in re.findall(r'([ABC]) = (\d+\.\d+)',q.locator('#houseDetailBody').inner_text())];close(); selected=next(n for n,v in stock if .05<=round(10*v-shaft,2)<=.15); target('fit');click(f'[data-collar="{selected}"]');click('#houseFitForm .mechanical-handle');click('#takeCollar');close();click('#roomBack');room('stair-to-fitting-workshop');click('#roomBack');room('clock-hall');target('clock-service');click('#installClockCollar');click('#clockSecret');expect(q.locator('#clockRecord')).to_contain_text('missed pulses');click('#returnToFitting');room('clock-hall');
@@ -46,7 +46,7 @@ with sync_playwright() as p:
  if os.environ.get('LIVE_LOUPE_TEST'):
   q.keyboard.press('l');expect(q.locator('#houseGearTrain.loupe-active')).to_be_visible();assert q.locator('#houseGearTrain .loupe-magnified svg').count()==1
   for _ in range(4):q.locator('#houseGearTrain').press('ArrowRight')
-  expect(q.locator('.loupe-reading')).to_contain_text('service tick');q.keyboard.press('l');expect(q.locator('.loupe-magnified')).to_have_count(0)
+  expect(q.locator('dialog:modal .loupe-reading')).to_contain_text('service tick');q.keyboard.press('l');expect(q.locator('.loupe-magnified')).to_have_count(0)
  
  for _ in range(divider-1):q.locator('#houseDividerKnob').press('ArrowUp')
  expect(q.locator('#pulseCountReadout')).to_contain_text(f'{divider} input');

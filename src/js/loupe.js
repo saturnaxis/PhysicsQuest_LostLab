@@ -1,5 +1,7 @@
 'use strict';
 const loupeMarks = {
+    portal: {x:54, y:96, title:'Portal bezel · faint inscription',
+        text:'The inscription reads “III CORES · III STATIONS EAST”. It suggests an eastward trail, but names no destination and does not establish who removed the cores.'},
     survey: {x:73, y:37, title:'Survey chart · datum hairline',
         text:'A hairline extends the window-sill witness mark through the launcher datum. The surveyor used the same origin for both positions.'},
     caliper: {x:29, y:58, title:'Caliper · witness scratches',
@@ -35,6 +37,7 @@ function activateLoupe(frame) {
     const dialog = frame.closest('dialog');
     const reading = frame.nextElementSibling;
     const integrated = frame.classList.contains('integrated-loupe');
+    const portal = frame.dataset.loupe === 'portal';
     const source = integrated ? frame.querySelector(':scope > svg') : null;
     let lens, surface, observer;
     if (source) {
@@ -61,6 +64,13 @@ function activateLoupe(frame) {
         // Keep the lens registered when a responsive layout changes size.
         surface._sync = sync;
     }
+    if (portal) {
+        lens = document.createElement('div'); lens.className = 'loupe-reveal integrated-reveal'; lens.setAttribute('aria-hidden','true');
+        surface = document.createElement('div'); surface.className = 'loupe-magnified portal-magnified';
+        const inscription = document.createElement('span'); inscription.className='portal-engraving'; inscription.textContent='III CORES · III STATIONS EAST';
+        inscription.style.left=mark.x+'%'; inscription.style.top=mark.y+'%'; surface.append(inscription); lens.append(surface);
+        const ring=document.createElement('i'); ring.className='loupe-ring integrated-ring'; ring.setAttribute('aria-hidden','true'); frame.append(lens,ring);
+    }
     const events = new AbortController();
     const options = {signal:events.signal};
     let x = 50, y = 50, dwell, scanned = false, discovered = false;
@@ -86,7 +96,8 @@ function activateLoupe(frame) {
                 discovered = true;
                 reading.textContent = mark.text;
                 const id = 'loupe-' + frame.dataset.loupe;
-                if (frame.dataset.loupe === 'survey') record(id, mark.title, mark.text);
+                if (portal) saveHallEvidence('loupe-portal', mark.title, mark.text);
+                else if (frame.dataset.loupe === 'survey') record(id, mark.title, mark.text);
                 else if (houseState && !houseState.clues[id]) {
                     houseState.clues[id] = true;
                     houseLog('Observation', mark.title, mark.text);
@@ -107,11 +118,12 @@ function activateLoupe(frame) {
     frame.setAttribute('aria-label', 'Brass loupe. Use arrow keys to scan the faint marks.');
     frame.addEventListener('pointermove', move, options);
     frame.addEventListener('pointerdown', event => {
-        if (!integrated && event.pointerType !== 'mouse') frame.setPointerCapture(event.pointerId);
+        if ((!integrated || portal && !event.target.closest('button')) && event.pointerType !== 'mouse') frame.setPointerCapture(event.pointerId);
         move(event);
     }, options);
     frame.addEventListener('pointerleave', stopDwell, options);
     frame.addEventListener('pointercancel', stopDwell, options);
+    if (portal) frame.addEventListener('pointerup', event=>{if(event.pointerType!=='mouse')stopDwell();},options);
     frame.addEventListener('keydown', event => {
         const delta = {ArrowLeft:[-6,0], ArrowRight:[6,0], ArrowUp:[0,-6], ArrowDown:[0,6]}[event.key];
         if (!delta) return;

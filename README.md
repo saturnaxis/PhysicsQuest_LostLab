@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.1.73**. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
+Current version: **0.1.75**. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
 
 **A scientific mystery for University Physics I**
 

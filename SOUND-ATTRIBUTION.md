@@ -25,3 +25,7 @@ Instrument and interaction cues are synthesized in the game from noise and a sin
 The Instrument House and Arrival Hall use the existing room tone and synthesized interaction cues.
 
 v0.1.71: The Brass Caliper is re-encoded at 80 kb/s stereo, 44.1 kHz. Decoded length is unchanged; RMS is approximately 0.44 dB lower, and the measured end/start sample discontinuity remains zero. Solitary Waltz and Timber and Tide retain their previous encodings. Human listening comparison remains outstanding.
+
+v0.1.74: A Solitary Waltz and The Brass Caliper re-encoded at 64 kb/s, 32 kHz stereo, with 1.5 dB input attenuation for headroom. Both retain their decoded sample counts at a common 32 kHz reference; loop-boundary sample jumps remain below 0.00001. These are objective checks, not a subjective listening test. Timber and Tide unchanged.
+
+v0.1.75: No recorded assets or encodings changed. Local clock, timing, generator and moving tram beds are synthesized by the game from deterministic noise and oscillatory components; wrench, gate, brake and arrival cues are also synthesized. Chapter 1 regional music and ambience source gains were rebalanced; see DEVELOPMENT.md for the measurements and STYLE-GUIDE.md for the reusable sound standards.

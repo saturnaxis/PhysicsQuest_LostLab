@@ -1,0 +1,35 @@
+const {test}=require('node:test'); const assert=require('node:assert/strict');const vm=require('node:vm');const fs=require('node:fs');const path=require('node:path');
+const script=fs.readFileSync(path.join(__dirname,'../src/ambient.js'),'utf8');
+function fixture(saved={}){
+ const events={}, nodes=[],elements={},contexts=[];let hidden=false;
+ class Param{constructor(){this.value=0;this.calls=[];} setTargetAtTime(v,t,c){this.value=v;this.calls.push(['target',v,t,c]);}setValueAtTime(v,t){this.value=v;this.calls.push(['set',v,t]);}linearRampToValueAtTime(v,t){this.value=v;this.calls.push(['ramp',v,t]);}exponentialRampToValueAtTime(v,t){this.value=v;}cancelAndHoldAtTime(t){this.calls.push(['hold',t]);}}
+ class Node{constructor(kind){this.kind=kind;this.gain=new Param();this.frequency=new Param();this.Q=new Param();nodes.push(this);} connect(n){this.destination=n;return n;}disconnect(){this.disconnected=true;}start(...args){this.started=args;this.playing=true;}stop(...args){this.stopped=args;this.playing=false;}}
+ class Context{constructor(){this.state='running';this.currentTime=2;this.sampleRate=8000;this.destination={};contexts.push(this);}createGain(){return new Node('gain');}createBiquadFilter(){return new Node('filter');}createBufferSource(){return new Node('source');}createOscillator(){return new Node('oscillator');}createBuffer(ch,len,rate){const data=new Float32Array(len);return{duration:len/rate,getChannelData:()=>data,synthetic:true};}decodeAudioData(bytes){return Promise.resolve({duration:20,recorded:true,track:bytes.track});}close(){this.state='closed';return Promise.resolve();}}
+ const document={get hidden(){return hidden},getElementById(id){return elements[id]??=( {setAttribute(){},showModal(){},close(){}});},addEventListener(name,fn){events[name]=fn;}};
+ const sandbox={document,window:{AudioContext:Context},localStorage:{getItem:k=>saved[k]??null,setItem:(k,v)=>saved[k]=v},AbortController,fetch:url=>Promise.resolve({ok:true,arrayBuffer:()=>Promise.resolve({track:url})}),console};
+ vm.createContext(sandbox);vm.runInContext(script,sandbox);const api=sandbox.stationAmbient;
+ const beds=()=>nodes.filter(n=>n.kind==='source'&&n.loop&&n.buffer?.synthetic);
+ const active=()=>beds().filter(n=>n.playing);const recorded=()=>nodes.filter(n=>n.kind==='source'&&n.loop&&n.buffer?.recorded);
+ const settle=()=>new Promise(resolve=>setImmediate(resolve));
+ return {api,nodes,contexts,beds,active,recorded,elements,events,saved,settle,unlock:()=>events.pointerdown(),hide(v){hidden=v;events.visibilitychange();},slider(name,v){const el=elements[name+'Volume'];el.valueAsNumber=v;el.oninput();}};
+}
+const state={clock:false,timing:false,generator:false,departed:false};
+test('local mechanical beds follow repair, room, mute and visibility without duplicate starts',async()=>{
+ const f=fixture(); f.api.setRoom('instrument-house','clock-hall',true);f.api.setHouseMachines('clock-hall',state);f.unlock();await f.settle();assert.equal(f.active().length,1);const broken=f.active()[0];assert.equal(broken.buffer.duration,4.4);assert.equal(broken.destination.destination.gain.value,.1);
+ f.api.setHouseMachines('clock-hall',state);assert.equal(f.beds().length,1);
+ f.api.setHouseMachines('clock-hall',{...state,clock:true});assert.equal(f.active().length,1);assert.equal(f.beds().length,2);assert.ok(broken.stopped);assert.notDeepEqual(broken.buffer.getChannelData(0),f.active()[0].buffer.getChannelData(0));
+ f.api.setHouseMachines('generator-room',state);assert.equal(f.active().length,0);
+ f.api.setHouseMachines('generator-room',{...state,generator:true});assert.equal(f.active().length,1);const running=f.active()[0];assert.equal(running.buffer.duration,4);const data=running.buffer.getChannelData(0);assert.ok(data.every(v=>Number.isFinite(v)&&Math.abs(v)<.2));assert.ok(Math.abs(data[0]-data.at(-1))<.02);
+ f.slider('ambient',0);assert.equal(f.active().length,0);assert.equal(f.saved['lost-laboratory-sound-ambient'],'0');f.slider('ambient',20);assert.equal(f.active().length,1);assert.equal(f.active()[0].buffer,running.buffer);f.hide(true);assert.equal(f.active().length,0);f.hide(false);assert.equal(f.active().length,1);
+ f.api.setHouseMachines('tram-ride',{...state,departed:true});assert.equal(f.active().length,1);f.api.setHouseMachines('tower-landing',{...state,departed:true});assert.equal(f.active().length,0);assert.ok(f.nodes.some(n=>n.kind==='oscillator'&&n.started));
+ f.api.setHouseMachines('timing-workshop',{...state,timing:true});assert.equal(f.active().length,1);f.api.setRoom(2,0);assert.equal(f.active().length,0);f.api.clearRoom();f.api.dispose();assert.equal(f.contexts[0].state,'closed');
+});
+test('Chapter 1 source gains improve balance without changing Chapter 4 profiles or saved preferences',async()=>{
+ const f=fixture({'lost-laboratory-sound-music':'37','lost-laboratory-sound-ambient':'18','lost-laboratory-sound-effects':'0'});f.api.setRoom('arrival-hall');f.unlock();await f.settle();const sources=f.recorded();const music=sources.find(n=>n.buffer.track.endsWith('solitary-waltz.mp3'));const ambient=sources.find(n=>n.buffer.track.endsWith('lab-room-tone.mp3'));assert.equal(music.destination.gain.value,.3);assert.equal(music.destination.destination.gain.value,.37);assert.equal(ambient.destination.destination.gain.value,.6);assert.equal(ambient.destination.destination.destination.gain.value,.18);
+ f.api.setRoom('pantheon',false);await f.settle();assert.equal(f.recorded().find(n=>n.buffer.track.endsWith('pantheon-forest.mp3')).destination.destination.gain.value,3);
+ f.api.setRoom(2,0);await f.settle();assert.equal(f.recorded().at(-1).destination.gain.value,1);assert.equal(f.recorded().filter(n=>n.buffer.track.endsWith('lab-room-tone.mp3')).at(-1).destination.destination.gain.value,.19);assert.equal(f.elements.musicVolume.value,37);assert.equal(f.elements.effectsVolume.value,0);f.api.dispose();
+});
+test('distinct tool cues use Effects gain, duck regional music only, cancel scheduled cues when leaving',async()=>{
+ const f=fixture();f.api.setRoom('instrument-house','generator-room',true);f.api.setHouseMachines('generator-room',state);f.unlock();await f.settle();const music=f.recorded().find(n=>n.buffer.track.endsWith('brass-caliper.mp3'));const before=f.nodes.length;f.api.cue('wrench-bind');assert.ok(f.nodes.length>before);assert.equal(music.destination.gain.value,.3);f.api.cue('wrench-tighten');assert.ok(music.destination.gain.calls.some(c=>c[0]==='ramp'&&c[1]===.144));assert.equal(music.destination.gain.calls.at(-1)[1],.3);const cueSources=f.nodes.filter(n=>!n.loop&&n.started);assert.ok(cueSources.length>3);f.api.setHouseMachines('tram',state);assert.ok(cueSources.every(n=>n.stopped));const n=f.nodes.length;f.slider('effects',0);f.api.cue('tram-gate');assert.equal(f.nodes.length,n);f.api.dispose();
+});
+test('unsupported audio has a safe no-op machine interface',()=>{const sandbox={window:{},document:{getElementById(){return{setAttribute(){}};}},AbortController,localStorage:{getItem:()=>null}};vm.createContext(sandbox);vm.runInContext(script,sandbox);assert.doesNotThrow(()=>sandbox.stationAmbient.setHouseMachines('clock-hall',state));});

@@ -1,6 +1,10 @@
 # Development and deployment
 
-## Tier 2 — Instrument House
+## Current baseline and how to read this file
+
+**v0.1.75** is the current Chapter 1 gameplay baseline; it incorporates the final audio polish and expanded development standards. v0.2.00 is reserved for Cartography Tower after the instructor approves the design. Sections below preserve earlier development history, including historical descriptions of artwork and milestone targets. Those historical descriptions are not current implementation requirements. Use the final handoff sections and [STYLE-GUIDE.md](STYLE-GUIDE.md) for current standards. Historical planning and audit sections are retained; the v0.1.75 implementation record supersedes them where appropriate.
+
+## Tier 2 — Instrument House (historical baseline)
 
 The Tier 2 packages share a cumulative source tree. The version selects which room interactions are enabled in the `0.1.01`–`0.1.06` snapshots. The `0.2.00` milestone enables the certified departure door. Run `npm test` and `npm run build` from an extracted source package. Each web package launches from its own `index.html` offline.
 
@@ -45,7 +49,7 @@ Registered the Coastal Signal Station and its legacy locations, with a v0.0.43 c
 
 ## GitHub Pages
 
-Commit the source (including `.github/workflows/pages.yml`) to `main` in `PhysicsQuest-LostLaboratory`. Generated `dist/` is ignored; the source ZIP includes it for offline play. In repository **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**. Push to `main` or run **Deploy and release Lost Laboratory** manually on `main`.
+Commit the source (including `.github/workflows/pages.yml`) to `main` in the existing repository identified in the current README (`saturnaxis/PhysicsQuest_LostLab`). Verify the configured remote before pushing. Generated `dist/` is ignored and excluded from current source ZIPs; the standalone HTML and web ZIP are separate deliverables. In repository **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**. Push to `main` or run **Deploy and release Lost Laboratory** manually on `main`.
 
 The workflow installs, tests, builds and deploys the exact web artifact. After successful deployment it creates a release with the matching changelog entry and a web ZIP, if that version has not already been released. It does not overwrite an existing release. No personal token is normally required; the workflow scopes its own token permissions.
 
@@ -207,3 +211,114 @@ Repeated CSS background URLs now share a single custom property per image in the
 ## 0.1.73 mobile investigation layout
 
 Compact CSS uses the dynamic viewport, proportional artwork, side-by-side short-landscape workstations and scrollable overflow for long content. The desktop layout and all physics logic are unchanged. Seeded renderer measurements across nine Chapter 1 dialogs: at 844×390, vertical overflow totals 3716→426 CSS pixels (5/9 rather than 1/9 fit without scrolling); at 390×844, 1007→280 (8/9 rather than 5/9 fit); at 667×375, 3880→604; at 360×640, 2315→714. These are representative initial dialog states, not a guarantee that feedback, extra records or the optional uncertainty expansion fit. `tests/mobile_investigations.py` and `tests/mobile_station_layout.py` use test-only seeded renderers; `LAB_EMBEDDED_TEST=1 TEST_WIDTH=844 TEST_HEIGHT=390 python tests/industrial_art.py` exercises the full campaign in landscape. Portrait run with TEST_WIDTH=390 also passed. Chapter 4 layout checked for horizontal overflow, not a full functional Chapter 4 playthrough. Real phones, native browser chrome/keyboard and GitHub deployment remain unverified.
+
+## Chapter 1 final polish (0.1.74)
+The rooftop tram platform is now a dedicated native 1254-square environment. The new route and clue target bounds and restoration overlays follow the visible door, controls, lamp and plates; the topology is unchanged. Title animation respects reduced motion. A fourth loupe target reveals a bezel inscription with an optional eastward hint, scoped to Arrival Hall evidence. Existing work order, inspector log, generator shift log and alignment crew note contain short conflicting historical annotations; old saved records remain and updated transcriptions are logged when revisited. The chapter finale asks which of two explanations the alignment records might support. No new mandatory steps, no Chapter 4 changes. The compression target is advisory; retain native images and adequate audio quality. Physical-device testing, listening comparison and student timings remain outstanding. Chapter 2 begins with v0.2.00 only after review.
+
+
+## v0.1.74 audio audit and original v0.1.75 proposal (historical)
+
+The instructor reported that the background music masked mechanical ambience in the last test. Before adding recordings, inspected `src/ambient.js`, its callers, the registered MP3s and their credits. This audit is a documentation update only. No settings, source code, audio encodings or assets have been changed. At the time of the audit, v0.1.74 was the baseline. See the v0.1.75 implementation record below.
+
+### Existing sound system
+
+- `src/ambient.js` owns `stationAmbient`, the Web Audio context, buffer cache, room profiles, regional music, volume controls and short synthesized cues. Existing methods: `setRoom(room, dockStep, houseScore)`, `clearRoom()`, `cue(name)`, `dispose()`. No continuous machine-specific loop API currently exists.
+- `channels` defaults to `{ambient:10,effects:20,music:5}`. Each slider controls an independent gain, with localStorage keys `lost-laboratory-sound-ambient`, `lost-laboratory-sound-effects`, `lost-laboratory-sound-music`. Legacy ambient preferences are migrated on read. Keep explicit saved preferences and support mute (0%).
+- Room tone for Arrival Hall and Instrument House uses an additional level of 0.16 with a low-pass filter (4000 Hz indoors, 7200 Hz at the approach). Forest uses 0.24; river crossing uses 0.20. Regional music ramps to 1.0 before the Music channel gain. Ambient and music crossfade duration is 0.8 seconds. `houseScore` is enabled for current Chapter 1 stage; Pantheon has no music. Chapter 4 uses its own existing bed and score.
+- `clock-miss` is a three-tick irregular cue; `clock-steady` is four ticks at 0.55-second intervals. The repaired clock triggers the steady cue on installation; the house renderer also plays the relevant entrance cue. The generator uses `generator-start` (~1.09 s total); coupling currently uses general tool/lever/latch cues. `tram-depart` lasts about 1.01 s; the controls use detents and latches. These are finite noise/oscillator sequences, not persistent machinery beds. See `SOUND-ATTRIBUTION.md` for existing recording and encoding provenance.
+
+### Reproduced gain diagnosis (v0.1.74 exact archive)
+
+Decoded each MP3 to 32-bit float PCM using ffmpeg; computed RMS across all decoded samples and channels, `20 log10(sqrt(mean(x*x)))`. Estimated output RMS by adding `20 log10(channel gain × track/profile gain)`; no filtering, device volume or concurrent sound included. These are pre-filter estimates, not LUFS, measured speaker levels or perceptual loudness.
+
+| Asset | Source RMS (dBFS) | Default effective gain | Estimated output RMS (dBFS) |
+| --- | ---: | ---: | ---: |
+| `solitary-waltz.mp3` | -16.66 | 0.05 | -42.68 |
+| `brass-caliper.mp3` | -17.12 | 0.05 | -43.14 |
+| `lab-room-tone.mp3` | -23.40 | 0.10 × 0.16 | -59.32 |
+| `pantheon-forest.mp3` | -49.72 | 0.10 × 0.24 | -82.12 |
+| `river-flow.mp3` (Pantheon crossing) | -23.28 | 0.10 × 0.20 | -57.26 |
+
+Instrument House music is about 16.2 dB above the room-tone estimate. The forest recording is particularly quiet relative to the other ambient beds. The music files are already encoded at 64 kb/s, 32 kHz stereo in v0.1.74; a further bitrate change is not the remedy for this gain imbalance. Begin with the existing Sound dialog at Ambient 20 / Effects 20 / Music 1 for a diagnostic listening comparison. These are proposed temporary listening settings, not changed defaults.
+
+### Proposed implementation priority and acceptance
+
+| Priority | Change | Implementation and completion checks |
+| --- | --- | --- |
+| P0 | Rebalance existing mix | Add region-specific music trim and independent ambient source leveling. Compare music/room bed and forest/river; do not globally boost everything. Calibrate to a useful slider range with comfortable headroom. Keep Chapter 4 profiles/gains and saved choices intact. Final defaults only after listening. |
+| P1 | Pendulum clock | Replace finite overlapping entrance sequences with one local state-dependent clock bed: irregular before repair, steady afterward. Start/stop on actual room/repair transitions; restored saves begin in the appropriate state. The audible tick is not the calibrated reference pulse. |
+| P1 | Generator coupling | Distinct noise/tonal envelopes for engagement, binding, loose wrench, tightening and release; time to the existing visual sequence. No tightening cue for 10/14 mm failure. Preserve the 12 mm acceptance and `couplingSeated` state. |
+| P1 | Running generator | Retain startup cue; add low mechanical bed only after power engages. Fade on exit, optionally attenuate at roof, no startup replay on reopen/restore. No change to coupling geometry, calculations or interlock. |
+| P1 | Tram journey | Separate gate, brake, departure and arrival cues; restrained sustained movement/rattle during actual transit, stop/fade on arrival and skip. Parked tram stays quiet. Use forest/wind bed where supported. No extra travel steps. |
+| P2 | Timing Workshop | Subtle local gear/escapement sound tied to verified running state; avoid an audible 20–50 Hz signal used as a measurement. |
+| P2 | Music ducking | Optional short, gentle dip during major actions with restoration of current preference. Do not duck on every detent or permit repeated calls to leave music muted. |
+
+Use existing procedural sound first; consider new CC0 recordings only if listening demonstrates an unmet need. Route one-shot actions to Effects and sustained machinery to an ambient-controlled subordinate bus; document all gain trims. The audio controller should accept an explicit, idempotent room/machine state, track current loops and timers, and stop or fade them when route, mode, visibility or lifecycle changes. Avoid spawning loops each time `renderHouse()` runs. Handle async decode cancellation, `AudioContext` unlock and unsupported playback, muted channels, menu/reset, restored checkpoints and skipped tram travel. Audio never controls physics or progression. No additional checkpoint flags should be necessary for purely derived sound state.
+
+Test `tests/ambient_audio.py` and add deterministic mocked Web Audio coverage for sustained sources and cue routing, room/repair transitions, duplicate render, saved-state restoration, mute/volume, crossfades, duck recovery, route and mode isolation, disposal, skipped travel and async cancellation. Also run `opening_polish.py`, `industrial_art.py`, `adventure_campaign.py`, `expedition_isolation.py` and relevant Chapter 4 audio regression. Use test-only embedded fixtures when native file navigation is unavailable; identify which tests actually pass. Check peak headroom with concurrent beds and cues; compare decoded duration and seams for any changed recordings. Listen through headphones and phone/laptop speakers at several slider positions with music on and off. Human listening is still outstanding. Update `SOUND-ATTRIBUTION.md`, STYLE-GUIDE defaults and changelog only to match implemented and accepted behavior; do not describe this proposal as completed. Package as v0.1.75 only if the instructor requests implementation; otherwise carry the standards into Chapter 2.
+
+## Chapter 2 handoff — reusable architecture from v0.1.74
+
+The v0.1.75 source is the technical starting point for design, not evidence of student validation. Chapter 2 (`cartography-tower`) is currently an area registration placeholder; Chapter 1's `tower-landing` is not a playable Chapter 2. Chapter 3 retains the legacy internal ID `incline-railway` with the display title Museum of Motion. The Coastal Signal Station is a playable independent Chapter 4 and remains protected.
+
+### Implementation reference map (current source)
+
+| Source | Reuse or extend for Cartography Tower |
+| --- | --- |
+| `src/js/areas.js` | Area and room/view registry; `validateAreas`, `expeditionKey`, stable IDs and mode-specific storage namespaces. Add new scenario version and `exportPrefix` intentionally. |
+| `src/js/instrument-model.js` | `HousePhysics` pure models and seeded measurement scenarios; pattern for a separate vector model and numerical tests, not a place to mix chapter-specific calculations indiscriminately. |
+| `src/js/instrument-house.js` | `houseFloorPlan`, `houseConnections`, `houseDirections`, `houseExits`, `houseMoveRegions`, `houseMovementBounds`; reference for explicit physical topology and collision-free target registration. `newHouse`, `validHouse`, `normalizeHouse`, `loadHouse`, `saveHouse`, `houseCheckpoint`, `parseHouseCheckpoint` show persistent-state validation and migration. `houseClues`, `houseScenes`, `houseActions`, `houseLog` and `renderHouse` demonstrate local data-driven content and scene/state rendering. Use as patterns, not a reason to overload House state. |
+| `src/js/house-extension.js` | Generator clamp and tram control, local interlock feedback, travel and `showTowerArrival`; the integration point for an eventual transition into Chapter 2. |
+| `src/js/house-discovery.js` | Optional evidence, hinged cabinet and item transfer; model for optional branches not blocking required trials. |
+| `src/js/arrival.js`, `pantheon.js` | Campaign prologue, portal/core state, narrative documents and local evidence; do not award a core in Unit 1. |
+| `src/js/expedition.js`, `checkpoints.js`, `state.js`, `main.js` | Mode dispatch, visited map, checkpoint envelope/read/write, station state and startup. Extend dispatch explicitly for a new area, retain the original station path. `main.js` remains last in the application scripts. |
+| `src/js/ui.js` | `digitReels`, `bindDigitReels`, `surveyDial`, `updateSignedDial`, `bindDialPointer`, `receiptCard`, `signalLockedDoor`, `openJournal`, `renderJournal`, `exportJournalMarkdown`, `exportJournalCsv`, Working Notes and inventory. Audit assumptions about supported chapter/mode before reuse. |
+| `src/js/hardware.js`, `tactile.js`, `loupe.js` | Photographic/SVG components, `bindTactileDrag`, `loupeMarks`, `setLoupe`, `activateLoupe`; shared manipulation/accessibility patterns. Reuse relevant components, avoid IDs duplicated by visual cloning. |
+| `src/index.html`, `src/style.css` | Modal/satchel/menu shell; brass, paper, responsive apparatus workspaces and reduced-motion CSS. Use scoped classes, do not override Chapter 4 inadvertently. |
+| `src/ambient.js` | Shared audio, no additional loop API yet; see planned audio update above. |
+| `src/asset-manifest.json`, `scripts/build.cjs`, `scripts/asset-css.cjs` | Explicit registered assets, dependency-free offline embedding and CSS deduplication. Literal asset references must be registered, manifest entries must be used. Keep any new JS files in HTML script order. |
+| `INSTRUMENT-HOUSE-MAP.md`, `STYLE-GUIDE.md`, `SOUND-ATTRIBUTION.md` | Persistent design, topology and audio provenance; consult the developer story bible separately. |
+
+### Start with a vertical slice rather than a complete artwork pass
+
+1. Read the actual Chapter 2 notes; agree on learning goals and storyline, required investigations and estimated duration. The local mission should answer a meaningful alignment question left by Chapter 1. Do not settle the Harlan–Vale dispute, reveal the full geography, or recover a portal core. No Chapter 2 puzzle sequence or map is approved by this document.
+2. Specify an explicit floor plan and reciprocal routes, including arrival and return to the tram. Separate route availability from physical adjacency. Register stable IDs and define new deterministic vector scenarios, sign conventions, angle reference/sense and displayed precision. Test exact rounded solutions, equivalent angle conventions, failure and invalid input before UI development.
+3. Implement one complete playable investigation: inspect local clues, manipulate a vector-related mechanism, execute and observe the trial, accept at visible precision, change the environment, record evidence, save/restore, and export. Include independent assignment access separate from campaign. Use existing paper and apparatus components and a provisional environment only if needed for gameplay testing.
+4. Expand approved missions after the slice passes. Use the production sheets in the updated STYLE-GUIDE before generating each dedicated native-resolution scene. Build static and moving layers for each instrument; test live targets and state transitions. Avoid rebuilding the journal, title screen, nav system, save framework or dials for every room.
+5. Complete chapter closure and next-area handoff, then run cross-chapter regressions. Keep estimated student time within 45–60 minutes. Obtain instructor feedback on first-time student play and actual phone behavior before declaring classroom readiness. Independent chapter assignments must not change campaign portal state, progress, or location.
+
+### Current artwork and performance baseline
+
+All eight principal Instrument House scenes are verified native 1254 × 1254 WebPs: approach, Clock Hall, Fitting Workshop, Timing Workshop, Certification Office, Reference Archive, Generator Room and rooftop tram platform. The running Clock Hall plate and Tower Landing are also 1254 square. Four optional discovery rooms remain 623 square, and several staircase and transit images remain intermediate/legacy quality. That is a documented carryover, not evidence that the full environmental pass was completed. Do not regenerate already successful rooms simply to homogenize styles. No promotional images or release-summary art belong in this repository.
+
+The delivered v0.1.74 standalone HTML is exactly 24,357,174 bytes (24.36 decimal MB); the requested 16–18 MB target was not met. Preserve readable native artwork and audio quality over forcing a size target. Measure the incremental contribution of Chapter 2 media and deduplicate genuinely repeated data when appropriate. Avoid cross-area art substitutions that break continuity or unnecessary re-encoding. No network media dependencies. v0.1.74 reported 71/71 automated tests, successful desktop campaign, mobile interaction completion with teardown timeout, and identical clean/overlay builds. Native file-origin tests were blocked; no physical-device, student-duration, subjective audio or live deployment verification is claimed.
+
+### Release regression matrix and packaging procedure
+
+| Test family | Existing useful reference / new coverage |
+| --- | --- |
+| Registry, scenarios and precision | `areas.test.cjs`, `instrument-model.test.cjs`, `physics.test.cjs`; add new vector model and all supported seed/precision cases. |
+| Routes and scene registration | `house-navigation.test.cjs`, `cursor_navigation.py`, `continuity-art.test.cjs`, `scene-quality.test.cjs`; add Chapter 2 floor plan/door reciprocity, lock-state and target hit tests. |
+| Apparatus, evidence and lore | `industrial_art.py`, `apparatus_art.py`, `discovery_routes.py`, `portal_loupe.py`, `narrative_surfaces.py`; test every new manipulation, retry, accepted output, optional clue and completion. |
+| Mode, persistence and export | `checkpoints.test.cjs`, `upgrade_checkpoint.py`, `expedition_isolation.py`, `adventure_campaign.py`; test old imports, new campaign/assignment isolation, state validation, route restore and journal data. |
+| Mobile, readability and audio | `mobile_investigations.py`, `mobile_station_layout.py`, `mobile_fullscreen.py`, `note_contrast.py`, `ambient_audio.py`; cover initial/blocked/finished states, rotation, keyboard/touch and reduced motion. |
+| Offline and protected Chapter 4 | `offline-manifest.test.cjs`, `offline-optimization.test.cjs`, `survey_office.py`, `embedded_timer.py`, `roof_deck.py`, `browser_smoke.py`; compare unchanged numerical models and existing interaction behavior. |
+
+For each actual release:
+
+- Start from the latest explicitly approved source archive. Check package version and archive root; compare against previous inventory and preserve earlier tests and required features. Do not silently use a stale working tree.
+- Use Node >=22 locally (GitHub Actions uses Node 24). Run `npm ci`, `npm test`, `npm run build`. Inspect test logs; if browser access is blocked or runner teardown fails, report that explicitly. Playwright requires installed Chromium; set `CHROMIUM_PATH` if needed. Embedded fixtures may test interactions but do not prove native storage, download or file-origin behavior.
+- Check that `package.json`, root version in `package-lock.json`, changelog heading and exact `Last reviewed release: vX.Y.ZZ` match. Execute actual Verify build and Package versioned release shell steps from `.github/workflows/pages.yml` (including nonempty dist files, journal dialog, matching changelog, release zip and tag). Do not alter the workflow to bypass failed checks.
+- Validate source ZIP integrity, root layout, manifest, offline HTML, web ZIP and version metadata. Exclude `.git`, `node_modules`, `dist`, `release`, caches and private planning documents from source package. Provide exact retired-file paths and distinguish required deletions from optional cleanup. Test both a clean build and a prior-archive overlay after applying required removals; compare built HTML. A ZIP overlay never deletes a stale tracked file automatically.
+- Preserve README as user-facing, maintain this history and the full style guide. Live deployment is confirmed only by the actual remote workflow. No new version for documentation-only updates unless explicitly requested; this documentation remains reviewed against v0.1.75.
+
+
+## v0.1.75 final audio polish — implementation record
+
+The audio release is implemented. No recordings were downloaded, re-encoded or added. Defaults and existing preferences are preserved. Source estimates (before filtering): indoor bed −47.8 dBFS; Instrument House music −53.6 dBFS; Arrival Hall music −53.1 dBFS; forest −60.2 dBFS; Pantheon river −53.7 dBFS. Relative music/room level changes from +16.2 dB to approximately −5.8 dB. These are computed estimates, not speaker measurements. Chapter 4 source profiles and music gain remain unchanged.
+
+The central controller caches deterministic procedural buffers for irregular and steady clock ticks, verified timing gears, powered generator and moving tram. Sources fade when state or route changes, stop on ambient mute/hidden tab/menu, and resume from derived current state. Finite clock entrance sequences were removed to prevent double ticking. Wrench binding/slipping/tightening cues differ; gate and brake have dedicated cues, transit uses the existing departure cue and a new arrival braking sequence. Tightening, startup, departure and arrival briefly duck Chapter 1 music and restore its internal level. No new persisted state.
+
+The expanded Chapter 2 documentation is included in full. Reuse the audio lifecycle and existing controls, not Chapter 1 room names or scientific scenario. No new Chapter 2 content, mandatory Chapter 1 steps, artwork or numerical changes. Subjective listening, physical-device checks and student playtesting remain outstanding.
+
+Verification: 75/75 Node tests, real Chromium offline controller/MP3 decoding and procedural loop smoke test (`tests/mechanical_audio.py`), full desktop and emulated mobile industrial campaign tests (including parser, export and assignment isolation), local Pages shell packaging and source-overlay build verification. The controller smoke test exercises the same engine and embedded recordings in an isolated browser fixture; the full campaign uses the embedded storage fixture. These do not establish subjective listening quality or native-device compatibility. No remote deployment performed.

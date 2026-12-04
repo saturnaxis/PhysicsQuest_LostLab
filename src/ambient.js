@@ -30,6 +30,11 @@ var stationAmbient = (() => {
   const gains = {};
   const channels = {ambient:10,effects:20,music:5};
   let profile = rooms[0], context, current, request = 0;
+  // Chapter 1 source trims; numeric station profiles retain their original mix.
+  const musicTrim = track => track === 'hallMusic' || track === 'houseMusic' ? .30 : 1;
+  const machineLevels = {'clock-miss':.48,'clock-steady':.48, timing:.38, generator:.42, tram:.46};
+  let machineWanted = null, machineCurrent, machineRoom = null;
+  const machineBuffers = new Map(), localCues = new Set();
   let musicTrack = 'music', musicPending, musicSource, disposed = false;
 
   try {
@@ -60,9 +65,10 @@ var stationAmbient = (() => {
       try { localStorage.setItem('lost-laboratory-sound-'+name, String(channels[name])); } catch {}
       update();
       unlock();
+      if (name==='ambient') syncMachine();
     };
   }
-  if (!Context) return {setRoom() {}, clearRoom() {}, cue() {}, dispose() {}};
+  if (!Context) return {setRoom() {}, setHouseMachines() {}, clearRoom() {}, cue() {}, dispose() {}};
 
   function getBuffer(track) {
     if (!buffers.has(track)) {
@@ -127,7 +133,7 @@ var stationAmbient = (() => {
     if (disposed || context?.state !== 'running') return;
     const track = musicTrack;
     if (musicSource?.track === track || musicPending?.track === track) return;
-    if (track && !channels.music) return;
+    if (track && !channels.music && !musicSource) return;
     const pending = {track};
     musicPending = pending;
     try {
@@ -146,7 +152,7 @@ var stationAmbient = (() => {
       source.buffer = buffer;
       source.loop = true;
       gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(1, now + transition);
+      gain.gain.linearRampToValueAtTime(musicTrim(track), now + transition);
       source.connect(gain).connect(gains.music);
       source.start(now);
       musicSource = {track, gain, source};
@@ -160,6 +166,7 @@ var stationAmbient = (() => {
     if (disposed) return;
     if (!current) syncRoom();
     startMusic();
+    syncMachine();
   }
   function unlock() {
     if (disposed) return;
@@ -179,6 +186,77 @@ var stationAmbient = (() => {
   }
   document.addEventListener('pointerdown', unlock, {capture:true, signal:listeners.signal});
   document.addEventListener('keydown', unlock, {capture:true, signal:listeners.signal});
+
+  // Continuous, local mechanical beds. Buffers are generated once per context;
+  // one looping source per active room, with a short outgoing fade.
+  function mechanicalBuffer(kind) {
+    if (machineBuffers.has(kind)) return machineBuffers.get(kind);
+    const rate = context.sampleRate;
+    const clock = kind.startsWith('clock-');
+    const duration = clock ? 4.4 : 4;
+    const buffer = context.createBuffer(1, Math.round(rate * duration), rate);
+    const data = buffer.getChannelData(0);
+    let seed = 0x7517, smooth = 0;
+    const random = () => {seed = (Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296*2-1;};
+    const beats = kind === 'clock-miss' ? [0,.55,1.7,2.28,3.3] : [0,.55,1.1,1.65,2.2,2.75,3.3,3.85];
+    const wave = (f,t) => Math.sin(2*Math.PI*f*t);
+    for (let i=0;i<data.length;i++) {
+      const t=i/rate, r=random(); smooth=.95*smooth+.05*r;
+      if (clock) {
+        let value=0;
+        for (const [j,beat] of beats.entries()) {
+          const d=t-beat;
+          if (d>=0 && d<.11) value += Math.min(1,d/.002)*Math.exp(-d/ .017)*(.11*r+.075*wave(j%2?730:960,d)+.036*wave(270,d));
+        }
+        data[i]=value;
+      } else {
+        // Integer-cycle periodic harmonics; noise fades at the seam.
+        const seam=Math.min(1,t/.05,(duration-t)/.05);
+        if(kind==='generator') data[i]=.055*wave(48,t)+.032*wave(96,t)+.015*wave(144,t)+.035*smooth*seam;
+        else if(kind==='timing') data[i]=(.027*wave(76,t)+.045*r*seam)*(.38+.32*wave(3,t)+.22*wave(6,t));
+        else data[i]=.04*wave(37,t)+.02*wave(74,t)+(.10*smooth+.035*r)*seam*(.60+.30*wave(2.5,t)+.08*wave(5,t));
+      }
+    }
+    machineBuffers.set(kind,buffer);
+    return buffer;
+  }
+  function stopMachine(immediate=false) {
+    if (!machineCurrent || !context) return;
+    const old=machineCurrent; machineCurrent=undefined;
+    const now=context.currentTime;
+    old.gain.gain.cancelAndHoldAtTime(now);
+    old.gain.gain.linearRampToValueAtTime(0,now+(immediate?0:.25));
+    try {old.source.stop(now+(immediate?0:.26));} catch {}
+  }
+  function syncMachine() {
+    if (disposed || context?.state!=='running') return;
+    const kind=document.hidden || !channels.ambient ? null : machineWanted;
+    if (machineCurrent?.kind===kind) return;
+    stopMachine();
+    if (!kind) return;
+    const source=context.createBufferSource(), gain=context.createGain();
+    source.buffer=mechanicalBuffer(kind); source.loop=true;
+    gain.gain.value=0;
+    source.connect(gain).connect(gains.ambient);
+    gain.gain.linearRampToValueAtTime(machineLevels[kind],context.currentTime+.35);
+    source.onended=()=>{source.disconnect();gain.disconnect();};
+    source.start(); machineCurrent={kind,source,gain};
+  }
+  function setMachine(kind) { machineWanted=kind; syncMachine(); }
+  function stopLocalCues() {
+    for (const source of localCues) {try {source.stop();} catch {}}
+    localCues.clear();
+  }
+  function duckMusic(seconds) {
+    if (!musicSource || !['hallMusic','houseMusic'].includes(musicSource.track)) return;
+    const now=context.currentTime, param=musicSource.gain.gain, base=musicTrim(musicSource.track);
+    param.cancelAndHoldAtTime(now);
+    param.linearRampToValueAtTime(base*.48,now+.08);
+    param.setTargetAtTime(base,now+seconds,.22);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) {stopMachine(true);stopLocalCues();} else syncMachine();
+  },{signal:listeners.signal});
 
   const cues = {
     step: [[0,.11,480,.13]],
@@ -200,13 +278,21 @@ var stationAmbient = (() => {
     key: [[0,.05,1800,.09],[.045,.09,970,.12,'triangle']],
     hinge: [[0,.25,310,.10],[.19,.06,740,.10]],
     stamp: [[0,.09,130,.17,'triangle',70],[.01,.12,450,.12]],
+    'wrench-bind': [[0,.075,850,.14],[.025,.08,180,.10,'triangle']],
+    'wrench-slip': [[0,.10,1650,.11],[.09,.07,1100,.10],[.16,.09,530,.10]],
+    'wrench-tighten': [[0,.055,2100,.15],[.04,.16,510,.12],[.16,.36,120,.10,'triangle',65],[.48,.08,1200,.12],[.76,.12,1850,.10]],
+    'tram-gate': [[0,.16,420,.14],[.13,.09,1450,.13]],
+    'tram-brake': [[0,.22,320,.13],[.10,.19,870,.10]],
+    'tram-arrive': [[0,.35,510,.12],[.16,.5,110,.12,'triangle',40],[.48,.10,740,.12]],
     'tram-depart': [[0,.11,690,.12],[.14,.16,240,.11],[.31,.7,92,.11,'sine']],
     printer: [[0,.05,1000,.10],[.085,.05,1100,.10],[.17,.05,980,.10]]
   };
   const variedCues = new Set(['step','gravel','paper','detent']);
   let noise, lastDetent = -1;
   function cue(name) {
-    if (!context || context.state!=='running' || !channels.effects) return;
+    if (!context || disposed || document.hidden || context.state!=='running' || !channels.effects) return;
+    const local = /^(wrench-|tram-|generator-start)/.test(name);
+    if (['wrench-tighten','generator-start','tram-depart','tram-arrive'].includes(name)) duckMusic(1.1);
     const now = context.currentTime;
     if (name==='detent') {
       if (now-lastDetent<.06) return;
@@ -235,6 +321,7 @@ var stationAmbient = (() => {
           filter.frequency.value=480;
           source.connect(filter).connect(gain);
         } else source.connect(gain);
+        if (local) {localCues.add(source);source.onended=()=>{localCues.delete(source);source.disconnect();gain.disconnect();};}
         source.start(start);
         source.stop(end);
         continue;
@@ -251,19 +338,33 @@ var stationAmbient = (() => {
       filter.frequency.value=frequency*pitch;
       filter.Q.value=.8;
       source.connect(filter).connect(gain);
+      if (local) {localCues.add(source);source.onended=()=>{localCues.delete(source);source.disconnect();filter.disconnect();gain.disconnect();};}
       source.start(start,0,duration);
     }
   }
 
   return {
     cue,
+    setHouseMachines(room, state) {
+      if (machineRoom !== room) {
+        const arriving = machineRoom==='tram-ride' && (room==='tower-landing'||room==='tram');
+        stopLocalCues(); machineRoom=room;
+        if(arriving) cue('tram-arrive');
+      }
+      setMachine(room==='clock-hall' ? state.clock ? 'clock-steady':'clock-miss' :
+        room==='timing-workshop' && state.timing ? 'timing' :
+        room==='generator-room' && state.generator ? 'generator' :
+        room==='tram-ride' && state.departed ? 'tram' : null);
+    },
     dispose() {
       disposed = true;
+      stopMachine(true); stopLocalCues();
       listeners.abort();
       request++;
       if (context) context.close().catch(() => {});
     },
     clearRoom() {
+      machineRoom=null; setMachine(null); stopLocalCues();
       profile = null;
       musicTrack = null;
       syncRoom();
@@ -271,12 +372,13 @@ var stationAmbient = (() => {
     },
     setRoom(room, dockStep, houseScore) {
       const house = room === 'instrument-house';
+      if (!house) {machineRoom=null;setMachine(null);stopLocalCues();}
       const hall = room === 'arrival-hall';
       const outdoors = room === 'pantheon';
       musicTrack = outdoors ? null : hall ? 'hallMusic' : house ? houseScore ? 'houseMusic' : null : 'music';
       startMusic();
-      const next = outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .20 : .24, cutoff:10000} :
-        hall || house ? {track:'lab', level:.16, cutoff:dockStep==='approach' ? 7200 : 4000} :
+      const next = outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .30 : 3.0, cutoff:10000} :
+        hall || house ? {track:'lab', level:.60, cutoff:dockStep==='approach' ? 7200 : 4000} :
         room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
       if (!next || (next.track===profile?.track && next.level===profile.level && next.cutoff===profile.cutoff)) return;
       profile = next;

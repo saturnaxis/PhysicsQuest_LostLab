@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.75
+
+- Rebalance Chapter 1 music and ambience, add state-dependent clock, timing, generator and tram beds, distinct wrench and interlock effects, and short regional music ducking. Preserve saved preferences, physics and Chapter 4 profiles. Include expanded Chapter 2 documentation and audio lifecycle tests.
+
+## 0.1.74
+
+- Final Chapter 1 polish: native-resolution rooftop tram scene and registered hotspots, atmospheric title screen, optional portal loupe evidence, brief competing historical annotations on existing records, and conservative offline asset optimization. Preserve physics, room topology, checkpoints, and Chapter 4.
+
 ## 0.1.73
 
 - Reflow mobile investigation dialogs around the available dynamic viewport, compact apparatus artwork and feedback, and use side-by-side controls in short landscape views. Keep touch controls, scrolling fallback, physics and journal content intact.

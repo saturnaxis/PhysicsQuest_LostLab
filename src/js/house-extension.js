@@ -11,11 +11,11 @@ const extensionScenes = {
     },
     'tram-platform': {
         art: 'assets/instrument-house/tram.webp',
-        description: 'A sky tram waits behind a platform gate.',
-        targets: [['Read tram route plate', 'ih-route', 53, 58, 18, 12],
-            ['Read brake and gate interlock plate', 'ih-interlock', 70, 69, 20, 15],
-            ['Inspect tram supply lamp', 'ih-roof-lamp', 27, 27, 12, 12],
-            ['Operate tram interlock', 'tram', 16, 71, 31, 46]]
+        description: 'A green-and-brass sky tram waits beyond the gate. The control pedestal is on the left; two engraved plates occupy the right railing.',
+        targets: [['Read tram route plate', 'ih-route', 87, 58.5, 14, 8],
+            ['Read brake and gate interlock plate', 'ih-interlock', 87, 67.5, 14, 8],
+            ['Inspect tram supply lamp', 'ih-roof-lamp', 16, 16, 13, 17],
+            ['Operate tram interlock', 'tram', 16, 74, 29, 39]]
     },
     'tram-ride': {
         art: 'assets/polish/tram-crossing.webp',
@@ -76,7 +76,7 @@ function openGenerator() {
         houseFeedback('generatorStatus', {ok, text});
         if (selected !== null) houseLog('Trial', 'Generator coupling tool', {'Tool (mm)': selected, accepted: ok});
         if (!ok) {
-            stationAmbient.cue('lever');
+            if (selected!==null) stationAmbient.cue(selected<12?'wrench-bind':'wrench-slip');
             return;
         }
         houseState.couplingSeated=true; saveHouse();
@@ -86,7 +86,7 @@ function openGenerator() {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) releaseDrive();
         else { drive.classList.add('tightening'); setTimeout(()=>{if(drive.isConnected){drive.classList.remove('tightening');releaseDrive();}},1000); }
         $('testGenerator').disabled=true; for(const tool of tools)tool.disabled=true;
-        houseDetail.querySelector('.generator-interlocks span:last-child').textContent='Coupling tightened'; stationAmbient.cue('latch');
+        houseDetail.querySelector('.generator-interlocks span:last-child').textContent='Coupling tightened'; stationAmbient.cue('wrench-tighten');
     };
     $('generatorRecord').onclick=()=>{const text='18 October · The main supply log records normal output until the emergency shutdown. The timing relay and bearing channel were logged separately. This does not establish which failed first. — E. Okafor';$('generatorRecordNote').hidden=false;$('generatorRecordNote').textContent=text;if(!houseState.generatorRecordRead){houseState.generatorRecordRead=true;houseLog('Observation','Generator incident trace',text);}stationAmbient.cue('paper');};
     $('engageGenerator').onclick=()=>{
@@ -140,7 +140,7 @@ function openTram() {
             toggle('tramGate', !pressed('tramGate'));
             if (!pressed('tramGate')) toggle('tramBrake', false);
             paintInterlocks();
-            stationAmbient.cue('latch');
+            stationAmbient.cue('tram-gate');
         };
         $('tramBrake').onclick = () => {
             if (!pressed('tramGate')) {
@@ -149,7 +149,7 @@ function openTram() {
             }
             toggle('tramBrake', !pressed('tramBrake'));
             paintInterlocks();
-            stationAmbient.cue('lever');
+            stationAmbient.cue('tram-brake');
         };
     }
     $('applyTraction').onclick = () => {
@@ -184,7 +184,7 @@ function showTowerArrival() {
     if(evidence.some(e=>/Service cabinet ledger/.test(e.data))) details.push('A maintenance warning predates the demonstration.');
     if(evidence.some(e=>/Signal trace ·/.test(e.data))) details.push('The tracing board preserves an unsigned isolation order.');
     if(evidence.some(e=>/Concealed clock service record/.test(e.title))) details.push('The concealed clock record documents missed pulses.');
-    const observed=(details.length?details.join(' ')+' ':'')+'The restoration demonstrates a working reference system now. It does not establish who caused the earlier failure.';
+    const observed=(details.length?details.join(' ')+' ':'')+'The restoration demonstrates a working reference system now. It does not establish who caused the earlier failure. Did the timing error distort the alignment readings, or was the alignment changed independently? The tower records may distinguish those possibilities.';
     const campaign=arrivalHouseActive;
     const oldRecords=houseState.entries.some(e=>e.title.startsWith('Archived · '));
     const archiveNote=oldRecords?' Older records remain in the journal; revisit their sources for the current transcription.':'';
