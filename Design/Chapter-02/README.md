@@ -1,5 +1,5 @@
 # Chapter 2 — Cartography Tower
-**Status:** v0.2.05 Crown and Survey Floor playable, including the Observation Gallery optical evidence gate. Chapter 1 baseline v0.1.75 is preserved. All L4 and L3 rooms, S43 and S32, and the L2 South Landing are playable. The Drafting Floor studio remains closed. See [pilot history](PILOT-IMPLEMENTATION.md) and [Survey Floor implementation](SURVEY-IMPLEMENTATION.md).
+**Status:** v0.2.07 Crown, Survey and Drafting Floor playable, including the Observation Gallery three-reflector optical evidence gate and the Projection Room circuit maze. Chapter 1 baseline v0.1.75 is preserved. All L4, L3 and L2 rooms, S43, S32 and S21, and the Ground Floor North Landing are playable. P4/P5 remain planned. See [Drafting implementation](DRAFTING-IMPLEMENTATION.md). See [pilot history](PILOT-IMPLEMENTATION.md) and [Survey Floor implementation](SURVEY-IMPLEMENTATION.md).
 
 - [Fixed map](CARTOGRAPHY-TOWER-MAP.md) and [machine-readable topology](cartography-map.json) (37 logical rooms and five stair views). These are the detailed specifications, not a new runtime graph.
 - [Chapter style](CHAPTER-STYLE.md) and [art/audio/animation production inventory](ART-AUDIO-ANIMATION.md): local architecture, scene framing, moving layers, music briefs, ambient sounds and tools.

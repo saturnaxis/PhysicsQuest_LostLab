@@ -17,3 +17,14 @@ Do not populate undefined chapters with invented content. Keep runtime binaries 
 ### Supporting evidence mechanisms
 
 For each planned supporting mechanism specify: physical reason the evidence is unavailable, location and actuator, visible transfer condition, failed-action feedback, independent activation lever/switch, exact record or measurement exposed, main investigation consuming it, persistence and reset rules, keyboard/touch access, art and sound state changes, and a short time budget. Verify that no evidence is accidentally exposed earlier and that revisiting or loading does not relock an earned clue. Record implementation status separately from core puzzle completion. Prefer varied causal mechanisms to duplicating an existing minipuzzle; preserve required course objectives for all paths.
+
+
+### Routing gate acceptance
+
+- Optical relay: three or more finite reflectors; direct touch/mouse translation and rotation, accessible alternatives, live ray geometry, visible receiver and separate latch.
+- Electrical switch relay: exactly one successful connection configuration; visible load and return; incorrect throws cannot power the actuator. Enumerate combinations where tractable.
+- Both: test blocked control, persistence, no clue bypass, reduced motion and mobile interaction. Keep as a short supporting investigation.
+
+### Reusable relay planning check (v0.2.07)
+
+For an electrical maze, provide a stable topology fixture, supply/load/return, 4–5 distributed unlabelled selectors, believable alternate connections, discoverable intact/interrupted contacts, one exhaustively verified solution, and a separately operated actuator with persistent evidence. Specify zoom and touch/keyboard operation. No false label claiming load current in an open circuit. Record the supporting gate separately from its principal course investigation, and ensure checkpoint migration never fabricates evidence.

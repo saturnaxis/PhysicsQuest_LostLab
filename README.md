@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.2.05**. Cartography Tower now includes the Crown datum and Survey Floor bearing investigations (including an optical relay that uncovers the range and elevation scales), with a playable boundary at the Drafting Floor landing; Chapter 2 is not complete. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
+Current version: **0.2.07**. Cartography Tower includes the Crown, Survey and Drafting Floor investigations. Explore a five-selector circuit maze, recover a concealed survey notebook and reconstruct the original traverse before descending to the Ground Floor landing. Chapter 2 is not complete. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
 
 **A scientific mystery for University Physics I**
 
@@ -26,9 +26,9 @@ Explore the clock hall, workshops and archive to restore the Instrument House. I
 
 Click objects in each scene, use Tab to focus them, or open **Room objects and doors** for named buttons. **Field Satchel → Research journal** keeps evidence, trials, notes and discovered formulas. The field book selector switches between available chapters in the current mode. Instrument House exports include a Markdown journal and a CSV of apparatus trials.
 
-## Chapter 2 — Cartography Tower (first playable pilot)
+## Chapter 2 — Cartography Tower (three-floor demo)
 
-Choose **Select Chapter → Chapter 2 · Cartography Tower**, or enter the tower after completing Chapter 1. Follow the receiving hall into the Crown Rotunda. Read the local records, align the datum plate, arrange the calibrated rails and operate the sight arm and clamp. The route map shows visited rooms. The stair opens only after verification. The North Landing is the end of this pilot; later investigations are not yet available. Independent progress, journal exports and downloadable checkpoints are supported. See [PHYS 2425 Chapter 2: Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html) for course context. Provisional artwork is intentional.
+Choose **Select Chapter → Chapter 2 · Cartography Tower**, or enter the tower after completing Chapter 1. Follow the receiving hall into the Crown Rotunda. Read the local records, align the datum plate, arrange the calibrated rails and operate the sight arm and clamp. The route map shows visited rooms. The stair opens only after verification. Continue through the Survey Floor and the connected Drafting Floor rooms, inspecting records and restoring mechanisms. The Ground Floor North Landing is the current demo boundary; later investigations are not yet available. Independent progress, journal exports and downloadable checkpoints are supported. See [PHYS 2425 Chapter 2: Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html) for course context. Provisional artwork is intentional.
 
 ## Chapter 4: The Coastal Signal Station
 

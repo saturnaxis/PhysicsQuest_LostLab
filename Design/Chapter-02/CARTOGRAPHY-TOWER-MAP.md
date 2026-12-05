@@ -131,3 +131,7 @@ CT-3E now returns to Meridian Hall, with east Bearing Room, its north Observatio
 
 
 CT-3D Observation Gallery: optical relay and shutter, with separate horizontal range and elevation staff inspection targets. Both readings are covered until the receiver is illuminated and the lever is pulled. No new room or connection.
+
+## v0.2.07 implementation status
+
+The fixed CT-2A/B/D/E circulation loop, optional CT-2C, CT-2F, CT-2G, S21 and CT-1G are now playable with the original ports. CT-2B contains the circuit cabinet and sealed notebook drawer, CT-2A the tracing table, CT-2E the independent amended sheet, CT-2C optional copy jacket. No route rewrites. CT-1G ends this milestone; CT-1A is not open. The runtime visited-room map includes all new locations.

@@ -38,3 +38,7 @@ The asymmetric suite uses an east-wing instrument bench, observation window, mar
 ### Small environmental prerequisites
 
 Use distinct in-world mechanisms to expose survey information rather than offering every reading immediately. The Observation Gallery relay sets the precedent: brass optical hardware, live beam, receiver status, separate shutter lever and newly visible scales. The tower's later mechanisms should vary by scientific workspace, have short feedback loops, and avoid direct navigation hints or redundant worked examples. Preserve the main vector objectives and fixed map.
+
+## v0.2.07 Drafting Floor presentation
+
+A warmer drafting suite with a loop rather than repeated hub: projection cabinet and drawer, horizontal drafting surface, records board and optional storage workshop. Graybox scenes distinguish apparatus and clue placement; final dedicated art must preserve those ports and state-dependent drawer/indicator geometry. The board uses exact programmatic orthogonal conductors over the later brass/ebonite cabinet artwork. Switches are not lettered. Plan and elevation views share signed meter conventions and distinguish original versus amended traces. Use the scoped zoom viewport on mobile, not a scaled-down entire interface.
