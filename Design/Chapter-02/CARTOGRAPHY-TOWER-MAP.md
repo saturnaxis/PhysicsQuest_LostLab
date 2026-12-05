@@ -123,3 +123,11 @@ L4 iron canopy, high windows, compass rose; L3 sight windows and narrow gallery 
 All room coordinate tuples unique; all same-floor edges cardinal and reciprocal; each room has at most one exit per port; all five stair pairs vertically aligned; all nodes connected ignoring locks; only intentional ordinary circulation loop is on L2. JSON validation is a design sanity check, not a tested game. Runtime tests must cover availability gates, pre/post-collapse reachability, saved states, hit regions, keyboard/touch and Chapter 3 boundary conditions.
 
 **v0.2.01 clue placement:** CT-4D Signal Alcove houses the engraved datum reference plate and the separate signal receipt. CT-4C Crown Rotunda houses Vale’s example note, survey manual with blueprint, calibration slip, Harlan’s note and datum table. Room coordinates and connections are unchanged.
+
+
+## v0.2.05 runtime coverage
+
+CT-3E now returns to Meridian Hall, with east Bearing Room, its north Observation Gallery and east optional Map Archive, and south landing CT-3F. S32 uses the existing approved back-facing stair port, gated by `bearingVerified`; its lower landing CT-2F has a closed forward connection to the future CT-2D Central Landing. Reverse paths are unchanged. The visited-only map includes both new landing levels and the east wing. No topology changes.
+
+
+CT-3D Observation Gallery: optical relay and shutter, with separate horizontal range and elevation staff inspection targets. Both readings are covered until the receiver is illuminated and the lever is pulled. No new room or connection.

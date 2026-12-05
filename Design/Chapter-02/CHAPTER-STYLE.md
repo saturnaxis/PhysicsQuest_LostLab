@@ -28,3 +28,13 @@ The Crown’s field-paper example should use a rectangular sheet with comfortabl
 ## v0.2.04 — Crown workspace refinement
 
 Supersedes the v0.2.03 graph/window specification: use ±10 m in east and north, exact 1 m grid intervals, readable selected-axis labels and a 960 px maximum workspace with a separated pair of three-digit registers. The datum slip uses the full width on desktop/landscape and wraps in portrait.
+
+
+## v0.2.05 — Survey Floor graybox
+
+The asymmetric suite uses an east-wing instrument bench, observation window, marked horizontal range scale and elevation staff, archive shelving and a separate south stair latch. The scope and signed carriage share a wide workspace; the ring uses mathematical angle markings, while the separate plan/elevation registers preserve signs and units. Component controls use fixed-decimal combination cylinders with independent plus/minus buttons. A compact horizontal receipt is shared with the Crown design. Mobile uses stacked panels in portrait and two columns in landscape; scroll remains where needed. Final photographic instruments and room assets, optical/loupe enhancements and chapter music are deferred.
+
+
+### Small environmental prerequisites
+
+Use distinct in-world mechanisms to expose survey information rather than offering every reading immediately. The Observation Gallery relay sets the precedent: brass optical hardware, live beam, receiver status, separate shutter lever and newly visible scales. The tower's later mechanisms should vary by scientific workspace, have short feedback loops, and avoid direct navigation hints or redundant worked examples. Preserve the main vector objectives and fixed map.

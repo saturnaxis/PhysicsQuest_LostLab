@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.2.04**. The first Cartography Tower investigation is playable; this is a Crown datum pilot, not the complete Chapter 2. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
+Current version: **0.2.05**. Cartography Tower now includes the Crown datum and Survey Floor bearing investigations (including an optical relay that uncovers the range and elevation scales), with a playable boundary at the Drafting Floor landing; Chapter 2 is not complete. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
 
 **A scientific mystery for University Physics I**
 
@@ -8,7 +8,7 @@ You awaken in an unfamiliar hall before a silent bronze ring. Its three missing 
 
 *The Lost Laboratory* is a first-person, point-and-click adventure for students learning classical mechanics. Explore the station, inspect clues, make predictions, operate scientific equipment and observe the results. You do not need quick reflexes, and unsuccessful experiments carry no penalty.
 
-Choose **New Campaign** to enter the Arrival Hall. Investigate the hall, examine its furniture and instruments, and discover a way through the rear door. **Resume Campaign** reopens the last campaign location, including each walk viewpoint, the Instrument House and the Cartography Tower pilot. Choose **Select Chapter** to play the Instrument House, Cartography Tower pilot or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
+Choose **New Campaign** to enter the Arrival Hall. Investigate the hall, examine its furniture and instruments, and discover a way through the rear door. **Resume Campaign** reopens the last campaign location, including each walk viewpoint, the Instrument House and the Cartography Tower demo. Choose **Select Chapter** to play the Instrument House, Cartography Tower demo or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
 
 ## Play
 

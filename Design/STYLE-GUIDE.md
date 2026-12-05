@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.04
+Last reviewed release: v0.2.05
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -292,3 +292,13 @@ For readable long notes containing diagrams, use a rectangular field-paper surfa
 ## v0.2.04 — Crown workspace refinement
 
 Use apparatus-specific dialog sizing, not a global dialog-width change. The Crown workspace may expand to 960 CSS px on desktop; on mobile it stays within safe-area viewport limits. Give adjacent three-digit registers an explicit gutter and subtle separator while retaining their full touch targets. Place completed records across the full working width in a compact two-column layout, with single-column reflow in portrait. Choose calibrated plot limits to frame the expected geometry: ±10 m for this datum, with exact 1 m grid intervals, no rescaling of the model. Offset axis labels from the axis line and cardinal labels. Preserve overflow fallback for long records and small displays.
+
+
+## v0.2.05 — signed instrument readings and observation-driven clues
+
+For a calibrated scope, separate the physical horizontal azimuth from elevation; state the mathematical angle convention on the instrument plate. When the specified resolution is 0.1°, retain all digits required by the scale rather than impose P1’s three-significant-digit rule; signed Cartesian component readings at 0.01 m use three numeric cylinders plus separate sign. Provide a physical pointer interaction and a keyboard alternative. Use two coordinated diagrams for plan and elevation instead of presenting perspective art as an accurate numerical scale. Preserve the verified signed record and unlock a fixed route without requiring a second redundant calculation. Workspaces should be broad, with horizontally oriented survey slips, sufficient contrast and mobile stacking rather than tiny controls. Use original schematic graybox artwork until gameplay and room framing are agreed. Final clue audit: manuals teach method, signed notes exemplify it, plates establish conventions and records give actual measurements; eliminate duplicated examples and explicit directions to clickable clues while preserving discovery, local sufficiency and optional hints.
+
+
+### Evidence-unlocking mechanisms (game-wide standard)
+
+Give each substantial area one or more compact environmental interactions that reveal necessary evidence for a main scientific investigation. Use the causal pattern **physical alignment/restoration → observable energy or mechanical transfer → enabled lever or switch → visible environmental change → newly discoverable measurement/record → scientific application**. A previously inert mechanism should look and sound inert; an attempted action explains the physical blockage without listing another room or the solution. Use a visible beam, power indicator, engaging gears or other state-dependent feedback, not a hidden condition. The unlocked evidence must be physically obscured or unavailable beforehand and remain accessible afterwards. Favor a few deliberate actions and local clues over long repetitive combinations. Keep core educational objectives common to alternate narrative routes. Make these compact supporting puzzles, not gratuitous additional homework; their duration belongs within the approximately one-hour chapter budget. Give keyboard and touch alternatives and test interrupted/revisited states. Plan photorealistic layers and localized effects for later art/audio passes after the causal interaction is working. Do not reveal essential measurements through UI hints, premature journal entries, tooltips or accessible labels before the mechanism opens. A general operating plate is appropriate; a direct walkthrough is not. Vary the mechanism across chapters (optical relay, mechanical transmission, hydraulic linkage, electrical supply, movable counterweights) according to the area and course concepts, rather than repeat the same mirror puzzle.

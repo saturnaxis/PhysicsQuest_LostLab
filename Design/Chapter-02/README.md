@@ -1,5 +1,5 @@
 # Chapter 2 — Cartography Tower
-**Status:** v0.2.04 Crown datum pilot refined (first implemented in v0.2.00). Chapter 1 baseline v0.1.75 is preserved. CT-4A/B/C/D/E, CT-S43 and CT-3E are playable; the next Meridian Hall is an explicit closed boundary. See [pilot implementation and tests](PILOT-IMPLEMENTATION.md).
+**Status:** v0.2.05 Crown and Survey Floor playable, including the Observation Gallery optical evidence gate. Chapter 1 baseline v0.1.75 is preserved. All L4 and L3 rooms, S43 and S32, and the L2 South Landing are playable. The Drafting Floor studio remains closed. See [pilot history](PILOT-IMPLEMENTATION.md) and [Survey Floor implementation](SURVEY-IMPLEMENTATION.md).
 
 - [Fixed map](CARTOGRAPHY-TOWER-MAP.md) and [machine-readable topology](cartography-map.json) (37 logical rooms and five stair views). These are the detailed specifications, not a new runtime graph.
 - [Chapter style](CHAPTER-STYLE.md) and [art/audio/animation production inventory](ART-AUDIO-ANIMATION.md): local architecture, scene framing, moving layers, music briefs, ambient sounds and tools.

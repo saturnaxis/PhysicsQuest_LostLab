@@ -49,3 +49,13 @@ The existing `joined` state now serves as the Rail II latch. `seatRail` seats th
 ## v0.2.04 — Crown workspace refinement
 
 The Crown sight registers retain the same independent digit and decimal controls. This release changes their presentation and graph range only. The receipt spans both workspace columns; the frame button still updates the verified readout. Saved rail coordinates are preserved on opening and a free rail can be repositioned inside the new visible bounds.
+
+
+## v0.2.05 — bearing scope and signed carriage
+
+`Cartography.bearingSource`, `bearingResult`, `sightTrial`, `bearingTrial`, and `bearingSettingsValid` implement the deterministic P2 measurement. The scope rotates from pointer input or 0.1° combination cylinders, with a small near-fiducial snap. A separate sight latch captures azimuth before the carriage can verify. Three component registers retain fixed decimals and independent sign toggles; the plan and elevation drawings respond to values. On verification, record `ct-bearing-v1` once and release S32. Envelope 5 and campaign envelope 4 are preserved; `Cartography.upgrade()` initializes missing optional bearing state and extends `done` to two flags; `validate()` rejects unverified lower-floor access and invented verified results. Prior notes, entries and room are preserved. P1 remains unchanged.
+
+
+### Evidence gate / optical relay pattern
+
+Model an evidence gate as distinct state from the main investigation. Use deterministic pure functions for actuator positions, transfer condition and latch; rendering and accessibility state must reflect the same model. Failed activation returns local feedback without corrupting settings. Successful activation is idempotent, persists across checkpoint import and room transitions, and unlocks actual evidence. A manually activated lever should remain separate from power alignment so the player observes cause and effect. Keep data disclosure and main acceptance gates consistent. Do not count a supporting interaction as a principal scientific investigation. Provide accessible button/digit controls and immediate feedback. Test every discrete actuator combination, blocked lever, successful activation, reopening and older-checkpoint defaults. Chapter 2 implements this with `relayInitial`, `reflected`, `relayPowered`, `turnMirror`, `openRelay`, `relayValid` and the optional `relay` state in `Cartography`; old Crown saves initialize it closed. Opening the shutter permanently exposes the two Survey B scales within that expedition and is required for carriage verification. The mirror orientations are frozen once the shutter is opened; a subsequent puzzle may choose a different latch policy if mechanically justified.

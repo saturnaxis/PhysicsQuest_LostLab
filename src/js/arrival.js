@@ -255,7 +255,7 @@ function showTitle(chapters = false) {
             <h2 id="titleHeading" tabindex="-1">Select Chapter</h2>
             <ul class="opening-chapters">
                 <li><button data-direct="1" class="secondary"><strong>Chapter 1 · Instrument House</strong><span>Units and measurement</span></button></li>
-                <li><button data-direct="2" class="secondary"><strong>Chapter 2 · Cartography Tower</strong><span>Vectors · Datum investigation demo</span></button></li>
+                <li><button data-direct="2" class="secondary"><strong>Chapter 2 · Cartography Tower</strong><span>Vectors · Datum and bearing investigations</span></button></li>
                 <li><button disabled class="secondary"><strong>Chapter 3 · Museum of Motion</strong><span>One-dimensional kinematics · In development</span></button></li>
                 <li><button data-direct="4" class="secondary"><strong>Chapter 4 · Coastal Signal Station</strong><span>Motion in two and three dimensions</span></button></li>
             </ul>

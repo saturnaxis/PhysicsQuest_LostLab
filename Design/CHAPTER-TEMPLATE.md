@@ -12,3 +12,8 @@ Status / source baseline / target release / course chapter URL and sections: TBD
 8. At chapter release update game-wide style review marker, mechanics, puzzle log, story bible, development map, technical history and faculty narrative (including introduction and overview).
 
 Do not populate undefined chapters with invented content. Keep runtime binaries in src/assets/ and register them in the manifest; do not duplicate them in Design.
+
+
+### Supporting evidence mechanisms
+
+For each planned supporting mechanism specify: physical reason the evidence is unavailable, location and actuator, visible transfer condition, failed-action feedback, independent activation lever/switch, exact record or measurement exposed, main investigation consuming it, persistence and reset rules, keyboard/touch access, art and sound state changes, and a short time budget. Verify that no evidence is accidentally exposed earlier and that revisiting or loading does not relock an earned clue. Record implementation status separately from core puzzle completion. Prefer varied causal mechanisms to duplicating an existing minipuzzle; preserve required course objectives for all paths.

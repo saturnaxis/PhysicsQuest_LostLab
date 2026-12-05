@@ -87,3 +87,13 @@ Do not request all images at once. Commission core view and moving asset set for
 
 ### v0.2.01 implementation note
 CT-4D requires a visible engraved cardinal datum plate distinct from the signal receipt. CT-4C now has Vale’s example note at the former axis plate target and a two-page illustrated manual. Future photographic art must preserve these separate targets. The compass rotates relative axes; rail tail moves continuously and the red sight arm retains its existing drag grip. Final art remains deferred.
+
+
+## v0.2.05 — functional survey media
+
+Provisional vector room artwork covers L3 and S32/2F. Scope ring and arm rotate in direct response to input; the horizontal projection and elevation carriage move with signed settings; seal and stair lamp change on verification. Observation Gallery uses existing outdoor forest ambience; other new rooms use indoor room tone. Reuse detent, paper, step and latch cues. No new recordings, final photographs or soundtrack. Later media passes should produce a dedicated physical scope with ring and rotating parts, signed carriage layers, matching exterior reference mark and staff, and stairs with visible port alignment.
+
+
+### Observation Gallery relay — later art/audio integration
+
+Frame a fixed lamp, two brass-mounted rotating mirror plates and a receiving photocell with a visible optical channel. Match the two-turn schematic geometry and preserve separate hotspots for relay, horizontal scale and elevation staff. Use actual mirror pivots, dark/lit receiver, restrained beam overlay, covered/open scale surfaces and a mechanical shutter lever that does not move when blocked. On opening, animate catch withdrawal and cover travel, then keep the exposed measurement state. Reuse existing detent and latch cues in the pilot; later add a localized slide/catch and subtle relay activation sound if needed. No final artwork or recordings were created in this release. Respect reduced-motion preference by switching directly to the final state.

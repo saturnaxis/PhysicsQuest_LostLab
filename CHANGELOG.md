@@ -1,4 +1,10 @@
 # Changelog
+## 0.2.05
+
+- Add a two-mirror optical relay in the Observation Gallery: the illuminated receiver enables the shutter lever, revealing both required measurement scales. Persist the open latch and enforce the evidence gate before bearing verification; document reusable evidence-unlocking interactions for subsequent chapters.
+
+- Open the fixed Survey Floor east wing, from Meridian Hall through the Bearing Room, optional Map Archive, Observation Gallery and South Landing. Acquire a mathematical azimuth on a rotatable scope, inspect horizontal range and elevation scales, resolve signed Cartesian components using independent combination cylinders and verify the orthogonal carriage. Preserve the Crown physics and prior checkpoint envelopes, save the canonical B record and release S32 to the Drafting Floor landing. Extend the visited map, journal, carried receipts and field objectives. Reuse existing audio and provisional SVG scenes. Defer duplicate Crown example and explicit alcove hints to v0.2.09.
+
 ## 0.2.04
 
 - Widen the Crown datum workspace to a maximum of 960 CSS pixels, separate the three-digit sight registers, and place the verified datum slip across both columns with a portrait fallback. Tighten the calibrated graph to ±10 m at one-meter intervals (12.6 SVG units per meter), offset selected-axis labels, and preserve saved free-tail coordinates while keeping the drag handles reachable. Preserve models, map, evidence, and checkpoints. Survey Floor moves to v0.2.05.

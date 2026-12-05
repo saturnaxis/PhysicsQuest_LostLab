@@ -51,3 +51,15 @@ Vale’s signed worked example in the Rotunda gives a separate 4 m east / 3 m no
 ## v0.2.03 — Crown usability refinement
 
 The Crown apparatus no longer lists the locations of the clues or presents the calibration slip automatically. The records remain in the approved rooms: Vale’s example and survey manual in the Rotunda, datum plate in Signal Alcove, calibration slip at the Rotunda table. The journal supports later review. Vale’s signed example still provides an in-world lead to the plate; no additional story revelations.
+
+
+## v0.2.05 — Survey Floor records shipped
+
+The Meridian Hall transfer docket and Harlan's annotation establish a common datum and horizontal/slant distinction. In the Bearing Room, Vale's signed instrument log calls for retaining the descent sign; the handbook and instrument plate explain the method and convention without solving the current record. The Observation Gallery supplies range and vertical staff observations; the optional Map Archive jacket preserves the amended trace's administrative provenance. Acquisition of B is present scientific evidence, not proof of historical culpability. The original and amended traverse comparison remains deferred to later floors. No invented dates or locations.
+
+**Deferred final clue-polish requirement (v0.2.09):** Crown has enough functional clues but duplicates the 4 m/3 m worked example in Vale's note and manual. Preserve the numerical example only in Vale's note; use a general unnumbered method blueprint in the manual. Remove explicit references telling players to find the plate in the Signal Alcove, including in Vale's note. Keep the plate independently inspectable and ensure prior/discovered journal records remain usable without repeating the same information. Do not change the completed Crown mechanism in intermediate floor releases.
+
+
+### Survey relay context
+
+The Observation Gallery shutters protect the historical measurement scales. The old optical relay supplies their release catch. Its engraved operating plate explains the mechanism without giving mirror settings or naming another room. Restoring it allows the player to recover the original range and elevation records that underlie the disputed survey. The relay does not prove either Harlan or Vale correct; it provides access to neutral physical evidence. In final clue polish, keep this local operating plate distinct from manuals and worked examples.

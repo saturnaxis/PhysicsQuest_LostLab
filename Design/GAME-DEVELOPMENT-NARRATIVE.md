@@ -2,7 +2,7 @@
 
 *A running account for faculty interested in designing a course-aligned scientific adventure*
 
-**Edition:** v0.2.04; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown pilot playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
+**Edition:** v0.2.05; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown and Survey Floor playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
 
 ## 1. Introduction and motivation
 
@@ -19,7 +19,7 @@ The intent is for a chapter to fit an approximately 45–60 minute first playthr
 | 3. General production method | A reusable sequence for turning a course topic into a playable investigation |
 | 4. Technology and building | What the code does, how to run it locally, and why the offline design was chosen |
 | 5. Chapter 1 and prologue | Implemented example: measurement, units, physical restoration, story, art and lessons learned |
-| 6. Chapter 2 | First playable datum investigation and the planned remaining tower and branch |
+| 6. Chapter 2 | Playable datum and bearing investigations, planned drafting and ground floors and branch |
 | 7. Chapter 3 | Conceptual direction: one-dimensional motion and experimental timing |
 | 8. Chapter 4 | Existing earlier prototype: simultaneous components of motion and a model-to-trial sequence |
 | 9. Future chapters and evaluation | Reserved campaign stages, evaluation questions, and the process for expanding this account |
@@ -96,7 +96,7 @@ The building has a vertical sequence of interconnected workshops, side rooms and
 
 The release series incorporated a responsive mobile layout, readable papers, a quiet title sequence, native high-resolution principal environments, and a more balanced soundscape. v0.1.75 rebalances the recorded room ambience and music internally without resetting preferences. Clock ticks, generator hum, tram movement and distinct wrench/gate cues respond to the machine's state, adding very little size because they are synthesized rather than new recordings. The documented baseline includes 75 passing unit tests, desktop and emulated mobile campaign regression, and an offline build around 24.36 MB. These are engineering checks. Subjective listening, physical-device verification and a student pilot remain outstanding. Principal artwork is complete for this baseline; some secondary scenes remain lower-resolution. The lesson for future development is to agree on topology and scientific response earlier, reuse the existing control library, and test before investing in high-resolution art.
 
-## 6. Chapter 2 — Cartography Tower (v0.2.00 pilot)
+## 6. Chapter 2 — Cartography Tower (v0.2.00–0.2.05 demo)
 
 The second chapter accompanies [PHYS 2425 Chapter 2: Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html). The planned sequence begins at the Chapter 1 tram landing and descends through four varied floor layouts. The linear Crown, asymmetric survey suite, drafting loop and departure hub follow the spatial lessons of the Instrument House. The fixed map and machine-readable topology precede asset generation. The [local design package](Chapter-02/README.md) contains all proposed numerical values and evidence.
 
@@ -145,3 +145,15 @@ Feedback on the Crown pilot showed that a torn-paper texture obscured portions o
 ## v0.2.04 — Crown workspace refinement
 
 A further playtest showed that precision controls need room to operate, and that a long receipt competes with the graph for vertical space. The workspace was widened, the registers separated, and the completed record moved across the full lower width. The grid was narrowed to a twenty-meter square so the physical vectors occupy more of the graph while the scale remains mathematically exact. These are presentation improvements rather than changes to the course-aligned investigation. The mobile layout retains the option to scroll rather than shrinking controls excessively.
+
+
+### Survey Floor: from a bearing to a three-dimensional displacement (v0.2.05)
+
+The second playable investigation extends the same survey, rather than introduce another unrelated exercise. The student moves down the fixed stair, explores an asymmetric instrument suite and acquires a horizontal range and a signed elevation from a gallery. The scope rotates toward a reference mark, giving a mathematical azimuth measured counterclockwise from the east axis. A separate sighting latch records the observation. Students apply the polar-to-Cartesian relationships described in PHYS 2425 Chapter 2 (x = r cos θ, y = r sin θ), recognize the quadrant, and transfer the signed elevation into the third component. The live carriage shows the plan and vertical projection separately; the player uses three fixed-decimal registers with independent signs. This choice directly addresses confusion between horizontal range and three-dimensional magnitude, as well as incorrect positive/negative component conventions. The verified B receipt includes magnitude and normalized direction without a second graded lock. The next floor will reuse A and B, creating continuity between vector representation and vector algebra.
+
+The scientific gate is a physical action: register the sight and engage the carriage lever. The apparatus identifies a horizontal or vertical mismatch without disclosing a numerical answer. An optional archive record introduces provenance while Vale and Harlan offer competing yet scientifically plausible interpretations. The gallery supplies the observations, and the manual and instrument plate supply principles and conventions. Final photographic artwork and music remain deferred until the complete investigation route works. The current prototype is a schematic scope, not a full optical simulation. The two implemented investigations and their exported records provide a reproducible starting point for later faculty testing; no student learning results are yet claimed. The final clue-polish pass will remove redundant examples and explicit instructions that reveal a clue’s exact location.
+
+
+### Supporting environmental puzzles and earned evidence (Chapter 2 development update)
+
+A conventional vector problem supplies the measured range and elevation immediately. The Survey Floor instead places these behind shutters in the Observation Gallery. A small optical mechanism asks the student to redirect a lamp through two adjustable mirrors to a receiver. The visible light path and receiver indicator establish a physical explanation for why a lever is initially inoperative. Once the light reaches the receiver, the lever exposes the measurements; the student observes and records them, and uses them in the bearing carriage investigation. The light-path interaction provides immediate environmental feedback and an intelligible reason for exploration. It is not a separate vector calculation or an assessed optics objective in University Physics I. It introduces variety and agency while preserving the main chapter's alignment with PHYS 2425 Chapter 2. The design generalizes to other chapters: evidence should be earned through short, physically motivated actions, followed by a scientific model and experimental verification. The benefit to engagement and learning is a design hypothesis, not yet measured by student testing.

@@ -1924,3 +1924,36 @@ body {
  #ctBoard svg{max-height:57dvh;}
 }
 @media(max-width:380px) and (orientation:portrait){.ct-number-grid{column-gap:8px;}.ct-register+.ct-register{padding-left:3px;}}
+
+/* Survey Floor: wider two-column apparatus, signed fixed-precision cylinders and horizontal slip. */
+#houseDetail:has(.ct-bearing-workspace){width:min(960px,calc(100% - 24px));max-height:94dvh;}
+.ct-bearing-workspace{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px 20px;padding:6px;align-items:start;}
+.ct-bearing-section{min-width:0;display:grid;gap:5px;align-content:start;}
+.ct-bearing-section h3{margin:0;font-size:1rem;color:#ead9b4;}
+.ct-bearing-section small{color:#e3d6b6;font-size:.78rem;line-height:1.3;}
+#ctScope,#ctCarriage{min-width:0;}#ctScope{touch-action:none;cursor:crosshair;}#ctScope svg,#ctCarriage svg{display:block;width:100%;max-height:28dvh;}
+.ct-component-reels{display:grid;gap:6px;}
+.ct-bearing-reel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;min-width:0;padding:3px 0;}
+.ct-bearing-reel>span{font-size:.85rem;color:#e9dab9;}
+.ct-bearing-digits{display:flex;align-items:center;gap:4px;}
+.ct-bearing-digits .digit-cylinder{min-width:36px;width:38px;min-height:42px;touch-action:none;padding:3px;}
+.ct-bearing-digits .ct-sign{width:34px;min-height:42px;padding:3px;font-weight:bold;}
+.ct-bearing-error{flex-basis:100%;font-size:.75rem;color:#ffcaab;}.ct-bearing-error:empty{display:none;}
+#ctBearingReceipt{grid-column:1/-1;min-width:0;}#ctBearingReceipt:empty{display:none;}
+#ctBearingReceipt .lab-receipt{width:100%;margin:0;padding:.65rem .85rem;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem 1rem;line-height:1.4;}
+#ctBearingReceipt .lab-receipt strong{grid-column:1;grid-row:1;}#ctBearingReceipt .receipt-status{grid-column:2;grid-row:1;text-align:right;border:0;padding:0;}#ctBearingReceipt .lab-receipt span:nth-of-type(3){grid-column:1/-1;}
+@media(max-width:600px),(orientation:landscape) and (max-height:600px){#houseDetail:has(.ct-bearing-workspace){width:calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));}.ct-bearing-workspace{gap:6px 12px;padding:4px;}#ctScope svg,#ctCarriage svg{max-height:25dvh;}.ct-bearing-digits .digit-cylinder{min-width:32px;width:34px;min-height:38px;}.ct-bearing-section .mechanical-handle{min-height:34px;padding:5px 8px;}.ct-component-reels{gap:2px;}}
+@media(max-width:600px) and (orientation:portrait){.ct-bearing-workspace{grid-template-columns:minmax(0,1fr);}#ctScope svg,#ctCarriage svg{max-height:24dvh;}#ctBearingReceipt .lab-receipt{grid-template-columns:1fr;}#ctBearingReceipt .receipt-status{grid-column:1;grid-row:auto;text-align:left;}}
+/* Keep the verified record visible on an ordinary desktop; do not shrink the touch targets. */
+@media(min-width:601px) and (min-height:601px){#ctScope svg,#ctCarriage svg{max-height:24dvh;}.ct-bearing-section .feedback{padding:.4rem .55rem;font-size:.88rem;line-height:1.35;margin:0;}.ct-bearing-section .mechanical-handle{padding:.42rem .75rem;}.ct-bearing-workspace{gap:8px 20px;}.ct-bearing-reel{padding:1px 0;}}
+#ctScope:focus-visible{outline:2px solid #f9d79e;outline-offset:2px;}
+
+/* Observation relay: compact tactile evidence gate, no new art dependencies. */
+#houseDetail:has(.ct-relay-workspace){width:min(850px,calc(100% - 18px));}
+.ct-relay-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start;}
+#ctRelayPlot svg{display:block;width:100%;max-height:40dvh;}
+.ct-relay-workspace section{min-width:0;display:grid;gap:6px;align-content:start;}
+.ct-relay-workspace p{margin:0;font-size:.88rem;line-height:1.4;}
+.ct-relay-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ct-relay-buttons button{min-height:42px;}
+@media(max-width:600px) and (orientation:portrait){.ct-relay-workspace{grid-template-columns:1fr;}#ctRelayPlot svg{max-height:33dvh;}}

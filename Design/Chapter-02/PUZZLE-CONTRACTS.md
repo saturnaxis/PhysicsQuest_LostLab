@@ -1,6 +1,6 @@
 # Cartography Tower — linked vector investigations
 
-Baseline v0.1.75; P1 implemented in v0.2.00 and refined in v0.2.01–02, P2–P5 remain design contracts. Course reference: PHYS 2425, [Chapter 2 Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html), sections 2.1–2.4, worked practice 2.5–2.7. Course skills: scalar/vector distinction, geometric addition, Cartesian and polar components, signed unit vectors, 3D algebra, dot and cross products. This is an original game scenario aligned to the notes, not a reproduction of their exercises. Python/NumPy verification belongs to instructor tests or optional notebook export, not a coding lock.
+Baseline v0.1.75; P1 implemented in v0.2.00 and refined in v0.2.01–02, P2 implemented in v0.2.05; P3–P5 remain design contracts. Course reference: PHYS 2425, [Chapter 2 Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html), sections 2.1–2.4, worked practice 2.5–2.7. Course skills: scalar/vector distinction, geometric addition, Cartesian and polar components, signed unit vectors, 3D algebra, dot and cross products. This is an original game scenario aligned to the notes, not a reproduction of their exercises. Python/NumPy verification belongs to instructor tests or optional notebook export, not a coding lock.
 
 ## Shared survey dataset (deterministic pilot)
 
@@ -93,3 +93,13 @@ P1 interface override: use true ±15 m plot and one-meter squares; rail directio
 ## v0.2.04 — Crown workspace refinement
 
 P1 display override: the visible plot now spans −10 to +10 m in each direction, 12.6 SVG units per meter. The canonical data, three-significant-digit readings, rail latch, reference invariance and scientific acceptance conditions are unchanged. Receipt placement is presentation-only.
+
+
+## v0.2.05 — P2 implemented
+
+Azimuth is displayed to the explicit 0.1° resolution of the bearing scale (four digits for 126.9°, unlike P1's three-significant-digit sight). Signed component cylinders have fixed 0.01 m resolution, three digits plus a separate sign. Displayed inputs are 5.00 m horizontal, 126.9° counterclockwise from east and a −2.00 m staff reading. Expected x and y are calculated from these readings and rounded to hundredths. The canonical B receipt uses those ticks, gives |B| = 5.39 m and the normalized direction from the verified vector. Scope can be rotated with mouse/touch, with a small visible-fiducial acquisition snap (0.65°) and keyboard digit/step alternatives. A separate sight latch records the reading; the component carriage shows live plan/elevation projections and tests signs without revealing values on failure. No extra unit-vector gate, no prerequisite clue-count lock. Verified B and its receipt persist and unlock S32; P3 is not yet open. Actual scope fiducial and staff are schematic graybox, not a photo-based optical simulation; loupe integration may be considered in art/polish pass. Crown P1 remains unchanged. See SURVEY-IMPLEMENTATION.md.
+
+
+### P2a — supporting optical evidence gate (implemented)
+
+CT-3D houses a fixed lamp at the lower-left, mirror I lower-right, mirror II upper-right and receiver upper-left. Mirrors cycle through four line orientations (0°, 45°, 90°, 135° measured CCW from east). The reflected propagation angle is 2φ−θ modulo 360°. Mirror I at 45° redirects eastward light north; mirror II at 135° redirects northward light west into the receiver. Incorrect positions visibly redirect away. A dark receiver leaves the shutter lever blocked; illumination enables it; successful pull latches both scale covers open, persists and records an observation. Horizontal range and elevation staff values are unchanged and can be discovered individually after opening. Main verification requires the shutter latch and the existing scope/carriage acceptance; no additional core count or numeric optics requirement. The optical model is a schematic beam routed through two fixed mirror centers, not a general ray-tracing simulation. See game-wide evidence gate standards.

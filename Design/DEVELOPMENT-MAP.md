@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current pilot v0.2.04 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.2.05 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -17,7 +17,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Scope | Educational / narrative dependency | Status and milestone |
 |---|---|---|
 | Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Frozen v0.1.75; Chapter 1 complete as development baseline; student pilot outstanding |
-| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05–0.2.13 proposed |
+| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06–0.2.13 proposed |
 | Ch3 | Motion in one dimension; receive either entrance and reconstruct carriage event | [Concept](Chapter-03/README.md); fixed map and contracts pending |
 | Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); protect standalone saves, connect campaign after Ch3 |
 | Ch5–8 | Course alignment pending; island and first core | Reserved, not specified |
@@ -30,3 +30,8 @@ The documentation-only organization does not change v0.1.75. Start v0.2.00 with 
 
 ## Chapter-completion checklist
 Update canonical puzzle log (model, state, evidence, tests), local map and style/asset files; review global guide and sound provenance; promote only shipped story facts; update [faculty narrative](GAME-DEVELOPMENT-NARRATIVE.md) introduction, contents, chapter account, course links, design rationale and evidence limitations; update source metadata and changelog. Keep earlier history rather than condense it.
+
+
+### Evidence gate convention from v0.2.05
+
+Chapter 2 now demonstrates short environmental prerequisites that unlock data rather than another core assignment. Future area milestones must plan their causal mechanism, evidence dependency and persistent reveal state alongside the main puzzle and art layers. Main-route and alternate-route physics coverage and the chapter time budget remain unchanged.

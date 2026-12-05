@@ -13,7 +13,7 @@ Developer/instructor only. Stable catalog IDs here are documentation identifiers
 | 1G | Roof / tram | Select route, gate, brake, traction in valid order | Dispatch and Chapter 1 boundary | Shipped; `house-extension.js` |
 | 1O | Side rooms / loupe | Cabinet keepers, dispatch tag, signal trace, grille and optional magnification | Historical provenance, not required | Shipped; `house-discovery.js`, `loupe.js` |
 | 2A | Crown | Set datum and graphical resultant | A, unlock stair | Shipped in v0.2.00; [P1](Chapter-02/PUZZLE-CONTRACTS.md) |
-| 2B | Survey | Resolve signed components from range/bearing/elevation | B, verify carriage | Designed; P2 |
+| 2B | Survey | Resolve signed components from range/bearing/elevation | B, verify carriage | Shipped v0.2.05; [P2](Chapter-02/PUZZLE-CONTRACTS.md) |
 | 2C | Drafting | Combine A/B/C, compare original R and revised H | Traverse receipt | Designed; P3 |
 | 2D | Ground | Dot/cross, projection, orientation comparison | Both routes unlocked | Designed; P4 |
 | 2E | Vale tunnel | Reconstruct separate signed traverse to intact shaft | Vault copy, collapse, escape, optional route | Designed; P5 |
@@ -41,3 +41,8 @@ P1 Crown usability refinement: same canonical A=(6,8,0) m, 14 m path, 10 m displ
 ## v0.2.04 — Crown workspace refinement
 
 P1 presentation refinement: ±10 m plot, exact one-meter squares, compact full-width verified datum slip and separated sight registers. Canonical A=(6,8,0) m, 14 m path and 10 m displacement, acceptance conditions and evidence remain unchanged.
+
+
+### CT-P2a — Observation Gallery optical relay (supporting investigation)
+
+Implemented v0.2.05. Two four-position plane mirrors redirect a fixed lamp to a receiver; the receiver energizes a shutter catch. The player pulls a separate lever to expose horizontal range and elevation measurements needed by CT-P2. Reflection geometry is consistent with the law of reflection (optional conceptual preview of optics, not a new PHYS 2425 assessed calculation); the main objective remains signed vector components. Local operating plate and visible ray/receiver feedback suffice. Neither range nor elevation is logged before the shutter opens. No additional core completion flag. State and evidence persist; S32 still depends on the verified B record. Future chapters should log evidence-unlocking dependencies separately from core puzzles, including source room, actuator, revealed record, scientific consumer, and recovery path.
