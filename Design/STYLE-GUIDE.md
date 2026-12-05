@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.03
+Last reviewed release: v0.2.04
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -288,3 +288,7 @@ The Crown sight registers use three independent combination-lock digit cylinders
 ## v0.2.03 — Crown usability refinement
 
 For readable long notes containing diagrams, use a rectangular field-paper surface that grows with content; reserve irregular torn paper for short notes that fit its opaque region. Verify containment in portrait and landscape. Scientific diagrams must have an explicit viewport and unit scale: on the Crown board, east and north each span −15 to +15 m, with one-meter squares and five-meter major lines. Use dark amber for Rail I, deep blue for Rail II, and a dashed rose sight arm, with labeled legends rather than relying on color alone. Small origin marks must not obscure the vectors. Replace short finite-state dropdowns with clearly labeled cycle buttons when appropriate. Physical seats and latches are idempotent; unlocking is an explicit separate action and never resets a part to an arbitrary starting position. Keep discovery hints in-world, not in the instrument interface; the journal provides access to discovered records.
+
+## v0.2.04 — Crown workspace refinement
+
+Use apparatus-specific dialog sizing, not a global dialog-width change. The Crown workspace may expand to 960 CSS px on desktop; on mobile it stays within safe-area viewport limits. Give adjacent three-digit registers an explicit gutter and subtle separator while retaining their full touch targets. Place completed records across the full working width in a compact two-column layout, with single-column reflow in portrait. Choose calibrated plot limits to frame the expected geometry: ±10 m for this datum, with exact 1 m grid intervals, no rescaling of the model. Offset axis labels from the axis line and cardinal labels. Preserve overflow fallback for long records and small displays.

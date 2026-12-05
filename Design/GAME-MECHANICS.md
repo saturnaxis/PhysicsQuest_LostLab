@@ -45,3 +45,7 @@ The Crown sight registers use three independent combination-lock digit cylinders
 ## v0.2.03 — Crown usability refinement
 
 The existing `joined` state now serves as the Rail II latch. `seatRail` seats the tail on Rail I’s tip and is idempotent; `releaseRail` preserves the current physical tail coordinates while allowing drag. `cycleRail` changes the chosen direction by 90° and preserves the locked head-to-tail relation. Legacy joined checkpoints open latched; no schema change. The board and buttons share state, and the reference toggle preserves world-space geometry.
+
+## v0.2.04 — Crown workspace refinement
+
+The Crown sight registers retain the same independent digit and decimal controls. This release changes their presentation and graph range only. The receipt spans both workspace columns; the frame button still updates the verified readout. Saved rail coordinates are preserved on opening and a free rail can be repositioned inside the new visible bounds.

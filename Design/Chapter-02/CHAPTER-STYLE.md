@@ -24,3 +24,7 @@ The Crown sight registers use three independent combination-lock digit cylinders
 ## v0.2.03 — Crown usability refinement
 
 The Crown’s field-paper example should use a rectangular sheet with comfortable margins and a responsive blueprint. The datum graph uses −15…+15 m in both directions, a clear origin pin, a labeled one-meter grid, amber Rail I, blue Rail II, dashed rose sight arm. Direction and reference settings are single cyclic buttons; no dropdowns or decorative rotate glyph. Seating is persistent; a separate Release permits repositioning without resetting coordinates. Do not reveal clue locations in the apparatus.
+
+## v0.2.04 — Crown workspace refinement
+
+Supersedes the v0.2.03 graph/window specification: use ±10 m in east and north, exact 1 m grid intervals, readable selected-axis labels and a 960 px maximum workspace with a separated pair of three-digit registers. The datum slip uses the full width on desktop/landscape and wraps in portrait.

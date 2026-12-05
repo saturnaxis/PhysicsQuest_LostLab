@@ -89,3 +89,7 @@ The Crown sight registers use three independent combination-lock digit cylinders
 ## v0.2.03 — Crown usability refinement
 
 P1 interface override: use true ±15 m plot and one-meter squares; rail directions cycle in 90° steps. Blue-tail drag snaps and latches near Rail I’s tip. Clicking Seat again leaves the latch engaged; Release preserves coordinates. The latch follows Rail I if its direction changes. The calibration slip, axes plate, example and manual are discovered in the environment and reviewed in the Research Journal, not auto-presented in the apparatus. All prior mathematical and precision contracts are unchanged.
+
+## v0.2.04 — Crown workspace refinement
+
+P1 display override: the visible plot now spans −10 to +10 m in each direction, 12.6 SVG units per meter. The canonical data, three-significant-digit readings, rail latch, reference invariance and scientific acceptance conditions are unchanged. Receipt placement is presentation-only.

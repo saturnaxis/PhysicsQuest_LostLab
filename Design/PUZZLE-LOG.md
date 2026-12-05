@@ -37,3 +37,7 @@ The Crown sight registers use three independent combination-lock digit cylinders
 ## v0.2.03 — Crown usability refinement
 
 P1 Crown usability refinement: same canonical A=(6,8,0) m, 14 m path, 10 m displacement; the actual graph displays ±15 m with one-meter squares. Direction buttons, explicit seating/release and discovery-only records replace dropdowns and automatic clues. No new physics investigation in this patch.
+
+## v0.2.04 — Crown workspace refinement
+
+P1 presentation refinement: ±10 m plot, exact one-meter squares, compact full-width verified datum slip and separated sight registers. Canonical A=(6,8,0) m, 14 m path and 10 m displacement, acceptance conditions and evidence remain unchanged.

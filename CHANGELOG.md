@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.04
+
+- Widen the Crown datum workspace to a maximum of 960 CSS pixels, separate the three-digit sight registers, and place the verified datum slip across both columns with a portrait fallback. Tighten the calibrated graph to ±10 m at one-meter intervals (12.6 SVG units per meter), offset selected-axis labels, and preserve saved free-tail coordinates while keeping the drag handles reachable. Preserve models, map, evidence, and checkpoints. Survey Floor moves to v0.2.05.
+
 ## 0.2.03
 
 - Polish the Crown datum pilot: rectangular readable field-paper example, true ±15 m graph with one-meter squares, contrasting amber/blue/rose vectors, a small hollow datum origin, cyclic direction buttons, persistent Rail II latch and explicit release. Remove apparatus clue shortcuts and location hints; inspect records in the environment and journal. Preserve reference invariance, three-digit registers, map, physics and checkpoints. Survey Floor moves to v0.2.04.

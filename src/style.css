@@ -1892,3 +1892,35 @@ body {
 .ct-seat-row{display:flex;gap:5px}.ct-seat-row #ctJoin{flex:1;min-width:0}.ct-seat-row #ctJoin[aria-pressed=true]{background:#43513b;border-color:#9eaf7b;color:#f3e9c9}.ct-seat-row #ctRelease{flex:0 0 auto;font-size:.8rem}.ct-seat-row [hidden]{display:none!important}
 @media(max-width:600px) and (orientation:portrait){.ct-datum{grid-template-columns:1fr}#ctBoard svg{max-height:36dvh}.ct-example-sheet{font-size:.95rem}}
 @media(max-height:500px) and (orientation:landscape){.ct-datum{grid-template-columns:minmax(130px,1fr) minmax(240px,1fr)}#ctBoard svg{max-height:57dvh}.ct-legend{font-size:.67rem;gap:2px .45rem}.ct-example-sheet .ct-blueprint{max-width:240px}}
+
+/* Crown v0.2.04: larger workspace, separated registers and landscape datum record. */
+#houseDetail:has(.ct-datum){width:min(960px,calc(100% - 24px));max-height:94dvh;}
+.ct-datum{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px 22px;}
+.ct-board-panel{min-width:0;}
+#ctBoard svg{max-height:min(58dvh,470px);}
+.ct-number-grid{column-gap:18px;}
+.ct-register+.ct-register{border-left:1px solid #a58b605e;padding-left:10px;}
+#ctReceipt{grid-column:1/-1;min-width:0;}
+#ctReceipt:empty{display:none;}
+#ctReceipt .lab-receipt{width:100%;margin:0;padding:.65rem .85rem;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem 1.1rem;line-height:1.4;}
+#ctReceipt .lab-receipt strong{grid-column:1;grid-row:1;}
+#ctReceipt .receipt-status{grid-column:2;grid-row:1;text-align:right;border:0;padding:0;}
+#ctReceipt .lab-receipt span:nth-of-type(3){grid-column:1/-1;border-top:1px dashed #82714f;padding-top:.3rem;}
+@media(max-width:600px),(orientation:landscape) and (max-height:600px){
+ #houseDetail:has(.ct-datum){width:calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));}
+ .ct-datum{gap:8px 14px;}
+ .ct-number-grid{column-gap:12px;}
+ .ct-register+.ct-register{padding-left:6px;}
+ #ctReceipt .lab-receipt{padding:.4rem .6rem;font-size:.8rem;gap:.15rem .7rem;}
+}
+@media(max-width:600px) and (orientation:portrait){
+ .ct-datum{grid-template-columns:minmax(0,1fr);}
+ #ctBoard svg{max-height:36dvh;}
+ #ctReceipt .lab-receipt{grid-template-columns:minmax(0,1fr);}
+ #ctReceipt .receipt-status{grid-column:1;grid-row:auto;text-align:left;border-top:1px dashed #82714f;padding-top:.2rem;}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .ct-datum{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);}
+ #ctBoard svg{max-height:57dvh;}
+}
+@media(max-width:380px) and (orientation:portrait){.ct-number-grid{column-gap:8px;}.ct-register+.ct-register{padding-left:3px;}}

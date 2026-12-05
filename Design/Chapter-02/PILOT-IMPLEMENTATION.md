@@ -27,3 +27,9 @@ The Crown sight registers use three independent combination-lock digit cylinders
 ## v0.2.03 — Crown usability refinement
 
 Implemented user playtest refinements: rectangular example sheet; contrasting vectors and visible scale; small datum mark; cyclic rail buttons; idempotent latch plus release; stripped apparatus clue shortcuts and direction icon. The graph spans ±15 m with one-meter cells, and the geometry is drawn at 8.4 SVG units/m. No room or dataset changes. Verification: 83 Node tests, Chromium pilot at 1280×800, 844×390 and 390×844 including note containment, latch, direction cycle, simulated touch, digit entry, reference invariance, staircase and checkpoint export/import. Physical-device validation remains outstanding.
+
+## v0.2.04 — Crown workspace refinement
+
+v0.2.04 expands the workspace, separates the registers and uses the full-width verified record. The visible plot spans ±10 m. No additional rooms, puzzles, assets or story content. The next Survey Floor milestone is v0.2.05.
+
+Verification: 83/83 Node tests; embedded Chromium pilot passed 1280×800, 844×390 and 390×844, including revised grid scale, separate register bounds, full-width receipt, mouse/touch dragging, coordinate cycling, clamp, journal and checkpoint export/import. Full desktop Chapter 1 campaign and handoff/assignment isolation passed. Native device testing and remote deployment not performed; short viewports retain vertical scrolling.
