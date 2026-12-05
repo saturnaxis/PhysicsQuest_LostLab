@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay switchboard — exploration prototype</title><style>
+*{box-sizing:border-box}body{margin:0;background:#1a2420;color:#e8d8b5;font:16px system-ui,sans-serif}main{max-width:940px;margin:auto;padding:14px}h1{font:600 1.5rem Georgia,serif;margin:4px 0 12px;letter-spacing:.04em}#diagram svg{width:100%;height:auto;display:block;max-height:72vh}button{font:inherit;color:#f1dfb8;background:linear-gradient(#46564a,#29392e);border:1px solid #a48c59;border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer}button:disabled{opacity:.65;cursor:default}button:focus-visible,[role=button]:focus-visible{outline:3px solid #f8e9b8;outline-offset:3px}svg [role=button]{cursor:pointer;touch-action:manipulation}svg [role=button]:hover .rim,svg [role=button]:focus-visible .rim{stroke:#f5d59b;stroke-width:3px}footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0}#status{flex:1;min-width:145px;margin:0;color:#e2d4ae;font-size:15px}#reset{margin-left:auto;background:transparent;font-size:14px}dialog{width:min(430px,calc(100% - 22px));color:#ead9b4;background:#29382f;border:2px solid #b99a65;border-radius:9px;padding:18px;box-shadow:0 10px 40px #0009}dialog::backdrop{background:#0009}dialog h2{font:600 1.2rem Georgia;margin:0 0 12px}dialog svg{width:100%;height:auto;display:block}dialog p{font-size:15px}dialog button{width:100%}.receipt{background:#dccba4;color:#403422;padding:12px 16px;border:1px solid #ae9569;border-radius:4px;margin-top:8px;font-family:Georgia,serif}.caption{font-size:12px;color:#beb59e;margin:7px 0 0}@media(max-width:600px) and (orientation:portrait){main{padding:8px}#diagram svg{max-height:none}h1{font-size:1.2rem}footer{gap:7px}#status{flex-basis:100%}}@media(prefers-reduced-motion:no-preference){.blade{transition:stroke .12s}.lamp{transition:fill .2s}}
+</style></head><body><main><h1>Relay switchboard</h1><div id="diagram"></div><footer><p id="status" role="status"></p><button id="lever">Pull latch</button><button id="reset">Reset prototype</button></footer><div class="receipt" id="receipt" hidden>Service register exposed.<br><em>The concealed record is now accessible.</em></div><p class="caption">Development prototype · isolated low-voltage continuity model · not yet installed in a tower room.</p></main><dialog id="inspection"><h2>Contact block</h2><div id="detail"></div><p id="description"></p><button id="close">Close</button></dialog><script>
+'use strict';
+// Ideal continuity model for a fictional, isolated low-voltage relay board.
+// All branches have visible conductors on both sides of their contact block.
+// One internal contact per stage is open; the other conducts.
+const CircuitBoard=(()=>{
+ const contacts=Object.freeze([[false,true],[true,false],[false,true],[true,false]].map(Object.freeze));
+ const initial=()=>[0,0,1,1];
+ const valid=s=>Array.isArray(s)&&s.length===contacts.length&&s.every(v=>v===0||v===1);
+ function edges(s){
+  if(!valid(s))return [];
+  const e=[['positive','pivot-0','feed']];
+  contacts.forEach((pair,i)=>{
+   for(let b=0;b<2;b++){
+    const input=`contact-${i}-${b}-in`,output=`contact-${i}-${b}-out`;
+    if(s[i]===b)e.push([`pivot-${i}`,input,`throw-${i}-${b}`]);
+    if(pair[b])e.push([input,output,`bridge-${i}-${b}`]);
+    e.push([output,`join-${i}`,`out-${i}-${b}`]);
+   }
+   e.push([`join-${i}`,i===contacts.length-1?'load-in':`pivot-${i+1}`,`link-${i}`]);
+  });
+  e.push(['load-in','load-out','load'],['load-out','negative','return']);
+  return e;
+ }
+ function trace(s){
+  const graph=edges(s),seen=new Set(['positive']),queue=[['positive',[]]];
+  while(queue.length){const [node,path]=queue.shift();if(node==='negative')return {powered:path.includes('load'),path};
+   for(const [a,b,id] of graph){const next=a===node?b:b===node?a:null;if(next&&!seen.has(next)){seen.add(next);queue.push([next,[...path,id]]);}}
+  }
+  return {powered:false,path:[]};
+ }
+ return Object.freeze({contacts,initial,valid,edges,trace});
+})();
+if(typeof module==='object')module.exports=CircuitBoard;
+
+const state=CircuitBoard.initial();let latched=false,attempt=false,focusReturn=null;const $=id=>document.getElementById(id);const mobile=matchMedia('(max-width:600px) and (orientation:portrait)');
+const path=(d,stroke='#9c8055',width=3)=>`<path d="${d}" fill="none" stroke="#101b17" stroke-width="${width+3}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+function stage(i,x,y,dir,powered,activePath){
+ const hit=id=>powered&&activePath.includes(id)?'#f5d587':'#aa9469';
+ const selected=state[i],yy=b=>b===0?-42:42;
+ let g=`<g transform="translate(${x} ${y}) scale(${dir} 1)"><rect x="-114" y="-79" width="228" height="158" rx="10" fill="url(#module)" stroke="#685d42" stroke-width="1.5"/>`;
+ g+=path('M-114 0H-76',powered?'#f5d587':'#aa9469');
+ for(let b=0;b<2;b++){const v=yy(b);g+=path(`M-35 ${v}H-9`,hit(`throw-${i}-${b}`));g+=path(`M55 ${v}H85V0H114`,hit(`out-${i}-${b}`));}
+ g+=`<circle cx="85" cy="0" r="5" fill="${powered?'#f5d587':'#b29a66'}" stroke="#51462f"/>`;
+ // Same opaque housings for both alternatives; the inspection reveals the internal contacts.
+ for(let b=0;b<2;b++){const v=yy(b);g+=`<g role="button" tabindex="0" data-inspect="${i},${b}" aria-label="Inspect ${['upper','lower'][b]} contact block, ${positions()[i]}" ><title>Inspect contact block</title><rect x="-13" y="${v-33}" width="76" height="66" rx="8" fill="transparent"/><rect class="rim" x="-8" y="${v-22}" width="64" height="44" rx="5" fill="url(#bakelite)" stroke="#af9363" stroke-width="1.5"/><rect x="4" y="${v-13}" width="40" height="26" rx="3" fill="#625541" stroke="#9e845a"/><circle cx="-2" cy="${v}" r="5" fill="#c4a873"/><circle cx="50" cy="${v}" r="5" fill="#c4a873"/><path d="M15 ${v-6}H33M15 ${v}H33M15 ${v+6}H33" stroke="#a48d63" stroke-opacity=".65"/></g>`;}
+ g+=`<g role="button" tabindex="0" data-switch="${i}" aria-label="${positions()[i]} selector, ${selected===0?'upper':'lower'} contact${latched?', locked':''}" aria-disabled="${latched}"><title>Turn selector</title><rect x="-111" y="-72" width="75" height="144" rx="15" fill="transparent"/><rect class="rim" x="-104" y="-61" width="60" height="122" rx="12" fill="url(#bakelite)" stroke="#a78c57"/><path class="blade" d="M-76 0L-35 ${yy(selected)}" stroke="#181e17" stroke-width="12" stroke-linecap="round"/><path d="M-76 0L-35 ${yy(selected)}" stroke="${hit(`throw-${i}-${selected}`)}" stroke-width="7" stroke-linecap="round"/><circle cx="-76" cy="0" r="15" fill="url(#brass)" stroke="#51432a" stroke-width="2"/><circle cx="-76" cy="0" r="5" fill="#69532f"/><circle cx="-35" cy="-42" r="7" fill="url(#brass)" stroke="#4a3e2b"/><circle cx="-35" cy="42" r="7" fill="url(#brass)" stroke="#4a3e2b"/><circle cx="-43" cy="${yy(selected)*.8}" r="12" fill="url(#brass)" stroke="#58452b" stroke-width="2"/></g></g>`;return g;
+}
+function positions(){return mobile.matches?['top','upper middle','lower middle','bottom']:['upper left','upper right','lower right','lower left'];}
+function paint(focus){const t=CircuitBoard.trace(state),on=t.powered,wire=on?'#f5d587':'#aa9469',portrait=mobile.matches,W=portrait?440:760,H=portrait?760:420;let coords=portrait?[[220,105,1],[220,285,-1],[220,465,1],[220,645,-1]]:[[238,105,1],[548,105,1],[548,315,-1],[238,315,-1]];
+ let d=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-label="Relay switchboard with four selectors and eight inspectable contact blocks"><defs><linearGradient id="panel" x2="0" y2="1"><stop stop-color="#35453a"/><stop offset="1" stop-color="#202f27"/></linearGradient><linearGradient id="module" x2="0" y2="1"><stop stop-color="#3c4b3e"/><stop offset="1" stop-color="#29382e"/></linearGradient><linearGradient id="bakelite" x2="0" y2="1"><stop stop-color="#78654b"/><stop offset="1" stop-color="#463b2e"/></linearGradient><radialGradient id="brass" cx=".35" cy=".3" r=".8"><stop stop-color="#e0c88f"/><stop offset=".65" stop-color="#ad8c51"/><stop offset="1" stop-color="#725731"/></radialGradient></defs><rect x="3" y="3" width="${W-6}" height="${H-6}" rx="12" fill="url(#panel)" stroke="#a48752" stroke-width="4"/>`;
+ const screws=[[12,12],[W-12,12],[12,H-12],[W-12,H-12]];for(const [x,y] of screws)d+=`<circle cx="${x}" cy="${y}" r="5" fill="url(#brass)"/><path d="M${x-3} ${y+2}l6 -4" stroke="#4b3c25"/>`;
+ if(portrait){d+=path('M44 78V105H110',wire)+path('M330 105H383V285H330',wire)+path('M110 285H57V465H110',wire)+path('M330 465H383V645H330',wire)+path('M110 645H65V674',wire)+path('M65 720V738H19V46H44V52',wire);d+=`<path d="M29 78H59M35 52H53" stroke="#d0b67f" stroke-width="4"/><text x="65" y="78" fill="#e6d5af" font-size="12">+</text><text x="65" y="55" fill="#e6d5af" font-size="12">−</text><rect x="43" y="674" width="44" height="46" rx="8" fill="url(#bakelite)" stroke="#b79a66"/><circle class="lamp" cx="65" cy="697" r="13" fill="${on?'#d5eea0':'#574f39'}" stroke="#c9af76"/><text x="65" y="731" text-anchor="middle" fill="#e2d4b0" font-size="10">Receiver</text>`;
+ }else{d+=path('M42 182V105H128',wire)+path('M348 105H438',wire)+path('M658 105H708V315H658',wire)+path('M438 315H348',wire)+path('M128 315H104',wire)+path('M64 315H42V208',wire);d+=`<path d="M26 182H58M33 208H51" stroke="#d0b67f" stroke-width="4"/><text x="66" y="184" fill="#e6d5af" font-size="12">+</text><text x="66" y="211" fill="#e6d5af" font-size="12">−</text><rect x="64" y="293" width="40" height="44" rx="8" fill="url(#bakelite)" stroke="#b79a66"/><circle class="lamp" cx="84" cy="315" r="12" fill="${on?'#d5eea0':'#574f39'}" stroke="#c9af76"/><text x="84" y="356" text-anchor="middle" fill="#e2d4b0" font-size="11">Receiver</text>`;}
+ coords.forEach(([x,y,dir],i)=>{d+=stage(i,x,y,dir,on,t.path)});d+='</svg>';$('diagram').innerHTML=d;
+ $('status').textContent=latched?'Latch released.':on?'Receiver energized.':attempt?'The latch is blocked.':'Receiver inactive.';$('lever').disabled=latched;$('lever').textContent=latched?'Latch released':'Pull latch';$('receipt').hidden=!latched;if(focus!==undefined)document.querySelector(`[data-switch="${focus}"]`)?.focus({preventScroll:true});
+}
+function inspect(i,b){focusReturn=[i,b];const good=CircuitBoard.contacts[i][b];$('detail').innerHTML=`<svg viewBox="0 0 340 160" aria-label="${good?'Intact copper bridge between two contacts':'Broken copper bridge with an insulating gap'}"><rect x="3" y="3" width="334" height="154" rx="8" fill="#453a2d" stroke="#b99a65" stroke-width="3"/><rect x="24" y="20" width="292" height="120" rx="6" fill="#75614a" stroke="#a98c59"/><path d="M0 80H75M265 80H340" stroke="#bb9a61" stroke-width="8"/><circle cx="75" cy="80" r="24" fill="#c1a16a" stroke="#483622" stroke-width="3"/><circle cx="265" cy="80" r="24" fill="#c1a16a" stroke="#483622" stroke-width="3"/>${good?'<path d="M75 80H265" stroke="#d0a06b" stroke-width="18" stroke-linecap="round"/>':'<path d="M75 80H150L158 72L154 88M265 80H190L182 88L186 72" stroke="#c48f60" stroke-width="14" fill="none" stroke-linejoin="bevel"/>'}<circle cx="75" cy="80" r="7" fill="#5a4731"/><circle cx="265" cy="80" r="7" fill="#5a4731"/></svg>`;$('description').textContent=good?'A continuous copper bridge joins the two terminals.':'A fracture separates the copper contacts.';$('inspection').showModal();$('close').focus();}
+function activate(el){if(el.dataset.switch!==undefined){if(latched)return;const i=Number(el.dataset.switch);state[i]=1-state[i];attempt=false;paint(i);}else if(el.dataset.inspect!==undefined){const [i,b]=el.dataset.inspect.split(',').map(Number);inspect(i,b);}}
+$('diagram').addEventListener('click',e=>{const el=e.target.closest('[role=button]');if(el)activate(el)});$('diagram').addEventListener('keydown',e=>{const el=e.target.closest('[role=button]');if(el&&['Enter',' '].includes(e.key)){e.preventDefault();activate(el)}});$('close').onclick=()=>$('inspection').close();$('inspection').addEventListener('close',()=>{if(focusReturn){document.querySelector(`[data-inspect="${focusReturn.join(',')}"]`)?.focus({preventScroll:true});focusReturn=null;}});$('lever').onclick=()=>{attempt=true;if(CircuitBoard.trace(state).powered)latched=true;paint()};$('reset').onclick=()=>{state.splice(0,state.length,...CircuitBoard.initial());latched=attempt=false;paint()};mobile.addEventListener('change',()=>paint());paint();
+</script></body></html>

@@ -1,0 +1,39 @@
+00000 off
+00001 off
+00010 off
+00011 off
+00100 off
+00101 off
+00110 off
+00111 off
+01000 off
+01001 off
+01010 off
+01011 off
+01100 RECEIVER ON
+01101 off
+01110 off
+01111 off
+10000 off
+10001 off
+10010 off
+10011 off
+10100 off
+10101 off
+10110 off
+10111 off
+11000 off
+11001 off
+11010 off
+11011 off
+11100 off
+11101 off
+11110 off
+11111 off
+Unique valid configuration: (0, 1, 1, 0, 0); initial (1, 1, 0, 0, 1); solution length 68 segments
+Wrong branch 1: feed reaches one side of open contact; other side reaches receiver.
+Wrong branch 2: feed reaches one side of open contact; other side reaches receiver.
+Wrong branch 3: feed reaches one side of open contact; other side reaches receiver.
+Wrong branch 4: feed reaches one side of open contact; other side reaches receiver.
+Wrong branch 5: feed reaches one side of open contact; other side reaches receiver.
+PASS: 25×25 geometry, switch distribution, independent unique route and all five plausible open-contact alternatives.

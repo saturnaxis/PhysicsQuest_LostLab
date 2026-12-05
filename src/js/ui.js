@@ -214,12 +214,12 @@ function setupJournalHints() {
     const picker = $('hintTopic');
     const reveal = $('revealHint');
     const list = $('hintList');
-    const notes = ctState ? [['Datum table','Displacement joins start to finish, not the total distance walked.','Use √(x²+y²) and atan2(y,x) in degrees.','Use the two perpendicular lengths on the calibration slip.'],['Bearing carriage','The horizontal range is not the slant distance.','Resolve the horizontal azimuth using sine and cosine in degrees; the staff supplies the signed vertical displacement.','Check the signs against the fixed east/north/up axes.']] : houseState ? houseHints() : marginNotes();
+    const notes = ctState ? [['Datum table','Displacement joins start to finish, not the total distance walked.','Use √(x²+y²) and atan2(y,x) in degrees.','Use the two perpendicular lengths on the calibration slip.'],['Bearing carriage','The horizontal range is not the slant distance.','Resolve the horizontal azimuth using sine and cosine in degrees; the staff supplies the signed vertical displacement.','Check the signs against the fixed east/north/up axes.'],['Original traverse','Translate displacement strips without changing their directions or lengths.','Add the east, north and up components independently.','Use the two verified slips and the original third record; compare the amended trace at the same datum.']] : houseState ? houseHints() : marginNotes();
     let level = 0;
     const labels = ['Concept', 'Equation', 'Substitution check'];
     picker.innerHTML = notes.map(([name], index) => `<option value="${index}">${esc(name)}</option>`).join('');
     const topicRoom = state.room === roofClimbRoom ? roofRoomIndex : state.room === launcherPassageRoom ? 3 : state.room;
-    picker.value = String(ctState ? (ctState.datumVerified?1:0) : houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
+    picker.value = String(ctState ? (ctState.bearingVerified?2:ctState.datumVerified?1:0) : houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
     function resetHints() {
         level = 0;
         list.replaceChildren();
@@ -243,7 +243,7 @@ function setupJournalHints() {
     resetHints();
 }
 $('objectivesButton').onclick = () => {
-    if(ctState){$('missionChapter').textContent='CHAPTER 2 · VECTORS';$('missionTitle').textContent=ctState.datumVerified?'Recover the signed bearing':'Restore the survey datum';$('missionDescription').textContent=ctState.datumVerified?'Sight the reference fiducial, resolve the horizontal and vertical components, and verify the carriage.':'Recover the calibration instructions and seat the datum clamp to release the stair.';$('progress').max=2;$('progress').value=Number(ctState.datumVerified)+Number(ctState.bearingVerified);$('progressText').textContent=`${$('progress').value} / 2 available investigations verified`;$('seedText').textContent=ctState.seed;$('objectiveList').innerHTML='<li>'+ (ctState.datumVerified?'✓ ':'')+'Verify datum A</li><li>'+(ctState.bearingVerified?'✓ ':'')+'Verify bearing B</li>';$('roofObjective').textContent='The Drafting Floor and lower investigations are reserved for later releases.';$('objectivesDialog').showModal();return;}
+    if(ctState){$('missionChapter').textContent='CHAPTER 2 · VECTORS';$('missionTitle').textContent=ctState.traverseVerified?'Continue to the ground landing':ctState.bearingVerified?'Reconstruct the original traverse':ctState.datumVerified?'Recover the signed bearing':'Restore the survey datum';$('missionDescription').textContent=ctState.bearingVerified?'Recover the original field record, assemble the traverse and compare the amended trace.':ctState.datumVerified?'Sight the reference fiducial, resolve the horizontal and vertical components, and verify the carriage.':'Recover the calibration instructions and seat the datum clamp to release the stair.';$('progress').max=3;$('progress').value=ctState.done.filter(Boolean).length;$('progressText').textContent=`${$('progress').value} / 3 available investigations verified`;$('seedText').textContent=ctState.seed;$('objectiveList').innerHTML=['Verify datum A','Verify bearing B','Verify original traverse R'].map((t,i)=>'<li>'+(ctState.done[i]?'✓ ':'')+t+'</li>').join('');$('roofObjective').textContent='The Ground Floor and lower investigations are reserved for later releases.';$('objectivesDialog').showModal();return;}
     $('missionChapter').textContent = houseState ? 'CHAPTER 1 · UNITS AND MEASUREMENT' : 'CHAPTER 4 · MOTION IN 2D AND 3D';
     $('missionTitle').textContent = houseState ? 'Return the instrument to service' : 'Restore the coastal signal station';
     $('missionDescription').textContent = houseState ? 'Fit the shaft collar, verify the output interval and file the service certificate.' : 'Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.';
@@ -366,7 +366,7 @@ function download(name, text, type) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportJournalMarkdown({area, progress}) {
-    if(area===tower){download('ch02-'+progress.seed+'-journal.md',[`# Chapter 2 · Cartography Tower — ${progress.seed}`,`Version: ${VERSION}`,`Datum investigation: ${progress.datumVerified?'verified':'not verified'}`,`Bearing investigation: ${progress.bearingVerified?'verified':'not verified'}`, 'Chapter 2 in development; lower investigations not yet open.', '', '## Field record',...progress.entries.flatMap(e=>['### '+e.kind+': '+e.title,formatData(e.data),'']), '## Working notes',progress.notes].join('\n'),'text/markdown');return;}
+    if(area===tower){download('ch02-'+progress.seed+'-journal.md',[`# Chapter 2 · Cartography Tower — ${progress.seed}`,`Version: ${VERSION}`,`Datum investigation: ${progress.datumVerified?'verified':'not verified'}`,`Bearing investigation: ${progress.bearingVerified?'verified':'not verified'}`, `Traverse investigation: ${progress.traverseVerified?'verified':'not verified'}`, 'Chapter 2 in development; lower investigations not yet open.', '', '## Field record',...progress.entries.flatMap(e=>['### '+e.kind+': '+e.title,formatData(e.data),'']), '## Working notes',progress.notes].join('\n'),'text/markdown');return;}
     if (area.id === arrivalArea) {
         download('arrival-hall-journal.md', ['# Arrival Hall', ...progress.entries.flatMap(entry =>
             ['', '## ' + (entry.kind ?? 'Observation') + ': ' + entry.title, entry.data])].join('\n'), 'text/markdown');
@@ -402,7 +402,7 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 
 function paintPhysicalInventory() {
     const box = $('physicalInventory');
-    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.datumVerified?ctReceipt():'')+(ctState.bearingVerified?ctBearingReceipt():'');return;}
+    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.datumVerified?ctReceipt():'')+(ctState.bearingVerified?ctBearingReceipt():'')+(ctState.traverseVerified?draftReceipt():'');return;}
     const h = arrivalHouseActive ? arrival?.house : !arrivalActive ? houseState : null;
     const a = arrivalActive || arrivalHouseActive ? arrival : null;
     box.hidden = !h && !a;

@@ -1,4 +1,12 @@
 # Changelog
+## 0.2.07
+
+- Open the fixed Drafting Floor circulation loop and S21 to the Ground Floor landing. Install the approved 25 × 25 circuit maze with five distributed, unlabelled selectors, visually credible alternative paths, inspectable intact/interrupted contacts, zoom and continuity testing. Restore the receiver, operate its separate drawer lever, and inspect original field notebook C. Recover the amended trace H independently; translate calibrated A/B/C strips head to tail, use signed 0.01 m cylinders to verify the resultant, inspect plan/elevation and compare R with H. Persist relay, notebook, traverse and stair state; extend journal, objectives, route map and checkpoint migration. Retain graybox artwork, reuse audio, preserve earlier chapters and defer final lore/art/music polish. Update global and local design documentation and make the Python maze validator notebook-compatible.
+
+## 0.2.06
+
+- Refine the Observation Gallery relay to three sliding, rotatable finite reflectors with direct mouse/touch manipulation and accessible step buttons. Trace actual nearest ray intersections and reflection geometry; preserve the shutter latch, measurement evidence, and prior completed checkpoints. Add a tested reusable circuit-routing model and offline demonstration with exactly one closed path. Document relay standards; Drafting Floor moves to 0.2.07 and subsequent planned milestones shift by one. No new circuit gate in the tower.
+
 ## 0.2.05
 
 - Add a two-mirror optical relay in the Observation Gallery: the illuminated receiver enables the shutter lever, revealing both required measurement scales. Persist the open latch and enforce the evidence gate before bearing verification; document reusable evidence-unlocking interactions for subsequent chapters.

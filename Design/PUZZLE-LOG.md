@@ -14,7 +14,7 @@ Developer/instructor only. Stable catalog IDs here are documentation identifiers
 | 1O | Side rooms / loupe | Cabinet keepers, dispatch tag, signal trace, grille and optional magnification | Historical provenance, not required | Shipped; `house-discovery.js`, `loupe.js` |
 | 2A | Crown | Set datum and graphical resultant | A, unlock stair | Shipped in v0.2.00; [P1](Chapter-02/PUZZLE-CONTRACTS.md) |
 | 2B | Survey | Resolve signed components from range/bearing/elevation | B, verify carriage | Shipped v0.2.05; [P2](Chapter-02/PUZZLE-CONTRACTS.md) |
-| 2C | Drafting | Combine A/B/C, compare original R and revised H | Traverse receipt | Designed; P3 |
+| 2C | Drafting | Combine A/B/C, compare original R and revised H | Traverse receipt | Shipped v0.2.07; P3 |
 | 2D | Ground | Dot/cross, projection, orientation comparison | Both routes unlocked | Designed; P4 |
 | 2E | Vale tunnel | Reconstruct separate signed traverse to intact shaft | Vault copy, collapse, escape, optional route | Designed; P5 |
 | 3A | Museum | Compare level/incline motion, predict trigger time using position/time data | Timing module concept | Concept; not a fixed puzzle |
@@ -46,3 +46,16 @@ P1 presentation refinement: ±10 m plot, exact one-meter squares, compact full-w
 ### CT-P2a — Observation Gallery optical relay (supporting investigation)
 
 Implemented v0.2.05. Two four-position plane mirrors redirect a fixed lamp to a receiver; the receiver energizes a shutter catch. The player pulls a separate lever to expose horizontal range and elevation measurements needed by CT-P2. Reflection geometry is consistent with the law of reflection (optional conceptual preview of optics, not a new PHYS 2425 assessed calculation); the main objective remains signed vector components. Local operating plate and visible ray/receiver feedback suffice. Neither range nor elevation is logged before the shutter opens. No additional core completion flag. State and evidence persist; S32 still depends on the verified B record. Future chapters should log evidence-unlocking dependencies separately from core puzzles, including source room, actuator, revealed record, scientific consumer, and recovery path.
+
+
+### P2a optical relay refinement (v0.2.06)
+
+Three directly draggable sliding/rotating reflectors now expose the existing range and elevation readings after a unique valid path lights the receiver and the separate shutter lever is pulled. This remains a short supporting gate, not a graded optics question. Future circuit-routing gates require exactly one complete switch configuration; a reusable model and reference demo are available, but no new chapter puzzle is assigned yet.
+
+### Electrical supporting mechanism — exploratory prototype refinement
+
+**Status:** standalone prototype, not a new Cartography Tower gate. Four unlabelled selectors, eight inspectable contact blocks, one complete loop through the receiver out of 16 possible configurations. Both branches are visibly wired onward; internal continuity determines success. The player inspects contacts and operates the physical selectors, then independently releases the latch to reveal a placeholder record. No additional scientific calculations or automatic clue disclosure. For integration, specify actual chapter evidence, persistent state, room locations and local environmental reactions.
+
+### CT-P3a — Projection Room circuit maze (implemented v0.2.07)
+
+Supporting interaction: inspect the wall cabinet, trace a unique complete circuit through five distributed selectors and inspect concealed open/intact contacts; energize the receiver, pull the separate drawer lever, and inspect notebook C. `draftRelay.latched`, `ct-draft-relay-v1`, `ct-draft-c-v1`; the latter is earned only after opening and reading. No optics or electrical calculation required. Fixture and independent validator: [Circuit-Maze](Chapter-02/Circuit-Maze/README.md). Main P3 combines certified A and B with C, checks 3D signed components, overlays H, stores R/H/H−R in `ct-traverse-v1` and releases S21. Course alignment: PHYS 2425 Chapter 2, geometric addition and component-wise vector algebra.
