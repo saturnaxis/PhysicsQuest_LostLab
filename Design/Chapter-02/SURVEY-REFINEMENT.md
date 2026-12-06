@@ -5,3 +5,8 @@ Refine Survey Floor navigation and bearing workspace: North Landing forward ente
 ## Validation
 
 102 Node tests passed in the implementation workspace. Embedded Chromium Survey playthroughs passed at 1280×800, 844×390 and 390×844; Drafting playthroughs passed at those sizes plus 667×375 and 360×640. Both datasets tested. Physical-device and live Pages testing remain outstanding.
+
+
+## v0.2.09 follow-up
+
+The partial orientation fix above left a two-room F/F loop. This is corrected by orienting all six L3 rooms south. See the fixed map for current ports; survey measurements and apparatus remain unchanged.

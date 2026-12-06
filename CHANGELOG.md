@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.09
+
+- Correct the two-way forward loop between the Survey North Landing and Meridian Hall by consistently orienting L3 south. Forward continues through the Survey Floor toward S32; Back retraces the stairs. East-wing rooms are reached via Left; the gallery is behind the Bearing Room. Preserve all room IDs, connections, gates, numerical models and checkpoint schemas. Ground landing faces onward (locked at the existing demo boundary); align the planned Ground Floor camera contract. Add forward-chain, reverse-port and cardinal-coordinate regressions. Ground Floor comparator moves to v0.2.10.
+
 ## 0.2.08
 
 - Refine Survey Floor navigation and bearing workspace: North Landing forward enters Meridian Hall, back returns to S43; compact scope/carriage and full-width receipt; plan-view displacement plate and handbook clarify the distinction from x alone. New expeditions use 130° integer azimuth, 5.20 m plan magnitude and −1.50 m elevation; B = (−3.34, +3.98, −1.50) m. C becomes (+9.34, −6.98, +1.50) m, preserving R = (+12, +5, 0) m and amended H = (+5, +12, 0) m. Existing untagged checkpoints retain the original dataset and original 0.1° scale; no mixing of survey versions. Preserve the Crown, circuit and optical relay mechanics, fixed room adjacency and Chapter 1/4 models. Ground Floor comparator deferred to v0.2.09.

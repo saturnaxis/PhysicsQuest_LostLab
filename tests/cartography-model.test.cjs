@@ -3,7 +3,7 @@ const C=require('../src/js/cartography-model.js'),design=require('../Design/Chap
 const good={plate:0,a:0,b:90,joined:true,angle:53.1,length:10};
 test('datum result matches independent geometry and displayed precision',()=>{assert.equal(C.result.length,Math.hypot(6,8));assert.equal(C.result.path,6+8);assert.equal(C.result.angle,Math.round(Math.atan2(8,6)*180/Math.PI*10)/10);assert.equal(C.trial(good).ok,true);});
 test('clamp refuses each misaligned setting, nonfinite and off-grid ticks',()=>{for(const [k,v] of Object.entries({plate:90,a:180,b:270,joined:false,angle:53,length:14}))assert.equal(C.trial({...good,[k]:v}).ok,false,k);for(const [k,v] of [['angle',NaN],['length',Infinity],['angle',53.11],['length',10.001]])assert.equal(C.trial({...good,[k]:v}).ok,false);});
-test('pilot route matches approved map, stairs and explicit future boundary',()=>{const nodes={...design.rooms,...Object.fromEntries(design.stairs.map(s=>[s.id,s]))};for(const [id,node] of Object.entries(C.map)){for(const [dir,exit] of Object.entries(node.exits)){assert.equal(exit.to,nodes[id.toUpperCase()].exits[dir].to.toLowerCase());if(C.map[exit.to])assert.ok(Object.values(C.map[exit.to].exits).some(e=>e.to===id));}}const p=C.fresh();p.location.room='ct-4e';assert.equal(C.route(p,'F').ok,false);p.datumVerified=true;assert.equal(C.route(p,'F').to,'ct-s43');p.location.room='ct-s43';assert.equal(C.route(p,'F').to,'ct-3e');p.location.room='ct-3e';assert.equal(C.route(p,'F').to,'ct-3a');p.location.room='ct-3f';assert.equal(C.route(p,'B').ok,false);p.bearingVerified=true;assert.equal(C.route(p,'B').to,'ct-s32');p.location.room='ct-2f';assert.equal(C.route(p,'F').to,'ct-2d');p.location.room='ct-2g';assert.equal(C.route(p,'F').ok,false);p.traverseVerified=true;assert.equal(C.route(p,'F').to,'ct-s21');p.location.room='ct-1g';assert.equal(C.route(p,'B').ok,false);});
+test('pilot route matches approved map, stairs and explicit future boundary',()=>{const nodes={...design.rooms,...Object.fromEntries(design.stairs.map(s=>[s.id,s]))};for(const [id,node] of Object.entries(C.map)){for(const [dir,exit] of Object.entries(node.exits)){assert.equal(exit.to,nodes[id.toUpperCase()].exits[dir].to.toLowerCase());if(C.map[exit.to])assert.ok(Object.values(C.map[exit.to].exits).some(e=>e.to===id));}}const p=C.fresh();p.location.room='ct-4e';assert.equal(C.route(p,'F').ok,false);p.datumVerified=true;assert.equal(C.route(p,'F').to,'ct-s43');p.location.room='ct-s43';assert.equal(C.route(p,'F').to,'ct-3e');p.location.room='ct-3e';assert.equal(C.route(p,'F').to,'ct-3a');p.location.room='ct-3f';assert.equal(C.route(p,'F').ok,false);p.bearingVerified=true;assert.equal(C.route(p,'F').to,'ct-s32');p.location.room='ct-2f';assert.equal(C.route(p,'F').to,'ct-2d');p.location.room='ct-2g';assert.equal(C.route(p,'F').ok,false);p.traverseVerified=true;assert.equal(C.route(p,'F').to,'ct-s21');p.location.room='ct-1g';assert.equal(C.route(p,'F').ok,false);assert.equal(C.route(p,'B').to,'ct-s21');});
 test('checkpoint validation rejects gate bypass and bogus verified receipts',()=>{const p=C.fresh();assert.ok(C.validate(p));p.location.room='ct-3e';p.visitedRooms.push('ct-3e');assert.equal(C.validate(p),false);p.datumVerified=true;p.done=[true,false,false];p.settings=good;assert.equal(C.validate(p),false);p.entries.push({kind:'Milestone',title:'ct-datum-v1',data:{...C.result},at:new Date().toISOString()});assert.ok(C.validate(p));p.settings={...good,length:14};assert.equal(C.validate(p),false);});
 
 test('all four rotated reference frames accept the identical physical traverse and preserve canonical evidence',()=>{const s={...good};const expected=[[6,8],[8,-6],[-6,-8],[-8,6]];for(let i=0;i<4;i++){assert.equal(C.trial(s).ok,true);assert.deepEqual(C.components(6,8,s.plate),expected[i]);assert.equal(C.wrap(s.angle+s.plate),53.1);assert.equal(C.wrap(s.a+s.plate),0);assert.equal(C.wrap(s.b+s.plate),90);C.cycleReference(s);}assert.deepEqual(s,good);});
@@ -30,4 +30,23 @@ test('fresh traverse consumes revised B and C, preserves planned comparator, and
  assert.deepEqual([r.x,r.y,r.z,r.dx,r.dy,r.dz],[12,5,0,-7,7,0]);
  for(let i=0;i<3;i++)C.draftSeat(d,i);assert.deepEqual(C.draftTail(d,2),[2.66,11.98]);Object.assign(d,{x:11.66,y:4.98,z:.5});assert.equal(C.draftTrial(d).ok,false);Object.assign(d,{x:r.x,y:r.y,z:r.z});assert.ok(C.draftTrial(d).ok);
  const clean=C.fresh();delete clean.draft.dataset;assert.equal(C.validate(clean),false);
+});
+
+test('descending routes advance forward through the Survey and Drafting arrival corridors, never into a two-room loop',()=>{
+ const p=C.fresh();p.datumVerified=p.bearingVerified=p.traverseVerified=true;
+ const walks=[['ct-4c','ct-4e','ct-s43','ct-3e','ct-3a','ct-3f','ct-s32','ct-2f','ct-2d','ct-2e'],['ct-2g','ct-s21','ct-1g']];
+ for(const walk of walks){p.location.room=walk[0];for(const id of walk.slice(1)){assert.deepEqual(C.route(p,'F'),{ok:true,to:id});p.location.room=id;}for(const id of walk.slice(0,-1).reverse()){assert.deepEqual(C.route(p,'B'),{ok:true,to:id});p.location.room=id;}}
+ p.location.room='ct-3a';assert.equal(C.route(p,'L').to,'ct-3b');p.location.room='ct-3b';assert.equal(C.route(p,'R').to,'ct-3a');assert.equal(C.route(p,'L').to,'ct-3c');assert.equal(C.route(p,'B').to,'ct-3d');
+});
+test('fixed room cameras agree with architectural coordinates and reverse ports, including planned Ground Floor',()=>{
+ const delta={F:[0,1],B:[0,-1],L:[-1,0],R:[1,0]},opp={F:'B',B:'F',L:'R',R:'L'};
+ for(const [id,node] of Object.entries(design.rooms)){
+  if(![1,2,3,4].includes(node.floor))continue;
+  for(const [port,exit] of Object.entries(node.exits)){
+   const other=design.rooms[exit.to];if(!other||other.floor!==node.floor)continue;
+   const k=node.facing==='S'?-1:1;const [dx,dy]=delta[port];assert.deepEqual([other.x-node.x,other.y-node.y],[k*dx||0,k*dy||0],`${id} ${port} -> ${exit.to}`);
+   assert.equal(other.exits[opp[port]]?.to,id,`${id} ${port} reciprocal`);
+  }
+ }
+ for(const stair of design.stairs){for(const end of ['upper','lower'])assert.equal(design.rooms[stair[end]].exits[stair[end+'Port']].to,stair.id);}
 });

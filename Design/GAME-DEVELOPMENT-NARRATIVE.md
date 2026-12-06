@@ -2,7 +2,7 @@
 
 *A running account for faculty interested in designing a course-aligned scientific adventure*
 
-**Edition:** v0.2.08; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown, Survey and Drafting Floor playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
+**Edition:** v0.2.09; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown, Survey and Drafting Floor playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
 
 ## 1. Introduction and motivation
 
@@ -96,7 +96,7 @@ The building has a vertical sequence of interconnected workshops, side rooms and
 
 The release series incorporated a responsive mobile layout, readable papers, a quiet title sequence, native high-resolution principal environments, and a more balanced soundscape. v0.1.75 rebalances the recorded room ambience and music internally without resetting preferences. Clock ticks, generator hum, tram movement and distinct wrench/gate cues respond to the machine's state, adding very little size because they are synthesized rather than new recordings. The documented baseline includes 75 passing unit tests, desktop and emulated mobile campaign regression, and an offline build around 24.36 MB. These are engineering checks. Subjective listening, physical-device verification and a student pilot remain outstanding. Principal artwork is complete for this baseline; some secondary scenes remain lower-resolution. The lesson for future development is to agree on topology and scientific response earlier, reuse the existing control library, and test before investing in high-resolution art.
 
-## 6. Chapter 2 — Cartography Tower (v0.2.00–0.2.08 demo)
+## 6. Chapter 2 — Cartography Tower (v0.2.00–0.2.09 demo)
 
 The second chapter accompanies [PHYS 2425 Chapter 2: Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html). The planned sequence begins at the Chapter 1 tram landing and descends through four varied floor layouts. The linear Crown, asymmetric survey suite, drafting loop and departure hub follow the spatial lessons of the Instrument House. The fixed map and machine-readable topology precede asset generation. The [local design package](Chapter-02/README.md) contains all proposed numerical values and evidence.
 
@@ -174,3 +174,8 @@ The drafting table converts the abstract graphical vector-addition method into a
 ## Chapter 2 refinement — measurement language and feedback (v0.2.08)
 
 Playtesting revealed that a straight horizontal ruler labeled “horizontal range” was naturally interpreted as the x component. The measurement was reframed as the magnitude of the plan-view vector; a diagram shows the x–y plane and its projections, while the handbook supplies the sine and cosine relationships. The azimuth now uses whole-degree cylinders for new expeditions and the signed components are noninteger readings. The underlying calculation remains a single application of trigonometry. The compact workspace and corrected landing orientation reduce navigation and interface friction rather than changing the learning objective. Since the survey is cumulative, the third vector was recalculated to preserve the original planar resultant and the planned comparison on the next floor. Existing checkpoints retain the original measurements. These are design and functional-test results, not evidence of improved learning outcomes.
+
+
+## Chapter 2 refinement — movement and spatial reasoning (v0.2.09)
+
+The first correction to the Survey Floor arrival was insufficient: both adjacent rooms pointed forward to one another. This illustrates why a fixed floor plan needs a camera and reciprocal-door contract in addition to connectivity. The corrected descent preserves the same educational sequence while allowing players to advance naturally and retrace their steps. The deliberate Drafting Floor circulation loop remains. No change to the scientific tasks.

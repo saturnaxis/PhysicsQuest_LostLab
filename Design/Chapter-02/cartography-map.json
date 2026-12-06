@@ -1,7 +1,7 @@
 {
   "schema": "design-draft-1",
   "baseline": "0.1.75",
-  "coordinateNote": "x east, y north, north-facing room views, stair views face down-flight; grid cells topological, not meters; CT-3E faces south toward Meridian Hall",
+  "coordinateNote": "x east, y north; fixed room cameras face north on L4/L2, south on L3/L1; stair views face down-flight. Grid cells topological, not meters. Other floors retain their specified local facings.",
   "rooms": {
     "CT-4A": {
       "name": "Tram Landing",
@@ -86,16 +86,16 @@
       "floor": 3,
       "x": 0,
       "y": 0,
-      "facing": "N",
+      "facing": "S",
       "role": "main",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-3E"
         },
-        "R": {
+        "L": {
           "to": "CT-3B"
         },
-        "B": {
+        "F": {
           "to": "CT-3F"
         }
       }
@@ -105,16 +105,16 @@
       "floor": 3,
       "x": 1,
       "y": 0,
-      "facing": "N",
+      "facing": "S",
       "role": "main",
       "exits": {
-        "L": {
+        "R": {
           "to": "CT-3A"
         },
-        "R": {
+        "L": {
           "to": "CT-3C"
         },
-        "F": {
+        "B": {
           "to": "CT-3D"
         }
       }
@@ -124,10 +124,10 @@
       "floor": 3,
       "x": 2,
       "y": 0,
-      "facing": "N",
+      "facing": "S",
       "role": "optional",
       "exits": {
-        "L": {
+        "R": {
           "to": "CT-3B"
         }
       }
@@ -137,10 +137,10 @@
       "floor": 3,
       "x": 1,
       "y": 1,
-      "facing": "N",
+      "facing": "S",
       "role": "main",
       "exits": {
-        "B": {
+        "F": {
           "to": "CT-3B"
         }
       }
@@ -166,13 +166,13 @@
       "floor": 3,
       "x": 0,
       "y": -1,
-      "facing": "N",
+      "facing": "S",
       "role": "landing",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-3A"
         },
-        "B": {
+        "F": {
           "to": "CT-S32",
           "gate": "bearingVerified"
         }
@@ -302,19 +302,19 @@
       "floor": 1,
       "x": 1,
       "y": 0,
-      "facing": "N",
+      "facing": "S",
       "role": "main",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-1G"
         },
-        "L": {
+        "R": {
           "to": "CT-1C"
         },
-        "B": {
+        "F": {
           "to": "CT-1D"
         },
-        "R": {
+        "L": {
           "to": "CT-1B",
           "gate": "productsVerified"
         }
@@ -325,13 +325,13 @@
       "floor": 1,
       "x": 2,
       "y": 0,
-      "facing": "N",
+      "facing": "S",
       "role": "harlan",
       "exits": {
-        "L": {
+        "R": {
           "to": "CT-1A"
         },
-        "R": {
+        "L": {
           "to": "CT-1H"
         }
       }
@@ -341,13 +341,13 @@
       "floor": 1,
       "x": 0,
       "y": 0,
-      "facing": "N",
+      "facing": "S",
       "role": "vale",
       "exits": {
-        "R": {
+        "L": {
           "to": "CT-1A"
         },
-        "B": {
+        "F": {
           "to": "CT-1E"
         }
       }
@@ -357,13 +357,13 @@
       "floor": 1,
       "x": 1,
       "y": -1,
-      "facing": "N",
+      "facing": "S",
       "role": "vale",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-1A"
         },
-        "B": {
+        "F": {
           "to": "CT-1F",
           "gate": "valeAccess"
         }
@@ -374,10 +374,10 @@
       "floor": 1,
       "x": 0,
       "y": -1,
-      "facing": "N",
+      "facing": "S",
       "role": "vale",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-1C"
         }
       }
@@ -387,13 +387,13 @@
       "floor": 1,
       "x": 1,
       "y": -2,
-      "facing": "N",
+      "facing": "S",
       "role": "vale",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-1D"
         },
-        "B": {
+        "F": {
           "to": "CT-S10",
           "gate": "valeAccess"
         }
@@ -404,13 +404,13 @@
       "floor": 1,
       "x": 1,
       "y": 1,
-      "facing": "N",
+      "facing": "S",
       "role": "landing",
       "exits": {
-        "B": {
+        "F": {
           "to": "CT-1A"
         },
-        "F": {
+        "B": {
           "to": "CT-S21"
         }
       }
@@ -420,10 +420,10 @@
       "floor": 1,
       "x": 3,
       "y": 0,
-      "facing": "N",
+      "facing": "S",
       "role": "harlan",
       "exits": {
-        "L": {
+        "R": {
           "to": "CT-1B"
         }
       }
@@ -612,7 +612,7 @@
       "upper": "CT-4E",
       "lower": "CT-3E",
       "upperPort": "F",
-      "lowerPort": "F",
+      "lowerPort": "B",
       "facing": "down-flight",
       "exits": {
         "F": {
@@ -627,7 +627,7 @@
       "id": "CT-S32",
       "upper": "CT-3F",
       "lower": "CT-2F",
-      "upperPort": "B",
+      "upperPort": "F",
       "lowerPort": "B",
       "facing": "down-flight",
       "exits": {
@@ -644,7 +644,7 @@
       "upper": "CT-2G",
       "lower": "CT-1G",
       "upperPort": "F",
-      "lowerPort": "F",
+      "lowerPort": "B",
       "facing": "down-flight",
       "exits": {
         "F": {
@@ -659,7 +659,7 @@
       "id": "CT-S10",
       "upper": "CT-1F",
       "lower": "CT-B1A",
-      "upperPort": "B",
+      "upperPort": "F",
       "lowerPort": "F",
       "facing": "down-flight",
       "exits": {
@@ -697,7 +697,7 @@
     },
     {
       "from": "CT-1H",
-      "port": "R",
+      "port": "L",
       "to": "incline-railway:front-entry",
       "gate": "productsVerified",
       "commit": "overland completion"

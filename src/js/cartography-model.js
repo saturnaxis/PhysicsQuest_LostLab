@@ -87,13 +87,13 @@ const map = {
     "name": "Meridian Hall",
     "floor": 3,
     "exits": {
-      "F": {
+      "B": {
         "to": "ct-3e"
       },
-      "R": {
+      "L": {
         "to": "ct-3b"
       },
-      "B": {
+      "F": {
         "to": "ct-3f"
       }
     }
@@ -102,13 +102,13 @@ const map = {
     "name": "Bearing Room",
     "floor": 3,
     "exits": {
-      "L": {
+      "R": {
         "to": "ct-3a"
       },
-      "R": {
+      "L": {
         "to": "ct-3c"
       },
-      "F": {
+      "B": {
         "to": "ct-3d"
       }
     }
@@ -117,7 +117,7 @@ const map = {
     "name": "Map Archive",
     "floor": 3,
     "exits": {
-      "L": {
+      "R": {
         "to": "ct-3b"
       }
     }
@@ -126,7 +126,7 @@ const map = {
     "name": "Observation Gallery",
     "floor": 3,
     "exits": {
-      "B": {
+      "F": {
         "to": "ct-3b"
       }
     }
@@ -135,10 +135,10 @@ const map = {
     "name": "South Landing",
     "floor": 3,
     "exits": {
-      "F": {
+      "B": {
         "to": "ct-3a"
       },
-      "B": {
+      "F": {
         "to": "ct-s32",
         "gate": "bearingVerified"
       }
@@ -169,7 +169,7 @@ const map = {
     }
   }
 };
-Object.assign(map,{"ct-2a": {"name": "Drafting Studio", "floor": 2, "exits": {"R": {"to": "ct-2d"}, "F": {"to": "ct-2b"}}}, "ct-2b": {"name": "Projection Room", "floor": 2, "exits": {"B": {"to": "ct-2a"}, "R": {"to": "ct-2e"}}}, "ct-2c": {"name": "Survey Workshop", "floor": 2, "exits": {"L": {"to": "ct-2d"}}}, "ct-2d": {"name": "Central Landing", "floor": 2, "exits": {"B": {"to": "ct-2f"}, "L": {"to": "ct-2a"}, "F": {"to": "ct-2e"}, "R": {"to": "ct-2c"}}}, "ct-2e": {"name": "Records Nook", "floor": 2, "exits": {"L": {"to": "ct-2b"}, "B": {"to": "ct-2d"}, "R": {"to": "ct-2g"}}}, "ct-2f": {"name": "South Landing", "floor": 2, "exits": {"F": {"to": "ct-2d"}, "B": {"to": "ct-s32"}}}, "ct-2g": {"name": "East Stair Landing", "floor": 2, "exits": {"L": {"to": "ct-2e"}, "F": {"to": "ct-s21", "gate": "traverseVerified"}}}, "ct-1g": {"name": "North Landing", "floor": 1, "exits": {"B": {"to": "ct-1a"}, "F": {"to": "ct-s21"}}}, "ct-s21": {"name": "Ground stair", "floor": 1.5, "exits": {"F": {"to": "ct-1g"}, "B": {"to": "ct-2g"}}}});
+Object.assign(map,{"ct-2a": {"name": "Drafting Studio", "floor": 2, "exits": {"R": {"to": "ct-2d"}, "F": {"to": "ct-2b"}}}, "ct-2b": {"name": "Projection Room", "floor": 2, "exits": {"B": {"to": "ct-2a"}, "R": {"to": "ct-2e"}}}, "ct-2c": {"name": "Survey Workshop", "floor": 2, "exits": {"L": {"to": "ct-2d"}}}, "ct-2d": {"name": "Central Landing", "floor": 2, "exits": {"B": {"to": "ct-2f"}, "L": {"to": "ct-2a"}, "F": {"to": "ct-2e"}, "R": {"to": "ct-2c"}}}, "ct-2e": {"name": "Records Nook", "floor": 2, "exits": {"L": {"to": "ct-2b"}, "B": {"to": "ct-2d"}, "R": {"to": "ct-2g"}}}, "ct-2f": {"name": "South Landing", "floor": 2, "exits": {"F": {"to": "ct-2d"}, "B": {"to": "ct-s32"}}}, "ct-2g": {"name": "East Stair Landing", "floor": 2, "exits": {"L": {"to": "ct-2e"}, "F": {"to": "ct-s21", "gate": "traverseVerified"}}}, "ct-1g": {"name": "North Landing", "floor": 1, "exits": {"F": {"to": "ct-1a"}, "B": {"to": "ct-s21"}}}, "ct-s21": {"name": "Ground stair", "floor": 1.5, "exits": {"F": {"to": "ct-1g"}, "B": {"to": "ct-2g"}}}});
 const initial=()=>({plate:90,a:90,b:180,joined:false,angle:0,length:0});
 const result={x:6,y:8,z:0,path:14,length:10,angle:53.1};
 const angles=[0,90,180,270];

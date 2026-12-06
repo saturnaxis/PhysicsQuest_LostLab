@@ -375,3 +375,8 @@ Baseline: cumulative v0.2.06 plus the separate exploratory circuit design update
 Refine Survey Floor navigation and bearing workspace: North Landing forward enters Meridian Hall, back returns to S43; compact scope/carriage and full-width receipt; plan-view displacement plate and handbook clarify the distinction from x alone. New expeditions use 130° integer azimuth, 5.20 m plan magnitude and −1.50 m elevation; B = (−3.34, +3.98, −1.50) m. C becomes (+9.34, −6.98, +1.50) m, preserving R = (+12, +5, 0) m and amended H = (+5, +12, 0) m. Existing untagged checkpoints retain the original dataset and original 0.1° scale; no mixing of survey versions. Preserve the Crown, circuit and optical relay mechanics, fixed room adjacency and Chapter 1/4 models. Ground Floor comparator deferred to v0.2.09.
 
 The dataset marker is carried in the bearing and drafting settings. The model derives components from the displayed inputs, and all dependent geometry, clue text, receipts and verification use the active dataset. Tests exercise the new and legacy datasets and the saved transition. See Chapter-02/SURVEY-REFINEMENT.md.
+
+
+## v0.2.09 — navigation regression
+
+User reported a forward loop at North Landing/Meridian Hall. The v0.2.08 tests actually asserted that loop. Rotate L3 fixed cameras and ports together, update the design JSON and tests; preserve all IDs, coordinates, gates and checkpoint state. S32 is now forward from South Landing; L2 entry already works. Fix S21 lower arrival and align planned L1 cameras; P4 remains deferred. No scientific changes.

@@ -46,3 +46,8 @@ A warmer drafting suite with a loop rather than repeated hub: projection cabinet
 ## v0.2.08 — compact bearing workspace
 
 Use a plan-view magnitude diagram with explicit x and y directions, a whole-degree scope register for new expeditions, compact signed component rows, and a horizontal receipt. A player arriving on the Survey Floor can go forward into Meridian Hall. Preserve the evidence relay and natural exploration; no added location hints.
+
+
+## v0.2.09 — orientation
+
+L3 and planned L1 cameras face south; L4 and L2 face north. Door artwork, side objects and latch indicators must match those local ports. Preserve north-up developer map and intentional Drafting Floor loop.

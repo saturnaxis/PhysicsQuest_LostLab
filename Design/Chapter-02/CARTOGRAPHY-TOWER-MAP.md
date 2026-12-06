@@ -1,6 +1,6 @@
 # Cartography Tower — fixed internal map (design specification v1)
 
-Baseline v0.1.75; proposed Chapter 2 implementation starting v0.2.00. Developer-facing only. This document supersedes the earlier sketch of repeated hubs. The JSON alongside it is the machine-readable design contract, not yet runtime code. Grid coordinates indicate architectural adjacency, **not physical distances in the historical survey**. North = forward, east = right for all fixed room cameras. Stairs face the descending steps: forward descends, back ascends. At either landing the doorway port is stated explicitly; reverse movement returns to that same landing. Do not infer direction from labels or from navigation history. Ground level is L1; B1 and B2 below. Four above-ground levels, one compact optional basement route, no second chapter-length dungeon.
+Baseline v0.1.75; proposed Chapter 2 implementation starting v0.2.00. Developer-facing only. This document supersedes the earlier sketch of repeated hubs. The JSON alongside it is the machine-readable design contract, not yet runtime code. Grid coordinates indicate architectural adjacency, **not physical distances in the historical survey**. The map is north-up; fixed cameras face north on L4 and L2, south on L3 and planned L1. Other floors retain their specified local orientations. Stairs face the descending steps: forward descends, back ascends. At either landing the doorway port is stated explicitly; reverse movement returns to that same landing. Do not infer direction from labels or from navigation history. Ground level is L1; B1 and B2 below. Four above-ground levels, one compact optional basement route, no second chapter-length dungeon.
 
 ## Floor plates (north up)
 
@@ -53,7 +53,7 @@ B2 — COMMITTED TUNNEL (eastward)
 
 ## Navigation contract
 
-Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboard directions, not a visible control frame. All ports shown below are fixed. A locked door keeps its destination, and shows an actionable explanation when used. A staircase may have a forward port on both landings because the upper/lower landings are opposite-facing ends of a switchback: the stair view always looks down and its back action climbs. No diagonal travel, no duplicated directions, no extra turning frames. Room views may place a forward door off-center if visibly ahead. Render the passage at the stated side. Back regions must be clear floor/door zones, not 60%-width overlays. Place apparatus and clues in distinct normalized image regions. Use visited-only map labels and no hidden-vault spoilers. The same JSON must drive runtime routes, map rendering, and tests.
+Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboard directions, not a visible control frame. All ports shown below are fixed. A locked door keeps its destination, and shows an actionable explanation when used. Each above-ground stair view looks down: Forward descends, Back climbs. Lower arrival landings continue Forward into the floor and Back returns to the stair. See the explicit port table. No diagonal travel, no duplicated directions, no extra turning frames. Room views may place a forward door off-center if visibly ahead. Render the passage at the stated side. Back regions must be clear floor/door zones, not 60%-width overlays. Place apparatus and clues in distinct normalized image regions. Use visited-only map labels and no hidden-vault spoilers. The same JSON must drive runtime routes, map rendering, and tests.
 
 
 | Level | Room | Forward | Back | Left | Right |
@@ -63,12 +63,12 @@ Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboar
 | 4 | CT-4C Crown Rotunda | CT-4E | CT-4B | — | — |
 | 4 | CT-4D Signal Alcove | — | — | CT-4B | — |
 | 4 | CT-4E Upper Stair Landing | CT-S43 [datumVerified] | CT-4C | — | — |
-| 3 | CT-3A Meridian Hall | CT-3E | CT-3F | — | CT-3B |
-| 3 | CT-3B Bearing Room | CT-3D | — | CT-3A | CT-3C |
-| 3 | CT-3C Map Archive | — | — | CT-3B | — |
-| 3 | CT-3D Observation Gallery | — | CT-3B | — | — |
+| 3 | CT-3A Meridian Hall | CT-3F | CT-3E | CT-3B | — |
+| 3 | CT-3B Bearing Room | — | CT-3D | CT-3C | CT-3A |
+| 3 | CT-3C Map Archive | — | — | — | CT-3B |
+| 3 | CT-3D Observation Gallery | CT-3B | — | — | — |
 | 3 | CT-3E North Landing | CT-3A | CT-S43 | — | — |
-| 3 | CT-3F South Landing | CT-3A | CT-S32 [bearingVerified] | — | — |
+| 3 | CT-3F South Landing | CT-S32 [bearingVerified] | CT-3A | — | — |
 | 2 | CT-2A Drafting Studio | CT-2B | — | — | CT-2D |
 | 2 | CT-2B Projection Room | — | CT-2A | — | CT-2E |
 | 2 | CT-2C Survey Workshop | — | — | CT-2D | — |
@@ -76,14 +76,14 @@ Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboar
 | 2 | CT-2E Records Nook | — | CT-2D | CT-2B | CT-2G |
 | 2 | CT-2F South Landing | CT-2D | CT-S32 | — | — |
 | 2 | CT-2G East Stair Landing | CT-S21 [traverseVerified] | — | CT-2E | — |
-| 1 | CT-1A Ground Rotunda | CT-1G | CT-1D | CT-1C | CT-1B [productsVerified] |
-| 1 | CT-1B Overland Gate | — | — | CT-1A | CT-1H |
-| 1 | CT-1C Warden Office | — | CT-1E | — | CT-1A |
-| 1 | CT-1D Service Corridor | CT-1A | CT-1F [valeAccess] | — | — |
-| 1 | CT-1E Field Locker | CT-1C | — | — | — |
-| 1 | CT-1F Undercroft Access | CT-1D | CT-S10 [valeAccess] | — | — |
-| 1 | CT-1G North Landing | CT-S21 | CT-1A | — | — |
-| 1 | CT-1H Overland Road | — | — | CT-1B | — |
+| 1 | CT-1A Ground Rotunda | CT-1D | CT-1G | CT-1B [productsVerified] | CT-1C |
+| 1 | CT-1B Overland Gate | — | — | CT-1H | CT-1A |
+| 1 | CT-1C Warden Office | CT-1E | — | CT-1A | — |
+| 1 | CT-1D Service Corridor | CT-1F [valeAccess] | CT-1A | — | — |
+| 1 | CT-1E Field Locker | — | CT-1C | — | — |
+| 1 | CT-1F Undercroft Access | CT-S10 [valeAccess] | CT-1D | — | — |
+| 1 | CT-1G North Landing | CT-1A | CT-S21 | — | — |
+| 1 | CT-1H Overland Road | — | — | — | CT-1B |
 | 0 | CT-B1A Undercroft Landing | CT-S10 | CT-B1C | CT-B1B | — |
 | 0 | CT-B1B Survey Vault | — | — | — | CT-B1A |
 | 0 | CT-B1C Service Junction | CT-B1A | CT-B1D | — | CT-B1E |
@@ -101,9 +101,9 @@ Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboar
 | View | Upper landing / port | Lower landing / port | Forward / Back |
 |---|---|---|---|
 | CT-S43 | CT-4E / F | CT-3E / B | CT-3E / CT-4E |
-| CT-S32 | CT-3F / B | CT-2F / B | CT-2F / CT-3F |
-| CT-S21 | CT-2G / F | CT-1G / F | CT-1G / CT-2G |
-| CT-S10 | CT-1F / B | CT-B1A / F | CT-B1A / CT-1F |
+| CT-S32 | CT-3F / F | CT-2F / B | CT-2F / CT-3F |
+| CT-S21 | CT-2G / F | CT-1G / B | CT-1G / CT-2G |
+| CT-S10 | CT-1F / F | CT-B1A / F | CT-B1A / CT-1F |
 | CT-S0B | CT-B1F / B | CT-B2A / B | CT-B2A / CT-B1F |
 
 ### External connections and state
@@ -139,3 +139,7 @@ The fixed CT-2A/B/D/E circulation loop, optional CT-2C, CT-2F, CT-2G, S21 and CT
 ## v0.2.08 — viewpoint correction
 
 The North Landing CT-3E now faces into Meridian Hall: F → CT-3A, B → CT-S43. No room adjacency or gate changes. CT-2F already uses forward to the Central Landing. CT-1G remains the unimplemented Ground Floor boundary; review its arrival orientation when P4 opens. Directions are local to each viewpoint, not a universal compass.
+
+## v0.2.09 — corrected continuous descent
+
+Supersedes the partial v0.2.08 arrival correction. L3 cameras all face south: North Landing F Meridian F South Landing F S32 (bearing gate unchanged), with B reversing each step. From Meridian L leads to Bearing; Bearing R returns, L visits Archive, B visits Gallery. Gallery F returns. L2 arrival already follows F into Central Landing; its intended loop remains. L1 North Landing F leads to the not-yet-open Rotunda, B to S21. Planned L1 cameras and ports are rotated together to keep ground-level descent consistent. Map coordinates, room IDs, architecture and gates are unchanged. The above-ground stair table now matches the actual landing ports. B1/B2 remain unimplemented and must be audited before opening.

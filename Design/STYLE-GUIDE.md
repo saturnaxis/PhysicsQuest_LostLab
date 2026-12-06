@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.08
+Last reviewed release: v0.2.09
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -324,3 +324,8 @@ Distribute switch assemblies around a board or among plausible local apparatus; 
 ## v0.2.08 — survey instruments and arrival orientation
 
 Show a natural forward route into a floor when arriving from a descending stair; the back action returns upstairs. Keep fixed topology and distinguish viewpoint direction from geographic direction. Prefer a compact two-column scope and carriage workspace, with the measured receipt spanning both columns. Show plan-view magnitude as a diagonal vector in the x–y plane, not a single horizontal ruler that can be mistaken for x. Use integer azimuth cylinders (000–359°) on instruments specified to whole degrees, and signed three-digit component cylinders at the stated precision. Numerical clues and verification must share the same dataset, including on checkpoint migration. Avoid gratuitous precision and do not reveal the computed components in the measurement plate. Audit future arrival views before shipping them.
+
+
+## v0.2.09 — continuous descent and fixed camera reciprocity
+
+A forward arrival port is not enough: test the next room’s forward port too. Align all fixed views on a floor with its intended travel direction, independent of map north. Forward proceeds through the arrival corridor; Back reverses it. Side doors use their actual positions relative to the camera. A deliberate circulation loop remains permissible, but a pair of adjacent rooms must not send Forward back and forth. Verify every ordinary same-floor exit against the architectural coordinates and its opposite return port. Test both directions across each staircase, including locked onward doors and checkpoint resume. Match visible doorways and latch indicators to their ports; no shortcuts or dynamic exit reassignment.
