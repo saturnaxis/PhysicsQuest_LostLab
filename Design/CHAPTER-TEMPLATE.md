@@ -28,3 +28,9 @@ For each planned supporting mechanism specify: physical reason the evidence is u
 ### Reusable relay planning check (v0.2.07)
 
 For an electrical maze, provide a stable topology fixture, supply/load/return, 4–5 distributed unlabelled selectors, believable alternate connections, discoverable intact/interrupted contacts, one exhaustively verified solution, and a separately operated actuator with persistent evidence. Specify zoom and touch/keyboard operation. No false label claiming load current in an open circuit. Record the supporting gate separately from its principal course investigation, and ensure checkpoint migration never fabricates evidence.
+
+### Scientific interaction check (v0.2.10)
+
+- Validate that the permitted sequence of physical actions reflects the scientific operation: test every valid permutation for commutative constructions, preserve operand order for noncommutative operations.
+- Couple draggable predictions to precise controls and a compact calculation ledger without displaying the solved answer before verification.
+- Provide safe post-verification comparative exploration when appropriate and preserve evidence across saved state.

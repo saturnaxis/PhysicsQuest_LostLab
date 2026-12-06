@@ -85,3 +85,7 @@ Refine Survey Floor navigation and bearing workspace: North Landing forward ente
 ## v0.2.09 — reciprocal movement
 
 A forward route must advance across at least the first two rooms after a stair; Back reverses it. Ordinary neighboring views on a fixed-facing floor use opposite ports. Use design-coordinate checks and sequential interaction tests, not only reachability.
+
+## v0.2.10 — order-independent vector chains
+
+The optional `draft.order` array stores the seated strip IDs as a unique permutation prefix. `draftSeat`, `draftRelease`, `draftTail`, `draftEndpoint` and `draftReorder` derive the geometry from that sequence. Only the next free strip joins the current endpoint; releasing one frees its descendants without moving their tails. Legacy fixed-order saves retain the contiguous A/B/C prefix; isolated old seats become free at the same positions. Verified old ABC saves migrate intact. After verification a rearrangement button cycles all six complete permutations, preserving the receipt and unlocked S21 gate. The red resultant grip updates signed x and y predictions and cylinders, with a separate z setting. The ledger shows the signed terms in chosen order and player predictions, not their target values.

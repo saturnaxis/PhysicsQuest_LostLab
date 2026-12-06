@@ -63,3 +63,7 @@ Supporting interaction: inspect the wall cabinet, trace a unique complete circui
 ## v0.2.08 — P2 and P3 data revision
 
 New P2 data: 130°, r_xy = 5.20 m, Δz = −1.50 m; the three signed 0.01 m registers verify B = (−3.34, +3.98, −1.50) m. P3 uses C = (+9.34, −6.98, +1.50) m. Original and amended planar resultants remain unchanged. Older untagged saves use the original B/C pair. P4 and P5 remain unimplemented.
+
+### Chapter 2 P3 refinement — v0.2.10 (implemented)
+
+P3 now accepts all six orders of A, B and C, explicitly distinguishing commutativity and associativity of vector addition from the historical route order. The red resultant can be dragged and adjusted with signed cylinders; the visible signed sums connect graphical construction to component arithmetic. The elevation profile follows the chosen chain. A sealed trace can be rearranged without losing the verified R/H comparison. No change to A/B/C datasets, resultant or evidence gates.

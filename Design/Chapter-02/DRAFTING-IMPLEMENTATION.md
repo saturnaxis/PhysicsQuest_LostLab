@@ -23,3 +23,7 @@ Inline SVG grayboxes, immediate switch and drawer state changes, original trace 
 ## v0.2.08 linked survey data
 
 Vector C now depends on the same dataset marker as B. For new expeditions C = (+9.34, −6.98, +1.50) m; legacy C is unchanged. The resultant and next-floor comparison remain unchanged. The circuit maze, drawer, and traversal unlocks are unchanged.
+
+## v0.2.10 refinement
+
+Any vector may be seated at the datum. Append the remaining strips head to tail in any permutation; releasing a strip also releases the dependent chain at current positions. Red-tip dragging updates signed x/y cylinders, with z independent. The ledger shows the ordered component sums and current predictions before verification; the original and amended comparison remains on the verified slip. Post-seal rearrangement preserves evidence. Legacy completed ABC checkpoints migrate to ABC, and incomplete isolated seats are freed in place. No numerical changes. The modal now uses graph/ledger/controls columns at wider viewports. The deferred Crown clue audit is scheduled for v0.2.13.

@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.09
+Last reviewed release: v0.2.10
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -329,3 +329,9 @@ Show a natural forward route into a floor when arriving from a descending stair;
 ## v0.2.09 — continuous descent and fixed camera reciprocity
 
 A forward arrival port is not enough: test the next room’s forward port too. Align all fixed views on a floor with its intended travel direction, independent of map north. Forward proceeds through the arrival corridor; Back reverses it. Side doors use their actual positions relative to the camera. A deliberate circulation loop remains permissible, but a pair of adjacent rooms must not send Forward back and forth. Verify every ordinary same-floor exit against the architectural coordinates and its opposite return port. Test both directions across each staircase, including locked onward doors and checkpoint resume. Match visible doorways and latch indicators to their ports; no shortcuts or dynamic exit reassignment.
+
+## v0.2.10 — graphical constructions and compact calculation ledgers
+
+Scientific apparatus constraints must express physical laws, not arbitrary interface order. For vector addition, preserve every vector's magnitude and direction and accept all valid permutations; distinguish the historical order of an actual route from the mathematical commutativity of its resultant. Only impose order where the physical operation requires it (e.g. an ordered cross product). Let the player seat any free vector at the datum, then each other at the current endpoint; releasing an earlier strip releases dependent downstream strips at their current positions. Reopening verified apparatus preserves the result and may allow safe comparative exploration without awarding evidence twice.
+
+Use direct pointer/touch manipulation of a resultant tip with synchronized numerical registers and visible component projections. Dragging is a graphical prediction, not an automatic verification. Include a clearly readable signed component ledger that displays the operations and current player predictions, not a calculated target before commitment. Permit independent fine adjustment with existing digit cylinders; the vertical component has its own register and profile. On wide screens distribute graph, ledger and controls across three columns; stack on narrow portrait screens, keeping readable text and touch targets. Reveal a short wide receipt only after a successful trial.

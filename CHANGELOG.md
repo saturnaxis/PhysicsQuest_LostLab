@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.10
+
+- Compact the Drafting Floor carriage into responsive graph, ledger and control regions. Drag the red resultant tip with mouse or touch; its signed x/y cylinders and plan projections update together, while z remains independent. Seat A, B or C first, accept all six head-to-tail permutations, release a downstream chain without jumping its tails, and rearrange a sealed trace without invalidating evidence. Display the ordered signed component sums and current predictions without supplying their evaluated target until verification. Preserve both survey datasets, original historical field sequence, map and verified receipts; migrate legacy fixed-order checkpoints. Ground Floor comparator deferred to v0.2.11.
+
 ## 0.2.09
 
 - Correct the two-way forward loop between the Survey North Landing and Meridian Hall by consistently orienting L3 south. Forward continues through the Survey Floor toward S32; Back retraces the stairs. East-wing rooms are reached via Left; the gallery is behind the Bearing Room. Preserve all room IDs, connections, gates, numerical models and checkpoint schemas. Ground landing faces onward (locked at the existing demo boundary); align the planned Ground Floor camera contract. Add forward-chain, reverse-port and cardinal-coordinate regressions. Ground Floor comparator moves to v0.2.10.

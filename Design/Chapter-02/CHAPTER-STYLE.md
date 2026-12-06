@@ -51,3 +51,7 @@ Use a plan-view magnitude diagram with explicit x and y directions, a whole-degr
 ## v0.2.09 — orientation
 
 L3 and planned L1 cameras face south; L4 and L2 face north. Door artwork, side objects and latch indicators must match those local ports. Preserve north-up developer map and intentional Drafting Floor loop.
+
+## v0.2.10 — Drafting bench
+
+Keep the graphical strips distinct and direction-preserving, with a draggable red resultant tip, dashed projections, an order-aware elevation profile and a compact field-paper ledger. Use three columns when space allows; keep the verified slip horizontal. The projection plate distinguishes the historical A/B/C itinerary from the freely ordered mathematical vector sum.

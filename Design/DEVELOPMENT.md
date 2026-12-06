@@ -380,3 +380,7 @@ The dataset marker is carried in the bearing and drafting settings. The model de
 ## v0.2.09 — navigation regression
 
 User reported a forward loop at North Landing/Meridian Hall. The v0.2.08 tests actually asserted that loop. Rotate L3 fixed cameras and ports together, update the design JSON and tests; preserve all IDs, coordinates, gates and checkpoint state. S32 is now forward from South Landing; L2 entry already works. Fix S21 lower arrival and align planned L1 cameras; P4 remains deferred. No scientific changes.
+
+## v0.2.10 — Drafting Floor refinement
+
+Replace the fixed-index seating model with an optional ordered-prefix state; migrate legacy contiguous seats and preserve all verified receipts. Implement red tip dragging with inverse SVG coordinates and pointer capture, signed component synchronization, projection guides, selected-order elevation and a live unsolved component ledger. Compact the modal, preserve digit precision and support post-seal permutation cycling. Tests cover all six permutations in both datasets, release/reattach, malformed order, legacy verification and persistent stair access. The Ground Floor comparator moves to v0.2.11, Vale's tunnel to v0.2.12, and Crown duplicate-example/explicit-alcove cleanup to the lore pass v0.2.13. No physics dataset, fixed map or checkpoint envelope changes.
