@@ -183,3 +183,8 @@ The first correction to the Survey Floor arrival was insufficient: both adjacent
 ### Refining the Drafting Floor (v0.2.10)
 
 Playtesting revealed that the original drafting apparatus unnecessarily required students to place A before B before C, even though the underlying vector sum is commutative. The revised apparatus permits any vector to start the construction, and the intermediate path and elevation profile change with the chosen sequence. The red resultant is directly draggable, as in the datum investigation; its horizontal components synchronize with the numerical controls. To avoid reducing the experience to dragging an arrow, the live ledger explicitly shows the ordered signed component expressions and the student's current prediction. Verification still requires the correct numerical result and recovered evidence. A verified trace can be rearranged to compare all six permutations without undoing progress. The historical route is not changed by the mathematical exercise. A more compact three-column workspace uses the previously developed cylinders, receipt and pointer system. This illustrates how playtesting can reveal an interface constraint that contradicts a course learning objective; the redesign makes that objective part of the gameplay. Learning outcomes remain to be assessed with students.
+
+
+### v0.2.11 — drafting input reliability
+
+A further playtest exposed an intermittent failure when switching from graphical manipulation to fine numerical adjustment. This reinforced the need to test the whole observation–prediction–verification sequence in a single interaction, including interrupted gestures. The model remains exact; the interface now explicitly commits the displayed prediction at trial time.

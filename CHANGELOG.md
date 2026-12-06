@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.11
+
+- Harden the drafting carriage drag-to-cylinder handoff: clear pointer capture on interruption, stop stale mouse motion, commit the displayed signed registers before every trial and replace obsolete rejection feedback when readings change. Commit cylinder taps on pointerup and suppress duplicate compatibility clicks after swipes. No changes to the solution, survey datasets, geometry, evidence gates or checkpoint format. Add browser coverage for interrupted dragging and physical cylinder clicks/taps followed by verification without reopening the apparatus. Ground Floor comparator moves to v0.2.12.
+
 ## 0.2.10
 
 - Compact the Drafting Floor carriage into responsive graph, ledger and control regions. Drag the red resultant tip with mouse or touch; its signed x/y cylinders and plan projections update together, while z remains independent. Seat A, B or C first, accept all six head-to-tail permutations, release a downstream chain without jumping its tails, and rearrange a sealed trace without invalidating evidence. Display the ordered signed component sums and current predictions without supplying their evaluated target until verification. Preserve both survey datasets, original historical field sequence, map and verified receipts; migrate legacy fixed-order checkpoints. Ground Floor comparator deferred to v0.2.11.

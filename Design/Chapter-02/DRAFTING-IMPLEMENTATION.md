@@ -27,3 +27,8 @@ Vector C now depends on the same dataset marker as B. For new expeditions C = (+
 ## v0.2.10 refinement
 
 Any vector may be seated at the datum. Append the remaining strips head to tail in any permutation; releasing a strip also releases the dependent chain at current positions. Red-tip dragging updates signed x/y cylinders, with z independent. The ledger shows the ordered component sums and current predictions before verification; the original and amended comparison remains on the verified slip. Post-seal rearrangement preserves evidence. Legacy completed ABC checkpoints migrate to ABC, and incomplete isolated seats are freed in place. No numerical changes. The modal now uses graph/ledger/controls columns at wider viewports. The deferred Crown clue audit is scheduled for v0.2.13.
+
+
+### v0.2.11 — drafting input reliability
+
+v0.2.11: cancel lost pointer capture; reject unpressed mouse motion; commit signed cylinder readings before seal; invalidate stale feedback. Regression must verify the drag → rejected trial → exact click/tap or keyboard adjustment → successful seal sequence without reopening the workspace.

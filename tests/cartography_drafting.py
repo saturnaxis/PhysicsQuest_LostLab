@@ -14,9 +14,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  f=Path(tmp)/'old.json';f.write_text(json.dumps(dict(format='lost-laboratory-checkpoint',version=5,gameVersion='0.2.06',activeArea='cartography-tower',progress=legacy)))
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  for w,h in [(1280,800),(844,390),(390,844),(667,375),(360,640)]:
+  if os.environ.get("LAB_VIEWPORT") and w!=int(os.environ["LAB_VIEWPORT"]):continue
   q=b.new_page(viewport={'width':w,'height':h},accept_downloads=True,reduced_motion='reduce',has_touch=w<1000);q.set_default_timeout(7000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
   if os.environ.get('LAB_EMBEDDED_TEST')=='1':
-   html=(root/'dist/index.html').read_text().replace('<head>','<head><script>const mem={};Object.defineProperty(window,"localStorage",{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=String(v),removeItem:k=>delete mem[k]}})</script>',1);q.set_content(html,timeout=30000)
+   html=Path(os.environ.get('LAB_TEST_HTML',str(root/'dist/index.html'))).read_text().replace('<head>','<head><script>const mem={};Object.defineProperty(window,"localStorage",{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=String(v),removeItem:k=>delete mem[k]}})</script>',1);q.set_content(html,timeout=30000)
   else:q.goto((root/'dist/index.html').as_uri(),timeout=20000)
   def click(s):q.locator(s).click();assert not errors,errors
   def room(n):expect(q.locator('#room h2')).to_have_text(n)
@@ -51,11 +52,36 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
   assert abs(reel('x')-8)<.25 and abs(reel('y')-3)<.25,(w,reel('x'),reel('y'))
   expect(q.locator('#draftLedger .draft-prediction').nth(0)).to_have_text(f'{reel("x"):.2f} m')
   click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('X carriage')
+  # Interrupt an actual mouse drag by losing capture before the pointer is released
+  # outside the graph. Subsequent motion without a pressed button must not change
+  # the red vector or the signed registers. This exercises a previously missing path.
+  if w==1280:
+   grip=q.locator('[data-draft-resultant]').last;box=grip.bounding_box();start=[box['x']+box['width']/2,box['y']+box['height']/2]
+   q.locator('#draftPlot').evaluate("host=>host.addEventListener('pointerdown',e=>host.dataset.testPointer=e.pointerId,{once:true})")
+   q.mouse.move(*start);q.mouse.down();q.mouse.move(start[0]+8,start[1]+4)
+   q.locator('#draftPlot').evaluate('host=>host.releasePointerCapture(Number(host.dataset.testPointer))')
+   box=q.locator('#draftVerify').bounding_box();q.mouse.move(box['x']+5,box['y']+5);q.mouse.up()
+   prior=(reel('x'),reel('y'));q.mouse.move(*start);assert (reel('x'),reel('y'))==prior,'Lost capture left a live drag'
+  # Swiping a cylinder one detent must update exactly once, not also count as a tap.
+  cylinder=q.locator('[data-draft-reel="z"] .digit-cylinder').last
+  cylinder.scroll_into_view_if_needed();box=cylinder.bounding_box();sx=box['x']+box['width']/2;sy=box['y']+box['height']/2;initial=int(cylinder.inner_text())
+  if w==1280:
+   q.mouse.move(sx,sy);q.mouse.down();q.mouse.move(sx,sy-20,steps=3);q.mouse.up()
+  else:
+   c=q.context.new_cdp_session(q);c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':sx,'y':sy}]});c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':sx,'y':sy-20}]});c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});c.detach()
+  expect(cylinder).to_have_text(str((initial+1)%10))
   def digits(key,v):
    g=q.locator('[data-draft-reel="'+key+'"]');s=f'{round(abs(v)*100):04d}'
-   for i,n in enumerate(s):g.locator('.digit-cylinder').nth(i).press(n)
+   for i,n in enumerate(s):
+    btn=g.locator('.digit-cylinder').nth(i)
+    if os.environ.get('LAB_POINTER_REELS')=='1':
+     for _ in range((int(n)-int(btn.inner_text()))%10):
+      if w==1280:btn.click()
+      else:btn.tap()
+     assert btn.inner_text()==n,(w,key,i,n,btn.inner_text())
+    else:btn.press(n)
    if (g.locator('.ct-sign').inner_text()=='−')!=(v<0):g.locator('.ct-sign').click()
-  digits('x',rx);digits('y',ry);digits('z',2);click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Z carriage');digits('z',rz);click('#draftVerify');expect(q.locator('#draftReceipt')).to_contain_text('S21 released');expect(q.locator('#draftReceipt')).to_contain_text('13.00 m');old_order=q.locator('#draftLedger .draft-ledger-title span').inner_text();click('#draftReorder');assert q.locator('#draftLedger .draft-ledger-title span').inner_text()!=old_order;expect(q.locator('#draftReceipt')).to_contain_text('S21 released');assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');
+  digits('x',rx);digits('y',ry);expect(q.locator('#draftLedger .draft-prediction').nth(0)).to_have_text('12.00 m');expect(q.locator('#draftLedger .draft-prediction').nth(1)).to_have_text('5.00 m');digits('z',2);click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Z carriage');digits('z',rz);click('#draftVerify');expect(q.locator('#draftReceipt')).to_contain_text('S21 released');expect(q.locator('#draftReceipt')).to_contain_text('13.00 m');old_order=q.locator('#draftLedger .draft-ledger-title span').inner_text();click('#draftReorder');assert q.locator('#draftLedger .draft-ledger-title span').inner_text()!=old_order;expect(q.locator('#draftReceipt')).to_contain_text('S21 released');assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');
   if os.environ.get('LAB_LAYOUT_SCREENSHOTS'):q.screenshot(path=f'/tmp/draft207-{w}.png')
   click('#closeHouseDetail');move('F');move('R');move('R');move('F');room('Ground stair');move('F');room('North Landing');expect(q.locator('#ctStatus')).to_contain_text('Drafting Floor complete');q.locator('[data-ct-dir="F"]').press('Enter');expect(q.locator('#ctStatus')).to_contain_text('not yet open');move('B');room('Ground stair');move('F');room('North Landing');click('#menuButton');click('#saveCheckpointButton');
   with q.expect_download() as out:click('#exportCheckpoint')

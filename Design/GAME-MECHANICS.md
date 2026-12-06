@@ -89,3 +89,8 @@ A forward route must advance across at least the first two rooms after a stair; 
 ## v0.2.10 — order-independent vector chains
 
 The optional `draft.order` array stores the seated strip IDs as a unique permutation prefix. `draftSeat`, `draftRelease`, `draftTail`, `draftEndpoint` and `draftReorder` derive the geometry from that sequence. Only the next free strip joins the current endpoint; releasing one frees its descendants without moving their tails. Legacy fixed-order saves retain the contiguous A/B/C prefix; isolated old seats become free at the same positions. Verified old ABC saves migrate intact. After verification a rearrangement button cycles all six complete permutations, preserving the receipt and unlocked S21 gate. The red resultant grip updates signed x and y predictions and cylinders, with a separate z setting. The ledger shows the signed terms in chosen order and player predictions, not their target values.
+
+
+### v0.2.11 — drafting input reliability
+
+Drafting resultant capture is released on completion, cancellation or capture loss. Cylinder edits and verification commit all visible signed values and stop an active drag. Rejection feedback is marked stale on changes. The exact 0.01 m model, order permutations and persistent seal are unchanged.

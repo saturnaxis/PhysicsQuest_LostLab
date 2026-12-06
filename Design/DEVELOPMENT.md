@@ -384,3 +384,8 @@ User reported a forward loop at North Landing/Meridian Hall. The v0.2.08 tests a
 ## v0.2.10 — Drafting Floor refinement
 
 Replace the fixed-index seating model with an optional ordered-prefix state; migrate legacy contiguous seats and preserve all verified receipts. Implement red tip dragging with inverse SVG coordinates and pointer capture, signed component synchronization, projection guides, selected-order elevation and a live unsolved component ledger. Compact the modal, preserve digit precision and support post-seal permutation cycling. Tests cover all six permutations in both datasets, release/reattach, malformed order, legacy verification and persistent stair access. The Ground Floor comparator moves to v0.2.11, Vale's tunnel to v0.2.12, and Crown duplicate-example/explicit-alcove cleanup to the lore pass v0.2.13. No physics dataset, fixed map or checkpoint envelope changes.
+
+
+### v0.2.11 — drafting input reliability
+
+User reported rejection after dragging and fine-tuning until reopening the apparatus. A routine desktop drag/click sequence passed on v0.2.10; missing lostpointercapture cleanup was identified as a possible failure path. v0.2.11 hardens gesture termination and commits the visible register state before verification. The browser regression exercises interrupted capture, mouse/touch edits, rejection followed by correction and successful verification in a single dialog. An interrupted-capture browser regression reproduced stale drag motion in v0.2.10. Physical touch taps exposed another unreliable input path; cylinder taps now commit on pointerup rather than relying on synthesized click, while swipes commit only their detents and keyboard input remains available. No change to numerical tolerances or checkpoints.

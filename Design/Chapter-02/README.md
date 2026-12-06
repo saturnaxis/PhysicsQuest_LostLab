@@ -5,7 +5,7 @@
 - [Chapter style](CHAPTER-STYLE.md) and [art/audio/animation production inventory](ART-AUDIO-ANIMATION.md): local architecture, scene framing, moving layers, music briefs, ambient sounds and tools.
 - [Puzzle contracts](PUZZLE-CONTRACTS.md): linked P1–P5 numerical model, course sections, clues, feedback, acceptance criteria.
 - [Lore guide](LORE-GUIDE.md): proposed historical records and alternate departure sequence.
-- [Development roadmap](DEVELOPMENT-ROADMAP.md): v0.2.00–0.2.15 incremental releases. [Design validation](DESIGN-VALIDATION.txt) is not runtime testing.
+- [Development roadmap](DEVELOPMENT-ROADMAP.md): v0.2.00–0.2.18 incremental releases. [Design validation](DESIGN-VALIDATION.txt) is not runtime testing.
 
 Every player completes P1–P4. Harlan's overland route or Vale's optional vault/tunnel P5 leads to different Chapter 3 entrances. The collapse is persistent locally; forward escape clues are accessible. No new music or assets have been generated yet. Read the [global guide](../STYLE-GUIDE.md), [mechanics](../GAME-MECHANICS.md) and [story bible](../STORY-BIBLE.md) first.
 
