@@ -111,3 +111,8 @@ Approved 25×25 fixture in Circuit-Maze/ supplies notebook C only when the five 
 ## v0.2.08 — current P2/P3 data contract (supersedes old default values)
 
 New expeditions use dataset `v2`: r_xy = 5.20 m, θ = 130° measured counterclockwise from east, Δz = −1.50 m. The azimuth is three integer cylinders; signed component cylinders are fixed at 0.01 m. Compute x = r_xy cos θ, y = r_xy sin θ, round once to the displayed resolution, then carry B = (−3.34, +3.98, −1.50) m. C = (+9.34, −6.98, +1.50) m; A and H unchanged. Therefore R = (12,5,0) m, H = (5,12,0) m and the planned P4 comparator remains unchanged. Older untagged checkpoints retain the previous B = (−3,4,−2) m and C = (9,−7,2) m, original 126.9° azimuth and tenth-degree register. The historical specifications above describe that legacy dataset, not the current default. Never mix the two record sets.
+
+## v0.2.12 — P4 implemented
+
+P4 uses exact R/H from either P3 dataset and the ordered model in GROUND-IMPLEMENTATION.md. Projection and included angle can be manipulated directly and refined with cylinders; area magnitude and normal use separate controls. The receipt reports dot, cross, projection and angle. A separate test lever seals the certified R × H record. The optional post-seal reversal shows H × R while preserving the official receipt. Overland gate requires all four verified common investigations; road commit records `ct-departure-v1`. Vale’s hatch remains closed until P5.
+

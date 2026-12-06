@@ -105,3 +105,8 @@ Projection Room: use a wall-mounted ebonite/brass relay cabinet with a blank 25 
 ## v0.2.08 — bearing artwork brief
 
 When replacing graybox art, retain the compact geometry and physically visible plan-view magnitude, with the angle measured counterclockwise from east. Do not revert to a straight ruler suggesting the x component. No audio or final artwork changes in this release.
+
+## v0.2.12 — Ground graybox inventory
+
+Ground Rotunda, gate, office, corridor, locker and road use provisional illustrated SVG scenes. Sealed comparator reveals schematic dual projection traces and gate indicator. Plan for photographic pivoting arms, projection carriage, normal disc, stamp and gate interlock in the dedicated artwork pass. Existing room bed and detent/paper/latch/step cues remain; overland road uses the existing forest ambience. Dedicated music, realistic moving parts and detailed sound layers remain deferred.
+

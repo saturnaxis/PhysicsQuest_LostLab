@@ -214,12 +214,12 @@ function setupJournalHints() {
     const picker = $('hintTopic');
     const reveal = $('revealHint');
     const list = $('hintList');
-    const notes = ctState ? [['Datum table','Displacement joins start to finish, not the total distance walked.','Use √(x²+y²) and atan2(y,x) in degrees.','Use the two perpendicular lengths on the calibration slip.'],['Bearing carriage','The plan-view displacement is the magnitude in the x–y plane, not the x-component or slant distance.','Resolve the horizontal azimuth using sine and cosine in degrees; the staff supplies the signed vertical displacement.','Check the signs against the fixed east/north/up axes.'],['Original traverse','Translate displacement strips without changing their directions or lengths.','Add the east, north and up components independently.','Use the two verified slips and the original third record; compare the amended trace at the same datum.']] : houseState ? houseHints() : marginNotes();
+    const notes = ctState ? [['Datum table','Displacement joins start to finish, not the total distance walked.','Use √(x²+y²) and atan2(y,x) in degrees.','Use the two perpendicular lengths on the calibration slip.'],['Bearing carriage','The plan-view displacement is the magnitude in the x–y plane, not the x-component or slant distance.','Resolve the horizontal azimuth using sine and cosine in degrees; the staff supplies the signed vertical displacement.','Check the signs against the fixed east/north/up axes.'],['Original traverse','Translate displacement strips without changing their directions or lengths.','Add the east, north and up components independently.','Use the two verified slips and the original third record; compare the amended trace at the same datum.'],['Alignment comparator','Compare both traces from the common origin.','Compute the dot product and divide by the first magnitude for the projection; use cos⁻¹ for the included angle.','For R × H use RxHy − RyHx, and use the sign for the normal direction.']] : houseState ? houseHints() : marginNotes();
     let level = 0;
     const labels = ['Concept', 'Equation', 'Substitution check'];
     picker.innerHTML = notes.map(([name], index) => `<option value="${index}">${esc(name)}</option>`).join('');
     const topicRoom = state.room === roofClimbRoom ? roofRoomIndex : state.room === launcherPassageRoom ? 3 : state.room;
-    picker.value = String(ctState ? (ctState.bearingVerified?2:ctState.datumVerified?1:0) : houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
+    picker.value = String(ctState ? (ctState.traverseVerified?3:ctState.bearingVerified?2:ctState.datumVerified?1:0) : houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
     function resetHints() {
         level = 0;
         list.replaceChildren();
@@ -243,7 +243,7 @@ function setupJournalHints() {
     resetHints();
 }
 $('objectivesButton').onclick = () => {
-    if(ctState){$('missionChapter').textContent='CHAPTER 2 · VECTORS';$('missionTitle').textContent=ctState.traverseVerified?'Continue to the ground landing':ctState.bearingVerified?'Reconstruct the original traverse':ctState.datumVerified?'Recover the signed bearing':'Restore the survey datum';$('missionDescription').textContent=ctState.bearingVerified?'Recover the original field record, assemble the traverse and compare the amended trace.':ctState.datumVerified?'Sight the reference fiducial, resolve the horizontal and vertical components, and verify the carriage.':'Recover the calibration instructions and seat the datum clamp to release the stair.';$('progress').max=3;$('progress').value=ctState.done.filter(Boolean).length;$('progressText').textContent=`${$('progress').value} / 3 available investigations verified`;$('seedText').textContent=ctState.seed;$('objectiveList').innerHTML=['Verify datum A','Verify bearing B','Verify original traverse R'].map((t,i)=>'<li>'+(ctState.done[i]?'✓ ':'')+t+'</li>').join('');$('roofObjective').textContent='The Ground Floor and lower investigations are reserved for later releases.';$('objectivesDialog').showModal();return;}
+    if(ctState){$('missionChapter').textContent='CHAPTER 2 · VECTORS';$('missionTitle').textContent=ctState.departure?'Overland departure recorded':ctState.productsVerified?'Choose the departure route':ctState.traverseVerified?'Compare the two survey directions':ctState.bearingVerified?'Reconstruct the original traverse':ctState.datumVerified?'Recover the signed bearing':'Restore the survey datum';$('missionDescription').textContent=ctState.productsVerified?'The shared comparison is certified. Follow the museum road.':ctState.traverseVerified?'Use the ordered comparator to resolve projection, angle and oriented area.':ctState.bearingVerified?'Recover the original field record, assemble the traverse and compare the amended trace.':ctState.datumVerified?'Sight the reference fiducial, resolve the horizontal and vertical components, and verify the carriage.':'Recover the calibration instructions and seat the datum clamp to release the stair.';$('progress').max=4;$('progress').value=ctState.done.filter(Boolean).length;$('progressText').textContent=`${$('progress').value} / 4 available investigations verified`;$('seedText').textContent=ctState.seed;$('objectiveList').innerHTML=['Verify datum A','Verify bearing B','Verify original traverse R','Verify alignment comparison'].map((t,i)=>'<li>'+(ctState.done[i]?'✓ ':'')+t+'</li>').join('');$('roofObjective').textContent='The overland route is playable; the underground passage is reserved for the next release.';$('objectivesDialog').showModal();return;}
     $('missionChapter').textContent = houseState ? 'CHAPTER 1 · UNITS AND MEASUREMENT' : 'CHAPTER 4 · MOTION IN 2D AND 3D';
     $('missionTitle').textContent = houseState ? 'Return the instrument to service' : 'Restore the coastal signal station';
     $('missionDescription').textContent = houseState ? 'Fit the shaft collar, verify the output interval and file the service certificate.' : 'Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.';
@@ -342,7 +342,7 @@ function renderJournal(book, initial = 'evidence') {
         sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}" data-record-kind="${esc(entry.kind)}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
     });
     sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(progress.notes || 'No notes entered.')}</p></article>`);
-    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${area===tower?'pilot investigations verified':isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
+    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${area===tower?'investigations verified':isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
     function select(key) {
         for (const button of $('journalTabs').querySelectorAll('button')) {
             const active = button.dataset.page === key;
@@ -352,7 +352,7 @@ function renderJournal(book, initial = 'evidence') {
     }
     for (const button of $('journalTabs').querySelectorAll('button'))
         button.onclick = () => select(button.dataset.page);
-    $('exportCsv').textContent = area===tower?'Export datum trials CSV':isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
+    $('exportCsv').textContent = area===tower?'Export investigation trials CSV':isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
     $('exportCsv').disabled = area===tower?!progress.entries.some(e=>e.kind==='Trial'):isHouse ? !progress.entries.some(entry => entry.kind === 'Trial') : !progress.lastLaunch;
     select(initial);
 }
@@ -366,7 +366,7 @@ function download(name, text, type) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportJournalMarkdown({area, progress}) {
-    if(area===tower){download('ch02-'+progress.seed+'-journal.md',[`# Chapter 2 · Cartography Tower — ${progress.seed}`,`Version: ${VERSION}`,`Datum investigation: ${progress.datumVerified?'verified':'not verified'}`,`Bearing investigation: ${progress.bearingVerified?'verified':'not verified'}`, `Traverse investigation: ${progress.traverseVerified?'verified':'not verified'}`, 'Chapter 2 in development; lower investigations not yet open.', '', '## Field record',...progress.entries.flatMap(e=>['### '+e.kind+': '+e.title,formatData(e.data),'']), '## Working notes',progress.notes].join('\n'),'text/markdown');return;}
+    if(area===tower){download('ch02-'+progress.seed+'-journal.md',[`# Chapter 2 · Cartography Tower — ${progress.seed}`,`Version: ${VERSION}`,`Datum investigation: ${progress.datumVerified?'verified':'not verified'}`,`Bearing investigation: ${progress.bearingVerified?'verified':'not verified'}`, `Traverse investigation: ${progress.traverseVerified?'verified':'not verified'}`, `Alignment comparison: ${progress.productsVerified?'verified':'not verified'}`, `Departure: ${progress.departure??'not recorded'}`, 'Chapter 3 and the underground route are not yet playable.', '', '## Field record',...progress.entries.flatMap(e=>['### '+e.kind+': '+e.title,formatData(e.data),'']), '## Working notes',progress.notes].join('\n'),'text/markdown');return;}
     if (area.id === arrivalArea) {
         download('arrival-hall-journal.md', ['# Arrival Hall', ...progress.entries.flatMap(entry =>
             ['', '## ' + (entry.kind ?? 'Observation') + ': ' + entry.title, entry.data])].join('\n'), 'text/markdown');
@@ -386,7 +386,13 @@ function exportJournalMarkdown({area, progress}) {
     download(`${station.exportPrefix}-${progress.seed}-journal.md`, lines.join('\n'), 'text/markdown');
 }
 function exportJournalCsv({area, progress}) {
-    if(area===tower){download('ch02-datum-trials.csv',['plate_deg,rail1_deg,rail2_deg,joined,angle_deg,length_m,accepted',...progress.entries.filter(e=>e.kind==='Trial').map(({data:d})=>[d.plate,d.a,d.b,d.joined,d.angle,d.length,d.accepted].join(','))].join('\n'),'text/csv');return;}
+    if(area===tower){
+        const fields=['plate','a','b','joined','angle','length','accepted','x','y','z','sighted','dataset','order','first','second','projection','area','normal'];
+        const headings=['plate_deg','rail1_deg','rail2_deg','joined','angle_deg','length_m','accepted','x_m','y_m','z_m','sighted','dataset','addition_order','arm_I','arm_II','projection_m','area_m2','normal_z'];
+        const cell=v=>`"${String(v??'').replaceAll('"','""')}"`;
+        const rows=[['investigation',...headings],...progress.entries.filter(e=>e.kind==='Trial').map(e=>[e.title,...fields.map(k=>e.data?.[k])])];
+        download('ch02-investigation-trials.csv',rows.map(row=>row.map(cell).join(',')).join('\n')+'\n','text/csv');return;
+    }
     if (area === house) {
         download(`${house.exportPrefix}-${progress.seed}-trials.csv`, houseJournalCsv(progress), 'text/csv');
         return;
@@ -402,7 +408,7 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 
 function paintPhysicalInventory() {
     const box = $('physicalInventory');
-    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.datumVerified?ctReceipt():'')+(ctState.bearingVerified?ctBearingReceipt():'')+(ctState.traverseVerified?draftReceipt():'');return;}
+    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.datumVerified?ctReceipt():'')+(ctState.bearingVerified?ctBearingReceipt():'')+(ctState.traverseVerified?draftReceipt():'')+(ctState.productsVerified?productsReceipt():'');return;}
     const h = arrivalHouseActive ? arrival?.house : !arrivalActive ? houseState : null;
     const a = arrivalActive || arrivalHouseActive ? arrival : null;
     box.hidden = !h && !a;

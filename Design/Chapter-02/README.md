@@ -1,5 +1,5 @@
 # Chapter 2 — Cartography Tower
-**Status:** v0.2.09 Crown, Survey and Drafting Floor playable, including the Observation Gallery three-reflector optical evidence gate and the Projection Room circuit maze. Chapter 1 baseline v0.1.75 is preserved. All L4, L3 and L2 rooms, S43, S32 and S21, and the Ground Floor North Landing are playable. P4/P5 remain planned. See [Drafting implementation](DRAFTING-IMPLEMENTATION.md). See [pilot history](PILOT-IMPLEMENTATION.md) and [Survey Floor implementation](SURVEY-IMPLEMENTATION.md).
+**Status:** v0.2.12 — all four common investigations and the overland route are playable, including optical/circuit evidence gates and the ordered alignment comparator. Chapter 1 baseline v0.1.75 is preserved. See [Ground implementation](GROUND-IMPLEMENTATION.md), [Drafting implementation](DRAFTING-IMPLEMENTATION.md), [Survey implementation](SURVEY-IMPLEMENTATION.md) and [pilot history](PILOT-IMPLEMENTATION.md). P5 (Vale’s underground route) and final art are planned.
 
 - [Fixed map](CARTOGRAPHY-TOWER-MAP.md) and [machine-readable topology](cartography-map.json) (37 logical rooms and five stair views). These are the detailed specifications, not a new runtime graph.
 - [Chapter style](CHAPTER-STYLE.md) and [art/audio/animation production inventory](ART-AUDIO-ANIMATION.md): local architecture, scene framing, moving layers, music briefs, ambient sounds and tools.
@@ -11,4 +11,4 @@ Every player completes P1–P4. Harlan's overland route or Vale's optional vault
 
 ## Current refinement
 
-See [Survey refinement](SURVEY-REFINEMENT.md) for the active data contract and navigation adjustment. The v0.2.09 navigation correction supersedes the earlier arrival ports. P4 remains the next development milestone (v0.2.10).
+See [Survey refinement](SURVEY-REFINEMENT.md) for the active data contract and navigation adjustment. The v0.2.09 navigation correction supersedes the earlier arrival ports. P4 is implemented in v0.2.12; P5 is the next milestone (v0.2.13).

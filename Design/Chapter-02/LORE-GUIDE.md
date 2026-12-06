@@ -67,3 +67,8 @@ The Observation Gallery shutters protect the historical measurement scales. The 
 ## v0.2.07 shipped records
 
 The sealed drawer preserves Vale’s original C strip. His drafting note asks that signed elevation entries survive the revision; Harlan’s authorized amendment requests comparison at a common datum. The independently recovered H trace and verified original result demonstrate unequal direction, not culpability. Optional workshop copy jacket has a blank reconciliation endorsement. Future canon and both departure routes remain unchanged. Crown duplicate example and explicit directions to the Signal Alcove remain deferred to v0.2.12.
+
+## v0.2.12 — Ground narrative shipped
+
+Comparator proves the direction discrepancy, not culpability. Harlan’s official order explains his rationale and records the closure warning; Vale’s retained note claims an independent underground copy and accepts that the warning may have merit. Locker register and maintenance notice prepare P5, not an available key or secret route yet. Overland roadside record and logbook preserve the official route and note that the independent copy remains unexamined.
+

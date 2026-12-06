@@ -55,3 +55,8 @@ L3 and planned L1 cameras face south; L4 and L2 face north. Door artwork, side o
 ## v0.2.10 — Drafting bench
 
 Keep the graphical strips distinct and direction-preserving, with a draggable red resultant tip, dashed projections, an order-aware elevation profile and a compact field-paper ledger. Use three columns when space allows; keep the verified slip horizontal. The projection plate distinguishes the historical A/B/C itinerary from the freely ordered mathematical vector sum.
+
+## v0.2.12 — Ground comparator
+
+Provisional broad rotunda with bench-mounted two-arm comparison board; programmatic graph and ledger, draggable projection/angle, three-column responsive layout, wide receipt. Use amber physical grips, contrasting original rose and amended blue, normal symbols out/into plane. Local handbook and brass ordered-arm plate explain principles, not numeric solutions. South-facing landing, east gate on left, west office on right.
+

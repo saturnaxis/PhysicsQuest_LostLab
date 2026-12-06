@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.12
+
+- Complete Cartography Tower’s four-floor main route: fixed Ground Floor map, ordered alignment comparator with draggable projection and angle, precise digit cylinders, signed normal, component ledger, verified dot/cross-product receipt, reversible post-seal demonstration, Harlan overland gate and departure logbook. Preserve both survey datasets and migrate old checkpoints; reserve Vale’s service hatch and tunnel for v0.2.13. Update local clues, objective/journal/map integration, forest ambience on the road and the Design library. No Chapter 3 implementation or final art yet.
+
 ## 0.2.11
 
 - Harden the drafting carriage drag-to-cylinder handoff: clear pointer capture on interruption, stop stale mouse motion, commit the displayed signed registers before every trial and replace obsolete rejection feedback when readings change. Commit cylinder taps on pointerup and suppress duplicate compatibility clicks after swipes. No changes to the solution, survey datasets, geometry, evidence gates or checkpoint format. Add browser coverage for interrupted dragging and physical cylinder clicks/taps followed by verification without reopening the apparatus. Ground Floor comparator moves to v0.2.12.

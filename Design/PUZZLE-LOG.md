@@ -15,7 +15,7 @@ Developer/instructor only. Stable catalog IDs here are documentation identifiers
 | 2A | Crown | Set datum and graphical resultant | A, unlock stair | Shipped in v0.2.00; [P1](Chapter-02/PUZZLE-CONTRACTS.md) |
 | 2B | Survey | Resolve signed components from range/bearing/elevation | B, verify carriage | Shipped v0.2.05; [P2](Chapter-02/PUZZLE-CONTRACTS.md) |
 | 2C | Drafting | Combine A/B/C, compare original R and revised H | Traverse receipt | Shipped v0.2.07; P3 |
-| 2D | Ground | Dot/cross, projection, orientation comparison | Both routes unlocked | Designed; P4 |
+| 2D | Ground | Dot/cross, projection, orientation comparison | Common comparison certified; overland gate unlocked (tunnel planned) | Implemented v0.2.12; P4 |
 | 2E | Vale tunnel | Reconstruct separate signed traverse to intact shaft | Vault copy, collapse, escape, optional route | Designed; P5 |
 | 3A | Museum | Compare level/incline motion, predict trigger time using position/time data | Timing module concept | Concept; not a fixed puzzle |
 | 4A | Survey Office | Relative coordinates and receiver alignment | Receiver beacon | Prototype; `surveyAlignment` |
@@ -72,3 +72,8 @@ P3 now accepts all six orders of A, B and C, explicitly distinguishing commutati
 ### v0.2.11 — drafting input reliability
 
 P3 input reliability refinement only: approximate graphical construction, signed precision adjustment and immediate verification. Dataset, target, order freedom, evidence and stair unlock unchanged.
+
+### v0.2.12 — P4 implemented
+
+Ordered comparator: R and H from prior receipt; evaluate dot product, projection, angle and cross area/normal. Read 0.01 m, 0.1° and integer m²; do not enter dot product redundantly. Correct seal releases the overland gate. The reversal demonstration shows noncommutativity without loss of evidence. P5 remains planned. See [Ground implementation](Chapter-02/GROUND-IMPLEMENTATION.md).
+

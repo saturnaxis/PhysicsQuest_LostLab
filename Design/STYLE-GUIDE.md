@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.11
+Last reviewed release: v0.2.12
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -340,3 +340,8 @@ Use direct pointer/touch manipulation of a resultant tip with synchronized numer
 ## v0.2.11 — mixed-input verification
 
 Physical dragging and precision cylinders must represent one current prediction. Terminate a drag on pointerup, pointercancel and lostpointercapture; ignore unpressed mouse movement and terminate the graphical gesture before precision input or verification. Commit the visible signed register values before checking the scientific model. Changing a prediction invalidates previous rejection feedback, not the saved evidence. Test an approximate drag, rejected trial, click/tap or keyboard fine adjustment and successful trial without closing the apparatus. Include interrupted pointer capture and legacy checkpoints. Never broaden acceptance tolerances to hide an input bug.
+
+## v0.2.12 — Ordered comparator and departure
+
+Use a compact geometry/ledger/control workspace for related vector operations. Prior verified inputs transfer automatically; display the calculation method without evaluating the answer before the trial. A noncommutative operation must distinguish operand order: the player may seat either arm first, but the specified historical R × H record has a fixed order. After certification, a read-only reversal demonstration shows invariant dot/angle and opposite normal without mutating the sealed receipt. Keep numerical scale and direction labels live, physical grip alternatives and precise cylinders synchronized, and test mixed input including loss of capture. Use a wide receipt across the workspace. Departures record an actual route at a physical boundary; do not claim a future area is playable.
+

@@ -389,3 +389,8 @@ Replace the fixed-index seating model with an optional ordered-prefix state; mig
 ### v0.2.11 — drafting input reliability
 
 User reported rejection after dragging and fine-tuning until reopening the apparatus. A routine desktop drag/click sequence passed on v0.2.10; missing lostpointercapture cleanup was identified as a possible failure path. v0.2.11 hardens gesture termination and commits the visible register state before verification. The browser regression exercises interrupted capture, mouse/touch edits, rejection followed by correction and successful verification in a single dialog. An interrupted-capture browser regression reproduced stale drag motion in v0.2.10. Physical touch taps exposed another unreliable input path; cylinder taps now commit on pointerup rather than relying on synthesized click, while swipes commit only their detents and keyboard input remains available. No change to numerical tolerances or checkpoints.
+
+### v0.2.12 — Ground Floor and main-route completion
+
+Added ordered vector-products model, Ground Floor renderer, local records, two-arm physical controls, projection and angle pointer capture, signed normal, cylinder settings, responsive ledger and full-width receipt. Added six room locations beyond the existing North Landing without altering the approved topology. Gate and departure evidence are validated against actual settings and earlier receipts; old checkpoint envelopes migrate with a fourth completion flag. The road commits only once, with a future Chapter 3 front-entry ID and an explicit development boundary. Underpass access is deferred. Reuse existing room/forest ambience and cues; no new audio files. See Chapter-02/GROUND-IMPLEMENTATION.md.
+

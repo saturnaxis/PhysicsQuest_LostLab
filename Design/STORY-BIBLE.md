@@ -44,3 +44,8 @@ The original field notebook is recovered from a sealed drawer in the Projection 
 ## v0.2.08 — survey record continuity
 
 The new survey edition changes instrument readings, not narrative events or the original and amended survey directions. Legacy expedition records remain internally consistent. No new lore revelations or departure routes are shipped here.
+
+## v0.2.12 — Ground evidence and overland boundary
+
+New shipped evidence: the comparator certifies different original and amended directions, not their cause. Harlan’s order identifies the museum road as authorized and reports the old passage’s structural concerns. Vale’s note claims a separate copy was retained below the tower and acknowledges the warning may be justified. The official roadside dispatch does not include the underground copy. The player may record the overland departure; the museum entrance itself and Vale’s underground route are not yet playable. Neither witness is conclusively vindicated.
+

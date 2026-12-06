@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.2.00.** Chapter 1 remains frozen at v0.1.75; Chapter 2 Crown datum pilot is playable, with the rest of the design still planned. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
+**Current executable: v0.2.12.** Chapter 1 remains frozen at v0.1.75; Cartography Tower’s four common investigations and overland departure are playable. The optional underground route and final art remain planned. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
 
 ## Document ownership
 

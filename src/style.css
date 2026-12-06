@@ -2041,3 +2041,16 @@ body {
  .ct-draft-workspace .ct-bearing-reel{gap:1px;}
 }
 @media(min-width:601px) and (max-width:759px){.draft-visual{grid-row:1/span 2;}.draft-evidence,.draft-controls{grid-column:2;}}
+/* P4: compact ordered comparator, using the established digit cylinders. */
+#houseDetail:has(.ct-products-workspace){width:min(1020px,calc(100vw - 16px));max-height:94dvh}
+.ct-products-workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.93fr) minmax(0,1.1fr);gap:8px 12px;align-items:start}
+.ct-products-workspace section{min-width:0;display:grid;gap:5px;align-content:start}
+#productsPlot svg{width:100%;max-height:40dvh;display:block;touch-action:none}#productsPlot [data-product-grip]{cursor:grab}
+.product-seats{display:grid;grid-template-columns:1fr 1fr;gap:5px}.product-seats button{padding:5px 6px}
+#productsLedger p{margin:0 0 4px;line-height:1.3}#productsLedger{font-size:.84rem} .ct-products-workspace small{font-size:.76rem;line-height:1.3}
+.product-reel>span{flex-basis:100%;font-size:.8rem}.product-reel .ct-bearing-digits{gap:3px}.product-reel .digit-cylinder{min-width:27px;width:31px;min-height:38px;touch-action:none}.product-reel .ct-sign{min-width:29px;min-height:38px}.product-reel{padding:0;gap:2px}
+.product-controls .feedback{padding:5px 8px;margin:0;font-size:.82rem;line-height:1.3}.product-controls .feedback:empty,#productsReceipt:empty{display:none}#productsReceipt{grid-column:1/-1}#productsReceipt .lab-receipt{display:grid;width:100%;max-width:none;margin:0;padding:6px 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 12px;font-size:.78rem;line-height:1.3}#productsReceipt .lab-receipt strong{grid-column:1/-1}#productsReceipt .receipt-status{grid-column:1/-1;text-align:right}
+@media(max-width:680px) and (orientation:portrait){.ct-products-workspace{grid-template-columns:minmax(0,1fr)}#productsPlot svg{max-height:31dvh}#productsReceipt .lab-receipt{grid-template-columns:1fr}.product-reel .digit-cylinder{min-height:42px}}
+@media(orientation:landscape) and (max-height:600px){.ct-products-workspace{gap:5px 8px;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr)}#productsPlot svg{max-height:43dvh}#productsLedger{font-size:.72rem}.product-reel .digit-cylinder{width:26px;min-width:24px}.product-reel .ct-sign{min-width:24px;width:26px}.product-reel .ct-bearing-digits{gap:2px}}
+#productsPlot{touch-action:none;user-select:none;min-width:0}
+#productsPlot svg *{pointer-events:none}#productsPlot svg [data-product-grip]{pointer-events:all}

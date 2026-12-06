@@ -143,3 +143,8 @@ The North Landing CT-3E now faces into Meridian Hall: F → CT-3A, B → CT-S43.
 ## v0.2.09 — corrected continuous descent
 
 Supersedes the partial v0.2.08 arrival correction. L3 cameras all face south: North Landing F Meridian F South Landing F S32 (bearing gate unchanged), with B reversing each step. From Meridian L leads to Bearing; Bearing R returns, L visits Archive, B visits Gallery. Gallery F returns. L2 arrival already follows F into Central Landing; its intended loop remains. L1 North Landing F leads to the not-yet-open Rotunda, B to S21. Planned L1 cameras and ports are rotated together to keep ground-level descent consistent. Map coordinates, room IDs, architecture and gates are unchanged. The above-ground stair table now matches the actual landing ports. B1/B2 remain unimplemented and must be audited before opening.
+
+## v0.2.12 — Ground Floor main route opens
+
+S21 → CT-1G → CT-1A → CT-1D is continuous forward descent, reciprocal by Back. From south-facing CT-1A, Left leads to CT-1B (after productsVerified), then Left leads to CT-1H; Right returns. Right from CT-1A leads to CT-1C; Forward reaches CT-1E. Return Back then Left. CT-1D’s forward hatch remains closed; CT-1F and below are deferred. CT-1H explicitly commits the overland record and logbook at the future museum-front boundary. No change to approved topology or camera coordinates.
+

@@ -94,3 +94,8 @@ The optional `draft.order` array stores the seated strip IDs as a unique permuta
 ### v0.2.11 — drafting input reliability
 
 Drafting resultant capture is released on completion, cancellation or capture loss. Cylinder edits and verification commit all visible signed values and stop an active drag. Rejection feedback is marked stale on changes. The exact 0.01 m model, order permutations and persistent seal are unchanged.
+
+## v0.2.12 — Ordered products and route commit
+
+Ground comparator is `src/js/ground.js`, using the shared deterministic `Cartography.comparisonFor`/`productsTrial` model. Direct manipulation provides approximate settings, independent cylinders provide precision, and verification commits displayed settings. Signed normal is independent of area magnitude. The seal persists; the reverse demonstration is presentation-only. The overland boundary uses an idempotent explicit commit and a completion logbook; both common and route-specific evidence are saved. Legacy progress extends with four completion flags and a null departure. The alternate service hatch remains locked.
+

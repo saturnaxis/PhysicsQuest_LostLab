@@ -188,3 +188,8 @@ Playtesting revealed that the original drafting apparatus unnecessarily required
 ### v0.2.11 — drafting input reliability
 
 A further playtest exposed an intermittent failure when switching from graphical manipulation to fine numerical adjustment. This reinforced the need to test the whole observation–prediction–verification sequence in a single interaction, including interrupted gestures. The model remains exact; the interface now explicitly commits the displayed prediction at trial time.
+
+### v0.2.12 — Comparing two directions and completing the main route
+
+The Ground Floor comparator turns vector products from an algebra exercise into a scientific decision. Students bring the two reconstructed survey traces to a shared datum, calculate the dot product and scalar projection, use the cosine relationship for their included angle, and calculate the oriented area and normal of the cross product. Dragging the projection and angular pointer gives a visual approximation; the mechanical registers require the evaluated numerical predictions at the stated precision. The calculation ledger presents expressions but not answers until verification. Unlike vector addition upstairs, changing the operand order now reverses the cross product. A post-verification demonstration makes this contrast explicit without invalidating the original evidence. The mathematical comparison supports the plot: two records can have equal magnitudes and still disagree in direction. That fact cannot establish the motives or responsibility of either scientist. The certified result releases the official road; the later alternative tunnel remains optional. This completes the common Chapter 2 gameplay prototype, not a demonstrated classroom learning outcome.
+
