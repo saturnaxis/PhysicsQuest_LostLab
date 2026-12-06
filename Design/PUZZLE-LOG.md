@@ -80,3 +80,7 @@ Ordered comparator: R and H from prior receipt; evaluate dot product, projection
 ### v0.2.13 — P4 decomposed into P4a/P4b/P4c
 
 P4a (Field Locker): latch R and H independently, determine signed parallel p and perpendicular magnitude q, print P. P4b (Warden Office): insert P, determine included angle from the triangle, print Θ. P4c (Ground Rotunda): insert both, determine base-times-height or |R||H|sin θ and ordered normal. Four working significant digits; three on the final comparison. Prior dataset and gate unchanged; no new compulsory relay. See Chapter-02/GROUND-REDUCTION.md for exact contracts.
+
+### v0.2.14 — P5 implemented and P4 presentation refined
+
+P5 is optional: collect the service key, recover the vault copy, traverse the old passage and sum the separate tunnel-datum vectors after collapse. The signed shaft register requires (12,-6,2) m and reports displacement 13.6 m and surveyed path 18.5 m, three significant figures. The service boundary does not open Chapter 3. Both routes retain common academic completion. P4 remains three linked investigations with unchanged four-digit intermediates; notes and working ledgers clarify inverse tangent and area cross-checks.

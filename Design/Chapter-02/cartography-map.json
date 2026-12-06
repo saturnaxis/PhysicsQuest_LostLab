@@ -1,7 +1,7 @@
 {
   "schema": "design-draft-1",
   "baseline": "0.1.75",
-  "coordinateNote": "x east, y north; fixed room cameras face north on L4/L2, south on L3/L1; stair views face down-flight. Grid cells topological, not meters. Other floors retain their specified local facings.",
+  "coordinateNote": "x east, y north; fixed room cameras face north on L4/L2, south on L3/L1/B1, north on B2; stair views face down-flight. Grid cells topological, not meters.",
   "rooms": {
     "CT-4A": {
       "name": "Tram Landing",
@@ -433,16 +433,16 @@
       "floor": 0,
       "x": 1,
       "y": -2,
-      "facing": "N",
+      "facing": "S",
       "role": "vale",
       "exits": {
-        "L": {
+        "R": {
           "to": "CT-B1B"
         },
-        "B": {
+        "F": {
           "to": "CT-B1C"
         },
-        "F": {
+        "B": {
           "to": "CT-S10"
         }
       }
@@ -452,10 +452,10 @@
       "floor": 0,
       "x": 0,
       "y": -2,
-      "facing": "N",
+      "facing": "S",
       "role": "vale",
       "exits": {
-        "R": {
+        "L": {
           "to": "CT-B1A"
         }
       }
@@ -465,16 +465,16 @@
       "floor": 0,
       "x": 1,
       "y": -3,
-      "facing": "N",
+      "facing": "S",
       "role": "vale",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-B1A"
         },
-        "R": {
+        "L": {
           "to": "CT-B1E"
         },
-        "B": {
+        "F": {
           "to": "CT-B1D"
         }
       }
@@ -484,13 +484,13 @@
       "floor": 0,
       "x": 1,
       "y": -4,
-      "facing": "N",
+      "facing": "S",
       "role": "vale",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-B1C"
         },
-        "B": {
+        "F": {
           "to": "CT-B1F",
           "gate": "vaultRecord"
         }
@@ -501,10 +501,10 @@
       "floor": 0,
       "x": 2,
       "y": -3,
-      "facing": "N",
+      "facing": "S",
       "role": "optional",
       "exits": {
-        "L": {
+        "R": {
           "to": "CT-B1C"
         }
       }
@@ -514,13 +514,13 @@
       "floor": 0,
       "x": 1,
       "y": -5,
-      "facing": "N",
+      "facing": "S",
       "role": "landing",
       "exits": {
-        "F": {
+        "B": {
           "to": "CT-B1D"
         },
-        "B": {
+        "F": {
           "to": "CT-S0B",
           "gate": "vaultRecord"
         }
@@ -660,7 +660,7 @@
       "upper": "CT-1F",
       "lower": "CT-B1A",
       "upperPort": "F",
-      "lowerPort": "F",
+      "lowerPort": "B",
       "facing": "down-flight",
       "exits": {
         "F": {
@@ -675,7 +675,7 @@
       "id": "CT-S0B",
       "upper": "CT-B1F",
       "lower": "CT-B2A",
-      "upperPort": "B",
+      "upperPort": "F",
       "lowerPort": "B",
       "facing": "down-flight",
       "exits": {

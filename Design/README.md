@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.2.13.** Chapter 1 remains frozen at v0.1.75; Cartography Tower’s four common investigations and overland departure are playable; P4 is decomposed into three linked instruments. The optional underground route and final art remain planned. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
+**Current executable: v0.2.14.** Chapter 1 remains frozen at v0.1.75; Cartography Tower’s four common investigations and overland departure are playable; P4 is decomposed into three linked instruments. The optional underground route is playable; final art and clue polish remain planned. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
 
 ## Document ownership
 

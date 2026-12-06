@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.13
+Last reviewed release: v0.2.14
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -356,3 +356,9 @@ Numerical working registers should use target significant digits plus one guard 
 Artwork supplies the physical paper surface; live prose supplies the narrative; programmatic math supplies the science. Use editable handwriting overlays with an author-specific CSS font family, local handwritten fonts and readable serif fallback, and native MathML for vectors, unit-vector hats, subscripts, fractions and radicals. Integrate expressions into sentences with correct commas, semicolons and periods; Vale writes explanatory notes to himself for later reduction, not instructions addressed to the player. Keep notes readable on narrow phones and separate texture from text. Final uniform font packaging and wear/ink/art direction are a polish task. No promotional release graphics.
 
 Regression: both seating orders, drag by tail, independent latched state, lost pointer capture, tap/swipe/keyboard corrections, rejection followed by immediate success, wrong/absent ticket, partial restore, final receipt, and reverse-order demonstration. Scrollable dialogs must not place a grip behind the sticky heading. Test actual hit targets, not only model calls.
+
+## v0.2.14 — Scientific document hierarchy and optional commitments
+
+Keep equations as grammatical parts of the surrounding scientific prose, even when a long expression is placed on its own line. Preserve commas and periods, short explanatory paragraphs, readable inline or displayed MathML, handwritten prose and independent paper textures. Group working ledgers into known quantities, reduction/setup, and precision; distinguish scalar magnitude from vector orientation. Use ordinary inverse tangent notation for an acute comparison (clarify the quadrant for general bearings), not implementation-specific atan2 in student-facing prose. Code may retain atan2. Use intermediate tickets for meaningful independent checks, not redundant answer entry. One apparatus per hotspot: retire obsolete graybox layers rather than stacking new mechanisms over old ones.
+
+An optional committed route must leave all common academic requirements unchanged, preserve meaningful backtracking until the environmental event, and provide all necessary information on the accessible side after a one-way gate. Persist location and event before playing reduced-motion-respecting animation. Never use the collapse as a punishment for incorrect physics. A choice is expressed through discovery and physical actions, not faction selection. Verify both departure boundaries and resume, and document any viewpoint rotation with matching port/coordinate checks.

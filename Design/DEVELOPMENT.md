@@ -397,3 +397,7 @@ Added ordered vector-products model, Ground Floor renderer, local records, two-a
 ## v0.2.13 — Ground Floor reduction release
 
 Rebuilt from the user-attached v0.2.12 archive rather than unavailable temporary source. Added independent arm seating, drag/pointer capture, four-digit working registers, shared ticket readers, three-stage P4, separate satchel Tickets dialog, guard-digit CSV fields, live MathML notes and scroll-padding repair. The four common completion flags and canonical legacy product data remain intact. New stage evidence is validated on import; old completed P4 migrates to recovered tickets. Updated the roadmap (P5 v0.2.14), faculty narrative, and branch handoff. The chapter remains provisional art. See RELEASE-HANDOFF.md and CONTEXT-LOG.md.
+
+### v0.2.14 — combined presentation and alternate-route release
+
+Implement `src/js/underground.js`, deterministic P5 state, evidence validation, physical key/vault, one-shot collapse, route register, separate tunnel datum and boundary. B1 cameras face south; ports rotate together without altering coordinates or connectivity. P4 presentation: reorganize notes and ledger, display ordinary inverse tangent for current acute geometry, clarify area magnitude/normal and independent angular check; replace obsolete oval/rear board with single graybox instrument. Preserve all common numerical contracts. Add route/map/checkpoint regressions. Update release handoff and context log.

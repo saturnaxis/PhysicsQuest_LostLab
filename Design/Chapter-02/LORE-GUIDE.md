@@ -75,3 +75,7 @@ Comparator proves the direction discrepancy, not culpability. Harlan’s officia
 ## v0.2.13 — scientific marginalia
 
 Vale’s notes are private future-use memoranda, not player tutorials. Their equations are integrated into the prose. The departure documents still present opposing claims and do not resolve culpability. Final clue/lore cleanup moves to v0.2.15; avoid duplicate Crown worked examples and explicit directions to the Signal Alcove.
+
+## v0.2.14 — Optional passage implemented
+
+The key in the locker and private note lead naturally to the independent copy. The player can turn back until the collapse. The preserved vault copy and support repair order remain complementary historical records, not proof of either scientist’s motives. The backup chart and all required shaft guidance are available beyond the collapse. The route commitment records the future service entrance; Harlan’s road is still a valid route. P4 note layout retains Vale’s explanatory private voice and correct notation. Crown duplicate-example cleanup is still v0.2.15.

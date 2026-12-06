@@ -119,3 +119,7 @@ P4 uses exact R/H from either P3 dataset and the ordered model in GROUND-IMPLEME
 ## v0.2.13 — superseding P4 sub-investigation contract
 
 Replace the v0.2.12 combined comparator interaction with P4a/P4b/P4c in GROUND-REDUCTION.md. The values R/H and departure requirement are unchanged. Intermediate P and Θ tickets retain four significant digits; the final certificate rounds to three. The original R × H sense is fixed by the historical comparison; post-seal reversal remains optional.
+
+## v0.2.14 — P5 shipped
+
+The underground route uses the previously specified three passage segments and exact signed component result, with four working cylinders and a three-significant-digit printed receipt. The common area certification and key open the hatch; recovering the vault record enables the lower passage. Persistent collapse is triggered once on arrival; all necessary clues are accessible forward. See UNDERGROUND-IMPLEMENTATION.md. The earlier P4 numerical contract is unchanged.

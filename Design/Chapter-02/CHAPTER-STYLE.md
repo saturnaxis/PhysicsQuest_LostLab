@@ -63,3 +63,7 @@ Provisional broad rotunda with bench-mounted two-arm comparison board; programma
 ## v0.2.13 — reduction rooms
 
 The Field Locker now has a provisional projection bench; the Warden Office has an angular comparator; the rotunda retains the final area integrator. Use distinct physical controls and matching P / Θ ticket symbols. Notes are folded live text on paper with mathematically typeset expressions. Preserve vector colors (R rose, H blue), common datum, independent latches, and local discovery.
+
+## v0.2.14 — Passage graybox and scientific layout
+
+Use south-facing B1 descent and north-facing B2 eastward passage. Maintain distinct left rubble, surviving right exit, supporting timbers, key drawer, vault rack and shaft register as provisional SVG scene elements. Keep final art deferred. The Ground Rotunda has only the area integrator with two ticket slots; no older comparator layer. Notes use short prose blocks and properly punctuated equations with restrained math sizing.

@@ -52,3 +52,7 @@ New shipped evidence: the comparator certifies different original and amended di
 ## v0.2.13 — Vale’s private reduction notes
 
 Vale’s folded memoranda on the Ground Floor record his own future calculations in scientific prose: normalization and projected distances; included angle; oriented area and normal. Auxiliary scraps connect scientific interpretation to the dispute without proving either scientist’s account. Harlan’s authorized route remains open after the shared final comparison; Vale’s vault is still inaccessible. No new faction choice or accusation.
+
+## v0.2.14 — Vale passage shipped
+
+Vale retained an independent copy in the vault and left the key in the field locker. The recovered copy establishes provenance, not culpability. The supports were genuinely displaced; a maintenance record and the actual collapse corroborate Harlan’s closure warning. The player can return before the collapse, or use the surviving shaft from the gallery after it. Neither scientist is declared correct. The overland and service arrivals converge at the future Museum of Motion; the current chapter ends with a logbook, not new museum gameplay.

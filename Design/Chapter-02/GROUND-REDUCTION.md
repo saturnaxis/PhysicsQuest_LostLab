@@ -25,3 +25,7 @@ Both legacy and current surveys yield R=(12,5,0) m and H=(5,12,0) m, magnitudes 
 ## Clues and visual language
 
 Folded notes in each Ground Floor room are live CSS handwriting text with native inline MathML, no baked text. The three mathematical notes use Vale's first-person future-use prose, correct scientific punctuation, vector arrows, hats and subscripts. Ledger equations appear after discovering the local memorandum or handbook; no explicit directions to another room. Other notes tie the records to the dispute. Provisional room art, local handwriting fonts with fallback, existing detent/latch/paper sounds; dedicated consistent font and art polish are not complete. No promotional assets.
+
+## v0.2.14 — presentation refinement
+
+Scientific note prose now introduces punctuated displayed expressions in shorter groups; projection ledger separates known quantities, reduction setup and precision. Angular comparator uses inverse tangent of q/p for the acute case and cosine as alternate check; atan2 remains internal. Area ledger distinguishes magnitude and orientation, explicitly uses q as scalar height and the angular ticket as independent check. The old oval comparator/backboard is replaced by one integrator with physical ticket slots. No changes to verified numerical values or acceptance criteria.

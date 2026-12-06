@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.14
+
+- Combine Ground Floor presentation refinement with Vale’s optional underground route: reorganize scientific notes and ledgers, display inverse tangent, distinguish area magnitude from orientation and remove the duplicate legacy apparatus. Add key, vault, return-before-collapse, persistent collapse and independent signed shaft-displacement register, with a route-specific service-entry logbook. Preserve the overland route and all common datasets, typed certificates and existing checkpoint envelopes. Rotate B1 camera ports together to preserve continuous descent without changing room coordinates or adjacency. Provisional environment, one-shot dust/rumble and future Chapter 3 boundary; no actual Chapter 3 content.
+
 ## 0.2.13
 
 - Decompose the Ground Floor comparator into the Field Locker projection bench, Warden Office angular comparator and Ground Rotunda area integrator. Independent R/H latches and draggable tails preserve both arms; p/q and θ grips synchronize with four-digit precision registers. Typed projection and angular tickets print only after verification, seat explicitly in matching slots, and live in a separate Field Satchel menu. Report the final comparison to three significant figures; preserve verified legacy certificates and departure. Add room-local Vale memoranda with live MathML inside explanatory first-person prose, reusable handwriting CSS, and a mobile scroll fix. Append the context-health log and chapter handoff protocol. Underground route moves to v0.2.14; no changes to fixed topology or Chapter 1/4 physics.

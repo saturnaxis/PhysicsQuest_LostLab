@@ -2066,3 +2066,11 @@ body {
 #houseDetail:has(.ct-stage-workspace){scroll-padding-top:82px;scroll-padding-bottom:12px}
 @media(max-width:680px) and (orientation:portrait){#houseDetail:has(.ct-stage-workspace){scroll-padding-top:96px}.ct-stage-workspace #productsPlot{scroll-margin-top:8px}.ct-stage-workspace .product-controls{gap:4px}.ct-stage-workspace #productsPlot svg{max-height:31dvh}}
 @media(orientation:landscape) and (max-height:450px){.ct-stage-workspace .product-controls{gap:3px}.ct-stage-workspace .product-controls>button{min-height:34px;padding:4px 6px;font-size:.76rem}.ct-stage-workspace #productsLedger{font-size:.71rem}.ct-stage-workspace .ticket-slot{min-height:32px}.ct-stage-workspace .product-reel .digit-cylinder{min-height:32px;width:29px}.ct-stage-workspace .product-reel .ct-sign{min-height:32px}.ct-stage-workspace .product-controls .feedback{font-size:.72rem}}
+
+/* v0.2.14: punctuation, short prose blocks and equation hierarchy. */
+.scientific-note{line-height:1.45}.scientific-note p{margin:0 0 .42em}.scientific-note .note-equation{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.22em;margin:.12em 0 .58em;line-height:1.15;font-family:Georgia,serif;font-style:normal;font-size:.9em}.scientific-note .note-equation math{font-size:1em;max-width:100%}.scientific-note .note-pair span{font-family:ValeHand,Georgia,serif;font-style:italic}.scientific-note .note-signature{margin-top:.6em}#productsLedger h4{font-size:.8rem;margin:5px 0 3px;padding-top:4px;border-top:1px solid #b9a888;color:#57452b}#productsLedger .ledger-equations{display:grid;gap:1px}#productsLedger .ledger-equations p{margin:0 0 2px}#productsLedger math{font-size:.94em}#productsLedger small{display:block;line-height:1.3} .ct-stage-workspace #productsLedger{overflow-wrap:anywhere}
+
+/* One-shot environmental reaction, independent of the persisted route state. */
+#ctScene.collapse-once::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 12% 55%,#a89a78aa,transparent 75%);pointer-events:none;animation:ctDustClear 1.15s ease-out both}
+@keyframes ctDustClear{0%{opacity:.65}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#ctScene.collapse-once::after{animation:none;display:none}}

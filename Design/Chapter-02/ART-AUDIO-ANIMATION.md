@@ -113,3 +113,7 @@ Ground Rotunda, gate, office, corridor, locker and road use provisional illustra
 ## v0.2.13 — new apparatus art inventory
 
 Replace the provisional projection bench in CT-1E and angular comparator in CT-1C with dedicated realistic apparatus during art pass; modify CT-1A to depict two physical readers, normal selector and area integrator. Keep slot geometry and exact hot spots. Preserve live mathematical graphics and handwritten overlay; do not bake text into generated assets. Existing detent, latch and paper cues reused; optional realistic printer sound/motion deferred to audio pass.
+
+## v0.2.14 — Provisional route reactions
+
+Added a single replacement area integrator graybox; programmatic key drawer, undercroft beams, vault rack, displaced masonry, backup chart, shaft register and illuminated service threshold. One-shot dust fade (disabled for reduced motion) and short synthesized low rumble occur after the collapse state is saved. Dedicated photorealistic environment, detailed moving apparatus, ambient tunnel drips and full audio polish remain scheduled.

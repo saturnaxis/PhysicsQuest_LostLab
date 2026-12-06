@@ -17,6 +17,7 @@ These are continuity-risk assessments, not numeric context capacity estimates. M
 | Release | Chapter | Exact used / limit / remaining | Context health | Evidence / recommended action | Handoff |
 |---|---|---|---|---|---|
 | v0.2.13 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Multi-release discussion with abbreviated earlier turns; earlier temporary work and archived raw bytes were unavailable, so v0.2.12 was reattached. Safe to branch now; otherwise finish Chapter 2 in this chat only while source continuity remains reliable. Preferred normal boundary is Chapter 2 freeze after v0.2.19 or later verified RC. | `RELEASE-HANDOFF.md` and cumulative v0.2.13 source ZIP |
+| v0.2.14 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Combined Ground Floor presentation and both-route milestone; long conversation with abbreviated earlier turns. Cumulative source and handoff verified and safe to branch now; preferred normal boundary remains Chapter 2 RC/freeze. | `RELEASE-HANDOFF.md`, `UNDERGROUND-IMPLEMENTATION.md`, cumulative v0.2.14 source ZIP |
 
 ## Standard release workflow
 

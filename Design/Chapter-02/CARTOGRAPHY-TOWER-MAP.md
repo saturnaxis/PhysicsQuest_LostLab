@@ -1,6 +1,6 @@
 # Cartography Tower — fixed internal map (design specification v1)
 
-Baseline v0.1.75; proposed Chapter 2 implementation starting v0.2.00. Developer-facing only. This document supersedes the earlier sketch of repeated hubs. The JSON alongside it is the machine-readable design contract, not yet runtime code. Grid coordinates indicate architectural adjacency, **not physical distances in the historical survey**. The map is north-up; fixed cameras face north on L4 and L2, south on L3 and planned L1. Other floors retain their specified local orientations. Stairs face the descending steps: forward descends, back ascends. At either landing the doorway port is stated explicitly; reverse movement returns to that same landing. Do not infer direction from labels or from navigation history. Ground level is L1; B1 and B2 below. Four above-ground levels, one compact optional basement route, no second chapter-length dungeon.
+Baseline v0.1.75; proposed Chapter 2 implementation starting v0.2.00. Developer-facing only. This document supersedes the earlier sketch of repeated hubs. The JSON alongside it is the machine-readable design contract, not yet runtime code. Grid coordinates indicate architectural adjacency, **not physical distances in the historical survey**. The map is north-up; fixed cameras face north on L4 and L2, south on L3, L1 and B1; B2 faces north for eastward rightward progression. Stairs face the descending steps: forward descends, back ascends. At either landing the doorway port is stated explicitly; reverse movement returns to that same landing. Do not infer direction from labels or from navigation history. Ground level is L1; B1 and B2 below. Four above-ground levels, one compact optional basement route, no second chapter-length dungeon.
 
 ## Floor plates (north up)
 
@@ -84,12 +84,12 @@ Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboar
 | 1 | CT-1F Undercroft Access | CT-S10 [valeAccess] | CT-1D | — | — |
 | 1 | CT-1G North Landing | CT-1A | CT-S21 | — | — |
 | 1 | CT-1H Overland Road | — | — | — | CT-1B |
-| 0 | CT-B1A Undercroft Landing | CT-S10 | CT-B1C | CT-B1B | — |
-| 0 | CT-B1B Survey Vault | — | — | — | CT-B1A |
-| 0 | CT-B1C Service Junction | CT-B1A | CT-B1D | — | CT-B1E |
-| 0 | CT-B1D Cracked Bend | CT-B1C | CT-B1F [vaultRecord] | — | — |
-| 0 | CT-B1E Drain Gallery | — | — | CT-B1C | — |
-| 0 | CT-B1F Lower Passage Landing | CT-B1D | CT-S0B [vaultRecord] | — | — |
+| 0 | CT-B1A Undercroft Landing | CT-B1C | CT-S10 | — | CT-B1B |
+| 0 | CT-B1B Survey Vault | — | — | CT-B1A | — |
+| 0 | CT-B1C Service Junction | CT-B1D | CT-B1A | CT-B1E | — |
+| 0 | CT-B1D Cracked Bend | CT-B1F [vaultRecord] | CT-B1C | — | — |
+| 0 | CT-B1E Drain Gallery | — | — | — | CT-B1C |
+| 0 | CT-B1F Lower Passage Landing | CT-S0B [vaultRecord] | CT-B1D | — | — |
 | -1 | CT-B2A Transit Tunnel | — | CT-S0B | — | CT-B2B |
 | -1 | CT-B2B Collapse Chamber | — | — | CT-B2A [notCollapsed] | CT-B2C |
 | -1 | CT-B2C Buried Gallery | — | — | CT-B2B | CT-B2D [escapeRouteVerified] |
@@ -103,8 +103,8 @@ Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboar
 | CT-S43 | CT-4E / F | CT-3E / B | CT-3E / CT-4E |
 | CT-S32 | CT-3F / F | CT-2F / B | CT-2F / CT-3F |
 | CT-S21 | CT-2G / F | CT-1G / B | CT-1G / CT-2G |
-| CT-S10 | CT-1F / F | CT-B1A / F | CT-B1A / CT-1F |
-| CT-S0B | CT-B1F / B | CT-B2A / B | CT-B2A / CT-B1F |
+| CT-S10 | CT-1F / F | CT-B1A / B | CT-B1A / CT-1F |
+| CT-S0B | CT-B1F / F | CT-B2A / B | CT-B2A / CT-B1F |
 
 ### External connections and state
 
@@ -148,3 +148,7 @@ Supersedes the partial v0.2.08 arrival correction. L3 cameras all face south: No
 
 S21 → CT-1G → CT-1A → CT-1D is continuous forward descent, reciprocal by Back. From south-facing CT-1A, Left leads to CT-1B (after productsVerified), then Left leads to CT-1H; Right returns. Right from CT-1A leads to CT-1C; Forward reaches CT-1E. Return Back then Left. CT-1D’s forward hatch remains closed; CT-1F and below are deferred. CT-1H explicitly commits the overland record and logbook at the future museum-front boundary. No change to approved topology or camera coordinates.
 
+
+## v0.2.14 — underground route implemented
+
+The B1 camera orientation is rotated south and ports are flipped together, preserving every coordinate, neighbor, gate and stair endpoint. This corrects the planned F/F arrival loop: S10 forward enters B1A, whose Forward continues to B1C and Back climbs the stair. B2 remains north-facing and progresses east via Right. Upon entering B2B the blocked left port retains its destination but refuses navigation; the visited map marks the break.
