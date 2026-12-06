@@ -110,3 +110,6 @@ When replacing graybox art, retain the compact geometry and physically visible p
 
 Ground Rotunda, gate, office, corridor, locker and road use provisional illustrated SVG scenes. Sealed comparator reveals schematic dual projection traces and gate indicator. Plan for photographic pivoting arms, projection carriage, normal disc, stamp and gate interlock in the dedicated artwork pass. Existing room bed and detent/paper/latch/step cues remain; overland road uses the existing forest ambience. Dedicated music, realistic moving parts and detailed sound layers remain deferred.
 
+## v0.2.13 — new apparatus art inventory
+
+Replace the provisional projection bench in CT-1E and angular comparator in CT-1C with dedicated realistic apparatus during art pass; modify CT-1A to depict two physical readers, normal selector and area integrator. Keep slot geometry and exact hot spots. Preserve live mathematical graphics and handwritten overlay; do not bake text into generated assets. Existing detent, latch and paper cues reused; optional realistic printer sound/motion deferred to audio pass.

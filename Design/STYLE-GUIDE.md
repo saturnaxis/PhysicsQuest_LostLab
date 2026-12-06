@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.12
+Last reviewed release: v0.2.13
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -345,3 +345,14 @@ Physical dragging and precision cylinders must represent one current prediction.
 
 Use a compact geometry/ledger/control workspace for related vector operations. Prior verified inputs transfer automatically; display the calculation method without evaluating the answer before the trial. A noncommutative operation must distinguish operand order: the player may seat either arm first, but the specified historical R × H record has a fixed order. After certification, a read-only reversal demonstration shows invariant dot/angle and opposite normal without mutating the sealed receipt. Keep numerical scale and direction labels live, physical grip alternatives and precise cylinders synchronized, and test mixed input including loss of capture. Use a wide receipt across the workspace. Departures record an actual route at a physical boundary; do not claim a future area is playable.
 
+## v0.2.13 — decomposed investigations, certified tickets and scientific handwriting
+
+Break a multi-operation problem into physically distinct, connected instruments when that improves cognitive load or makes exploration meaningful. A single common scientific investigation can span several rooms; the physical map does not need to be altered. Each instrument performs one scientific operation, has local clues, allows approximation by direct manipulation and precise numerical correction, and gives immediate feedback. Do not insert extra relays merely to lengthen a chapter.
+
+A verified intermediate measurement becomes a typed, identifiable ticket. Its printed record carries units, precision, provenance and a verification mark; a matching embossed reader physically receives the record only after a player action. Never award a certificate before verification; never consume the only research record, silently load a downstream instrument, reset another seated component or print duplicate milestones. Preserve printed records and loaded slots across checkpoints. Keep collected tickets in a separate Field Satchel menu; instruments may show their own concise working receipts. Use the shared LabTickets contract, with unique namespaced types for future areas and runs where needed.
+
+Numerical working registers should use target significant digits plus one guard digit where subsequent calculations depend on them. For this dataset p and q have four cylinders at 0.001 m, θ at 0.01°, and area at 0.1 m². Report the final record at three significant figures, not every intermediate; exact discrete conventions (such as normal sign) are separate. Decimal placement must fit the physically permitted range; use shiftable decimal or separate sign if a later dataset needs it. Verify that different equivalent calculation routes agree at the instrument precision. Do not manufacture significant precision from a physical measurement; the guard digit is a calculation convention for the certified records.
+
+Artwork supplies the physical paper surface; live prose supplies the narrative; programmatic math supplies the science. Use editable handwriting overlays with an author-specific CSS font family, local handwritten fonts and readable serif fallback, and native MathML for vectors, unit-vector hats, subscripts, fractions and radicals. Integrate expressions into sentences with correct commas, semicolons and periods; Vale writes explanatory notes to himself for later reduction, not instructions addressed to the player. Keep notes readable on narrow phones and separate texture from text. Final uniform font packaging and wear/ink/art direction are a polish task. No promotional release graphics.
+
+Regression: both seating orders, drag by tail, independent latched state, lost pointer capture, tap/swipe/keyboard corrections, rejection followed by immediate success, wrong/absent ticket, partial restore, final receipt, and reverse-order demonstration. Scrollable dialogs must not place a grip behind the sticky heading. Test actual hit targets, not only model calls.

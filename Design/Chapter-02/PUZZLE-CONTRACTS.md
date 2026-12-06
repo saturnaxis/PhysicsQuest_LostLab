@@ -116,3 +116,6 @@ New expeditions use dataset `v2`: r_xy = 5.20 m, θ = 130° measured countercloc
 
 P4 uses exact R/H from either P3 dataset and the ordered model in GROUND-IMPLEMENTATION.md. Projection and included angle can be manipulated directly and refined with cylinders; area magnitude and normal use separate controls. The receipt reports dot, cross, projection and angle. A separate test lever seals the certified R × H record. The optional post-seal reversal shows H × R while preserving the official receipt. Overland gate requires all four verified common investigations; road commit records `ct-departure-v1`. Vale’s hatch remains closed until P5.
 
+## v0.2.13 — superseding P4 sub-investigation contract
+
+Replace the v0.2.12 combined comparator interaction with P4a/P4b/P4c in GROUND-REDUCTION.md. The values R/H and departure requirement are unchanged. Intermediate P and Θ tickets retain four significant digits; the final certificate rounds to three. The original R × H sense is fixed by the historical comparison; post-seal reversal remains optional.

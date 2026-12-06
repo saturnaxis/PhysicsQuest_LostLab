@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.13
+
+- Decompose the Ground Floor comparator into the Field Locker projection bench, Warden Office angular comparator and Ground Rotunda area integrator. Independent R/H latches and draggable tails preserve both arms; p/q and θ grips synchronize with four-digit precision registers. Typed projection and angular tickets print only after verification, seat explicitly in matching slots, and live in a separate Field Satchel menu. Report the final comparison to three significant figures; preserve verified legacy certificates and departure. Add room-local Vale memoranda with live MathML inside explanatory first-person prose, reusable handwriting CSS, and a mobile scroll fix. Append the context-health log and chapter handoff protocol. Underground route moves to v0.2.14; no changes to fixed topology or Chapter 1/4 physics.
+
 ## 0.2.12
 
 - Complete Cartography Tower’s four-floor main route: fixed Ground Floor map, ordered alignment comparator with draggable projection and angle, precise digit cylinders, signed normal, component ledger, verified dot/cross-product receipt, reversible post-seal demonstration, Harlan overland gate and departure logbook. Preserve both survey datasets and migrate old checkpoints; reserve Vale’s service hatch and tunnel for v0.2.13. Update local clues, objective/journal/map integration, forest ambience on the road and the Design library. No Chapter 3 implementation or final art yet.

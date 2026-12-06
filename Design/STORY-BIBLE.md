@@ -49,3 +49,6 @@ The new survey edition changes instrument readings, not narrative events or the 
 
 New shipped evidence: the comparator certifies different original and amended directions, not their cause. Harlan’s order identifies the museum road as authorized and reports the old passage’s structural concerns. Vale’s note claims a separate copy was retained below the tower and acknowledges the warning may be justified. The official roadside dispatch does not include the underground copy. The player may record the overland departure; the museum entrance itself and Vale’s underground route are not yet playable. Neither witness is conclusively vindicated.
 
+## v0.2.13 — Vale’s private reduction notes
+
+Vale’s folded memoranda on the Ground Floor record his own future calculations in scientific prose: normalization and projected distances; included angle; oriented area and normal. Auxiliary scraps connect scientific interpretation to the dispute without proving either scientist’s account. Harlan’s authorized route remains open after the shared final comparison; Vale’s vault is still inaccessible. No new faction choice or accusation.

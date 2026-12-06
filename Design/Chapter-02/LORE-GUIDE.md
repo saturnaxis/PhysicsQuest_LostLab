@@ -72,3 +72,6 @@ The sealed drawer preserves Vale’s original C strip. His drafting note asks th
 
 Comparator proves the direction discrepancy, not culpability. Harlan’s official order explains his rationale and records the closure warning; Vale’s retained note claims an independent underground copy and accepts that the warning may have merit. Locker register and maintenance notice prepare P5, not an available key or secret route yet. Overland roadside record and logbook preserve the official route and note that the independent copy remains unexamined.
 
+## v0.2.13 — scientific marginalia
+
+Vale’s notes are private future-use memoranda, not player tutorials. Their equations are integrated into the prose. The departure documents still present opposing claims and do not resolve culpability. Final clue/lore cleanup moves to v0.2.15; avoid duplicate Crown worked examples and explicit directions to the Signal Alcove.

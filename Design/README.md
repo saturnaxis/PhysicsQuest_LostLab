@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.2.12.** Chapter 1 remains frozen at v0.1.75; Cartography Tower’s four common investigations and overland departure are playable. The optional underground route and final art remain planned. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
+**Current executable: v0.2.13.** Chapter 1 remains frozen at v0.1.75; Cartography Tower’s four common investigations and overland departure are playable; P4 is decomposed into three linked instruments. The optional underground route and final art remain planned. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
 
 ## Document ownership
 
@@ -37,3 +37,6 @@ Use the [chapter authoring checklist](CHAPTER-TEMPLATE.md). For every developed 
 5. Maintain root CHANGELOG, README and package versions. The release workflow validates `Design/STYLE-GUIDE.md`. Old root documents are redirects for existing links and archive-overlay compatibility. Paths shown in code spans generally start at repository root unless explicitly relative to a chapter folder.
 
 [Historical plans](Archive/README.md) are preserved as provenance, not operative instructions.
+
+
+For continuity across conversations, use [RELEASE-HANDOFF.md](RELEASE-HANDOFF.md) as the current development entry point and append a row to [CONTEXT-LOG.md](CONTEXT-LOG.md) at each packaged release.

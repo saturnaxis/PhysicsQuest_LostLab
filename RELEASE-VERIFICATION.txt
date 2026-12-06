@@ -1,0 +1,17 @@
+Physics Quest: The Lost Laboratory v0.2.13 — verification
+Baseline: user-uploaded LostLaboratory-0.2.12-source(1).zip (277 source files).
+
+npm test: 119/119 passed, no failures (113 previous tests + 6 new reduction/ticket tests).
+npm run build: standalone index.html (25,010,562 bytes), version 0.2.13.
+Browser regression: embedded Chromium with storage shim; both seat orders across the following viewport sizes, both drag and latch seating, drag p/q and theta, physical taps/clicks followed by exact cylinder input without reopening, rejection and correct seal, ticket loading gates, final normal and reverse demonstration, notes MathML, satchel ticket menu, CSV and checkpoint export/import, overland departure:
+1280x800 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
+844x390 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
+390x844 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
+667x375 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
+360x640 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
+
+Model tests verify both legacy and current numerical datasets, equivalent trigonometric routes, wrong ticket type, idempotent seating, partial state persistence, forged seal rejection, and completed v0.2.12 checkpoint migration. The extra browser run with the legacy dataset was not completed within this session; the five successful runs used the current data with a prior-format checkpoint. Two concurrent browser runs initially exhausted browser resources and were rerun sequentially to success. Full earlier floor and Chapter 1/4 browser campaigns were not repeated. Physical-device tests, student pilot, final uniform handwriting font/art and remote deployment remain outstanding. The range of four fixed-position registers is specific to the current dataset. Earlier completed P4 results are retained; incomplete old combined-comparator trials remain in the journal but require the new stages. No prior assets, chapter physics or map topology changed. No baseline source file was removed.
+
+Context: exact used/remaining conversation tokens and limit unavailable. Qualitative health high (long multi-release history and prior source recovery). Safe handoff is included; prefer chapter-boundary branches when feasible. See Design/CONTEXT-LOG.md and Design/RELEASE-HANDOFF.md.
+
+Packaging verification: clean extraction and overlay extraction onto v0.2.12 both built byte-for-byte identical standalone HTML. Clean archive npm test: 119/119. ZIP integrity checks passed; web index equals standalone HTML. Source archive contains files at repository root. SHA-256 of standalone HTML: e807ccfa454a74d49ce43c391e13ddbdeba98d82694396f88afe04826fffe26f. Version metadata and Design review marker match GitHub Pages workflow requirements.

@@ -34,3 +34,7 @@ For an electrical maze, provide a stable topology fixture, supply/load/return, 4
 - Validate that the permitted sequence of physical actions reflects the scientific operation: test every valid permutation for commutative constructions, preserve operand order for noncommutative operations.
 - Couple draggable predictions to precise controls and a compact calculation ledger without displaying the solved answer before verification.
 - Provide safe post-verification comparative exploration when appropriate and preserve evidence across saved state.
+
+### Release continuity and reusable intermediate evidence (v0.2.13)
+
+When a complex model benefits from decomposition, assign each scientific operation to a distinct physical mechanism. Transfer verified intermediate results with typed tickets, explicitly load them, retain a guard digit when needed, and round the final report. Document units, precision, accepted equivalent calculations, and persistence. Use live narrative typography and inline mathematical notation. After every release update `RELEASE-HANDOFF.md` and `CONTEXT-LOG.md`; at chapter freeze, archive the handoff and start a new branch with the verified source ZIP and concise next scope. Exact context tokens are not available unless the interface explicitly supplies them.

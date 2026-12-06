@@ -1,5 +1,5 @@
 # Chapter 2 — Cartography Tower
-**Status:** v0.2.12 — all four common investigations and the overland route are playable, including optical/circuit evidence gates and the ordered alignment comparator. Chapter 1 baseline v0.1.75 is preserved. See [Ground implementation](GROUND-IMPLEMENTATION.md), [Drafting implementation](DRAFTING-IMPLEMENTATION.md), [Survey implementation](SURVEY-IMPLEMENTATION.md) and [pilot history](PILOT-IMPLEMENTATION.md). P5 (Vale’s underground route) and final art are planned.
+**Status:** v0.2.13 — all four common investigations and the overland route are playable, including optical/circuit evidence gates and the three-stage projection, angle and area investigation. Chapter 1 baseline v0.1.75 is preserved. See [Ground implementation](GROUND-IMPLEMENTATION.md), [Drafting implementation](DRAFTING-IMPLEMENTATION.md), [Survey implementation](SURVEY-IMPLEMENTATION.md) and [pilot history](PILOT-IMPLEMENTATION.md). P5 (Vale’s underground route) and final art are planned.
 
 - [Fixed map](CARTOGRAPHY-TOWER-MAP.md) and [machine-readable topology](cartography-map.json) (37 logical rooms and five stair views). These are the detailed specifications, not a new runtime graph.
 - [Chapter style](CHAPTER-STYLE.md) and [art/audio/animation production inventory](ART-AUDIO-ANIMATION.md): local architecture, scene framing, moving layers, music briefs, ambient sounds and tools.
@@ -11,4 +11,6 @@ Every player completes P1–P4. Harlan's overland route or Vale's optional vault
 
 ## Current refinement
 
-See [Survey refinement](SURVEY-REFINEMENT.md) for the active data contract and navigation adjustment. The v0.2.09 navigation correction supersedes the earlier arrival ports. P4 is implemented in v0.2.12; P5 is the next milestone (v0.2.13).
+See [Survey refinement](SURVEY-REFINEMENT.md) for the active data contract and navigation adjustment. The v0.2.09 navigation correction supersedes the earlier arrival ports. P4 was decomposed into three linked instruments in v0.2.13; P5 is the next milestone (v0.2.14). See [Ground reduction](GROUND-REDUCTION.md).
+
+- [Ground reduction implementation](GROUND-REDUCTION.md) — current P4a/P4b/P4c and ticket contracts.

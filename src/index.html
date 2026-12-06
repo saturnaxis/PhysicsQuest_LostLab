@@ -28,6 +28,7 @@
   <div class="satchel-actions">
     <button type="button" id="loupeButton" class="secondary" aria-pressed="false">Take out brass loupe (L)</button>
     <button type="button" id="routeMapButton" class="secondary" aria-haspopup="dialog" aria-controls="routeMapDialog">Route map</button>
+    <button type="button" id="ticketsButton" class="secondary" aria-haspopup="dialog" aria-controls="ticketsDialog" hidden>Tickets</button>
     <button type="button" id="journal">Research journal</button>
     <button type="button" id="workingButton" class="secondary">Working notes</button>
     <button type="button" id="objectivesButton" class="secondary" aria-haspopup="dialog">Field objectives</button>
@@ -38,6 +39,7 @@
     <a id="chapterNotes" href="https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html" target="_blank" rel="noopener">Chapter 4 course notes ↗</a>
   </footer>
 </dialog>
+<dialog id="ticketsDialog" class="survey-detail" aria-labelledby="ticketsTitle"><div class="dialog-head"><h2 id="ticketsTitle">Survey tickets</h2><button id="closeTickets">Close</button></div><div id="ticketsBody"></div></dialog>
 <dialog id="menuDialog" class="survey-detail" aria-labelledby="menuTitle">
   <div class="dialog-head">
     <h2 id="menuTitle">Menu</h2>
@@ -184,6 +186,7 @@
 <script src="physics.js"></script><script src="ambient.js"></script>
 <script src="js/relay-model.js"></script>
 <script src="js/circuit-maze-model.js"></script>
+<script src="js/tickets.js"></script>
 <script src="js/cartography-model.js"></script>
 <script src="js/areas.js"></script>
 <script src="js/checkpoints.js"></script>

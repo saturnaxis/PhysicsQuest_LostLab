@@ -1,0 +1,27 @@
+# Conversation context and release continuity log
+
+**Purpose:** decide when to branch a development conversation without losing project decisions. Update this file once per packaged release, regardless of whether a new chat is needed. The repository is the authoritative project state; a long chat is not a durable source-code store.
+
+## Measurement policy
+
+The assistant does not have a reliable exposed count of the live context tokens, exact maximum context window, percentage remaining, or all pruned messages. Record these as `not available` unless the product explicitly exposes a measured value. Never invent a percentage or infer an exact count from a model name, elapsed time or the size of the source ZIP. If the user provides an actual measurement, record its source, time, tokens used and limit as reported. Use qualitative indicators independently of measured token counts:
+
+- **Low:** short focused branch, source and decisions accessible, no observed omissions.
+- **Moderate:** several related releases or many long tool outputs; handoff updated, continue while scope remains stable.
+- **High:** long multi-release history, visible truncation/summary or missing source, repeated recovery, or conflicting recollections; branch at the next safe packaged milestone or earlier if retrieval is failing.
+
+These are continuity-risk assessments, not numeric context capacity estimates. Missing workspace files indicate session persistence risk; they do not by themselves prove token exhaustion. If one chapter spans many releases, an earlier branch is preferable to risking source or design loss.
+
+## Release log
+
+| Release | Chapter | Exact used / limit / remaining | Context health | Evidence / recommended action | Handoff |
+|---|---|---|---|---|---|
+| v0.2.13 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Multi-release discussion with abbreviated earlier turns; earlier temporary work and archived raw bytes were unavailable, so v0.2.12 was reattached. Safe to branch now; otherwise finish Chapter 2 in this chat only while source continuity remains reliable. Preferred normal boundary is Chapter 2 freeze after v0.2.19 or later verified RC. | `RELEASE-HANDOFF.md` and cumulative v0.2.13 source ZIP |
+
+## Standard release workflow
+
+1. Start from the last verified cumulative source ZIP (or authenticated repository commit); record baseline version. Do not rely on an old temporary directory.
+2. Implement agreed scope, update the global and local Design documents without shortening earlier rationale, run applicable tests, build and verify packaged archives.
+3. Update the rolling `RELEASE-HANDOFF.md` with source identity, implemented vs deferred scope, scientific data, key file locations, validation, known issues, next milestone and branch prompt. Append a dated row to this context log. Where no measured count is exposed, say so in the release response.
+4. At chapter completion, archive the chapter's final handoff under `Design/Chapter-XX/`, freeze its scientific contracts and route map, and start a new chat for the next chapter. Attach the verified source archive, not just the chat link. If branching mid-chapter, use the same method; no need to retype prior requirements.
+5. New branch first verifies package version, changelog, Design review marker, tests and roadmap. Continue only from the recorded next scope; preserve existing checkpoints and unrelated chapters. If the archive is absent, request the actual source rather than reconstructing from memory.

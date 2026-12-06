@@ -168,6 +168,9 @@ function journalData(d) {
 const satchel = $('satchelDialog');
 $('satchelButton').onclick = () => { paintPhysicalInventory(); satchel.showModal(); };
 $('closeSatchel').onclick = () => satchel.close();
+function towerTicketCards(){if(!ctState)return [];const s=ctState.reduction;return [ctState.datumVerified?ctReceipt():'',ctState.bearingVerified?ctBearingReceipt():'',ctState.traverseVerified?draftReceipt():'',s?.projectionVerified?groundTicket('P'):'',s?.angleVerified?groundTicket('Θ'):'',ctState.productsVerified?productsReceipt():''].filter(Boolean);}
+$('ticketsButton').onclick=()=>{const cards=towerTicketCards();$('ticketsBody').innerHTML=cards.length?cards.join(''):'<p>No certified tickets yet.</p>';$('ticketsDialog').showModal();};
+$('closeTickets').onclick=()=>$('ticketsDialog').close();
 const menu = $('menuDialog');
 $('menuButton').onclick = () => menu.showModal();
 $('closeMenu').onclick = () => menu.close();
@@ -243,7 +246,7 @@ function setupJournalHints() {
     resetHints();
 }
 $('objectivesButton').onclick = () => {
-    if(ctState){$('missionChapter').textContent='CHAPTER 2 · VECTORS';$('missionTitle').textContent=ctState.departure?'Overland departure recorded':ctState.productsVerified?'Choose the departure route':ctState.traverseVerified?'Compare the two survey directions':ctState.bearingVerified?'Reconstruct the original traverse':ctState.datumVerified?'Recover the signed bearing':'Restore the survey datum';$('missionDescription').textContent=ctState.productsVerified?'The shared comparison is certified. Follow the museum road.':ctState.traverseVerified?'Use the ordered comparator to resolve projection, angle and oriented area.':ctState.bearingVerified?'Recover the original field record, assemble the traverse and compare the amended trace.':ctState.datumVerified?'Sight the reference fiducial, resolve the horizontal and vertical components, and verify the carriage.':'Recover the calibration instructions and seat the datum clamp to release the stair.';$('progress').max=4;$('progress').value=ctState.done.filter(Boolean).length;$('progressText').textContent=`${$('progress').value} / 4 available investigations verified`;$('seedText').textContent=ctState.seed;$('objectiveList').innerHTML=['Verify datum A','Verify bearing B','Verify original traverse R','Verify alignment comparison'].map((t,i)=>'<li>'+(ctState.done[i]?'✓ ':'')+t+'</li>').join('');$('roofObjective').textContent='The overland route is playable; the underground passage is reserved for the next release.';$('objectivesDialog').showModal();return;}
+    if(ctState){$('missionChapter').textContent='CHAPTER 2 · VECTORS';$('missionTitle').textContent=ctState.departure?'Overland departure recorded':ctState.productsVerified?'Choose the departure route':ctState.traverseVerified?'Compare the two survey directions':ctState.bearingVerified?'Reconstruct the original traverse':ctState.datumVerified?'Recover the signed bearing':'Restore the survey datum';$('missionDescription').textContent=ctState.productsVerified?'The shared comparison is certified. Follow the museum road.':ctState.traverseVerified?'Resolve the projected distances, certify the angle, and use both tickets to certify the oriented area.':ctState.bearingVerified?'Recover the original field record, assemble the traverse and compare the amended trace.':ctState.datumVerified?'Sight the reference fiducial, resolve the horizontal and vertical components, and verify the carriage.':'Recover the calibration instructions and seat the datum clamp to release the stair.';$('progress').max=4;$('progress').value=ctState.done.filter(Boolean).length;$('progressText').textContent=`${$('progress').value} / 4 available investigations verified`;$('seedText').textContent=ctState.seed;$('objectiveList').innerHTML=['Verify datum A','Verify bearing B','Verify original traverse R','Verify alignment comparison'].map((t,i)=>'<li>'+(ctState.done[i]?'✓ ':'')+t+'</li>').join('');$('roofObjective').textContent='The overland route is playable; the underground passage is reserved for the next release.';$('objectivesDialog').showModal();return;}
     $('missionChapter').textContent = houseState ? 'CHAPTER 1 · UNITS AND MEASUREMENT' : 'CHAPTER 4 · MOTION IN 2D AND 3D';
     $('missionTitle').textContent = houseState ? 'Return the instrument to service' : 'Restore the coastal signal station';
     $('missionDescription').textContent = houseState ? 'Fit the shaft collar, verify the output interval and file the service certificate.' : 'Recover the survey, verify the test-shot measurements, send a signal capsule and bring the service ferry home.';
@@ -387,8 +390,8 @@ function exportJournalMarkdown({area, progress}) {
 }
 function exportJournalCsv({area, progress}) {
     if(area===tower){
-        const fields=['plate','a','b','joined','angle','length','accepted','x','y','z','sighted','dataset','order','first','second','projection','area','normal'];
-        const headings=['plate_deg','rail1_deg','rail2_deg','joined','angle_deg','length_m','accepted','x_m','y_m','z_m','sighted','dataset','addition_order','arm_I','arm_II','projection_m','area_m2','normal_z'];
+        const fields=['plate','a','b','joined','angle','length','accepted','x','y','z','sighted','dataset','order','first','second','projection','area','normal','p','q'];
+        const headings=['plate_deg','rail1_deg','rail2_deg','joined','angle_deg','length_m','accepted','x_m','y_m','z_m','sighted','dataset','addition_order','arm_I','arm_II','projection_m','area_m2','normal_z','parallel_m','perpendicular_m'];
         const cell=v=>`"${String(v??'').replaceAll('"','""')}"`;
         const rows=[['investigation',...headings],...progress.entries.filter(e=>e.kind==='Trial').map(e=>[e.title,...fields.map(k=>e.data?.[k])])];
         download('ch02-investigation-trials.csv',rows.map(row=>row.map(cell).join(',')).join('\n')+'\n','text/csv');return;
@@ -408,7 +411,8 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 
 function paintPhysicalInventory() {
     const box = $('physicalInventory');
-    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.datumVerified?ctReceipt():'')+(ctState.bearingVerified?ctBearingReceipt():'')+(ctState.traverseVerified?draftReceipt():'')+(ctState.productsVerified?productsReceipt():'');return;}
+    $('ticketsButton').hidden=!ctState;
+    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>';$('ticketsButton').textContent=`Tickets (${towerTicketCards().length})`;return;}
     const h = arrivalHouseActive ? arrival?.house : !arrivalActive ? houseState : null;
     const a = arrivalActive || arrivalHouseActive ? arrival : null;
     box.hidden = !h && !a;

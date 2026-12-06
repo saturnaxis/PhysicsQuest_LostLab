@@ -21,3 +21,7 @@ Local inspectable records: comparator handbook (formula derivation), engraved or
 ## Regression contract
 
 Unit tests independently compute products for both historical datasets, reverse order, reject wrong arm order/sign/area/projection/angle, and validate the new state against real receipts. Navigation tests exercise forward and reverse ports through S21 and the rotunda, gate restrictions and all existing map coordinates. `tests/cartography_ground.py` imports a v0.2.11-format verified traverse and verifies the complete ground route, including mouse/touch grip changes followed by exact cylinder adjustment, invalid attempts, reverse demonstration, receipt, road commitment, map and exported checkpoint restore. Run `npm test`, `npm run build`, and embedded/native browser tests as supported. Physical-device playtesting and final artwork remain separate milestones.
+
+## v0.2.13 superseding implementation
+
+The earlier combined workspace is historical. See GROUND-REDUCTION.md for the current three-instrument implementation, typed ticket state, guard digits and notes. Map and main-route completion boundary remain unchanged.

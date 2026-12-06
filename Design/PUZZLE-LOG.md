@@ -77,3 +77,6 @@ P3 input reliability refinement only: approximate graphical construction, signed
 
 Ordered comparator: R and H from prior receipt; evaluate dot product, projection, angle and cross area/normal. Read 0.01 m, 0.1° and integer m²; do not enter dot product redundantly. Correct seal releases the overland gate. The reversal demonstration shows noncommutativity without loss of evidence. P5 remains planned. See [Ground implementation](Chapter-02/GROUND-IMPLEMENTATION.md).
 
+### v0.2.13 — P4 decomposed into P4a/P4b/P4c
+
+P4a (Field Locker): latch R and H independently, determine signed parallel p and perpendicular magnitude q, print P. P4b (Warden Office): insert P, determine included angle from the triangle, print Θ. P4c (Ground Rotunda): insert both, determine base-times-height or |R||H|sin θ and ordered normal. Four working significant digits; three on the final comparison. Prior dataset and gate unchanged; no new compulsory relay. See Chapter-02/GROUND-REDUCTION.md for exact contracts.

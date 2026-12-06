@@ -60,3 +60,6 @@ Keep the graphical strips distinct and direction-preserving, with a draggable re
 
 Provisional broad rotunda with bench-mounted two-arm comparison board; programmatic graph and ledger, draggable projection/angle, three-column responsive layout, wide receipt. Use amber physical grips, contrasting original rose and amended blue, normal symbols out/into plane. Local handbook and brass ordered-arm plate explain principles, not numeric solutions. South-facing landing, east gate on left, west office on right.
 
+## v0.2.13 — reduction rooms
+
+The Field Locker now has a provisional projection bench; the Warden Office has an angular comparator; the rotunda retains the final area integrator. Use distinct physical controls and matching P / Θ ticket symbols. Notes are folded live text on paper with mathematically typeset expressions. Preserve vector colors (R rose, H blue), common datum, independent latches, and local discovery.
