@@ -31,18 +31,34 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
     else:target.tap()
     assert not errors,errors
   expect(q.locator('#mazeStatus')).to_contain_text('energized');click('#closeHouseDetail');inspect('draftC','catch is engaged');click('[data-ct-target="maze"]');click('#mazeLatch');expect(q.locator('#mazeStatus')).to_contain_text('latched');click('#closeHouseDetail');inspect('draftC','9.34 m' if modern else '9.00 m');inspect('draftPlate','datum');move('R');room('Records Nook');move('R');room('East Stair Landing');q.locator('[data-ct-dir="F"]').press('Enter');expect(q.locator('#ctStatus')).to_contain_text('locked');move('L');inspect('draftH','12.00 m');move('B');room('Central Landing');move('L');room('Drafting Studio');click('[data-ct-target="draft"]');click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Seat');
-  g=q.locator('[data-draft-grip="0"]');g.scroll_into_view_if_needed();box=g.bounding_box();start=[box['x']+box['width']/2,box['y']+box['height']/2];end=q.locator('#draftPlot svg').evaluate('s=>{const p=s.createSVGPoint();p.x=145;p.y=228;const z=p.matrixTransform(s.getScreenCTM());return [z.x,z.y]}')
-  if w==1280:q.mouse.move(*start);q.mouse.down();q.mouse.move(*end,steps=5);q.mouse.up()
-  else:click('[data-draft-seat="0"]')
-  expect(q.locator('[data-draft-seat="0"]')).to_have_text('Seated');click('[data-draft-seat="1"]');click('[data-draft-seat="2"]');
+  # Each viewport constructs a different order. C first on desktop deliberately exercises non-ABC drag.
+  orders={1280:[2,0,1],844:[1,2,0],390:[2,1,0],667:[0,2,1],360:[1,0,2]};order=orders[w]
+  def drag_to(selector,x,y,touch=False):
+   g=q.locator(selector).last;g.scroll_into_view_if_needed();box=g.bounding_box();start=[box['x']+box['width']/2,box['y']+box['height']/2]
+   end=q.locator('#draftPlot svg').evaluate('(s,a)=>{const p=s.createSVGPoint();p.x=a[0];p.y=a[1];const z=p.matrixTransform(s.getScreenCTM());return [z.x,z.y]}',[135+12*x,215-12*y])
+   if touch:
+    c=q.context.new_cdp_session(q);c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':start[0],'y':start[1]}]});c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':end[0],'y':end[1]}]});c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});c.detach()
+   else:q.mouse.move(*start);q.mouse.down();q.mouse.move(*end,steps=5);q.mouse.up()
+  if w==1280:drag_to(f'[data-draft-grip="{order[0]}"]',0,0)
+  else:click(f'[data-draft-seat="{order[0]}"]')
+  expect(q.locator(f'[data-draft-seat="{order[0]}"]')).to_have_text('Seated')
+  for i in order[1:]:click(f'[data-draft-seat="{i}"]')
+  expect(q.locator('#draftLedger')).to_contain_text(' → '.join('ABC'[i] for i in order));expect(q.locator('#draftLedger')).to_contain_text('R = '+' + '.join('ABC'[i] for i in order));
+  # Drag R to an intentionally incorrect location. Reels and ledger must update, never auto-solve.
+  drag_to('[data-draft-resultant]',8,3,touch=w!=1280)
+  def reel(k):
+   return int(''.join(q.locator(f'[data-draft-reel="{k}"] .digit-cylinder').all_text_contents()))/100
+  assert abs(reel('x')-8)<.25 and abs(reel('y')-3)<.25,(w,reel('x'),reel('y'))
+  expect(q.locator('#draftLedger .draft-prediction').nth(0)).to_have_text(f'{reel("x"):.2f} m')
+  click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('X carriage')
   def digits(key,v):
    g=q.locator('[data-draft-reel="'+key+'"]');s=f'{round(abs(v)*100):04d}'
    for i,n in enumerate(s):g.locator('.digit-cylinder').nth(i).press(n)
    if (g.locator('.ct-sign').inner_text()=='−')!=(v<0):g.locator('.ct-sign').click()
-  digits('x',rx);digits('y',ry);digits('z',2);click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Z carriage');digits('z',rz);click('#draftVerify');expect(q.locator('#draftReceipt')).to_contain_text('S21 released');expect(q.locator('#draftReceipt')).to_contain_text('13.00 m');assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');
+  digits('x',rx);digits('y',ry);digits('z',2);click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Z carriage');digits('z',rz);click('#draftVerify');expect(q.locator('#draftReceipt')).to_contain_text('S21 released');expect(q.locator('#draftReceipt')).to_contain_text('13.00 m');old_order=q.locator('#draftLedger .draft-ledger-title span').inner_text();click('#draftReorder');assert q.locator('#draftLedger .draft-ledger-title span').inner_text()!=old_order;expect(q.locator('#draftReceipt')).to_contain_text('S21 released');assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');
   if os.environ.get('LAB_LAYOUT_SCREENSHOTS'):q.screenshot(path=f'/tmp/draft207-{w}.png')
   click('#closeHouseDetail');move('F');move('R');move('R');move('F');room('Ground stair');move('F');room('North Landing');expect(q.locator('#ctStatus')).to_contain_text('Drafting Floor complete');q.locator('[data-ct-dir="F"]').press('Enter');expect(q.locator('#ctStatus')).to_contain_text('not yet open');move('B');room('Ground stair');move('F');room('North Landing');click('#menuButton');click('#saveCheckpointButton');
   with q.expect_download() as out:click('#exportCheckpoint')
-  saved=json.loads(out.value.path().read_text());assert saved['progress']['done']==[True,True,True] and saved['progress']['draftRelay']['latched'];assert saved['progress']['notes']==legacy['notes'];file2=Path(tmp)/f'completed-{w}.json';file2.write_text(json.dumps(saved));click('#closeSaveCheckpoint');click('#loadButton');q.locator('#importCheckpoint').set_input_files(str(file2));room('North Landing');assert not errors,errors
+  saved=json.loads(out.value.path().read_text());assert saved['progress']['done']==[True,True,True] and saved['progress']['draftRelay']['latched'];assert sorted(saved['progress']['draft']['order'])==[0,1,2];assert saved['progress']['notes']==legacy['notes'];file2=Path(tmp)/f'completed-{w}.json';file2.write_text(json.dumps(saved));click('#closeSaveCheckpoint');click('#loadButton');q.locator('#importCheckpoint').set_input_files(str(file2));room('North Landing');assert not errors,errors
   print(f'{w}x{h} maze, contact inspection, latch, original notebook, traverse, stair and checkpoint import passed',flush=True);q.close()
  b.close()
