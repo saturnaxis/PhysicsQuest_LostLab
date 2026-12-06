@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.07
+Last reviewed release: v0.2.08
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -320,3 +320,7 @@ Distribute switch assemblies around a board or among plausible local apparatus; 
 - Direct operation of integrated physical switches and contact inspection supersedes a row of numbered buttons. A continuity test may indicate the reachable feed network; distinguish that test indication from actual load current, which requires a closed supply/load/return loop. Allow zoom and scroll within the board on phones. Derive selector positions, load indication and scene changes from persistent state.
 - Evidence gates enable a separate action: energized receiver → pull drawer lever → visible exposed record → inspect to file evidence. Do not populate journal or scientific registers prematurely. Preserve the state on revisit and checkpoint restoration. Keep optical, electrical and mechanical implementations distinct while sharing the discovery pattern.
 - A scientific assembly should reuse records already earned, with fixed scale and physical vector strips; translating a vector must not change its components. Include a separate signed elevation profile and a compact full-width receipt. The Drafting Floor is the working graybox example; its final cabinet art, sliding drawer animation and localized audio are later polish requirements.
+
+## v0.2.08 — survey instruments and arrival orientation
+
+Show a natural forward route into a floor when arriving from a descending stair; the back action returns upstairs. Keep fixed topology and distinguish viewpoint direction from geographic direction. Prefer a compact two-column scope and carriage workspace, with the measured receipt spanning both columns. Show plan-view magnitude as a diagonal vector in the x–y plane, not a single horizontal ruler that can be mistaken for x. Use integer azimuth cylinders (000–359°) on instruments specified to whole degrees, and signed three-digit component cylinders at the stated precision. Numerical clues and verification must share the same dataset, including on checkpoint migration. Avoid gratuitous precision and do not reveal the computed components in the measurement plate. Audit future arrival views before shipping them.

@@ -67,7 +67,7 @@ Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboar
 | 3 | CT-3B Bearing Room | CT-3D | — | CT-3A | CT-3C |
 | 3 | CT-3C Map Archive | — | — | CT-3B | — |
 | 3 | CT-3D Observation Gallery | — | CT-3B | — | — |
-| 3 | CT-3E North Landing | CT-S43 | CT-3A | — | — |
+| 3 | CT-3E North Landing | CT-3A | CT-S43 | — | — |
 | 3 | CT-3F South Landing | CT-3A | CT-S32 [bearingVerified] | — | — |
 | 2 | CT-2A Drafting Studio | CT-2B | — | — | CT-2D |
 | 2 | CT-2B Projection Room | — | CT-2A | — | CT-2E |
@@ -100,7 +100,7 @@ Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboar
 
 | View | Upper landing / port | Lower landing / port | Forward / Back |
 |---|---|---|---|
-| CT-S43 | CT-4E / F | CT-3E / F | CT-3E / CT-4E |
+| CT-S43 | CT-4E / F | CT-3E / B | CT-3E / CT-4E |
 | CT-S32 | CT-3F / B | CT-2F / B | CT-2F / CT-3F |
 | CT-S21 | CT-2G / F | CT-1G / F | CT-1G / CT-2G |
 | CT-S10 | CT-1F / B | CT-B1A / F | CT-B1A / CT-1F |
@@ -135,3 +135,7 @@ CT-3D Observation Gallery: optical relay and shutter, with separate horizontal r
 ## v0.2.07 implementation status
 
 The fixed CT-2A/B/D/E circulation loop, optional CT-2C, CT-2F, CT-2G, S21 and CT-1G are now playable with the original ports. CT-2B contains the circuit cabinet and sealed notebook drawer, CT-2A the tracing table, CT-2E the independent amended sheet, CT-2C optional copy jacket. No route rewrites. CT-1G ends this milestone; CT-1A is not open. The runtime visited-room map includes all new locations.
+
+## v0.2.08 — viewpoint correction
+
+The North Landing CT-3E now faces into Meridian Hall: F → CT-3A, B → CT-S43. No room adjacency or gate changes. CT-2F already uses forward to the Central Landing. CT-1G remains the unimplemented Ground Floor boundary; review its arrival orientation when P4 opens. Directions are local to each viewpoint, not a universal compass.

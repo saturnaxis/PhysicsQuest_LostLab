@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.2.05 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.2.08 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -17,7 +17,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Scope | Educational / narrative dependency | Status and milestone |
 |---|---|---|
 | Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Frozen v0.1.75; Chapter 1 complete as development baseline; student pilot outstanding |
-| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08–0.2.14 proposed |
+| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08 Survey refinement implemented; v0.2.09–0.2.15 proposed |
 | Ch3 | Motion in one dimension; receive either entrance and reconstruct carriage event | [Concept](Chapter-03/README.md); fixed map and contracts pending |
 | Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); protect standalone saves, connect campaign after Ch3 |
 | Ch5–8 | Course alignment pending; island and first core | Reserved, not specified |
@@ -38,4 +38,4 @@ Chapter 2 now demonstrates short environmental prerequisites that unlock data ra
 
 ## v0.2.07 milestone
 
-Drafting Floor (P3) is implemented with its fixed circulation loop, a Projection Room circuit evidence gate, original and amended records, a signed traverse carriage, and S21 to the Ground Floor North Landing. The next milestone v0.2.08 implements P4 and the main-route exit; v0.2.09 remains Vale's underground route; final lore/clue cleanup remains v0.2.10, including the duplicated Crown example and explicit alcove directions. Chapter 1 and Chapter 4 are not reopened in this cycle.
+Drafting Floor (P3) is implemented with its fixed circulation loop, a Projection Room circuit evidence gate, original and amended records, a signed traverse carriage, and S21 to the Ground Floor North Landing. Following the v0.2.08 Survey refinement, the next milestone v0.2.09 implements P4 and the main-route exit; v0.2.10 remains Vale's underground route; final lore/clue cleanup remains v0.2.11, including the duplicated Crown example and explicit alcove directions. Chapter 1 and Chapter 4 are not reopened in this cycle.

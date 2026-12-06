@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.2.07**. Cartography Tower includes the Crown, Survey and Drafting Floor investigations. Explore a five-selector circuit maze, recover a concealed survey notebook and reconstruct the original traverse before descending to the Ground Floor landing. Chapter 2 is not complete. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
+Current version: **0.2.08**. The Survey Floor uses a clarified plan-view measurement, whole-degree azimuth for new expeditions, and a compact bearing workspace. From the North Landing, go forward into Meridian Hall. Older checkpoints retain their original measurements. Cartography Tower includes the Crown, Survey and Drafting Floor investigations. Explore a five-selector circuit maze, recover a concealed survey notebook and reconstruct the original traverse before descending to the Ground Floor landing. Chapter 2 is not complete. The environment now responds audibly to restored machinery; adjust Ambient, Effects and Music independently in the Sound menu. Begin in the Arrival Hall and follow the Pantheon Walk into the Instrument House. Explore the interconnected workshops, service passages and archives at your own pace.
 
 **A scientific mystery for University Physics I**
 

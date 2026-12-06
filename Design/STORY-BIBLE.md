@@ -40,3 +40,7 @@ The original bearing is retained alongside the amended records. The transfer doc
 ## Cartography Tower canon update — v0.2.07
 
 The original field notebook is recovered from a sealed drawer in the Projection Room only after its relay is powered and the drawer catch operated. It preserves a signed third displacement, including the vertical entry. Harlan’s separate amended trace is available in the Records Nook and bears his authorization; a blank endorsement in the optional Workshop copy jacket suggests reconciliation was not completed. Vale’s note argues for preserving elevation and the original record. Verified comparison establishes two different endpoints at a shared datum despite equal displacement magnitudes. It does not establish who caused the catastrophe or whether the revision was justified. The next planned comparator and both narrative departure routes remain unimplemented.
+
+## v0.2.08 — survey record continuity
+
+The new survey edition changes instrument readings, not narrative events or the original and amended survey directions. Legacy expedition records remain internally consistent. No new lore revelations or departure routes are shipped here.

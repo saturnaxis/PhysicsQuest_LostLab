@@ -1,4 +1,8 @@
 # Changelog
+## 0.2.08
+
+- Refine Survey Floor navigation and bearing workspace: North Landing forward enters Meridian Hall, back returns to S43; compact scope/carriage and full-width receipt; plan-view displacement plate and handbook clarify the distinction from x alone. New expeditions use 130° integer azimuth, 5.20 m plan magnitude and −1.50 m elevation; B = (−3.34, +3.98, −1.50) m. C becomes (+9.34, −6.98, +1.50) m, preserving R = (+12, +5, 0) m and amended H = (+5, +12, 0) m. Existing untagged checkpoints retain the original dataset and original 0.1° scale; no mixing of survey versions. Preserve the Crown, circuit and optical relay mechanics, fixed room adjacency and Chapter 1/4 models. Ground Floor comparator deferred to v0.2.09.
+
 ## 0.2.07
 
 - Open the fixed Drafting Floor circulation loop and S21 to the Ground Floor landing. Install the approved 25 × 25 circuit maze with five distributed, unlabelled selectors, visually credible alternative paths, inspectable intact/interrupted contacts, zoom and continuity testing. Restore the receiver, operate its separate drawer lever, and inspect original field notebook C. Recover the amended trace H independently; translate calibrated A/B/C strips head to tail, use signed 0.01 m cylinders to verify the resultant, inspect plan/elevation and compare R with H. Persist relay, notebook, traverse and stair state; extend journal, objectives, route map and checkpoint migration. Retain graybox artwork, reuse audio, preserve earlier chapters and defer final lore/art/music polish. Update global and local design documentation and make the Python maze validator notebook-compatible.

@@ -5,6 +5,11 @@ import os,json,tempfile
 root=Path(__file__).resolve().parents[1]
 fixture=json.loads((root/'Design/Chapter-02/Circuit-Maze/circuit-maze-layout.json').read_text());solution=fixture['authoringOnly']['expectedSettings']
 legacy=dict(schema=1,seed='CT-DATUM-01',location=dict(area='cartography-tower',room='ct-2f',viewpoint='scene'),settings=dict(plate=0,a=0,b=90,joined=True,angle=53.1,length=10),datumVerified=True,relay=dict(m1=45,m2=135,m3=45,p1=0,p2=0,p3=0,open=True),bearing=dict(angle=126.9,sighted=True,x=-3,y=4,z=-2),bearingVerified=True,done=[True,True],clues={},entries=[dict(kind='Milestone',title='ct-datum-v1',data=dict(x=6,y=8,z=0,path=14,length=10,angle=53.1),at='2026-12-05'),dict(kind='Milestone',title='ct-bearing-v1',data=dict(x=-3,y=4,z=-2,magnitude=5.39),at='2026-12-05')],notes='Retain original field notes.',visitedRooms=['ct-4a','ct-4b','ct-4c','ct-4e','ct-s43','ct-3e','ct-3a','ct-3b','ct-3d','ct-3f','ct-s32','ct-2f'])
+modern=os.environ.get('LAB_MODERN_SURVEY')=='1'
+if modern:
+ legacy['bearing']=dict(dataset='v2',angle=130,sighted=True,x=-3.34,y=3.98,z=-1.50)
+ legacy['entries'][1]['data']=dict(x=-3.34,y=3.98,z=-1.50,magnitude=5.41)
+rx,ry,rz=(12,5,0)
 with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
  f=Path(tmp)/'old.json';f.write_text(json.dumps(dict(format='lost-laboratory-checkpoint',version=5,gameVersion='0.2.06',activeArea='cartography-tower',progress=legacy)))
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -25,7 +30,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
     if w==1280:target.click()
     else:target.tap()
     assert not errors,errors
-  expect(q.locator('#mazeStatus')).to_contain_text('energized');click('#closeHouseDetail');inspect('draftC','catch is engaged');click('[data-ct-target="maze"]');click('#mazeLatch');expect(q.locator('#mazeStatus')).to_contain_text('latched');click('#closeHouseDetail');inspect('draftC','9.00 m');inspect('draftPlate','datum');move('R');room('Records Nook');move('R');room('East Stair Landing');q.locator('[data-ct-dir="F"]').press('Enter');expect(q.locator('#ctStatus')).to_contain_text('locked');move('L');inspect('draftH','12.00 m');move('B');room('Central Landing');move('L');room('Drafting Studio');click('[data-ct-target="draft"]');click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Seat');
+  expect(q.locator('#mazeStatus')).to_contain_text('energized');click('#closeHouseDetail');inspect('draftC','catch is engaged');click('[data-ct-target="maze"]');click('#mazeLatch');expect(q.locator('#mazeStatus')).to_contain_text('latched');click('#closeHouseDetail');inspect('draftC','9.34 m' if modern else '9.00 m');inspect('draftPlate','datum');move('R');room('Records Nook');move('R');room('East Stair Landing');q.locator('[data-ct-dir="F"]').press('Enter');expect(q.locator('#ctStatus')).to_contain_text('locked');move('L');inspect('draftH','12.00 m');move('B');room('Central Landing');move('L');room('Drafting Studio');click('[data-ct-target="draft"]');click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Seat');
   g=q.locator('[data-draft-grip="0"]');g.scroll_into_view_if_needed();box=g.bounding_box();start=[box['x']+box['width']/2,box['y']+box['height']/2];end=q.locator('#draftPlot svg').evaluate('s=>{const p=s.createSVGPoint();p.x=145;p.y=228;const z=p.matrixTransform(s.getScreenCTM());return [z.x,z.y]}')
   if w==1280:q.mouse.move(*start);q.mouse.down();q.mouse.move(*end,steps=5);q.mouse.up()
   else:click('[data-draft-seat="0"]')
@@ -34,7 +39,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
    g=q.locator('[data-draft-reel="'+key+'"]');s=f'{round(abs(v)*100):04d}'
    for i,n in enumerate(s):g.locator('.digit-cylinder').nth(i).press(n)
    if (g.locator('.ct-sign').inner_text()=='−')!=(v<0):g.locator('.ct-sign').click()
-  digits('x',12);digits('y',5);digits('z',2);click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Z carriage');digits('z',0);click('#draftVerify');expect(q.locator('#draftReceipt')).to_contain_text('S21 released');expect(q.locator('#draftReceipt')).to_contain_text('13.00 m');assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');
+  digits('x',rx);digits('y',ry);digits('z',2);click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Z carriage');digits('z',rz);click('#draftVerify');expect(q.locator('#draftReceipt')).to_contain_text('S21 released');expect(q.locator('#draftReceipt')).to_contain_text('13.00 m');assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');
   if os.environ.get('LAB_LAYOUT_SCREENSHOTS'):q.screenshot(path=f'/tmp/draft207-{w}.png')
   click('#closeHouseDetail');move('F');move('R');move('R');move('F');room('Ground stair');move('F');room('North Landing');expect(q.locator('#ctStatus')).to_contain_text('Drafting Floor complete');click('#menuButton');click('#saveCheckpointButton');
   with q.expect_download() as out:click('#exportCheckpoint')

@@ -42,3 +42,7 @@ Use distinct in-world mechanisms to expose survey information rather than offeri
 ## v0.2.07 Drafting Floor presentation
 
 A warmer drafting suite with a loop rather than repeated hub: projection cabinet and drawer, horizontal drafting surface, records board and optional storage workshop. Graybox scenes distinguish apparatus and clue placement; final dedicated art must preserve those ports and state-dependent drawer/indicator geometry. The board uses exact programmatic orthogonal conductors over the later brass/ebonite cabinet artwork. Switches are not lettered. Plan and elevation views share signed meter conventions and distinguish original versus amended traces. Use the scoped zoom viewport on mobile, not a scaled-down entire interface.
+
+## v0.2.08 — compact bearing workspace
+
+Use a plan-view magnitude diagram with explicit x and y directions, a whole-degree scope register for new expeditions, compact signed component rows, and a horizontal receipt. A player arriving on the Survey Floor can go forward into Meridian Hall. Preserve the evidence relay and natural exploration; no added location hints.

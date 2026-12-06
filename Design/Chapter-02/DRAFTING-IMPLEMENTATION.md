@@ -19,3 +19,7 @@ Inline SVG grayboxes, immediate switch and drawer state changes, original trace 
 ## Local verification
 
 100 Node tests passed; independent Python validation checked all 32 routes and all five alternate open contacts. New Drafting Floor browser suite passed desktop 1280×800 and emulated mobile 844×390, 390×844, 667×375 and 360×640 using embedded HTML/storage shim. It exercises old-format checkpoint, locked drawer, open/closed inspection, zoom, selector click/tap, separate latch, C/H discovery, locked stair, signed failure/success, ground landing and checkpoint export/import. Desktop direct strip drag and mobile seating alternative tested. Crown and Survey suites passed at 1280×800, 844×390 and 390×844; Chapter 1 campaign passed. Parallel browser loading initially crashed one Survey page; serial rerun passed. Physical device swipe/drag, full Chapter 4 browser regression, student playtest, live deployment and subjective sound/art evaluation remain outstanding.
+
+## v0.2.08 linked survey data
+
+Vector C now depends on the same dataset marker as B. For new expeditions C = (+9.34, −6.98, +1.50) m; legacy C is unchanged. The resultant and next-floor comparison remain unchanged. The circuit maze, drawer, and traversal unlocks are unchanged.

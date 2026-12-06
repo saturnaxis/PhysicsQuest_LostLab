@@ -101,3 +101,7 @@ Frame a fixed lamp, three brass-mounted sliding and rotating mirror plates and a
 ## v0.2.07 additions
 
 Projection Room: use a wall-mounted ebonite/brass relay cabinet with a blank 25 × 25 overlay field, five independent selector blades, matching contact housings, a receiver lamp and a distinct closed/open survey drawer. Preserve the validated SVG geometry. Plan separate moving blade, latch and drawer layers; current graybox changes blade position, indicator and drawer state immediately and reuses existing detent/latch/paper cues. Later polish adds short blade/drawer animations and dedicated effects only if needed. Drafting Studio: oak table, calibrated strips, resultant carriage, elevation profile and overlaid historic traces; programmatic geometry is authoritative. No new audio files or music in this release.
+
+## v0.2.08 — bearing artwork brief
+
+When replacing graybox art, retain the compact geometry and physically visible plan-view magnitude, with the angle measured counterclockwise from east. Do not revert to a straight ruler suggesting the x component. No audio or final artwork changes in this release.

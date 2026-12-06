@@ -24,3 +24,7 @@ The Observation Gallery includes a two-mirror optical relay. Inspect the dark re
 
 ## v0.2.06 refinement (supersedes the two-mirror interaction above)
 Three finite mirrors on short guides now replace the fixed two-mirror schematic. The model traces actual intersections, with five positional and four angular detents per mirror. Drag the carriage center to translate and the brass handle to rotate; keyboard-accessible step buttons remain. The receiver activates only after the single valid three-reflection route. Existing open latches migrate to the solved geometry; partially aligned old latches remain unlatched. No change to the bearing dataset, rooms or required journal evidence.
+
+## v0.2.08 follow-up
+
+See [SURVEY-REFINEMENT.md](SURVEY-REFINEMENT.md) for the revised current dataset, compact interface and arrival viewpoint. Earlier measurements are retained only for legacy saves.

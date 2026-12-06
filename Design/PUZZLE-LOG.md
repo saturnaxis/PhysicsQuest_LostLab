@@ -59,3 +59,7 @@ Three directly draggable sliding/rotating reflectors now expose the existing ran
 ### CT-P3a — Projection Room circuit maze (implemented v0.2.07)
 
 Supporting interaction: inspect the wall cabinet, trace a unique complete circuit through five distributed selectors and inspect concealed open/intact contacts; energize the receiver, pull the separate drawer lever, and inspect notebook C. `draftRelay.latched`, `ct-draft-relay-v1`, `ct-draft-c-v1`; the latter is earned only after opening and reading. No optics or electrical calculation required. Fixture and independent validator: [Circuit-Maze](Chapter-02/Circuit-Maze/README.md). Main P3 combines certified A and B with C, checks 3D signed components, overlays H, stores R/H/H−R in `ct-traverse-v1` and releases S21. Course alignment: PHYS 2425 Chapter 2, geometric addition and component-wise vector algebra.
+
+## v0.2.08 — P2 and P3 data revision
+
+New P2 data: 130°, r_xy = 5.20 m, Δz = −1.50 m; the three signed 0.01 m registers verify B = (−3.34, +3.98, −1.50) m. P3 uses C = (+9.34, −6.98, +1.50) m. Original and amended planar resultants remain unchanged. Older untagged saves use the original B/C pair. P4 and P5 remain unimplemented.
