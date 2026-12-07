@@ -123,3 +123,7 @@ Replace the v0.2.12 combined comparator interaction with P4a/P4b/P4c in GROUND-R
 ## v0.2.14 — P5 shipped
 
 The underground route uses the previously specified three passage segments and exact signed component result, with four working cylinders and a three-significant-digit printed receipt. The common area certification and key open the hatch; recovering the vault record enables the lower passage. Persistent collapse is triggered once on arrival; all necessary clues are accessible forward. See UNDERGROUND-IMPLEMENTATION.md. The earlier P4 numerical contract is unchanged.
+
+## v0.2.15 — P5 presentation refinement
+
+P5 coarse rotary knobs and signed four-digit cylinders address the same exact 0.01 m component registers. No change to the scientific data, gate, certified result, accepted precision or checkpoint schema. Use three-significant-digit final results and keep the tunnel datum independent of the earlier tower comparison.

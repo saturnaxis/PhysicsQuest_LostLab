@@ -56,3 +56,7 @@ Vale’s folded memoranda on the Ground Floor record his own future calculations
 ## v0.2.14 — Vale passage shipped
 
 Vale retained an independent copy in the vault and left the key in the field locker. The recovered copy establishes provenance, not culpability. The supports were genuinely displaced; a maintenance record and the actual collapse corroborate Harlan’s closure warning. The player can return before the collapse, or use the surviving shaft from the gallery after it. Neither scientist is declared correct. The overland and service arrivals converge at the future Museum of Motion; the current chapter ends with a logbook, not new museum gameplay.
+
+## v0.2.15 — Clue presentation
+
+The receiving transfer docket establishes common reference requirements rather than repeating the manifest. Vale’s scientific notes use a personal research voice. Historical provenance remains distinct from causal attribution. The masonry warning describes visible distress rather than declaring a witness correct. Route-specific logbooks distinguish recovered documents from those not collected, and lead toward the future museum carriage register. No new catastrophe dates, culprit, core lore or character fate is established.

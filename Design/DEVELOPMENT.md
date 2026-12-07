@@ -405,3 +405,7 @@ Implement `src/js/underground.js`, deterministic P5 state, evidence validation, 
 ## v0.2.14-hotfix.1 — Service key and hatch regression
 
 Playtest reported a disabled Insert Key button alongside a message saying the key fits. The old predicate also disabled the control when a departure was recorded, but its feedback omitted that state. Direct object pickup now reuses the Arrival Hall artwork; the lock always permits inspection and reports its actual state. Confirmed surface-route reconsideration before Chapter 3 preserves the completed academic work and prior route history. Regression covers collecting without the note, overland-first attempt, cancellation, confirmed withdrawal, unlocking, complete underground traversal and checkpoint round-trip at desktop and touch viewports. The exact reported saved state was not supplied.
+
+## v0.2.15 — Rotary shaft and clue/lore pass
+
+Use `src/js/underground.js` and the shared `Cartography.escapeDialStep/escapeDialAngle` helpers for the synchronized signed knobs. `cartography.js` provides generic Crown blueprint, structured scientific notes and revised-instruction journal normalization; `ui.js` supplies seven optional staged hint topics. Preserve the previous release’s numerical contracts, navigation topology, key/hatch behavior and checkpoint envelope. The next numeric release is 0.2.16 (principal artwork).

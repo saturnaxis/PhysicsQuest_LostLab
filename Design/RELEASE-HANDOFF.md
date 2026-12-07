@@ -1,6 +1,6 @@
-# Rolling release handoff — v0.2.14-hotfix.1
+# Rolling release handoff — v0.2.15
 
-**Baseline:** `LostLaboratory-0.2.14-source.zip`. **Current:** v0.2.14-hotfix.1 cumulative source at ZIP root. Date: 2026-12-06. No old files removed. Attach the new cumulative source ZIP when branching; the standalone HTML and web ZIP are for playtesting. Do not assume prior temporary directories or conversation details remain accessible.
+**Baseline:** `LostLaboratory-0.2.14-hotfix.1-source.zip`. **Current:** v0.2.15 cumulative source at ZIP root. Date: 2026-12-06. No old files removed. Attach the new cumulative source ZIP when branching; the standalone HTML and web ZIP are for playtesting. Do not assume prior temporary directories or conversation details remain accessible.
 
 ## Current implementation
 
@@ -10,13 +10,17 @@ After common certification, Harlan's road leads to the future museum front entry
 
 B1 coordinates and topology unchanged but cameras face south, with ports rotated together to avoid arrival F/F loops. B2 faces north, traverses east via Right. Stairs always descend Forward, ascend Back; all returns before collapse remain reciprocal. Cursor navigation only, no permanent arrow buttons. New key/vault/collapse/escape state extends the existing checkpoint envelope; old certificates and overland departures migrate. `src/js/underground.js` is route-specific UI/clues/graybox; `cartography-model.js` owns deterministic geometry, gates and evidence validation.
 
-### Hotfix
+### Prior key and hatch correction
 
-The Field Locker key reuses the Arrival Hall art as the click/tap target, disappears after collection, and appears in the satchel. Reading Vale’s note is not a pickup prerequisite. The lock reports all gate states via the model and allows a confirmed reconsideration of an overland demo departure without resetting academic progress. All previous flags and receipts remain valid. `scripts/build.cjs` and Pages support optional `+hotfix.N` build metadata while displaying `-hotfix.N`; next numeric release remains v0.2.15.
+The Field Locker key reuses the Arrival Hall art as the click/tap target, disappears after collection, and appears in the satchel. Reading Vale’s note is not a pickup prerequisite. The lock reports all gate states via the model and allows a confirmed reconsideration of an overland demo departure without resetting academic progress. All previous flags and receipts remain valid. Historical suffixes remain readable, but all new releases use sequential numeric versions.
 
-## Next scope: v0.2.15 lore and clue refinement
+## v0.2.15 shipped scope
 
-Read `Chapter-02/DEVELOPMENT-ROADMAP.md`, `LORE-GUIDE.md`, `CARTOGRAPHY-TOWER-MAP.md`, `cartography-map.json`, `PUZZLE-CONTRACTS.md`, `GROUND-REDUCTION.md` and `UNDERGROUND-IMPLEMENTATION.md`. Preserve existing gameplay and both endings. Remove duplicate Crown 4 m/3 m worked example from the survey manual; preserve it in Vale's note and use a general unnumbered blueprint in the manual. Remove explicit references directing players to the Signal Alcove, retaining discoverable plate and usable evidence. Audit local clues for duplication, readability, narrative consistency and discovery; retain neutral scientific evidence vs competing witness claims. Continue planned v0.2.16 principal art, v0.2.17 secondary/tunnel art, v0.2.18 audio/animation, v0.2.19 RC. No new Chapter 3 until Chapter 2 freeze.
+P5 shaft knobs are live signed coarse controls, synchronized with exact 0.01 m cylinders and checkpoint state. 24 m per turn, 0.5 m detents; mouse, touch, keyboard arrows, Shift fine step. Certification still checks the same signed components. Crown manual now has an unnumbered schematic; Vale’s note retains the sole numeric example and no Signal Alcove direction. Revised instructional journal entries refresh without duplication; earlier scientific measurements remain unchanged. Structured notes, live MathML, distinct provenance records, seven staged hint topics and route-sensitive departure text are shipped. See local lore and underground implementation files.
+
+## Next scope: v0.2.16 principal environmental and apparatus artwork
+
+Read the current Chapter-02 roadmap, ART-AUDIO-ANIMATION.md, CHAPTER-STYLE.md, map, puzzle contracts and this handoff. Replace principal graybox scenes and apparatus art with dedicated high-quality environments matching established Chapter 1 style. Preserve hotspots, camera ports, signs, working controls and all data/tickets/checkpoints. Do not bake clue text or live dial numerals into artwork. No promotional graphics. Continue v0.2.17 secondary/tunnel art, v0.2.18 audio/animation, v0.2.19 RC. No Chapter 3 implementation until Chapter 2 freeze.
 
 ## Governing files and design standards
 
@@ -24,8 +28,8 @@ Read `Chapter-02/DEVELOPMENT-ROADMAP.md`, `LORE-GUIDE.md`, `CARTOGRAPHY-TOWER-MA
 
 ## Verification and release process
 
-Run `npm test` (Node >=22), `npm run build`, and relevant browser tests, especially `cartography_ground.py`, `cartography_underground.py`, earlier pilot/survey/drafting and full isolation before RC. `LAB_EMBEDDED_TEST=1` uses embedded Chromium with storage shim, `LAB_VIEWPORT` selects viewport, `LAB_DATASET=legacy` selects earlier survey. See root `RELEASE-VERIFICATION.txt` for actual results. Package/lock version 0.2.14+hotfix.1, `CHANGELOG.md` heading and exact `Last reviewed release: v0.2.14-hotfix.1` are required by Pages workflow. Source ZIP contents at root, not wrapper folder; clean and overlay builds should match standalone HTML. No files to delete. Update context log and handoff after each release; exact platform context count not available. High continuity risk: safe to branch now, normal goal is Chapter 2 freeze.
+Run `npm test` (Node >=22), `npm run build`, and relevant browser tests, especially `cartography_ground.py`, `cartography_underground.py`, earlier pilot/survey/drafting and full isolation before RC. `LAB_EMBEDDED_TEST=1` uses embedded Chromium with storage shim, `LAB_VIEWPORT` selects viewport, `LAB_DATASET=legacy` selects earlier survey. See root `RELEASE-VERIFICATION.txt` for actual results. Package/lock version 0.2.15, `CHANGELOG.md` heading and exact `Last reviewed release: v0.2.15` are required by Pages workflow. Source ZIP contents at root, not wrapper folder; clean and overlay builds should match standalone HTML. No files to delete. Update context log and handoff after each release; exact platform context count not available. High continuity risk: safe to branch now, normal goal is Chapter 2 freeze.
 
-## New-chat prompt (attach cumulative v0.2.14-hotfix.1 source ZIP)
+## New-chat prompt (attach cumulative v0.2.15 source ZIP)
 
-> Continue Physics Quest: The Lost Laboratory from attached v0.2.14-hotfix.1 cumulative source. Read Design/RELEASE-HANDOFF.md, Design/CONTEXT-LOG.md, the global style/mechanics/story/puzzle log and Chapter-02 local roadmap, map and contracts. Verify baseline. Implement only v0.2.15 lore and clue refinement, including Crown duplication and explicit alcove-direction cleanup, preserving both routes, all models, verified tickets/checkpoints and Chapter 1/4. Follow discovery, scientific prose and live MathML, responsive controls and no promotional-art standards. Run relevant tests, update governing Design files and rolling context/handoff, and package source at archive root, standalone HTML and web ZIP. Report actual verification and limitations. Do not ask me to restate prior decisions.
+> Continue Physics Quest: The Lost Laboratory from attached v0.2.15 cumulative source. Read Design/RELEASE-HANDOFF.md, Design/CONTEXT-LOG.md, global style/mechanics/story/puzzle log and Chapter-02 roadmap, map, art inventory and contracts. Verify baseline. Implement only v0.2.16 principal environmental and apparatus artwork, preserving both routes, numerical models, tickets, saved state, cursor navigation and Chapter 1/4. Generate only game assets, not promotional graphics. Run relevant regressions, update Design documentation and rolling handoff/context log, and package source at ZIP root, standalone HTML and web ZIP. Report actual verification and limitations.

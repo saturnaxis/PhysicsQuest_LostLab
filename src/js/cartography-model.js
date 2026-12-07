@@ -271,6 +271,10 @@ function reductionStateValid(p){const s=p.reduction,hasTitle=title=>p.entries?.s
 const escapeSegments=Object.freeze([[0,-6,0],[8,0,0],[4,0,2]].map(Object.freeze));
 function escapeResult(){const [x,y,z]=escapeSegments.reduce((a,b)=>a.map((v,i)=>v+b[i]),[0,0,0]);return {x,y,z,magnitude:Math.hypot(x,y,z),path:escapeSegments.reduce((a,b)=>a+Math.hypot(...b),0)};}
 const escapeInitial=()=>({x:0,y:0,z:0});
+// Rotary dial is a coarse adjustment of the same signed hundredths register.
+function escapeDialStep(value,delta){return Math.max(-9999,Math.min(9999,Math.round(value*100)+Math.round(delta*100)))/100||0;}
+function escapeDialAngle(value){return value*15;}
+
 function escapeTrial(s){const v=escapeResult();for(const k of ['x','y','z'])if(s?.[k]!==v[k])return {ok:false,text:`The ${k.toUpperCase()} pin misses its slot. Check the signed component sum.`};return {ok:true,text:'Route certified. The intact service shaft is released.'};}
 const underground=id=>id==='ct-1f'||id==='ct-s10'||id==='ct-s0b'||id.startsWith('ct-b1')||id.startsWith('ct-b2');
 function serviceHatchStatus(p){
@@ -315,5 +319,5 @@ function validate(p){if(!p||!validateTraverse({...p,done:p.done?.slice(0,3)})||!
  if(p.departure==='underground')return p.entries.filter(e=>e.kind==='Milestone'&&e.title==='ct-departure-v1'&&e.data?.route==='underground'&&e.data?.entry==='incline-railway:service-entry').length===1;
  return p.departure==='overland'?p.visitedRooms.includes('ct-1h')&&p.entries.some(e=>e.kind==='Milestone'&&e.title==='ct-departure-v1'&&e.data?.route==='overland'&&e.data?.entry==='incline-railway:front-entry'):!commit;
 }
-return {serviceHatchStatus,reconsiderOverland,escapeSegments,escapeResult,escapeInitial,escapeTrial,reductionInitial,reductionFor,reductionValid,reductionSeat,reductionTicket,reductionLoad,reductionTrial,productsInitial,productsValid,productsTrial,comparisonFor,sourceFor,resultFor,angleScale,vectorsFor,traverseFor,draftVectors,amended,draftResult,draftInitial,draftValid,draftTail,draftSeat,draftRelease,draftOrder,draftEndpoint,draftReorder,draftTrial,map,result,initial,trial,fresh,validate,route,upgrade,bearingSource,bearingResult,bearingInitial,bearingSettingsValid,sightTrial,bearingTrial,relayInitial,relayValid,relayPowered,reflected,turnMirror,openRelay,wrap,reference,cycleReference,components,registerParts,registerValue,formatRegister,expectedAngle,sealSight,railTail,seatRail,releaseRail,cycleRail};})();
+return {serviceHatchStatus,reconsiderOverland,escapeSegments,escapeResult,escapeInitial,escapeDialStep,escapeDialAngle,escapeTrial,reductionInitial,reductionFor,reductionValid,reductionSeat,reductionTicket,reductionLoad,reductionTrial,productsInitial,productsValid,productsTrial,comparisonFor,sourceFor,resultFor,angleScale,vectorsFor,traverseFor,draftVectors,amended,draftResult,draftInitial,draftValid,draftTail,draftSeat,draftRelease,draftOrder,draftEndpoint,draftReorder,draftTrial,map,result,initial,trial,fresh,validate,route,upgrade,bearingSource,bearingResult,bearingInitial,bearingSettingsValid,sightTrial,bearingTrial,relayInitial,relayValid,relayPowered,reflected,turnMirror,openRelay,wrap,reference,cycleReference,components,registerParts,registerValue,formatRegister,expectedAngle,sealSight,railTail,seatRail,releaseRail,cycleRail};})();
 if(typeof module==='object')module.exports=Cartography;

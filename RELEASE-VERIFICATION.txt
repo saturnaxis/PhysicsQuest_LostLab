@@ -1,11 +1,14 @@
-Physics Quest: The Lost Laboratory — v0.2.14-hotfix.1
-Baseline: LostLaboratory-0.2.14-source.zip
-Scope: collectible service key, accurate hatch interlock feedback, confirmed pre-Chapter-3 surface departure reconsideration. No scientific or architectural changes.
+Physics Quest: The Lost Laboratory — v0.2.15
+Baseline: LostLaboratory-0.2.14-hotfix.1-source.zip (latest cumulative verified source)
+Scope: interactive signed shaft knobs; clue organization, scientific typography, optional hints and lore presentation. No numerical model, topology or checkpoint schema change.
 
-npm test: 124 passed, 0 failed.
-npm run build: standalone HTML, 25,042,247 bytes.
-Browser checks: embedded Chromium, 1280x800 desktop (final build); 844x390, 390x844, 667x375, 360x640 emulated touch passed the complete underground route on the preceding build (final change only clarifies the message when both key and certification are missing).
-Ground Floor desktop regression passed on final build: split investigations, mixed input, ticket handling, journal export and departure restoration.
-Underground test reproduced the overland-first sequence: direct key pickup before reading the note, object disappearance and satchel persistence, explicit blocker message, cancel and confirm reconsideration, unlock and repeat inspection, pre-collapse return, collapse persistence, signed shaft register, and underground departure restore. Prior surface record remains historical; exactly one active departure milestone, key pickup and access record persist.
-Native file-URL browser launch blocked by environment policy (ERR_BLOCKED_BY_ADMINISTRATOR). Browser tests used standalone HTML with localStorage shim; physical-device and live Pages deployment not tested. The user's exact checkpoint was not provided; related condition reproduced from source and browser fixture.
-Existing numerical datasets, map, certification requirements, collapse and checkpoint envelope preserved. Chapter 3 remains unimplemented. No new art assets; reuse existing key image. Package version uses 0.2.14+hotfix.1, display/tag 0.2.14-hotfix.1. Numeric v0.2.15 milestone unchanged.
+npm test: 125 passed, 0 failed.
+npm run build: version 0.2.15, 25,054,098 bytes standalone HTML.
+Browser verification: embedded Chromium with localStorage shim, sequential runs:
+- Crown pilot: 1280x800, 844x390, 390x844 passed, including unnumbered manual blueprint and sole worked example.
+- Survey Floor: 1280x800, 844x390, 390x844 passed; relay, legacy import, signs, receipt and navigation.
+- Drafting Floor: 1280x800 passed; circuit, contact inspection, latch, original notebook, traverse, stair and checkpoint import.
+- Ground Floor: 1280x800 passed; split investigations, mixed input, tickets, export and departure restore.
+- Underground route: 1280x800, 844x390, 390x844, 667x375, 360x640 passed; signed dials, pointer/touch input, keyboard, cylinder synchronization, checkpoint restore, both-route dependency and collapse.
+The initial parallel browser batch crashed under environment resource pressure; reruns sequentially passed as listed. Browser mobile checks are emulated viewports, not physical-device testing. Full Chapter 1/4 browser playthroughs, actual student timing/learning evaluation, live GitHub Pages deployment and native file-URL launch were not verified in this release.
+No new art assets or final bundled handwriting font; principal photographic art remains 0.2.16. Version and changelog use numeric 0.2.15 with no suffix. Source is cumulative at ZIP root; no existing files deleted. Handoff and context log updated.

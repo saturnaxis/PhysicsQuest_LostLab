@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.14-hotfix.1
+Last reviewed release: v0.2.15
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -367,3 +367,10 @@ An optional committed route must leave all common academic requirements unchange
 ## v0.2.14-hotfix.1 — Physical collection and interlock feedback
 
 Collectible tools are the click/tap targets themselves, using consistent artwork, with accessible names and visible focus. Remove the object from its recess after pickup and show it in the satchel. A discovered clue should explain an object’s purpose, not arbitrarily prevent picking it up. Inspectable locks must remain actionable even when blocked, and their feedback must name the actual interlock. Distinguish a locked mechanism from a completed route commitment. Never bypass scientific certification or irreversible physical events. Before a future chapter is implemented, allow a deliberate, confirmed withdrawal of a provisional surface departure; keep the former choice in the journal and preserve verified investigations.
+
+
+## v0.2.15 — Actionable instrument faces and clue organization
+
+A visible knob or dial that invites manipulation must be a real control, not decorative. Coarse pointer/touch rotary detents and fine signed cylinders share the same numerical state; both update the displayed physical needle and value. Clearly label coarse scale and precision, support keyboard steps, preserve partial settings and disable interaction after sealing. Mechanical indicators show current state, not undiscovered answers.
+
+Use one numerical worked example per method; a technical manual may contain a general unnumbered schematic instead. Keep private notes in a character’s own explanatory voice, with concise paragraphs, correctly punctuated live equations, accessible notation and independently readable paper textures. Distinguish an observation from a witness claim, and do not repeat explicit room directions in optional notes. Retain the discovery of relevant clues and refresh revised instructional journal text without adding duplicate entries or rewriting measured evidence.

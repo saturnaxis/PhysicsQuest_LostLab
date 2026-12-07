@@ -23,3 +23,7 @@ Provisional underground art is deliberately simple and programmatic; dedicated a
 ## v0.2.14-hotfix.1 — Service hatch correction
 
 Pickup is via the brass key itself, with Arrival Hall artwork and no mandatory note-reading gate. The key disappears from the drawer, is recorded once, and appears in the satchel. A prior surface departure blocks access until the player explicitly confirms reconsideration at the lock; the previous departure is retained as historical evidence. Four common investigation flags, all ticket states, map and P5 physics remain intact. No reconsideration after the collapse or underground completion. This is a demo-boundary affordance to be revisited when Chapter 3 implements actual departure.
+
+## v0.2.15 — Actionable shaft register
+
+The three signed knobs use a 24 m/revolution scale and 0.5 m detents; clockwise increases, counterclockwise decreases. Tap either side for ±0.5 m, use arrow keys for ±0.5 m and Shift-arrow for ±0.01 m (Page Up/Down ±5 m; Home/End bounds). Needle rotation and readout synchronize with the same signed hundredths as the digit cylinders, including sign changes, and are restored from `escape`. The amber lamp indicates an unsealed register, green means verified. No live correctness oracle; the lever validates the same P5 answer. All controls lock after certification.

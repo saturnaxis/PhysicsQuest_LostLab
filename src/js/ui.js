@@ -217,12 +217,20 @@ function setupJournalHints() {
     const picker = $('hintTopic');
     const reveal = $('revealHint');
     const list = $('hintList');
-    const notes = ctState ? [['Datum table','Displacement joins start to finish, not the total distance walked.','Use √(x²+y²) and atan2(y,x) in degrees.','Use the two perpendicular lengths on the calibration slip.'],['Bearing carriage','The plan-view displacement is the magnitude in the x–y plane, not the x-component or slant distance.','Resolve the horizontal azimuth using sine and cosine in degrees; the staff supplies the signed vertical displacement.','Check the signs against the fixed east/north/up axes.'],['Original traverse','Translate displacement strips without changing their directions or lengths.','Add the east, north and up components independently.','Use the two verified slips and the original third record; compare the amended trace at the same datum.'],['Alignment comparator','Compare both traces from the common origin.','Compute the dot product and divide by the first magnitude for the projection; use cos⁻¹ for the included angle.','For R × H use RxHy − RyHx, and use the sign for the normal direction.']] : houseState ? houseHints() : marginNotes();
+    const notes = ctState ? [
+      ['Datum table','Displacement joins start to finish, not the total distance walked.','Use √(x²+y²) and inverse tangent of y/x; check the quadrant and use degrees.','Use the two perpendicular lengths on the calibration slip.'],
+      ['Bearing carriage','The plan-view displacement is the magnitude in the x–y plane, not the x-component or slant distance.','Resolve the horizontal azimuth using sine and cosine in degrees; the staff supplies the signed vertical displacement.','Check the signs against the fixed east/north/up axes.'],
+      ['Original traverse','Translate displacement strips without changing their directions or lengths.','Add the east, north and up components independently.','Use the two verified slips and the original third record; compare the amended trace at the same datum.'],
+      ['Projection bench','Separate the amended survey into a distance parallel to the original and a perpendicular magnitude.','Normalize the original vector; use its dot product with the amended vector, then the Pythagorean relation.','Use the original and amended records, keeping an extra significant digit in each working reading.'],
+      ['Angular comparator','The projection ticket supplies the two legs of a right triangle.','For the acute angle, use inverse tangent of perpendicular magnitude divided by parallel distance.','Check degrees and retain four significant digits; seat the projection ticket.'],
+      ['Area integrator','The area is base times perpendicular height; the cross-product direction is separate.','Use |R|q and independently |R||H| sin θ; determine the normal from the ordered cross product.','Seat both tickets and check the right-hand rule from R toward H.'],
+      ['Service shaft','Use the separate tunnel datum, not the earlier tower survey.','Add each signed component of the passage segments independently.','Use the backup passage chart. Do not substitute the path length for displacement.']
+    ] : houseState ? houseHints() : marginNotes();
     let level = 0;
     const labels = ['Concept', 'Equation', 'Substitution check'];
     picker.innerHTML = notes.map(([name], index) => `<option value="${index}">${esc(name)}</option>`).join('');
     const topicRoom = state.room === roofClimbRoom ? roofRoomIndex : state.room === launcherPassageRoom ? 3 : state.room;
-    picker.value = String(ctState ? (ctState.traverseVerified?3:ctState.bearingVerified?2:ctState.datumVerified?1:0) : houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
+    picker.value = String(ctState ? (ctState.collapsed?6:ctState.reduction?.angleVerified?5:ctState.reduction?.projectionVerified?4:ctState.traverseVerified?3:ctState.bearingVerified?2:ctState.datumVerified?1:0) : houseState ? Number(houseState.location.room === 'timing-workshop' && houseStage >= 3) : Math.max(0, topicRoom - 1));
     function resetHints() {
         level = 0;
         list.replaceChildren();

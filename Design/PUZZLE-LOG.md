@@ -84,3 +84,7 @@ P4a (Field Locker): latch R and H independently, determine signed parallel p and
 ### v0.2.14 — P5 implemented and P4 presentation refined
 
 P5 is optional: collect the service key, recover the vault copy, traverse the old passage and sum the separate tunnel-datum vectors after collapse. The signed shaft register requires (12,-6,2) m and reports displacement 13.6 m and surveyed path 18.5 m, three significant figures. The service boundary does not open Chapter 3. Both routes retain common academic completion. P4 remains three linked investigations with unchanged four-digit intermediates; notes and working ledgers clarify inverse tangent and area cross-checks.
+
+## v0.2.15 — P5 interface and tower clue refinement
+
+P5 still uses A=(0,−6,0), B=(8,0,0), C=(4,0,2) m and exact signed component sum D=(12,−6,2) m. New live rotary controls update the same hundredths registers; no changes to acceptance or receipt. P1 numerical example remains solely in Vale’s note; P1–P5 optional hints distinguish concept, equation and substitution check. All four common completion flags and both route records are unchanged.

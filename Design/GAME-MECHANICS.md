@@ -110,3 +110,7 @@ A service key and independent record enable the optional route after common comp
 ## v0.2.14-hotfix.1 — Key and route-choice interaction
 
 The existing `serviceKeyArtwork` is the actual `takeServiceKey` click/tap target in the Field Locker. `valeKey` and its one observation persist, and the object appears in the satchel. No memorandum prerequisite for physical collection; the note remains optional evidence. `Cartography.serviceHatchStatus` distinguishes missing key, incomplete comparison, prior departure, ready lock and open lock. The inspectable lock is not disabled. `reconsiderOverland` is an explicit confirmed action at CT-1D only before Chapter 3; it converts the former active departure milestone into historical `ct-departure-reconsidered-v1`, clears only the active departure flag, and retains all survey results, tickets and the former route record. The player must still use the key and the scientific interlock. Collapse and underground departure remain irreversible.
+
+## v0.2.15 — Shared rotary/register controls
+
+The service shaft provides a reusable design for coarse signed rotary input: 24 m per revolution, 0.5 m detents, 0.01 m precise cylinders, clickable minus/plus halves, arrow and Shift-arrow keyboard access. Pointer capture is released on cancellation or lost capture. Signed values remain bounded to ±99.99 m. Needle, numeric readout, exact register and saved prediction all use the same state. A seal is still required; no automatic solution or changed tolerances.

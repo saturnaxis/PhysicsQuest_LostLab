@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.15
+
+- Make the three service shaft knobs actionable: signed 0.5 m rotary detents, 24 m per revolution, tap either side, keyboard arrows and Shift for 0.01 m adjustment. Synchronize dial needles, live values and exact digit cylinders bidirectionally. Preserve partial signed readings and lock all controls after certification.
+- Refine tower clues: retain the numerical Crown example only in Vale’s memorandum, replace the manual’s duplicate with an unnumbered general blueprint, remove explicit Signal Alcove directions, refresh already discovered revised journal entries without duplicating them. Organize scientific notes with editable handwriting and live mathematics; separate historical observations from competing claims. Add stage-specific optional hints and route-sensitive departure logbook text.
+- Preserve both routes, all certified measurements, ticket dependencies, map and checkpoint format. Sequential numeric release naming is the standard for future updates.
+
 ## 0.2.14-hotfix.1
 
 - Make Vale’s service key an actual clickable collectible using the existing Arrival Hall key artwork. The key can be found before reading the memorandum; pickup is recorded once and persists in the satchel.

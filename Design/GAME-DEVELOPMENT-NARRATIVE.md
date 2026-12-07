@@ -206,3 +206,7 @@ The optional passage uses prior vector skills in a new setting: after choosing t
 ### v0.2.14-hotfix.1 — Consistent physical interaction
 
 A playtest identified a misleading disabled hatch control after surface-route completion. Reusing the existing object pickup pattern reinforces the affordance learned in the Arrival Hall. The service lock distinguishes scientific certification, possession of the key and the route commitment. An explicit reconsideration action at the demo boundary supports testing both routes without repeating the same scientific work; the original decision remains documented in the journal.
+
+### v0.2.15 — Making visual affordances actionable
+
+Playtesting revealed that the shaft’s large knobs appeared usable but were merely illustrations. They now allow coarse physical adjustment in either direction, with exact numerical cylinders for precision. Both interfaces share the same signed component state and checkpoint. This reinforces decomposition into coarse graphical estimation, component calculation and precise verification. In parallel, the tower’s documents were refined to distinguish a single worked example, general method, neutral provenance and competing witness claims. Hints support each stage without requiring extra calculations or naming hidden clue locations. These are design improvements; learning outcomes and completion time still require student evaluation.

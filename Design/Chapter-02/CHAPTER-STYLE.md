@@ -67,3 +67,7 @@ The Field Locker now has a provisional projection bench; the Warden Office has a
 ## v0.2.14 — Passage graybox and scientific layout
 
 Use south-facing B1 descent and north-facing B2 eastward passage. Maintain distinct left rubble, surviving right exit, supporting timbers, key drawer, vault rack and shaft register as provisional SVG scene elements. Keep final art deferred. The Ground Rotunda has only the area integrator with two ticket slots; no older comparator layer. Notes use short prose blocks and properly punctuated equations with restrained math sizing.
+
+## v0.2.15 — Instrument controls and document hierarchy
+
+The shaft’s provisional brass knob faces are actual pointer/touch/keyboard controls. Keep their exact readouts, marked sign halves and accessible focus when photorealistic art replaces the graybox. Crown example and general blueprint are distinct documents. Retain editable handwritten notes, structured live mathematics and neutral archival records.
