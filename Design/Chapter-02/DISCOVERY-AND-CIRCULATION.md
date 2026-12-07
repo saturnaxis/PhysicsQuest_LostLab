@@ -27,3 +27,12 @@ Dancing Script (Impallari Type), variable weight 400–700; bundled original TTF
  
 ## Scope
 No numerical, ticket, checkpoint or scientific acceptance changes. Add the new L3 connection only; all prior ports and IDs remain. Secondary art moves to 0.2.18, audio to 0.2.19, RC to 0.2.20.
+
+## Follow-up v0.2.18
+Use `ctInteractionKind` to categorize scene targets. Key and locked survey drawers have the open-drawer cursor rather than the apparatus hand. Book storage has a separate open-book cursor. Preserve the existing inspection magnifier and directional arrows. In `ctStorageVariant`, each drawer clue is mapped to folded, scraps, or filed; each shelf clue to shelf. `ctClueArt` registers a single actual artifact location in each natural close-up. Repeated visits never change the assignment. First inspect furniture, then click the real paper or volume; journal data only appears after reading.
+Four built-in image-generation assets (all square photographic-style Victorian oak, brass, natural light; no UI, legible text, labels or arrows), downscaled to 1000 px and encoded WebP q78, in `src/assets/cartography/`:
+- `clue-folded.webp`: genuine folded cream letter with flap on oak drawer bottom among twine, pencil and stationery.
+- `clue-scraps.webp`: irregular torn scrap atop overlapping worn scientific papers, dividers and pencil in an open drawer.
+- `clue-filed.webp`: parallel archival folders with one pale slip projecting diagonally, tied records and paperweight.
+- `clue-shelf.webp`: crowded worn scientific leather volumes, one blue-green volume protruding visibly.
+The same four composition families are reusable across the tower; no per-clue generated text, changes to the underlying readings, or modifications to the room plates.

@@ -25,7 +25,9 @@ These are continuity-risk assessments, not numeric context capacity estimates. M
 
 | v0.2.16 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Long multi-release context and abbreviated earlier turns. Verified v0.2.15 source was available; first principal artwork and typography pass packaged, then recovered from the saved v0.2.16 source in a continuation turn. All intermediate principal plates replaced and verified; secondary and tunnel art remain. Safe to branch at this milestone, preferably before lengthy art production if needed; normal freeze remains v0.2.19. | `RELEASE-HANDOFF.md` and cumulative v0.2.16 source ZIP |
 
-| v0.2.17 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | More major art and discovery refinements in a long chat. Current cumulative source and handoff preserve map, review and next milestones. Safe to branch; intended freeze now v0.2.20. | `RELEASE-HANDOFF.md`, `DISCOVERY-AND-CIRCULATION.md`, cumulative v0.2.17 source ZIP |
+| v0.2.17 | 2 — Cartography Tower | Not available / not available / not available | Low (corrected) | User confirmed a newly branched Work chat. Prior high rating mistakenly inherited old conversation history; cumulative source and design handoff are available. No need to branch until Chapter 2 freeze. | `RELEASE-HANDOFF.md`, `DISCOVERY-AND-CIRCULATION.md`, cumulative v0.2.17 source ZIP |
+
+| v0.2.18 | 2 — Cartography Tower | Not available / not available / not available | Low (qualitative) | Focused Work branch, verified baseline available; cursor and discovery-photo changes contained. No observed continuity loss. Continue to Chapter 2 freeze v0.2.21. | `RELEASE-HANDOFF.md`, cumulative source ZIP |
 
 ## Standard release workflow
 

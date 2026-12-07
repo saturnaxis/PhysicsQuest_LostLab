@@ -2102,11 +2102,14 @@ body {
 .scientific-note{font-weight:700;font-style:normal;color:#30261b;line-height:1.55}
 .scientific-note math,.scientific-note .note-equation{font-weight:400;font-style:normal}
 .scientific-note .note-pair span{font-style:normal}
-.ct-storage{max-width:520px;margin:auto;display:grid;gap:12px;justify-items:center}
-.ct-storage-shelf,.ct-storage-drawer{display:flex;align-items:end;justify-content:center;gap:9px;padding:18px 20px;border:8px ridge #886444;background:linear-gradient(130deg,#201910,#49321f);width:min(100%,360px);min-height:126px;box-sizing:border-box}
-.ct-storage-shelf button{padding:10px 8px;width:70px;min-height:112px;background:linear-gradient(90deg,#3b3221,#6a7150 10%,#4c5840 75%,#292b1e);border:2px solid #a68a53;border-radius:3px 7px 7px 3px;color:#f2e0b9;font-family:Georgia,serif;box-shadow:4px 1px #17160f;font-size:.8rem}
-.ct-storage-shelf i{display:block;width:36px;height:95px;border:1px solid #96734e;border-radius:3px;background:#745140;box-shadow:3px 1px #21201c}
-.ct-storage-drawer{min-height:120px;align-items:center;box-shadow:inset 0 8px 18px #0009}
-.ct-storage-drawer button{background:#e4d7b6;color:#483725;border:1px solid #bca980;box-shadow:3px 4px 4px #0007;padding:18px;transform:rotate(-4deg);font-family:ValeHand,Georgia,serif;font-size:1.25rem;font-weight:700;min-width:100px}
-.ct-storage button:focus-visible{outline:3px solid #f6dc99;outline-offset:4px}
-.ct-storage p{font-size:.9rem;margin:0;text-align:center}
+/* v0.2.18: physical discovery close-ups; real document silhouettes, transparent buttons. */
+.ct-storage-photo{position:relative;width:min(100%,560px,65dvh);aspect-ratio:1;margin:.1rem auto;overflow:hidden;border:1px solid #90774d;border-radius:4px;background:#241a10;box-shadow:0 3px 12px #0008}
+.ct-storage-photo img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.ct-storage-photo .ct-clue-object{min-width:0;min-height:0;background:transparent;border:0;padding:0;box-shadow:none}
+.ct-storage-photo .ct-clue-object:focus-visible{outline:3px solid #ffdc98;outline-offset:-3px}
+@media(max-height:500px) and (orientation:landscape){.ct-storage-photo{width:min(100%,430px,57dvh)}}
+@media(hover:hover) and (pointer:fine){
+ .ct-scene .discovery-target[data-cursor="drawer"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%2325201a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%208h26v12H3z%22%20fill%3D%22%23cda66c%22%2F%3E%3Cpath%20d%3D%22M3%2014h26l-3%2011H6z%22%20fill%3D%22%23ffdc98%22%2F%3E%3Cpath%20d%3D%22M12%2019h8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%201v10m-4-4%204%204%204-4%22%20fill%3D%22none%22%20stroke%3D%22%2325201a%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M16%201v10m-4-4%204%204%204-4%22%20fill%3D%22none%22%20stroke%3D%22%23ffdc98%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 16 15, zoom-in}
+ .ct-scene .discovery-target[data-cursor="book"],.ct-storage-photo .ct-clue-object[data-cursor="book"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%206q7-2%2013%203%206-5%2013-3v20q-8-2-13%203-6-5-13-3z%22%20stroke%3D%22%2325201a%22%20stroke-width%3D%222%22%20fill%3D%22%23ffdc98%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%209v20M7%2012q3%200%206%202m-6%203q3%200%206%202m6-5q3-2%206-2m-6%207q3-2%206-2%22%20stroke%3D%22%23614529%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") 16 16, zoom-in}
+}
+

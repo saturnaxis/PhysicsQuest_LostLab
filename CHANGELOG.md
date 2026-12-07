@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.18
+
+- Distinguish drawer, book and apparatus interaction cursors in the Cartography Tower, including the lower Field Locker service-key drawer and latched survey drawer. Preserve directional arrows and the existing magnifier cursor.
+- Replace generic labeled clues with four photographic close-up arrangements: folded letter, disordered torn scraps, filed protruding slip and protruding library volume. Bind registered transparent hit regions to the actual objects and use a fixed authored mapping by evidence ID.
+- Preserve read-only journal discovery, scientific notes, puzzle gates, tickets, key collection and checkpoint format. No room layout or other chapter changes.
+
 ## 0.2.17
 
 - Correct obstructed thresholds and repeated layouts in principal tower scenes; relocate apparatus and register each doorway against the revised art.

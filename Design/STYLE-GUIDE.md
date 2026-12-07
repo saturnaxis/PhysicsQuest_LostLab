@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.17
+Last reviewed release: v0.2.18
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -391,3 +391,7 @@ A registered graybox is a composition reference, not a deliverable quality bench
 - Distinguish floors and functions through architecture and composition: corridors, archives, instrument galleries, specialized workbenches, recessed storage and asymmetric room layouts. Avoid endlessly repeating a centered desk and rear doors.
 - Hide personal notes, manuals and historical correspondence in actual desk drawers, cupboards, document jackets and bookshelves. A player inspects the furniture and then clicks the physical document. Do not expose document titles as room hover hints or record evidence merely from opening a drawer. Keep engraved operating plates and necessary instrument measurements directly inspectable; post genuine signs/notices where appropriate. No pixel hunting, no compulsory unrelated book reads, no decorative papers presented as critical affordances.
 - Bundle Dancing Script 700 for Vale's live handwriting within the Chapter 2 scientific-note class; upright rather than synthetic italic, dark ink, 20% enlarged body and unchanged live mathematics. Retain SIL OFL 1.1 copyright and license in source and standalone. A legibility-first fallback and keyboard-accessible storage controls are essential.
+
+## v0.2.18 storage discovery visual grammar
+The ordinary pointing hand means apparatus operation; an open-drawer icon with a downward arrow means furniture inspection; a book icon denotes bookshelf inspection; the magnifier means object/document inspection. Navigation arrows retain their existing meaning. Keep keyboard focus and optional hotspot highlighting; cursor art is not essential on touch screens. Avoid revealing concealed clue contents in room labels.
+Use context-rich photographic drawer or shelf close-ups, not a synthetic panel with a single text button. A folded letter has a visible fold/flap, a loose scrap has a ragged silhouette amidst other papers, a filed slip protrudes from organized records, and a relevant book sits slightly out from neighboring volumes. Use a stable evidence-specific selection of these forms. Select the visible physical object through a registered transparent accessible control. Do not duplicate evidence on reopening or force unnecessary clicking through unrelated objects. Actual text and scientific notation remain live, readable and separate from scenery.

@@ -115,6 +115,10 @@
     "assets/cartography/warden-office.webp": "image/webp",
     "assets/cartography/field-locker.webp": "image/webp",
     "assets/cartography/receiving-hall.webp": "image/webp",
-    "assets/fonts/dancing-script.ttf": "font/ttf"
+    "assets/fonts/dancing-script.ttf": "font/ttf",
+    "assets/cartography/clue-folded.webp": "image/webp",
+    "assets/cartography/clue-shelf.webp": "image/webp",
+    "assets/cartography/clue-scraps.webp": "image/webp",
+    "assets/cartography/clue-filed.webp": "image/webp"
   }
 }

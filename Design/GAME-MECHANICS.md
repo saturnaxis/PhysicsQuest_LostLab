@@ -121,3 +121,6 @@ Room artwork may be switched by existing gate/receipt states without altering an
 
 ## v0.2.17 discovery standard
 A room hotspot identifies its furniture or physical apparatus, not a hidden document. Inspect furniture to show a cabinet/shelf/drawer close-up; select the actual volume or folded paper to read it. Record the clue only when opened. Inspection is reversible and does not add a new gate; authentic instrument plates and measurements remain directly inspectable. Collectible keys are clicked directly inside their drawers. Keep at least three local operation/physics/data clues per investigation and make essential data reachable after irreversible changes.
+
+## v0.2.18 interaction affordances and clue forms
+Keep pointers differentiated by intent: apparatus (hand), drawer (open-drawer glyph), book storage (open-book glyph), object inspection (magnifier), travel (direction arrow). In a storage close-up use the actual artifact as the accessible control. Folded letters, torn scraps, filed slips and protruding volumes are fixed authored variants, not randomized inventory. Non-evidence scenery does not have a clue action. Existing read/receipt/collection logic is unchanged.

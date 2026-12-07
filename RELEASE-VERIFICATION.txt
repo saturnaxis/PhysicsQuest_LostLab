@@ -1,15 +1,18 @@
-Physics Quest: The Lost Laboratory v0.2.17 — 2026-12-07
-Baseline: completed v0.2.16 cumulative source. This release corrects principal room circulation, adds reciprocal Level 3 gallery shortcut, introduces physical clue discovery, and bundles Dancing Script 700. 
-No baseline files removed. Chapter 1/4 physics and gameplay, Chapter 2 numerical acceptance, tickets, checkpoints and existing map ports unchanged. No remote deployment.
-Automated tests: 130/130 passing.
-Build: 29,478,197 bytes; SHA-256 7b0a9b5efff003bd6bdf71e67931d2c100ecc7130a476ad4258f8ec1fd43dd1c. Offline original font and OFL license embedded.
-Visual audit: all 14 principal plates visually reviewed, 8 replaced. All mapped scene exit hit centers checked by browser; separate optical shutter and cabinet state images checked. Secondary photo art still provisional; no claim of finished secondary artwork.
-Browser tests (embedded Chrome for Testing 151.0.7922.34, storage shim; emulated mobile, not actual device):
-=== art ===
-1280x800: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-844x390: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-390x844: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-360x640: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+Physics Quest: The Lost Laboratory v0.2.18 — 2026-12-07
+Baseline: completed v0.2.17 cumulative source. 
+Scope: differentiated open-drawer/book cursors, photographic folded letter, torn scrap, protruding filed slip and bookshelf clue close-ups, with actual object hit regions. Stable per-evidence mapping; no change to mathematical data, tickets, clue contents, key collection, layout, checkpoints or other chapters.
+No baseline files removed. New images are 1000x1000 WebP q78. Standalone HTML 30,101,334 bytes (about 623 KB larger than v0.2.17), SHA-256 e97fd852ffaa8faf15f1c10d3b50b0c13217b2140b7ff0ece630ca56c921b6eb.
+Automated tests: 130/130 passed. Build successful. Both ZIPs passed integrity testing, clean source and v0.2.17 overlay reproduced standalone byte-for-byte. Pages version, changelog and style marker match.
+Browser checks (embedded Chrome for Testing 151.0.7922.34, emulated desktop/mobile input and storage shim, not physical-device testing):
+=== discovery ===
+1280x800: drawer/hand/book cursor classes, physical key, four exact-photo selectable artifacts, stable re-open & journal idempotence passed
+844x390: drawer/hand/book cursor classes, physical key, four exact-photo selectable artifacts, stable re-open & journal idempotence passed
+390x844: drawer/hand/book cursor classes, physical key, four exact-photo selectable artifacts, stable re-open & journal idempotence passed
+360x640: drawer/hand/book cursor classes, physical key, four exact-photo selectable artifacts, stable re-open & journal idempotence passed
+=== ground ===
+1280x800 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
+=== underground ===
+1280x800 P5 route, collapse, signed register and checkpoint passed
 === pilot ===
 1280x800 pilot passed
 844x390 pilot passed
@@ -20,12 +23,9 @@ Browser tests (embedded Chrome for Testing 151.0.7922.34, storage shim; emulated
 390x844 Survey Floor, blocked shutter, aligned relay, legacy import, wrong signs, receipt, map and saved continuation passed
 === drafting ===
 1280x800 maze, contact inspection, latch, original notebook, traverse, stair and checkpoint import passed
-=== ground ===
-1280x800 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
-=== underground ===
-844x390 P5 route, collapse, signed register and checkpoint passed
-
-Older preliminary run: desktop Ground Floor and underground both passed; final narrow landscape tunnel check listed above. The final room art test ran before the last four auxiliary scraps were changed to drawers; final Ground walkthrough checked landing and corridor notes with drawer behavior. No physics acceptance changes.
-Limitations: retained decorative blank papers on some room plates, standalone 29.5 MB, secondary/stair/tunnel grayboxes remain pending, physical-device/student timing, earlier-chapter end-to-end and live deployment not tested.
-
-Packaging verification: both ZIPs passed integrity testing; clean and overlay builds matched the standalone HTML byte-for-byte. Pages release version, changelog and style review marker match.
+=== art ===
+1280x800: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+844x390: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+390x844: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+360x640: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+Limitations: four reusable composition families rather than unique scene art for every clue. Decorative objects in close-ups are not interactable; no baked scientific clue text. Key closeup retains its previous collectible artwork. Secondary/stair/tunnel artwork, physical devices, student pilot timing and live GitHub deployment remain pending.
