@@ -117,3 +117,12 @@ Replace the provisional projection bench in CT-1E and angular comparator in CT-1
 ## v0.2.14 — Provisional route reactions
 
 Added a single replacement area integrator graybox; programmatic key drawer, undercroft beams, vault rack, displaced masonry, backup chart, shaft register and illuminated service threshold. One-shot dust fade (disabled for reduced motion) and short synthesized low rumble occur after the collapse state is saved. Dedicated photorealistic environment, detailed moving apparatus, ambient tunnel drips and full audio polish remain scheduled.
+
+
+## v0.2.16 — shipped first principal art pass
+
+See `PRINCIPAL-ART-IMPLEMENTATION.md` for the exact source, native sizes, scene registration and state variants. CT-4B has a dedicated generated photographic-style image; CT-4C, CT-3A/B/D, CT-2D/A/B/E and CT-1A/C/E have textured 3D renders. The architecture is an intermediate interpretation; the two rotundas and several workrooms still need more distinctive geometry and photographic finish to match Chapter 1. Existing tram arrival art remains. All other scene views retain their grayboxes and are in the v0.2.17 inventory. The optical shutter and drawer now have independent closed/open plates at a common camera, and small state-driven indicator and ticket overlays remain separate from images. The programmatic scientific plots receive material finishes without any mathematical or control coordinate changes. This is not a new sound or animation pass.
+
+## v0.2.16 — completed principal photographic-style pass
+
+All thirteen intermediate plates have individual generated replacements, including paired shutter and drawer states. The generated receiving hall and existing tram arrival image are retained. The live calibrated controls, mathematical notation, registered hotspots and existing feedback remain unchanged except for alignment to the approved image. The secondary/stair/underground inventory is now the sole environment scope of v0.2.17; audio and animation remain v0.2.18.

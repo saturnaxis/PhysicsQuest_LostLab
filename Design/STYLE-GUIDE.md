@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.15
+Last reviewed release: v0.2.16
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -374,3 +374,14 @@ Collectible tools are the click/tap targets themselves, using consistent artwork
 A visible knob or dial that invites manipulation must be a real control, not decorative. Coarse pointer/touch rotary detents and fine signed cylinders share the same numerical state; both update the displayed physical needle and value. Clearly label coarse scale and precision, support keyboard steps, preserve partial settings and disable interaction after sealing. Mechanical indicators show current state, not undiscovered answers.
 
 Use one numerical worked example per method; a technical manual may contain a general unnumbered schematic instead. Keep private notes in a character’s own explanatory voice, with concise paragraphs, correctly punctuated live equations, accessible notation and independently readable paper textures. Distinguish an observation from a witness claim, and do not repeat explicit room directions in optional notes. Retain the discovery of relevant clues and refresh revised instructional journal text without adding duplicate entries or rewriting measured evidence.
+
+
+## v0.2.16 — handwriting scale and registered environment plates
+
+Handwritten narrative overlays use a nominal size 20% larger than their prior body scale to compensate for the smaller apparent letter height and lighter strokes. Keep technical formulas independently sized, retain legible line spacing and punctuation, and test notes at narrow portrait and short landscape viewports. Do not enlarge printed certificates, number cylinders or all UI indiscriminately. Continue using editable text and MathML rather than rasterized lettering. A uniform bundled handwriting font remains a later polish item.
+
+Each static square room plate has reviewed normalized coordinates for every physical prop and valid cardinal exit. Use a separate registry, and derive alternate shutter/drawer states and indicator layers from existing state flags; artwork never defines a gate or contains a numerical solution. Verify all action centers using actual browser hit testing and keep live scientific geometry in its calibrated coordinate frame. Generated mockups, collages and promotional art are not game assets. Locally rendered textured geometry is an intermediate option when dedicated photographic artwork is unavailable, not evidence that photographic quality has been achieved.
+
+### Completion of the principal art pass (v0.2.16)
+
+A registered graybox is a composition reference, not a deliverable quality benchmark. Re-render individual scenes against both the layout reference and a photographic-style architectural reference, retaining all necessary door and object positions. Review each result visually before compression, recalculate normalized prop and lamp anchors where needed, and author state alternates from the accepted base scene. Keep clues, vector geometry, exact calculations and moving controls live. The reference renderer now writes only to an ignored preview directory, preventing accidental replacement of the approved art.

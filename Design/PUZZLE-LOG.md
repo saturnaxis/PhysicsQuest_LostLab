@@ -88,3 +88,7 @@ P5 is optional: collect the service key, recover the vault copy, traverse the ol
 ## v0.2.15 — P5 interface and tower clue refinement
 
 P5 still uses A=(0,−6,0), B=(8,0,0), C=(4,0,2) m and exact signed component sum D=(12,−6,2) m. New live rotary controls update the same hundredths registers; no changes to acceptance or receipt. P1 numerical example remains solely in Vale’s note; P1–P5 optional hints distinguish concept, equation and substitution check. All four common completion flags and both route records are unchanged.
+
+### v0.2.16 — principal artwork and readability
+
+The v0.2.16 art and typography pass changes no puzzle contracts, mathematical data, tolerances, ticket dependencies or progression flags. Scientific diagrams remain live while the room props, state plates, material finishes and readable notes are improved.

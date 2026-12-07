@@ -60,3 +60,7 @@ Vale retained an independent copy in the vault and left the key in the field loc
 ## v0.2.15 — Clue presentation
 
 The receiving transfer docket establishes common reference requirements rather than repeating the manifest. Vale’s scientific notes use a personal research voice. Historical provenance remains distinct from causal attribution. The masonry warning describes visible distress rather than declaring a witness correct. Route-specific logbooks distinguish recovered documents from those not collected, and lead toward the future museum carriage register. No new catastrophe dates, culprit, core lore or character fate is established.
+
+### v0.2.16 — principal artwork and readability
+
+The v0.2.16 art pass contains no new canonical story claims. Existing clue texts, witnesses, departure routes, vault evidence and Chapter 3 boundary are unchanged; environment plates contain no baked clue text.

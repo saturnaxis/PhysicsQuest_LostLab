@@ -210,3 +210,11 @@ A playtest identified a misleading disabled hatch control after surface-route co
 ### v0.2.15 — Making visual affordances actionable
 
 Playtesting revealed that the shaft’s large knobs appeared usable but were merely illustrations. They now allow coarse physical adjustment in either direction, with exact numerical cylinders for precision. Both interfaces share the same signed component state and checkpoint. This reinforces decomposition into coarse graphical estimation, component calculation and precise verification. In parallel, the tower’s documents were refined to distinguish a single worked example, general method, neutral provenance and competing witness claims. Hints support each stage without requiring extra calculations or naming hidden clue locations. These are design improvements; learning outcomes and completion time still require student evaluation.
+
+### v0.2.16 — principal artwork and readability
+
+The first principal artwork pass (v0.2.16) separates visual production from simulation: one generated receiving hall and eleven reproducible textured 3D environments provide registered door and apparatus anchors; shutter and drawer alternatives and live ticket indicators follow the verified model. This initial pass had not yet reached the intended photographic standard; the completion pass below replaces its intermediate plates. Enlarging handwritten prose while keeping equations independent addresses the reading difficulty observed in playtesting without changing content. Testing actual hotspot centers prevents an attractive image from breaking exploration.
+
+### v0.2.16 — completed principal artwork pass
+
+The eleven intermediate 3D rooms and two alternate state assets were replaced by individual photographic-style game environments using the registered layout as the composition reference and the receiving hall as the visual benchmark. The Crown’s clerestory dome and compass floor, Ground Floor’s stone vault and ticket reader, Warden’s book-lined office, storage racks and relay cabinet give the scientific facilities more distinctive character. The mechanical and mathematical layers remain programmatic; the photographs establish physical context without encoding answers. The unchanged four common investigations and optional underground departure retain their original scientific and checkpoint contracts.

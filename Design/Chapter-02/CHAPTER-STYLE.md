@@ -71,3 +71,8 @@ Use south-facing B1 descent and north-facing B2 eastward passage. Maintain disti
 ## v0.2.15 — Instrument controls and document hierarchy
 
 The shaft’s provisional brass knob faces are actual pointer/touch/keyboard controls. Keep their exact readouts, marked sign halves and accessible focus when photorealistic art replaces the graybox. Crown example and general blueprint are distinct documents. Retain editable handwritten notes, structured live mathematics and neutral archival records.
+
+
+## v0.2.16 — principal environment registration
+
+Use the authored square plates in `src/assets/cartography/` and reviewed bounds in `src/cartography-art-registration.json`. Each new door/hotspot is registered against the actual artwork, not the old graybox; directions, gates and floor connections remain unchanged. Keep the handwritten note body 20% larger and math at the previous scale. All scientific plots, key collection, typed tickets, and shafts remain live. Retain grayboxes on secondary and underground views until the next pass. The prior locally rendered rooms served as composition references; all principal room plates are now photographic-style production artwork.

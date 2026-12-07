@@ -100,6 +100,20 @@
     "assets/paper/stone-grain.webp": "image/webp",
     "assets/instrument-house/timing-rim-motion.webp": "image/webp",
     "assets/instrument-house/generator-shaft-motion.webp": "image/webp",
-    "assets/paper/trail-marker.webp": "image/webp"
+    "assets/paper/trail-marker.webp": "image/webp",
+    "assets/cartography/crown-rotunda.webp": "image/webp",
+    "assets/cartography/meridian-hall.webp": "image/webp",
+    "assets/cartography/bearing-room.webp": "image/webp",
+    "assets/cartography/observation-gallery.webp": "image/webp",
+    "assets/cartography/observation-gallery-closed.webp": "image/webp",
+    "assets/cartography/central-landing.webp": "image/webp",
+    "assets/cartography/drafting-studio.webp": "image/webp",
+    "assets/cartography/projection-room.webp": "image/webp",
+    "assets/cartography/projection-room-open.webp": "image/webp",
+    "assets/cartography/records-nook.webp": "image/webp",
+    "assets/cartography/ground-rotunda.webp": "image/webp",
+    "assets/cartography/warden-office.webp": "image/webp",
+    "assets/cartography/field-locker.webp": "image/webp",
+    "assets/cartography/receiving-hall.webp": "image/webp"
   }
 }

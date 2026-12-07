@@ -23,6 +23,8 @@ These are continuity-risk assessments, not numeric context capacity estimates. M
 
 | v0.2.15 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Multi-release conversation with earlier material abbreviated; latest verified source available and cumulative archive ready. Branch safely now if needed; normal freeze remains v0.2.19. | `RELEASE-HANDOFF.md` and cumulative v0.2.15 source ZIP |
 
+| v0.2.16 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Long multi-release context and abbreviated earlier turns. Verified v0.2.15 source was available; first principal artwork and typography pass packaged, then recovered from the saved v0.2.16 source in a continuation turn. All intermediate principal plates replaced and verified; secondary and tunnel art remain. Safe to branch at this milestone, preferably before lengthy art production if needed; normal freeze remains v0.2.19. | `RELEASE-HANDOFF.md` and cumulative v0.2.16 source ZIP |
+
 ## Standard release workflow
 
 1. Start from the last verified cumulative source ZIP (or authenticated repository commit); record baseline version. Do not rely on an old temporary directory.

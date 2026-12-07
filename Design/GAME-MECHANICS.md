@@ -114,3 +114,7 @@ The existing `serviceKeyArtwork` is the actual `takeServiceKey` click/tap target
 ## v0.2.15 — Shared rotary/register controls
 
 The service shaft provides a reusable design for coarse signed rotary input: 24 m per revolution, 0.5 m detents, 0.01 m precise cylinders, clickable minus/plus halves, arrow and Shift-arrow keyboard access. Pointer capture is released on cancellation or lost capture. Signed values remain bounded to ±99.99 m. Needle, numeric readout, exact register and saved prediction all use the same state. A seal is still required; no automatic solution or changed tolerances.
+
+### v0.2.16 — principal artwork and readability
+
+Room artwork may be switched by existing gate/receipt states without altering any route or puzzle logic. Register physical prop and cardinal-door bounds on the new plate; verify actual pointer target centers on multiple viewport sizes. Refresh just scene images/indicator overlays after a dialog closes rather than rebuilding live controls during dragging. The hand-lettered notes use a larger visual scale independent of equations, preserving all editable text.

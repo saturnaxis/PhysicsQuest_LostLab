@@ -2081,3 +2081,19 @@ body {
 /* v0.2.15 — the shaft knobs are physical coarse controls, not decorative faces. */
 #escapeDialPanel svg{display:block;width:100%;max-height:42dvh;touch-action:none;user-select:none}
 .shaft-dial{cursor:grab;touch-action:none;outline:none}.shaft-dial:active{cursor:grabbing}.shaft-dial:focus-visible>circle:first-child{stroke:#fff2bf;stroke-width:4}.shaft-dial[aria-disabled="true"]{cursor:default}.shaft-dial text{pointer-events:none}.shaft-value{font-variant-numeric:tabular-nums}.shaft-status{margin:0;font-size:.76rem;color:#e8d6b2;line-height:1.3}.escape-workspace .draft-ledger h4{font-size:.85rem;margin:6px 0 3px;border-top:1px solid #b8a47d;padding-top:5px}.escape-workspace .draft-ledger p{margin:0 0 5px}
+
+/* v0.2.16 — principal room artwork registration and live mechanism finish. */
+.ct-scene>.ct-rendered-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.ct-art-lamp,.ct-art-ticket{position:absolute;transform:translate(-50%,-50%);z-index:1;pointer-events:none;box-sizing:border-box}
+.ct-art-lamp{width:1.5%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#bda775,#7a4d31 42%,#4c301e 78%);border:1px solid #987741;box-shadow:0 0 2px #21180f}
+.ct-art-lamp.powered{background:radial-gradient(circle at 36% 28%,#f5ffcf,#a8cd76 48%,#47652d);box-shadow:0 0 5px #d4f99b99}
+.ct-art-ticket{width:5.5%;height:2.4%;background:linear-gradient(160deg,#f0e3c4,#cab98b);border:1px solid #8a764e;box-shadow:0 1px 2px #30271daa;transform:translate(-50%,-50%) skewX(-8deg)}
+/* Material frame treatments preserve live SVG geometry, coordinate transforms, and hit regions. */
+#ctBoard svg,#ctScope svg,#ctCarriage svg,#ctRelayPlot svg,#draftPlot svg,#draftElevation svg,#productsPlot svg{filter:drop-shadow(0 2px 2px #140e0b99);border-radius:5px}
+#ctBoard,#ctScope,#ctCarriage,#ctRelayPlot,#draftPlot,#draftElevation,#productsPlot{background:linear-gradient(160deg,#34291e,#241e17);border-radius:6px;box-shadow:inset 0 0 0 1px #9f845477,inset 0 2px 5px #100d09}
+/* Increase the x-height-equivalent handwritten body by 20%; keep mathematical and printed sizes fixed. */
+.scientific-note{font-size:clamp(1.2rem,3vw,1.416rem);line-height:1.49}
+.scientific-note .note-equation{font-size:clamp(.9rem,2.25vw,1.062rem);line-height:1.2}
+.scientific-note .note-equation math{font-size:1em}
+.scientific-note>p math{font-size:clamp(1.04rem,2.6vw,1.2272rem)}
+.scientific-note .note-pair span{font-size:1.2em}

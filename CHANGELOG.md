@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.16
+
+- Completed principal artwork pass: twelve dedicated square room views, with fourteen native 1254 × 1254 WebP assets including separate optical shutter and circuit drawer states. The initial artwork pass used a generated receiving hall and eleven textured 3D layout references. The completed pass replaces all eleven intermediate scenes and their two alternate state plates with dedicated photographic-style artwork, preserving the original receiving hall. Register every door and clue against the artwork while retaining the existing cardinal map, live scientific graphs, tickets and certification models. Add material finishes to the calibrated apparatus views, plus state-driven indicator lamps and ticket edges.
+- Increase handwritten scientific-note body text by 20% at all screen sizes, with independent equation sizing and comfortable line spacing. Preserve printed text, tickets, numerical content and MathML.
+- Add native image, art registry, hotspot and state tests; verify both variants decode at each tested viewport; protect the reference renderer from overwriting the production artwork. Secondary/stair/tunnel art and the uniform bundled handwriting font remain scheduled. No new audio or physics changes.
+
 ## 0.2.15
 
 - Make the three service shaft knobs actionable: signed 0.5 m rotary detents, 24 m per revolution, tap either side, keyboard arrows and Shift for 0.01 m adjustment. Synchronize dial needles, live values and exact digit cylinders bidirectionally. Preserve partial signed readings and lock all controls after certification.

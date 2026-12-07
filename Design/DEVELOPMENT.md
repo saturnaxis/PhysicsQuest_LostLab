@@ -409,3 +409,7 @@ Playtest reported a disabled Insert Key button alongside a message saying the ke
 ## v0.2.15 — Rotary shaft and clue/lore pass
 
 Use `src/js/underground.js` and the shared `Cartography.escapeDialStep/escapeDialAngle` helpers for the synchronized signed knobs. `cartography.js` provides generic Crown blueprint, structured scientific notes and revised-instruction journal normalization; `ui.js` supplies seven optional staged hint topics. Preserve the previous release’s numerical contracts, navigation topology, key/hatch behavior and checkpoint envelope. The next numeric release is 0.2.16 (principal artwork).
+
+### v0.2.16 — principal artwork and readability
+
+The v0.2.16 scene pass registers twelve principal views in `src/js/cartography-art.js` and `src/cartography-art-registration.json`, fourteen new native WebP plates (two alternate states), and state-only overlays. Optional authoring renderer `scripts/art/render-tower.py` uses VTK/Pillow/NumPy; these are not runtime or CI dependencies. The offline builder embeds all registered assets. Handwritten scientific notes grow by 20%, with independent math sizing. Models and checkpoint schema are unchanged. See local art implementation and verification. The completion pass replaced the thirteen intermediate plates using their registered scene geometry as reference. The reference renderer writes to release/tower-graybox rather than the production assets; secondary/stair/tunnel art remains scheduled.
