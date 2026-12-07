@@ -7,7 +7,12 @@ const loupeMarks = {
     caliper: {x:29, y:58, title:'Caliper · witness scratches',
         text:'Two matching scratches span the fixed jaw and the beam. They let the fitter check that the jaw has returned to its reference position.'},
     timer: {x:72, y:57, title:'Timing wheel · service tick',
-        text:'A fine service tick crosses the rim and hub. A technician could use it to spot a wheel that had shifted on its shaft.'}
+        text:'A fine service tick crosses the rim and hub. A technician could use it to spot a wheel that had shifted on its shaft.'},
+    'ct-datum':{x:67,y:50,title:'Datum plate · witness ticks',text:'Two fine witness ticks cross the fixed reference ring at the east fiducial. Use a single reference direction; positive rotation is counterclockwise.'},
+    'ct-bearing':{x:63,y:75,title:'Bearing plate · level index',text:'The fine index marks the level sight line. Plan bearing is measured in the horizontal plane; elevation is a separate vertical reference.'},
+    'ct-amended':{x:77,y:63,title:'Amended trace · registration witness',text:'The registration imprint lies beneath the revised ink line. It records a revision at the common datum, but does not establish why it was made.'},
+    'ct-products':{x:73,y:87,title:'Ordered arm plate · engraved order',text:'The small order mark reads R then H. Reversing the two arms reverses the normal, while the area magnitude stays the same.'},
+    'ct-vault':{x:83,y:65,title:'Survey copy jacket · filing impression',text:'A faint copy-jacket impression identifies the retained copy. It does not establish who caused the accident.'}
 };
 let loupeEnabled = false;
 let loupeCleanup;
@@ -38,6 +43,8 @@ function activateLoupe(frame) {
     const reading = frame.nextElementSibling;
     const integrated = frame.classList.contains('integrated-loupe');
     const portal = frame.dataset.loupe === 'portal';
+    const towerMark = frame.dataset.loupe.startsWith('ct-');
+    let accessibleRead;
     const source = integrated ? frame.querySelector(':scope > svg') : null;
     let lens, surface, observer;
     if (source) {
@@ -55,7 +62,7 @@ function activateLoupe(frame) {
             const witness = document.createElementNS('http://www.w3.org/2000/svg','path');
             const box = source.viewBox.baseVal, px=box.x+box.width*mark.x/100, py=box.y+box.height*mark.y/100;
             witness.setAttribute('d', frame.dataset.loupe==='caliper' ? `M${px-3} ${py-4}l7 5m-7 0 7 5` : `M${px-5} ${py+4}l10 -8`);
-            witness.setAttribute('stroke','#e9d4a3'); witness.setAttribute('stroke-width','1.3'); witness.setAttribute('fill','none');copy.append(witness);
+            witness.setAttribute('stroke','#e9d4a3'); witness.setAttribute('stroke-width','1.3'); witness.setAttribute('fill','none');if(!towerMark)copy.append(witness);
             surface.replaceChildren(copy);
             const a=source.getBoundingClientRect(), b=frame.getBoundingClientRect();
             Object.assign(copy.style,{position:'absolute',left:(a.left-b.left-frame.clientLeft)+'px',top:(a.top-b.top-frame.clientTop)+'px',width:a.width+'px',height:a.height+'px',maxWidth:'none',margin:'0',border:'0'});
@@ -76,6 +83,16 @@ function activateLoupe(frame) {
     let x = 50, y = 50, dwell, scanned = false, discovered = false;
     const stopDwell = () => {clearTimeout(dwell); dwell = undefined;};
     const available = () => frame.isConnected && dialog.open && !frame.closest('[inert]');
+    function reveal(){
+        if(discovered || !available())return;
+        discovered=true;reading.textContent=mark.text;
+        const id='loupe-'+frame.dataset.loupe;
+        if(towerMark){
+            if(Cartography.canRecordLoupe(ctState,id)){ctState.clues[id]=true;ctLog('Observation',mark.title,mark.text);}
+        }else if (portal) saveHallEvidence('loupe-portal', mark.title, mark.text);
+        else if (frame.dataset.loupe === 'survey') record(id,mark.title,mark.text);
+        else if(houseState&&!houseState.clues[id]){houseState.clues[id]=true;houseLog('Observation',mark.title,mark.text);}
+    }
     function paint() {
         frame.style.setProperty('--loupe-x', x + '%');
         frame.style.setProperty('--loupe-y', y + '%');
@@ -93,16 +110,8 @@ function activateLoupe(frame) {
             dwell = setTimeout(() => {
                 dwell = undefined;
                 if (!inside()) return;
-                discovered = true;
-                reading.textContent = mark.text;
-                const id = 'loupe-' + frame.dataset.loupe;
-                if (portal) saveHallEvidence('loupe-portal', mark.title, mark.text);
-                else if (frame.dataset.loupe === 'survey') record(id, mark.title, mark.text);
-                else if (houseState && !houseState.clues[id]) {
-                    houseState.clues[id] = true;
-                    houseLog('Observation', mark.title, mark.text);
-                }
-            }, 400);
+                reveal();
+            }, towerMark?0:400);
         }
     }
     function move(event) {
@@ -113,6 +122,10 @@ function activateLoupe(frame) {
         paint();
     }
     frame.classList.add('loupe-active');
+    if(towerMark){
+      accessibleRead=document.createElement('button');accessibleRead.type='button';accessibleRead.className='secondary loupe-read-mark';accessibleRead.textContent='Examine fine marking with loupe';
+      reading.after(accessibleRead);accessibleRead.addEventListener('click',()=>{x=mark.x;y=mark.y;scanned=true;paint();reveal();},{signal:events.signal});
+    }
     const oldTab=frame.getAttribute('tabindex'), oldLabel=frame.getAttribute('aria-label');
     frame.tabIndex = 0;
     frame.setAttribute('aria-label', 'Brass loupe. Use arrow keys to scan the faint marks.');
@@ -141,7 +154,7 @@ function activateLoupe(frame) {
         events.abort();
         resize.disconnect();
         frame.classList.remove('loupe-active');
-        observer?.disconnect(); lens?.remove(); frame.querySelector('.integrated-ring')?.remove();
+        observer?.disconnect(); accessibleRead?.remove(); lens?.remove(); frame.querySelector('.integrated-ring')?.remove();
         if(oldTab===null) frame.removeAttribute('tabindex'); else frame.setAttribute('tabindex',oldTab);
         if(oldLabel===null) frame.removeAttribute('aria-label'); else frame.setAttribute('aria-label',oldLabel);
     };

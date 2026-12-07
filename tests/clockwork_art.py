@@ -8,7 +8,9 @@ with sync_playwright() as p:
  for width in (1280,390):
   q=b.new_page(viewport={'width':width,'height':900 if width==1280 else 844},is_mobile=width==390,has_touch=width==390,reduced_motion='no-preference' if width==1280 else 'reduce');q.set_default_timeout(6000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.set_content(html,timeout=30000)
   def c(s):q.locator(s).first.click()
-  def t(s):c('[data-house-target="'+s+'"]')
+  def t(s):
+   c('[data-house-target="'+s+'"]')
+   if q.locator("#ctStoredDocument").is_visible(): q.locator("#ctStoredDocument").click()
   def close():c('#closeHouseDetail')
   def screenshot(s,name):
    if width==1280 and os.environ.get('CLOCK_PREVIEWS'):q.locator(s).screenshot(path=str(Path(os.environ['CLOCK_PREVIEWS'])/('clock50-'+name+'.png')),animations='allow')

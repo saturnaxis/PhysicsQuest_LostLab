@@ -1,31 +1,13 @@
-Physics Quest: The Lost Laboratory v0.2.18 — 2026-12-07
-Baseline: completed v0.2.17 cumulative source. 
-Scope: differentiated open-drawer/book cursors, photographic folded letter, torn scrap, protruding filed slip and bookshelf clue close-ups, with actual object hit regions. Stable per-evidence mapping; no change to mathematical data, tickets, clue contents, key collection, layout, checkpoints or other chapters.
-No baseline files removed. New images are 1000x1000 WebP q78. Standalone HTML 30,101,334 bytes (about 623 KB larger than v0.2.17), SHA-256 e97fd852ffaa8faf15f1c10d3b50b0c13217b2140b7ff0ece630ca56c921b6eb.
-Automated tests: 130/130 passed. Build successful. Both ZIPs passed integrity testing, clean source and v0.2.17 overlay reproduced standalone byte-for-byte. Pages version, changelog and style marker match.
-Browser checks (embedded Chrome for Testing 151.0.7922.34, emulated desktop/mobile input and storage shim, not physical-device testing):
-=== discovery ===
-1280x800: drawer/hand/book cursor classes, physical key, four exact-photo selectable artifacts, stable re-open & journal idempotence passed
-844x390: drawer/hand/book cursor classes, physical key, four exact-photo selectable artifacts, stable re-open & journal idempotence passed
-390x844: drawer/hand/book cursor classes, physical key, four exact-photo selectable artifacts, stable re-open & journal idempotence passed
-360x640: drawer/hand/book cursor classes, physical key, four exact-photo selectable artifacts, stable re-open & journal idempotence passed
-=== ground ===
-1280x800 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
-=== underground ===
-1280x800 P5 route, collapse, signed register and checkpoint passed
-=== pilot ===
-1280x800 pilot passed
-844x390 pilot passed
-390x844 pilot passed
-=== survey ===
-1280x800 Survey Floor, blocked shutter, aligned relay, legacy import, wrong signs, receipt, map and saved continuation passed
-844x390 Survey Floor, blocked shutter, aligned relay, legacy import, wrong signs, receipt, map and saved continuation passed
-390x844 Survey Floor, blocked shutter, aligned relay, legacy import, wrong signs, receipt, map and saved continuation passed
-=== drafting ===
-1280x800 maze, contact inspection, latch, original notebook, traverse, stair and checkpoint import passed
-=== art ===
-1280x800: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-844x390: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-390x844: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-360x640: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-Limitations: four reusable composition families rather than unique scene art for every clue. Decorative objects in close-ups are not interactable; no baked scientific clue text. Key closeup retains its previous collectible artwork. Secondary/stair/tunnel artwork, physical devices, student pilot timing and live GitHub deployment remain pending.
+Physics Quest: The Lost Laboratory — v0.2.19
+2026-12-07
+Baseline v0.2.18 audit handoff cumulative source. No retired files.
+
+PASS: npm test — 133 tests, 133 passed, 0 failed. Added three source/model tests for deferred document callback, typed nonconsuming Chapter 1 ticket archive, and optional tower loupe registration/validation. Original 130 tests passed after updating the static loupe count expectation for the five additional marks.
+PASS: npm run build — standalone offline HTML built, 30,111,381 bytes. All existing assets reused; no new assets or external dependencies. 
+PASS: Python syntax for changed browser tests and new back_propagation.py.
+PASS: Source image contact-sheet inspection of Arrival Hall, bookcase and switchboard, Instrument House workshop, optional rooms, stairs and tram: principal walkways visually clear; storage hotspot placement revised. No new scene artwork. This is not a live browser check.
+BLOCKED: opening_polish.py, narrative_surfaces.py, adventure_campaign.py, cartography_discovery.py and back_propagation.py. The Chromium launcher /usr/bin/chromium pointed to missing /usr/lib/chromium/chromium. No browser started. Browser, touch, full campaign, save/import and Chapter 4 standalone UI regressions remain to be run in a browser-capable environment. New test back_propagation.py exercises discovery before/after document reading, font and five optional loupe interactions. Existing affected browser scripts updated to select stored documents; new tests not claimed passed.
+Not remotely deployed or student playtested. Chapter 4 updates deferred until Chapter 3 is complete; standalone model and unchanged asset/source checks only.
+PASS: Clean extraction and v0.2.18 overlay: npm ci, 133 tests, offline build and local Pages verification/version/style-review/changelog gates; both HTML outputs byte-identical to standalone deliverable.
+PASS: Source archive integrity, no retired paths, root-level layout. Web ZIP contains index.html, .nojekyll and version.json; index.html byte-identical to standalone.
+PASS: 148 protected baseline asset, coastal room, physics/station-source and Chapter 4 design archive entries byte-identical. Shared UI changes are scoped to early chapters. Remote Pages deployment not performed.

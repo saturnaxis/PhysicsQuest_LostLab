@@ -328,8 +328,15 @@ function showArrivalNote(title, text, style = 'paper') {
     } else $('arrivalNoteBody').replaceChildren(paragraph);
     $('arrivalNote').showModal();
 }
+const hallStorage={scroll:'folded',switchlog:'filed'};
+function inspectArrivalDocument(key){
+ const variant=hallStorage[key];
+ if(variant)inspectStoredDocument(variant,()=>openArrivalDocument(key),true);
+ else openArrivalDocument(key);
+}
 function hallClue(key) {
-    return `<button type="button" class="discovery-target arrival-hotspot" data-cursor="inspect" data-arrival-note="${key}" aria-label="${arrivalDocuments[key].title}"></button>`;
+    const cursor=hallStorage[key]?'drawer':key==='book'?'book':'inspect';
+    return `<button type="button" class="discovery-target arrival-hotspot" data-cursor="${cursor}" data-arrival-note="${key}" aria-label="${hallStorage[key]?'Inspect records drawer':arrivalDocuments[key].title}"></button>`;
 }
 function turnHall(view) {
     arrival.view = view;
@@ -345,11 +352,11 @@ function renderArrival() {
     const back = `<button id="arrivalBack" type="button" class="discovery-target edge-back" data-cursor="back" aria-label="Return to the portal desk"></button>`;
     const board = `<button type="button" class="discovery-target" data-cursor="operate" id="transferHotspot" aria-label="Inspect power transfer panel"></button><span class="arrival-console-jewel" aria-hidden="true"></span>`;
     const contents = {
-        desk: `${['scroll', 'book', 'ring'].map(hallClue).join('')}<button type="button" id="wardenDrawer" class="discovery-target" data-cursor="operate" aria-label="Inspect the brass drawer handle"></button>
+        desk: `${['scroll', 'book', 'ring'].map(hallClue).join('')}<button type="button" id="wardenDrawer" class="discovery-target" data-cursor="drawer" aria-label="Inspect the brass drawer handle"></button>
             <button type="button" class="discovery-target" data-cursor="right" id="bookcaseHotspot" aria-label="Explore the bookcase alcove"></button>
             <button type="button" class="discovery-target" data-cursor="forward" id="switchboardView" aria-label="Approach the rear switchboard wall"></button>${door}`,
-        books: `<button type="button" class="discovery-target" data-cursor="inspect" id="redBook" data-book="red" aria-label="Read the red book"></button>
-            <button type="button" class="discovery-target" data-cursor="inspect" id="blueBook" data-book="blue" aria-label="Read the blue book"></button>${hallClue('chart')}${back}`,
+        books: `<button type="button" class="discovery-target" data-cursor="book" id="redBook" data-book="red" aria-label="Read the red book"></button>
+            <button type="button" class="discovery-target" data-cursor="book" id="blueBook" data-book="blue" aria-label="Read the blue book"></button>${hallClue('chart')}${back}`,
         switchboard: `${['cell', 'latch', 'switchlog'].map(hallClue).join('')}${board}${door}${back}`
     };
     $('room').innerHTML = `<div class="room-head"><h2>${outside ? 'Rear threshold' : view.title}</h2></div>
@@ -365,7 +372,7 @@ function renderArrival() {
     if ($('switchboardView')) $('switchboardView').onclick = () => turnHall('switchboard');
     if ($('transferHotspot')) $('transferHotspot').onclick = openReservePanel;
     for (const button of $('room').querySelectorAll('[data-arrival-note]'))
-        button.onclick = () => openArrivalDocument(button.dataset.arrivalNote);
+        button.onclick = () => inspectArrivalDocument(button.dataset.arrivalNote);
     for (const button of $('room').querySelectorAll('[data-book]')) {
         button.onclick = () => openCatastropheBook(button.dataset.book);
     }

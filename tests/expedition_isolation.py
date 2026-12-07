@@ -27,6 +27,7 @@ with sync_playwright() as playwright:
         assert player.locator('#room .discovery-target:not([data-cursor])').count() == 0
         for selector, evidence in clues:
             player.locator(selector).press('Enter')
+            if player.locator('#arrivalStoredDocument').is_visible(): player.locator('#arrivalStoredDocument').press('Enter')
             expect(player.locator('#arrivalNoteBody')).to_contain_text(evidence)
             check_note(player.locator('#arrivalNoteBody'))
             player.keyboard.press('Escape')
@@ -170,6 +171,7 @@ with sync_playwright() as playwright:
     phone.locator('#pantheonBack').tap()
     expect(phone.locator('.arrival-scene')).to_have_attribute('data-hall-view', 'switchboard')
     phone.locator('[data-arrival-note="switchlog"]').tap()
+    phone.locator('#arrivalStoredDocument').tap()
     expect(phone.locator('#arrivalNote')).to_be_visible()
     phone.locator('#closeArrivalNote').tap()
     phone.locator('#transferHotspot').tap()

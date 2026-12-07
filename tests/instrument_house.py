@@ -38,11 +38,13 @@ with sync_playwright() as playwright:
         assert page.locator('#houseScene .house-evidence-target').count() >= 3
         for clue in page.locator('#houseScene .house-evidence-target').all():
             clue.click()
+            if page.locator("#ctStoredDocument").is_visible(): page.locator("#ctStoredDocument").click()
             if not page.locator('#workingCaliper').count(): check_note(page.locator('#houseDetailBody'))
             close_detail()
 
     def evidence(name):
         target(name).click()
+        if page.locator("#ctStoredDocument").is_visible(): page.locator("#ctStoredDocument").click()
         if name == 'ih-caliper':
             page.locator('#caliperZero').click()
             page.locator('#caliperMeasure').click()

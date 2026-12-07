@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.19
+
+- Back-propagate photographic discovery, meaningful cursors, bundled handwriting and archival tickets to the Prologue and Instrument House. Keep direct technical labels and all physical gates.
+- Add five optional registered brass loupe marks across Cartography Tower including the Survey Vault; journal evidence is idempotent and does not change progression.
+- Preserve Chapter 4 until Chapter 3 is complete; no puzzle model, checkpoint version or scene artwork changes.
+
 ## 0.2.18
 
 - Distinguish drawer, book and apparatus interaction cursors in the Cartography Tower, including the lower Field Locker service-key drawer and latched survey drawer. Preserve directional arrows and the existing magnifier cursor.

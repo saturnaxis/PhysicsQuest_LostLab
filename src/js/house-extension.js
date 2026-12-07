@@ -5,7 +5,7 @@ const extensionScenes = {
         description: 'A guarded dynamo on the left, a split coupling on the shaft, tool tray and records in the foreground, and the roof stair ahead on the right.',
         targets: [['Read coupling service plate', 'ih-coupling', 50, 36, 18, 15],
             ['Inspect tool tray markings', 'ih-tool-tray', 43, 70, 25, 9],
-            ['Read generator shift log', 'ih-generator-log', 32, 78, 25, 10],
+            ['Read generator shift log', 'ih-generator-log', 32, 90, 25, 14],
             ['Inspect generator coupling', 'generator', 45, 52, 22, 15],
             ['Climb to the roof', 'tram-platform', 86, 40, 23, 47]]
     },

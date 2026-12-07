@@ -11,7 +11,9 @@ with sync_playwright() as p:
  def click(s): q.locator(s).click(); assert not errors,errors
  def visible(s): expect(q.locator(s)).to_be_visible()
  def room(r): expect(q.locator('#houseScene')).to_have_attribute('data-room',r)
- def target(n): click(f'[data-house-target="{n}"]')
+ def target(n):
+  click(f'[data-house-target="{n}"]')
+  if q.locator("#ctStoredDocument").is_visible(): q.locator("#ctStoredDocument").click()
  def close():click('#closeHouseDetail')
  click('#newCampaign'); click('#closeArrivalNote'); click('#switchboardView'); click('#transferHotspot'); click('#reserveBolt'); expect(q.locator('#arrivalResult')).to_contain_text('keyway'); click('#closeReserve'); click('#arrivalBack'); click('#wardenDrawer'); click('#drawerHandle'); click('#takeServiceTool'); click('#closeArrivalNote'); click('#satchelButton'); expect(q.locator('#physicalInventory')).to_contain_text('Service key'); click('#closeSatchel'); click('[data-arrival-note="ring"]'); click('[data-portal-part="0"]'); visible('#portalPart0'); click('#closeArrivalNote'); click('#switchboardView'); click('#transferHotspot'); click('#reserveBolt'); click('#isolateShort'); click('#routeLatch'); click('#arrivalDoorHotspot');
  for _ in range(4): click('#pantheonNext')

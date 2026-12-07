@@ -318,6 +318,15 @@ function openHouseDetail(title, contents, apparatus = true) {
     houseDetail.showModal();
     bindDigitReels();
 }
+const houseStorage=Object.freeze({
+ 'ih-work-order':'filed','ih-clock':'scraps','ih-timer-manual':'shelf','ih-certification':'filed','ih-inspector':'folded',
+ 'ih-archive':'shelf','ih-passage-note':'scraps','ih-stock-note':'shelf','ih-generator-log':'folded'
+});
+function inspectHouseEvidence(id){
+ const variant=houseStorage[id];
+ if(variant)inspectStoredDocument(variant,()=>houseEvidence(id));
+ else houseEvidence(id);
+}
 function houseEvidence(id) {
     if (id === "ih-caliper") { openWorkingCaliper(); return; }
     const [title, text] = houseClues[id];
@@ -334,7 +343,8 @@ function houseEvidence(id) {
         ['Count the incoming pulses', 'The clock sends an even train of pulses. Divide the count in the clock log by the logged time to find the input rate f in pulses per second. The divider sends one output for every N input pulses. Its output interval is T = N ÷ f.'],
         ['Match the service plate', 'Multiply the target interval by the input rate to find the whole-number divider setting. Turn the dial to that count. Enter the interval you predict to 0.01 s, then run a comparison. An early pulse needs a larger count. A late pulse needs a smaller count. — E. Okafor']
     ]) : '';
-    if (surface === 'book') { openHouseDetail(title, manual || documentBook(title,data), false); return; }
+    if(id==='ih-archive'){const note=bookSpread([['Pendulum maker’s notebook',data],['Dimensional check','I must compare the dimensions of length and gravity before choosing the operation. Dividing length by acceleration cancels the length units and leaves a squared time. Consider which operation produces seconds.']], 'field');openHouseDetail(title,note.replace(/<\/section><\/div>$/, '<p class="house-live-math"><math aria-label="length divided by acceleration has dimensions time squared"><mfrac><mi>L</mi><mrow><mi>L</mi><mo>/</mo><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><msup><mi>T</mi><mn>2</mn></msup></math>.</p></section></div>'),false);return;}
+    if (surface === 'book') { const pages=manual?manual.replace(/<\/section><\/div>$/, '<p class="house-live-math"><math aria-label="period equals pulse count divided by frequency"><mi>T</mi><mo>=</mo><mfrac><mi>N</mi><mi>f</mi></mfrac></math>.</p></section></div>'):documentBook(title,data);openHouseDetail(title,pages,false); return; }
     if (surface === 'postit') { openHouseDetail(title,clueDocument('postit',title,data),false); return; }
     const recordStyle = surface === 'paper' ? (['ih-certification','ih-inspector','ih-work-order'].includes(id) ? 'official-record' : 'field-record') : surface;
     openHouseDetail(title, `<div class="arrival-${recordStyle}${surface === 'brass' ? ' evidence-plate' : ''}"><p>${esc(data)}</p>${manual}</div>`, false);
@@ -871,7 +881,7 @@ const houseScenes = {
     },
     'clock-hall': {
         art: 'assets/instrument-house/clock-hall.webp', description: 'A tall oak regulator clock stands between the left service-gallery door, the open workshop-stair arch ahead and the right archive door.',
-        targets: [['Read work order', 'ih-work-order', 7, 67, 13, 10],
+        targets: [['Read work order', 'ih-work-order', 7, 82, 13, 17],
             ['Inspect the shaft witness mark', 'ih-shaft-mark', 46, 45, 12, 19],
             ['Read clock maintenance route plate', 'ih-clock-route', 46, 8, 15, 6],
             ['Inspect reference clock service hatch', 'clock-service', 47, 65, 23, 14],
@@ -885,17 +895,17 @@ const houseScenes = {
     },
     'timing-workshop': {
         art: 'assets/instrument-house/timing-workshop.webp', description: 'A brass pulse controller on the central oak bench, a divider drawing on the left wall, and the clock log and interval plate on the foreground desk. The left doorway leads to the service wall; the right leads to certification.',
-        targets: [['Read reference clock log', 'ih-clock', 86, 91, 26, 14, 3], ['Read divider manual', 'ih-timer-manual', 27, 31, 15, 22, 3], ['Read target interval plate', 'ih-target', 68, 83, 13, 6],
+        targets: [['Read reference clock log', 'ih-clock', 24, 56, 13, 13, 3], ['Read divider manual', 'ih-timer-manual', 80, 36, 11, 22, 3], ['Read target interval plate', 'ih-target', 68, 83, 13, 6],
             ['Open timing controller', 'time', 58, 47, 33, 19, 3], ['Proceed to Certification Office', 'certification-office', 92, 48, 16, 45]]
     },
     'certification-office': {
         art: 'assets/instrument-house/certification-office.webp', description: 'An iron seal press and open reference-instrument case on the oak desk. The left arch returns to Timing; the green door ahead leads to Generator.',
-        targets: [['Read certification docket', 'ih-certification', 59, 60, 10, 5, 4], ['Read seal press nameplate', 'ih-slot', 50, 56.3, 12, 3, 4], ['Read inspector’s log', 'ih-inspector', 32, 59.4, 12, 6],
+        targets: [['Read certification docket', 'ih-certification', 63, 76, 13, 16, 4], ['Read seal press nameplate', 'ih-slot', 50, 56.3, 12, 3, 4], ['Read inspector’s log', 'ih-inspector', 28, 76, 13, 16],
             ['Open certification press', 'certify', 50.5, 49.7, 15, 10.5, 4], ['Enter the Generator Room', 'generator-room', 77, 40, 15, 42]]
     },
     'reference-archive': {
         art: 'assets/instrument-house/reference-archive.webp', description: 'An open notebook on the foreground desk, brass pendulum on the right bench and shelves of scientific records. The left doorway returns to the Clock Hall.',
-        targets: [['Read pendulum notebook', 'ih-archive', 17, 81, 34, 15, 5], ['Inspect pendulum length scale', 'ih-scale', 86, 39, 10, 9], ['Read period reference mark', 'ih-period-mark', 76, 49, 10, 14],
+        targets: [['Read pendulum notebook', 'ih-archive', 55, 32, 35, 33, 5], ['Inspect pendulum length scale', 'ih-scale', 86, 39, 10, 9], ['Read period reference mark', 'ih-period-mark', 76, 49, 10, 14],
             ['Investigate pendulum dimensions', 'archive', 86, 51, 11, 15, 5]]
     }
 };
@@ -966,8 +976,9 @@ function renderHouse() {
     const title = house.rooms.find(item => item.id === room).title;
     const button = (item) => {
         const [label,target]=item;
-        const cursor = Object.hasOwn(houseClues,target) || target==='towernote' ? 'inspect' : 'operate';
-        return `<button type="button" class="discovery-target ${Object.hasOwn(houseClues,target)?'house-evidence-target':''}" data-house-target="${target}" data-cursor="${cursor}" style="${houseBoundsStyle(houseInspectionBounds(room,item))}" aria-label="${esc(label)}"></button>`;
+        const variant=houseStorage[target];
+        const cursor=variant==='shelf'?'book':variant||['stock-drawer','gallery-cabinet'].includes(target)?'drawer':Object.hasOwn(houseClues,target)||target==='towernote'?'inspect':'operate';
+        return `<button type="button" class="discovery-target ${Object.hasOwn(houseClues,target)?'house-evidence-target':''}" data-house-target="${target}" data-cursor="${cursor}" style="${houseBoundsStyle(houseInspectionBounds(room,item))}" aria-label="${esc(variant==='shelf'?'Inspect bookshelf':variant?'Inspect records drawer':label)}"></button>`;
     };
     const available=def.targets.filter(([,target,x,,,,stage=1])=>x && stage<=houseStage && (Object.hasOwn(houseClues,target)||Object.hasOwn(houseActions,target)));
     const exits=houseExits(room,houseState,arrivalHouseActive);
@@ -1010,7 +1021,7 @@ function renderHouse() {
             } else if (target.dataset.houseExit) {
                 houseGo(target.dataset.houseExit);
             } else if (houseActions[action]) houseActions[action]();
-            else if (Object.hasOwn(houseClues, action)) houseEvidence(action);
+            else if (Object.hasOwn(houseClues, action)) inspectHouseEvidence(action);
             else houseGo(action);
         };
     }

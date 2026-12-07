@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.2.18 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.2.19 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -16,17 +16,22 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 
 | Scope | Educational / narrative dependency | Status and milestone |
 |---|---|---|
-| Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Frozen v0.1.75; Chapter 1 complete as development baseline; student pilot outstanding |
-| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08 Survey refinement implemented; v0.2.09 navigation correction implemented; v0.2.10 Drafting refinement implemented; v0.2.11 drafting input reliability; v0.2.12 Ground Floor and overland route implemented; v0.2.13 three-stage Ground Floor implemented; v0.2.14 underground route and presentation implemented; v0.2.15 interactive shaft dials and clue refinement implemented; v0.2.16 principal photographic-style room art and handwriting scale completed; v0.2.17 circulation, discovery and typography implemented; v0.2.18 natural discovery close-ups and distinct cursors implemented; v0.2.19–0.2.21 planned |
+| Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Implemented v0.1.75 baseline; targeted standards back-propagation implemented in v0.2.19; live browser verification outstanding; student pilot outstanding |
+| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08 Survey refinement implemented; v0.2.09 navigation correction implemented; v0.2.10 Drafting refinement implemented; v0.2.11 drafting input reliability; v0.2.12 Ground Floor and overland route implemented; v0.2.13 three-stage Ground Floor implemented; v0.2.14 underground route and presentation implemented; v0.2.15 interactive shaft dials and clue refinement implemented; v0.2.16 principal photographic-style room art and handwriting scale completed; v0.2.17 circulation, discovery and typography implemented; v0.2.18 natural discovery close-ups and distinct cursors implemented; v0.2.19 optional loupe and earlier standards implemented; v0.2.20–0.2.22 planned |
 | Ch3 | Motion in one dimension; receive either entrance and reconstruct carriage event | [Concept](Chapter-03/README.md); fixed map and contracts pending |
-| Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); protect standalone saves, connect campaign after Ch3 |
+| Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); **Frozen until Chapter 3 is complete**; protect standalone saves; no modernization or integration before that gate |
 | Ch5–8 | Course alignment pending; island and first core | Reserved, not specified |
 | Ch9–11 | Course alignment pending; eastern coast and second core | Reserved, not specified |
 | Ch12–14 | Course alignment pending; submarine/undersea city and third core | Reserved, not specified |
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-The documentation-only organization does not change v0.1.75. Start v0.2.00 with a vertical slice at the Crown datum; then survey, drafting, comparator/main route, Vale route, narrative refinement, principal art, secondary art, audio/reactions, release candidate. The chapter roadmap controls detail; split patches when needed. No Chapter 4 modifications incidental to Chapter 2. Revisit the global development map when new dependencies, chapters or route boundaries are approved. Do not invent dates or promise milestones as implemented.
+The current executable is v0.2.19. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
+- v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
+- v0.2.20: secondary/stair/tunnel art; v0.2.21: audio and environmental reactions; v0.2.22: Chapter 2 release candidate.
+- v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
+- v0.4.x: only after Chapter 3 is complete, modernize Chapter 4 and integrate it into the campaign.
+**Hard scope gate:** no Chapter 4 changes (including indirect global presentation changes) during the 0.2.x or 0.3.x cycle. Standalone regression tests only. Chapter 3 must have its approved map, two converging entrances, complete playable route, validated science, accessibility and checkpoint checks before Chapter 4 work starts. Preserve the dependency across branches. Split milestones when necessary; planned versions are not shipped releases.
 
 ## Chapter-completion checklist
 Update canonical puzzle log (model, state, evidence, tests), local map and style/asset files; review global guide and sound provenance; promote only shipped story facts; update [faculty narrative](GAME-DEVELOPMENT-NARRATIVE.md) introduction, contents, chapter account, course links, design rationale and evidence limitations; update source metadata and changelog. Keep earlier history rather than condense it.

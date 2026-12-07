@@ -9,3 +9,6 @@
 - [Technical history](../DEVELOPMENT.md): full cumulative v0.1.x engineering records. [Faculty narrative](../GAME-DEVELOPMENT-NARRATIVE.md): educational rationale.
 
 The tower landing is Chapter 1's boundary, not a completed Chapter 2. Do not modify this chapter incidentally during Cartography Tower development.
+
+## Planned standards pass
+See [Prologue and Chapter 1 audit](../BACK-PROPAGATION-AUDIT.md). Baseline gameplay unchanged; targeted back-propagation implemented in v0.2.19. Live browser verification pending.

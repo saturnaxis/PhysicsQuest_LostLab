@@ -154,8 +154,8 @@ function bindDialPointer(wheel, read, change, { step, span, perPixel, enabled = 
             drag = null;
     };
 }
-function receiptCard(title, lines, status = '') {
-    return `<div class="lab-receipt"><strong>${title}</strong>${lines.map(line => `<span>${esc(line)}</span>`).join('')}${status ? `<small class="receipt-status">${esc(status)}</small>` : ''}</div>`;
+function receiptCard(title, lines, status = '', type = '') {
+    return `<div class="lab-receipt"${type?` data-ticket-type="${esc(type)}"`:''}><strong>${title}</strong>${lines.map(line => `<span>${esc(line)}</span>`).join('')}${status ? `<small class="receipt-status">${esc(status)}</small>` : ''}</div>`;
 }
 function formatData(d) {
     return typeof d === 'string' ? d : Object.entries(d).map(([k, v]) => `${k}: ${v === null ? 'not reached' : v}`).join(' · ');
@@ -169,7 +169,15 @@ const satchel = $('satchelDialog');
 $('satchelButton').onclick = () => { paintPhysicalInventory(); satchel.showModal(); };
 $('closeSatchel').onclick = () => satchel.close();
 function towerTicketCards(){if(!ctState)return [];const s=ctState.reduction;return [ctState.datumVerified?ctReceipt():'',ctState.bearingVerified?ctBearingReceipt():'',ctState.traverseVerified?draftReceipt():'',s?.projectionVerified?groundTicket('P'):'',s?.angleVerified?groundTicket('Θ'):'',ctState.productsVerified?productsReceipt():'',ctState.escapeRouteVerified?escapeReceipt():''].filter(Boolean);}
-$('ticketsButton').onclick=()=>{const cards=towerTicketCards();$('ticketsBody').innerHTML=cards.length?cards.join(''):'<p>No certified tickets yet.</p>';$('ticketsDialog').showModal();};
+function houseTicketCards(h){
+ if(!h)return [];
+ const spec=HousePhysics.scenario(h.seed),fit=h.fit&&HousePhysics.fit(spec,h.fit.collar),time=h.timing&&HousePhysics.time(spec,h.timing.divider,h.timing.predicted);
+ return [fit?.accepted?receiptCard('Fitting receipt · IH-F',[ `Collar ${h.fit.collar}`,`Shaft ${(spec.shaft/100).toFixed(2)} mm`,`Clearance ${(fit.clearance/100).toFixed(2)} mm`],h.fitSlip||h.certified?'Original seated · archive copy':'Verified · archive copy','ih:fit'):'',
+ time?.accepted?receiptCard('Timing strip · IH-T',[`Input ${spec.pulses} pulses / ${spec.referenceSeconds} s`,`Divider ${h.timing.divider} pulses`,`Interval ${(time.measured/100).toFixed(2)} s`],h.timeSlip||h.certified?'Original seated · archive copy':'Verified · archive copy','ih:timing'):'',
+ h.certified?receiptCard('Instrument service certificate · IH-S',['Clearance and timing verified','Reference instrument check accepted'],'Certified · archive copy','ih:service'):''].filter(Boolean);
+}
+function activeTicketCards(){return ctState?towerTicketCards():houseState&&!arrivalActive?houseTicketCards(houseState):[];}
+$('ticketsButton').onclick=()=>{const cards=activeTicketCards();$('ticketsBody').innerHTML=cards.length?cards.join(''):'<p>No certified tickets yet.</p>';$('ticketsDialog').showModal();};
 $('closeTickets').onclick=()=>$('ticketsDialog').close();
 const menu = $('menuDialog');
 $('menuButton').onclick = () => menu.showModal();
@@ -338,6 +346,7 @@ function renderJournal(book, initial = 'evidence') {
     journalSelection = book;
     const {area, progress} = book;
     const isHouse = area === house;
+    $('journalBody').classList.toggle('modern-field-hand',area!==station);
     const currentBook = area === (ctState ? tower : houseState ? house : station);
     $('marginNotes').hidden = !currentBook;
     if (currentBook) setupJournalHints();
@@ -419,7 +428,8 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 
 function paintPhysicalInventory() {
     const box = $('physicalInventory');
-    $('ticketsButton').hidden=!ctState;
+    $('ticketsButton').hidden=!ctState&&(!houseState||arrivalActive);
+    $('ticketsButton').textContent=`Tickets (${activeTicketCards().length})`;
     if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.valeKey?`<div class="inventory-tray"><div class="inventory-slot"><span class="inventory-art">${serviceKeyArtwork('vale-satchel')}</span><strong>Service key</strong><small>Undercroft access</small></div></div>`:'');$('ticketsButton').textContent=`Tickets (${towerTicketCards().length})`;return;}
     const h = arrivalHouseActive ? arrival?.house : !arrivalActive ? houseState : null;
     const a = arrivalActive || arrivalHouseActive ? arrival : null;

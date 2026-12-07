@@ -124,3 +124,6 @@ A room hotspot identifies its furniture or physical apparatus, not a hidden docu
 
 ## v0.2.18 interaction affordances and clue forms
 Keep pointers differentiated by intent: apparatus (hand), drawer (open-drawer glyph), book storage (open-book glyph), object inspection (magnifier), travel (direction arrow). In a storage close-up use the actual artifact as the accessible control. Folded letters, torn scraps, filed slips and protruding volumes are fixed authored variants, not randomized inventory. Non-evidence scenery does not have a clue action. Existing read/receipt/collection logic is unchanged.
+
+## Early-campaign consistency (v0.2.19)
+Use shared photographic physical-storage discovery when the scene depicts an appropriate drawer or bookshelf. Reading, not opening furniture, commits evidence. Existing keys, tool and gate state remain authoritative. Archive copies of fitting/timing/service records are generated from verified Chapter 1 data without consuming originals. Optional tower loupe observations have stable room-scoped IDs and never gate progress. Preserve Chapter 4 until Chapter 3 is complete.

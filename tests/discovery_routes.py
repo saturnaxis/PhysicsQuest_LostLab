@@ -9,7 +9,9 @@ with sync_playwright() as p:
     for mobile in (False,True):
         q=browser.new_page(viewport={'width':390 if mobile else 1280,'height':844 if mobile else 900},is_mobile=mobile,has_touch=mobile,reduced_motion='reduce' if mobile else 'no-preference'); q.set_default_timeout(5000); errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.set_content(html,timeout=20000)
         def click(s): q.locator(s).click()
-        def target(n): click(f'[data-house-target="{n}"]')
+        def target(n):
+         click(f'[data-house-target="{n}"]')
+         if q.locator("#ctStoredDocument").is_visible(): q.locator("#ctStoredDocument").click()
         def room(r): expect(q.locator('#houseScene')).to_have_attribute('data-room',r)
         def close():click('#closeHouseDetail')
         click('#newCampaign'); click('#closeArrivalNote');click('#wardenDrawer');click('#drawerHandle');expect(q.locator('#takeServiceTool .real-service-key image')).to_have_count(1);

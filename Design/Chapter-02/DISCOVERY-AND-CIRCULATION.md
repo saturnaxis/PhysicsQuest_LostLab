@@ -26,7 +26,7 @@ Prompts: preserve period photographic style, square viewpoint and required map p
 Dancing Script (Impallari Type), variable weight 400–700; bundled original TTF under OFL 1.1. Source: https://github.com/google/fonts/tree/main/ofl/dancingscript ; license bundled alongside source and embedded in the offline stylesheet. Use bold 700, dark ink, upright script, prior 20% size compensation; MathML independently controlled. Source file kept unmodified.
  
 ## Scope
-No numerical, ticket, checkpoint or scientific acceptance changes. Add the new L3 connection only; all prior ports and IDs remain. Secondary art moves to 0.2.18, audio to 0.2.19, RC to 0.2.20.
+No numerical, ticket, checkpoint or scientific acceptance changes. Add the new L3 connection only; all prior ports and IDs remain. At v0.2.17 the prospective sequence was secondary art 0.2.18, audio 0.2.19, RC 0.2.20; this historical schedule is superseded by the current DEVELOPMENT-ROADMAP.md.
 
 ## Follow-up v0.2.18
 Use `ctInteractionKind` to categorize scene targets. Key and locked survey drawers have the open-drawer cursor rather than the apparatus hand. Book storage has a separate open-book cursor. Preserve the existing inspection magnifier and directional arrows. In `ctStorageVariant`, each drawer clue is mapped to folded, scraps, or filed; each shelf clue to shelf. `ctClueArt` registers a single actual artifact location in each natural close-up. Repeated visits never change the assignment. First inspect furniture, then click the real paper or volume; journal data only appears after reading.

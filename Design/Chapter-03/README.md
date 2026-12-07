@@ -6,3 +6,6 @@ Course: PHYS 2425 motion in one dimension, [course homepage](https://saturnaxis.
 Two entrances must be represented in future fixed map: Harlan's overland museum front, Vale's lower service/workshop entry. Converge quickly before common required investigations; route evidence remains in journal. Avoid duplicating the entire chapter. Preserve fixed reciprocal cardinal connections once approved.
 
 Before design approval create local MAP, CHAPTER-STYLE, PUZZLE-CONTRACTS, LORE and ART-AUDIO-ANIMATION files. Design from actual Chapter 3 notes; define timing, precision, clues and physical response first. See [campaign plan](../Archive/ORIGINAL-CAMPAIGN-PLAN.md), [Story Bible](../STORY-BIBLE.md) and [Chapter 2 lore](../Chapter-02/LORE-GUIDE.md).
+
+## Dependency gate
+Complete and validate Chapter 3 before any Chapter 4 modernization or campaign integration. Chapter 4 remains frozen during the 0.3.x cycle; regression tests only. See [campaign roadmap](../DEVELOPMENT-MAP.md).

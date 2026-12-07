@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.2.16.** Chapter 1 remains frozen at v0.1.75; Cartography Tower’s four common investigations and overland departure are playable; P4 is decomposed into three linked instruments. The optional underground route is playable; the clue pass is complete and principal art is in its first registered production pass; photographic refinement, secondary art and audio remain planned. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
+**Current executable: v0.2.19.** Chapter 1 puzzle baseline remains v0.1.75; discovery, cursors, handwriting and archival ticket presentation have been updated; Cartography Tower’s four common investigations and overland departure are playable; P4 is decomposed into three linked instruments. The optional underground route is playable; the clue pass is complete and principal art is in its first registered production pass; photographic refinement, secondary art and audio remain planned. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
 
 ## Document ownership
 
@@ -20,9 +20,9 @@
 | Chapter | Location | Status |
 |---|---|---|
 | [01](Chapter-01/README.md) | Arrival Hall, Pantheon Walk, Instrument House and tram boundary | Implemented v0.1.75 |
-| [02](Chapter-02/README.md) | Cartography Tower and alternative exits | Fixed design, not playable |
+| [02](Chapter-02/README.md) | Cartography Tower and alternative exits | Four common investigations and both route boundaries playable; final polish planned |
 | [03](Chapter-03/README.md) | Museum of Motion | Concept only |
-| [04](Chapter-04/README.md) | Coastal Signal Station | Existing standalone prototype; campaign integration pending |
+| [04](Chapter-04/README.md) | Coastal Signal Station | Existing standalone prototype; frozen until Chapter 3 complete |
 | [05](Chapter-05/README.md)–[08](Chapter-08/README.md) | Unit 2 | Reserved |
 | [09](Chapter-09/README.md)–[11](Chapter-11/README.md) | Unit 3 | Reserved |
 | [12](Chapter-12/README.md)–[14](Chapter-14/README.md) | Unit 4 | Reserved |
@@ -40,3 +40,5 @@ Use the [chapter authoring checklist](CHAPTER-TEMPLATE.md). For every developed 
 
 
 For continuity across conversations, use [RELEASE-HANDOFF.md](RELEASE-HANDOFF.md) as the current development entry point and append a row to [CONTEXT-LOG.md](CONTEXT-LOG.md) at each packaged release.
+
+The current [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md) defines the proposed next polish milestone and Chapter 4 freeze.

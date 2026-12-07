@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.18
+Last reviewed release: v0.2.19
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -395,3 +395,6 @@ A registered graybox is a composition reference, not a deliverable quality bench
 ## v0.2.18 storage discovery visual grammar
 The ordinary pointing hand means apparatus operation; an open-drawer icon with a downward arrow means furniture inspection; a book icon denotes bookshelf inspection; the magnifier means object/document inspection. Navigation arrows retain their existing meaning. Keep keyboard focus and optional hotspot highlighting; cursor art is not essential on touch screens. Avoid revealing concealed clue contents in room labels.
 Use context-rich photographic drawer or shelf close-ups, not a synthetic panel with a single text button. A folded letter has a visible fold/flap, a loose scrap has a ragged silhouette amidst other papers, a filed slip protrudes from organized records, and a relevant book sits slightly out from neighboring volumes. Use a stable evidence-specific selection of these forms. Select the visible physical object through a registered transparent accessible control. Do not duplicate evidence on reopening or force unnecessary clicking through unrelated objects. Actual text and scientific notation remain live, readable and separate from scenery.
+
+## v0.2.19 early-campaign consistency
+Use the four registered photographic storage treatments for actual desks/shelves; visible signs, scales and already-accessible books remain direct. Scope cursor and handwriting updates to the early campaign. Archived Chapter 1 receipts reflect earned records and do not consume or duplicate physical slips. Optional loupe targets use static registered artwork and an accessible direct reading when equipped, never a required clue. Chapter 4 stays frozen until Chapter 3 completion.

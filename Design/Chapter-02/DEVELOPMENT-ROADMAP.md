@@ -30,9 +30,10 @@ Four required investigations, one on each above-ground floor (P4 has three linke
 | **0.2.16 (completed)** | Primary environmental and apparatus art | Twelve registered principal room views; fourteen native-size plates, live shutter/drawer and ticket/indicator state, material treatment on calibrated apparatuses, +20% handwriting. All twelve rooms and fourteen plates are photographic-style production art; thirteen new plates replace intermediate 3D references. |
 | **0.2.17** | Principal circulation repair, Level 3 variety, discovery and typography | Correct obstructions; add reciprocal survey loop; storage-based clues and bundled handwriting. |
 | **0.2.18** | Discovery affordance and close-up polish | Distinguish apparatus, drawer and bookshelf cursors; natural photographic folded, scrap, filed and shelf arrangements. |
-| **0.2.19** | Secondary, stair and underground art | Individual dedicated scenes for branch, tunnel, collapse and travel; match fixed ports and state layers. |
-| **0.2.20** | Audio and environmental reactions | Regional music, ambient beds, specific cues, motion and state-linked lighting; interlock feedback, accessibility and lifecycle tests. No audio-only clues. |
-| **0.2.21** | Chapter 2 release candidate | Full physics, map, both paths, checkpoint migration, mobile/desktop, Chapter 1/4 regression, offline manifest, size audit and upgraded repository verification. Student pilot; adjust time budget and hints before freeze. |
+| **0.2.19** | Prologue/Chapter 1 standards and optional tower loupe | Implemented: [audit and acceptance criteria](../BACK-PROPAGATION-AUDIT.md); optional loupe and early-chapter appearance, source and model tests passed; browser verification pending. No Chapter 4 changes. |
+| **0.2.20** | Secondary, stair and underground art | Individual dedicated scenes for branch, tunnel, collapse and travel; match fixed ports and state layers. |
+| **0.2.21** | Audio and environmental reactions | Regional music, ambient beds, specific cues, motion and state-linked lighting; interlock feedback, accessibility and lifecycle tests. No audio-only clues. |
+| **0.2.22** | Chapter 2 release candidate | Full physics, map, both paths, checkpoint migration, mobile/desktop, Chapter 1/4 regression, offline manifest, size audit and upgraded repository verification. Student pilot; adjust time budget and hints before freeze. |
 
 If a milestone is large, divide into smaller cumulative releases rather than skipping tests. Do not interpret patch numbers as promises that all art can be generated at once. The first demo is P1 only, and the complete main route is 0.2.12, so mechanics can be evaluated before authoring dozens of assets. Do not create a real GitHub release for a design-only milestone.
 
@@ -95,3 +96,6 @@ Student playtest: at least a small representative cohort, first-time no walkthro
 ### Evidence gates in subsequent milestones
 
 The v0.2.05 release adds an optical relay supporting P2. During P3/P4 and later chapter planning, identify at least one meaningful information-revealing environmental action where appropriate (e.g. a gear linkage that opens a concealed drafting drawer, or alignment of a comparator's illumination path to expose an amended trace). These are proposals, not additional implemented puzzles. Integrate only where they serve the scientific and narrative flow; do not extend the tower beyond its established time budget. Test local clues, blocked/active controls, evidence access, persistent state and accessibility before art polish.
+
+## Campaign handoff scope (2026-12-07)
+Chapter 4 is frozen until Chapter 3 completion, including indirect shared UI changes; standalone regression only. Follow [global development map](../DEVELOPMENT-MAP.md) and [audit](../BACK-PROPAGATION-AUDIT.md). v0.2.19 is implemented with browser verification pending; v0.2.20–22 remain proposed.

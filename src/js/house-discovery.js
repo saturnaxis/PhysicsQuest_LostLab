@@ -35,10 +35,10 @@ const discoveryScenes = {
    ['Inspect the cabinet keeper marks','ih-gallery-bolts',55,49,20,7],['Read the service ledger','ih-gallery-ledger',50,23,17,9],['Follow the brass conduit','ih-gallery-pipe',32,33,10,21],['Open the service cabinet','gallery-cabinet',54,63,24,25]]},
  'archive-passage':{art:'assets/instrument-house/archive-passage.webp',description:'A brass tracing board hangs in a quiet book-lined passage. The left service door is closed; return through the right doorway to the gallery.',targets:[
    ['Turn right to the service gallery','service-gallery',86,55,19,60],
-   ['Read the service route diagram','ih-passage-map',54,31,26,8],['Read the archive margin note','ih-passage-note',13,87,22,14],['Inspect the library door plate','ih-passage-door',69,64,9,10],['Trace the signal route','signal-board',54,48,28,24]]},
+   ['Read the service route diagram','ih-passage-map',54,31,26,8],['Read the archive margin note','ih-passage-note',10,89,17,13],['Inspect the library door plate','ih-passage-door',69,64,9,10],['Trace the signal route','signal-board',54,48,28,24]]},
  'stock-room':{art:'assets/instrument-house/stock-room.webp',description:'A bank of oak drawers and tools. The left service door is closed; the right-hand arch returns to the Fitting Workshop.',targets:[
    ['Turn right into Fitting Workshop','fitting-workshop',92,43,15,57],
-   ['Read the dispatch drawer stamp','ih-stock-stamp',55,51,22,7],['Read the stores ledger','ih-stock-note',42,17,18,9],['Inspect the stock shelves','ih-stock-shelf',65,32,25,20],['Inspect the dispatch drawers','stock-drawer',54,64,45,22]]},
+   ['Read the dispatch drawer stamp','ih-stock-stamp',55,51,22,7],['Read the stores ledger','ih-stock-note',42,28,18,14],['Inspect the stock shelves','ih-stock-shelf',65,32,25,20],['Inspect the dispatch drawers','stock-drawer',54,64,45,22]]},
  'timing-rear':{art:'assets/instrument-house/timing-rear.webp',description:'A service wall with a belt drive and a three-panel inspection grille. The left service door is closed; return through the right arch to Timing.',targets:[
    ['Turn right into the Timing Workshop','timing-workshop',92,58,15,60],
    ['Read the inspection grille plate','ih-rear-plate',47,42,22,7],['Inspect the signal conduit','ih-rear-conduit',55,25,48,20],['Read the shift note','ih-rear-log',48,76,22,9],['Open the inspection grille','rear-grille',51,55,43,18]]}
