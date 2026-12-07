@@ -401,3 +401,7 @@ Rebuilt from the user-attached v0.2.12 archive rather than unavailable temporary
 ### v0.2.14 — combined presentation and alternate-route release
 
 Implement `src/js/underground.js`, deterministic P5 state, evidence validation, physical key/vault, one-shot collapse, route register, separate tunnel datum and boundary. B1 cameras face south; ports rotate together without altering coordinates or connectivity. P4 presentation: reorganize notes and ledger, display ordinary inverse tangent for current acute geometry, clarify area magnitude/normal and independent angular check; replace obsolete oval/rear board with single graybox instrument. Preserve all common numerical contracts. Add route/map/checkpoint regressions. Update release handoff and context log.
+
+## v0.2.14-hotfix.1 — Service key and hatch regression
+
+Playtest reported a disabled Insert Key button alongside a message saying the key fits. The old predicate also disabled the control when a departure was recorded, but its feedback omitted that state. Direct object pickup now reuses the Arrival Hall artwork; the lock always permits inspection and reports its actual state. Confirmed surface-route reconsideration before Chapter 3 preserves the completed academic work and prior route history. Regression covers collecting without the note, overland-first attempt, cancellation, confirmed withdrawal, unlocking, complete underground traversal and checkpoint round-trip at desktop and touch viewports. The exact reported saved state was not supplied.

@@ -19,6 +19,8 @@ These are continuity-risk assessments, not numeric context capacity estimates. M
 | v0.2.13 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Multi-release discussion with abbreviated earlier turns; earlier temporary work and archived raw bytes were unavailable, so v0.2.12 was reattached. Safe to branch now; otherwise finish Chapter 2 in this chat only while source continuity remains reliable. Preferred normal boundary is Chapter 2 freeze after v0.2.19 or later verified RC. | `RELEASE-HANDOFF.md` and cumulative v0.2.13 source ZIP |
 | v0.2.14 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Combined Ground Floor presentation and both-route milestone; long conversation with abbreviated earlier turns. Cumulative source and handoff verified and safe to branch now; preferred normal boundary remains Chapter 2 RC/freeze. | `RELEASE-HANDOFF.md`, `UNDERGROUND-IMPLEMENTATION.md`, cumulative v0.2.14 source ZIP |
 
+| v0.2.14-hotfix.1 | 2 — Cartography Tower | Not available / not available / not available | High (qualitative) | Long multi-release context; v0.2.14 source was available in this session. Narrow correction verified and cumulative handoff ready. Normal chapter freeze remains v0.2.19; branch earlier if source continuity becomes unreliable. | `RELEASE-HANDOFF.md`, cumulative hotfix source ZIP |
+
 ## Standard release workflow
 
 1. Start from the last verified cumulative source ZIP (or authenticated repository commit); record baseline version. Do not rely on an old temporary directory.

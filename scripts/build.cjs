@@ -5,8 +5,9 @@ const {deduplicateCssAssets} = require('./asset-css.cjs');
 const root = path.resolve(__dirname, '..');
 const {version} = require('../package.json');
 
-if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Expected numeric semantic version');
-const display = version.split('.').map((part, index) => index === 2 ? part.padStart(2, '0') : part).join('.');
+const versionParts = /^(\d+)\.(\d+)\.(\d+)(?:\+hotfix\.([1-9]\d*))?$/.exec(version);
+if (!versionParts) throw Error('Expected numeric semantic version, optionally with +hotfix.N');
+const display = `${versionParts[1]}.${versionParts[2]}.${versionParts[3].padStart(2, '0')}${versionParts[4] ? '-hotfix.' + versionParts[4] : ''}`;
 const dist = path.join(root, 'dist');
 const read = name => fs.readFileSync(path.join(root, 'src', name), 'utf8');
 const assetData = (name, mime) => `data:${mime};base64,${fs.readFileSync(path.join(root, 'src', name)).toString('base64')}`;

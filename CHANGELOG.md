@@ -1,4 +1,11 @@
 # Changelog
+
+## 0.2.14-hotfix.1
+
+- Make Vale’s service key an actual clickable collectible using the existing Arrival Hall key artwork. The key can be found before reading the memorandum; pickup is recorded once and persists in the satchel.
+- Replace the disabled hatch action with a clickable lock that reports the actual interlock condition. Before Chapter 3 is playable, explicitly reconsider a recorded overland departure at the service lock without losing certified surveys or tickets; retain the previous departure as a historical record. The collapse remains irreversible within the current expedition.
+- Add a regression for the reported overland-first sequence, direct mouse/touch pickup, cancellation and confirmation of reconsideration, repeat inspections, and restoration after collapse and underground departure. Preserve the v0.2.15 lore milestone. Build metadata `+hotfix.N` gives maintenance releases distinct Pages tags without renumbering the chapter roadmap.
+
 ## 0.2.14
 
 - Combine Ground Floor presentation refinement with Vale’s optional underground route: reorganize scientific notes and ledgers, display inverse tangent, distinguish area magnitude from orientation and remove the duplicate legacy apparatus. Add key, vault, return-before-collapse, persistent collapse and independent signed shaft-displacement register, with a route-specific service-entry logbook. Preserve the overland route and all common datasets, typed certificates and existing checkpoint envelopes. Rotate B1 camera ports together to preserve continuous descent without changing room coordinates or adjacency. Provisional environment, one-shot dust/rumble and future Chapter 3 boundary; no actual Chapter 3 content.

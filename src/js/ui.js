@@ -412,7 +412,7 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 function paintPhysicalInventory() {
     const box = $('physicalInventory');
     $('ticketsButton').hidden=!ctState;
-    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.valeKey?'<p>Service key</p>':'');$('ticketsButton').textContent=`Tickets (${towerTicketCards().length})`;return;}
+    if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.valeKey?`<div class="inventory-tray"><div class="inventory-slot"><span class="inventory-art">${serviceKeyArtwork('vale-satchel')}</span><strong>Service key</strong><small>Undercroft access</small></div></div>`:'');$('ticketsButton').textContent=`Tickets (${towerTicketCards().length})`;return;}
     const h = arrivalHouseActive ? arrival?.house : !arrivalActive ? houseState : null;
     const a = arrivalActive || arrivalHouseActive ? arrival : null;
     box.hidden = !h && !a;

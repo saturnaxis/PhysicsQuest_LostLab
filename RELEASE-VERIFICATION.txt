@@ -1,15 +1,11 @@
-Physics Quest: The Lost Laboratory — v0.2.14
-Baseline: cumulative v0.2.13 source archive. Scope: Ground Floor presentation and Vale's optional route.
+Physics Quest: The Lost Laboratory — v0.2.14-hotfix.1
+Baseline: LostLaboratory-0.2.14-source.zip
+Scope: collectible service key, accurate hatch interlock feedback, confirmed pre-Chapter-3 surface departure reconsideration. No scientific or architectural changes.
 
-npm test: 123 passed, 0 failed (Node 22).
-npm run build: 25,037,337 bytes standalone HTML.
-Ground Floor regression: 1280x800, 844x390, 390x844, 667x375 and 360x640 passed. Exercises scientific note MathML and overflow, mixed vector drag and latch/cylinder input, typed ticket dependencies, final comparison, surface departure, CSV export and checkpoint restoration.
-Underground route regression: 1280x800, 844x390, 390x844, 667x375 and 360x640 passed. Exercises key/vault, physical hatch, pre-collapse return to rotunda, blocked west port, saved collapse, forward chart, signed component register, service ticket, visited map and completed checkpoint restore. Legacy survey dataset desktop route passed as well.
-Drafting desktop regression passed: maze, contact inspection, latch, original notebook, traverse, stair, checkpoint import.
-Model tests include fixed map/camera ports, both routes, exact signed component model, one-way collapse and legacy/forged checkpoint validation. Existing 119 tests retained and four added.
-
-No previous source files removed; no new external runtime asset dependencies. Both route boundaries end at the planned Chapter 3 entries, not playable Chapter 3. The B1 viewpoint rotation preserves coordinates, adjacency and stair endpoints. P4 numerical data and acceptance unchanged. Chapter 1/4 runtime models and existing art assets unchanged.
-
-Limitations: tests used embedded Chromium and a storage shim, emulated touch and viewport sizes. No physical-device testing, audio listening test, student timing assessment, full Chapter 1/4 or Crown/Survey browser reruns, or live GitHub deployment. Underground and replacement integrator art is provisional, with synthesized collapse cue and reduced-motion-aware dust fade; dedicated art/audio and consistent bundled handwriting font remain later polish milestones. Note typography tested for layout/MathML, not across all browser engines. Context capacity not measured; qualitative continuity risk high. See Design/RELEASE-HANDOFF.md and Design/CONTEXT-LOG.md.
-
-Source and web archives passed ZIP integrity; no previous source files removed. Clean source extraction and overlay installation onto v0.2.13 rebuilt byte-for-byte identical standalone HTML. Package/lock version, style review marker and changelog heading verified.
+npm test: 124 passed, 0 failed.
+npm run build: standalone HTML, 25,042,247 bytes.
+Browser checks: embedded Chromium, 1280x800 desktop (final build); 844x390, 390x844, 667x375, 360x640 emulated touch passed the complete underground route on the preceding build (final change only clarifies the message when both key and certification are missing).
+Ground Floor desktop regression passed on final build: split investigations, mixed input, ticket handling, journal export and departure restoration.
+Underground test reproduced the overland-first sequence: direct key pickup before reading the note, object disappearance and satchel persistence, explicit blocker message, cancel and confirm reconsideration, unlock and repeat inspection, pre-collapse return, collapse persistence, signed shaft register, and underground departure restore. Prior surface record remains historical; exactly one active departure milestone, key pickup and access record persist.
+Native file-URL browser launch blocked by environment policy (ERR_BLOCKED_BY_ADMINISTRATOR). Browser tests used standalone HTML with localStorage shim; physical-device and live Pages deployment not tested. The user's exact checkpoint was not provided; related condition reproduced from source and browser fixture.
+Existing numerical datasets, map, certification requirements, collapse and checkpoint envelope preserved. Chapter 3 remains unimplemented. No new art assets; reuse existing key image. Package version uses 0.2.14+hotfix.1, display/tag 0.2.14-hotfix.1. Numeric v0.2.15 milestone unchanged.

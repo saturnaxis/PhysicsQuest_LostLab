@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.14
+Last reviewed release: v0.2.14-hotfix.1
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -362,3 +362,8 @@ Regression: both seating orders, drag by tail, independent latched state, lost p
 Keep equations as grammatical parts of the surrounding scientific prose, even when a long expression is placed on its own line. Preserve commas and periods, short explanatory paragraphs, readable inline or displayed MathML, handwritten prose and independent paper textures. Group working ledgers into known quantities, reduction/setup, and precision; distinguish scalar magnitude from vector orientation. Use ordinary inverse tangent notation for an acute comparison (clarify the quadrant for general bearings), not implementation-specific atan2 in student-facing prose. Code may retain atan2. Use intermediate tickets for meaningful independent checks, not redundant answer entry. One apparatus per hotspot: retire obsolete graybox layers rather than stacking new mechanisms over old ones.
 
 An optional committed route must leave all common academic requirements unchanged, preserve meaningful backtracking until the environmental event, and provide all necessary information on the accessible side after a one-way gate. Persist location and event before playing reduced-motion-respecting animation. Never use the collapse as a punishment for incorrect physics. A choice is expressed through discovery and physical actions, not faction selection. Verify both departure boundaries and resume, and document any viewpoint rotation with matching port/coordinate checks.
+
+
+## v0.2.14-hotfix.1 — Physical collection and interlock feedback
+
+Collectible tools are the click/tap targets themselves, using consistent artwork, with accessible names and visible focus. Remove the object from its recess after pickup and show it in the satchel. A discovered clue should explain an object’s purpose, not arbitrarily prevent picking it up. Inspectable locks must remain actionable even when blocked, and their feedback must name the actual interlock. Distinguish a locked mechanism from a completed route commitment. Never bypass scientific certification or irreversible physical events. Before a future chapter is implemented, allow a deliberate, confirmed withdrawal of a provisional surface departure; keep the former choice in the journal and preserve verified investigations.
