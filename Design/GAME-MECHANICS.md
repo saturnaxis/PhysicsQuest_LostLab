@@ -118,3 +118,6 @@ The service shaft provides a reusable design for coarse signed rotary input: 24 
 ### v0.2.16 — principal artwork and readability
 
 Room artwork may be switched by existing gate/receipt states without altering any route or puzzle logic. Register physical prop and cardinal-door bounds on the new plate; verify actual pointer target centers on multiple viewport sizes. Refresh just scene images/indicator overlays after a dialog closes rather than rebuilding live controls during dragging. The hand-lettered notes use a larger visual scale independent of equations, preserving all editable text.
+
+## v0.2.17 discovery standard
+A room hotspot identifies its furniture or physical apparatus, not a hidden document. Inspect furniture to show a cabinet/shelf/drawer close-up; select the actual volume or folded paper to read it. Record the clue only when opened. Inspection is reversible and does not add a new gate; authentic instrument plates and measurements remain directly inspectable. Collectible keys are clicked directly inside their drawers. Keep at least three local operation/physics/data clues per investigation and make essential data reachable after irreversible changes.

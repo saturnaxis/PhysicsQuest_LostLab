@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.17
+
+- Correct obstructed thresholds and repeated layouts in principal tower scenes; relocate apparatus and register each doorway against the revised art.
+- Add a reciprocal Level 3 side passage between North Landing and Observation Gallery, preserving all existing room IDs, gates and routes.
+- Store clues within furniture: inspect a drawer/bookcase, then select the physical paper/book to read it and record evidence. Reposition key drawer and clue targets to visible storage surfaces.
+- Bundle Dancing Script at weight 700 under SIL OFL 1.1, retaining independently typeset live mathematics.
+- Extend route, discovery and offline-asset checks; preserve scientific models and checkpoints.
+
 ## 0.2.16
 
 - Completed principal artwork pass: twelve dedicated square room views, with fourteen native 1254 × 1254 WebP assets including separate optical shutter and circuit drawer states. The initial artwork pass used a generated receiving hall and eleven textured 3D layout references. The completed pass replaces all eleven intermediate scenes and their two alternate state plates with dedicated photographic-style artwork, preserving the original receiving hall. Register every door and clue against the artwork while retaining the existing cardinal map, live scientific graphs, tickets and certification models. Add material finishes to the calibrated apparatus views, plus state-driven indicator lamps and ticket edges.

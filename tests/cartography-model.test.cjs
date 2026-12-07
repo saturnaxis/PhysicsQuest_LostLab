@@ -59,3 +59,9 @@ test('releasing a strip releases its descendants at unchanged positions, and can
 test('ordered seating rejects malformed checkpoint order; old isolated seats migrate to free strips without moving them',()=>{const p=C.fresh();const d=p.draft;d.seated=[false,true,false];const old=C.draftTail(d,1);C.upgrade(p);assert.deepEqual(C.draftOrder(d),[]);assert.deepEqual(C.draftTail(d,1),old);assert.equal(d.seated[1],false);for(const order of [[0,0],[3],['0'],null,[0]])assert.equal(C.draftValid({...C.draftInitial(),order}),false);const full=C.draftInitial('legacy');full.seated=[true,true,true];full.x=12;full.y=5;assert.ok(C.draftTrial(full).ok);const q=C.fresh();q.draft=full;C.upgrade(q);assert.deepEqual(C.draftOrder(full),[0,1,2]);assert.ok(C.draftTrial(full).ok);});
 
 test('underground fixed room ports and stair flights match approved map, with south-facing descent and reciprocal geometry',()=>{const delta={F:[0,1],B:[0,-1],L:[-1,0],R:[1,0]},opp={F:'B',B:'F',L:'R',R:'L'};for(const [id,r] of Object.entries(design.rooms)){if(!id.startsWith('CT-B')&&id!=='CT-1F')continue;const model=C.map[id.toLowerCase()];assert.deepEqual(model.exits,Object.fromEntries(Object.entries(r.exits).map(([k,v])=>[k,{...v,to:v.to.toLowerCase()}])));for(const [port,e] of Object.entries(r.exits)){const other=design.rooms[e.to];if(!other||other.floor!==r.floor)continue;const [dx,dy]=delta[port],k=r.facing==='S'?-1:1;assert.deepEqual([other.x-r.x,other.y-r.y],[k*dx||0,k*dy||0]);assert.equal(other.exits[opp[port]].to,id);}}});
+
+test('Level 3 gallery shortcut is reciprocal, preserves former routes and stair gate',()=>{
+ const p=C.fresh();p.location.room='ct-3e';assert.equal(C.route(p,'L').to,'ct-3d');assert.equal(C.route(p,'F').to,'ct-3a');
+ p.location.room='ct-3d';assert.equal(C.route(p,'R').to,'ct-3e');assert.equal(C.route(p,'F').to,'ct-3b');
+ p.location.room='ct-3f';assert.equal(C.route(p,'F').ok,false);
+});

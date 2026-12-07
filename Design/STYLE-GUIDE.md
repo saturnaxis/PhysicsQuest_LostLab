@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.16
+Last reviewed release: v0.2.17
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -385,3 +385,9 @@ Each static square room plate has reviewed normalized coordinates for every phys
 ### Completion of the principal art pass (v0.2.16)
 
 A registered graybox is a composition reference, not a deliverable quality benchmark. Re-render individual scenes against both the layout reference and a photographic-style architectural reference, retaining all necessary door and object positions. Review each result visually before compression, recalculate normalized prop and lamp anchors where needed, and author state alternates from the accepted base scene. Keep clues, vector geometry, exact calculations and moving controls live. The reference renderer now writes only to an ignored preview directory, preventing accidental replacement of the approved art.
+
+## v0.2.17 — believable circulation and environmental discovery
+- Every navigable door is visible down to its threshold; never place furniture, machinery, a continuous cabinet or shelf across the door or its approach. Preserve usable walk lanes and do not paint extra traversable-looking doors that lack a mapped exit. Review closed and changed-state artwork, not only hitbox centers.
+- Distinguish floors and functions through architecture and composition: corridors, archives, instrument galleries, specialized workbenches, recessed storage and asymmetric room layouts. Avoid endlessly repeating a centered desk and rear doors.
+- Hide personal notes, manuals and historical correspondence in actual desk drawers, cupboards, document jackets and bookshelves. A player inspects the furniture and then clicks the physical document. Do not expose document titles as room hover hints or record evidence merely from opening a drawer. Keep engraved operating plates and necessary instrument measurements directly inspectable; post genuine signs/notices where appropriate. No pixel hunting, no compulsory unrelated book reads, no decorative papers presented as critical affordances.
+- Bundle Dancing Script 700 for Vale's live handwriting within the Chapter 2 scientific-note class; upright rather than synthetic italic, dark ink, 20% enlarged body and unchanged live mathematics. Retain SIL OFL 1.1 copyright and license in source and standalone. A legibility-first fallback and keyboard-accessible storage controls are essential.

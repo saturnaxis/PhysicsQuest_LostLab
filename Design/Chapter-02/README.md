@@ -1,5 +1,5 @@
 # Chapter 2 — Cartography Tower
-**Status:** v0.2.16 — all four common investigations and both departure routes are playable, including optical/circuit evidence gates and the three-stage projection, angle and area investigation. Chapter 1 baseline v0.1.75 is preserved. See [Ground implementation](GROUND-IMPLEMENTATION.md), [Drafting implementation](DRAFTING-IMPLEMENTATION.md), [Survey implementation](SURVEY-IMPLEMENTATION.md) and [pilot history](PILOT-IMPLEMENTATION.md). P5 and clue/lore refinement are implemented; twelve principal rooms now have photographic-style registered native artwork, with secondary/stair/tunnel artwork and audio remaining. See [Principal artwork pass](PRINCIPAL-ART-IMPLEMENTATION.md). See [Underground implementation](UNDERGROUND-IMPLEMENTATION.md).
+**Status:** v0.2.17 — all four common investigations and both departure routes are playable, including optical/circuit evidence gates and the three-stage projection, angle and area investigation. Chapter 1 baseline v0.1.75 is preserved. See [Ground implementation](GROUND-IMPLEMENTATION.md), [Drafting implementation](DRAFTING-IMPLEMENTATION.md), [Survey implementation](SURVEY-IMPLEMENTATION.md) and [pilot history](PILOT-IMPLEMENTATION.md). P5 and clue/lore refinement are implemented; twelve principal rooms now have photographic-style registered native artwork, with secondary/stair/tunnel artwork and audio remaining. See [Principal artwork pass](PRINCIPAL-ART-IMPLEMENTATION.md). See [Underground implementation](UNDERGROUND-IMPLEMENTATION.md).
 
 - [Fixed map](CARTOGRAPHY-TOWER-MAP.md) and [machine-readable topology](cartography-map.json) (37 logical rooms and five stair views). These are the detailed specifications, not a new runtime graph.
 - [Chapter style](CHAPTER-STYLE.md) and [art/audio/animation production inventory](ART-AUDIO-ANIMATION.md): local architecture, scene framing, moving layers, music briefs, ambient sounds and tools.
@@ -11,6 +11,8 @@ Every player completes P1–P4. Harlan's overland route or Vale's optional vault
 
 ## Current refinement
 
-See [Survey refinement](SURVEY-REFINEMENT.md) for the active data contract and navigation adjustment. The v0.2.09 navigation correction supersedes the earlier arrival ports. P4 was decomposed into three linked instruments in v0.2.13; P5 is implemented in v0.2.14; v0.2.15 implements interactive shaft dials and lore/clue refinement; v0.2.16 completes the principal photographic-style artwork pass and enlarged handwriting; the next release is v0.2.17 secondary/stair/tunnel artwork. See [Ground reduction](GROUND-REDUCTION.md).
+See [Survey refinement](SURVEY-REFINEMENT.md) for the active data contract and navigation adjustment. The v0.2.09 navigation correction supersedes the earlier arrival ports. P4 was decomposed into three linked instruments in v0.2.13; P5 is implemented in v0.2.14; v0.2.15 implements interactive shaft dials and lore/clue refinement; v0.2.16 completes the principal photographic-style artwork pass and enlarged handwriting; v0.2.17 refines circulation, clue discovery and handwriting; secondary/stair/tunnel artwork is next. See [Ground reduction](GROUND-REDUCTION.md).
 
 - [Ground reduction implementation](GROUND-REDUCTION.md) — current P4a/P4b/P4c and ticket contracts.
+
+See [Discovery and circulation review](DISCOVERY-AND-CIRCULATION.md) for room-by-room art audit and typography.

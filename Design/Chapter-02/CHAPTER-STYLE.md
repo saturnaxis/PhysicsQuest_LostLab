@@ -1,10 +1,10 @@
 # Chapter 2 local style — Cartography Tower
-Pilot implemented with provisional illustrated environments; final chapter style remains a design specification. Inherits all [game-wide standards](../STYLE-GUIDE.md). Use the detailed map and [media inventory](ART-AUDIO-ANIMATION.md) as the production specification; this concise sheet records local decisions without shortening the comprehensive original.
+Principal environments implemented; secondary illustrations remain provisional. Inherits all [game-wide standards](../STYLE-GUIDE.md). Use the detailed map and [media inventory](ART-AUDIO-ANIMATION.md) as the production specification; this concise sheet records local decisions without shortening the comprehensive original.
 
 | Level | Spatial character | Visual / audio character |
 |---|---|---|
 | L4 Crown | Linear arrival from high tram | Broad rotunda, compass rose, brass datum rails, elevated daylight/wind |
-| L3 Survey | Asymmetric east wing | Long sight lines, scope stand and observation gallery, window light and breeze |
+| L3 Survey | Asymmetric east wing with reciprocal gallery loop | Long sight lines, scope stand and observation gallery, window light and breeze |
 | L2 Drafting | One genuine four-room loop | Warmer oak workbenches, ledgers, projected maps, paper and tracing mechanisms |
 | L1 Ground | Departure hub | Broad vestibule, overland gate east, office west, corridor south; twin comparator traces |
 | B1/B2 | Older service route, one-way after collapse | Damp stone, dim lanterns, survey racks, rails, degraded support and sparse drip/creak ambience |

@@ -15,7 +15,7 @@ L4 — LINEAR ARRIVAL
                    4A Tram Landing (existing Ch1 arrival)
 
 L3 — ASYMMETRIC SURVEY SUITE
-      3E [S43 up]   3D Observation Gallery
+      3E [S43 up] — 3D Observation Gallery
        |             |
       3A Meridian — 3B Bearing — 3C Archive
        |
@@ -66,8 +66,8 @@ Use the table and JSON as one source of truth. F/B/L/R denote cursor and keyboar
 | 3 | CT-3A Meridian Hall | CT-3F | CT-3E | CT-3B | — |
 | 3 | CT-3B Bearing Room | — | CT-3D | CT-3C | CT-3A |
 | 3 | CT-3C Map Archive | — | — | — | CT-3B |
-| 3 | CT-3D Observation Gallery | CT-3B | — | — | — |
-| 3 | CT-3E North Landing | CT-3A | CT-S43 | — | — |
+| 3 | CT-3D Observation Gallery | CT-3B | — | — | CT-3E |
+| 3 | CT-3E North Landing | CT-3A | CT-S43 | CT-3D | — |
 | 3 | CT-3F South Landing | CT-S32 [bearingVerified] | CT-3A | — | — |
 | 2 | CT-2A Drafting Studio | CT-2B | — | — | CT-2D |
 | 2 | CT-2B Projection Room | — | CT-2A | — | CT-2E |
@@ -152,3 +152,6 @@ S21 → CT-1G → CT-1A → CT-1D is continuous forward descent, reciprocal by B
 ## v0.2.14 — underground route implemented
 
 The B1 camera orientation is rotated south and ports are flipped together, preserving every coordinate, neighbor, gate and stair endpoint. This corrects the planned F/F arrival loop: S10 forward enters B1A, whose Forward continues to B1C and Back climbs the stair. B2 remains north-facing and progresses east via Right. Upon entering B2B the blocked left port retains its destination but refuses navigation; the visited map marks the break.
+
+## v0.2.17 — Level 3 circulation refinement
+The eastward passage from the North Landing (L) to Observation Gallery (R return) closes a small reciprocal loop with Bearing Room and Meridian Hall. Existing paths, coordinates, cameras, gates and checkpoints are unchanged. A player can reach the relay via the gallery or the original hall route; neither route can bypass the bearing gate. The visited-only map renders the new edge when both rooms have been seen. The survey rooms use elongated corridors and window banks instead of the Crown's circular room.

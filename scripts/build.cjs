@@ -24,7 +24,7 @@ if (manifest.version !== 1 || !manifest.assets || Array.isArray(manifest.assets)
   throw Error('Invalid asset manifest');
 let app = appFiles.map(read).join('\n').replaceAll('__VERSION__', display);
 new Script('(function(){\n' + app + '\n})();', {filename: 'offline-app.js'});
-let css = read('style.css');
+let css = '/* '+read('assets/fonts/OFL-DancingScript.txt')+' */\n'+read('style.css');
 let ambient = read('ambient.js');
 const physics = read('physics.js');
 const references = new Set([source, app, css, ambient, physics].flatMap(text =>
@@ -38,8 +38,8 @@ css=deduplicateCssAssets(css,assetEntries);
 let page = source;
 let physicsInline = physics;
 for (const [name, mime] of assetEntries) {
-  const valid = /^assets\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(webp|mp3)$/.test(name);
-  if (!valid || mime !== (name.endsWith('.webp') ? 'image/webp' : 'audio/mpeg') || !references.has(name))
+  const valid = /^assets\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(webp|mp3|ttf)$/.test(name);
+  if (!valid || mime !== (name.endsWith('.webp') ? 'image/webp' : name.endsWith('.ttf') ? 'font/ttf' : 'audio/mpeg') || !references.has(name))
     throw Error(`Invalid or unused asset manifest entry: ${name}`);
   const data = assetData(name, mime);
   if (data.endsWith(','))

@@ -75,6 +75,7 @@ const map = {
     "name": "North Landing",
     "floor": 3,
     "exits": {
+      "L": {"to": "ct-3d"},
       "F": {
         "to": "ct-3a"
       },
@@ -126,6 +127,7 @@ const map = {
     "name": "Observation Gallery",
     "floor": 3,
     "exits": {
+      "R": {"to": "ct-3e"},
       "F": {
         "to": "ct-3b"
       }

@@ -1,40 +1,31 @@
-Physics Quest: The Lost Laboratory — completed v0.2.16
-Date: 2026-12-07
-Baseline: initial v0.2.16 source archive (SHA-256 fed1e67f270c55802fe4922ea210931c70bf4496eed1d253c49cb607813dd6e1).
-Completion: thirteen intermediate principal WebP plates individually replaced using built-in image generation with prior scene plates as composition references and the receiving hall as lighting/material reference. The original receiving hall remains. All fourteen principal plates are 1254 x 1254. Optical and survey drawer state alternates were edited from their accepted base images. Full-resolution visual review complete; register updated for physical clue, lamp and ticket positions. 20% larger handwritten notes retained. No code changes to the scientific models, map topology, puzzle control logic, evidence or checkpoint format, earlier chapters or runtime dependencies. The optional reference renderer cannot overwrite production plates.
-
-npm test: 129 passed, 0 failed.
-npm run build: 29,449,495 bytes.
-Standalone SHA-256: 76892a72f32e7813f5f54ee348fd9d38561a8a24ff6a1481bb783ee4818cf0c2
-Principal WebP asset total: 3,286,866 bytes; standalone size increase 1,165,854 bytes.
-
-Final actual browser regression:
-=== Final art registration and typography ===
-1280x800: 12 room images decoded, all registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-844x390: 12 room images decoded, all registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-390x844: 12 room images decoded, all registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-360x640: 12 room images decoded, all registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
-=== Crown ===
+Physics Quest: The Lost Laboratory v0.2.17 — 2026-12-07
+Baseline: completed v0.2.16 cumulative source. This release corrects principal room circulation, adds reciprocal Level 3 gallery shortcut, introduces physical clue discovery, and bundles Dancing Script 700. 
+No baseline files removed. Chapter 1/4 physics and gameplay, Chapter 2 numerical acceptance, tickets, checkpoints and existing map ports unchanged. No remote deployment.
+Automated tests: 130/130 passing.
+Build: 29,478,197 bytes; SHA-256 7b0a9b5efff003bd6bdf71e67931d2c100ecc7130a476ad4258f8ec1fd43dd1c. Offline original font and OFL license embedded.
+Visual audit: all 14 principal plates visually reviewed, 8 replaced. All mapped scene exit hit centers checked by browser; separate optical shutter and cabinet state images checked. Secondary photo art still provisional; no claim of finished secondary artwork.
+Browser tests (embedded Chrome for Testing 151.0.7922.34, storage shim; emulated mobile, not actual device):
+=== art ===
+1280x800: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+844x390: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+390x844: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+360x640: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified
+=== pilot ===
 1280x800 pilot passed
 844x390 pilot passed
 390x844 pilot passed
-=== Survey ===
+=== survey ===
 1280x800 Survey Floor, blocked shutter, aligned relay, legacy import, wrong signs, receipt, map and saved continuation passed
 844x390 Survey Floor, blocked shutter, aligned relay, legacy import, wrong signs, receipt, map and saved continuation passed
 390x844 Survey Floor, blocked shutter, aligned relay, legacy import, wrong signs, receipt, map and saved continuation passed
-=== Drafting desktop ===
+=== drafting ===
 1280x800 maze, contact inspection, latch, original notebook, traverse, stair and checkpoint import passed
-=== Ground desktop ===
+=== ground ===
 1280x800 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
-=== Ground narrow mobile ===
-360x640 Ground Floor split investigations, mixed input, tickets, export and departure restore passed
-=== Underground desktop ===
-1280x800 P5 route, collapse, signed register and checkpoint passed
-=== Underground landscape ===
+=== underground ===
 844x390 P5 route, collapse, signed register and checkpoint passed
 
-Result: 4/4 registered artwork/typography viewport checks; 11/11 gameplay walkthroughs. All targeted tests passed. Each layout test checks images and hit centers; alternate state images also independently decode. Underlying browser suites exercise existing gameplay and checkpoint import/export. The default wrapper was missing its browser binary; the actual runs used locally available Google Chrome for Testing Headless Shell 151.0.7922.34, with emulated mobile touch and an embedded-storage shim. The art test inserts a test-only navigation hook, not in the shipped build.
+Older preliminary run: desktop Ground Floor and underground both passed; final narrow landscape tunnel check listed above. The final room art test ran before the last four auxiliary scraps were changed to drawers; final Ground walkthrough checked landing and corridor notes with drawer behavior. No physics acceptance changes.
+Limitations: retained decorative blank papers on some room plates, standalone 29.5 MB, secondary/stair/tunnel grayboxes remain pending, physical-device/student timing, earlier-chapter end-to-end and live deployment not tested.
 
-Packaging: clean source extraction and overlay on initial v0.2.16 both built byte-for-byte identical standalone HTML (same SHA-256 above). Root-level cumulative source and web archive integrity checked. Package metadata and Design review marker remain 0.2.16. No previous source files removed; no deletion required before installing update. No remote deployment performed. Existing Pages workflow will deploy normally on push, but if v0.2.16 already has a GitHub release, it does not automatically replace that tag's release assets.
-
-Remaining: secondary/stair/tunnel art v0.2.17; audio/animation environmental reactions v0.2.18; dedicated uniform handwriting font, physical-device tests, student timing and full earlier-chapter end-to-end regressions before chapter freeze. Mathematical graphs and moving control geometry remain live calibrated SVG, not generated raster artwork.
+Packaging verification: both ZIPs passed integrity testing; clean and overlay builds matched the standalone HTML byte-for-byte. Pages release version, changelog and style review marker match.

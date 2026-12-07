@@ -13,7 +13,10 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
   if os.environ.get('LAB_EMBEDDED_TEST')=='1':
    html=(root/'dist/index.html').read_text().replace('<head>','<head><script>const mem={};Object.defineProperty(window,"localStorage",{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=String(v),removeItem:k=>delete mem[k]}})</script>',1);q.set_content(html,timeout=30000)
   else:q.goto((root/'dist/index.html').as_uri(),timeout=20000)
-  def click(s):q.locator(s).click();assert not errors,errors
+  def click(s):
+   q.locator(s).click()
+   if s.startswith("[data-ct-target=") and q.locator("#ctStoredDocument").is_visible():q.locator("#ctStoredDocument").click()
+   assert not errors,errors
   def room(n):expect(q.locator('#room h2')).to_have_text(n)
   def move(d):click('[data-ct-dir="'+d+'"]')
   def read(k,text):
