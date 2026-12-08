@@ -33,3 +33,18 @@ v0.1.75: No recorded assets or encodings changed. Local clock, timing, generator
 ## v0.2.00 Cartography Tower pilot
 
 No new recordings or music assets. The pilot reuses the existing forest and lab recordings at the landing and indoors, respectively, with the existing procedural step, paper, detent and latch cues. Regional music and final localized machinery are deferred to the later Chapter 2 audio milestone.
+
+## v0.2.21 — Chapter 2
+
+- **The Meridian Register** and **Beneath the Meridian** — Gemini compositions supplied by Billy Quarles. Stereo 32 kHz / 80 kb/s MP3, 1.5-second loop-boundary blend, attenuated for headroom, short edge fades. Regional mix trim 0.30; 0.8-second area crossfade.
+- [Selected CC0 sources](Chapter-02/AUDIO-SOURCES.json) are catalogued but not bundled: source audio bytes were not available. Existing forest and room-tone beds and synthesized physical cues are the interim audible content. Import credits are generated in Chapter-02/AUDIO-IMPORTS.json when actual source bytes are supplied. No unacquired clip is credited as shipped.
+
+
+## v0.2.22 — localized recordings
+
+All nine supplied recordings are CC0. See [asset and excerpt ledger](Chapter-02/AUDIO-IMPORTS.json) for each original file, author, source URL, hashes, selected interval and game path. Wind and underground ambience still unacquired.
+
+
+## v0.2.23 — environmental recordings
+
+Wind Over Holehead Hill — Sandy-Ogilvie, Freesound 847257; Underground Ambiance — William020304, Freesound 593650. Both CC0, source and edit details in Chapter-02/AUDIO-IMPORTS.json. All 11 selected recordings are now included offline.

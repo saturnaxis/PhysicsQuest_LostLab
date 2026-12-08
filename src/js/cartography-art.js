@@ -1,5 +1,5 @@
 'use strict';
-// v0.2.16 — static environment plates and calibrated, separately rendered live details.
+// v0.2.20 — production environment plates and calibrated, separately rendered live details.
 // Each registration describes the normalized square artwork; it never changes route topology.
 const ctArtRegistry = {
   "ct-4c": {
@@ -550,12 +550,813 @@ const ctArtRegistry = {
       ]
     },
     "lamps": {}
+  },
+  "ct-2f": {
+    "asset": "assets/cartography/drafting-south-landing.webp",
+    "doors": {
+      "F": [
+        37,
+        26,
+        64,
+        65
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {}
+  },
+  "ct-2c": {
+    "asset": "assets/cartography/survey-workshop.webp",
+    "doors": {
+      "L": [
+        7,
+        17,
+        28,
+        68
+      ]
+    },
+    "targets": {
+      "draftWorkshop": [
+        61,
+        36,
+        18,
+        15
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-s43": {
+    "asset": "assets/cartography/upper-descending-stair.webp",
+    "doors": {
+      "F": [
+        55,
+        56,
+        81,
+        80
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {}
+  },
+  "ct-4e": {
+    "asset": "assets/cartography/upper-stair-landing.webp",
+    "doors": {
+      "F": [
+        34,
+        25,
+        65,
+        70
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {
+      "datumVerified": [
+        67.5,
+        36.4
+      ]
+    },
+    "stateAsset": "assets/cartography/upper-stair-landing-open.webp",
+    "stateFlag": "datumVerified"
+  },
+  "ct-2g": {
+    "asset": "assets/cartography/east-stair-landing-closed.webp",
+    "doors": {
+      "L": [
+        4,
+        13,
+        23,
+        69
+      ],
+      "F": [
+        44,
+        19,
+        76,
+        64
+      ]
+    },
+    "targets": {},
+    "lamps": {
+      "traverseVerified": [
+        78.5,
+        40
+      ]
+    },
+    "stateAsset": "assets/cartography/east-stair-landing.webp",
+    "stateFlag": "traverseVerified"
+  },
+  "ct-3e": {
+    "asset": "assets/cartography/survey-north-landing.webp",
+    "doors": {
+      "F": [
+        47,
+        27,
+        62,
+        55
+      ],
+      "L": [
+        1,
+        19,
+        22,
+        61
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {}
+  },
+  "ct-1g": {
+    "asset": "assets/cartography/ground-north-landing.webp",
+    "doors": {
+      "F": [
+        32,
+        20,
+        73,
+        66
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {
+      "landingNote": [
+        12,
+        62,
+        17,
+        12
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-1b": {
+    "asset": "assets/cartography/overland-gate.webp",
+    "doors": {
+      "L": [
+        0,
+        23,
+        16,
+        77
+      ],
+      "R": [
+        85,
+        24,
+        100,
+        78
+      ]
+    },
+    "targets": {
+      "gateNote": [
+        50,
+        64,
+        20,
+        8
+      ],
+      "groundHarlan": [
+        50,
+        55.5,
+        20,
+        5
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-s21": {
+    "asset": "assets/cartography/ground-descending-stair.webp",
+    "doors": {
+      "F": [
+        39,
+        57,
+        65,
+        81
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {}
+  },
+  "ct-4d": {
+    "asset": "assets/cartography/signal-alcove.webp",
+    "doors": {
+      "L": [
+        0,
+        23,
+        20,
+        70
+      ]
+    },
+    "targets": {
+      "axes": [
+        55,
+        33,
+        22,
+        24
+      ],
+      "provenance": [
+        58,
+        58,
+        25,
+        15
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-4a": {
+    "asset": "assets/cartography/tram-landing.webp",
+    "doors": {
+      "F": [
+        67,
+        37,
+        81,
+        61
+      ]
+    },
+    "targets": {
+      "manifest": [
+        61.6,
+        51,
+        7,
+        7
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-b1a": {
+    "asset": "assets/cartography/undercroft-landing.webp",
+    "doors": {
+      "F": [
+        22,
+        25,
+        47,
+        61
+      ],
+      "R": [
+        80,
+        21,
+        100,
+        70
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {
+      "vaultIndex": [
+        62,
+        49,
+        13,
+        18
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-1d": {
+    "asset": "assets/cartography/service-corridor.webp",
+    "doors": {
+      "F": [
+        37,
+        21,
+        53,
+        61
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {
+      "corridorNote": [
+        12,
+        59,
+        20,
+        15
+      ],
+      "groundCorridor": [
+        12,
+        24,
+        11,
+        11
+      ],
+      "serviceHatch": [
+        61.5,
+        42,
+        7,
+        12
+      ],
+      "underLock": [
+        69,
+        37,
+        6,
+        8
+      ]
+    },
+    "lamps": {
+      "valeAccess": [
+        64,
+        49
+      ]
+    },
+    "stateAsset": "assets/cartography/service-corridor-open.webp",
+    "stateFlag": "valeAccess"
+  },
+  "ct-b1b": {
+    "asset": "assets/cartography/survey-vault.webp",
+    "doors": {
+      "L": [
+        1,
+        20,
+        17,
+        67
+      ]
+    },
+    "targets": {
+      "vaultCopy": [
+        83,
+        52,
+        26,
+        8
+      ],
+      "vaultProvenance": [
+        33,
+        40,
+        17,
+        14
+      ],
+      "underChart": [
+        67,
+        39,
+        16,
+        13
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-3c": {
+    "asset": "assets/cartography/map-archive.webp",
+    "doors": {
+      "R": [
+        83,
+        24,
+        100,
+        67
+      ]
+    },
+    "targets": {
+      "bearingArchive": [
+        46,
+        37,
+        19,
+        19
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-b1c": {
+    "asset": "assets/cartography/service-junction.webp",
+    "doors": {
+      "F": [
+        38,
+        23,
+        68,
+        67
+      ],
+      "L": [
+        2,
+        23,
+        22,
+        69
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {
+      "underSupport": [
+        86,
+        61,
+        16,
+        14
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-3f": {
+    "asset": "assets/cartography/survey-south-landing.webp",
+    "doors": {
+      "F": [
+        37,
+        20,
+        65,
+        65
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {
+      "bearingVerified": [
+        67,
+        40
+      ]
+    },
+    "stateAsset": "assets/cartography/survey-south-landing-open.webp",
+    "stateFlag": "bearingVerified"
+  },
+  "ct-b2a": {
+    "asset": "assets/cartography/transit-tunnel.webp",
+    "doors": {
+      "R": [
+        77,
+        25,
+        99,
+        69
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {
+      "underTransit": [
+        10,
+        36,
+        11,
+        11
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-1h": {
+    "asset": "assets/cartography/overland-road.webp",
+    "doors": {
+      "R": [
+        78,
+        23,
+        98,
+        66
+      ]
+    },
+    "targets": {
+      "roadNote": [
+        13.5,
+        60,
+        18,
+        12
+      ],
+      "groundRoad": [
+        13.5,
+        48,
+        18,
+        7
+      ],
+      "departure": [
+        47,
+        52,
+        26,
+        22
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-b1d": {
+    "asset": "assets/cartography/cracked-bend.webp",
+    "doors": {
+      "F": [
+        34,
+        31,
+        68,
+        67
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {
+      "underBend": [
+        88,
+        44,
+        17,
+        18
+      ],
+      "underSupport": [
+        12,
+        58,
+        18,
+        13
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-s32": {
+    "asset": "assets/cartography/drafting-descending-stair.webp",
+    "doors": {
+      "F": [
+        37,
+        47,
+        65,
+        74
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {}
+  },
+  "ct-b2b": {
+    "asset": "assets/cartography/collapse-chamber-intact.webp",
+    "doors": {
+      "L": [
+        0,
+        25,
+        20,
+        66
+      ],
+      "R": [
+        81,
+        22,
+        100,
+        65
+      ]
+    },
+    "targets": {
+      "underBend": [
+        30,
+        61,
+        12,
+        13
+      ]
+    },
+    "lamps": {},
+    "stateAsset": "assets/cartography/collapse-chamber.webp",
+    "stateFlag": "collapsed"
+  },
+  "ct-b2e": {
+    "asset": "assets/cartography/museum-service-emergence.webp",
+    "doors": {
+      "L": [
+        5,
+        34,
+        25,
+        69
+      ]
+    },
+    "targets": {
+      "underEmergence": [
+        39,
+        44,
+        11,
+        9
+      ],
+      "underDeparture": [
+        66,
+        46,
+        30,
+        38
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-b2c": {
+    "asset": "assets/cartography/buried-gallery.webp",
+    "doors": {
+      "L": [
+        0,
+        24,
+        20,
+        67
+      ],
+      "R": [
+        84,
+        26,
+        100,
+        68
+      ]
+    },
+    "targets": {
+      "underChart": [
+        29,
+        52,
+        13,
+        7
+      ],
+      "underMethod": [
+        29,
+        61,
+        13,
+        8
+      ],
+      "underAxes": [
+        62,
+        30,
+        17,
+        10
+      ],
+      "escapeRegister": [
+        58,
+        45,
+        23,
+        12
+      ]
+    },
+    "lamps": {
+      "escapeRouteVerified": [
+        95,
+        47
+      ]
+    },
+    "stateAsset": "assets/cartography/buried-gallery-open.webp",
+    "stateFlag": "escapeRouteVerified"
+  },
+  "ct-b2d": {
+    "asset": "assets/cartography/escape-passage.webp",
+    "doors": {
+      "L": [
+        1,
+        24,
+        19,
+        71
+      ],
+      "R": [
+        79,
+        24,
+        100,
+        72
+      ]
+    },
+    "targets": {
+      "underRepair": [
+        52,
+        59,
+        16,
+        15
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-1f": {
+    "asset": "assets/cartography/undercroft-access.webp",
+    "doors": {
+      "F": [
+        31,
+        30,
+        67,
+        71
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {
+      "underLock": [
+        10,
+        49,
+        8,
+        11
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-b1e": {
+    "asset": "assets/cartography/drain-gallery.webp",
+    "doors": {
+      "R": [
+        79,
+        22,
+        100,
+        63
+      ]
+    },
+    "targets": {
+      "underDrain": [
+        51,
+        54,
+        25,
+        12
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-s10": {
+    "asset": "assets/cartography/undercroft-descending-stair.webp",
+    "doors": {
+      "F": [
+        34,
+        51,
+        73,
+        82
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {}
+  },
+  "ct-b1f": {
+    "asset": "assets/cartography/lower-passage-landing.webp",
+    "doors": {
+      "F": [
+        34,
+        30,
+        65,
+        69
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {
+      "underTransit": [
+        24,
+        40,
+        11,
+        8
+      ]
+    },
+    "lamps": {}
+  },
+  "ct-s0b": {
+    "asset": "assets/cartography/lower-passage-descending-stair.webp",
+    "doors": {
+      "F": [
+        34,
+        39,
+        69,
+        76
+      ],
+      "B": [
+        39,
+        86,
+        61,
+        99
+      ]
+    },
+    "targets": {},
+    "lamps": {}
   }
 };
 function ctArtBounds(id,key,fallback){const bounds=ctArtRegistry[id]?.doors[key];return bounds??fallback;}
 function ctArtTarget(id,key,fallback){return ctArtRegistry[id]?.targets[key]??fallback;}
-function ctArtImage(id,p){const a=ctArtRegistry[id];if(!a)return null;if(a.closedAsset&&!p.relay.open)return a.closedAsset;if(a.openAsset&&p.draftRelay.latched)return a.openAsset;return a.asset;}
-function ctArtOverlay(id,p){const a=ctArtRegistry[id];if(!a)return '';const state={bearingVerified:p.bearingVerified,traverseVerified:p.traverseVerified,productsVerified:p.productsVerified,gateVerified:p.productsVerified,relayPowered:()=>Cartography.relayPowered(p.relay),draftPowered:()=>CircuitMaze.trace(p.draftRelay.switches).powered,ticketP:p.reduction?.finalP,ticketTheta:p.reduction?.finalTheta};return Object.entries(a.lamps).map(([k,[x,y]])=>{const on=typeof state[k]==='function'?state[k]():state[k];if(k.startsWith('ticket'))return on?`<span class="ct-art-ticket" data-art-ticket="${k}" aria-hidden="true" style="left:${x}%;top:${y}%"></span>`:'';return `<span class="ct-art-lamp ${on?'powered':''}" data-art-lamp="${k}" aria-hidden="true" style="left:${x}%;top:${y}%"></span>`;}).join('');}
-function ctRefreshArtState(){if(!ctState)return;const id=ctState.location.room,scene=$('ctScene');if(!scene||!ctArtRegistry[id])return;const image=scene.querySelector('.ct-rendered-art'),src=ctArtImage(id,ctState);if(image&&image.getAttribute('src')!==src)image.setAttribute('src',src);scene.querySelectorAll('.ct-art-lamp,.ct-art-ticket').forEach(e=>e.remove());image?.insertAdjacentHTML('afterend',ctArtOverlay(id,ctState));}
-function ctRenderedArtwork(id,p){const asset=ctArtImage(id,p);if(!asset)return null;return `<img class="ct-rendered-art ${id==='ct-1a'?'area-integrator-scene':''}" src="${asset}" alt="${esc(Cartography.map[id].name)} interior" width="1254" height="1254" draggable="false">${ctArtOverlay(id,p)}`;}
+function ctArtImage(id,p){const a=ctArtRegistry[id];if(!a)return null;if(a.closedAsset&&!p.relay.open)return a.closedAsset;if(a.openAsset&&p.draftRelay.latched)return a.openAsset;if(a.stateAsset&&p[a.stateFlag])return a.stateAsset;return a.asset;}
+function ctArtOverlay(id,p){const a=ctArtRegistry[id];if(!a)return '';const state={datumVerified:p.datumVerified,valeAccess:p.valeAccess,vaultRecord:p.vaultRecord,escapeRouteVerified:p.escapeRouteVerified,bearingVerified:p.bearingVerified,traverseVerified:p.traverseVerified,productsVerified:p.productsVerified,gateVerified:p.productsVerified,relayPowered:()=>Cartography.relayPowered(p.relay),draftPowered:()=>CircuitMaze.trace(p.draftRelay.switches).powered,ticketP:p.reduction?.finalP,ticketTheta:p.reduction?.finalTheta};return Object.entries(a.lamps).map(([k,[x,y]])=>{const on=typeof state[k]==='function'?state[k]():state[k];if(k.startsWith('ticket'))return on?`<span class="ct-art-ticket" data-art-ticket="${k}" aria-hidden="true" style="left:${x}%;top:${y}%"></span>`:'';return `<span class="ct-art-lamp ${on?'powered':''}" data-art-lamp="${k}" aria-hidden="true" style="left:${x}%;top:${y}%"></span>`;}).join('');}
+function ctRefreshArtState(){if(!ctState)return;const id=ctState.location.room,scene=$('ctScene');if(!scene||!ctArtRegistry[id])return;const image=scene.querySelector('.ct-rendered-art'),src=ctArtImage(id,ctState);if(image&&image.getAttribute('src')!==src)image.setAttribute('src',src);if(id==='ct-b2b')image?.classList.toggle('collapse-rubble',Boolean(ctState.collapsed));scene.querySelectorAll('.ct-art-lamp,.ct-art-ticket').forEach(e=>e.remove());image?.insertAdjacentHTML('afterend',ctArtOverlay(id,ctState));}
+function ctRenderedArtwork(id,p){const asset=ctArtImage(id,p);if(!asset)return null;return `<img class="ct-rendered-art ${id==='ct-1a'?'area-integrator-scene':id==='ct-b2b'&&p.collapsed?'collapse-rubble':''}" src="${asset}" alt="${esc(Cartography.map[id].name)}${id==='ct-b2b'&&p.collapsed?' · west passage blocked by fallen masonry':''}" width="1254" height="1254" draggable="false">${ctArtOverlay(id,p)}`;}
 if(typeof module==='object')module.exports={ctArtRegistry,ctArtBounds,ctArtTarget,ctArtImage};

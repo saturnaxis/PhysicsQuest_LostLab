@@ -33,14 +33,12 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           version=$(node -p 'require("./package.json").version')
-          if [[ ! "$version" =~ ^0\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)([+]hotfix\.([1-9][0-9]*))?$ ]]; then
-            echo "Expected 0.milestone.patch (optional +hotfix.N): $version" >&2
+          if [[ ! "$version" =~ ^0\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Expected numeric 0.milestone.patch: $version" >&2
             exit 1
           fi
-          core=${version%%+*}
-          IFS=. read -r major milestone patch <<< "$core"
+          IFS=. read -r major milestone patch <<< "$version"
           printf -v display '%s.%s.%02d' "$major" "$milestone" "$patch"
-          if [[ "$version" == *+hotfix.* ]]; then display+="-hotfix.${version##*+hotfix.}"; fi
           if ! grep -Fxq "Last reviewed release: v$display" Design/STYLE-GUIDE.md; then
             echo "Review Design/STYLE-GUIDE.md and set Last reviewed release to v$display" >&2
             exit 1

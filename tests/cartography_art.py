@@ -1,4 +1,4 @@
-"""Visual registration and handwritten typography regression for v0.2.16.
+"""Visual registration and handwritten typography regression for v0.2.20.
 Test-only hook selects room views without bypassing gates in the shipped game.
 Gameplay and checkpoint validation remain covered by the campaign walkthroughs.
 """
@@ -34,11 +34,17 @@ with sync_playwright() as p:
     box=loc.bounding_box();assert box and box['width']>0 and box['height']>0,(w,id,key,box)
     assert loc.evaluate('e=>{const b=e.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)===e}'),(w,id,key,'hit center obscured')
    if id=='ct-1a':expect(q.locator('.area-integrator-scene')).to_have_count(1)
-  # Also audit every provisional stair/secondary/tunnel scene for reachable exit centers.
+  # Also audit every registered stair/secondary/tunnel scene for reachable exit centers.
   for id in q.evaluate('window.__artTest.rooms()'):
    view(id)
    for loc in q.locator('#ctScene [data-ct-dir]').all():
     assert loc.evaluate('e=>{const b=e.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)===e}'),(w,id,loc.get_attribute('data-ct-dir'),'exit obscured')
+  # Each newly matched state plate is driven by the same existing gate flag.
+  for id,rec in registry.items():
+   if not rec.get('stateAsset'):continue
+   view(id);flags({rec['stateFlag']:False});before=q.locator('#ctScene img').get_attribute('src');decoded()
+   flags({rec['stateFlag']:True});after=q.locator('#ctScene img').get_attribute('src');assert before!=after,id;decoded()
+   flags({rec['stateFlag']:False});assert q.locator('#ctScene img').get_attribute('src')==before;decoded()
   # Art-state check: move shutters and drawer to their alternative plates and verify exact image changes.
   view('ct-3d');closed=q.locator('#ctScene img').get_attribute('src');state=q.evaluate('window.__artTest.state()');relay=state['relay'];flags({'relay':{**relay,'open':True}});opened=q.locator('#ctScene img').get_attribute('src');assert closed!=opened;decoded()
   flags({'relay':relay});assert q.locator('#ctScene img').get_attribute('src')==closed;decoded()
@@ -50,5 +56,5 @@ with sync_playwright() as p:
     expected=max(.9*sizes['root'],min(1.062*sizes['root'],w*.0225));assert abs(sizes['equation']-expected)<.2,(w,key,sizes,expected)
    q.locator('#closeHouseDetail').click()
   assert not errors,errors
-  print(f'{w}x{h}: 12 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified',flush=True);q.close()
+  print(f'{w}x{h}: 42 room images decoded, all room exit centers and registered action centers reachable, state plates/tickets/lamps and +20% handwritten notes verified',flush=True);q.close()
  b.close()

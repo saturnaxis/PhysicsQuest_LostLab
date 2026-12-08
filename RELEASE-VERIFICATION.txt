@@ -1,13 +1,9 @@
-Physics Quest: The Lost Laboratory — v0.2.19
-2026-12-07
-Baseline v0.2.18 audit handoff cumulative source. No retired files.
+Physics Quest: The Lost Laboratory — 0.2.23 release candidate
+Baseline: 0.2.22 cumulative numeric release.
 
-PASS: npm test — 133 tests, 133 passed, 0 failed. Added three source/model tests for deferred document callback, typed nonconsuming Chapter 1 ticket archive, and optional tower loupe registration/validation. Original 130 tests passed after updating the static loupe count expectation for the five additional marks.
-PASS: npm run build — standalone offline HTML built, 30,111,381 bytes. All existing assets reused; no new assets or external dependencies. 
-PASS: Python syntax for changed browser tests and new back_propagation.py.
-PASS: Source image contact-sheet inspection of Arrival Hall, bookcase and switchboard, Instrument House workshop, optional rooms, stairs and tram: principal walkways visually clear; storage hotspot placement revised. No new scene artwork. This is not a live browser check.
-BLOCKED: opening_polish.py, narrative_surfaces.py, adventure_campaign.py, cartography_discovery.py and back_propagation.py. The Chromium launcher /usr/bin/chromium pointed to missing /usr/lib/chromium/chromium. No browser started. Browser, touch, full campaign, save/import and Chapter 4 standalone UI regressions remain to be run in a browser-capable environment. New test back_propagation.py exercises discovery before/after document reading, font and five optional loupe interactions. Existing affected browser scripts updated to select stored documents; new tests not claimed passed.
-Not remotely deployed or student playtested. Chapter 4 updates deferred until Chapter 3 is complete; standalone model and unchanged asset/source checks only.
-PASS: Clean extraction and v0.2.18 overlay: npm ci, 133 tests, offline build and local Pages verification/version/style-review/changelog gates; both HTML outputs byte-identical to standalone deliverable.
-PASS: Source archive integrity, no retired paths, root-level layout. Web ZIP contains index.html, .nojekyll and version.json; index.html byte-identical to standalone.
-PASS: 148 protected baseline asset, coastal room, physics/station-source and Chapter 4 design archive entries byte-identical. Shared UI changes are scoped to early chapters. Remote Pages deployment not performed.
+PASS: 138 unit tests (137 prior + production ambience regression for all 42 tower views, track continuity, regional crossfade, other chapter isolation).
+PASS: All 11 selected CC0 source IDs embedded, 9 prior effects and both original musical compositions unchanged. Two new stereo 32 kHz/64 kb/s MP3 loops, 500,876 bytes each. Source WAVs match supplied IDs; first 64 s each, 1.5 s overlap, decoded length 62.5 s. Decoded peaks 0.629 and 0.722, endpoint jumps 0.000661 and 0.001381. No clipping or nonfinite values measured. Audio ledger includes exact source filenames and SHA-256.
+PASS: offline build 45,297,828 bytes; existing model, gameplay, art, checkpoints, Chapter 4 and saved settings unchanged.
+BLOCKED: actual browser tests cannot launch /usr/lib/chromium/chromium (missing binary); subjective listening, mobile/desktop and human playthrough remain pending. Candidate is not a final chapter freeze. No audio assets outstanding.
+PASS: 210 protected baseline paths byte-identical: all old assets, runtime game JS, UI markup/CSS, physics, Chapter 4; no source files removed.
+PASS: Clean extraction and 0.2.22 upgrade overlay, npm ci, all 138 tests, offline build, version and release-marker checks. Both outputs identical to standalone. Source/web ZIP integrity passed; web index matches standalone.

@@ -38,7 +38,26 @@ These are continuity-risk assessments, not numeric context capacity estimates. M
 5. New branch first verifies package version, changelog, Design review marker, tests and roadmap. Continue only from the recorded next scope; preserve existing checkpoints and unrelated chapters. If the archive is absent, request the actual source rather than reconstructing from memory.
 
 ## 2026-12-07 — documentation-only audit and branch continuity
-User directed Chapter 4 deferral until Chapter 3 is complete. Source-level audit of Prologue/Chapter 1 and Chapter 2 optional brass loupe opportunities recorded in BACK-PROPAGATION-AUDIT.md. Updated global and local roadmaps and rolling handoff: proposed 0.2.19 standards/loupe, 0.2.20 art, 0.2.21 audio, 0.2.22 RC; 0.3.x Chapter 3 completion before 0.4.x Chapter 4 modernization. No gameplay or version changes. This handoff supersedes earlier prospective milestone numbering, not historical releases.
+User directed Chapter 4 deferral until Chapter 3 is complete. Source-level audit of Prologue/Chapter 1 and Chapter 2 optional brass loupe opportunities recorded in BACK-PROPAGATION-AUDIT.md. Updated global and local roadmaps and rolling handoff: proposed 0.2.19 standards/loupe, 0.2.20 art, 0.2.21 audio, 0.2.23 RC; 0.3.x Chapter 3 completion before 0.4.x Chapter 4 modernization. No gameplay or version changes. This handoff supersedes earlier prospective milestone numbering, not historical releases.
 
 ## v0.2.19 — 2026-12-07
-Implemented targeted early-campaign back-propagation and five optional tower loupe marks. Verified 133 unit tests; browser executable unavailable in current workspace, so live end-to-end checks remain pending. Source, standalone and web archives cumulative, no deleted files. Chapter 4 freeze until Chapter 3 completion retained. Next 0.2.20 secondary/stair/tunnel art; 0.2.21 audio/reactions; 0.2.22 release candidate.
+Implemented targeted early-campaign back-propagation and five optional tower loupe marks. Verified 133 unit tests; browser executable unavailable in current workspace, so live end-to-end checks remain pending. Source, standalone and web archives cumulative, no deleted files. Chapter 4 freeze until Chapter 3 completion retained. Next 0.2.20 secondary/stair/tunnel art; 0.2.21 audio/reactions; 0.2.23 release candidate.
+
+## v0.2.20 — 2026-12-07
+Completed native secondary, stair, route and undercroft environment art: 30 base plates, six variants, 42 registered room IDs, 50 unique environment plates. Preserved original scientific and checkpoint contracts and Chapter 4 freeze. 134 unit tests passed; browser executable still unavailable. Next v0.2.21 audio/reactions, v0.2.23 RC; Chapter 3 before Chapter 4.
+
+## v0.2.21 — 2026-12-07
+
+Current cumulative source available, exact context usage/limit/remaining not available. No observed loss of source continuity. Regional music and distinct physical cue routing implemented, while 11 selected CC0 recordings are unacquired; preserve source catalog and import process for next branch. Chapter 4 deferred until Chapter 3 complete. v0.2.23 RC must finish actual asset import and run real-browser listening and route verification.
+
+
+## v0.2.22 — 2026-12-07
+
+Nine exact localized Freesound files supplied, imported and tested. Two selected ambience files remain outstanding; preserve the proposed v0.2.23 RC for final two beds, listening and route verification. Prior music, physics, checkpoints and Chapter 4 unchanged.
+
+User directed numeric-only releases; 0.2.22 replaces the suffixed audio artifact, with identical gameplay/assets. Next planned 0.2.23 includes remaining ambience and release checks. Build and Pages packaging now reject version qualifiers.
+
+
+## v0.2.23 — 2026-12-07
+
+Both remaining environmental recordings supplied and integrated; all 11 selected CC0 sources and both music tracks now shipped. Corrected loop importer; all 42 room profiles and crossfades covered by automated regression. 138 unit tests pass. Release candidate packaged, but actual browser listening, mobile/desktop routes and student pilot remain before freeze. Chapter 4 stays frozen until Chapter 3 completion.

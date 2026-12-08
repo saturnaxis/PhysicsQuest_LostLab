@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.23
+
+- Complete Chapter 2 audio assets with the two user-supplied CC0 environmental recordings: Wind Over Holehead Hill and Underground Ambiance. Both use 62.5-second stereo offline loops, smooth boundaries and existing regional filtering/crossfade.
+- Test actual production ambience routing for all 42 tower views, same-region continuity, return from the undercroft and isolation of earlier chapters and Chapter 4.
+- Chapter 2 release candidate; browser listening, mobile/desktop and human pilot verification remain pending. No scientific, navigation or checkpoint changes.
+
+## 0.2.22
+
+- Use numeric-only release versions; supersedes the previous suffixed audio build. Enforce numeric version components in local build and Pages release packaging.
+
+- Import all nine user-supplied CC0 localized sound effects into their existing cue routes, with compact mono MP3 edits, fades and headroom. Retain music and saved volume preferences.
+- Verify shipped recording routes and isolate Chapter 4. Wind and underground recordings remain pending before the Chapter 2 RC.
+
+## 0.2.21
+
+- Integrate the supplied Gemini compositions The Meridian Register and Beneath the Meridian, with offline loop edits and regional crossfade.
+- Add distinct localized gate, lock, shutter, relay, hatch, drawer and ticket cues; preserve the one-time collapse and visible state feedback. Shared discovery sound improvements apply to Prologue and Chapter 1; Chapter 4 is frozen.
+- Register selected CC0 source IDs and offline import tooling. Freesound source bytes are not available here; existing room beds and procedural cues are explicit interim fallbacks. Actual selected recordings and listening review remain outstanding before Chapter 2 RC.
+
+## 0.2.20
+
+- Complete the Cartography Tower environmental art pass: 30 dedicated room plates including a corrected tram approach, secondary rooms, stairways, overland departure and undercroft. Every one of the 42 playable room IDs has an authored artwork and hotspot registration.
+- Add six matched state plates for three gated stairs, service hatch, collapse and escape gate. Select artwork from existing checkpoint flags; no new gates, routes or physics.
+- Register documents to visible shelves, desk drawers and plaques; retain all v0.2.19 discoveries and loupe interactions. Chapter 4 remains deferred until Chapter 3 is complete.
+
 ## 0.2.19
 
 - Back-propagate photographic discovery, meaningful cursors, bundled handwriting and archival tickets to the Prologue and Instrument House. Keep direct technical labels and all physical gates.

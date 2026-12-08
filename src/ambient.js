@@ -10,8 +10,13 @@ var stationAmbient = (() => {
     music: 'assets/audio/timber-and-tide.mp3',
     houseMusic: 'assets/audio/brass-caliper.mp3',
     hallMusic: 'assets/audio/solitary-waltz.mp3',
-    forest: 'assets/audio/pantheon-forest.mp3'
+    forest: 'assets/audio/pantheon-forest.mp3',
+    towerMusic: 'assets/audio/meridian-register.mp3',
+    underMusic: 'assets/audio/beneath-meridian.mp3'
   };
+  // Imported, licensed field recordings are registered by scripts/import-chapter2-audio.py.
+  const recordings = /* IMPORTED_AUDIO */ {"collapseSample": "assets/audio/masonry-collapse.mp3", "detentSample": "assets/audio/mechanical-detent.mp3", "drawerSample": "assets/audio/wood-drawer.mp3", "gateSample": "assets/audio/iron-gate.mp3", "hatchSample": "assets/audio/metal-hatch.mp3", "printerSample": "assets/audio/ticket-printer.mp3", "relaySample": "assets/audio/electrical-relay.mp3", "shutterSample": "assets/audio/optical-shutter.mp3", "undergroundAmbience": "assets/audio/underground-ambience.mp3", "unlockSample": "assets/audio/service-lock.mp3", "windAmbience": "assets/audio/tower-wind.mp3"};
+  Object.assign(tracks, recordings);
   const rooms = [
     {track:'coast', level:.24, cutoff:10000},
     {track:'rain', level:.20, cutoff:4400},
@@ -31,11 +36,14 @@ var stationAmbient = (() => {
   const channels = {ambient:10,effects:20,music:5};
   let profile = rooms[0], context, current, request = 0;
   // Chapter 1 source trims; numeric station profiles retain their original mix.
-  const musicTrim = track => track === 'hallMusic' || track === 'houseMusic' ? .30 : 1;
+  const musicTrim = track => ['hallMusic','houseMusic','towerMusic','underMusic'].includes(track) ? .30 : 1;
   const machineLevels = {'clock-miss':.48,'clock-steady':.48, timing:.38, generator:.42, tram:.46};
   let machineWanted = null, machineCurrent, machineRoom = null;
   const machineBuffers = new Map(), localCues = new Set();
   let musicTrack = 'music', musicPending, musicSource, disposed = false;
+  let region = null, scene = null, cueEpoch = 0;
+  const recordedEffects = {collapse:'collapseSample',gate:'gateSample',unlock:'unlockSample',drawer:'drawerSample',detent:'detentSample',shutter:'shutterSample',relay:'relaySample',hatch:'hatchSample',printer:'printerSample'};
+  function preloadEffects() { if (['cartography-tower','arrival-hall','instrument-house'].includes(region)) for (const track of Object.values(recordedEffects)) if (tracks[track]) getBuffer(track).catch(()=>{}); }
 
   try {
     const oldMute = localStorage.getItem('lost-laboratory-ambient-muted') === 'true';
@@ -167,6 +175,7 @@ var stationAmbient = (() => {
     if (!current) syncRoom();
     startMusic();
     syncMachine();
+    preloadEffects();
   }
   function unlock() {
     if (disposed) return;
@@ -244,11 +253,12 @@ var stationAmbient = (() => {
   }
   function setMachine(kind) { machineWanted=kind; syncMachine(); }
   function stopLocalCues() {
+    cueEpoch++;
     for (const source of localCues) {try {source.stop();} catch {}}
     localCues.clear();
   }
   function duckMusic(seconds) {
-    if (!musicSource || !['hallMusic','houseMusic'].includes(musicSource.track)) return;
+    if (!musicSource || !['hallMusic','houseMusic','towerMusic','underMusic'].includes(musicSource.track)) return;
     const now=context.currentTime, param=musicSource.gain.gain, base=musicTrim(musicSource.track);
     param.cancelAndHoldAtTime(now);
     param.linearRampToValueAtTime(base*.48,now+.08);
@@ -286,7 +296,12 @@ var stationAmbient = (() => {
     'tram-brake': [[0,.22,320,.13],[.10,.19,870,.10]],
     'tram-arrive': [[0,.35,510,.12],[.16,.5,110,.12,'triangle',40],[.48,.10,740,.12]],
     'tram-depart': [[0,.11,690,.12],[.14,.16,240,.11],[.31,.7,92,.11,'sine']],
-    printer: [[0,.05,1000,.10],[.085,.05,1100,.10],[.17,.05,980,.10]]
+    printer: [[0,.05,1000,.10],[.085,.05,1100,.10],[.17,.05,980,.10]],
+    gate: [[0,.55,95,.12,'triangle',55],[.12,.75,330,.10],[.70,.18,180,.15]],
+    unlock: [[0,.06,1300,.12],[.10,.08,720,.13],[.20,.18,230,.13,'triangle',90]],
+    shutter: [[0,.06,1400,.13],[.08,.22,500,.10],[.27,.09,220,.15]],
+    relay: [[0,.024,1800,.12],[.035,.06,330,.13,'triangle',190]],
+    hatch: [[0,.34,520,.12],[.25,.30,180,.13],[.55,.08,780,.12]]
   };
   const variedCues = new Set(['step','gravel','paper','detent']);
   let noise, lastDetent = -1;
@@ -299,6 +314,27 @@ var stationAmbient = (() => {
       if (now-lastDetent<.06) return;
       lastDetent=now;
     }
+    // Only the Prologue, Chapter 1 and Chapter 2 are eligible for replacement cues.
+    const sample = ['cartography-tower','arrival-hall','instrument-house'].includes(region) ? recordedEffects[name] : null;
+    if (sample && tracks[sample]) {
+      const epoch=cueEpoch;
+      getBuffer(sample).then(buffer=>{
+        if(disposed||epoch!==cueEpoch||document.hidden||!channels.effects||context.state!=='running')return;
+        const source=context.createBufferSource(), gain=context.createGain();
+        source.buffer=buffer; gain.gain.value=name==='collapse'?.72:.48;
+        if(source.playbackRate)source.playbackRate.value=['detent','drawer'].includes(name)? .95+Math.random()*.10:1;
+        source.connect(gain).connect(gains.effects); localCues.add(source);
+        source.onended=()=>{localCues.delete(source);source.disconnect();gain.disconnect();};
+        if(name==='collapse')duckMusic(Math.min(5,buffer.duration));
+        source.start();
+      }).catch(()=>{if(epoch===cueEpoch&&!disposed&&!document.hidden&&channels.effects) synthCue(name,local);});
+      return;
+    }
+    if(name==='collapse')duckMusic(1.1);
+    synthCue(name,local);
+  }
+  function synthCue(name,local) {
+    const now=context.currentTime;
     const pitch = variedCues.has(name) ? .92+Math.random()*.16 : 1;
     for (const [delay,duration,frequency,level,tone,endFrequency] of cues[name]??[]) {
       const start=now+delay;
@@ -365,7 +401,7 @@ var stationAmbient = (() => {
       if (context) context.close().catch(() => {});
     },
     clearRoom() {
-      machineRoom=null; setMachine(null); stopLocalCues();
+      machineRoom=null; region=null; scene=null; setMachine(null); stopLocalCues();
       profile = null;
       musicTrack = null;
       syncRoom();
@@ -373,13 +409,21 @@ var stationAmbient = (() => {
     },
     setRoom(room, dockStep, houseScore) {
       const house = room === 'instrument-house';
-      if (!house) {machineRoom=null;setMachine(null);stopLocalCues();}
+      if (region!==room || scene!==dockStep) {stopLocalCues();region=room;scene=dockStep;}
+      if (!house) {machineRoom=null;setMachine(null);}
       const hall = room === 'arrival-hall';
       const tower = room === 'cartography-tower';
       const outdoors = room === 'pantheon';
-      musicTrack = outdoors || tower ? null : hall ? 'hallMusic' : house ? houseScore ? 'houseMusic' : null : 'music';
+      const underground = tower && /^(ct-b[12]|ct-s10$|ct-s0b$)/.test(dockStep);
+      musicTrack = tower ? underground ? 'underMusic' : 'towerMusic' : outdoors ? null : hall ? 'hallMusic' : house ? houseScore ? 'houseMusic' : null : 'music';
       startMusic();
-      const next = tower ? ['ct-4a','ct-3d','ct-1h'].includes(dockStep)?{track:'forest',level:1.2,cutoff:7000}:{track:'lab',level:.60,cutoff:5000} : outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .30 : 3.0, cutoff:10000} :
+      if (context?.state==='running') preloadEffects();
+      const exposed=['ct-4a','ct-3d','ct-1h'].includes(dockStep);
+      const floor=Number(/^ct-([1-4])/.exec(dockStep)?.[1] || ({'ct-s43':3.5,'ct-s32':2.5,'ct-s21':1.5}[dockStep]??1));
+      const next = tower ? underground
+        ? {track:tracks.undergroundAmbience?'undergroundAmbience':'lab',level:.46,cutoff:2300}
+        : {track:tracks.windAmbience?'windAmbience':exposed?'forest':'lab',level:exposed?.85:.13+floor*.10,cutoff:exposed?10000:1400+floor*950}
+        : outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .30 : 3.0, cutoff:10000} :
         hall || house ? {track:'lab', level:.60, cutoff:dockStep==='approach' ? 7200 : 4000} :
         room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
       if (!next || (next.track===profile?.track && next.level===profile.level && next.cutoff===profile.cutoff)) return;

@@ -7,7 +7,7 @@ Source-level audit against STYLE-GUIDE.md, GAME-MECHANICS.md and v0.2.17–18 di
 - Polish Prologue, Chapter 1 and Chapter 2 in the 0.2.x cycle. Preserve scientific contracts, room IDs, routes, journal entries and checkpoints.
 - **Chapter 4 is frozen until Chapter 3 is complete.** No incidental Chapter 4 changes, including shared styles, clue interactions, ticket migration, asset replacements or campaign integration. Regression-test its standalone prototype only.
 - Chapter 3 (Museum of Motion) is next after the Chapter 2 release candidate. Completion means an approved map, both entrances converging on the common investigations, complete playable route, validated science, tested checkpoints and accessibility. Only then schedule Chapter 4 modernization and connection.
-- Proposed sequence: 0.2.19 standards back-propagation and tower loupe; 0.2.20 secondary art; 0.2.21 audio and reactions; 0.2.22 release candidate. Split into smaller patches if necessary. Chapter 3 is the 0.3.x cycle; Chapter 4 is deferred to 0.4.x. These are planning labels, not shipped versions.
+- Proposed sequence: 0.2.19 standards back-propagation and tower loupe; 0.2.20 secondary art; 0.2.21 audio and reactions; 0.2.22 localized sound effects; 0.2.23 release candidate. Split into smaller patches if necessary. Chapter 3 is the 0.3.x cycle; Chapter 4 is deferred to 0.4.x. These are planning labels, not shipped versions.
 
 ## Confirmed cross-chapter gaps
 

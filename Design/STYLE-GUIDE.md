@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.19
+Last reviewed release: v0.2.23
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -398,3 +398,14 @@ Use context-rich photographic drawer or shelf close-ups, not a synthetic panel w
 
 ## v0.2.19 early-campaign consistency
 Use the four registered photographic storage treatments for actual desks/shelves; visible signs, scales and already-accessible books remain direct. Scope cursor and handwriting updates to the early campaign. Archived Chapter 1 receipts reflect earned records and do not consume or duplicate physical slips. Optional loupe targets use static registered artwork and an accessible direct reading when equipped, never a required clue. Chapter 4 stays frozen until Chapter 3 completion.
+
+## v0.2.20 secondary environment pass
+Every playable tower view has a dedicated native square production plate and normalized registration. Match door and clue targets to visible objects, preserve uninterrupted floor paths, and keep physical gates and collapse artwork tied to the existing model flags. No changes to Chapter 4.
+
+## v0.2.21 — audio interaction standard
+
+Use area-based music, crossfades rather than restarts on room changes, material-specific interaction cues, separate gains, short varied detents, no audio-only clues, and visible confirmation for every state change. Reuse discovery and ticket effects in Prologue/Chapter 1 where physical actions match; do not apply new samples to Chapter 4 before Chapter 3 is complete. Keep offline source provenance, CC0 credits, and audio import status explicit. Never claim a source recording was included when a procedural fallback is active.
+
+
+## Release versioning
+Use three numeric components only for all subsequent releases, including corrections. Increment the patch number rather than adding a qualifier.

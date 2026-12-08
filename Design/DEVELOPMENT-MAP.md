@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.2.19 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.2.23 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -17,7 +17,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Scope | Educational / narrative dependency | Status and milestone |
 |---|---|---|
 | Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Implemented v0.1.75 baseline; targeted standards back-propagation implemented in v0.2.19; live browser verification outstanding; student pilot outstanding |
-| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08 Survey refinement implemented; v0.2.09 navigation correction implemented; v0.2.10 Drafting refinement implemented; v0.2.11 drafting input reliability; v0.2.12 Ground Floor and overland route implemented; v0.2.13 three-stage Ground Floor implemented; v0.2.14 underground route and presentation implemented; v0.2.15 interactive shaft dials and clue refinement implemented; v0.2.16 principal photographic-style room art and handwriting scale completed; v0.2.17 circulation, discovery and typography implemented; v0.2.18 natural discovery close-ups and distinct cursors implemented; v0.2.19 optional loupe and earlier standards implemented; v0.2.20–0.2.22 planned |
+| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08 Survey refinement implemented; v0.2.09 navigation correction implemented; v0.2.10 Drafting refinement implemented; v0.2.11 drafting input reliability; v0.2.12 Ground Floor and overland route implemented; v0.2.13 three-stage Ground Floor implemented; v0.2.14 underground route and presentation implemented; v0.2.15 interactive shaft dials and clue refinement implemented; v0.2.16 principal photographic-style room art and handwriting scale completed; v0.2.17 circulation, discovery and typography implemented; v0.2.18 natural discovery close-ups and distinct cursors implemented; v0.2.19 optional loupe and earlier standards implemented; v0.2.20 complete secondary art; v0.2.21 music implemented; v0.2.22 localized effects implemented; v0.2.23 release candidate packaged; live verification pending |
 | Ch3 | Motion in one dimension; receive either entrance and reconstruct carriage event | [Concept](Chapter-03/README.md); fixed map and contracts pending |
 | Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); **Frozen until Chapter 3 is complete**; protect standalone saves; no modernization or integration before that gate |
 | Ch5–8 | Course alignment pending; island and first core | Reserved, not specified |
@@ -26,9 +26,9 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-The current executable is v0.2.19. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
+The current executable is v0.2.23. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
-- v0.2.20: secondary/stair/tunnel art; v0.2.21: audio and environmental reactions; v0.2.22: Chapter 2 release candidate.
+- v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
 - v0.4.x: only after Chapter 3 is complete, modernize Chapter 4 and integrate it into the campaign.
 **Hard scope gate:** no Chapter 4 changes (including indirect global presentation changes) during the 0.2.x or 0.3.x cycle. Standalone regression tests only. Chapter 3 must have its approved map, two converging entrances, complete playable route, validated science, accessibility and checkpoint checks before Chapter 4 work starts. Preserve the dependency across branches. Split milestones when necessary; planned versions are not shipped releases.
@@ -44,3 +44,7 @@ Chapter 2 now demonstrates short environmental prerequisites that unlock data ra
 ## v0.2.07 milestone
 
 Drafting Floor (P3) is implemented with its fixed circulation loop, a Projection Room circuit evidence gate, original and amended records, a signed traverse carriage, and S21 to the Ground Floor North Landing. Following the v0.2.09 navigation correction, v0.2.12 implements P4 and the main-route exit; v0.2.13 decomposes P4; v0.2.14 implements Vale's underground route and presentation fixes; final lore/clue cleanup moves to v0.2.15, including the duplicated Crown example and explicit alcove directions. Chapter 1 and Chapter 4 are not reopened in this cycle.
+
+
+## Release numbering convention
+All new releases use three numeric components only (major.milestone.patch), incrementing the patch for corrections or minor updates. Do not append alphabetic suffixes, labels, or build metadata. Existing historical release identifiers are retained for provenance.

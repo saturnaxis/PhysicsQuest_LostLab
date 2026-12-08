@@ -1,0 +1,398 @@
+[
+  {
+    "id": "ct-2f",
+    "path": "drafting-south-landing.webp",
+    "master": "exec-8f878379-4bd8-4001-8dde-ee53afd4b29d.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 219376,
+    "sha256": "63843d30b8439260a3edc1a482c2a5bc7bb502b67904f13b98fbbde897e5bd22"
+  },
+  {
+    "id": "ct-2c",
+    "path": "survey-workshop.webp",
+    "master": "exec-c393c814-fbbe-4047-ad4c-4339b77cd95a.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 241248,
+    "sha256": "ee56bc0a224aad1ec8141f0c2ccdf979941e29d06778668919e506d6d24bd100"
+  },
+  {
+    "id": "ct-s43",
+    "path": "upper-descending-stair.webp",
+    "master": "exec-660a0f42-1f14-4fc7-8b5e-1830dbf27387.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 228912,
+    "sha256": "91dc28672e49b3e3b2f04439792f4c7b31c70a507b2b73a1706794cdfbb5ff01"
+  },
+  {
+    "id": "ct-4e",
+    "path": "upper-stair-landing.webp",
+    "master": "exec-079def74-9d95-43a8-b141-a2e6fc4a3d1a.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 181612,
+    "sha256": "9253cb74b3e711662f821f49b4bc6929b4a76b7e60a202596b2e84aec907d816"
+  },
+  {
+    "id": "ct-4e",
+    "path": "upper-stair-landing-open.webp",
+    "master": "exec-85b93103-6d9e-4f61-be28-acb78b44fafc.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 176014,
+    "sha256": "9e99246f5753914c60821ec1cf6e7bbfb2f5c5698e94e364bbbea632e96b4cc5"
+  },
+  {
+    "id": "ct-2g",
+    "path": "east-stair-landing-closed.webp",
+    "master": "exec-66464136-a0f6-426e-a807-653edefc0673.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 216278,
+    "sha256": "a2b1eb710833a910baa5056f8918470841a939f1f48059b0a734b4dbe58ea299"
+  },
+  {
+    "id": "ct-2g",
+    "path": "east-stair-landing.webp",
+    "master": "exec-b002fa40-4fcb-43eb-82c7-bf4b4e589939.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 277090,
+    "sha256": "b65d28389884a5b93b204d8ef0094f803c94b0534409724ba0834f98d51bb29e"
+  },
+  {
+    "id": "ct-3e",
+    "path": "survey-north-landing.webp",
+    "master": "exec-614af7fb-1b8a-49e1-94a2-fa1eb8e72f9e.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 248704,
+    "sha256": "fdbf06559ff8192bcabc8ee24322c084b42a3109ceaf3065c104e5f62d350faf"
+  },
+  {
+    "id": "ct-1g",
+    "path": "ground-north-landing.webp",
+    "master": "exec-5e9d185a-84fd-4675-913e-06c9f2cd068c.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 225252,
+    "sha256": "45e3f8533d449c74e24eaddb107f02620015b6412897cdac2b1c8debeb8a3929"
+  },
+  {
+    "id": "ct-1b",
+    "path": "overland-gate.webp",
+    "master": "exec-6b6a030c-a765-47ac-a9a8-e4c7a115fc2b.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 236324,
+    "sha256": "ea0564d9bef1206773f7c52f636062078049c78c00e7a6e2c1e4aa6c871328a1"
+  },
+  {
+    "id": "ct-s21",
+    "path": "ground-descending-stair.webp",
+    "master": "exec-3351e8be-8d25-4370-9a40-b05179dd4ac9.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 312110,
+    "sha256": "01325dfabc7014923ab5e761fe897b2c95236b7567d8d867afc2089aa4a554ee"
+  },
+  {
+    "id": "ct-4d",
+    "path": "signal-alcove.webp",
+    "master": "exec-32e61fc8-2f7f-4eb1-858f-f1e23992f0f2.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 220014,
+    "sha256": "6c0b2c9eaf429df644280ebca89b518aaa27f36ba65d9aea58e11162ca7616f3"
+  },
+  {
+    "id": "ct-4a",
+    "path": "tram-landing.webp",
+    "master": "exec-62aec44b-a8e8-4e50-9f24-5081dffac8f7.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 350224,
+    "sha256": "0529da05c1d0c8229d7603f9a25797a6b7c1fd481a7dc6208f45ff72850dd4a9"
+  },
+  {
+    "id": "ct-b1a",
+    "path": "undercroft-landing.webp",
+    "master": "exec-6e2dae04-58cc-4116-b77f-05fd1efe001a.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 257940,
+    "sha256": "f7e513400bed4a0eb52029683d85d50b4eef1b562fcd6109c7096090f574e14f"
+  },
+  {
+    "id": "ct-1d",
+    "path": "service-corridor.webp",
+    "master": "exec-4036c9b6-c75c-483f-9e02-8c6f0433d413.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 185672,
+    "sha256": "8cd4d2e58651d2ebd25d635e62a9c13699faf887508cc4f7919480f154210608"
+  },
+  {
+    "id": "ct-1d",
+    "path": "service-corridor-open.webp",
+    "master": "exec-55c48cb4-b29d-4612-a2a6-460f62d95d36.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 146524,
+    "sha256": "d53720e94cde24897c8a17e1dea18d793e4fc0d2eaf6e17f2cf9fc72b372caef"
+  },
+  {
+    "id": "ct-b1b",
+    "path": "survey-vault.webp",
+    "master": "exec-c44e7a47-6888-4a46-901c-6f84123284be.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 160352,
+    "sha256": "a0172d0de5feb8b6007b9f34984302e959132285f97aecaaaf8d71830953ab9c"
+  },
+  {
+    "id": "ct-3c",
+    "path": "map-archive.webp",
+    "master": "exec-2ddffd11-5e0c-4fa2-b2b5-ef83d8f36549.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 227018,
+    "sha256": "30f2102cf44d62049b44e8f2c33b925f05f1d97996ccc7bbe21c4d0353ad2cef"
+  },
+  {
+    "id": "ct-b1c",
+    "path": "service-junction.webp",
+    "master": "exec-2b2fd63d-12fc-4d51-b4d1-91dffdf52bb5.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 244664,
+    "sha256": "d9d7f38956d4871c13035908ea4ae98c1429cfd4bf4f9565874326413e52cc87"
+  },
+  {
+    "id": "ct-3f",
+    "path": "survey-south-landing.webp",
+    "master": "exec-184b1879-bd3f-4d96-ae59-bf6ef906d6d4.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 187446,
+    "sha256": "8a4f2263caf6d0f6b84eda6f39ae397def7af1c8cc38c101b35e788f116e598a"
+  },
+  {
+    "id": "ct-3f",
+    "path": "survey-south-landing-open.webp",
+    "master": "exec-942c9b32-ed67-4432-a8af-7f62b4bcfa3f.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 170712,
+    "sha256": "3dfba9ecfd1f5863072bf3c6b9a55c35e2cdbf9a410ea834f9cee5a77bcc6415"
+  },
+  {
+    "id": "ct-b2a",
+    "path": "transit-tunnel.webp",
+    "master": "exec-cafd68f9-3fc9-425f-9ac8-11273e70cbe4.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 215920,
+    "sha256": "0c67dc8f0f0eb3fc008f4142623ddd9b511a66b074928a9d9e5a8cc099b6a719"
+  },
+  {
+    "id": "ct-1h",
+    "path": "overland-road.webp",
+    "master": "exec-9a1ff953-d859-4f68-b3f0-96bf615c26c8.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 364554,
+    "sha256": "47390be5e42a81a22527c2bfe06d333b048ded54c66de45e3ff9105459cd6dd4"
+  },
+  {
+    "id": "ct-b1d",
+    "path": "cracked-bend.webp",
+    "master": "exec-a504f9ad-4f38-4831-a832-21115969a82d.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 234376,
+    "sha256": "501b2fe7a265ce7dfaac875b4a549aefff408a46e60116523457f98f7aab904b"
+  },
+  {
+    "id": "ct-s32",
+    "path": "drafting-descending-stair.webp",
+    "master": "exec-9d8a4dda-e7b3-430e-8296-27d77fdd9da3.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 232866,
+    "sha256": "f3e31aac116990bb457fcc12b754a5104b0d3f1810ef2205998c8937f7dd73bd"
+  },
+  {
+    "id": "ct-b2b",
+    "path": "collapse-chamber-intact.webp",
+    "master": "exec-51057069-4685-40e7-8d67-9d93a2d5304d.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 182166,
+    "sha256": "a2f418aba2e5bfcf55a4af7ec56f3677ff93b5b5dc0f680cbdfec1724fbfeba9"
+  },
+  {
+    "id": "ct-b2b",
+    "path": "collapse-chamber.webp",
+    "master": "exec-3cf9d599-bc33-42cc-b0a6-f90229f90fa4.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 247392,
+    "sha256": "207bff9f0fcdb3b17b0bae31f56331a0d8d065f9d3c2d4f9c4f733cd5d20903e"
+  },
+  {
+    "id": "ct-b2e",
+    "path": "museum-service-emergence.webp",
+    "master": "exec-d517932c-6b0c-4cd6-9afd-6ed9afa8e927.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 282944,
+    "sha256": "c1981a0ce0a40dec844e4c7f6a57784373dfb2889686aedf80be3ced62a052e3"
+  },
+  {
+    "id": "ct-b2c",
+    "path": "buried-gallery.webp",
+    "master": "exec-725cc154-a232-4e41-884a-f64a79b3e479.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 234688,
+    "sha256": "d425346cfac613cec29df513c694380f37d1aaefa39c96fb6a27223d74569f87"
+  },
+  {
+    "id": "ct-b2c",
+    "path": "buried-gallery-open.webp",
+    "master": "exec-c08063ac-01d8-4c4f-bbc6-00ac0f13c243.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 181778,
+    "sha256": "d40db8973055078fd9d0ddbee3477dc94478bbb1d8b4054a9673e08d6a0fb3ce"
+  },
+  {
+    "id": "ct-b2d",
+    "path": "escape-passage.webp",
+    "master": "exec-1db00909-8270-4de6-9596-cbf3a3d9dbde.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 225262,
+    "sha256": "968ca1cd6cecea67431fe950da80a3cd663ade31ac632caa37ab4b32bc0aee12"
+  },
+  {
+    "id": "ct-1f",
+    "path": "undercroft-access.webp",
+    "master": "exec-a0b59a69-b715-4b71-b760-f518ea1bd4e0.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 238210,
+    "sha256": "cb3336af9f922513c5f3598e53074eca7440aefb9bab75f10c4f6781da503039"
+  },
+  {
+    "id": "ct-b1e",
+    "path": "drain-gallery.webp",
+    "master": "exec-e465b0fa-be2d-437f-86fa-60e570afd58b.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 234042,
+    "sha256": "7625fcbba088fdd87a799ce89a596bb1ffd023a232fa2732980087e391edac85"
+  },
+  {
+    "id": "ct-s10",
+    "path": "undercroft-descending-stair.webp",
+    "master": "exec-707f461c-deb4-44c6-850c-a6ea6dc0d0b7.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 256330,
+    "sha256": "eda4dd26896f690b7b3f5eb1b3ca7630c3530433a4da86b12ec4f1e3bbcdb57b"
+  },
+  {
+    "id": "ct-b1f",
+    "path": "lower-passage-landing.webp",
+    "master": "exec-bf23eb1d-8016-4185-8613-a553bb7ef4d2.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 210218,
+    "sha256": "e01caaa5c76603bf611b699d2473d3f18e6a6fa64bcc2a3c52986484bb148b29"
+  },
+  {
+    "id": "ct-s0b",
+    "path": "lower-passage-descending-stair.webp",
+    "master": "exec-ce5d4cc8-3e73-4e0c-b00d-27bc87e5534a.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 206380,
+    "sha256": "7c21489e89d7b858a130c82530d839363270a56b6e139b528dbb41b86eef5323"
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "847257": {
+    "creator": "Sandy-Ogilvie",
+    "url": "https://freesound.org/people/Sandy-Ogilvie/sounds/847257/",
+    "license": "CC0",
+    "track": "windAmbience",
+    "name": "tower-wind",
+    "loop": true,
+    "max_seconds": 0,
+    "status": "imported; shipped"
+  },
+  "593650": {
+    "creator": "William020304",
+    "url": "https://freesound.org/people/William020304/sounds/593650/",
+    "license": "CC0",
+    "track": "undergroundAmbience",
+    "name": "underground-ambience",
+    "loop": true,
+    "max_seconds": 0,
+    "status": "imported; shipped"
+  },
+  "567249": {
+    "creator": "iwanPlays",
+    "url": "https://freesound.org/people/iwanPlays/sounds/567249/",
+    "license": "CC0",
+    "track": "collapseSample",
+    "name": "masonry-collapse",
+    "loop": false,
+    "max_seconds": 5,
+    "status": "imported; shipped"
+  },
+  "399448": {
+    "creator": "celadon_noise",
+    "url": "https://freesound.org/people/celadon_noise/sounds/399448/",
+    "license": "CC0",
+    "track": "gateSample",
+    "name": "iron-gate",
+    "loop": false,
+    "max_seconds": 3,
+    "status": "imported; shipped"
+  },
+  "445519": {
+    "creator": "180007",
+    "url": "https://freesound.org/people/180007/sounds/445519/",
+    "license": "CC0",
+    "track": "unlockSample",
+    "name": "service-lock",
+    "loop": false,
+    "max_seconds": 3,
+    "status": "imported; shipped"
+  },
+  "803213": {
+    "creator": "HECKFRICKER",
+    "url": "https://freesound.org/people/HECKFRICKER/sounds/803213/",
+    "license": "CC0",
+    "track": "drawerSample",
+    "name": "wood-drawer",
+    "loop": false,
+    "max_seconds": 2,
+    "status": "imported; shipped"
+  },
+  "637736": {
+    "creator": "kyles",
+    "url": "https://freesound.org/people/kyles/sounds/637736/",
+    "license": "CC0",
+    "track": "detentSample",
+    "name": "mechanical-detent",
+    "loop": false,
+    "max_seconds": 0.6,
+    "status": "imported; shipped"
+  },
+  "516486": {
+    "creator": "khenshom",
+    "url": "https://freesound.org/people/khenshom/sounds/516486/",
+    "license": "CC0",
+    "track": "shutterSample",
+    "name": "optical-shutter",
+    "loop": false,
+    "max_seconds": 2,
+    "status": "imported; shipped"
+  },
+  "384698": {
+    "creator": "bassmosphere",
+    "url": "https://freesound.org/people/bassmosphere/sounds/384698/",
+    "license": "CC0",
+    "track": "relaySample",
+    "name": "electrical-relay",
+    "loop": false,
+    "max_seconds": 0.5,
+    "status": "imported; shipped"
+  },
+  "842383": {
+    "creator": "Mihacappy",
+    "url": "https://freesound.org/people/Mihacappy/sounds/842383/",
+    "license": "CC0",
+    "track": "hatchSample",
+    "name": "metal-hatch",
+    "loop": false,
+    "max_seconds": 2,
+    "status": "imported; shipped"
+  },
+  "345057": {
+    "creator": "azumarill",
+    "url": "https://freesound.org/people/azumarill/sounds/345057/",
+    "license": "CC0",
+    "track": "printerSample",
+    "name": "ticket-printer",
+    "loop": false,
+    "max_seconds": 3,
+    "status": "imported; shipped"
+  }
+}

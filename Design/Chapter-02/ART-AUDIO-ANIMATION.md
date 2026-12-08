@@ -126,3 +126,10 @@ See `PRINCIPAL-ART-IMPLEMENTATION.md` for the exact source, native sizes, scene 
 ## v0.2.16 — completed principal photographic-style pass
 
 All thirteen intermediate plates have individual generated replacements, including paired shutter and drawer states. The generated receiving hall and existing tram arrival image are retained. The live calibrated controls, mathematical notation, registered hotspots and existing feedback remain unchanged except for alignment to the approved image. The secondary/stair/underground inventory is now the sole environment scope of v0.2.17; audio and animation remain v0.2.18.
+
+## v0.2.20 production completion
+All 42 room views now have dedicated production art. See [secondary-art implementation](SECONDARY-ART-IMPLEMENTATION.md) for final asset inventory, prompt set and state registrations. Audio/reactions remain the v0.2.21 milestone.
+
+## v0.2.21 integration
+
+See [audio implementation](AUDIO-IMPLEMENTATION.md). Existing state-linked shutter, drawer, stair, gate and collapse visual changes remain independent of audio. Track continuity is regional, not per room. Final source acquisition and real-browser listening tests remain pending.
