@@ -168,6 +168,9 @@
     "assets/audio/metal-hatch.mp3": "audio/mpeg",
     "assets/audio/ticket-printer.mp3": "audio/mpeg",
     "assets/audio/tower-wind.mp3": "audio/mpeg",
-    "assets/audio/underground-ambience.mp3": "audio/mpeg"
+    "assets/audio/underground-ambience.mp3": "audio/mpeg",
+    "assets/cartography/notebook-study.webp": "image/webp",
+    "assets/cartography/archive-index.webp": "image/webp",
+    "assets/cartography/vault-case.webp": "image/webp"
   }
 }

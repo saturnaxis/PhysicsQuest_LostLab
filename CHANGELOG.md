@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.26
+
+- Reference-ring and drain-valve discoveries, two-keeper survey vault case, contextual instrument inspections and progression regression tests.
+- Existing numerical contracts, route map, checkpoints and Chapter 4 preserved. Local build and automated tests; live browser and student pacing remain pending.
+
+## 0.2.25
+
+- Ten corrected room plates, coherent interior and underground lighting, purposeful room dressing and optional Survey Workshop registration jig.
+- Existing numerical contracts, route map, checkpoints and Chapter 4 preserved. Local build and automated tests; live browser and student pacing remain pending.
+
+## 0.2.24
+
+- Contextual prerequisite popups, drafting evidence feedback, sepia notebook studies and optional indexed Map Archive cabinet.
+- Existing numerical contracts, route map, checkpoints and Chapter 4 preserved. Local build and automated tests; live browser and student pacing remain pending.
+
 ## 0.2.23
 
 - Complete Chapter 2 audio assets with the two user-supplied CC0 environmental recordings: Wind Over Holehead Hill and Underground Ambiance. Both use 62.5-second stereo offline loops, smooth boundaries and existing regional filtering/crossfade.

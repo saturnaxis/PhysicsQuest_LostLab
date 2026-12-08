@@ -1,9 +1,5 @@
-Physics Quest: The Lost Laboratory — 0.2.23 release candidate
-Baseline: 0.2.22 cumulative numeric release.
-
-PASS: 138 unit tests (137 prior + production ambience regression for all 42 tower views, track continuity, regional crossfade, other chapter isolation).
-PASS: All 11 selected CC0 source IDs embedded, 9 prior effects and both original musical compositions unchanged. Two new stereo 32 kHz/64 kb/s MP3 loops, 500,876 bytes each. Source WAVs match supplied IDs; first 64 s each, 1.5 s overlap, decoded length 62.5 s. Decoded peaks 0.629 and 0.722, endpoint jumps 0.000661 and 0.001381. No clipping or nonfinite values measured. Audio ledger includes exact source filenames and SHA-256.
-PASS: offline build 45,297,828 bytes; existing model, gameplay, art, checkpoints, Chapter 4 and saved settings unchanged.
-BLOCKED: actual browser tests cannot launch /usr/lib/chromium/chromium (missing binary); subjective listening, mobile/desktop and human playthrough remain pending. Candidate is not a final chapter freeze. No audio assets outstanding.
-PASS: 210 protected baseline paths byte-identical: all old assets, runtime game JS, UI markup/CSS, physics, Chapter 4; no source files removed.
-PASS: Clean extraction and 0.2.22 upgrade overlay, npm ci, all 138 tests, offline build, version and release-marker checks. Both outputs identical to standalone. Source/web ZIP integrity passed; web index matches standalone.
+Lost Laboratory 0.2.26
+150 automated tests passed. Offline build succeeded.
+Browser verification blocked: Chromium executable missing (/usr/lib/chromium/chromium).
+Human pacing/audio/physical-device and GitHub deployment not verified.
+Numeric version, changelog and style guide synchronized.

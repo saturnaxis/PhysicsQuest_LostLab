@@ -100,3 +100,16 @@ The v0.2.05 release adds an optical relay supporting P2. During P3/P4 and later 
 
 ## Campaign handoff scope (2026-12-07)
 Chapter 4 is frozen until Chapter 3 completion, including indirect shared UI changes; standalone regression only. Follow [global development map](../DEVELOPMENT-MAP.md) and [audit](../BACK-PROPAGATION-AUDIT.md). v0.2.19 is implemented with browser verification pending; v0.2.20 implemented; v0.2.21 and v0.2.22 implemented; v0.2.23 packaged as release candidate, but actual browser/subjective verification remains open.
+
+## Post-0.2.23 artwork and discovery review (2026-12-08)
+See [ARTWORK-AND-INTERACTION-AUDIT.md](ARTWORK-AND-INTERACTION-AUDIT.md). Proposed 0.2.24 pilot: Renaissance-inspired, precise clue sketches and Map Archive indexed chart cabinet; following pass considers lighting continuity, targeted room dressing and Survey Workshop. These are design proposals, not implemented or approved new gates. Preserve both route contracts and one-hour target before freezing. Chapter 4 deferred.
+
+### Next release: drafting carriage evidence interlock (2026-12-08)
+
+Player report: C → A → B seated and R=(12.00, 5.00, 0.00) m was correct, but the amended H record was missing. Distinguish numerical success from the evidence interlock, show comparison rack occupancy before submission, and retain strip order and registers during discovery. H remains in the left-hand Records Nook drawers; no automatic discovery or explicit room waypoint. Regression covers the missing-H submission, incorrect x reading, retrieval, return and seal. Stage with 0.2.24; do not alter Chapter 4.
+
+**Approved 2026-12-08:** v0.2.24 implements the shared contextual prerequisite dialog, corrected drafting validation, sepia notebook studies and indexed archive cabinet. The cabinet is optional, no new scientific gate. v0.2.25 implements targeted lighting/dressing and workshop jig; v0.2.26 completes optional signal and drain interactions and vault case replacement, then verifies progression. No artificial timer. Chapter 4 frozen.
+
+0.2.25 implementation: ten lighting/dressing plates, registered ground stair arch and optional workshop strip jig. No new map edges or required ground stair gate.
+
+0.2.26 implementation: optional reference practice and maintenance float mechanisms, vault's two-keeper case replaces direct recovery, context-only instrument inspections, and deterministic handler/model tests. Main route numerical gates unchanged, both departure routes retained. Student pilot and actual browser/subjective lighting checks are remaining release-candidate checks; do not declare Chapter 2 frozen from synthetic tests.

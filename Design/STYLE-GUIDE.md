@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.23
+Last reviewed release: v0.2.26
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -409,3 +409,7 @@ Use area-based music, crossfades rather than restarts on room changes, material-
 
 ## Release versioning
 Use three numeric components only for all subsequent releases, including corrections. Increment the patch number rather than adding a qualifier.
+
+## Contextual prerequisite feedback (0.2.24 onward)
+
+Use the shared dismissible prerequisite dialog only on an intentional activation or blocked passage. Keep scientific validation inline; if the prediction is valid but required evidence is absent, acknowledge numerical success explicitly and explain the missing physical prerequisite, without giving a waypoint or answer. Restore focus and retain progress. Integrate sepia engineering notebook studies with precise live SVG labels; formal instruments remain accurate engravings.

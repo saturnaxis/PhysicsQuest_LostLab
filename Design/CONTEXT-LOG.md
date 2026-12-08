@@ -61,3 +61,12 @@ User directed numeric-only releases; 0.2.22 replaces the suffixed audio artifact
 ## v0.2.23 — 2026-12-07
 
 Both remaining environmental recordings supplied and integrated; all 11 selected CC0 sources and both music tracks now shipped. Corrected loop importer; all 42 room profiles and crossfades covered by automated regression. 138 unit tests pass. Release candidate packaged, but actual browser listening, mobile/desktop routes and student pilot remain before freeze. Chapter 4 stays frozen until Chapter 3 completion.
+
+## v0.2.24 — 2026-12-08
+Contextual prerequisite popups, drafting evidence feedback, sepia notebook studies and optional indexed Map Archive cabinet. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.
+
+## v0.2.25 — 2026-12-08
+Ten corrected room plates, coherent interior and underground lighting, purposeful room dressing and optional Survey Workshop registration jig. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.
+
+## v0.2.26 — 2026-12-08
+Reference-ring and drain-valve discoveries, two-keeper survey vault case, contextual instrument inspections and progression regression tests. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.

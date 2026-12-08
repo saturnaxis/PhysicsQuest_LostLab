@@ -1,0 +1,10 @@
+# 0.2.26 — mechanical discovery and progression verification
+Date: 2026-12-08.
+- Signal Alcove: optional four-position reference ring with fixed cardinal fiducials, separate catch and observation. Does not gate datum seal or modify the calibrated reference table.
+- Drain Gallery: local two-detent valve moves an inspection float against a fixed witness mark, then releases maintenance slip in existing drawer. Optional; no timed hazard, no dependence on solving it to leave tunnel.
+- Survey Vault: replace instant recovery with two captive keeper tabs, lift case and inspect actual protruding record. On actual read, recover existing survey copy and passage chart exactly once. Completed checkpoints migrate open. State is saved when manipulated. No new mandatory main-route gate; only the existing optional tunnel route's recovery is expanded.
+- Receiving Hall and Central Landing: two inspectable existing instruments provide context without adding travel or a puzzle gate. No new clutter in circulation.
+- Artwork: built-in image generation, src/assets/cartography/vault-case.webp: photoreal walnut archival case, brass corners, two horizontal captive keeper tabs, warm amber vault lamp, no words or numbers. Live text overlays distinguish each latch. The precise reference and float diagrams are code-native SVG; no generated measurements.
+- Source tests cover rejected/valid actions, saved-state migration, optional route isolation, unchanged main route gates, UI handler callbacks and single discovery. Native dialogs open only for explicit failed prerequisites; numerical errors remain inline. Full browser test script updated for new popup and case flow, but the installed Chromium wrapper has no executable. Native touch/focus/visual test and student pacing remain pending.
+- Estimated added mandatory time: zero on overland, 30–60 seconds on chosen underground vault route; optional mechanisms approximately 4–6 minutes total (estimates, not measured). Existing ticket, scientific and audio contracts retained.
+- Chapter 4 remains frozen until Chapter 3 completion. No deployment performed.

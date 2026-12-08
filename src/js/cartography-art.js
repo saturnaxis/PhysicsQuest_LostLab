@@ -223,6 +223,12 @@ const ctArtRegistry = {
         63,
         12,
         8
+      ],
+      "landingInstruments": [
+        80,
+        39,
+        7,
+        24
       ]
     },
     "lamps": {}
@@ -547,6 +553,12 @@ const ctArtRegistry = {
         81,
         12,
         10
+      ],
+      "receivingDispatch": [
+        73,
+        44,
+        11,
+        13
       ]
     },
     "lamps": {}
@@ -581,11 +593,17 @@ const ctArtRegistry = {
       ]
     },
     "targets": {
-      "draftWorkshop": [
+      "workshopIndex": [
         61,
         36,
         18,
         15
+      ],
+      "draftWorkshop": [
+        86,
+        54,
+        24,
+        14
       ]
     },
     "lamps": {}
@@ -749,9 +767,9 @@ const ctArtRegistry = {
     "doors": {
       "F": [
         39,
-        57,
-        65,
-        81
+        33,
+        61,
+        62
       ],
       "B": [
         39,
@@ -785,6 +803,12 @@ const ctArtRegistry = {
         58,
         25,
         15
+      ],
+      "referencePractice": [
+        33,
+        43,
+        10,
+        14
       ]
     },
     "lamps": {}
@@ -935,11 +959,23 @@ const ctArtRegistry = {
       ]
     },
     "targets": {
-      "bearingArchive": [
+      "archiveCatalogue": [
         46,
         37,
         19,
         19
+      ],
+      "bearingArchive": [
+        69,
+        53,
+        17,
+        24
+      ],
+      "archiveGlobe": [
+        7,
+        44,
+        12,
+        15
       ]
     },
     "lamps": {}
@@ -1284,6 +1320,12 @@ const ctArtRegistry = {
         54,
         25,
         12
+      ],
+      "drainValve": [
+        16,
+        40,
+        16,
+        13
       ]
     },
     "lamps": {}

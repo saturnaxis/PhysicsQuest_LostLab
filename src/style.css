@@ -2124,3 +2124,41 @@ body {
 
 #houseDetail .house-live-math math{font-family:math,serif;font-weight:400;font-style:normal;font-size:1.05em}
 #arrivalNote .open-book[data-binding="field"] section,#journalBody.modern-field-hand .journal-entry[data-record-kind="Observation"]>p,#houseDetail #timingArchiveNote{font-family:ValeHand,"Segoe Print",Georgia,serif;font-weight:700;font-style:normal;font-size:clamp(1.18rem,2.6vw,1.4rem);line-height:1.55;color:#263541}
+
+/* Dismissible action-triggered prerequisite notice, not a journal/toast. */
+#prerequisiteDialog{width:min(30rem,calc(100% - 28px));max-height:calc(100% - 24px);padding:1rem 1.25rem;border:3px double #c6a66b;border-radius:10px;background:#30291e;color:#f2e6cc;box-shadow:0 12px 40px #0008}
+#prerequisiteDialog::backdrop{background:rgba(5,10,8,.67)}
+#prerequisiteDialog h2{font-size:1.22rem;color:#e9cd95;margin:0 0 .65rem}
+#prerequisiteDialog p{line-height:1.5;margin:0 0 1rem}
+#prerequisiteDialog button{display:block;margin-left:auto;min-height:44px}
+#draftRackStatus{margin:4px 0;padding:5px 8px;font-size:.8rem;line-height:1.35}
+.ct-notebook-study{margin:.6rem 0;text-align:center}
+.ct-notebook-study img{display:block;width:100%;height:auto;border:1px solid #a98b59;border-radius:4px}
+.ct-notebook-study figcaption{font: .75rem Georgia,serif;color:#614629;margin:.2rem 0}
+.archive-machine{max-width:600px;margin:auto}
+.archive-photo{position:relative;width:min(100%,440px);margin:auto;aspect-ratio:1}
+.archive-photo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:6px}
+.archive-positions{position:absolute;left:23%;right:23%;top:17%;height:5.5%;display:flex;justify-content:space-between;align-items:center}
+.archive-positions button{background:transparent;color:#272014;padding:0;min-width:30%;min-height:100%;border:0;font:bold clamp(.85rem,3vw,1.15rem) Georgia,serif;box-shadow:none}
+.archive-positions button[aria-pressed=true]{color:#111;outline:2px solid #e4cb84}
+#archiveDrum{position:absolute;left:29%;top:32%;width:42%;height:8%;background:transparent;color:#eed6a3;border:0;font-size:clamp(1rem,4vw,1.7rem);padding:0;box-shadow:none}
+.archive-handle{position:absolute;background:transparent;border:0;box-shadow:none;padding:0}
+#archiveLever{left:82%;top:31%;width:9%;height:14%}
+#archiveDrawer{left:40%;top:65.5%;width:20%;height:11%;outline:2px solid #d9c27c}
+.archive-alternatives{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.archive-alternatives button{min-height:44px}
+.ct-mini-machine{max-width:560px;margin:auto}
+.ct-mini-machine svg{display:block;width:min(100%,440px);height:auto;margin:0 auto}
+.mini-controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.mini-controls button{min-height:44px}
+.vault-case{max-width:560px;margin:auto}
+.vault-photo{position:relative;aspect-ratio:1;width:min(440px,100%);margin:auto}
+.vault-photo img{width:100%;height:100%;display:block;border-radius:6px}
+.vault-photo button{position:absolute;background:transparent;box-shadow:none;border:0;padding:0}
+#vaultLeft{left:3%;top:44%;width:32%;height:17%}
+#vaultRight{left:65%;top:44%;width:32%;height:17%}
+.vault-photo button[aria-pressed=true]{outline:2px solid #b8d39a}
+
+.vault-photo button[aria-pressed=true]::after{content:"Withdrawn";position:absolute;bottom:-1.4rem;left:50%;transform:translateX(-50%);background:#27372c;color:#f4e5c4;padding:2px 6px;border-radius:3px;font-size:.75rem;white-space:nowrap}
+
+#houseDetail .tower-loupe.archival-jacket{background:#dfc9a2 url("assets/paper/field-paper.webp") center/cover;border:1px solid #a78a5c;box-shadow:inset 0 0 12px #73523045}

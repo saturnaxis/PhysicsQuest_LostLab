@@ -1,8 +1,20 @@
-# Rolling release handoff — v0.2.23
+# Rolling release handoff — v0.2.26
 
-**Baseline:** v0.2.22 cumulative source; **current:** v0.2.23 cumulative source at ZIP root. Date: 2026-12-07. Preserve existing room IDs, scientific gates, receipts and checkpoint schema. No old files deleted. Attach this source ZIP when branching.
+**Baseline:** v0.2.25 cumulative source; **current:** v0.2.26 cumulative source at ZIP root. Date: 2026-12-08. Preserve existing room IDs, scientific gates, receipts and checkpoint schema. No old files deleted. Attach this source ZIP when branching.
 
-## v0.2.23 current changes
+## v0.2.24 packaged changes
+- Contextual prerequisite popups, drafting evidence feedback, sepia notebook studies and optional indexed Map Archive cabinet.
+- Chapter 4 remains frozen; live browser and human pacing verification outstanding.
+
+## v0.2.25 packaged changes
+- Ten corrected room plates, coherent interior and underground lighting, purposeful room dressing and optional Survey Workshop registration jig.
+- Chapter 4 remains frozen; live browser and human pacing verification outstanding.
+
+## v0.2.26 packaged changes
+- Reference-ring and drain-valve discoveries, two-keeper survey vault case, contextual instrument inspections and progression regression tests.
+- Chapter 4 remains frozen; live browser and human pacing verification outstanding.
+
+## v0.2.23 prior changes
 - Complete all 11 selected CC0 recordings with 62.5 s wind and underground stereo loops. 1.5 s tail/head blend and 20 ms edge fades; no loop restarts within regions. Existing mix/defaults and all earlier cues/music unchanged.
 - Automated release candidate: 138 tests pass, including every tower room audio profile. Browser listening/playthrough and pilot checks remain open; no final Chapter 2 freeze declared.
 

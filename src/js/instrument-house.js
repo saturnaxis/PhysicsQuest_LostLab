@@ -354,6 +354,7 @@ function houseFeedback(id, result) {
     const output = $(id);
     output.textContent = result?.text ?? '';
     output.className = 'feedback' + (result ? result.ok ? ' good' : ' bad' : '');
+    if(result?.prerequisite&&!result.ok)showPrerequisite(result.prerequisite,result.text);
 }
 // Click handlers keep trials available in embedded previews that block form submission.
 function bindHouseForm(id, run) {
@@ -796,6 +797,7 @@ function houseCertify() {
     $('houseCertify').onclick = () => {
         if (houseState.certified) return;
         if (!pressReadiness(houseState).ready) {
+            showPrerequisite('Certification press locked',pressReadiness(houseState).message);
             updatePressReadiness(true);
             stationAmbient.cue('detent');
             return;
@@ -1014,6 +1016,7 @@ function renderHouse() {
                 const destination=target.dataset.houseExit;
                 $('houseRoomStatus').textContent=destination==='generator-room'?'The green door is locked. Complete the certification press first.':destination==='stair-to-tram-platform'?'The roof access is locked. Secure the coupling and engage the main drive first.':'This passage is not ready for service.';
                 stationAmbient.cue('latch');
+                showPrerequisite('Passage locked',$('houseRoomStatus').textContent);
                 return;
             }
             if (target.dataset.houseExit==='pantheon') {

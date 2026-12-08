@@ -411,7 +411,7 @@ function openReservePanel() {
 $('closeReserve').onclick = () => $('reserveDialog').close();
 function openReserveCover() {
     if (!arrival || arrival.reserveCoverOpen) return;
-    if (!arrival.serviceTool) { houseFeedback('arrivalResult',{ok:false,text:'The access bolt is locked. Its keyway is stamped A-01; the warden’s desk may hold the service key.'}); return; }
+    if (!arrival.serviceTool) { houseFeedback('arrivalResult',{ok:false,prerequisite:'Access bolt locked',text:'The access bolt is locked. Its keyway is stamped A-01; the warden’s desk may hold the service key.'}); return; }
     arrival.reserveCoverOpen = true;
     saveArrival();
     updateReserveBoard();
@@ -445,7 +445,7 @@ $('routeLatch').onclick = () => {
         panel.classList.remove('surge');
         void panel.offsetWidth;
         panel.classList.add('surge');
-        houseFeedback('arrivalResult', {ok: false, text: 'Transfer blocked by the short. Reserve power stays on the lamps.'});
+        houseFeedback('arrivalResult', {ok: false, prerequisite:'Power transfer blocked',text: 'Transfer blocked by the short. Reserve power stays on the lamps.'});
         stationAmbient.cue('lever');
         return;
     }

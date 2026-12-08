@@ -93,7 +93,7 @@ function openGenerator() {
         if(houseState.generator)return;
         if(!houseState.couplingSeated||!houseState.certified||!houseState.timing||$('generatorDrive').classList.contains('tightening')) {
             const text=!houseState.couplingSeated?'The main drive is locked. Tighten the captive clamp screw first.':!houseState.certified?'The main drive is locked. A certified instrument is required.':!houseState.timing?'The main drive is locked. Verify the reference timing first.':'The wrench is still engaged. Wait for it to withdraw before starting the drive.';
-            houseFeedback('generatorStatus',{ok:false,text});stationAmbient.cue('latch');return;
+            houseFeedback('generatorStatus',{ok:false,text,prerequisite:'Main drive locked'});stationAmbient.cue('latch');return;
         }
         houseState.generator = true;
         $('generatorRecord').hidden=false; $('engageGenerator').disabled=true;
@@ -144,7 +144,7 @@ function openTram() {
         };
         $('tramBrake').onclick = () => {
             if (!pressed('tramGate')) {
-                houseFeedback('tramStatus', {ok: false, text: 'Gate interlock open. Close the platform gate.'});
+                houseFeedback('tramStatus', {ok: false, prerequisite:'Gate interlock open', text: 'Gate interlock open. Close the platform gate.'});
                 return;
             }
             toggle('tramBrake', !pressed('tramBrake'));
@@ -158,7 +158,7 @@ function openTram() {
                 !pressed('tramGate') ? 'Gate interlock open. Close the platform gate.' :
                     !pressed('tramBrake') ? 'Brake engaged. Release it before applying traction.' : '';
             if (fault) {
-                houseFeedback('tramStatus', {ok: false, text: fault});
+                houseFeedback('tramStatus', {ok: false, text: fault,prerequisite:'Tram interlock engaged'});
                 return;
             }
             houseState.departed = true;
