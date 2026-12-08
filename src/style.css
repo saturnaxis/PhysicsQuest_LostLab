@@ -2162,3 +2162,53 @@ body {
 .vault-photo button[aria-pressed=true]::after{content:"Withdrawn";position:absolute;bottom:-1.4rem;left:50%;transform:translateX(-50%);background:#27372c;color:#f4e5c4;padding:2px 6px;border-radius:3px;font-size:.75rem;white-space:nowrap}
 
 #houseDetail .tower-loupe.archival-jacket{background:#dfc9a2 url("assets/paper/field-paper.webp") center/cover;border:1px solid #a78a5c;box-shadow:inset 0 0 12px #73523045}
+
+/* Physical controls: gesture preview never represents an accepted trial. */
+.tactile-stroke{touch-action:none;cursor:grab;user-select:none}
+.tactile-stroke:active{cursor:grabbing}
+.mechanical-handle.tactile-stroke{transform:translateY(calc(var(--mechanical-travel,0)*9px))}
+.mechanical-handle.tactile-stroke::before{transform:rotate(calc(var(--mechanical-travel,0)*35deg));transform-origin:50% 90%}
+.vault-hardware{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vault-photo button[aria-pressed=true]{outline:none}
+.vault-photo button[aria-pressed=true]::after{display:none}
+.vault-photo button:focus-visible{outline:2px solid #f4e0ac}
+#vaultLid{left:10%;top:27%;width:80%;height:17%;cursor:grab}
+#vaultLeft,#vaultRight{cursor:ew-resize;touch-action:none}
+.vault-photo{width:min(100%,440px,55dvh)}
+.vault-open button{outline:none}
+.tactile-alternatives button{font-size:.8rem;padding:.3rem .55rem}
+@media(prefers-reduced-motion:reduce){.tactile-stroke{transition:none!important}}
+#archiveDrum{touch-action:none;cursor:grab;transform:translateY(calc(var(--drum-turn,0)*7px));text-shadow:0 2px #1a160e}
+#archiveLever,#archiveDrawer{cursor:grab;touch-action:none}
+#archiveDrawer{top:61%;height:21%}
+.ct-mini-machine :is([data-jig-strip],[data-jig-keeper],[data-jig-release],[data-ring-turn],[data-ring-catch],[data-drain-wheel],[data-drain-catch]){cursor:grab;touch-action:none}
+#referenceRing,#workshopJig,#drainGauge{touch-action:none;user-select:none}
+.ticket-drag-slip{touch-action:none;cursor:grab;color:#3f301f!important;background:#ead6ac url(assets/paper/field-paper.webp) center/cover!important;border:1px solid #9b7747!important;box-shadow:2px 3px 5px #0006;font:600 .82rem Georgia,serif;position:relative;z-index:1}
+.ticket-drag-slip:active{cursor:grabbing;z-index:10}
+/* Period folios and live ink geometry, with unobstructed readable labels. */
+.survey-folio{position:relative;max-width:740px;border:3px double #9c8052;background-color:#ede0bd}
+.survey-folio header{position:relative;border-bottom:3px double #a58b60;margin-bottom:.65rem;padding-right:3rem}
+.survey-folio header small{font:600 .63rem Georgia,serif;letter-spacing:.12em;color:#796142}
+.amendment-stamp{display:inline-block;color:#984b3c;border:2px double #984b3c;transform:rotate(-6deg);padding:2px 6px;font:700 .7rem Georgia,serif;letter-spacing:.1em}
+.folio-components{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:.5rem 0;border-top:1px solid #a98b61;border-bottom:1px solid #a98b61}
+.folio-components div{padding:.3rem;text-align:center;border-right:1px solid #bfa77d}.folio-components dt{font-size:.75rem;color:#705138}.folio-components dd{margin:0;font-weight:bold;font-variant-numeric:tabular-nums}
+.ink-study{display:block;width:100%;max-width:480px;height:auto;margin:.6rem auto;color:#6c4a30;overflow:visible}.ink-study text{fill:#6c4a30;stroke:none;font:11px Georgia,serif}
+.survey-folio-plate{max-width:none;margin:0}
+.ct-example-sheet .tower-loupe:has(.survey-folio-plate){background:none;border:0;padding:0}
+.evidence-folio{border:3px double #a98a59;background-image:repeating-linear-gradient(0deg,transparent 0 27px,#987c4e16 28px),url(assets/paper/field-paper.webp)}
+.evidence-scrap{background-image:url(assets/paper/paper-scrap.webp);border:0;box-shadow:none}.evidence-folded{background-image:linear-gradient(90deg,transparent 49%,#987c4e44 50%,transparent 51%),url(assets/paper/field-paper.webp)}
+.evidence-receipt{max-width:400px;border:1px dashed #a78a5e}.engraved-evidence{border:5px ridge #b3955c;padding:1rem;background:linear-gradient(135deg,#d9bf89,#a78651,#e0c890);color:#382c20}
+.evidence-observation img{display:block;width:100%;max-height:34vh;object-fit:cover;margin-bottom:.6rem;border:1px solid #886947}
+#vaultLeft,#vaultRight{top:46%;height:13%}
+#vaultLeft{left:2%;width:35%}#vaultRight{left:63%;width:35%}
+#archiveLever{top:31%;height:18%;left:82%}
+#archiveDrawer{top:64%;height:18%;left:18%;width:65%}
+/* Gold handle on a fixed engraved mount; the actual handle travels with the gesture. */
+.mechanical-handle.tactile-stroke{position:relative;min-height:40px;transform:none;padding-left:34px}
+.mechanical-handle.tactile-stroke::before{position:absolute;left:9px;top:8px;width:10px;height:23px;margin:0;transform-origin:50% 90%;border:1px solid #6f4b28;background:linear-gradient(90deg,#72502e,#e4c88e 40%,#b68d52 60%,#6f4a28);border-radius:5px;box-shadow:1px 2px 3px #38271999;transform:rotate(calc(-30deg + var(--mechanical-travel,0)*65deg))}
+.mechanical-handle.tactile-stroke:disabled::before{transform:rotate(35deg)}
+.register-ruled{min-height:8rem;padding:.75rem;background:repeating-linear-gradient(0deg,transparent 0 23px,#92754c55 24px);border-left:1px solid #9f634f}
+#archiveDrum{background:linear-gradient(#251e16,#523d27 47%,#231b13);border:1px solid #856b41;border-radius:2px;overflow:hidden;transform:none;text-indent:0;padding-top:calc(var(--drum-turn,0)*10px)}
+#archiveLever.tactile-stroke{transform:rotate(calc(var(--mechanical-travel,0)*22deg));transform-origin:50% 85%}
+#archiveDrawer.tactile-stroke{transform:translateY(calc(var(--mechanical-travel,0)*8px))}
+.vale-lock-key{transform-origin:50% 45%}

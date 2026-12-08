@@ -10,7 +10,7 @@ const loupeMarks = {
         text:'A fine service tick crosses the rim and hub. A technician could use it to spot a wheel that had shifted on its shaft.'},
     'ct-datum':{x:67,y:50,title:'Datum plate · witness ticks',text:'Two fine witness ticks cross the fixed reference ring at the east fiducial. Use a single reference direction; positive rotation is counterclockwise.'},
     'ct-bearing':{x:63,y:75,title:'Bearing plate · level index',text:'The fine index marks the level sight line. Plan bearing is measured in the horizontal plane; elevation is a separate vertical reference.'},
-    'ct-amended':{x:77,y:63,title:'Amended trace · registration witness',text:'The registration imprint lies beneath the revised ink line. It records a revision at the common datum, but does not establish why it was made.'},
+    'ct-amended':{x:32.4,y:27.1,title:'Amended trace · registration witness',text:'The registration imprint lies beneath the revised ink line. It records a revision at the common datum, but does not establish why it was made.'},
     'ct-products':{x:73,y:87,title:'Ordered arm plate · engraved order',text:'The small order mark reads R then H. Reversing the two arms reverses the normal, while the area magnitude stays the same.'},
     'ct-vault':{x:83,y:65,title:'Survey copy jacket · filing impression',text:'A faint copy-jacket impression identifies the retained copy. It does not establish who caused the accident.'}
 };

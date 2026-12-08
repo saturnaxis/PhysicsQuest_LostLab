@@ -171,6 +171,8 @@
     "assets/audio/underground-ambience.mp3": "audio/mpeg",
     "assets/cartography/notebook-study.webp": "image/webp",
     "assets/cartography/archive-index.webp": "image/webp",
-    "assets/cartography/vault-case.webp": "image/webp"
+    "assets/cartography/vault-case-clean.webp": "image/webp",
+    "assets/cartography/vault-case-open.webp": "image/webp",
+    "assets/cartography/archive-index-open.webp": "image/webp"
   }
 }

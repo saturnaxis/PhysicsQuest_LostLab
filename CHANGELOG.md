@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.29
+
+- Tactile mechanical feedback, survey folios, period ink studies and earlier-chapter interaction back-propagation.
+- Existing numerical contracts, route map, checkpoints and Chapter 4 preserved. Local build and automated tests; live browser and student pacing remain pending.
+
 ## 0.2.26
 
 - Reference-ring and drain-valve discoveries, two-keeper survey vault case, contextual instrument inspections and progression regression tests.

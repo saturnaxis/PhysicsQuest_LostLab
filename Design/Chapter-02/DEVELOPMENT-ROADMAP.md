@@ -113,3 +113,6 @@ Player report: C → A → B seated and R=(12.00, 5.00, 0.00) m was correct, but
 0.2.25 implementation: ten lighting/dressing plates, registered ground stair arch and optional workshop strip jig. No new map edges or required ground stair gate.
 
 0.2.26 implementation: optional reference practice and maintenance float mechanisms, vault's two-keeper case replaces direct recovery, context-only instrument inspections, and deterministic handler/model tests. Main route numerical gates unchanged, both departure routes retained. Student pilot and actual browser/subjective lighting checks are remaining release-candidate checks; do not declare Chapter 2 frozen from synthetic tests.
+
+## v0.2.29 — cumulative document / tactile feedback release
+The v0.2.27–0.2.29 planned passes are combined into one numbered release, with no suffixes. Exact H/C folios, passage survey and conceptual plates, document surface differentiation, photo-derived case and cabinet states, latch/rotary/rail gestures, ticket drags, verification handles and selective earlier-chapter back-propagation. The accepted scientific problem, checkpoint compatibility and route gates remain unchanged. See TACTILE-DOCUMENT-IMPLEMENTATION-029.md for implemented scope and remaining visual/device acceptance. Chapter 4 remains frozen until Chapter 3 complete.

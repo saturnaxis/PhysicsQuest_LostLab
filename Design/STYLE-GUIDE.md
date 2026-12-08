@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.26
+Last reviewed release: v0.2.29
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -413,3 +413,6 @@ Use three numeric components only for all subsequent releases, including correct
 ## Contextual prerequisite feedback (0.2.24 onward)
 
 Use the shared dismissible prerequisite dialog only on an intentional activation or blocked passage. Keep scientific validation inline; if the prediction is valid but required evidence is absent, acknowledge numerical success explicitly and explain the missing physical prerequisite, without giving a waypoint or answer. Restore focus and retain progress. Integrate sepia engineering notebook studies with precise live SVG labels; formal instruments remain accurate engravings.
+
+## Evidence and moving apparatus (v0.2.29)
+Use physical folder/folio, book, receipt, worn folded sheet and scrap identities, observed object images and engraved plates rather than one universal document. Renaissance notebook-inspired sepia ink, construction marks, hatching and compass studies may aid interpretation; never hallucinate measurements, change signed values or expose answers prematurely. All calibrated geometry and critical text are live, exact and readable. Preserve sight/lighting continuity. Use separate movable hardware on matched backgrounds, visible positions and stops rather than changing a status border. A gesture provides a live preview, then commits through the same logic as touch/click and keyboard alternatives. Local sounds reinforce actual state changes; reduced motion preserves the final state. Full browser and student pacing verification is required before Chapter 2 freeze.

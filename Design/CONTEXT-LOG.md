@@ -70,3 +70,6 @@ Ten corrected room plates, coherent interior and underground lighting, purposefu
 
 ## v0.2.26 — 2026-12-08
 Reference-ring and drain-valve discoveries, two-keeper survey vault case, contextual instrument inspections and progression regression tests. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.
+
+## v0.2.29 — 2026-12-08
+Tactile mechanical feedback, survey folios, period ink studies and earlier-chapter interaction back-propagation. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.

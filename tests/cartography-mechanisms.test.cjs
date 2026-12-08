@@ -9,7 +9,7 @@ function setup(){
 test('archive UI separates index and lever from actual document discovery',()=>{const t=setup();vm.runInContext('openArchiveIndex()',t.ctx);
  assert.equal(t.$('archiveRead').disabled,true);t.$('archiveRelease').onclick();assert.match(t.$('archiveStatus').textContent,/different class/);
  t.index[1].onclick();assert.equal(t.$('archiveDrum').textContent,'II');t.$('archiveRelease').onclick();assert.equal(t.$('archiveRead').disabled,false);
- t.$('archiveRead').onclick();assert.deepEqual(t.reads,[]);t.read();assert.deepEqual(t.reads,['bearingArchive']);assert.ok(t.saves()>1);
+ assert.deepEqual(t.reads,[]);t.$('archiveRead').onclick();assert.deepEqual(t.reads,['bearingArchive']);assert.ok(t.saves()>1);
 });
 test('workshop UI keeps incomplete attempts recoverable, releases only after both keepers',()=>{const t=setup();vm.runInContext('openWorkshopJig()',t.ctx);
  t.$('workshopRelease').onclick();assert.equal(t.feedback.at(-1).prerequisite,'Copy drawer locked');t.$('workshopRight').onclick();t.$('keeperLeft').onclick();t.$('workshopRelease').onclick();assert.equal(t.$('workshopRead').disabled,true);
@@ -26,5 +26,5 @@ test('vault case requires both keepers and actual record read; completed copy ne
  const src=fs.readFileSync('src/js/underground.js','utf8');vm.runInContext(src.slice(src.indexOf('function openVaultCopy()'),src.indexOf('function underChartMarkup()')),ctx);
  vm.runInContext('openVaultCopy()',ctx);$('recoverVault').onclick();assert.equal(feedback.at(-1).prerequisite,'Archive case locked');assert.equal(p.vaultRecord,false);
  $('vaultLeft').onclick();$('recoverVault').onclick();assert.equal(read,null);$('vaultRightAlt').onclick();$('recoverVault').onclick();assert.equal(p.vaultRecord,false);
- read();assert.equal(p.vaultRecord,true);assert.equal($('recoverVault').disabled,true);assert.equal(logs.length,1);assert.deepEqual(discovered,['underChart']);read();assert.equal(logs.length,1);
+ assert.equal(p.mechanisms.vault.open,true);const inspect=$('ctStoredDocument').onclick;inspect();assert.equal(p.vaultRecord,true);assert.equal($('recoverVault').disabled,true);assert.equal(logs.length,1);assert.deepEqual(discovered,['underChart']);inspect();assert.equal(logs.length,1);
 });

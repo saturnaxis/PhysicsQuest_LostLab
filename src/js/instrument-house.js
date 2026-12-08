@@ -317,6 +317,7 @@ function openHouseDetail(title, contents, apparatus = true) {
     $('houseDetailBody').innerHTML = contents;
     houseDetail.showModal();
     bindDigitReels();
+    if(typeof queueMicrotask==='function'&&typeof bindDetailMechanicalControls==='function')queueMicrotask(()=>bindDetailMechanicalControls($('houseDetailBody')));
 }
 const houseStorage=Object.freeze({
  'ih-work-order':'filed','ih-clock':'scraps','ih-timer-manual':'shelf','ih-certification':'filed','ih-inspector':'folded',
