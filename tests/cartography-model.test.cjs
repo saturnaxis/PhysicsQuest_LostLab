@@ -65,3 +65,56 @@ test('Level 3 gallery shortcut is reciprocal, preserves former routes and stair 
  p.location.room='ct-3d';assert.equal(C.route(p,'R').to,'ct-3e');assert.equal(C.route(p,'F').to,'ct-3b');
  p.location.room='ct-3f';assert.equal(C.route(p,'F').ok,false);
 });
+
+test('draft submission distinguishes accurate original trace from missing amendment without changing the saved carriage',()=>{
+ for(const dataset of ['legacy','v2']){
+  const p=C.fresh();p.draft=C.draftInitial(dataset);p.clues.draftC=true;
+  for(const i of [2,0,1])C.draftSeat(p.draft,i);
+  Object.assign(p.draft,{x:12,y:5,z:0});
+  const before=JSON.stringify(p.draft);
+  assert.equal(C.draftTrial(p.draft).ok,true);
+  const missing=C.draftSubmission(p);
+  assert.equal(missing.ok,false);assert.match(missing.text,/Original traverse confirmed/);assert.match(missing.text,/filed separately/);
+  assert.equal(JSON.stringify(p.draft),before);assert.equal(p.traverseVerified,false);
+  p.draft.x=11;assert.match(C.draftSubmission(p).text,/X carriage/);
+  p.draft.x=12;p.clues.draftH=true;assert.equal(C.draftSubmission(p).ok,true);
+  assert.equal(JSON.stringify(p.draft),before);
+ }
+});
+
+test('optional archive cabinet selects, rejects wrong register, releases correct drawer; older discoveries migrate',()=>{
+ const p=C.fresh();assert.ok(C.validate(p));const a=p.mechanisms.archive;
+ assert.equal(C.archiveRelease(a),false);assert.equal(C.archiveSelect(a,2),true);assert.equal(C.archiveRelease(a),false);assert.equal(C.validate(p),false,'cannot manipulate unseen room');
+ const released={index:1,released:true};assert.ok(C.archiveSelect(a,1));assert.ok(C.archiveRelease(a));assert.deepEqual(a,released);assert.equal(C.archiveSelect(a,0),false);
+ const old=C.fresh();delete old.mechanisms;assert.ok(C.validate(old));C.upgrade(old);assert.deepEqual(old.mechanisms,C.mechanismInitial());
+ assert.equal(C.mechanismValid({mechanisms:{archive:{index:2,released:true}},visitedRooms:['ct-3c']}),false);
+ const legacy={clues:{bearingArchive:true},visitedRooms:['ct-3c'],relay:{m1:45,m2:135,open:true}};C.upgrade(legacy);assert.deepEqual(legacy.mechanisms.archive,released);
+});
+test('prerequisites are distinct from numerical failure',()=>{
+ const p=C.fresh();p.clues.draftC=true;for(const i of [2,0,1])C.draftSeat(p.draft,i);Object.assign(p.draft,{x:12,y:5,z:0});
+ assert.equal(C.draftSubmission(p).prerequisite,'Original traverse confirmed');
+ p.draft.x=11;assert.equal(C.draftSubmission(p).prerequisite,undefined);
+ const r=C.reductionInitial();assert.equal(C.reductionTrial(r,p.draft,'area').prerequisite,'Certificates missing');
+});
+test('workshop requires registration before securing both keepers, then releases optional record',()=>{
+ const w=C.mechanismInitial().workshop;assert.equal(C.workshopKeeper(w,'left'),false);assert.equal(C.workshopRelease(w),false);
+ assert.ok(C.workshopSlide(w,1));assert.equal(w.offset,0);assert.ok(C.workshopKeeper(w,'left'));assert.equal(C.workshopSlide(w,-1),false);assert.equal(C.workshopRelease(w),false);
+ assert.ok(C.workshopKeeper(w,'right'));assert.ok(C.workshopRelease(w));assert.equal(C.workshopKeeper(w,'left'),false);
+ const p=C.fresh();delete p.mechanisms.workshop;assert.ok(C.validate(p));C.upgrade(p);assert.deepEqual(p.mechanisms.workshop,C.mechanismInitial().workshop);
+});
+test('optional signal, float and vault mechanisms are bounded, repeatable and require visible room visit',()=>{
+ const p=C.fresh(),m=p.mechanisms;
+ assert.equal(C.aidRelease(m.signal,0),false);assert.ok(C.aidTurn(m.signal,1,3));assert.ok(C.aidTurn(m.signal,1,3));assert.ok(C.aidRelease(m.signal,0));assert.equal(C.aidTurn(m.signal,-1,3),false);
+ assert.equal(C.validate(p),false);p.visitedRooms.push('ct-4d');assert.ok(C.validate(p));
+ assert.equal(C.aidRelease(m.drain,1),false);C.aidTurn(m.drain,-1,2);assert.equal(m.drain.index,0);C.aidTurn(m.drain,1,2);assert.ok(C.aidRelease(m.drain,1));
+ assert.equal(C.mechanismValid(p),false);p.visitedRooms.push('ct-b1e');assert.ok(C.mechanismValid(p));
+ assert.equal(C.vaultReady(m.vault),false);C.vaultKeeper(m.vault,'left');assert.equal(C.vaultReady(m.vault),false);C.vaultKeeper(m.vault,'right');assert.ok(C.vaultReady(m.vault));
+ assert.equal(C.mechanismValid(p),false);p.visitedRooms.push('ct-b1b');assert.ok(C.mechanismValid(p));
+ assert.deepEqual(C.upgrade(JSON.parse(JSON.stringify(p))).mechanisms,m);
+});
+test('optional aids migrate from prior versions without losing evidence or imposing main route gates',()=>{
+ const p=C.fresh();delete p.mechanisms.signal;delete p.mechanisms.drain;delete p.mechanisms.vault;assert.ok(C.validate(p));C.upgrade(p);assert.equal(p.mechanisms.signal.index,2);assert.equal(p.mechanisms.drain.index,0);
+ const old={relay:{m1:45,m2:135,open:true},clues:{bearingArchive:true,draftWorkshop:true,underDrain:true},visitedRooms:['ct-3c','ct-2c','ct-b1e','ct-b1b'],vaultRecord:true};C.upgrade(old);
+ assert.equal(old.mechanisms.archive.released,true);assert.equal(old.mechanisms.workshop.released,true);assert.equal(old.mechanisms.drain.released,true);assert.ok(C.vaultReady(old.mechanisms.vault));
+ assert.deepEqual(Object.values(C.map).flatMap(r=>Object.values(r.exits)).filter(e=>e.gate).map(e=>e.gate).sort(),['bearingVerified','datumVerified','escapeRouteVerified','notCollapsed','productsVerified','traverseVerified','valeAccess','valeAccess','vaultRecord','vaultRecord'].sort());
+});
