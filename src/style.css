@@ -2230,13 +2230,6 @@ body {
 @media(max-height:500px){.mounted-actuator .photo-actuator-grip{height:52px;width:62px;min-width:62px}.mounted-actuator .actuator-alternative{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.mounted-actuator .actuator-arm{transition:none}}
 
-/* Illustrated but independently calibrated plates: no AI-generated figures carry readings. */
-.ink-plate{display:grid;grid-template-columns:minmax(100px,.78fr) minmax(160px,1.22fr);align-items:center;gap:.55rem;margin:.5rem 0}
-.ink-vignette{width:100%;aspect-ratio:1;background-image:url(assets/cartography/renaissance-studies.webp);background-size:300% 300%;background-repeat:no-repeat;mix-blend-mode:multiply;border:1px solid #ac8b5b55;border-radius:2px}
-.ink-vignette[data-study=bearing]{background-position:0 0}.ink-vignette[data-study=traverse]{background-position:50% 0}.ink-vignette[data-study=projection]{background-position:100% 0}
-.ink-vignette[data-study=angle]{background-position:0 50%}.ink-vignette[data-study=area]{background-position:50% 50%}.ink-vignette[data-study=registration]{background-position:100% 50%}
-.ink-vignette[data-study=drain]{background-position:0 100%}.ink-vignette[data-study=passage]{background-position:50% 100%}.ink-vignette[data-study=compass]{background-position:100% 100%}
-.ink-exact{min-width:0}.ink-exact svg{margin:0 auto;max-width:100%;height:auto}
 .evidence-vignette{width:100%;aspect-ratio:1;background-image:url(assets/cartography/evidence-closeups.webp);background-size:300% 300%;background-repeat:no-repeat;border:1px solid #947447;border-radius:2px;box-shadow:1px 2px 4px #4a321d55}
 .evidence-vignette[data-prop=dispatch]{background-position:0 0}.evidence-vignette[data-prop=rails],.evidence-vignette[data-prop=register]{background-position:50% 0}.evidence-vignette[data-prop=globe],.evidence-vignette[data-prop=compass]{background-position:100% 0}
 .evidence-vignette[data-prop=masonry]{background-position:0 50%}.evidence-vignette[data-prop=tag]{background-position:50% 50%}.evidence-vignette[data-prop=receipt]{background-position:100% 50%}
@@ -2259,14 +2252,6 @@ body {
 .authored-evidence[data-material=folded]{background-image:linear-gradient(90deg,transparent 49.5%,#80623a3d 50%,transparent 50.5%),url(assets/paper/field-paper.webp)}
 .authored-evidence[data-material=scrap]{background: #e7d8b6 url(assets/paper/paper-scrap.webp) center/100% 100%}
 @media(max-width:480px){.ink-plate{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.3rem}.evidence-record-layout{grid-template-columns:1fr}.evidence-record-layout aside .evidence-vignette{max-width:180px;margin:auto}.evidence-record-layout aside .ink-plate{display:grid}.note-context{width:28%}}
-/* Material closeups are actual surfaces, not baked-in text. */
-.authored-evidence:not(.open-book) header::before{content:'';float:right;width:58px;aspect-ratio:1;margin:0 0 .3rem .65rem;border:1px solid #947447;background-image:url(assets/cartography/document-surfaces.webp);background-size:200% 300%;background-position:100% 0;background-repeat:no-repeat}
-.authored-evidence[data-material=ledger] header::before{background-position:0 0}
-.authored-evidence[data-material=folded] header::before,.authored-evidence[data-material=margin] header::before{background-position:0 50%}
-.authored-evidence[data-material=scrap] header::before{background-position:100% 50%}
-.authored-evidence[data-material=receipt] header::before{background-position:0 100%}
-.authored-evidence[data-material=plate] header::before,.authored-evidence[data-material=tag] header::before{background-position:100% 100%}
-.authored-evidence header::after{content:'';display:block;clear:both}
 .ticket-reader-mouth{width:48px;height:30px;max-width:25%;background-image:url(assets/cartography/hardware-atlas.webp);background-size:300% 300%;background-position:100% 100%;background-repeat:no-repeat;border:0;box-shadow:none}
 .ticket-seated .ticket-reader-mouth::after{top:22%;left:20%;right:20%;height:13px}
 .ct-manual section>.ink-vignette{max-width:190px;margin:.5rem auto}
@@ -2274,3 +2259,59 @@ body {
 .authored-evidence .evidence-vignette[data-prop=tag]{max-width:220px;margin:.4rem auto}
 @media(max-width:480px){.vault-record-vignette{max-width:105px}.authored-evidence header::before{width:44px}}
 .scientific-note.authored-evidence>.evidence-vignette{max-width:210px;margin:.65rem auto}
+
+/* 0.2.31 — the record itself is the artwork, never a gallery of redundant props. */
+.authored-evidence:not(.open-book) header::before{content:none;display:none}
+.single-record{display:flow-root;max-width:620px;padding:clamp(1rem,3vw,1.75rem);line-height:1.6}
+.single-record h3{margin:.25rem 0 .65rem;color:#49331e}
+.record-kicker{font:600 .7rem/1.4 Georgia,serif;letter-spacing:.09em;text-transform:uppercase;color:#735332}
+.single-record p:last-child{margin-bottom:0}
+.single-record[data-material=ledger]{background-image:repeating-linear-gradient(0deg,transparent 0 27px,#987c4e1c 28px),url(assets/paper/field-paper.webp);border-left:6px solid #78573b}
+.folio-study{margin:0;min-width:0}
+.folio-study img{display:block;width:100%;height:auto;max-width:none;border:0;box-shadow:none;background:transparent}
+.single-record>.folio-study{float:right;width:44%;max-width:270px;margin:0 0 .3rem .8rem}
+.integrated-note{display:flow-root}
+.integrated-note>.folio-study{float:right;width:46%;max-width:340px;margin:0 0 .5rem .9rem;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.integrated-note .note-writing{display:contents}
+.integrated-note .note-equation{display:block;text-align:center;overflow-wrap:normal}
+.integrated-note .note-signature{clear:both}
+.integrated-book{padding:8% 9% 9%;gap:7%;min-height:0}
+.integrated-book .study-page{display:flex;flex-direction:column;justify-content:flex-start}
+.integrated-book .study-page .folio-study{width:100%;max-width:320px;margin:auto}
+.integrated-book .study-page p{font-size:.88em;margin-top:.5rem}
+.physical-plate{background:url(assets/cartography/engraved-plate.webp) center/100% 100% no-repeat;border:none;box-shadow:0 3px 8px #0008;padding:clamp(1.5rem,5vw,3rem) clamp(1.5rem,6vw,3.5rem);max-width:650px;color:#20180f}
+.physical-plate::before,.physical-plate::after{display:none}
+.physical-plate h3{color:inherit;text-transform:uppercase;font-size:1.05rem;margin:0 0 .7rem;letter-spacing:.065em;text-shadow:0 1px #ead19a}
+.physical-plate p{font-weight:700;color:inherit;font-size:1rem;text-align:center;text-shadow:0 1px 1px #f1d8a980}
+.physical-plate>.folio-study{max-width:230px;margin:.35rem auto}
+.jacket-surface{background:url(assets/cartography/archive-jacket.webp) center/100% 100% no-repeat!important;border:none!important;padding:12% 16% 13% 24%;max-width:600px;box-shadow:none}
+.jacket-copy{min-width:0;color:#322516}.jacket-copy h3{font-size:1.15rem;margin:.4rem 0 .8rem}
+.jacket-copy .archival-jacket{background:none;border:none;padding:0;max-width:100%;margin:.25rem 0}
+.jacket-copy .archival-jacket svg{display:block;width:100%;height:auto}
+@media(max-width:600px){
+ .integrated-book{display:block;background:#e9d8b3 url(assets/paper/field-paper.webp) center/cover;border:2px solid #9c8055;padding:1rem;filter:none}
+ .integrated-book .study-page{margin-top:.8rem;border-top:1px solid #a58b61;padding-top:.65rem}
+ .integrated-note>.folio-study,.single-record>.folio-study{float:none;width:100%;max-width:270px;margin:0 auto .6rem}
+ .jacket-surface{padding:12% 10% 14% 22%}
+}
+/* The precomposed book backgrounds include the precise diagram and ink study. */
+@media(min-width:601px){
+ .integrated-book[data-book-study]{aspect-ratio:4/3;background-size:100% 100%;padding:8% 9% 9%}
+ .integrated-book[data-book-study=bearing]{--doc-book:url(assets/cartography/book-bearing.webp)}
+ .integrated-book[data-book-study=traverse]{--doc-book:url(assets/cartography/book-traverse.webp)}
+ .integrated-book[data-book-study=area]{--doc-book:url(assets/cartography/book-area.webp)}
+ .integrated-book[data-book-study=registration]{--doc-book:url(assets/cartography/book-registration.webp)}
+ .integrated-book[data-book-study] .study-page .folio-study{opacity:0;flex:1;min-height:0;margin:0}
+ .integrated-book[data-book-study] .study-page p{margin:0}
+}
+.integrated-note>.folio-study{mix-blend-mode:normal;mask-image:radial-gradient(ellipse 75% 74% at center,#000 70%,transparent 100%)}
+.photographic-service-lock{max-width:650px;gap:.55rem}
+.photographic-service-lock .vale-lock-object{width:100%;padding:0;overflow:hidden;display:block;border:1px solid #a88654;border-radius:4px;touch-action:pan-y}
+.photographic-service-lock .vale-lock-object>img{width:100%;height:auto;display:block}
+.photographic-service-lock .vale-lock-key{width:28%;left:4.4%;top:34%;transform-origin:99% 50%;transform:rotate(0deg)}
+.photographic-service-lock #valeHatchStatus{color:#e8d8b6;line-height:1.5;padding:.3rem 0;margin:0}
+.physical-plate .tower-loupe{background:transparent;border:none;box-shadow:none}
+.integrated-book[data-book-study] .study-page h3{margin-top:0}
+.jacket-surface{padding-right:19%;padding-left:25%}
+.integrated-note>.folio-study{max-width:300px}
+@media(max-width:600px){.integrated-note>.folio-study{max-width:250px}.jacket-surface{padding:14% 20% 16% 24%}}

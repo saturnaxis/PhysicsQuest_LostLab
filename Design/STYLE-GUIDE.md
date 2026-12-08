@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.30
+Last reviewed release: v0.2.31
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -419,3 +419,9 @@ Use physical folder/folio, book, receipt, worn folded sheet and scrap identities
 
 ### Finishing treatment (v0.2.30)
 Use individually framed, detailed historical instrument studies with exact live diagrams alongside. Tie each non-conversational clue to a material and subject. A photo-mounted actuator may be a native button semantically, but show a physical grip that follows the gesture; retain the secondary keyboard/tap control and existing model gate. Never use generated engineering art as quantitative data. Keep Chapter 4 frozen; validate on desktop and portrait/landscape before freezing Chapter 2.
+
+### Integrated documentary art — v0.2.31
+- The document is the surface: use one readable paper, book, folder or metal plate, never a decorative thumbnail of another copy of the same artifact.
+- Show illustration only where it explains a device, geometry, provenance, or an environmental observation. A short record can be text alone.
+- Place precise schematic linework and pen studies on the same paper surface, with live text and equations arranged alongside or around them. On a book spread, reserve the illustration page; on narrow screens, reflow rather than shrinking the text. Do not infer calibrated data from generated art.
+- Photographic mechanical state variants must show the actual changed part, not only a label or colored highlight. Preserve accessible alternatives and existing scientific gates.

@@ -1,6 +1,6 @@
-# Rolling release handoff — v0.2.30
+# Rolling release handoff — v0.2.31
 
-**Baseline:** v0.2.25 cumulative source; **current:** v0.2.30 cumulative source at ZIP root. Date: 2026-12-08. Preserve existing room IDs, scientific gates, receipts and checkpoint schema. No old files deleted. Attach this source ZIP when branching.
+**Baseline:** v0.2.30 cumulative source; **current:** v0.2.31 cumulative source at ZIP root. Date: 2026-12-08. Preserve existing room IDs, scientific gates, receipts and checkpoint schema. No old files deleted. Attach this source ZIP when branching.
 
 ## v0.2.24 packaged changes
 - Contextual prerequisite popups, drafting evidence feedback, sepia notebook studies and optional indexed Map Archive cabinet.
@@ -20,6 +20,10 @@
 
 ## v0.2.30 packaged changes
 - Renaissance engineering plates, context-specific documents and photographic mechanical actuator finishing pass.
+- Chapter 4 remains frozen; live browser and human pacing verification outstanding.
+
+## v0.2.31 packaged changes
+- Integrated documentary artwork, Python-composited vector folios and photographic brass plates and undercroft lock states.
 - Chapter 4 remains frozen; live browser and human pacing verification outstanding.
 
 ## v0.2.23 prior changes

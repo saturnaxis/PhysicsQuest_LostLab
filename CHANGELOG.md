@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.31
+
+- Integrated documentary artwork, Python-composited vector folios and photographic brass plates and undercroft lock states.
+- Existing numerical contracts, route map, checkpoints and Chapter 4 preserved. Local build and automated tests; live browser and student pacing remain pending.
+
 ## 0.2.30
 
 - Renaissance engineering plates, context-specific documents and photographic mechanical actuator finishing pass.
