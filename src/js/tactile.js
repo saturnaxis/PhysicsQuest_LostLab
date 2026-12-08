@@ -77,7 +77,7 @@ function bindMachinePart(svg,selector,{kind='linear',center=[0,0],step=24,previe
 function bindDetailMechanicalControls(root){
  if(!root?.querySelectorAll)return;
  const leverIds=['ctClamp','ctSight','ctBearingVerify','ctShutter','mazeLatch','draftVerify','prodVerify','escapeVerify','houseCertify','pressLever','engageGenerator','applyTraction','tramLine','tramGate','tramBrake','galleryHandle','rearOpen','timerBolt','clockCabinet','isolateShort','routeLatch'];
- for(const id of leverIds){const n=root.querySelector('#'+id);if(n?.onclick&&!n.classList.contains('tactile-stroke'))bindMechanicalStroke(n,{direction:1,travel:()=>28});}
+ for(const id of leverIds){const n=root.querySelector('#'+id);if(n?.onclick&&!n.classList.contains('tactile-stroke')){bindMechanicalStroke(n,{direction:1,travel:()=>28});if(ctMountedLeverIds.has(id))mountPhysicalLever(n);}}
  for(const n of root.querySelectorAll('[data-dispatch]'))if(n.onclick&&!n.classList.contains('tactile-stroke'))bindMechanicalStroke(n,{direction:1,travel:()=>28});
  for(const [id,dir] of [['galleryLeft',-1],['galleryRight',1]]){const n=root.querySelector('#'+id);if(n?.onclick&&!n.classList.contains('tactile-stroke'))bindMechanicalStroke(n,{axis:'x',direction:dir,travel:()=>24});}
 }
@@ -87,4 +87,22 @@ function bindTicketDrags(root){
   const target=root.querySelector('#'+slip.dataset.ticketDrag);if(!target||target.disabled)continue;
   bindTactileDrag(slip,{activate:()=>target.click(),preview:(_,dx,dy)=>{slip.style.transform='translate('+dx+'px,'+dy+'px)';},clear:()=>slip.style.removeProperty('transform'),drop:e=>{const r=target.getBoundingClientRect();if(e.clientX>=r.left-12&&e.clientX<=r.right+12&&e.clientY>=r.top-12&&e.clientY<=r.bottom+12)target.click();}});
  }
+}
+
+// Photo-mounted actuator: preserve the original named validation control (including
+// all keyboard/focus and test hooks), but expose a moving full-size hardware grip.
+const ctMountedLeverIds=new Set(['ctClamp','ctSight','ctBearingVerify','ctShutter','mazeLatch','draftVerify','prodVerify','escapeVerify']);
+function mountPhysicalLever(n){
+ if(!n?.ownerDocument||n.closest('.mounted-actuator'))return;
+ const doc=n.ownerDocument, mount=doc.createElement('div'),grip=doc.createElement('button');
+ mount.className='mounted-actuator';mount.dataset.actuator=n.id;
+ n.parentNode.insertBefore(mount,n);mount.append(grip,n);
+ grip.type='button';grip.className='photo-actuator-grip';
+ grip.innerHTML='<span class="actuator-slot" aria-hidden="true"></span><img class="actuator-arm" src="assets/apparatus/industrial-lever.webp" alt="" draggable="false"><span class="actuator-pivot" aria-hidden="true"></span>';
+ const sync=()=>{grip.disabled=n.disabled||n.hidden;grip.setAttribute('aria-label',n.textContent.trim()||n.getAttribute('aria-label')||'Operate mechanism');mount.dataset.seated=String(n.disabled);};
+ const operate=()=>{if(!n.disabled&&!n.hidden)n.click();sync();};
+ bindMechanicalStroke(grip,{direction:1,travel:()=>Math.max(24,grip.getBoundingClientRect().height*.68),activate:operate,commit:operate});
+ n.classList.add('actuator-alternative');sync();
+ // Keep the physical indicator in sync if the underlying named action changes later.
+ if(typeof MutationObserver==='function'){const observer=new MutationObserver(sync);observer.observe(n,{attributes:true,attributeFilter:['disabled','hidden'],childList:true,characterData:true,subtree:true});}
 }

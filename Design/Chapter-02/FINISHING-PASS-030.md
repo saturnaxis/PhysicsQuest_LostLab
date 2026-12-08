@@ -1,0 +1,15 @@
+# v0.2.30 — Chapter 2 finishing pass
+Baseline is cumulative v0.2.29. The finishing pass closes the remaining artwork, document individuality and physical-control implementation items, subject to actual device playtesting.
+
+## Artwork
+- Nine newly illustrated Renaissance notebook studies (bearing telescope, traverse rails, projection arms, angular comparator, parallelogram linkage, registration strip, inspection valve, passage cross-section, compass/dividers). Illustrated art is separate from calibrated SVG; numbers, coordinates, equations and clues remain live and exact. No raster sketch supplies a measurement or new conclusion.
+- Nine physical evidence closeups (dispatch bell, strips, globe, masonry, support tag, receipts, jacket, docket, letter). Six paper/plate surface exemplars. 32 authored secondary evidence IDs now select material, specific context, and a relevant subject. Short lore notes use contextual closeups rather than repeating generic area diagrams; original evidence text is preserved.
+- Brass hardware atlas and independently moving transparent brass bolt photograph. Vault guides have brass texture and the actual bolt moves with the mouse/finger; shaft lock uses the same physical bolt image. Drain handwheel rotates a circular photographic wheel within the existing state model; workshop metal surfaces have material texture.
+- Eight principal Chapter 2 validation actions are exposed via photo-mounted lever grips, including major certificates and relay/passage actions. A completed stroke or accessible click/keyboard action invokes the existing named control exactly once; accepted state visually seats the grip. The actual mechanical validation, precision, tickets and prerequisite popups remain untouched. Ticket slots have a physical mouth with inserted paper visible.
+- Earlier tactile mechanisms remain compatible. No new mandatory actions or map changes. Chapter 4 remains byte-identical and deferred.
+
+## Image provenance
+All five new WebP assets were created with built-in image generation and optimized from their original PNGs: Renaissance plate atlas (nine separate period ink studies; no usable numerical data), evidence closeup atlas (nine physical props), document surface atlas (six blank period documents), hardware atlas (nine separate antinqued components), and transparent sliding bolt (isolated original brass bar based on the existing vault case). No external asset licence dependency. Generated atlases are used as individually framed subjects; live text is never generated as a bitmap.
+ 
+## Verification
+Inspect all new source images and subject positions. Automated tests cover all authored secondary presentations, nine live diagram companions, photo-mounted lever incomplete/complete/keyboard behavior, and physical artwork references. A desktop/portrait/landscape browser regression is provided in tests/finishing_pass.py; local browser execution is blocked if Chromium is missing. Record any remaining device visual, touch and human pacing checks separately; do not mark Chapter 2 as fully accepted until verified.

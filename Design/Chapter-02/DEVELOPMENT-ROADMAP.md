@@ -116,3 +116,6 @@ Player report: C → A → B seated and R=(12.00, 5.00, 0.00) m was correct, but
 
 ## v0.2.29 — cumulative document / tactile feedback release
 The v0.2.27–0.2.29 planned passes are combined into one numbered release, with no suffixes. Exact H/C folios, passage survey and conceptual plates, document surface differentiation, photo-derived case and cabinet states, latch/rotary/rail gestures, ticket drags, verification handles and selective earlier-chapter back-propagation. The accepted scientific problem, checkpoint compatibility and route gates remain unchanged. See TACTILE-DOCUMENT-IMPLEMENTATION-029.md for implemented scope and remaining visual/device acceptance. Chapter 4 remains frozen until Chapter 3 complete.
+
+## v0.2.30 finishing pass
+Detailed ink studies, clue-specific surfaces and prop imagery, physical lever grips and photographic moving bolt/wheel, ticket mouth feedback. See FINISHING-PASS-030.md. Pending desktop/mobile acceptance and student pilot; keep Chapter 4 deferred until Chapter 3 is complete.

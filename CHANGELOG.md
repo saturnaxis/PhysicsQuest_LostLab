@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.30
+
+- Renaissance engineering plates, context-specific documents and photographic mechanical actuator finishing pass.
+- Existing numerical contracts, route map, checkpoints and Chapter 4 preserved. Local build and automated tests; live browser and student pacing remain pending.
+
 ## 0.2.29
 
 - Tactile mechanical feedback, survey folios, period ink studies and earlier-chapter interaction back-propagation.

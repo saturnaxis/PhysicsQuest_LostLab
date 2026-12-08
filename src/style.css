@@ -2212,3 +2212,65 @@ body {
 #archiveLever.tactile-stroke{transform:rotate(calc(var(--mechanical-travel,0)*22deg));transform-origin:50% 85%}
 #archiveDrawer.tactile-stroke{transform:translateY(calc(var(--mechanical-travel,0)*8px))}
 .vale-lock-key{transform-origin:50% 45%}
+
+/* v0.2.30: a real photographic lever arm in a fixed machine mounting.
+   Original labelled controls remain secondary accessible alternatives. */
+.mounted-actuator{display:flex;align-items:stretch;gap:.45rem;max-width:100%;width:fit-content;padding:3px;border:1px solid #a48b55;border-radius:5px;background:linear-gradient(110deg,#26342c,#18231e);box-shadow:inset 0 0 4px #050d09;min-width:0}
+.mounted-actuator .photo-actuator-grip{position:relative;isolation:isolate;width:82px;height:70px;min-width:74px;min-height:48px;flex:none;padding:0;border:1px solid #8b7449;border-radius:5px;background:radial-gradient(ellipse at 45% 15%,#66715b,#283a2d 67%);box-shadow:inset 0 0 7px #152019;touch-action:none;cursor:grab}
+.mounted-actuator .photo-actuator-grip:active{cursor:grabbing}
+.mounted-actuator .actuator-slot{position:absolute;left:43%;top:10%;width:15%;height:72%;border:1px solid #a9915a;border-radius:12px;background:#1c241c;box-shadow:inset 0 2px 3px #070d08}
+.mounted-actuator .actuator-arm{position:absolute;height:77%;width:20%;object-fit:contain;left:40%;bottom:12%;transform-origin:50% 92%;transform:rotate(calc(-30deg + var(--mechanical-travel,0)*65deg));filter:drop-shadow(2px 2px 2px #101510);pointer-events:none}
+.mounted-actuator[data-seated=true] .actuator-arm{transform:rotate(35deg)}
+.mounted-actuator .actuator-pivot{position:absolute;left:43%;bottom:8%;width:16%;aspect-ratio:1;border:1px solid #614a2b;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ead398,#9c763e 60%,#4e361e);pointer-events:none}
+.mounted-actuator .actuator-alternative{min-width:0;align-self:center;max-width:12rem;background:#cbb079;color:#261d11;border:1px solid #82663b;padding:.4rem .45rem;font-size:.77rem;white-space:normal;line-height:1.2;text-align:left}
+.mounted-actuator .actuator-alternative::before{display:none}
+.mounted-actuator .photo-actuator-grip:focus-visible,.mounted-actuator .actuator-alternative:focus-visible{outline:2px solid #f4e8b0;outline-offset:2px}
+.ticket-reader-mouth{display:block;position:relative;width:40px;max-width:22%;height:12px;flex:none;background:linear-gradient(#d7ba77 0 12%,#261e12 15% 72%,#a67a43 78%);border:1px solid #80653b;border-radius:3px;box-shadow:inset 0 1px 2px #1e170f}
+.ticket-seated .ticket-reader-mouth::after{content:'';position:absolute;left:15%;right:15%;height:10px;top:-5px;background:#e6d9af;border:1px solid #9e8355;box-shadow:1px 2px 3px #342916;transform:rotate(-3deg)}
+@media(max-height:500px){.mounted-actuator .photo-actuator-grip{height:52px;width:62px;min-width:62px}.mounted-actuator .actuator-alternative{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.mounted-actuator .actuator-arm{transition:none}}
+
+/* Illustrated but independently calibrated plates: no AI-generated figures carry readings. */
+.ink-plate{display:grid;grid-template-columns:minmax(100px,.78fr) minmax(160px,1.22fr);align-items:center;gap:.55rem;margin:.5rem 0}
+.ink-vignette{width:100%;aspect-ratio:1;background-image:url(assets/cartography/renaissance-studies.webp);background-size:300% 300%;background-repeat:no-repeat;mix-blend-mode:multiply;border:1px solid #ac8b5b55;border-radius:2px}
+.ink-vignette[data-study=bearing]{background-position:0 0}.ink-vignette[data-study=traverse]{background-position:50% 0}.ink-vignette[data-study=projection]{background-position:100% 0}
+.ink-vignette[data-study=angle]{background-position:0 50%}.ink-vignette[data-study=area]{background-position:50% 50%}.ink-vignette[data-study=registration]{background-position:100% 50%}
+.ink-vignette[data-study=drain]{background-position:0 100%}.ink-vignette[data-study=passage]{background-position:50% 100%}.ink-vignette[data-study=compass]{background-position:100% 100%}
+.ink-exact{min-width:0}.ink-exact svg{margin:0 auto;max-width:100%;height:auto}
+.evidence-vignette{width:100%;aspect-ratio:1;background-image:url(assets/cartography/evidence-closeups.webp);background-size:300% 300%;background-repeat:no-repeat;border:1px solid #947447;border-radius:2px;box-shadow:1px 2px 4px #4a321d55}
+.evidence-vignette[data-prop=dispatch]{background-position:0 0}.evidence-vignette[data-prop=rails],.evidence-vignette[data-prop=register]{background-position:50% 0}.evidence-vignette[data-prop=globe],.evidence-vignette[data-prop=compass]{background-position:100% 0}
+.evidence-vignette[data-prop=masonry]{background-position:0 50%}.evidence-vignette[data-prop=tag]{background-position:50% 50%}.evidence-vignette[data-prop=receipt]{background-position:100% 50%}
+.evidence-vignette[data-prop=jacket]{background-position:0 100%}.evidence-vignette[data-prop=docket]{background-position:50% 100%}.evidence-vignette[data-prop=letter]{background-position:100% 100%}
+.authored-evidence{position:relative;max-width:760px;min-width:0;overflow-wrap:anywhere}
+.authored-evidence header{border-bottom:1px solid #a98c61;margin-bottom:.8rem;padding-bottom:.3rem}
+.authored-evidence header small,.folio-kicker{font:600 .7rem Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#705331}
+.authored-evidence header h3{margin:.2rem 0;font-size:1.2rem}
+.authored-evidence footer{border-top:1px solid #b8a078;padding-top:.5rem;font:italic .75rem Georgia,serif;color:#6e5334}
+.evidence-record-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(100px,.65fr);gap:.85rem;align-items:center}.evidence-record-layout aside{min-width:0}
+.evidence-record-layout aside .ink-plate{display:block}.evidence-record-layout aside .ink-vignette{margin-bottom:.5rem}
+.evidence-observation .evidence-vignette{max-width:330px;margin:.5rem auto}
+.authored-evidence[data-material=order]{border:3px double #927653;background-color:#ead9b5}
+.authored-evidence[data-material=margin]{border-left:3px solid #956847;background-image:linear-gradient(90deg,#95684722,transparent 12%),url(assets/paper/field-paper.webp)}
+.authored-evidence[data-material=docket]{border:1px solid #a88a5d;background-image:repeating-linear-gradient(0deg,transparent 0 27px,#92724825 28px),url(assets/paper/field-paper.webp)}
+.authored-evidence[data-material=jacket]{border:5px solid #ac946a;background:#e4d0a5 url(assets/paper/field-paper.webp) center/cover}
+.authored-evidence[data-material=notice]{border:2px solid #8d8064;background-color:#e0d6bb}
+.authored-evidence[data-material=tag]{max-width:510px}
+.note-context{float:right;width:min(30%,135px);margin:0 0 .6rem .75rem}
+.authored-evidence[data-material=folded]{background-image:linear-gradient(90deg,transparent 49.5%,#80623a3d 50%,transparent 50.5%),url(assets/paper/field-paper.webp)}
+.authored-evidence[data-material=scrap]{background: #e7d8b6 url(assets/paper/paper-scrap.webp) center/100% 100%}
+@media(max-width:480px){.ink-plate{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.3rem}.evidence-record-layout{grid-template-columns:1fr}.evidence-record-layout aside .evidence-vignette{max-width:180px;margin:auto}.evidence-record-layout aside .ink-plate{display:grid}.note-context{width:28%}}
+/* Material closeups are actual surfaces, not baked-in text. */
+.authored-evidence:not(.open-book) header::before{content:'';float:right;width:58px;aspect-ratio:1;margin:0 0 .3rem .65rem;border:1px solid #947447;background-image:url(assets/cartography/document-surfaces.webp);background-size:200% 300%;background-position:100% 0;background-repeat:no-repeat}
+.authored-evidence[data-material=ledger] header::before{background-position:0 0}
+.authored-evidence[data-material=folded] header::before,.authored-evidence[data-material=margin] header::before{background-position:0 50%}
+.authored-evidence[data-material=scrap] header::before{background-position:100% 50%}
+.authored-evidence[data-material=receipt] header::before{background-position:0 100%}
+.authored-evidence[data-material=plate] header::before,.authored-evidence[data-material=tag] header::before{background-position:100% 100%}
+.authored-evidence header::after{content:'';display:block;clear:both}
+.ticket-reader-mouth{width:48px;height:30px;max-width:25%;background-image:url(assets/cartography/hardware-atlas.webp);background-size:300% 300%;background-position:100% 100%;background-repeat:no-repeat;border:0;box-shadow:none}
+.ticket-seated .ticket-reader-mouth::after{top:22%;left:20%;right:20%;height:13px}
+.ct-manual section>.ink-vignette{max-width:190px;margin:.5rem auto}
+.vault-record-vignette{max-width:190px;float:right;margin:0 0 .65rem .8rem}
+.authored-evidence .evidence-vignette[data-prop=tag]{max-width:220px;margin:.4rem auto}
+@media(max-width:480px){.vault-record-vignette{max-width:105px}.authored-evidence header::before{width:44px}}
+.scientific-note.authored-evidence>.evidence-vignette{max-width:210px;margin:.65rem auto}
