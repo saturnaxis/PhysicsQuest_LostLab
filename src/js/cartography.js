@@ -32,7 +32,15 @@ function loadTower(mode){try{const p=ctSessions.get(mode)??JSON.parse(localStora
 function saveTower(){if(!ctState)return;if(ctInArrival){arrival.tower=ctState;arrival.room='tower';saveArrival();return;}ctSessions.set(expeditionMode,ctState);try{localStorage.setItem(ctKey(expeditionMode),JSON.stringify(ctState));if(expeditionMode==='campaign')localStorage.setItem(ctCampaignKey,'true');}catch{storageOK=false;}}
 function towerLegacyActive(){try{return localStorage.getItem(ctCampaignKey)==='true'&&!!loadTower('campaign');}catch{return false;}}
 function openTower(mode, campaignArrival=false, restored=null){showGame();houseState=null;ctInArrival=campaignArrival;expeditionMode=mode;ctState=Cartography.upgrade(restored??(campaignArrival?arrival.tower:loadTower(mode))??Cartography.fresh());refreshTowerClues();setActiveHouse(false);menu.close();saveTower();renderTower();$('room').focus();}
-function enterTowerFromHouse(){if(houseState?.location.room!=='tower-landing'||!houseDone(houseState).every(Boolean))return;const mode=expeditionMode;const embedded=arrivalHouseActive;saveHouse();openTower(mode,embedded);}
+function enterTowerFromHouse(){
+ if(houseState?.location.room!=='tower-landing'||!houseDone(houseState).every(Boolean))return;
+ const mode=expeditionMode,embedded=arrivalHouseActive;
+ const stored=Cartography.upgrade(embedded?(arrival.tower??Cartography.fresh()):(loadTower(mode)??Cartography.fresh()));
+ stored.location={room:'ct-4a'};
+ if(!stored.visitedRooms.includes('ct-4a'))stored.visitedRooms.unshift('ct-4a');
+ saveHouse();
+ openTower(mode,embedded,stored);
+}
 function ctLog(kind,title,data){ctState.entries.push({kind,title,data,at:new Date().toISOString()});saveTower();}
 const revisedTowerClues=['manual','example','bearingManual','bearingVale','draftManual','draftVale','productsManual','underMethod','receivingDocket','bearingBrief','draftPlate','underAxes','underRepair'];
 function refreshTowerClues(){

@@ -94,6 +94,20 @@ Final Chapter 2 scope lock at creator direction. Source cumulative, 12 redundant
 Creator supplied locked v0.2.34 and revised Chapter 3 design. Adopted 17-room topology and measurement fidelity. Implemented MO-P1/MO-S2, direct assignment, validated Tower departure continuation, separate envelope 6 and temporary art. Both arrivals, desktop/portrait/short landscape P1 and checkpoint browser tests passed using embedded Chromium storage shim. 178 Node tests pass; Chapter 4 protected. Next v0.3.01 P2/MO-S1. Exact context measurements unavailable; branch using cumulative ZIP and handoff.
 
 
+## v0.3.02 — 2026-12-09
+
+Creator requested a second Chapter 1 and transition audit after testing the presentation pass. Reworked the collar bench and pulse divider into denser desktop/tablet layouts, replaced the divider knob with tumbler entry, and moved solved timing-strip and generator-record reveals into separate popups so completed dialogs do not force scrolling. Widened the Chapter 1 completion field log, removed the tower-landing placeholder paper overlay, retuned the three tower-landing evidence hotspots, and fixed the linked Chapter 1 → Chapter 2 continuation so tram arrival always enters Cartography Tower at the top landing instead of restoring an unrelated in-progress room. 180 automated tests pass. Museum functional stage unchanged; next Museum scope is v0.3.03 P2/MO-S1. Exact context measurements unavailable; source and handoff are authoritative.
+
+
 ## v0.3.01 — 2026-12-09
 
 Creator requested a limited Prologue/Chapter 1 presentation audit. Two explicit marginal annotations reformatted without changing stored evidence, dates or authors. Certification, timer and other apparatus windows reflowed for laptop/tablet; phone scrolling remains. 180 automated tests pass, final reduced-media embedded Chromium checks pass at 1280×720, 1024×768, 820×1180 and 390×844; full-size final rerun stalled after initial successful checks. Museum functional stage unchanged. Next v0.3.02 implements P2/MO-S1; subsequent roadmap numbers advanced. Exact context measurements unavailable; source and handoff are authoritative.
+
+
+## v0.3.03 — 2026-12-09
+
+Creator requested Ground Floor projection and departure compaction and Museum carriage layout. Initial implementation shipped; the following audit identified narrow nested columns and overflow in completed states.
+
+## v0.3.04 — 2026-12-09
+
+Creator requested all three follow-up audits. Corrected Tower/Museum workspaces, physical marker grips, departure layouts and scene registration through Prologue and Chapters 1–3. Actual reduced-media browser audit includes 84 scene definitions at two viewport sizes, 115 apparatus-state measurements at five sizes, rejected and accepted projection, both valid Tower departure fixtures and real P1 interactions with desktop and emulated touch. No changes to models, map, scientific values, ticket or checkpoint schema, and no new media. Next functional stage v0.3.05 P2/MO-S1; Work starts at v0.3.08 under current roadmap. See WORKSPACE-AUDIT-304.md and RELEASE-VERIFICATION.txt.

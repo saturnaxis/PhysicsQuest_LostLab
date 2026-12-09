@@ -1,3 +1,37 @@
+# Rolling release handoff — v0.3.04
+
+**Comprehensive Workstation and Hotspot Audit** · 2026-12-09. Baseline v0.3.03. This is a corrective presentation/interaction release, not Museum P2.
+
+- All nine Tower and four available Museum workstations audited; layout and scene corrections are described in [the audit](WORKSPACE-AUDIT-304.md). Reusable two-column reduction console and compact Museum station/rail/strip/comparator layout. Keep temporary room art separate from scientific state; distinct draggable stop handle lanes use the same exact rail coordinates.
+- Room-by-room registration through Prologue and Chapters 1–3, preserving the original routes and evidence identifiers. Both committed departure panels use a uniform action grid. No Chapter 4 files or media changed.
+- Test with `npm test`, `npm run build`, `python tests/workspace_audit.py` (Chromium + Playwright + Pillow). The browser audit uses reduced-media embedded source and test-only rendering fixtures, plus actual mouse/touch gameplay. Full-media final browser testing, real devices, student pacing and deployment remain unverified.
+- Next functional release: **v0.3.05 — Incline Recording and Trace Reader (P2/MO-S1)**. P3 v0.3.06, P4 v0.3.07; Work v0.3.08–0.3.10. See latest Chapter-03 roadmap update.
+
+### Branch prompt
+Continue from cumulative v0.3.04. Read the governing Design files and revised Chapter-03 dossier. Implement P2/MO-S1 only with approved data, three-reflector optical keeper release, recording drum, trace reader, cursors and tangent arm. Preserve both Museum entry routes, P1, exact measurement and ticket contracts, earlier checkpoints and frozen Chapter 4. Follow the workstation acceptance rules. Package and test cumulative release.
+
+---
+
+## Archived v0.3.02 handoff
+
+# Rolling release handoff — v0.3.02
+
+**Chapter 1 Workspace and Tower Handoff Corrective Pass** · 2026-12-09. Baseline v0.3.01. Corrective UI/state release, not Museum P2. No repository files removed.
+
+- Scope approved by creator: finish the Chapter 1 laptop/tablet presentation cleanup, separate solved-state record reveals into their own popups, audit the Cartography Tower arrival hotspots, and correct the linked tower-entry resume behavior. Preserve puzzle content, measurement models, dependencies, tickets and checkpoints.
+- Source changes scoped primarily to `src/js/instrument-house.js`, `src/js/house-extension.js`, `src/js/cartography.js`, `src/style.css`, and one landing-art regression test. Chapter 1 evidence strings and journal exports remain unchanged.
+- Collar fitting bench and pulse divider now use denser two-column responsive layouts; the divider uses digit tumblers instead of the rotary knob. Solved timing-strip and generator-record reveals open as separate popups to prevent completed dialogs from becoming scroll frames.
+- Tower landing no longer draws placeholder paper overlays. The three evidence hotspots were retuned against the physical scene. Entering Cartography Tower from the Chapter 1 tram now always starts at the top arrival room (`ct-4a`) even if the player has prior Chapter 2 progress elsewhere.
+- All 180 Node tests pass. No live device or GitHub deployment verification was run in this pass. See `RELEASE-VERIFICATION.txt`.
+- Museum source, both arrivals, P1, ticket, model, checkpoint contracts and temporary art are unchanged. Chapter 2 and Chapter 4 remain protected. Next **v0.3.03 — Incline Recording and Trace Reader**, P2 and MO-S1 only. Subsequent milestones move one numeric release forward; do not add unrelated changes.
+
+### Branch prompt
+Continue from cumulative v0.3.02. Read the governing Design docs and Chapter-03 revised dossier and the archived v0.3.01 handoff below. Implement P2 and MO-S1 only in v0.3.03, preserving P1, both arrival routes, measurement rules, all prior checkpoint formats, frozen Chapter 4 and creator-approved early-chapter layouts. Package source, playable HTML, web ZIP, context and verification.
+
+---
+
+## Archived v0.3.01 handoff
+
 # Rolling release handoff — v0.3.01
 
 **Prologue Marginalia and Instrument House Workspace Refinement** · 2026-12-09. Baseline v0.3.00. Corrective presentation release, not Museum P2. No repository files removed.

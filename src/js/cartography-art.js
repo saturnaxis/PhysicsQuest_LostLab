@@ -407,9 +407,9 @@ const ctArtRegistry = {
       ],
       "productsDocket": [
         70,
-        60,
+        59.3,
         12,
-        6
+        5.5
       ]
     },
     "lamps": {
@@ -468,9 +468,9 @@ const ctArtRegistry = {
       ],
       "groundHarlan": [
         72,
-        60,
+        58.5,
         14,
-        8
+        6
       ]
     },
     "lamps": {}

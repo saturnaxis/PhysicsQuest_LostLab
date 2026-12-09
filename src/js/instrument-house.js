@@ -314,6 +314,7 @@ function houseHints() {
 function openHouseDetail(title, contents, apparatus = true) {
     houseDetail.classList.toggle('apparatus-frame', apparatus);
     $('houseDetailTitle').textContent = title;
+    $('houseDetailBody').classList.remove('mo-detail');
     $('houseDetailBody').innerHTML = contents;
     houseDetail.showModal();
     bindDigitReels();
@@ -563,15 +564,25 @@ function houseTime() {
             <div class="access-cover hinged-cover" aria-hidden="true"><span>Divider inspection</span></div>
           </div>
           <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
-          <div class="divider-housing"><span class="metal-tag">Input pulses per output</span><output id="houseDivider" for="houseDividerKnob"></output>
-          <button type="button" id="houseDividerKnob" class="divider-knob" aria-label="Increase pulse divider. Use arrow keys or drag to adjust." ${solved ? 'disabled' : ''}>${knobArtwork()}</button>
+          <div class="divider-housing divider-setting"><output id="houseDivider" for="houseDividerDigits"></output>
+          ${digitReels('houseDividerDigits', 'Input pulses per output', 2, 0, houseState.divider, Boolean(solved))}
           </div>
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
           <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
           </div>
-        </form><p id="houseTimeResult" role="status"></p><div class="timing-print" id="timingPrint" ${solved?"":"hidden"}><span class="print-slot" aria-hidden="true"></span><div class="printed-timing" id="printedTiming">${solved?`Reference interval · ${fmt(HousePhysics.time(spec,solved.divider,solved.predicted).measured/100)} s`:""}</div></div><button type="button" class="clock-compartment" id="timingArchiveDrawer" ${solved?'':'hidden'}>Open released timing strip drawer</button><div id="timingArchiveNote" class="drawer-note" hidden></div>`);
+        </form><p id="houseTimeResult" role="status"></p><div class="house-solved-actions" ${solved?"":"hidden"}><button type="button" class="clock-compartment" id="timingPrint">Inspect printed timing strip</button><button type="button" class="clock-compartment" id="timingArchiveDrawer">Inspect released timing strip drawer</button></div>`);
     houseFeedback('houseTimeResult', houseState.lastTime);
-    $('timingArchiveDrawer').onclick=()=>{const text='18 October · The bench timer counted an extra interval before the carriage shutter opened. Compare the original carriage marks before assigning a cause. — M. Vale';$('timingArchiveNote').hidden=false;$('timingArchiveNote').textContent=text;if(!houseState.timingRecordRead){houseState.timingRecordRead=true;houseLog('Observation','Archived timing strip',text);}stationAmbient.cue('paper');};
+    $('timingPrint').onclick=()=>{
+        const measured=houseState.timing?HousePhysics.time(spec,houseState.timing.divider,houseState.timing.predicted).measured:null;
+        openHouseDetail('Printed timing strip', `<div class="arrival-official-record"><p>Reference interval · ${measured===null?'—':fmt(measured/100)} s</p></div>`, false);
+        stationAmbient.cue('printer');
+    };
+    $('timingArchiveDrawer').onclick=()=>{
+        const text='18 October · The bench timer counted an extra interval before the carriage shutter opened. Compare the original carriage marks before assigning a cause. — M. Vale';
+        if(!houseState.timingRecordRead){houseState.timingRecordRead=true;houseLog('Observation','Archived timing strip',text);}
+        openHouseDetail('Released timing strip drawer', `<div class="arrival-field-record">${earlyRecordMarkup(text)}</div>`, false);
+        stationAmbient.cue('paper');
+    };
     setLoupe(loupeEnabled);
     $('timerBolt').onclick = () => {
         houseState.timerCoverOpen = true;
@@ -580,16 +591,26 @@ function houseTime() {
         $('timerBolt').setAttribute('aria-expanded', 'true');
         $('timerBolt').disabled = true;
         setLoupe(loupeEnabled);
-        (solved ? $('closeHouseDetail') : $('houseDividerKnob')).focus();
+        (solved ? $('closeHouseDetail') : $('houseDividerDigits').closest('[data-digits]')?.querySelector('.digit-cylinder') || $('closeHouseDetail')).focus();
         stationAmbient.cue('latch');
     };
-    const knob = $('houseDividerKnob');
     const dividerOutput = $('houseDivider');
-    const readDivider = () => Number(houseState.divider) || 1;
+    const dividerInput = $('houseDividerDigits');
+    const readDivider = () => {
+        const typed = Number.parseInt(dividerInput.value, 10);
+        if (Number.isFinite(typed) && typed >= 1) return Math.min(99, typed);
+        return Math.max(1, Number(houseState.divider) || 1);
+    };
     const paintDivider = () => {
-        dividerOutput.value = String(readDivider());
-        knob.style.setProperty('--knob-turn', `${readDivider() * 2.7}deg`);
-        const n=readDivider();
+        const n = Math.max(1, Math.min(99, Number(houseState.divider) || 1));
+        dividerOutput.value = `${n} input ${n===1?'pulse':'pulses'} → 1 output pulse`;
+        dividerInput.value = String(n).padStart(2, '0');
+        const reels = dividerInput.closest('[data-digits]')?.querySelectorAll('.digit-cylinder') ?? [];
+        String(n).padStart(2, '0').split('').forEach((digit, index) => {
+            if (!reels[index]) return;
+            reels[index].textContent = digit;
+            reels[index].setAttribute('aria-valuenow', digit);
+        });
         $('pulseStrip').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===n-1?'output-pulse':''}" style="--pulse-index:${i}"></i>`).join('');
         $('pulseCountReadout').textContent=`${n} input ${n===1?'pulse':'pulses'} → 1 output pulse`;
     };
@@ -599,18 +620,7 @@ function houseTime() {
         saveHouse();
     };
     paintDivider();
-    let pointerStart;
-    knob.addEventListener('pointerdown', () => { pointerStart = readDivider(); });
-    knob.onclick = event => {
-        if (!event.detail || readDivider() === pointerStart) setDivider(readDivider() + 1);
-    };
-    knob.onkeydown = event => {
-        const amount = {ArrowUp: 1, ArrowRight: 1, ArrowLeft: -1, ArrowDown: -1}[event.key];
-        if (!amount) return;
-        event.preventDefault();
-        setDivider(readDivider() + amount);
-    };
-    bindDialPointer(knob, readDivider, setDivider, {step: 1, span: 98, perPixel: .25, enabled: () => !houseState.timing});
+    dividerInput.oninput = () => setDivider(dividerInput.value);
     $('housePrediction').oninput = event => {
         houseState.prediction = Math.round(event.currentTarget.valueAsNumber * 100);
         saveHouse();
@@ -651,7 +661,8 @@ function houseTime() {
         if (result.accepted) {
             for (const control of form.querySelectorAll('input, button, select')) control.disabled = true;
             $('timingArchiveDrawer').hidden=false;
-            $('timingPrint').hidden=false; $('printedTiming').textContent=`Reference interval · ${fmt(result.measured/100)} s`; stationAmbient.cue('printer');
+            $('timingPrint').hidden=false;
+            stationAmbient.cue('printer');
             updateHouseRoom();
             $('houseTimeResult').tabIndex = -1;
             $('houseTimeResult').focus();
@@ -902,12 +913,12 @@ const houseScenes = {
     },
     'certification-office': {
         art: 'assets/instrument-house/certification-office.webp', description: 'An iron seal press and open reference-instrument case on the oak desk. The left arch returns to Timing; the green door ahead leads to Generator.',
-        targets: [['Read certification docket', 'ih-certification', 63, 76, 13, 16, 4], ['Read seal press nameplate', 'ih-slot', 50, 56.3, 12, 3, 4], ['Read inspector’s log', 'ih-inspector', 28, 76, 13, 16],
+        targets: [['Read certification docket', 'ih-certification', 69.5, 76, 13, 16, 4], ['Read seal press nameplate', 'ih-slot', 50, 56.8, 12, 2.7, 4], ['Read inspector’s log', 'ih-inspector', 28, 76, 13, 16],
             ['Open certification press', 'certify', 50.5, 49.7, 15, 10.5, 4], ['Enter the Generator Room', 'generator-room', 77, 40, 15, 42]]
     },
     'reference-archive': {
         art: 'assets/instrument-house/reference-archive.webp', description: 'An open notebook on the foreground desk, brass pendulum on the right bench and shelves of scientific records. The left doorway returns to the Clock Hall.',
-        targets: [['Read pendulum notebook', 'ih-archive', 55, 32, 35, 33, 5], ['Inspect pendulum length scale', 'ih-scale', 86, 39, 10, 9], ['Read period reference mark', 'ih-period-mark', 76, 49, 10, 14],
+        targets: [['Read pendulum notebook', 'ih-archive', 54, 31, 32, 32, 5], ['Inspect pendulum length scale', 'ih-scale', 86, 39, 10, 9], ['Read period reference mark', 'ih-period-mark', 75.5, 49, 8, 12],
             ['Investigate pendulum dimensions', 'archive', 86, 51, 11, 15, 5]]
     }
 };
@@ -997,7 +1008,6 @@ function renderHouse() {
         <div class="scene-frame"><div class="scene house-scene" id="houseScene" data-room="${room}" data-view="${view}">
           <img src="${def.art}" alt="${def.description}${flight ? ' ' + flightNote(flight, view) : ''}" width="1536" height="1536">
           ${houseRepairOverlay(room)}
-          ${room === 'tower-landing' ? '<div class="tower-landing-documents" aria-hidden="true"><span class="tower-door-notice"></span><span class="tower-crew-slip"></span><span class="tower-platform-chart"></span></div>' : ''}
           ${flight ? `<span class="landing-plaque" aria-hidden="true">${house.rooms.find(entry=>entry.id===flight.to).title}</span>` : ""}
           ${["clock-hall","fitting-workshop","timing-workshop","certification-office","generator-room","tram-platform"].includes(room) ? '<span class="house-supply-glow" aria-hidden="true"></span>' : ""}
           ${room === 'tram-ride' ? '<img class="tram-boarding-art" src="assets/polish/tram-boarding.webp" alt="Inside the boarding carriage" aria-hidden="true"><span class="tram-crossing-vignette" aria-hidden="true"></span><span class="tram-arrival-sign">Southbound · Cartography Tower</span>' : ''}

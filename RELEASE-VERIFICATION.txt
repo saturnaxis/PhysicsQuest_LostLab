@@ -1,72 +1,26 @@
-Lost Laboratory v0.3.01 — verification
-Baseline: v0.3.00; presentation-only correction.
+Lost Laboratory v0.3.04 — verification
+Baseline v0.3.03. Corrective workstation and hotspot audit.
 
-PASS npm test: 180/180 (178 existing, 2 new).
-PASS npm run build: version.json and standalone generated.
-PASS source comparison: 249 unchanged runtime files (including all media, museum modules, Chapter 2 modules, Chapter 4 room and physics files). Changed only src/js/arrival.js, src/js/instrument-house.js, src/js/ui.js, src/style.css; no removals. Shared journal branch specifically checks Prologue/Chapter 1; new CSS selectors use early apparatus IDs/classes. No change to scientific models or save schemas.
-PASS first full-media embedded Chromium run at 1280x720: work order, signed margin, all twelve initial apparatus/discovery views, wrong and correct reference trials. Found final certificate overflow (705 vs 688px); corrected certificate layout afterward. Full-size final repeat stalled during browser operation; direct fake-host navigation was blocked by administrator. Not a full final full-media browser pass.
-PASS final reduced-media embedded Chromium run: same final JS/CSS/HTML, temporary test copy resized WebP images to max 400px and suppressed audio bytes; fonts retained, layout and interaction logic unchanged. Model-state fixture used to skip travel; actual press controls were clicked, including rejection, reference pass, slip insertion and certificate. Laptop/tablet viewports all fit audited windows, phone had no horizontal overflow. Real-device touch, optional expanded details, prolonged animation/audio, zoom, full campaign replay and GitHub Pages deploy remain unverified.
+PASS npm test: 180/180.
+PASS npm run build: v0.3.04 standalone, version.json.
+PASS Chapter 3 independent design validation (17 rooms, 21 reciprocal edges, both routes, exact dataset, relay combinations; P2–P4 still design-only).
+PASS reduced-media embedded Chromium: 115 rendered workstation states over five viewport sizes; 69 states at laptop/tablet sizes fit without scroll; no horizontal overflow at any tested size.
+PASS scene audit: 84 room/view definitions at desktop and phone sizes, 654 target instances, 5,886 sampled hit points. All passed; no pair overlap greater than 0.2 square percentage points (rounding tolerance). Dispatch rendered only by test fixture.
+PASS actual projection control: rejected incorrect digit, accepted corrected prediction, displayed receipt.
+PASS actual valid overland and underground departure fixtures: uniform four-button row and correct Museum entry.
+PASS actual Museum P1 mouse and emulated phone tap walkthroughs: gates, supply, datum, reference run, evidence, wrong and correct predictions, ticket collection, satchel, validated model state.
+PASS source comparison: no removed source files, all original media and scientific models unchanged; Chapter 4 physics, room modules, station content unchanged.
 
-Final reduced-media browser measurements (client vs scroll sizes, in CSS pixels):
-1280x720 work order: {'w': 738, 'h': 286, 'scrollH': 286, 'scrollW': 738}
-1280x720 clock: {'w': 1052, 'h': 493, 'scrollH': 493, 'scrollW': 1052}
-1280x720 caliper: {'w': 1058, 'h': 451, 'scrollH': 451, 'scrollW': 1058}
-1280x720 fit: {'w': 1052, 'h': 464, 'scrollH': 464, 'scrollW': 1052}
-1280x720 timer: {'w': 1052, 'h': 491, 'scrollH': 491, 'scrollW': 1052}
-1280x720 timer opened: {'w': 1052, 'h': 491, 'scrollH': 491, 'scrollW': 1052}
-1280x720 pendulum: {'w': 1052, 'h': 563, 'scrollH': 563, 'scrollW': 1052}
-1280x720 generator: {'w': 1052, 'h': 542, 'scrollH': 542, 'scrollW': 1052}
-1280x720 tram: {'w': 1052, 'h': 355, 'scrollH': 355, 'scrollW': 1052}
-1280x720 cabinet: {'w': 732, 'h': 608, 'scrollH': 608, 'scrollW': 732}
-1280x720 drawer: {'w': 732, 'h': 578, 'scrollH': 578, 'scrollW': 732}
-1280x720 signal: {'w': 732, 'h': 499, 'scrollH': 499, 'scrollW': 732}
-1280x720 grille: {'w': 732, 'h': 515, 'scrollH': 515, 'scrollW': 732}
-1280x720 press: {'w': 1052, 'h': 564, 'scrollH': 564, 'scrollW': 1052}
-1280x720 rejected reference: {'w': 1052, 'h': 630, 'scrollH': 630, 'scrollW': 1052}
-1280x720 accepted reference: {'w': 1052, 'h': 654, 'scrollH': 654, 'scrollW': 1052}
-1280x720 certified: {'w': 1052, 'h': 633, 'scrollH': 633, 'scrollW': 1052}
-1024x768 work order: {'w': 738, 'h': 286, 'scrollH': 286, 'scrollW': 738}
-1024x768 clock: {'w': 978, 'h': 493, 'scrollH': 493, 'scrollW': 978}
-1024x768 caliper: {'w': 984, 'h': 431, 'scrollH': 431, 'scrollW': 984}
-1024x768 fit: {'w': 978, 'h': 488, 'scrollH': 488, 'scrollW': 978}
-1024x768 timer: {'w': 978, 'h': 580, 'scrollH': 580, 'scrollW': 978}
-1024x768 timer opened: {'w': 978, 'h': 580, 'scrollH': 580, 'scrollW': 978}
-1024x768 pendulum: {'w': 978, 'h': 563, 'scrollH': 563, 'scrollW': 978}
-1024x768 generator: {'w': 978, 'h': 521, 'scrollH': 521, 'scrollW': 978}
-1024x768 tram: {'w': 978, 'h': 353, 'scrollH': 353, 'scrollW': 978}
-1024x768 cabinet: {'w': 732, 'h': 608, 'scrollH': 608, 'scrollW': 732}
-1024x768 drawer: {'w': 732, 'h': 578, 'scrollH': 578, 'scrollW': 732}
-1024x768 signal: {'w': 732, 'h': 499, 'scrollH': 499, 'scrollW': 732}
-1024x768 grille: {'w': 732, 'h': 515, 'scrollH': 515, 'scrollW': 732}
-1024x768 press: {'w': 978, 'h': 655, 'scrollH': 655, 'scrollW': 978}
-1024x768 certified: {'w': 978, 'h': 655, 'scrollH': 655, 'scrollW': 978}
-820x1180 work order: {'w': 738, 'h': 286, 'scrollH': 286, 'scrollW': 738}
-820x1180 clock: {'w': 774, 'h': 493, 'scrollH': 493, 'scrollW': 774}
-820x1180 caliper: {'w': 780, 'h': 421, 'scrollH': 421, 'scrollW': 780}
-820x1180 fit: {'w': 774, 'h': 596, 'scrollH': 596, 'scrollW': 774}
-820x1180 timer: {'w': 774, 'h': 599, 'scrollH': 599, 'scrollW': 774}
-820x1180 timer opened: {'w': 774, 'h': 599, 'scrollH': 599, 'scrollW': 774}
-820x1180 pendulum: {'w': 774, 'h': 641, 'scrollH': 641, 'scrollW': 774}
-820x1180 generator: {'w': 774, 'h': 465, 'scrollH': 465, 'scrollW': 774}
-820x1180 tram: {'w': 774, 'h': 347, 'scrollH': 347, 'scrollW': 774}
-820x1180 cabinet: {'w': 732, 'h': 608, 'scrollH': 608, 'scrollW': 732}
-820x1180 drawer: {'w': 732, 'h': 578, 'scrollH': 578, 'scrollW': 732}
-820x1180 signal: {'w': 732, 'h': 499, 'scrollH': 499, 'scrollW': 732}
-820x1180 grille: {'w': 732, 'h': 515, 'scrollH': 515, 'scrollW': 732}
-820x1180 press: {'w': 774, 'h': 716, 'scrollH': 716, 'scrollW': 774}
-820x1180 certified: {'w': 774, 'h': 716, 'scrollH': 716, 'scrollW': 774}
-390x844 clock: {'w': 347, 'h': 490, 'scrollH': 490, 'scrollW': 347}
-390x844 caliper: {'w': 353, 'h': 493, 'scrollH': 493, 'scrollW': 353}
-390x844 fit: {'w': 347, 'h': 395, 'scrollH': 395, 'scrollW': 347}
-390x844 timer: {'w': 347, 'h': 809, 'scrollH': 809, 'scrollW': 347}
-390x844 timer opened: {'w': 347, 'h': 809, 'scrollH': 809, 'scrollW': 347}
-390x844 pendulum: {'w': 347, 'h': 748, 'scrollH': 748, 'scrollW': 347}
-390x844 generator: {'w': 347, 'h': 574, 'scrollH': 574, 'scrollW': 347}
-390x844 tram: {'w': 347, 'h': 303, 'scrollH': 303, 'scrollW': 347}
-390x844 cabinet: {'w': 347, 'h': 551, 'scrollH': 551, 'scrollW': 347}
-390x844 drawer: {'w': 347, 'h': 312, 'scrollH': 312, 'scrollW': 347}
-390x844 signal: {'w': 347, 'h': 372, 'scrollH': 372, 'scrollW': 347}
-390x844 grille: {'w': 347, 'h': 273, 'scrollH': 273, 'scrollW': 347}
-390x844 press: {'w': 347, 'h': 824, 'scrollH': 1313, 'scrollW': 347}
-Early chapter layout and presentation checks passed.
+Limitations: browser navigation blocked by environment. Browser tests used embedded source with reduced media (images resized preserving aspect ratios, original fonts, suppressed audio), in-memory localStorage, test-only room/layout fixtures. Final full-media standalone build not replayed end-to-end; real-device touch, browser zoom, all alternate art state visual inspections, audio, full earlier-chapter campaign replay, student pacing and GitHub deployment remain unverified. Phone and short-landscape vertical scrolling intentionally allowed. No additional Museum investigation implemented.
 
+Changed baseline runtime paths:
+src/style.css
+src/js/museum-art.js
+src/js/pantheon.js
+src/js/instrument-house.js
+src/js/museum.js
+src/js/house-discovery.js
+src/js/ground.js
+src/js/cartography-art.js
+src/js/house-extension.js
+src/cartography-art-registration.json

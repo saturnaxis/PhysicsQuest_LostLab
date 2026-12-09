@@ -27,8 +27,24 @@ Proposed invariants: closed gate blocks dispatch; museum completion implies modu
 
 ## Implementation update — v0.3.00
 
-Pilot released. Next v0.3.01 implements P2 and MO-S1 only; use same map and independent model/state. Do not change P1 dataset or Chapter 2 content. See PILOT-IMPLEMENTATION.md and rolling handoff for runtime and verification.
+Pilot released. Next v0.3.03 implements P2 and MO-S1 only; use same map and independent model/state. Do not change P1 dataset or Chapter 2 content. See PILOT-IMPLEMENTATION.md and rolling handoff for runtime and verification.
 
 ## Implementation update — v0.3.01 corrective release
 
-The creator requested a presentation-only audit of earlier chapters. v0.3.01 is now assigned to that correction, with the original functional and production sequence retained and numeric versions advanced by one: P2/MO-S1 v0.3.02; P3 v0.3.03; P4 v0.3.04; environment/folios v0.3.05; sound/motion v0.3.06; acceptance/design lock v0.3.07. These later numbers are still indicative. No Museum apparatus or scope changed.
+The creator requested a presentation-only audit of earlier chapters. v0.3.01 is now assigned to that correction, with the original functional and production sequence retained and numeric versions advanced by one: P2/MO-S1 v0.3.03; P3 v0.3.04; P4 v0.3.05; environment/folios v0.3.06; sound/motion v0.3.07; acceptance/design lock v0.3.08. These later numbers are still indicative. No Museum apparatus or scope changed.
+
+
+## Authoritative implementation update — v0.3.04
+
+The three additional presentation and navigation corrections after v0.3.01 are v0.3.02 (Instrument House/Tower handoff), v0.3.03 (Ground Floor and Museum layout compaction), and v0.3.04 (comprehensive workspace and hotspot audit). These are not additional Museum investigations. Supersede the original proposed version numbers with the following sequence, preserving the approved numerical contracts and dependency order.
+
+| Version | Scope |
+|---|---|
+| v0.3.05 | Incline Recording and Trace Reader — P2/MO-S1 |
+| v0.3.06 | Vertical Motion and Chronometer Reference — P3 |
+| v0.3.07 | Trigger Synchronization and Timing Module — P4 |
+| v0.3.08 | Work: Museum Environment and Scientific Folios |
+| v0.3.09 | Work: Mechanical Sound and Motion Finishing |
+| v0.3.10 | Work: Museum Acceptance and Design Lock |
+
+All previous models, ticket contracts, and map topology remain authoritative. No weighted-platform implementation.

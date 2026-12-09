@@ -35,9 +35,9 @@ const pantheonSections = [
 ];
 // Each target covers the figure and its pedestal in source-image percentages.
 const statueTargets = [
-    [[8, 9, 22, 80], [70, 12, 25, 79]],
-    [[4, 9, 23, 77], [72, 10, 24, 77]],
-    [[1, 3, 21, 91], [77, 12, 22, 81]],
+    [[8, 9, 19.8, 80], [70, 12, 25, 79]],
+    [[4, 9, 17.7, 77], [72, 10, 24, 77]],
+    [[1, 3, 21, 91], [77.8, 12, 21.2, 81]],
     [[1, 10, 20, 81], [77, 15, 22, 77]]
 ];
 const pantheonLength = pantheonSections.length;

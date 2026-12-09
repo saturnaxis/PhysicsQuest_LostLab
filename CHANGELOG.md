@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.04 — Comprehensive Workstation and Hotspot Audit
+
+- Audit nine Tower workstations and four Museum workstations at five viewports, including completed receipts. Correct the projection, angular and area benches with a shared wide ledger/control console, full-width precision note, two projection registers, and physical lever; compact the Crown receipt and align both departure action rows.
+- Reflow the Museum datum, supply, escapement and carriage workstations; compact the indexed recording strip and place the physical certificate beside the comparator. Separate coincident stop handles into distinct drag lanes.
+- Inspect all 42 Tower rooms, 17 Instrument House rooms, eight Prologue views and 17 Museum room illustrations (including locked dispatch in a test-only fixture). Correct overlapping and visually displaced targets while retaining all evidence IDs, route ports and prerequisite logic. Restore the Chapter 1 arrival panel styling.
+- 180 existing Node tests pass; reduced-media Chromium audit checks 115 workstation states and 654 target instances at nine points each. Actual projection controls, both Tower departures and desktop/phone-tap Museum P1 walkthroughs pass. Scientific contracts, models, maps, checkpoint schemas and Chapter 4 unchanged.
+- Museum P2/MO-S1 resumes in 0.3.05. No new assets or audio.
+
+## 0.3.03 — Ground Floor and Museum Layout Compaction
+
+- Compact the Chapter 2 projection bench: split the working ledger into side-by-side known-quantity and reduction columns, keep the precision note below them, and place the p and q tumbler registers in a tighter three-column control block with the certification lever kept alongside them.
+- Realign the overland and underground departure panels into a consistent action row so Chapter Select, departure review/export controls and the Museum entry button stay grouped and evenly spaced.
+- Reflow the Chapter 3 reversible carriage dialog into a compact workspace: keep the rail display and shunt actions at the top, place the recording strip and comparator controls side by side, and reduce unnecessary scrolling on common laptop/tablet viewports.
+- Presentation-only corrective release. Scientific models, puzzle logic, progression and save compatibility remain unchanged. 180 automated tests pass. The next functional Museum investigation remains outside this release.
+
+## 0.3.02 — Chapter 1 Workspace and Tower Handoff Corrective Pass
+
+- Rework the collar fitting bench and pulse divider controller for laptop/tablet use: wider apparatus frame, denser two-column layouts, and tumbler-style divider entry instead of the rotary knob.
+- Move solved-state printed timing strip, released timing drawer and generator recorder note into separate popups so the completed apparatus dialogs stay on a single screen.
+- Widen the Chapter 1 completion field log, remove the tower-landing placeholder paper overlay, retune the three landing evidence hotspots to the physical scene, and preserve the tram return link.
+- Fix linked Chapter 1 → Chapter 2 continuation so entering Cartography Tower from the tram always starts at the top arrival room instead of resuming an old in-progress tower room.
+- Corrective UI/state release only. Museum functional scope remains at the v0.3.00 pilot. 180 automated tests pass. The next Museum functional release is deferred to v0.3.04.
+
 ## 0.3.01 — Prologue Marginalia and Instrument House Workspace Refinement
 
 - Render Vale’s generator log and Okafor’s dated work-order annotation in a separate handwritten margin; retain original evidence strings, dates, signatures and journal history. Separate author lines and signatures on early narrative papers and signed red/blue book pages.

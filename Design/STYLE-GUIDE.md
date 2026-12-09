@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.01
+Last reviewed release: v0.3.04
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -448,3 +448,8 @@ Each interactive clue should have a distinct purpose: new physics, numerical dat
 - Treat explicit marginalia as distinct handwritten annotations on the side of the parent paper; retain the date, attribution and canonical evidence text. On narrow phones, place the annotation beneath the main text with a margin rule rather than reducing handwriting to an illegible size. Standalone scraps with “margin note” in the title are not artificial two-column documents.
 - Design required scientific workspaces to fit a single laptop or tablet viewport, not as a vertically stacked phone-first form. Place the apparatus and controls side by side where practical; prioritize instrument readings, feedback, prerequisite state, physical actuation and reward. Keep optional calculations and extended evidence collapsed or independently inspectable.
 - Retain the phone scroll fallback and native zoom; never hide overflow to falsely satisfy a layout test. Verify initial, attempted, accepted and reward states at common laptop and tablet sizes.
+
+
+## Workstation and hotspot acceptance (v0.3.04)
+
+Design active and certified states together. On laptop and tablet, use width before adding vertical sections: arrange a graph or apparatus beside a ledger, divide ledger into known quantities and reduction setup, span the precision note, then place registers and the lever below. Keep evidence and ticket retrieval adjacent without obscuring the controls. Test at 1280×720, 1024×768 and 820×1180; keep touch-sized controls, avoid horizontal overflow at phone sizes, and allow vertical scrolling for short screens or enlarged text. Inspect actual post-feedback and post-certification rendering; mounted levers add their own footprint. For physical target registration, inspect the actual scene art and sample the interior and edges of each target with DOM hit-testing; test before and after state changes. Keep direction targets distinct from evidence and apparatus targets, retain accessible names, and do not modify the map to correct artwork. Separate coincident draggable markers into independently reachable grip lanes without changing their coordinates or the underlying model.

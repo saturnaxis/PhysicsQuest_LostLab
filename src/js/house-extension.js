@@ -5,7 +5,7 @@ const extensionScenes = {
         description: 'A guarded dynamo on the left, a split coupling on the shaft, tool tray and records in the foreground, and the roof stair ahead on the right.',
         targets: [['Read coupling service plate', 'ih-coupling', 50, 36, 18, 15],
             ['Inspect tool tray markings', 'ih-tool-tray', 43, 70, 25, 9],
-            ['Read generator shift log', 'ih-generator-log', 32, 90, 25, 14],
+            ['Read generator shift log', 'ih-generator-log', 31, 78.5, 19, 7],
             ['Inspect generator coupling', 'generator', 45, 52, 22, 15],
             ['Climb to the roof', 'tram-platform', 86, 40, 23, 47]]
     },
@@ -25,8 +25,8 @@ const extensionScenes = {
     'tower-landing': {
         art: 'assets/polish/tower-arrival.webp',
         description: 'The green and brass tram rests beside the stone Cartography Tower entrance. A landing notice is on the door, a crew slip on the carriage panel, and a route chart on the stone pier.',
-        targets: [['Read the landing notice', 'towernote', 73, 56, 13, 12],
-            ['Read alignment crew note', 'ih-tower-crew', 24, 63, 13, 12], ['Read south platform chart', 'ih-tower-map', 86, 52, 10, 12]]
+        targets: [['Read the landing notice', 'towernote', 73, 51, 12, 15],
+            ['Read alignment crew note', 'ih-tower-crew', 23, 62, 13, 11], ['Read south platform chart', 'ih-tower-map', 86, 52, 10, 12]]
     }
 };
 function stairScene(flight) {
@@ -52,7 +52,7 @@ function openGenerator() {
         <p class="machine-legend">The sleeve joins two aligned shafts. One clamp screw is secure; tighten the remaining captive screw with the matching wrench, then engage the drive.</p><div class="collar-tray" role="group" aria-label="Coupling tools">
           ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}><img class="spanner-profile" src="assets/apparatus/industrial-spanner.webp" alt="">${size.toFixed(1)} mm</button>`).join('')}
         </div>
-        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Tighten coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator?'disabled':''} aria-disabled="${Boolean(houseState.generator||!houseState.couplingSeated)}">Engage main drive</button><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button><div id="generatorRecordNote" class="drawer-note" hidden></div>
+        </div><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Tighten coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator?'disabled':''} aria-disabled="${Boolean(houseState.generator||!houseState.couplingSeated)}">Engage main drive</button><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button>
         <p id="generatorStatus" class="feedback ${houseState.generator ? 'good' : ''}" role="status">${houseState.generator ? 'Drive running. Power is available at the roof tram.' : ''}</p>`);
     let selected = null;
     const tools = [...houseDetail.querySelectorAll('[data-tool]')];
@@ -88,7 +88,12 @@ function openGenerator() {
         $('testGenerator').disabled=true; for(const tool of tools)tool.disabled=true;
         houseDetail.querySelector('.generator-interlocks span:last-child').textContent='Coupling tightened'; stationAmbient.cue('wrench-tighten');
     };
-    $('generatorRecord').onclick=()=>{const text='18 October · The main supply log records normal output until the emergency shutdown. The timing relay and bearing channel were logged separately. This does not establish which failed first. — E. Okafor';$('generatorRecordNote').hidden=false;$('generatorRecordNote').textContent=text;if(!houseState.generatorRecordRead){houseState.generatorRecordRead=true;houseLog('Observation','Generator incident trace',text);}stationAmbient.cue('paper');};
+    $('generatorRecord').onclick=()=>{
+        const text='18 October · The main supply log records normal output until the emergency shutdown. The timing relay and bearing channel were logged separately. This does not establish which failed first. — E. Okafor';
+        if(!houseState.generatorRecordRead){houseState.generatorRecordRead=true;houseLog('Observation','Generator incident trace',text);}
+        openHouseDetail('Recorder cabinet', `<div class="arrival-field-record">${earlyRecordMarkup(text)}</div>`, false);
+        stationAmbient.cue('paper');
+    };
     $('engageGenerator').onclick=()=>{
         if(houseState.generator)return;
         if(!houseState.couplingSeated||!houseState.certified||!houseState.timing||$('generatorDrive').classList.contains('tightening')) {
