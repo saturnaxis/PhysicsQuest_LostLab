@@ -1,14 +1,31 @@
-# Chapter 3 — Museum of Motion (concept)
-**Status:** proposed; no fixed layout, asset list, soundtrack or implemented physics contract. Stable existing registry ID `incline-railway`; display Museum of Motion. Do not invent progress or change the registry to make this playable before approval.
+# Chapter 3 — Museum of Motion
+**Implementation status: v0.3.00 functional pilot (2026-12-09).** The revised map and numerical contracts are approved by creator instruction. MO-P1 and MO-S2 are implemented. P2–P4 and MO-S1 remain design only; dispatch is inaccessible, and there is no chapter-completion flag. See [pilot implementation](PILOT-IMPLEMENTATION.md) and [release handoff](../RELEASE-HANDOFF.md). The following is the retained approved design dossier, whose proposed wording describes the original design stage.
 
-Course: PHYS 2425 motion in one dimension, [course homepage](https://saturnaxis.github.io/IntroPhysics/home.html). Reopen actual chapter notes when designing learning outcomes. Current creator concept: library/museum with Renaissance inventor's workshop attached. The historical plan proposed level-track/incline carriage trials, origin and sign convention, position/time readings and predicting trigger-line crossing. The original trigger log and Vale's tracing complicate the flash/needle dispute. The recovered plan's proposed constant-speed trigger mismatch is a hypothesis for later design, not a proven story fact. The calibrated timing module concept would support the coastal station; review existing standalone Chapter 4 isolation before integrating.
+**Proposed design dossier, 2026-12-09.** Starting executable v0.2.34, final Chapter 2. This is neither an approved final map nor a playable release. Stable area ID `incline-railway`; planned scenario version 1. Course: PHYS 2425, [Motion along 1D](https://saturnaxis.github.io/IntroPhysics/Chapter03/motion-along-1D.html), sections 3.1–3.5 (reviewed 2026-12-09).
 
-Two entrances must be represented in future fixed map: Harlan's overland museum front, Vale's lower service/workshop entry. Converge quickly before common required investigations; route evidence remains in journal. Avoid duplicating the entire chapter. Preserve fixed reciprocal cardinal connections once approved.
+The museum preserves public demonstration history and a working Renaissance-inspired inventor's workshop. The same apparatus that once timed the demonstration must now certify a portable timing module. Players compare signed motion, measured acceleration, vertical motion and the timing of a trigger line. Reconstructed timing can demonstrate a plausible fault without establishing the historic cause or motive.
 
-Before design approval create local MAP, CHAPTER-STYLE, PUZZLE-CONTRACTS, LORE and ART-AUDIO-ANIMATION files. Design from actual Chapter 3 notes; define timing, precision, clues and physical response first. See [campaign plan](../Archive/ORIGINAL-CAMPAIGN-PLAN.md), [Story Bible](../STORY-BIBLE.md) and [Chapter 2 lore](../Chapter-02/LORE-GUIDE.md).
+Both v0.2.34 departure records are accepted: `incline-railway:front-entry` and `incline-railway:service-entry`. Both converge at the central hall; neither grants science credit or fabricates historical clues. Direct assignment starts at front-entry with no Chapter 2 prerequisites. No portal cores; no coast reveal. Chapter 4 remains strictly frozen through the 0.3.x cycle. Chapter 1, 2 and their older checkpoints are protected. No runtime, assets, release metadata or existing global guides modified in this dossier.
 
-## Dependency gate
-Complete and validate Chapter 3 before any Chapter 4 modernization or campaign integration. Chapter 4 remains frozen during the 0.3.x cycle; regression tests only. See [campaign roadmap](../DEVELOPMENT-MAP.md).
+## Design package
+- [MAP](MAP.md), [machine-readable topology](museum-map.json): 17 meaningful views, two arrivals, common experimental rooms and dispatch boundary.
+- [PUZZLE-CONTRACTS](PUZZLE-CONTRACTS.md): deterministic scenario, answer fixtures, units, action gates and pacing.
+- [SUPPORTING-PUZZLES](SUPPORTING-PUZZLES.md): two equipment restoration relays and deferred counterweight platform pattern.
+- [DISCOVERY](DISCOVERY.md): unique clue inventory and short supporting mechanisms.
+- [LORE](LORE.md): proposed story and diegetic prose, author and evidence discipline.
+- [CHAPTER-STYLE](CHAPTER-STYLE.md): appearance, interface and documentation.
+- [ART-AUDIO-ANIMATION](ART-AUDIO-ANIMATION.md): all room briefs, asset layers, environmental states and sound.
+- [DEVELOPMENT-ROADMAP](DEVELOPMENT-ROADMAP.md): staged implementation plan and tests.
+- [DESIGN-VALIDATION](DESIGN-VALIDATION.txt): actual design checks, not gameplay verification.
 
-## Starting baseline for Chapter 3
-Chapter 2 content is locked at v0.2.34. Read [the current release handoff](../RELEASE-HANDOFF.md), global mechanics and style, and the [clue distinctiveness standard](../GAME-MECHANICS.md). Begin with design only, from the two existing departure records, preserving saved progress. Do not alter Chapter 2 or Chapter 4 as part of Chapter 3 design.
+Review as a developer/instructor only: numerical solutions and plot material are intentionally explicit. Extract the overlay only after review, retaining v0.2.34 source separately. The proposed local README supersedes the concept-only README if adopted; the global documentation remains the authority for already shipped behavior.
+
+## Measurement policy (creator direction, 2026-12-09)
+No fixed significant-figure count. See [MEASUREMENT-STANDARD](MEASUREMENT-STANDARD.md); revised numerical contracts supersede the original precision-padded proposal. Adopt this for Chapter 3 and subsequent chapters while leaving existing shipped puzzles untouched.
+
+## Approval points
+1. Compact two-level museum layout, with 17 viewpoints and early convergence.
+2. Four required stations (level carriage, incline/trace, drop frame, synchronization), two supporting relay puzzles, one shared module. Scope fits one class-hour target, not measured.
+3. Reused delay is a testable historical hypothesis, not omniscient exposition; proposed records and values below are new fictional content requiring approval.
+4. Gallery architecture and photographic mechanical workshop; graph and scientific diagrams computed rather than generated.
+5. Start with topology + one station pilot at 0.3.00 only after design acceptance.

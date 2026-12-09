@@ -80,9 +80,22 @@ const catastropheBooks = {
     ]
   }
 };
+// Presentation only: keep canonical evidence strings, including historic annotations,
+// untouched for saved journals and checkpoint equality checks.
+function earlyRecordMarkup(text) {
+    const annotation = text.match(/^(.*?)\s+Margin(?::|,\s*([^:]+):)\s*(.+)$/s);
+    const body = annotation ? annotation[1] : text;
+    const leading = body.match(/^((?:M\. Vale|E\. Okafor)) — (.+)$/s);
+    const signed = (leading ? leading[2] : body).match(/^(.*?)\s+— (M\. Vale|E\. Okafor|Harlan|The Warden)(\.)?$/s);
+    const signature = signed ? `<p class="early-note-signature">— ${esc(signed[2])}${signed[3]||''}</p>` : '';
+    const main = `${leading ? `<p class="early-note-byline">${esc(leading[1])}</p>` : ''}<p>${esc(signed ? signed[1] : leading ? leading[2] : body)}</p>${signature}`;
+    if (!annotation) return main;
+    const margin = annotation[3].match(/^(.*?)\s+— (M\. Vale|E\. Okafor|Harlan|The Warden)(\.)?$/s);
+    return `<div class="early-marginalia"><div class="early-note-main">${main}</div><aside class="early-note-margin" aria-label="Marginal annotation"><p class="early-margin-label">Margin${annotation[2] ? ' · '+esc(annotation[2]) : ''}</p><p>${esc(margin ? margin[1] : annotation[3])}</p>${margin ? `<p class="early-note-signature">— ${esc(margin[2])}${margin[3]||''}</p>` : ''}</aside></div>`;
+}
 function bookSpread(pages, binding = 'manual') {
     return `<div class="open-book" data-binding="${binding}">${pages.map(([title, body, number]) =>
-        `<section><h3>${esc(title)}</h3><p>${esc(body)}</p>${number ? `<small>${number}</small>` : ''}</section>`).join('')}</div>`;
+        `<section><h3>${esc(title)}</h3>${binding === 'red' || binding === 'blue' ? earlyRecordMarkup(body) : `<p>${esc(body)}</p>`}${number ? `<small>${number}</small>` : ''}</section>`).join('')}</div>`;
 }
 function documentBook(title, text) {
     const sentences = text.trim().split(/(?<=[.!?])\s+/);
@@ -215,6 +228,7 @@ function setGameScreen(show) {
     $('skipRoom').hidden = !show;
 }
 function showGame(inArrival = false, inCampaignHouse = false) {
+    moLeave();
     ctState=null;ctInArrival=false;
     $('chapterNotes').href='https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html';
     $('chapterNotes').textContent='Chapter 4 course notes ↗';
@@ -242,6 +256,8 @@ function legacyCampaign() {
     return null;
 }
 function showTitle(chapters = false) {
+    moLeave();
+    const museumCampaign=moRead("campaign");
     ctState=null;ctInArrival=false;
     clearTimeout(labAnimation);
     stationAmbient.clearRoom();
@@ -256,7 +272,7 @@ function showTitle(chapters = false) {
             <ul class="opening-chapters">
                 <li><button data-direct="1" class="secondary"><strong>Chapter 1 · Instrument House</strong><span>Units and measurement</span></button></li>
                 <li><button data-direct="2" class="secondary"><strong>Chapter 2 · Cartography Tower</strong><span>Vectors · Datum and bearing investigations</span></button></li>
-                <li><button disabled class="secondary"><strong>Chapter 3 · Museum of Motion</strong><span>One-dimensional kinematics · In development</span></button></li>
+                <li><button data-direct="3" class="secondary"><strong>Chapter 3 · Museum of Motion</strong><span>One-dimensional kinematics · Level-track pilot</span></button></li>${moRead("linked")?'<li><button id="moResumeLinked" class="secondary">Resume linked Museum visit</button></li>':''}
                 <li><button data-direct="4" class="secondary"><strong>Chapter 4 · Coastal Signal Station</strong><span>Motion in two and three dimensions</span></button></li>
             </ul>
             <button id="backToTitle" class="secondary">Back to Main Menu</button>
@@ -266,8 +282,8 @@ function showTitle(chapters = false) {
             <h2 id="titleHeading" tabindex="-1">The Lost Laboratory</h2>
             <div class="title-choices">
                 <button id="newCampaign">New Campaign</button>
-                <button id="resumeCampaign" class="secondary" ${arrival || legacy ? 'aria-describedby="resumeAt"' : 'disabled'}>Resume Campaign</button>
-                ${arrival || legacy ? `<p id="resumeAt">${arrival ? ({hall: 'Arrival Hall', threshold: 'Rear threshold', walk: 'Pantheon Walk', house: 'Instrument House', tower: 'Cartography Tower'})[arrival.room] : legacy.title}</p>` : ''}
+                <button id="resumeCampaign" class="secondary" ${arrival || legacy || museumCampaign ? 'aria-describedby="resumeAt"' : 'disabled'}>Resume Campaign</button>
+                ${arrival || legacy || museumCampaign ? `<p id="resumeAt">${museumCampaign ? "Museum of Motion" : arrival ? ({hall: 'Arrival Hall', threshold: 'Rear threshold', walk: 'Pantheon Walk', house: 'Instrument House', tower: 'Cartography Tower'})[arrival.room] : legacy.title}</p>` : ''}
                 <button id="selectChapter" class="secondary">Select Chapter</button>
             </div>
             <div class="title-tools">
@@ -279,11 +295,14 @@ function showTitle(chapters = false) {
         $('backToTitle').onclick = () => showTitle();
         titleScreen.querySelector('[data-direct="1"]').onclick = () => openHouse('assignment');
         titleScreen.querySelector('[data-direct="2"]').onclick = () => openTower('assignment');
+        titleScreen.querySelector('[data-direct="3"]').onclick = () => moOpen("assignment");
+        if($("moResumeLinked"))$("moResumeLinked").onclick=()=>moOpen("linked");
         titleScreen.querySelector('[data-direct="4"]').onclick = () => openExpedition('assignment');
     } else {
-        $('newCampaign').onclick = () => arrival || legacy ? $('newCampaignDialog').showModal() : startArrival();
+        $('newCampaign').onclick = () => arrival || legacy || museumCampaign ? $('newCampaignDialog').showModal() : startArrival();
         $('resumeCampaign').onclick = () => {
-            if (arrival) resumeArrival();
+            if (museumCampaign) moOpen("campaign",museumCampaign);
+            else if (arrival) resumeArrival();
             else if (legacy === tower) openTower('campaign');
             else if (legacy === house) openHouse('campaign');
             else if (legacy === station) openExpedition('campaign');
@@ -301,6 +320,7 @@ function resumeArrival() {
     else renderArrival();
 }
 function startArrival() {
+    moClearCampaign();
     try{localStorage.removeItem('lost-laboratory-tower-active');}catch{}
     arrival = {room:'hall', view:'desk', reserveCoverOpen:false, unlocked:false, circuit:'lamps', shortCleared:false, portalCores:[], discoveries:{}};
     saveArrival();
@@ -317,6 +337,10 @@ function openArrivalDocument(key) {
 function showArrivalNote(title, text, style = 'paper') {
     $('arrivalNoteTitle').textContent = title;
     if (style === 'book') { $('arrivalNoteBody').innerHTML = documentBook(title,text); $('arrivalNote').showModal(); return; }
+    if (style === 'official-record' || style === 'field-record') {
+        $('arrivalNoteBody').innerHTML = `<div class="arrival-${style} early-record">${earlyRecordMarkup(text)}</div>`;
+        $('arrivalNote').showModal(); return;
+    }
     const paragraph = document.createElement('p');
     paragraph.className = 'arrival-' + (style || 'paper') + (style === 'paper' || !style ? ' left-note' : '');
     paragraph.textContent = text;

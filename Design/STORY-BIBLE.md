@@ -64,3 +64,7 @@ The receiving transfer docket establishes common reference requirements rather t
 ### v0.2.16 — principal artwork and readability
 
 The v0.2.16 art pass contains no new canonical story claims. Existing clue texts, witnesses, departure routes, vault evidence and Chapter 3 boundary are unchanged; environment plates contain no baked clue text.
+
+## Museum v0.3.00 — shipped evidence
+
+Both previously committed arrivals now reach the Museum. The public caption, Harlan red file, Vale blue folio, unsigned configuration jacket and workshop storage note are optional discoveries, not causal proof. The current level-track experiment certifies a reproducible signed motion reference only. No historical timing inference, module recovery or future geography is shipped. See Chapter-03/LORE.md for proposed later records.

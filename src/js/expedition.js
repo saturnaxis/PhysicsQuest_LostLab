@@ -62,6 +62,7 @@ function drawBlueprint(active, rooms, current, exits) {
       }).join('')}</svg>`;
 }
 $('routeMapButton').onclick = () => {
+    if(moState){moMap();return;}
     if(ctState){showTowerMap();return;}
     const active = houseState ? house : station;
     const visited = new Set((houseState ?? state).visitedRooms);

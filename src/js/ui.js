@@ -176,7 +176,7 @@ function houseTicketCards(h){
  time?.accepted?receiptCard('Timing strip · IH-T',[`Input ${spec.pulses} pulses / ${spec.referenceSeconds} s`,`Divider ${h.timing.divider} pulses`,`Interval ${(time.measured/100).toFixed(2)} s`],h.timeSlip||h.certified?'Original seated · archive copy':'Verified · archive copy','ih:timing'):'',
  h.certified?receiptCard('Instrument service certificate · IH-S',['Clearance and timing verified','Reference instrument check accepted'],'Certified · archive copy','ih:service'):''].filter(Boolean);
 }
-function activeTicketCards(){return ctState?towerTicketCards():houseState&&!arrivalActive?houseTicketCards(houseState):[];}
+function activeTicketCards(){return moState?moTicketCards():ctState?towerTicketCards():houseState&&!arrivalActive?houseTicketCards(houseState):[];}
 $('ticketsButton').onclick=()=>{const cards=activeTicketCards();$('ticketsBody').innerHTML=cards.length?cards.join(''):'<p>No certified tickets yet.</p>';$('ticketsDialog').showModal();};
 $('closeTickets').onclick=()=>$('ticketsDialog').close();
 const menu = $('menuDialog');
@@ -262,6 +262,7 @@ function setupJournalHints() {
     resetHints();
 }
 $('objectivesButton').onclick = () => {
+    if(moState){moObjectives();return;}
     if(ctState){$('missionChapter').textContent='CHAPTER 2 · VECTORS';$('missionTitle').textContent=ctState.departure?(ctState.departure==='underground'?'Underground departure recorded':'Overland departure recorded'):ctState.productsVerified?'Choose the departure route':ctState.traverseVerified?'Compare the two survey directions':ctState.bearingVerified?'Reconstruct the original traverse':ctState.datumVerified?'Recover the signed bearing':'Restore the survey datum';$('missionDescription').textContent=ctState.productsVerified?(ctState.collapsed&&!ctState.escapeRouteVerified?'Use the passage survey to identify the intact service shaft.':'The shared comparison is certified. Choose a departure through exploration.'):ctState.traverseVerified?'Resolve the projected distances, certify the angle, and use both tickets to certify the oriented area.':ctState.bearingVerified?'Recover the original field record, assemble the traverse and compare the amended trace.':ctState.datumVerified?'Sight the reference fiducial, resolve the horizontal and vertical components, and verify the carriage.':'Recover the calibration instructions and seat the datum clamp to release the stair.';$('progress').max=4;$('progress').value=ctState.done.filter(Boolean).length;$('progressText').textContent=`${$('progress').value} / 4 available investigations verified`;$('seedText').textContent=ctState.seed;$('objectiveList').innerHTML=['Verify datum A','Verify bearing B','Verify original traverse R','Verify alignment comparison'].map((t,i)=>'<li>'+(ctState.done[i]?'✓ ':'')+t+'</li>').join('');$('roofObjective').textContent='The overland road and optional service passage are available after the common comparison.';$('objectivesDialog').showModal();return;}
     $('missionChapter').textContent = houseState ? 'CHAPTER 1 · UNITS AND MEASUREMENT' : 'CHAPTER 4 · MOTION IN 2D AND 3D';
     $('missionTitle').textContent = houseState ? 'Return the instrument to service' : 'Restore the coastal signal station';
@@ -286,7 +287,7 @@ $('objectivesButton').onclick = () => {
     $('objectivesDialog').showModal();
 };
 function updateWorkingNotes() {
-    $('workingList').textContent = (ctState ?? houseState ?? state).notes || 'No notes yet.';
+    $('workingList').textContent = (moState ?? ctState ?? houseState ?? state).notes || 'No notes yet.';
 }
 $('workingButton').onclick = () => {
     updateWorkingNotes();
@@ -299,10 +300,11 @@ $('workingInput').onkeydown = event => {
     const note = event.currentTarget.value.trim();
     if (!note)
         return;
-    const progress = ctState ?? houseState ?? state;
-    const location = ctState ? Cartography.map[ctState.location.room].name : houseState ? house.rooms.find(room => room.id === houseState.location.room).title : rooms[state.room][1];
+    const progress = moState ?? ctState ?? houseState ?? state;
+    const location = moState ? MuseumModel.map.rooms[moState.room].name : ctState ? Cartography.map[ctState.location.room].name : houseState ? house.rooms.find(room => room.id === houseState.location.room).title : rooms[state.room][1];
     progress.notes = [progress.notes, `${location} — ${note}`].filter(Boolean).join('\n');
-    if(ctState)saveTower();
+    if(moState)moSave();
+    else if(ctState)saveTower();
     else if (houseState) saveHouse();
     else save();
     updateWorkingNotes();
@@ -312,7 +314,7 @@ $('workingInput').onkeydown = event => {
 $('closeObjectives').onclick = () => $('objectivesDialog').close();
 $('closeWorking').onclick = () => $('workingDialog').close();
 function formulaPages(area, progress) {
-    const discovered = (area.id === arrivalArea ? [] : area === tower ? ctFormulas : area === house ? houseFormulas : station.formulas)
+    const discovered = (area.id === "incline-railway" ? [["MO-C02","Motion handbook","Δx = x_f − x_i; distance = sum of absolute leg changes; averages use total elapsed time."]] : area.id === arrivalArea ? [] : area === tower ? ctFormulas : area === house ? houseFormulas : station.formulas)
         .filter(([id]) => progress.clues[id])
         .map(([, title, equations]) => ['Discovered equation', title, equations]);
     if (area === station) discovered.unshift(['Constant', 'Standard gravity', 'g = 9.81 m/s²']);
@@ -320,6 +322,7 @@ function formulaPages(area, progress) {
 }
 let journalSelection;
 function openJournal(initial = 'evidence') {
+    if(moState){moJournal(initial);return;}
     stationAmbient.cue('paper');
     const hall = {id:arrivalArea, title:'Arrival Hall'};
     const active = ctState ? tower : arrivalActive ? hall : houseState ? house : station;
@@ -354,7 +357,7 @@ function renderJournal(book, initial = 'evidence') {
     const {area, progress} = book;
     const isHouse = area === house;
     $('journalBody').classList.toggle('modern-field-hand',area!==station);
-    const currentBook = area === (ctState ? tower : houseState ? house : station);
+    const currentBook = !moState && area === (ctState ? tower : houseState ? house : station);
     $('marginNotes').hidden = !currentBook;
     if (currentBook) setupJournalHints();
     const sections = { evidence: [], experiments: [], notes: [], formulas: formulaPages(area, progress) };
@@ -363,13 +366,13 @@ function renderJournal(book, initial = 'evidence') {
         const category = ['Observation','Witness claim','Historical record'].includes(entry.kind) ? 'evidence' : 'experiments';
         const contents = entry.kind === 'Receipts'
             ? Object.entries(entry.data).map(([title, lines]) => receiptCard(esc(title), lines.split(' · '))).join('')
-            : journalData(entry.data);
+            : (isHouse || area.id === arrivalArea) && typeof entry.data === 'string' ? earlyRecordMarkup(entry.data) : journalData(entry.data);
         const result = typeof entry.data?.accepted === 'boolean' && isHouse
             ? entry.data.accepted ? ' · Accepted' : ' · Retry needed' : '';
         sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}" data-record-kind="${esc(entry.kind)}" data-record-author="${journalAuthor(entry)}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
     });
     sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(progress.notes || 'No notes entered.')}</p></article>`);
-    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${area===tower?'investigations verified':isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
+    $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${area===tower||area.id==='incline-railway'?'investigations verified':isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
     const authorFilter=$('journalAuthorFilter'),authorLabel=$('journalAuthorLabel');
     authorFilter.value='all';
     function applyAuthor(){
@@ -391,8 +394,8 @@ function renderJournal(book, initial = 'evidence') {
     }
     for (const button of $('journalTabs').querySelectorAll('button'))
         button.onclick = () => select(button.dataset.page);
-    $('exportCsv').textContent = area===tower?'Export investigation trials CSV':isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
-    $('exportCsv').disabled = area===tower?!progress.entries.some(e=>e.kind==='Trial'):isHouse ? !progress.entries.some(entry => entry.kind === 'Trial') : !progress.lastLaunch;
+    $('exportCsv').textContent = area.id==='incline-railway'?'Export observed shunt CSV':area===tower?'Export investigation trials CSV':isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
+    $('exportCsv').disabled = area.id==='incline-railway'?!progress.clues['MO-C03']:area===tower?!progress.entries.some(e=>e.kind==='Trial'):isHouse ? !progress.entries.some(entry => entry.kind === 'Trial') : !progress.lastLaunch;
     select(initial);
 }
 function download(name, text, type) {
@@ -405,7 +408,8 @@ function download(name, text, type) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportJournalMarkdown({area, progress}) {
-    if(area===tower){download('ch02-'+progress.seed+'-journal.md',[`# Chapter 2 · Cartography Tower — ${progress.seed}`,`Version: ${VERSION}`,`Datum investigation: ${progress.datumVerified?'verified':'not verified'}`,`Bearing investigation: ${progress.bearingVerified?'verified':'not verified'}`, `Traverse investigation: ${progress.traverseVerified?'verified':'not verified'}`, `Alignment comparison: ${progress.productsVerified?'verified':'not verified'}`, `Departure: ${progress.departure??'not recorded'}`, 'Chapter 3 is not yet playable.', '', '## Field record',...progress.entries.flatMap(e=>['### '+e.kind+': '+e.title,formatData(e.data),'']), '## Working notes',progress.notes].join('\n'),'text/markdown');return;}
+    if(area.id==='incline-railway'){download('ch03-museum-journal.md',['# Museum of Motion','Version: '+VERSION,...progress.entries.flatMap(e=>['## '+e.kind+': '+e.title,formatData(e.data),'']),'## Working notes',progress.notes].join('\n'),'text/markdown');return;}
+    if(area===tower){download('ch02-'+progress.seed+'-journal.md',[`# Chapter 2 · Cartography Tower — ${progress.seed}`,`Version: ${VERSION}`,`Datum investigation: ${progress.datumVerified?'verified':'not verified'}`,`Bearing investigation: ${progress.bearingVerified?'verified':'not verified'}`, `Traverse investigation: ${progress.traverseVerified?'verified':'not verified'}`, `Alignment comparison: ${progress.productsVerified?'verified':'not verified'}`, `Departure: ${progress.departure??'not recorded'}`, 'Chapter 3 level-track pilot is available after a recorded departure.', '', '## Field record',...progress.entries.flatMap(e=>['### '+e.kind+': '+e.title,formatData(e.data),'']), '## Working notes',progress.notes].join('\n'),'text/markdown');return;}
     if (area.id === arrivalArea) {
         download('arrival-hall-journal.md', ['# Arrival Hall', ...progress.entries.flatMap(entry =>
             ['', '## ' + (entry.kind ?? 'Observation') + ': ' + entry.title, entry.data])].join('\n'), 'text/markdown');
@@ -425,6 +429,7 @@ function exportJournalMarkdown({area, progress}) {
     download(`${station.exportPrefix}-${progress.seed}-journal.md`, lines.join('\n'), 'text/markdown');
 }
 function exportJournalCsv({area, progress}) {
+    if(area.id==='incline-railway'){if(progress.clues['MO-C03'])download('ch03-shunt.csv','t_s,x_cm\n'+MuseumModel.samples.map(p=>p.t+','+p.x).join('\n'),'text/csv');return;}
     if(area===tower){
         const fields=['plate','a','b','joined','angle','length','accepted','x','y','z','sighted','dataset','order','first','second','projection','area','normal','p','q'];
         const headings=['plate_deg','rail1_deg','rail2_deg','joined','angle_deg','length_m','accepted','x_m','y_m','z_m','sighted','dataset','addition_order','arm_I','arm_II','projection_m','area_m2','normal_z','parallel_m','perpendicular_m'];
@@ -446,6 +451,7 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 
 
 function paintPhysicalInventory() {
+    if(moState){moInventory();return;}
     const box = $('physicalInventory');
     $('ticketsButton').hidden=!ctState&&(!houseState||arrivalActive);
     $('ticketsButton').textContent=`Tickets (${activeTicketCards().length})`;

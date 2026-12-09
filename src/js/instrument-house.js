@@ -348,7 +348,7 @@ function houseEvidence(id) {
     if (surface === 'book') { const pages=manual?manual.replace(/<\/section><\/div>$/, '<p class="house-live-math"><math aria-label="period equals pulse count divided by frequency"><mi>T</mi><mo>=</mo><mfrac><mi>N</mi><mi>f</mi></mfrac></math>.</p></section></div>'):documentBook(title,data);openHouseDetail(title,pages,false); return; }
     if (surface === 'postit') { openHouseDetail(title,clueDocument('postit',title,data),false); return; }
     const recordStyle = surface === 'paper' ? (['ih-certification','ih-inspector','ih-work-order'].includes(id) ? 'official-record' : 'field-record') : surface;
-    openHouseDetail(title, `<div class="arrival-${recordStyle}${surface === 'brass' ? ' evidence-plate' : ''}"><p>${esc(data)}</p>${manual}</div>`, false);
+    openHouseDetail(title, `<div class="arrival-${recordStyle}${surface === 'brass' ? ' evidence-plate' : ''}">${surface === 'paper' ? earlyRecordMarkup(data) : `<p>${esc(data)}</p>`}${manual}</div>`, false);
     setLoupe(loupeEnabled);
 }
 function houseFeedback(id, result) {
@@ -687,7 +687,7 @@ function referenceCaseMarkup() {
     return `<section class="reference-case" aria-labelledby="referenceCaseTitle">
       <h3 id="referenceCaseTitle">Inspector’s reference case</h3>
       <div class="arrival-brass"><strong>REFERENCE SPECIMEN · IH-03</strong><p>Required standard uncertainty: no larger than 0.02 mm.</p></div>
-      <p class="machine-legend">Choose an instrument from its service label and seat it on the separate reference cylinder. Resolution is the smallest displayed increment; uncertainty describes the reliability of the measurement. The service labels give specified standard uncertainties.</p>
+      <p class="machine-legend">Select and seat an instrument on the reference cylinder. Resolution is the smallest displayed increment; standard uncertainty (u) describes measurement reliability.</p>
       <div class="reference-instruments" role="group" aria-label="Reference instruments">${HousePhysics.referenceInstruments.map(item=>`<button type="button" data-reference-instrument="${item.id}" aria-pressed="${Boolean(houseState.uncertaintyPassed&&item.id==='micrometer')}" ${houseState.uncertaintyPassed?'disabled':''}><svg viewBox="0 0 360 174" aria-hidden="true">${referenceToolArtwork(item.id)}</svg><strong>${item.name}</strong><span>Resolution ${item.resolution} mm</span><span>u = ${item.uncertainty.toFixed(2)} mm</span></button>`).join('')}</div>
       ${referenceWorkstation()}
       <button type="button" id="referenceTrial" class="mechanical-handle" ${houseState.uncertaintyPassed?'disabled':''}>Seat instrument and check specification</button>
@@ -745,12 +745,11 @@ function houseCertify() {
     const fit = houseState.clockCollarInstalled && houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
     const timing = houseState.timing && HousePhysics.time(spec, houseState.timing.divider, houseState.timing.predicted);
     openHouseDetail('Instrument certification press', `
-        ${referenceCaseMarkup()}<div id="housePress" class="house-press" data-certified="${Boolean(houseState.certified)}"><p class="machine-legend">Check the reference instrument and load both slips before pulling the seal press.</p><div class="press-workstation">${pressArtwork()}<button type="button" class="press-lever-target" id="houseCertify" aria-describedby="pressCaption" aria-label="Pull seal press" title="Pull seal press" ${houseState.certified ? 'disabled' : ''}></button></div><p class="press-caption" id="pressCaption" role="status">${esc(pressReadiness(houseState).message)}</p><div class="lab-receipt-stack">
+        ${referenceCaseMarkup()}<div id="housePress" class="house-press" data-certified="${Boolean(houseState.certified)}"><p class="machine-legend">Load both verified slips and pass the reference check. Pull the wooden handle to stamp.</p><div class="press-workstation">${pressArtwork()}<button type="button" class="press-lever-target" id="houseCertify" aria-describedby="pressCaption" aria-label="Pull seal press" title="Pull seal press" ${houseState.certified ? 'disabled' : ''}></button></div><p class="press-caption" id="pressCaption" role="status">${esc(pressReadiness(houseState).message)}</p><div class="lab-receipt-stack">
           ${slipSlot('fitSlip', 'Fitting slip', fit?.accepted)}
           ${slipSlot('timeSlip', 'Timing slip', timing?.accepted)}
         </div>
-        </div>
-        <div id="houseCertificate" role="status"></div>`);
+        <div id="houseCertificate" role="status"></div></div>`);
     bindReferenceCase();
     updatePressReadiness();
     function slipSlot(id, name, available) {

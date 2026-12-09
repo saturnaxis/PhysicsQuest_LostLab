@@ -1,3 +1,38 @@
+# Rolling release handoff — v0.3.01
+
+**Prologue Marginalia and Instrument House Workspace Refinement** · 2026-12-09. Baseline v0.3.00. Corrective presentation release, not Museum P2. No repository files removed.
+
+- Scope approved by creator: format early document margins as actual marginalia and simplify oversized Chapter 1 apparatus dialogs for laptop/tablet. Preserve puzzle content, measurement models, dependencies and checkpoints. See [early-chapter audit](Chapter-01/EARLY-CHAPTER-PRESENTATION-AUDIT-301.md).
+- Source changes scoped to `src/js/arrival.js`, `src/js/instrument-house.js`, `src/js/ui.js` and appended `src/style.css`. Canonical evidence strings and exports remain unchanged. `earlyRecordMarkup` uses escaped text and separate main/aside/author/signature HTML. Research Journal invokes it only for Chapter 1/Prologue string records.
+- Certification press uses side-by-side reference case and press, side-by-side slots, compact result receipt, same physical controls and prerequisite logic. Optional uncertainty propagation remains collapsed. Earlier Chapter 1 workspaces use responsive columns; phone scrolling remains available. No media changes.
+- All 180 Node tests pass. Embedded browser full-media initial desktop measurements passed before the certificate correction; final reduced-media copy passed all three laptop/tablet viewport checks and phone horizontal-overflow checks; full-media final repeat was incomplete. No actual device or GitHub deployment verification. See `RELEASE-VERIFICATION.txt`.
+- Museum source, both arrivals, P1, ticket, model, checkpoint contracts and temporary art are unchanged. Chapter 2 and Chapter 4 remain protected. Next **v0.3.02 — Incline Recording and Trace Reader**, P2 and MO-S1 only. Subsequent milestones move one numeric release forward; do not add unrelated changes.
+
+### Branch prompt
+Continue from cumulative v0.3.01. Read the governing Design docs and Chapter-03 revised dossier and the archived v0.3.00 handoff below. Implement P2 and MO-S1 only in v0.3.02, preserving P1, both arrival routes, measurement rules, all prior checkpoint formats, frozen Chapter 4 and creator-approved early-chapter layouts. Package source, playable HTML, web ZIP, context and verification.
+
+---
+
+## Archived v0.3.00 handoff
+
+# Rolling release handoff — v0.3.00
+
+**Museum Arrival and Level-Track Pilot** · 2026-12-09. Baseline locked v0.2.34 SHA256 `59bfd5a55365a49559745f2f74c7711ff66f86c3cd16a97a082da3d5227a4c84`. The source ZIP is cumulative at repository root. No files removed.
+
+## Current authoritative handoff
+- Read global governing docs and Chapter-03 revised dossier, especially PUZZLE-CONTRACTS, MEASUREMENT-STANDARD, SUPPORTING-PUZZLES and PILOT-IMPLEMENTATION. v0.3.00 implements MO-P1/MO-S2 only. Six-second analytic reference shunt, supply relay with independent isolator, datum seat, strip inspection, six registers, explicit trial/verify and physical ticket pickup.
+- 17 fixed room IDs; 16 accessible now, dispatch locked. Both Tower departures preserve predecessor evidence; independent assignment starts at front-entry, linked Tower assignment visits resume separately, campaign visits resume via Resume Campaign. Museum checkpoint envelope 6 has scenarioVersion 1, mode, progress, predecessor Tower/optional Arrival snapshot. Prior save formats unchanged.
+- Source: `src/js/museum-map.js`, `museum-model.js`, `museum-art.js`, `museum.js`; scoped integration in existing entry/exit, journal, checkpoint, map and reset functions. CSS is Museum-scoped. No new media; audio events intentionally empty.
+- Tests: `npm test`, `npm run build`, `python Design/Chapter-03/validate-design.py`, `python tests/museum_pilot.py`, `python tests/museum_routes.py`. Actual results and limitations in root RELEASE-VERIFICATION.txt.
+- Next v0.3.01: implement incline release/trace and MO-S1 using approved three finite reflectors, independent keeper latch, recording and cursor/tangent model. Preserve P1 state and tickets. v0.3.02 P3, v0.3.03 P4, then Work chat v0.3.04–06 artwork/audio/polish. Weighted platform deferred. No Chapter 4 edits or automatic progression.
+
+### Branch prompt
+Continue from v0.3.00 cumulative source. Read this handoff, context log, governing docs and revised Chapter-03 dossier. Implement v0.3.01 only, with P2 and MO-S1 verified, maintaining v0.3.00 P1 and both entry paths, exact measurement policy, old checkpoints and frozen chapters. Update tests, documentation and the cumulative release artifacts.
+
+---
+
+## Archived predecessor handoff (v0.2.34, retained for historical context)
+
 # Rolling release handoff — v0.2.34
 
 **Baseline:** v0.2.33 cumulative source; **current:** v0.2.34 final Chapter 2 content release. Date: 2026-12-09. Source ZIP is at repository root; attach it when branching. No legacy source files removed.

@@ -124,6 +124,7 @@ $('saveCheckpointButton').onclick = () => {
 };
 $('closeSaveCheckpoint').onclick = () => $('saveCheckpointDialog').close();
 $('exportCheckpoint').onclick = () => {
+    if(moState){moSave();download('lost-laboratory-museum-checkpoint.json',JSON.stringify(MuseumModel.envelope(moState,moPredecessor,moMode,VERSION),null,2),'application/json');$('saveCheckpointStatus').textContent='Museum checkpoint downloaded.';return;}
     if (ctState) saveTower();
     else if (arrivalActive || arrivalHouseActive) saveArrival();
     else if (houseState) saveHouse();
@@ -144,6 +145,7 @@ function clearPendingCheckpoint() {
     loadConfirmation.hidden = true;
 }
 function restoreCheckpoint(restored) {
+    if(restored?.version===6&&restored.activeArea===museumArea.id){moRestore(restored);return;}
     if (restored.location?.area === "cartography-tower") {
         const mode=ctState&&!ctInArrival?expeditionMode:"assignment";loadDialog.close();menu.close();openTower(mode,false,restored);return;
     }
@@ -209,6 +211,7 @@ $('importCheckpoint').onchange = async (event) => {
         if (read !== checkpointRead || !loadDialog.open)
             return;
         const backup = JSON.parse(contents);
+        if(backup?.version===6){const b=MuseumModel.parseCheckpoint(backup,Cartography.validate,validArrival);if(moRead(b.mode)){pendingCheckpoint=b;loadStatus.textContent="Replace the saved Museum visit in this mode?";loadConfirmation.hidden=false;$("cancelLoad").focus();}else moRestore(b);return;}
         const restored = backup?.version === 5 ? parseTowerCheckpoint(backup) : backup?.version === 4 ? readArrivalCheckpoint(backup) :
             backup?.version === 3 ? parseHouseCheckpoint(backup) : readCheckpoint(contents);
         const hallFile = restored.activeArea === arrivalArea;

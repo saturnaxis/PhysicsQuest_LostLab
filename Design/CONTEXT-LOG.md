@@ -88,3 +88,12 @@ Integrated brass and vault folder correction, curated Gemini feedback, journal a
 
 ## v0.2.34 — 2026-12-09
 Final Chapter 2 scope lock at creator direction. Source cumulative, 12 redundant targets removed; 170 automated tests pass. Chapter 3 design is the next branch. Exact context measurements unavailable; preserve current source ZIP and release handoff. Browser, human pacing, audio and deployment still unverified. Chapter 4 frozen until Chapter 3 complete.
+
+## v0.3.00 — 2026-12-09
+
+Creator supplied locked v0.2.34 and revised Chapter 3 design. Adopted 17-room topology and measurement fidelity. Implemented MO-P1/MO-S2, direct assignment, validated Tower departure continuation, separate envelope 6 and temporary art. Both arrivals, desktop/portrait/short landscape P1 and checkpoint browser tests passed using embedded Chromium storage shim. 178 Node tests pass; Chapter 4 protected. Next v0.3.01 P2/MO-S1. Exact context measurements unavailable; branch using cumulative ZIP and handoff.
+
+
+## v0.3.01 — 2026-12-09
+
+Creator requested a limited Prologue/Chapter 1 presentation audit. Two explicit marginal annotations reformatted without changing stored evidence, dates or authors. Certification, timer and other apparatus windows reflowed for laptop/tablet; phone scrolling remains. 180 automated tests pass, final reduced-media embedded Chromium checks pass at 1280×720, 1024×768, 820×1180 and 390×844; full-size final rerun stalled after initial successful checks. Museum functional stage unchanged. Next v0.3.02 implements P2/MO-S1; subsequent roadmap numbers advanced. Exact context measurements unavailable; source and handoff are authoritative.

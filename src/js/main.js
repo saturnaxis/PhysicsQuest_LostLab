@@ -47,6 +47,7 @@ const roomViews = {
 
 
 function render() {
+    if(moState){moRender();return;}
     if(ctState){renderTower();return;}
     if (houseState) {
         renderHouse();
@@ -167,6 +168,7 @@ $('cancelReset').onclick = () => resetDialog.close();
 $('confirmReset').onclick = () => {
     resetDialog.close();
     menu.close();
+    if(moState){moReset();return;}
     if (ctState) {ctState=Cartography.fresh();saveTower();renderTower();return;}
     if (arrivalActive) {
         startArrival();

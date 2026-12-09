@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.34
+Last reviewed release: v0.3.01
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -438,3 +438,13 @@ Use individually framed, detailed historical instrument studies with exact live 
 
 ## Clue distinctiveness — v0.2.34 (binding for future chapters)
 Each interactive clue should have a distinct purpose: new physics, numerical data, local operating instructions, meaningful discovery/reward, new narrative evidence, independent corroboration, or an essential backup beyond an irreversible route boundary. Do not paraphrase a clue merely to meet a quota. The three local clue roles (operation, physics, data) apply to investigations, not every corridor or room; one document may cover more than one role if readily discoverable. Leave redundant props as noninteractive scenery. Retain local instrument conventions, meaningful experiment feedback, verified tickets, and independently authored evidence even if they reinforce related concepts. A one-way event must not strand the player without information needed to complete the route. Journal records and legacy discoveries remain intact; no automatic discovery of optional lore. Review a room-by-room evidence inventory before chapter lock.
+
+## Measurement fidelity (prospective from v0.3.00)
+
+[MEASUREMENT-STANDARD](Chapter-03/MEASUREMENT-STANDARD.md) governs Chapter 3 and later work. Natural readings, instrument-specific increments, unrounded calculations and exact quantized acceptance replace the old universal significance quota for new apparatus. Do not change locked Chapters 1–2 or frozen Chapter 4.
+
+## Early-chapter presentation refinement (v0.3.01)
+
+- Treat explicit marginalia as distinct handwritten annotations on the side of the parent paper; retain the date, attribution and canonical evidence text. On narrow phones, place the annotation beneath the main text with a margin rule rather than reducing handwriting to an illegible size. Standalone scraps with “margin note” in the title are not artificial two-column documents.
+- Design required scientific workspaces to fit a single laptop or tablet viewport, not as a vertically stacked phone-first form. Place the apparatus and controls side by side where practical; prioritize instrument readings, feedback, prerequisite state, physical actuation and reward. Keep optional calculations and extended evidence collapsed or independently inspectable.
+- Retain the phone scroll fallback and native zoom; never hide overflow to falsely satisfy a layout test. Verify initial, attempted, accepted and reward states at common laptop and tablet sizes.

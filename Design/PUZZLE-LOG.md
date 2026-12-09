@@ -95,3 +95,7 @@ The v0.2.16 art and typography pass changes no puzzle contracts, mathematical da
 
 ## Chapter 2 final scope lock — v0.2.34
 P1–P4 and optional P5 are implemented, all model/receipt/gate contracts unchanged from v0.2.33. Twelve redundant clue targets removed; post-collapse survey backup and vault milestone preserved. [Audit](Chapter-02/CLUE-CONSOLIDATION-034.md). Automated regressions passed; human/browser acceptance limitations are documented in release verification.
+
+## Museum v0.3.00 — pilot
+
+MO-P1 and MO-S2 implemented: reversible shunt and supply relay. The recorded level ticket is `mo-level-v1`; see [contracts](Chapter-03/PUZZLE-CONTRACTS.md). MO-P2/MO-S1, MO-P3 and MO-P4 remain approved design only. No module, dispatch access or chapter-completion record can be earned in this release.
