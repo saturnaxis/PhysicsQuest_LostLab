@@ -1,26 +1,14 @@
-Lost Laboratory v0.3.04 — verification
-Baseline v0.3.03. Corrective workstation and hotspot audit.
+Lost Laboratory v0.3.05 — verification
+Baseline: v0.3.04. Interaction-first corrective release.
 
-PASS npm test: 180/180.
-PASS npm run build: v0.3.04 standalone, version.json.
-PASS Chapter 3 independent design validation (17 rooms, 21 reciprocal edges, both routes, exact dataset, relay combinations; P2–P4 still design-only).
-PASS reduced-media embedded Chromium: 115 rendered workstation states over five viewport sizes; 69 states at laptop/tablet sizes fit without scroll; no horizontal overflow at any tested size.
-PASS scene audit: 84 room/view definitions at desktop and phone sizes, 654 target instances, 5,886 sampled hit points. All passed; no pair overlap greater than 0.2 square percentage points (rounding tolerance). Dispatch rendered only by test fixture.
-PASS actual projection control: rejected incorrect digit, accepted corrected prediction, displayed receipt.
-PASS actual valid overland and underground departure fixtures: uniform four-button row and correct Museum entry.
-PASS actual Museum P1 mouse and emulated phone tap walkthroughs: gates, supply, datum, reference run, evidence, wrong and correct predictions, ticket collection, satchel, validated model state.
-PASS source comparison: no removed source files, all original media and scientific models unchanged; Chapter 4 physics, room modules, station content unchanged.
+PASS npm test: 180/180 (all original Node tests).
+PASS npm run build: standalone version 0.3.05 and version.json.
+PASS reduced-media embedded Chromium test: 115 Tower/Museum states at five viewport sizes, 26 extra early-chapter layout measurements, all required laptop/tablet states fit. No horizontal overflow. Phone vertical scrolling intentionally retained.
+PASS final browser test: 84 room/view definitions at two viewport sizes; 654 hotspot instances, 5,886 nine-point hit tests; zero failed points.
+PASS actual divider coarse keyboard and fine cylinder input synchronized; rejected off-target divider trial and accepted corrected trial, locked controls and printed-strip popup. At 1280×720, initial timer 459px; actual rejected 614px; newly verified 660px, with no scroll. Reopened solved 585px. Fitting bench verified state 515px, opened dispatch drawers 560px.
+PASS actual wrong drawer rejection, S-02 slip popup and return; repeated reading does not duplicate evidence.
+PASS baseline/final completed-state live SVG measurements at 1280×720. See audit table.
+PASS actual rejected and accepted projection; both valid Tower departure fixtures; Museum P1 real mouse and emulated touch walkthroughs, ticket collection and satchel.
+PASS runtime comparison: changed only instrument-house.js, house-discovery.js, cartography.js and style.css. Models, maps, assets, Chapter 4 and Museum source unchanged.
 
-Limitations: browser navigation blocked by environment. Browser tests used embedded source with reduced media (images resized preserving aspect ratios, original fonts, suppressed audio), in-memory localStorage, test-only room/layout fixtures. Final full-media standalone build not replayed end-to-end; real-device touch, browser zoom, all alternate art state visual inspections, audio, full earlier-chapter campaign replay, student pacing and GitHub deployment remain unverified. Phone and short-landscape vertical scrolling intentionally allowed. No additional Museum investigation implemented.
-
-Changed baseline runtime paths:
-src/style.css
-src/js/museum-art.js
-src/js/pantheon.js
-src/js/instrument-house.js
-src/js/museum.js
-src/js/house-discovery.js
-src/js/ground.js
-src/js/cartography-art.js
-src/js/house-extension.js
-src/cartography-art-registration.json
+Limitations: Browser tests ran embedded reduced-media copies with real source JS/CSS, original fonts, preserved image aspect ratios, in-memory localStorage and test-only state fixtures. Full-size final playable HTML built but not replayed. Actual physical dial drag, real-device tablet/phone touch on the new divider, all optional states and full campaign replay, zoom, audio and GitHub deployment were not verified. Some older Python walkthrough selectors were updated to follow new evidence popups and prediction controls; those complete walkthroughs were not separately executed. Optical artwork is a live procedural metal/texture pass, not new photorealistic artwork. No additional scientific stage implemented.

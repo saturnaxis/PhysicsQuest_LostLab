@@ -20,7 +20,7 @@ with sync_playwright() as p:
   assert q.locator('.clock-collar-through').evaluate('(e)=>getComputedStyle(e).visibility')=='visible';screenshot('#clockShaft','repaired');c('#clockSecret');expect(q.locator('#clockRecord')).to_contain_text('missed pulses');c('#returnToFitting');t('stair-to-fitting-workshop');t('climb');t('stair-to-timing-workshop');t('climb');t('ih-clock');count,sec=map(int,re.search(r'counted (\d+) pulses in (\d+) s',q.locator('#houseDetailBody').inner_text()).groups());close();t('ih-target');required=re.search(r'required interval is (\d+\.\d+) s',q.locator('#houseDetailBody').inner_text())[1];close();divider=round(count/sec*float(required));t('time');expect(q.locator('.apparatus-photo')).to_have_count(0);c('#timerBolt');expect(q.locator('#timerAccess')).to_have_attribute('data-open','true');
   for _ in range(divider-1):q.locator('#houseDividerKnob').press('ArrowUp')
   expect(q.locator('#pulseCountReadout')).to_contain_text(f'{divider} input');
-  for ctrl,d in zip(q.locator('#houseTimeForm [role=spinbutton]').all(),required.replace('.','')):
+  for ctrl,d in zip(q.locator('[data-digits="housePrediction"] [role=spinbutton]').all(),required.replace('.','')):
    for _ in range((int(d)-int(ctrl.get_attribute('aria-valuenow')))%10):ctrl.press('ArrowUp')
   screenshot('.timer-face','divider');c('#houseTimeForm .mechanical-handle');expect(q.locator('#houseTimeResult')).to_have_class('feedback good');expect(q.locator('#timingPrint')).to_be_visible();assert not errors,errors;print(width,'clock and divider passed',flush=True);q.close()
  b.close()

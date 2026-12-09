@@ -1,3 +1,17 @@
+# Rolling release handoff — v0.3.05
+
+**Interaction-First Apparatus Layout and Optical Relay Finish** · 2026-12-09. Baseline v0.3.04; corrective UI release only.
+
+- Read the new governing section in `Design/STYLE-GUIDE.md`: maximize actual usable interactive graph/mechanism area, optimize data entry, avoid letterboxed dead space, keep tactile and exact controls synchronized, verify post-trial and certified states. See `Design/WORKSPACE-AUDIT-305.md`.
+- Chapter 1 divider dial and cylinders share a single integer value. Separate mechanism and input columns; solved record inspections separate; S-02 slip has its own popup and return action. Collar tray fits across the compact fitting bench.
+- All nine Tower workstations reviewed. Crown and Bearing graphs enlarged; signed component reels use responsive columns. Drafting, reduction, optical, circuit and shaft workspaces receive visual-priority sizing. Relay SVG metal and mirror styling uses existing artwork, not a new photographic asset; exact optics and hit geometry unchanged.
+- Scientific models, topology, evidence IDs, tickets, save schemas, all media, Museum P1 and Chapter 4 unchanged. Browser tests use embedded reduced media and fixture setup; see verification report for exact limits. No repo files removed.
+- Next functional release **v0.3.06 — Incline Recording and Trace Reader (P2/MO-S1)**. P3 v0.3.07, P4 v0.3.08. Work v0.3.09–0.3.11. Read revised Chapter 03 dossier, numerical contracts and measurement standard before implementing. Preserve P1, both entry routes, all checkpoint compatibility, and frozen Chapter 4.
+
+---
+
+## Archived v0.3.04 handoff
+
 # Rolling release handoff — v0.3.04
 
 **Comprehensive Workstation and Hotspot Audit** · 2026-12-09. Baseline v0.3.03. This is a corrective presentation/interaction release, not Museum P2.

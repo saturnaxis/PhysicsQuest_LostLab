@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.05 — Interaction-First Apparatus Layout and Optical Relay Finish
+
+- Restore the physical pulse-divider dial alongside synchronized digit cylinders; dedicate independent columns to the mechanism and its registers, group solved record actions and reduce collar-bench footprint. Move S-02 dispatch evidence into a separate popup.
+- Enlarge Crown and Bearing diagrams, lay signed component registers in responsive columns, and audit all other Tower workstations for usable manipulation area. Enlarge the drafting, reduction, optical, maze and shaft workspaces without changing their models. Refine optical relay with live brass/steel/glass gradients and existing textured artwork.
+- Add the interaction-first design standard and extend the browser audit to measure actual SVG content, early-chapter active/solved states, and synchronized controls. Museum P1 unchanged; next P2/MO-S1 v0.3.06.
+
 ## 0.3.04 — Comprehensive Workstation and Hotspot Audit
 
 - Audit nine Tower workstations and four Museum workstations at five viewports, including completed receipts. Correct the projection, angular and area benches with a shared wide ledger/control console, full-width precision note, two projection registers, and physical lever; compact the Crown receipt and align both departure action rows.

@@ -557,20 +557,21 @@ function houseTime() {
 
         <form id="houseTimeForm" class="house-apparatus">
 
-          <div class="timer-face"><div class="metal-tag divider-serial">IH-02 · Pulse divider</div><div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
+          <div class="timer-face"><div class="metal-tag divider-serial">IH-02 · Pulse divider</div>
           <p class="machine-legend">Reference input · Divider · Interval preset</p>
-          <div id="timerAccess" class="access-housing timer-access" data-open="${coverOpen}">
+          <section class="timer-visual-column"><div id="timerAccess" class="access-housing timer-access" data-open="${coverOpen}">
             <div id="houseGearTrain" class="house-gear-train integrated-loupe" data-loupe="timer">${timerGearTrain()}</div><p class="loupe-reading" role="status"></p><div class="pulse-register" id="pulseRegister"><span class="metal-tag">INPUT → DIVIDER → OUTPUT</span><div id="pulseStrip" class="pulse-strip" aria-hidden="true"></div><output id="pulseCountReadout" aria-live="polite"></output></div>
             <div class="access-cover hinged-cover" aria-hidden="true"><span>Divider inspection</span></div>
-          </div>
-          <button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button>
-          <div class="divider-housing divider-setting"><output id="houseDivider" for="houseDividerDigits"></output>
+          </div><button type="button" class="access-bolt" id="timerBolt" aria-controls="timerAccess" aria-expanded="${coverOpen}" ${coverOpen ? 'disabled' : ''}>Release inspection latch</button></section>
+          <section class="timer-input-column"><div class="divider-housing divider-setting"><button type="button" id="houseDividerKnob" class="divider-knob" role="slider" aria-label="Pulse divider, input pulses per output" aria-valuemin="1" aria-valuemax="99" ${solved?'disabled':''}>${knobArtwork()}</button>
           ${digitReels('houseDividerDigits', 'Input pulses per output', 2, 0, houseState.divider, Boolean(solved))}
           </div>
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
-          <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
+          <small class="timer-control-help">Turn the dial for coarse adjustment. Tap a cylinder or use ↑/↓ for individual digits.</small>
+          <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button></section>
+          <div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
           </div>
-        </form><p id="houseTimeResult" role="status"></p><div class="house-solved-actions" ${solved?"":"hidden"}><button type="button" class="clock-compartment" id="timingPrint">Inspect printed timing strip</button><button type="button" class="clock-compartment" id="timingArchiveDrawer">Inspect released timing strip drawer</button></div>`);
+        </form><p id="houseTimeResult" role="status"></p><div class="house-solved-actions" ${solved?"":"hidden"}><button type="button" class="clock-compartment" id="timingPrint">Inspect printed timing strip</button><button type="button" class="clock-compartment" id="timingArchiveDrawer">Inspect timing drawer</button></div>`);
     houseFeedback('houseTimeResult', houseState.lastTime);
     $('timingPrint').onclick=()=>{
         const measured=houseState.timing?HousePhysics.time(spec,houseState.timing.divider,houseState.timing.predicted).measured:null;
@@ -594,7 +595,7 @@ function houseTime() {
         (solved ? $('closeHouseDetail') : $('houseDividerDigits').closest('[data-digits]')?.querySelector('.digit-cylinder') || $('closeHouseDetail')).focus();
         stationAmbient.cue('latch');
     };
-    const dividerOutput = $('houseDivider');
+    const knob = $('houseDividerKnob');
     const dividerInput = $('houseDividerDigits');
     const readDivider = () => {
         const typed = Number.parseInt(dividerInput.value, 10);
@@ -603,7 +604,9 @@ function houseTime() {
     };
     const paintDivider = () => {
         const n = Math.max(1, Math.min(99, Number(houseState.divider) || 1));
-        dividerOutput.value = `${n} input ${n===1?'pulse':'pulses'} → 1 output pulse`;
+        knob.style.setProperty('--knob-turn', `${(n-1)*270/98-135}deg`);
+        knob.setAttribute('aria-valuenow',String(n));
+        knob.setAttribute('aria-valuetext',`${n} input pulses per output`);
         dividerInput.value = String(n).padStart(2, '0');
         const reels = dividerInput.closest('[data-digits]')?.querySelectorAll('.digit-cylinder') ?? [];
         String(n).padStart(2, '0').split('').forEach((digit, index) => {
@@ -615,12 +618,28 @@ function houseTime() {
         $('pulseCountReadout').textContent=`${n} input ${n===1?'pulse':'pulses'} → 1 output pulse`;
     };
     const setDivider = value => {
+        if(houseState.timing || !Number.isFinite(Number(value))) return;
         houseState.divider = String(Math.max(1, Math.min(99, Math.round(value))));
         paintDivider();
         saveHouse();
     };
     paintDivider();
+    knob.title='Turn or drag to adjust the divider; use cylinders for exact settings.';
     dividerInput.oninput = () => setDivider(dividerInput.value);
+    bindDialPointer(knob, readDivider, setDivider, {step:1, span:98, perPixel:.25, enabled:()=>!houseState.timing});
+    knob.onkeydown = event => {
+        const step = {ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[event.key];
+        if(step===undefined && !['Home','End'].includes(event.key)) return;
+        event.preventDefault(); setDivider(event.key==='Home'?1:event.key==='End'?99:readDivider()+step);
+    };
+    for(const group of $('houseTimeForm').querySelectorAll('[data-digits]')) for(const cylinder of group.querySelectorAll('.digit-cylinder')) {
+        const prior=cylinder.onkeydown;
+        cylinder.onkeydown=event=>{
+            if(!/^\d$/.test(event.key)){prior?.(event);return;}
+            if(cylinder.disabled)return;event.preventDefault();cylinder.textContent=event.key;cylinder.setAttribute('aria-valuenow',event.key);
+            const backing=$(group.dataset.digits);backing.value=[...group.querySelector('.digit-reels').children].map(node=>node.textContent).join('');backing.dispatchEvent(new Event('input'));
+        };
+    }
     $('housePrediction').oninput = event => {
         houseState.prediction = Math.round(event.currentTarget.valueAsNumber * 100);
         saveHouse();
@@ -660,6 +679,7 @@ function houseTime() {
         houseFeedback('houseTimeResult', houseState.lastTime);
         if (result.accepted) {
             for (const control of form.querySelectorAll('input, button, select')) control.disabled = true;
+            $('timingArchiveDrawer').closest('.house-solved-actions').hidden=false;
             $('timingArchiveDrawer').hidden=false;
             $('timingPrint').hidden=false;
             stationAmbient.cue('printer');

@@ -5,7 +5,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]; src=root/'src'
 html=(src/'index.html').read_text().replace('<link rel="stylesheet" href="style.css">','<style>'+(src/'style.css').read_text()+'</style>')
-scripts=re.findall(r'<script src="([^"]+)"></script>',html); app='\n'.join((src/f).read_text() for f in scripts).replace('__VERSION__','0.3.04'); html=re.sub(r'<script src="[^"]+"></script>','',html)
+scripts=re.findall(r'<script src="([^"]+)"></script>',html); app='\n'.join((src/f).read_text() for f in scripts).replace('__VERSION__','0.3.05'); html=re.sub(r'<script src="[^"]+"></script>','',html)
 fixture=subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('./tests/ground-products.test.cjs').completeTraverse()))"],cwd=root,text=True).splitlines()[0]
 hook='''window.audit={
  tower(id){if(houseDetail.open)houseDetail.close();moLeave();ctState=Cartography.fresh();ctState.location.room=id;renderTower();},
@@ -15,6 +15,8 @@ hook='''window.audit={
  ids(){return {tower:Object.keys(Cartography.map),house:Object.keys(houseFloorPlan),museum:Object.keys(MuseumModel.map.rooms),pro:['desk','books','switchboard','threshold','walk1','walk2','walk3','walk4']};},
  popup(name,done){if(houseDetail.open)houseDetail.close();moLeave();ctState=Cartography.upgrade(JSON.parse(FIXTURE));houseState=null;ctState.clues.productsManual=true;ctState.clues.underChart=true;ctState.clues.draftC=true;const s=ctState.reduction;Object.assign(s,Cartography.reductionFor(ctState.draft),{r:true,h:true,projectionVerified:done,angleVerified:done,angleLoaded:done,finalP:done,finalTheta:done});ctState.datumVerified=done;ctState.bearingVerified=done;ctState.traverseVerified=done;ctState.productsVerified=done;ctState.escapeRouteVerified=done;ctState.relay.open=done;ctState.draftRelay.latched=done;if(name.startsWith('mo')){ctState=null;moState=MuseumModel.fresh();moState.room='level-track';MuseumModel.discover(moState,'MO-C01');MuseumModel.seatDatum(moState);MuseumModel.toggle(moState,0);MuseumModel.toggle(moState,3);MuseumModel.engage(moState);MuseumModel.observe(moState);MuseumModel.discover(moState,'MO-C03');if(done){for(const [k,v] of Object.entries({turn:200,end:40,dx:80,distance:400,meanV:10,meanSpeed:70}))MuseumModel.set(moState,k,v);MuseumModel.trial(moState);MuseumModel.verify(moState);}}const actions={datum:openDatum,bearing:openBearing,optical:openCTRelay,circuit:openCircuitMaze,drafting:openDrafting,projection:()=>openReduction('projection'),angle:()=>openReduction('angle'),area:openProducts,shaft:openEscapeRegister,moRail,moSupply,moCarriage,moEscapement};actions[name]();},
  start(){showGame();},
+ early(name,done){if(houseDetail.open)houseDetail.close();moLeave();ctState=null;houseState=newHouse();const spec=HousePhysics.scenario(houseState.seed);const collar=spec.collars.find(c=>HousePhysics.fit(spec,c.id).accepted).id;houseState.location=houseLocation(name==='timer'?'timing-workshop':name==='drawer'?'stock-room':'fitting-workshop');houseState.serviceToken=true;if(name==='drawer'&&done)houseState.stockOpen=true;if(name==='timer'||done&&name==='fit'){houseState.collar=collar;houseState.fit={collar};houseState.collarPacked=true;houseState.clockCollarInstalled=name==='timer';}if(name==='timer'){houseState.timerCoverOpen=true;if(done){houseState.divider=String(spec.pulses/spec.referenceSeconds*spec.target/100);houseState.prediction=spec.target;houseState.timing={divider:Number(houseState.divider),predicted:spec.target};houseState.lastTime={ok:true,text:'Measured '+(spec.target/100).toFixed(2)+' s. The prediction agrees and the reference relay locks in. Take the right-hand stair to the certification press.'};}}renderHouse();({timer:houseTime,fit:houseFit,drawer:stockDrawer})[name]();return {divider:Math.round(spec.pulses/spec.referenceSeconds*spec.target/100),prediction:spec.target};},
+ earlyState(){return {divider:houseState.divider,prediction:houseState.prediction,timing:houseState.timing,stockRecord:houseState.stockRecord,entries:houseState.entries};},
  startMuseum(){if(houseDetail.open)houseDetail.close();moLeave();ctState=null;houseState=null;moOpen('assignment',MuseumModel.envelope(MuseumModel.fresh(),null,'assignment',VERSION));},
  depart(p){if(houseDetail.open)houseDetail.close();moLeave();openTower('assignment',false,p);},
  museumValid(){return MuseumModel.validate(moState)},
@@ -34,7 +36,7 @@ def asset(m):
  return cache[s]
 html=re.sub(r'assets/[\w/.-]+\.(?:webp|mp3|ttf)',asset,html)
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage']);q=b.new_page(viewport={'width':1280,'height':720},reduced_motion='reduce');q.set_default_timeout(4000); errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.set_content(html,timeout=25000);q.evaluate('audit.start()'); ids=q.evaluate('audit.ids()'); print('loaded', {k:len(v) for k,v in ids.items()},flush=True)
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage']);q=b.new_page(viewport={'width':1280,'height':720},reduced_motion='reduce');q.set_default_timeout(4000); errors=[];q.on('pageerror',lambda e:errors.append(e.stack or str(e)));q.set_content(html,timeout=25000);q.evaluate('audit.start()'); ids=q.evaluate('audit.ids()'); print('loaded', {k:len(v) for k,v in ids.items()},flush=True)
  output={'rooms':{},'layouts':[],'errors':[]}
  for w,h in [(1280,720),(1024,768),(820,1180),(390,844),(844,390)]:
   q.set_viewport_size({'width':w,'height':h})
@@ -48,9 +50,28 @@ with sync_playwright() as p:
   for name in ['datum','bearing','optical','circuit','drafting','projection','angle','area','shaft','moRail','moSupply','moCarriage','moEscapement']:
    for done in [False,True] if name not in ['moRail','moSupply','moEscapement'] else [False]:
     try:
-     q.evaluate('([n,d])=>audit.popup(n,d)',[name,done]); z=q.locator('#houseDetail').evaluate('''d=>({w:d.clientWidth,h:d.clientHeight,sw:d.scrollWidth,sh:d.scrollHeight,over:[...d.querySelectorAll('button,input,math')].filter(e=>{let r=e.getBoundingClientRect(),b=d.getBoundingClientRect();return r.width>0&&(r.right>b.right+2||r.left<b.left-2)}).map(e=>e.id||e.textContent.slice(0,30))})'''); output['layouts'].append([w,h,name,done,z]);
+     q.evaluate('([n,d])=>audit.popup(n,d)',[name,done]); z=q.locator('#houseDetail').evaluate('''d=>({w:d.clientWidth,h:d.clientHeight,sw:d.scrollWidth,sh:d.scrollHeight,plots:[...d.querySelectorAll('#ctBoard svg,#ctScope svg,#ctCarriage svg,#ctRelayPlot svg,#mazeBoard svg,#draftPlot svg,#draftElevation svg,#productsPlot svg,#escapeDialPanel svg')].map(e=>{let v=e.viewBox.baseVal,m=e.getScreenCTM();return {id:e.parentElement.id,w:Math.round(v.width*Math.hypot(m.a,m.b)),h:Math.round(v.height*Math.hypot(m.c,m.d))}}),over:[...d.querySelectorAll('button,input,math')].filter(e=>{let r=e.getBoundingClientRect(),b=d.getBoundingClientRect();return r.width>0&&(r.right>b.right+2||r.left<b.left-2)}).map(e=>e.id||e.textContent.slice(0,30))})'''); output['layouts'].append([w,h,name,done,z]);
     except Exception as e:print('popup error',name,str(e)[:160],flush=True);output['errors'].append([name,str(e)])
   print('layout checked',w,flush=True)
+ # Chapter 1 states and actual controls. Measure both uncompleted and solved panels.
+ output['early']=[]
+ for w,h in [(1280,720),(1024,768),(820,1180),(390,844)]:
+  q.set_viewport_size({'width':w,'height':h})
+  for n in ['timer','fit','drawer']:
+   for d in [False,True]:
+    q.evaluate('([n,d])=>audit.early(n,d)',[n,d]);z=q.locator('#houseDetail').evaluate('d=>({w:d.clientWidth,h:d.clientHeight,sw:d.scrollWidth,sh:d.scrollHeight})');output['early'].append([w,h,n,d,z]);print('early',w,n,d,z,flush=True)
+ q.set_viewport_size({'width':1280,'height':720});spec=q.evaluate("audit.early('timer',false)");knob=q.locator('#houseDividerKnob');knob.press('PageUp');expect(knob).to_have_attribute('aria-valuenow','11');expect(q.locator('#houseDividerDigits')).to_have_value('11');
+ for i,d in enumerate(str(spec['divider']).zfill(2)):q.locator('[data-digits="houseDividerDigits"] .digit-cylinder').nth(i).press(d)
+ expect(knob).to_have_attribute('aria-valuenow',str(spec['divider']));
+ for i,d in enumerate(str(spec['prediction']).zfill(3)):q.locator('[data-digits="housePrediction"] .digit-cylinder').nth(i).press(d)
+ knob.press('ArrowUp');q.locator('#houseTimeForm .timer-plunger').click();expect(q.locator('#houseTimeResult')).to_have_class('feedback bad');
+ for phase in ['failed','accepted']:
+  if phase=='accepted':
+   knob.press('ArrowDown');q.locator('#houseTimeForm .timer-plunger').click();expect(q.locator('#houseTimeResult')).to_have_class('feedback good')
+  z=q.locator('#houseDetail').evaluate('d=>({w:d.clientWidth,h:d.clientHeight,sw:d.scrollWidth,sh:d.scrollHeight})');output['early'].append([1280,720,'timer actual '+phase,phase=='accepted',z]);print('timer actual',phase,z,flush=True)
+ expect(knob).to_be_disabled();expect(q.locator('#timingPrint')).to_be_visible();q.locator('#timingPrint').click();expect(q.locator('#houseDetailTitle')).to_have_text('Printed timing strip');
+ q.evaluate("audit.early('drawer',false)");q.locator('[data-dispatch="S-01"]').click();expect(q.locator('#dispatchInterior')).to_be_hidden();q.locator('[data-dispatch="S-02"]').click();q.locator('#dispatchRecord').click();expect(q.locator('#houseDetailTitle')).to_have_text('Dispatch S-02 · 17 October');expect(q.locator('#houseDetailBody')).to_contain_text('countermanded');q.locator('#backDispatch').click();expect(q.locator('#dispatchInterior')).to_be_visible();q.locator('#dispatchRecord').click();assert q.evaluate("audit.earlyState().entries.filter(e=>e.title==='Dispatch S-02 · 17 October').length") == 1
+ print('Chapter 1 synchronized divider and dispatch popup passed.',flush=True)
  # Real control interactions, not only fixture geometry.
  q.set_viewport_size({'width':1280,'height':720});q.evaluate("audit.popup('projection',false)")
  reel=q.locator('[data-product-reel="p"] .digit-cylinder').first;reel.press('8');q.locator('#prodVerify').click();expect(q.locator('#prodFeedback')).to_contain_text('parallel');reel.press('9');q.locator('#prodVerify').click();expect(q.locator('#productsReceipt')).to_contain_text('9.231 m')
@@ -65,7 +86,7 @@ with sync_playwright() as p:
  # Repeat a real Museum walkthrough using desktop mouse and phone tap, not injected success flags.
  for phone in [False,True]:
   if phone:
-   q.close();q=b.new_page(viewport={'width':390,'height':844},reduced_motion='reduce',has_touch=True);q.on('pageerror',lambda e:errors.append(str(e)));q.set_default_timeout(5000);q.set_content(html,timeout=25000)
+   q.close();q=b.new_page(viewport={'width':390,'height':844},reduced_motion='reduce',has_touch=True);q.on('pageerror',lambda e:errors.append(e.stack or str(e)));q.set_default_timeout(5000);q.set_content(html,timeout=25000)
   q.evaluate('audit.startMuseum()');expect(q.locator('#room h2')).to_have_text('Museum Front')
   def click(sel):
    loc=q.locator(sel);loc.tap() if phone else loc.click()
@@ -89,4 +110,7 @@ with sync_playwright() as p:
  for w,h,name,done,z in output['layouts']:
   assert z['sw']<=z['w']+2 and not z['over'],(w,h,name,done,z)
   if w>=1000 or w==820:assert z['sh']<=z['h']+2,(w,h,name,done,z)
+ for w,h,n,d,z in output['early']:
+  assert z['sw']<=z['w']+2,(w,h,n,d,z)
+  if w>=820:assert z['sh']<=z['h']+2,(w,h,n,d,z)
  print('Workspace and scene audit passed.',flush=True)

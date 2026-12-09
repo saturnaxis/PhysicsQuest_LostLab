@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.04
+Last reviewed release: v0.3.05
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -453,3 +453,14 @@ Each interactive clue should have a distinct purpose: new physics, numerical dat
 ## Workstation and hotspot acceptance (v0.3.04)
 
 Design active and certified states together. On laptop and tablet, use width before adding vertical sections: arrange a graph or apparatus beside a ledger, divide ledger into known quantities and reduction setup, span the precision note, then place registers and the lever below. Keep evidence and ticket retrieval adjacent without obscuring the controls. Test at 1280×720, 1024×768 and 820×1180; keep touch-sized controls, avoid horizontal overflow at phone sizes, and allow vertical scrolling for short screens or enlarged text. Inspect actual post-feedback and post-certification rendering; mounted levers add their own footprint. For physical target registration, inspect the actual scene art and sample the interior and edges of each target with DOM hit-testing; test before and after state changes. Keep direction targets distinct from evidence and apparatus targets, retain accessible names, and do not modify the map to correct artwork. Separate coincident draggable markers into independently reachable grip lanes without changing their coordinates or the underlying model.
+
+
+## Interaction-first workspace design (v0.3.05; governing)
+
+The interactive scientific surface is the primary purpose of each apparatus popup. **Maximize useful interactive area; optimize data entry for compactness.** A popup fitting the viewport is necessary on normal laptop/tablet displays, but not sufficient: a small graph centered in a large empty box is a failed layout even if no scrolling occurs.
+
+- Size the live graph, rail, optical assembly or mechanical apparatus first, preserving its aspect ratio and legible axes and grip targets. Measure the actual transformed SVG content, not the width of a wrapper that may contain letterboxing. Allocate remaining space to compact registers, evidence and feedback. Avoid unnecessarily wide dialogs and decorative dead space.
+- Use parallel register columns and place labels close to their controls; collapse to fewer columns when required. Keep scientific units, signs, instrument precision, and meaningful feedback explicit. Keep adequate touch targets and keyboard access rather than reducing all font sizes or scaling the whole UI.
+- A physical rotary control and exact digit cylinders may coexist: coarse and fine controls must share a single bounded value and synchronize immediately in both directions. Retain useful tactile manipulation rather than replacing it with text entry.
+- Design for active, incorrect, newly verified and reopened certified states; avoid append-only solved panels. A physically discovered slip or long cabinet record should open in its own inspection popup, retain its journal identity, and allow return to the apparatus.
+- Test the complete workspace at 1280×720, 1024×768 and 820×1180, and inspect phone layouts separately. Compare actual graph dimensions with the previous release, check active/solved states and post-trial feedback, and verify clickable controls. Allow narrow/short phone scrolling, not clipping or horizontal overflow. Never change physics or acceptance tolerances to simplify a layout.

@@ -111,3 +111,8 @@ Creator requested Ground Floor projection and departure compaction and Museum ca
 ## v0.3.04 — 2026-12-09
 
 Creator requested all three follow-up audits. Corrected Tower/Museum workspaces, physical marker grips, departure layouts and scene registration through Prologue and Chapters 1–3. Actual reduced-media browser audit includes 84 scene definitions at two viewport sizes, 115 apparatus-state measurements at five sizes, rejected and accepted projection, both valid Tower departure fixtures and real P1 interactions with desktop and emulated touch. No changes to models, map, scientific values, ticket or checkpoint schema, and no new media. Next functional stage v0.3.05 P2/MO-S1; Work starts at v0.3.08 under current roadmap. See WORKSPACE-AUDIT-304.md and RELEASE-VERIFICATION.txt.
+
+
+## v0.3.05 — 2026-12-09
+
+Creator clarified that interaction area must be maximized while data-entry space is compact. Restored synchronized coarse dial and exact cylinders; reduced fitting bench, separated S-02 popup, enlarged Crown and Bearing graphs and audited all nine Tower instruments. Optical relay receives procedural brass/metal/glass artwork using existing textures and original trace geometry. No new media or science contracts; Museum P1 and Chapter 4 frozen unchanged. Browser results and limitations in RELEASE-VERIFICATION.txt and Design/WORKSPACE-AUDIT-305.md. Next functional release v0.3.06 P2/MO-S1.

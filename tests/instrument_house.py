@@ -168,7 +168,7 @@ with sync_playwright() as playwright:
     target('time').click()
 
     def prediction(digits):
-        for control, digit in zip(page.locator('#houseTimeForm [role=spinbutton]').all(), digits.replace('.', '')):
+        for control, digit in zip(page.locator('[data-digits="housePrediction"] [role=spinbutton]').all(), digits.replace('.', '')):
             current = int(control.get_attribute('aria-valuenow'))
             for _ in range((int(digit) - current) % 10):
                 control.press('ArrowUp')
@@ -182,7 +182,7 @@ with sync_playwright() as playwright:
     page.keyboard.press('l')
     knob = page.locator('#houseDividerKnob')
     knob.press('ArrowUp')
-    expect(page.locator('#houseDivider')).to_have_text('2')
+    expect(page.locator('#houseDividerKnob')).to_have_attribute('aria-valuenow','2')
     for _ in range(divider - 1): knob.press('ArrowUp')
     prediction(required)
     page.get_by_role('button', name='Run reference timer').click()
@@ -195,7 +195,7 @@ with sync_playwright() as playwright:
     expect(page.locator('#houseScene')).to_have_attribute('data-repair-powered', 'false')
     target('time').click()
     expect(page.locator('#timerAccess')).to_have_attribute('data-open', 'true')
-    expect(page.locator('#houseDivider')).to_have_text(str(divider + 1))
+    expect(page.locator('#houseDividerKnob')).to_have_attribute('aria-valuenow',str(divider + 1))
     page.locator('#houseDividerKnob').press('ArrowDown')
     page.get_by_role('button', name='Run reference timer').click()
     expect(page.locator('#houseTimeResult')).to_have_class('feedback good')
@@ -265,7 +265,7 @@ with sync_playwright() as playwright:
         expect(page.locator('#generatorStatus')).to_contain_text(feedback)
     page.locator('#engageGenerator').click()
     page.locator('#generatorRecord').click()
-    expect(page.locator('#generatorRecordNote')).to_contain_text('normal output')
+    expect(page.locator('#houseDetailBody')).to_contain_text('normal output')
     close_detail()
     expect(page.locator('#houseScene')).to_have_class(re.compile('tram-powered'))
     expect(page.locator('#houseRepairStatus')).to_contain_text('coil is live')

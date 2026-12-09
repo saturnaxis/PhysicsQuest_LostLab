@@ -48,3 +48,8 @@ The three additional presentation and navigation corrections after v0.3.01 are v
 | v0.3.10 | Work: Museum Acceptance and Design Lock |
 
 All previous models, ticket contracts, and map topology remain authoritative. No weighted-platform implementation.
+
+
+## Authoritative implementation update — v0.3.05
+
+Creator requested the interaction-first workspace standard and another Chapter 1/2 correction. No additional Museum investigation was implemented. Remaining functional stages: **v0.3.06 P2/MO-S1**, v0.3.07 P3, v0.3.08 P4. Production Work: v0.3.09 environment/folios, v0.3.10 sound/motion, v0.3.11 acceptance/design lock. Preserve the approved contracts, P1, both routes and all checkpoint formats.
