@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.34
+
+- Final Chapter 2 content release: remove 12 redundant clue hotspots (65 → 53 evidence hotspots); all 42 rooms, 14 other interaction targets, visual assets and puzzle/route gates unchanged.
+- Clarify five overlapping documents and rename the Workshop copy jacket to Reconciliation file. Preserve legacy journal discoveries, timestamps, and the post-collapse backup survey.
+- Adopt clue distinctiveness as a global standard; freeze Chapter 2 scope and hand off Chapter 3 Museum of Motion design. Chapter 4 remains frozen until Chapter 3 is complete.
+- 170 automated tests passed; actual browser/device/listening and student-pilot acceptance remain unverified.
+
 ## 0.2.33
 
 - Integrated brass and vault folder correction, curated Gemini feedback, journal and navigation shortcuts, departure evidence summary and bounded audio transitions.

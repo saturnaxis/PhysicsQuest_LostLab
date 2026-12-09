@@ -13,11 +13,11 @@ Object.assign(ctClues,{
 ctFormulas.push(['productsManual','Vector products','R · H = RxHx + RyHy + RzHz; cos θ = (R · H)/(|R||H|); projection of H along R = (R · H)/|R|; planar R × H = (RxHy − RyHx) k̂.']);
 Object.assign(ctTargets,{
  'ct-1a':[['areaNote','Inspect folded area memorandum',32,80,16,10],['productsManual','Read comparator handbook',27,48,20,15],['productsPlate','Inspect ordered arm plate',73,48,20,15],['products','Operate area integrator',50,63,34,25],['productsDocket','Read departure docket',74,79,20,12]],
- 'ct-1b':[['gateNote','Inspect folded gate margin note',29,72,16,11],['groundHarlan','Read Director’s departure order',48,53,28,18]],
+ 'ct-1b':[],
  'ct-1c':[['groundVale','Read Vale’s retained note',27,48,18,13],['groundHarlan','Inspect closure order',74,74,21,15],['angle','Operate angular comparator',50,64,32,20],['angleNote','Inspect folded angular memorandum',73,48,18,13]],
- 'ct-1d':[['corridorNote','Inspect folded maintenance scrap',28,76,16,10],['groundCorridor','Read maintenance notice',27,52,20,16],['serviceHatch','Inspect service hatch lock',71,67,23,25]],
+ 'ct-1d':[['groundCorridor','Read maintenance notice',27,52,20,16],['serviceHatch','Inspect service hatch lock',71,67,23,25]],
  'ct-1e':[['groundLocker','Inspect field locker register',29,39,18,12],['projection','Operate projection bench',50,65,34,22],['projectionNote','Inspect folded projection memorandum',73,44,18,13]],
- 'ct-1h':[['roadNote','Inspect folded roadside note',72,77,16,11],['groundRoad','Read roadside dispatch copy',25,64,20,18],['departure','Continue along the museum road',53,42,30,27]]
+ 'ct-1h':[['groundRoad','Read roadside dispatch copy',25,64,20,18],['departure','Continue along the museum road',53,42,30,27]]
 });
 ctTargets['ct-1g'].push(['landingNote','Inspect folded landing scrap',29,72,18,11]);
 function ctGroundScene(id){

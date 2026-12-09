@@ -1,5 +1,10 @@
-Lost Laboratory 0.2.33
-167 automated tests passed. Offline build succeeded.
-Browser verification blocked: Chromium executable missing (/usr/lib/chromium/chromium).
-Human pacing/audio/physical-device and GitHub deployment not verified.
-Numeric version, changelog and style guide synchronized.
+Lost Laboratory 0.2.34 — final Chapter 2 content release
+170 automated tests passed (including three new clue-consolidation regressions).
+Offline build succeeded; dist version 0.2.34; 52,921,082 bytes.
+42 rooms unchanged; 79 → 67 total interaction targets, 65 → 53 evidence hotspots.
+No repeated active target IDs; JSON and runtime art registration synchronized.
+Existing journal discoveries and checkpoint schema retained; backup survey after collapse preserved.
+Both browser route scripts attempted at 1280x800; Chromium executable missing (/usr/lib/chromium/chromium), so neither launched.
+Human pacing, listening, physical-device and GitHub deployment not verified.
+Numeric package/lock version, changelog and style guide synchronized.
+Clean ZIP extraction rebuild byte-identical; archive integrity checked. 231 protected files byte-identical to v0.2.33 (including all artwork/audio assets, models, checkpoints and Chapter 4 paths).

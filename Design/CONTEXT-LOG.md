@@ -85,3 +85,6 @@ Chapter 2 high-contrast inset plaque audit and opaque-center torn-paper layout. 
 
 ## v0.2.33 — 2026-12-08
 Integrated brass and vault folder correction, curated Gemini feedback, journal and navigation shortcuts, departure evidence summary and bounded audio transitions. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.
+
+## v0.2.34 — 2026-12-09
+Final Chapter 2 scope lock at creator direction. Source cumulative, 12 redundant targets removed; 170 automated tests pass. Chapter 3 design is the next branch. Exact context measurements unavailable; preserve current source ZIP and release handoff. Browser, human pacing, audio and deployment still unverified. Chapter 4 frozen until Chapter 3 complete.

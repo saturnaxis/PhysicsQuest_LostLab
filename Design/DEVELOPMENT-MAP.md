@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.2.33 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.2.34 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -17,7 +17,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Scope | Educational / narrative dependency | Status and milestone |
 |---|---|---|
 | Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Implemented v0.1.75 baseline; targeted standards back-propagation implemented in v0.2.19; live browser verification outstanding; student pilot outstanding |
-| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08 Survey refinement implemented; v0.2.09 navigation correction implemented; v0.2.10 Drafting refinement implemented; v0.2.11 drafting input reliability; v0.2.12 Ground Floor and overland route implemented; v0.2.13 three-stage Ground Floor implemented; v0.2.14 underground route and presentation implemented; v0.2.15 interactive shaft dials and clue refinement implemented; v0.2.16 principal photographic-style room art and handwriting scale completed; v0.2.17 circulation, discovery and typography implemented; v0.2.18 natural discovery close-ups and distinct cursors implemented; v0.2.19 optional loupe and earlier standards implemented; v0.2.20 complete secondary art; v0.2.21 music implemented; v0.2.22 localized effects implemented; v0.2.23 release candidate packaged; live verification pending |
+| Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08 Survey refinement implemented; v0.2.09 navigation correction implemented; v0.2.10 Drafting refinement implemented; v0.2.11 drafting input reliability; v0.2.12 Ground Floor and overland route implemented; v0.2.13 three-stage Ground Floor implemented; v0.2.14 underground route and presentation implemented; v0.2.15 interactive shaft dials and clue refinement implemented; v0.2.16 principal photographic-style room art and handwriting scale completed; v0.2.17 circulation, discovery and typography implemented; v0.2.18 natural discovery close-ups and distinct cursors implemented; v0.2.19 optional loupe and earlier standards implemented; v0.2.20 complete secondary art; v0.2.21 music implemented; v0.2.22 localized effects implemented; v0.2.23 release candidate packaged; v0.2.24–0.2.33 refinement; v0.2.34 final clue consolidation and content lock; live verification pending |
 | Ch3 | Motion in one dimension; receive either entrance and reconstruct carriage event | [Concept](Chapter-03/README.md); fixed map and contracts pending |
 | Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); **Frozen until Chapter 3 is complete**; protect standalone saves; no modernization or integration before that gate |
 | Ch5–8 | Course alignment pending; island and first core | Reserved, not specified |
@@ -26,7 +26,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-The current executable is v0.2.33. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
+The current executable is v0.2.34; Chapter 2 content is locked by creator decision. Chapter 3 design is next. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
@@ -64,3 +64,5 @@ All new releases use three numeric components only (major.milestone.patch), incr
 - v0.2.32: Chapter 2 high-contrast inset plaque audit and opaque-center torn-paper layout. Chapter 4 frozen; browser and human pilot pending.
 
 - v0.2.33: Integrated brass and vault folder correction, curated Gemini feedback, journal and navigation shortcuts, departure evidence summary and bounded audio transitions. Chapter 4 frozen; browser and human pilot pending.
+
+- v0.2.34: final Chapter 2 clue consolidation; 12 redundant hotspots removed, no physics or topology change. Chapter 3 design begins in a new branch. Chapter 4 frozen until Chapter 3 is complete. Live browser and student-pilot limitations remain documented.

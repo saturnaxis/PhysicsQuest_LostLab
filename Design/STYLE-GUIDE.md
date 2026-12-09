@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.33
+Last reviewed release: v0.2.34
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -435,3 +435,6 @@ Use individually framed, detailed historical instrument studies with exact live 
 - Metal typography is engraved-style live dark text on a continuous polished metal field. Avoid separate rounded highlights and visibly modern title/body cards. Fade any readability wash into the patina; use a metallic inset seam rather than a bright white panel when a diagram requires a separate plaque.
 - A clue's storage must match its physical identity: books on shelves, tied files and copy jackets in real filing drawers. Preserve the clue ID, access gates and optional loupe.
 - Do not expose undiscovered apparatus through map progress markers or bypass physical navigation with teleport shortcuts. Journal filters operate on recorded evidence only; diagnostic feedback matches meaningful near misses without granting acceptance or revealing solutions.
+
+## Clue distinctiveness — v0.2.34 (binding for future chapters)
+Each interactive clue should have a distinct purpose: new physics, numerical data, local operating instructions, meaningful discovery/reward, new narrative evidence, independent corroboration, or an essential backup beyond an irreversible route boundary. Do not paraphrase a clue merely to meet a quota. The three local clue roles (operation, physics, data) apply to investigations, not every corridor or room; one document may cover more than one role if readily discoverable. Leave redundant props as noninteractive scenery. Retain local instrument conventions, meaningful experiment feedback, verified tickets, and independently authored evidence even if they reinforce related concepts. A one-way event must not strand the player without information needed to complete the route. Journal records and legacy discoveries remain intact; no automatic discovery of optional lore. Review a room-by-room evidence inventory before chapter lock.

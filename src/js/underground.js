@@ -9,24 +9,24 @@ Object.assign(ctClues,{
  underBend:['Cracked masonry notice','Observation','Dust gathers beneath displaced stones. Fresh fragments lie beneath the joints. The old supports show visible distress.'],
  underTransit:['Transit passage plate','Historical record','The service shaft lies beyond the eastward gallery. The shaft register refers to survey offsets from the tunnel datum, not the number of turns or rooms.'],
  underChart:['Backup passage survey','Historical record','Tunnel datum, east/north/up: segment A = (0, −6, 0) m; B = (+8, 0, 0) m; C = (+4, 0, +2) m. A is the earlier surveyed approach; all three are relative to the separate tunnel datum. Identify the intact shaft by the signed total, not by distance traveled.'],
- underAxes:['Shaft datum plate','Observation','+x east, +y north, +z up. For successive displacements, add the signed components on each axis. The magnitude of the resultant differs from the sum of segment lengths.'],
+ underAxes:['Shaft datum plate','Observation','Shaft datum: +x east, +y north, +z up. Signed offsets are in meters, to 0.01 m.'],
  underMethod:['Vale’s passage memorandum','Witness claim','For the shaft register I must use the original passage datum. Add the component records, D⃗ = A⃗ + B⃗ + C⃗; the resulting position will identify the surveyed shaft. I must not mistake the sum of traveled distances for the straight displacement. — M. Vale'],
- underRepair:['Support repair order','Historical record','Inspection confirms displaced masonry in the old passage. Harlan’s warning was supported by maintenance observations. The separate copy of the original survey remains relevant; neither record establishes the cause of the alignment discrepancy.'],
+ underRepair:['Support repair order','Historical record','Inspection confirms displaced masonry in the old passage. Maintenance observations support Harlan’s closure warning.'],
  underEmergence:['Museum service plate','Historical record','Lower workshop service entrance. Compare the retained survey with the carriage register when access is restored.']
 });
 ctFormulas.push(['underMethod','Passage displacement','D⃗ = A⃗ + B⃗ + C⃗; Dx = Ax + Bx + Cx, and similarly for y and z. |D⃗| = √(Dx² + Dy² + Dz²).']);
 ctTargets['ct-1e'].push(['serviceKey','Inspect the small key drawer',32,86,21,10]);
 ctTargets['ct-1d'].push(['underLock','Inspect service access plate',72,43,18,11]);
 Object.assign(ctTargets,{
- 'ct-1f':[['underLock','Read access plate',28,53,20,13]],'ct-s10':[],
+ 'ct-1f':[],'ct-s10':[],
  'ct-b1a':[['vaultIndex','Inspect vault index',72,58,20,13]],
- 'ct-b1b':[['vaultCopy','Recover independent survey copy',50,61,34,26],['vaultProvenance','Inspect copy jacket',81,60,34,5],['underChart','Inspect original passage survey',74,42,20,13]],
+ 'ct-b1b':[['vaultCopy','Recover independent survey copy',50,61,34,26],['vaultProvenance','Inspect copy jacket',81,60,34,5]],
  'ct-b1c':[['underSupport','Read support inspection tag',28,54,20,14]],
- 'ct-b1d':[['underBend','Inspect masonry warning',73,54,20,15],['underSupport','Read support tag',26,72,18,12]],
+ 'ct-b1d':[['underBend','Inspect masonry warning',73,54,20,15]],
  'ct-b1e':[['drainValve','Operate maintenance float valve',16,40,16,13],['underDrain','Inspect drain inspection sheet',50,61,30,18]],
  'ct-b1f':[['underTransit','Read passage plate',27,54,20,14]],'ct-s0b':[],
- 'ct-b2a':[['underTransit','Read transit plate',27,54,20,14]],
- 'ct-b2b':[['underBend','Inspect cracked stone',31,64,18,13]],
+ 'ct-b2a':[],
+ 'ct-b2b':[],
  'ct-b2c':[['underChart','Inspect backup survey chart',25,46,20,14],['underAxes','Inspect shaft datum plate',74,46,20,14],['underMethod','Inspect folded passage memorandum',25,77,20,12],['escapeRegister','Operate shaft route register',50,62,33,22]],
  'ct-b2d':[['underRepair','Read repair order',50,58,30,18]],
  'ct-b2e':[['underEmergence','Read service entrance plate',29,60,20,15],['underDeparture','Continue to the service entrance',53,43,28,23]]

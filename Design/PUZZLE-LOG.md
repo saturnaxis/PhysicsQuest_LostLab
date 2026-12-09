@@ -92,3 +92,6 @@ P5 still uses A=(0,−6,0), B=(8,0,0), C=(4,0,2) m and exact signed component su
 ### v0.2.16 — principal artwork and readability
 
 The v0.2.16 art and typography pass changes no puzzle contracts, mathematical data, tolerances, ticket dependencies or progression flags. Scientific diagrams remain live while the room props, state plates, material finishes and readable notes are improved.
+
+## Chapter 2 final scope lock — v0.2.34
+P1–P4 and optional P5 are implemented, all model/receipt/gate contracts unchanged from v0.2.33. Twelve redundant clue targets removed; post-collapse survey backup and vault milestone preserved. [Audit](Chapter-02/CLUE-CONSOLIDATION-034.md). Automated regressions passed; human/browser acceptance limitations are documented in release verification.

@@ -1,6 +1,6 @@
 {
   "name": "physics-quest-lost-laboratory",
-  "version": "0.2.33",
+  "version": "0.2.34",
   "private": true,
   "description": "A browser-based University Physics investigation",
   "scripts": {

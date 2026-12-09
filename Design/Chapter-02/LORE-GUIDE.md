@@ -86,3 +86,6 @@ Crown: the manifest and receiving docket now have distinct provenance and refere
 
 ## v0.2.17 physical discovery
 Private notes and historical documents are stored in drawers, cabinetry, bookcases and document jackets. The scene names the furniture, not its contents; the player reveals the document by selecting it after inspecting the furniture. The key is in the Field Locker left chest drawer, beside the old register. Vale's retained note in the Warden Office provides provenance and a location clue, never a progression requirement. Mounted plates and measurements remain direct physical evidence. This changes delivery, not the scientific or narrative record.
+
+## Final clue inventory changes — v0.2.34
+The [consolidation audit](CLUE-CONSOLIDATION-034.md) supersedes earlier proposed clue placements: one instance of each repeated hotspot, fewer paraphrases at entrance and underground. Retain independent closure evidence, seepage, physical case recovery, provenance loupe and post-collapse chart; historical journal records remain readable. No new story facts.

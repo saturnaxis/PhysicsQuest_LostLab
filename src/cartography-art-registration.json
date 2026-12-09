@@ -220,12 +220,6 @@
         63,
         12,
         8
-      ],
-      "landingInstruments": [
-        80,
-        39,
-        7,
-        24
       ]
     },
     "lamps": {}
@@ -544,18 +538,6 @@
         67,
         12,
         10
-      ],
-      "vale": [
-        88,
-        81,
-        12,
-        10
-      ],
-      "receivingDispatch": [
-        73,
-        44,
-        11,
-        13
       ]
     },
     "lamps": {}
@@ -743,20 +725,7 @@
         78
       ]
     },
-    "targets": {
-      "gateNote": [
-        50,
-        64,
-        20,
-        8
-      ],
-      "groundHarlan": [
-        50,
-        55.5,
-        20,
-        5
-      ]
-    },
+    "targets": {},
     "lamps": {}
   },
   "ct-s21": {
@@ -879,12 +848,6 @@
       ]
     },
     "targets": {
-      "corridorNote": [
-        12,
-        59,
-        20,
-        15
-      ],
       "groundCorridor": [
         12,
         24,
@@ -935,12 +898,6 @@
         60,
         34,
         5
-      ],
-      "underChart": [
-        67,
-        39,
-        16,
-        13
       ]
     },
     "lamps": {}
@@ -1051,14 +1008,7 @@
         99
       ]
     },
-    "targets": {
-      "underTransit": [
-        10,
-        36,
-        11,
-        11
-      ]
-    },
+    "targets": {},
     "lamps": {}
   },
   "ct-1h": {
@@ -1072,12 +1022,6 @@
       ]
     },
     "targets": {
-      "roadNote": [
-        13.5,
-        60,
-        18,
-        12
-      ],
       "groundRoad": [
         13.5,
         48,
@@ -1115,12 +1059,6 @@
         44,
         17,
         18
-      ],
-      "underSupport": [
-        12,
-        58,
-        18,
-        13
       ]
     },
     "lamps": {}
@@ -1160,14 +1098,7 @@
         65
       ]
     },
-    "targets": {
-      "underBend": [
-        30,
-        61,
-        12,
-        13
-      ]
-    },
+    "targets": {},
     "lamps": {},
     "stateAsset": "assets/cartography/collapse-chamber.webp",
     "stateFlag": "collapsed"
@@ -1291,14 +1222,7 @@
         99
       ]
     },
-    "targets": {
-      "underLock": [
-        10,
-        49,
-        8,
-        11
-      ]
-    },
+    "targets": {},
     "lamps": {}
   },
   "ct-b1e": {

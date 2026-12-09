@@ -10,7 +10,7 @@ html=html.replace(end,'''showTitle();
 window.__platePaper={read:id=>{if(Object.hasOwn(groundNotes,id))openGroundNote(id);else if(id==='axes')openHouseDetail('Datum plate',ctAxisPlate(),false);else if(id==='bearingAxes')openHouseDetail('Bearing plate',ctBearingPlate(ctClues[id][2]),false);else if(id==='productsPlate')openHouseDetail('Ordered arm plate',productNormalPlate(),false);else if(id==='bearingRange'||id==='bearingStaff'){ctState.relay.open=true;openCTMeasurement(id);}else openHouseDetail(ctClues[id][0],ctDocumentSurface(id,ctClues[id][0],ctClues[id][2]),false);}};
 })();</script>''')
 plates=['axes','bearingAxes','draftPlate','productsPlate','underAxes','bearingRange','bearingStaff']
-scraps=['projectionNote','areaNote','landingNote','corridorNote']
+scraps=['projectionNote','areaNote','landingNote']
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  for w,h in [(1280,800),(844,390),(390,844)]:

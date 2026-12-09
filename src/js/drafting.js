@@ -2,11 +2,11 @@
 Object.assign(ctClues,{
  draftManual:['Drafting manual','Observation','Translate each displacement without rotating or scaling it. Seat any strip at the datum, then either remaining strip at the preceding tip. Changing the addition order changes the intermediate path, not the resultant. Add the signed east, north and up components independently. The resultant joins the original datum to the final endpoint; the difference of two surveys is amended minus original.'],
  draftVale:['Vale’s drafting note','Witness claim','The original field notebook must survive the correction. Keep the elevation entries with the plan, even if they cancel. The drawer catch shares the relay’s supply circuit. I shall preserve the original strip before reconciling the traces. — M. Vale'],
- draftPlate:['Projection plate','Observation','All strips use the same east/north/up datum, in meters. The historical field route is A, then B, then C. For the resultant, the strips may be added in any order; preserve each direction and magnitude. The plan and elevation registers must agree.'],
+ draftPlate:['Projection plate','Observation','All strips use the same east/north/up datum, in meters. Historical field route: A, then B, then C. The plan and elevation registers must agree.'],
  draftDocket:['Traverse transfer docket','Historical record','Datum A and bearing B are certified transfers. Recover the remaining original traverse strip and compare the assembled trace with the amended sheet.'],
  draftHarlan:['Director’s amendment','Witness claim','I authorized a revised alignment for the demonstration. The revision and original are to be compared at the common datum before conclusions are drawn. — Harlan'],
  workshopIndex:['Registration notebook','Observation','Slide the field strip until its witness line meets the fixed index. Both keeper tabs must sit flush before the release lever can free the copy drawer.'],
- draftWorkshop:['Copy jacket','Historical record','The original notebook and amended trace were filed separately. A blank endorsement remains where reconciliation should have been recorded.']
+ draftWorkshop:['Reconciliation file','Historical record','The original notebook and amended trace were filed separately. A blank endorsement remains where reconciliation should have been recorded.']
 });
 ctFormulas.push(['draftManual','Traverse addition','R = A + B + C, component by component; Δ = H − R.']);
 function ctDraftScene(id){

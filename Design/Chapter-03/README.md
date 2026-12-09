@@ -9,3 +9,6 @@ Before design approval create local MAP, CHAPTER-STYLE, PUZZLE-CONTRACTS, LORE a
 
 ## Dependency gate
 Complete and validate Chapter 3 before any Chapter 4 modernization or campaign integration. Chapter 4 remains frozen during the 0.3.x cycle; regression tests only. See [campaign roadmap](../DEVELOPMENT-MAP.md).
+
+## Starting baseline for Chapter 3
+Chapter 2 content is locked at v0.2.34. Read [the current release handoff](../RELEASE-HANDOFF.md), global mechanics and style, and the [clue distinctiveness standard](../GAME-MECHANICS.md). Begin with design only, from the two existing departure records, preserving saved progress. Do not alter Chapter 2 or Chapter 4 as part of Chapter 3 design.

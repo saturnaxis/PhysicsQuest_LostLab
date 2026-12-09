@@ -2,7 +2,7 @@
 
 *A running account for faculty interested in designing a course-aligned scientific adventure*
 
-**Edition:** v0.2.09; Chapter 1 implementation complete as a development baseline, Chapter 2 Crown, Survey and Drafting Floor playable and remaining floors planned, Chapter 3 concept, Chapter 4 standalone prototype. This is a living account, not a report of demonstrated learning gains. Update the introduction, overview and appropriate chapter section after every chapter release. Earlier design choices are retained to explain the development process; proposals are clearly labeled.
+**Edition:** v0.2.34; Prologue and Chapter 1 implemented, Chapter 2 final content release with both routes, Chapter 3 concept, Chapter 4 standalone prototype held frozen. This living account is not a report of measured learning gains. Historical design rationale remains below.
 
 ## 1. Introduction and motivation
 
@@ -221,3 +221,6 @@ The eleven intermediate 3D rooms and two alternate state assets were replaced by
 
 ## v0.2.17 — spatial credibility and inquiry
 Photorealistic artwork must also be credible as an explorable physical facility: the route is represented by an unobstructed door and accessible walking lane, not merely an invisible clickable region. The Survey Floor now offers a reciprocal gallery circuit without additional required steps. Reading scientific and historical documents is a deliberate act of environmental discovery; opening furniture does not automatically disclose the evidence. Heavier offline handwriting keeps the character voice while supporting contemporary students' reading and live scientific notation.
+
+## Chapter 2 final content milestone — v0.2.34
+The 42-room Cartography Tower is complete in scope: datum, bearing, traverse, and three-stage vector comparison; optional underground escape; context-sensitive discovery, tickets, tactile feedback, original regional music and localized effects. The final pass removed twelve redundant evidence hotspots without changing any physics or route gate. The design lesson is that distinct evidence, purposeful scenery, and independent corroboration are more valuable than raw clue counts. 170 automated regressions pass; student pacing and learning outcomes, physical-device use, browser visuals/audio and deployment remain unverified. Next: design the Museum of Motion with two converging entrances; Chapter 4 remains frozen until Chapter 3 is complete.

@@ -119,3 +119,6 @@ The v0.2.27–0.2.29 planned passes are combined into one numbered release, with
 
 ## v0.2.30 finishing pass
 Detailed ink studies, clue-specific surfaces and prop imagery, physical lever grips and photographic moving bolt/wheel, ticket mouth feedback. See FINISHING-PASS-030.md. Pending desktop/mobile acceptance and student pilot; keep Chapter 4 deferred until Chapter 3 is complete.
+
+## v0.2.34 — final Chapter 2 scope lock (2026-12-09)
+Creator approved final content update: [clue consolidation audit](CLUE-CONSOLIDATION-034.md). All four common investigations and alternate escape remain unchanged. No further Chapter 2 feature work planned; outstanding browser/device listening and student pacing are validation limitations, not a new planned release. Chapter 3 design starts next in a new branch. Chapter 4 remains frozen until Chapter 3 completion.

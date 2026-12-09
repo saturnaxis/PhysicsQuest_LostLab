@@ -38,3 +38,6 @@ For an electrical maze, provide a stable topology fixture, supply/load/return, 4
 ### Release continuity and reusable intermediate evidence (v0.2.13)
 
 When a complex model benefits from decomposition, assign each scientific operation to a distinct physical mechanism. Transfer verified intermediate results with typed tickets, explicitly load them, retain a guard digit when needed, and round the final report. Document units, precision, accepted equivalent calculations, and persistence. Use live narrative typography and inline mathematical notation. After every release update `RELEASE-HANDOFF.md` and `CONTEXT-LOG.md`; at chapter freeze, archive the handoff and start a new branch with the verified source ZIP and concise next scope. Exact context tokens are not available unless the interface explicitly supplies them.
+
+## Clue distinctiveness check (v0.2.34)
+Use the governing [game mechanics](GAME-MECHANICS.md#clue-distinctiveness--v0234-binding-for-future-chapters). Inventory each clue and its unique function. Consolidate paraphrases, and permit empty transition rooms. Preserve essential data, distinct evidence types and post-irreversible-event backups.

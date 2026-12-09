@@ -223,12 +223,6 @@ const ctArtRegistry = {
         63,
         12,
         8
-      ],
-      "landingInstruments": [
-        80,
-        39,
-        7,
-        24
       ]
     },
     "lamps": {}
@@ -547,18 +541,6 @@ const ctArtRegistry = {
         67,
         12,
         10
-      ],
-      "vale": [
-        88,
-        81,
-        12,
-        10
-      ],
-      "receivingDispatch": [
-        73,
-        44,
-        11,
-        13
       ]
     },
     "lamps": {}
@@ -746,20 +728,7 @@ const ctArtRegistry = {
         78
       ]
     },
-    "targets": {
-      "gateNote": [
-        50,
-        64,
-        20,
-        8
-      ],
-      "groundHarlan": [
-        50,
-        55.5,
-        20,
-        5
-      ]
-    },
+    "targets": {},
     "lamps": {}
   },
   "ct-s21": {
@@ -882,12 +851,6 @@ const ctArtRegistry = {
       ]
     },
     "targets": {
-      "corridorNote": [
-        12,
-        59,
-        20,
-        15
-      ],
       "groundCorridor": [
         12,
         24,
@@ -938,12 +901,6 @@ const ctArtRegistry = {
         60,
         34,
         5
-      ],
-      "underChart": [
-        67,
-        39,
-        16,
-        13
       ]
     },
     "lamps": {}
@@ -1054,14 +1011,7 @@ const ctArtRegistry = {
         99
       ]
     },
-    "targets": {
-      "underTransit": [
-        10,
-        36,
-        11,
-        11
-      ]
-    },
+    "targets": {},
     "lamps": {}
   },
   "ct-1h": {
@@ -1075,12 +1025,6 @@ const ctArtRegistry = {
       ]
     },
     "targets": {
-      "roadNote": [
-        13.5,
-        60,
-        18,
-        12
-      ],
       "groundRoad": [
         13.5,
         48,
@@ -1118,12 +1062,6 @@ const ctArtRegistry = {
         44,
         17,
         18
-      ],
-      "underSupport": [
-        12,
-        58,
-        18,
-        13
       ]
     },
     "lamps": {}
@@ -1163,14 +1101,7 @@ const ctArtRegistry = {
         65
       ]
     },
-    "targets": {
-      "underBend": [
-        30,
-        61,
-        12,
-        13
-      ]
-    },
+    "targets": {},
     "lamps": {},
     "stateAsset": "assets/cartography/collapse-chamber.webp",
     "stateFlag": "collapsed"
@@ -1294,14 +1225,7 @@ const ctArtRegistry = {
         99
       ]
     },
-    "targets": {
-      "underLock": [
-        10,
-        49,
-        8,
-        11
-      ]
-    },
+    "targets": {},
     "lamps": {}
   },
   "ct-b1e": {

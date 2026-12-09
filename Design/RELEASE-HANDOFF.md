@@ -1,6 +1,21 @@
-# Rolling release handoff — v0.2.33
+# Rolling release handoff — v0.2.34
 
-**Baseline:** v0.2.32 cumulative source; **current:** v0.2.33 cumulative source at ZIP root. Date: 2026-12-08. Preserve existing room IDs, scientific gates, receipts and checkpoint schema. No old files deleted. Attach this source ZIP when branching.
+**Baseline:** v0.2.33 cumulative source; **current:** v0.2.34 final Chapter 2 content release. Date: 2026-12-09. Source ZIP is at repository root; attach it when branching. No legacy source files removed.
+
+## Current authoritative handoff — Chapter 3 design
+- Creator has explicitly designated v0.2.34 the final Chapter 2 update. Freeze chapter scope; all 42 rooms, P1–P4 common investigations and optional P5, both exits, 50 room art plates, audio and all save contracts are retained.
+- [Clue consolidation audit](Chapter-02/CLUE-CONSOLIDATION-034.md): 12 redundant hotspots removed (65 → 53 evidence hotspots). The physical vault case and backup passage chart survive. Old journals retain prior discoveries; revised notes migrate by stable clue IDs; workshop reconciliation file no longer shares vault title.
+- Chapter 3 Museum of Motion, area ID `incline-railway`, is a concept, not playable. Begin design of library/museum plus Renaissance workshop with two converging entrances: `incline-railway:front-entry` (overland) and `incline-railway:service-entry` (underground). Preserve route-specific journal evidence and equal academic credit. Do not treat Harlan or Vale's claims as proven motive.
+- Chapter 4 is strictly frozen until Chapter 3 is complete (no indirect shared presentation changes; standalone regression only).
+- Validate the v0.2.34 baseline, use global mechanics/style/puzzle log/story bible and Chapter-03 README; define fixed map, physical puzzle contracts, learning outcomes, evidence/lore, art/audio/animation and time budget before implementing. Apply clue distinctiveness, natural discovery, tactile motion, tickets, contextual blocked feedback, legible live math, keyboard/touch and consistent navigation.
+- Automated tests passed (170). Browser checks could not launch Chromium; physical device, student pacing, listening and GitHub Pages deployment remain unverified. Scope lock does not assert these tests passed. Carry these limitations forward, not a mandate for further Chapter 2 features.
+- Release numbering uses three numeric components only. Next development series v0.3.x. Do not label releases with letters or hotfixes.
+
+## New-chat prompt (attach cumulative v0.2.34 source ZIP)
+> Continue Physics Quest: The Lost Laboratory from the attached v0.2.34 final Chapter 2 source. Read Design/RELEASE-HANDOFF.md, Design/CONTEXT-LOG.md, Design/DEVELOPMENT-MAP.md, GAME-MECHANICS.md, STYLE-GUIDE.md, STORY-BIBLE.md, PUZZLE-LOG.md and Chapter-03/README.md. Start the design of Chapter 3 Museum of Motion (one-dimensional motion, PHYS 2425), with the museum front and lower workshop entrances converging into common investigations. Establish a fixed map, educational puzzle contracts, discovery, environmental interaction, story progression, artwork/audio and pacing before coding. Preserve Chapter 2 and prior checkpoints. Chapter 4 stays frozen until Chapter 3 is completed. Record test limitations and update the governing design documents as decisions are made. All releases use numeric version identifiers.
+
+## Historical release record
+The following earlier milestone notes are archival and may contain superseded next steps. Follow the current handoff above.
 
 ## v0.2.24 packaged changes
 - Contextual prerequisite popups, drafting evidence feedback, sepia notebook studies and optional indexed Map Archive cabinet.
@@ -93,18 +108,18 @@ P5 shaft knobs are live signed coarse controls, synchronized with exact 0.01 m c
 
 Twelve principal rooms have dedicated photographic-style native square images, fourteen WebP plates including paired shutter and drawer variants. The receiving hall is retained. All thirteen formerly intermediate VTK plates have individual image-generated replacements at 1254 × 1254, preserving the reviewed layout. The Crown now has a clerestory dome, the Ground Rotunda vaulted stone architecture, the Warden Office books and red runner, the Field Locker organized equipment racks, and other workrooms characteristic apparatus and records. `src/cartography-art-registration.json` and `src/js/cartography-art.js` contain visually reviewed normalized action and feedback bounds. `src/asset-manifest.json` continues to register the same asset paths. No physics model, map topology, ticket behavior, checkpoint schema, Chapter 1/4 asset or gameplay changed. Handwritten scientific notes retain their 20% enlargement with independent equations. The optional reference VTK renderer now outputs only to ignored `release/tower-graybox`; never overwrite reviewed production art or registrations from raw output. See `Design/Chapter-02/PRINCIPAL-ART-IMPLEMENTATION.md` for asset provenance, byte sizes and prompts.
 
-## Next scope: v0.2.21 audio and environmental reactions
+## Historical next scope: v0.2.21 audio and environmental reactions
 Implement tower ambient/music and state-linked environmental effects using existing audio engine, documented defaults and accessibility. Finish pending live browser verification of v0.2.19–20. v0.2.23 release candidate. Chapter 4 frozen until Chapter 3 completion; existing standalone regression only.
 
 ## Governing files and design standards
 
 `Design/STYLE-GUIDE.md`, `GAME-MECHANICS.md`, `PUZZLE-LOG.md`, `STORY-BIBLE.md`, `DEVELOPMENT-MAP.md`, `GAME-DEVELOPMENT-NARRATIVE.md` (faculty-facing), `DEVELOPMENT.md` contain accumulated rationale. Keep earlier material; append durable improvements. `src/js/cartography.js` renders the tower, local clues and navigation; `drafting.js` P3; `ground.js` P4; `tickets.js` typed nonconsuming ticket reader; `ui.js`, `index.html`, `style.css` satchel, journal, responsive controls; `asset-manifest.json` and `scripts/build.cjs` offline asset pipeline. No external runtime dependencies. Use correct vector hats/subscripts and explanatory prose with punctuated live math, separated paper textures and editable handwriting. Group knowns, reduction and precision. One apparatus per hotspot. Direct manipulation plus accurate dials, guard digits and exact verification. Physical evidence transfer, no redundant calculations, at least three local clues per investigation where possible, meaningful environmental feedback and optional backtracking. Keep target one hour per chapter (not measured), mobile touch/keyboard support, reduced motion, quiet audio defaults. No promotional graphics. All secondary/stair/tunnel artwork is now registered; audio and environmental reactions remain. Font is bundled.
 
-## Verification and release process
+## Historical verification and release process
 
 Run `npm test` (Node >=22), `npm run build`, and relevant browser tests, especially `cartography_ground.py`, `cartography_underground.py`, earlier pilot/survey/drafting and full isolation before RC. `LAB_EMBEDDED_TEST=1` uses embedded Chromium with storage shim, `LAB_VIEWPORT` selects viewport, `LAB_DATASET=legacy` selects earlier survey. See root `RELEASE-VERIFICATION.txt` for actual results. Package/lock version 0.2.23, `CHANGELOG.md` heading and exact `Last reviewed release: v0.2.23` are required by Pages workflow. Source ZIP contents at root, not wrapper folder; clean and overlay builds should match standalone HTML. No files to delete. Update context log and handoff after each release; exact platform context count not available. Current Work branch is focused, source and handoff complete; qualitative continuity risk low. Exact utilization unavailable; normal goal is Chapter 2 freeze.
 
-## New-chat prompt (attach cumulative v0.2.23 source ZIP)
+## Archived v0.2.23 new-chat prompt (superseded)
 
 > Continue Physics Quest: The Lost Laboratory from attached v0.2.23 cumulative source. Read Design/RELEASE-HANDOFF.md, Design/CONTEXT-LOG.md, global style/mechanics/story/puzzle log and Chapter-02 roadmap, map, art inventory and contracts. Verify baseline. Read Design/BACK-PROPAGATION-AUDIT.md. Verify the v0.2.19–20 standards, loupe and 42 room artwork in a real browser; audit all 11 shipped recordings and finish listening/route verification of v0.2.23 before freezing Chapter 2, preserving both routes, numerical models, tickets, saved state and navigation. Chapter 4 is frozen until Chapter 3 is complete; no incidental changes, standalone regression only. Generate only game assets, not promotional graphics. Run relevant regressions, update Design documentation and rolling handoff/context log, and package source at ZIP root, standalone HTML and web ZIP. Report actual verification and limitations.
 
