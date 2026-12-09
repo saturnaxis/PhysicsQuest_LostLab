@@ -2315,3 +2315,54 @@ body {
 .jacket-surface{padding-right:19%;padding-left:25%}
 .integrated-note>.folio-study{max-width:300px}
 @media(max-width:600px){.integrated-note>.folio-study{max-width:250px}.jacket-surface{padding:14% 20% 16% 24%}}
+
+/* 0.2.32: high-contrast inset enamel plates and real paper-safe writing areas. */
+.ct-axis-plate .plate-inset,#houseDetail .physical-plate .tower-loupe.plate-inset {
+ box-sizing:border-box;background:#f5ecd5;color:#252c2b;
+ border:3px ridge #b99758;border-radius:5px;padding:clamp(.6rem,2vw,1rem);
+ margin:.75rem auto .25rem;width:100%;max-width:100%;
+ box-shadow:inset 0 0 0 1px #fef6e3,0 2px 5px #47341d66;
+}
+.ct-axis-plate .plate-inset svg{display:block;width:100%;max-width:none;height:auto;margin:auto}
+.ct-axis-plate .plate-inset .folio-study{width:min(100%,330px);max-width:none;margin:auto}
+.ct-axis-plate .plate-inset .folio-study img{filter:contrast(1.4);display:block}
+.projection-inset{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:.85rem;align-items:center}
+.plate-figure{margin:0;min-width:0;text-align:center}
+.plate-figure img{display:block;max-width:100%;width:100%;height:auto;margin:auto;max-height:180px;object-fit:contain}
+.plate-figure figcaption{font:600 .8rem/1.3 Georgia,serif;color:#303837;margin-top:.35rem}
+#houseDetail .physical-plate .plate-inset .loupe-magnified{background:#f5ecd5}
+.physical-plate .plate-inset+ .loupe-reading:not(:empty){color:#f2e5c4;text-shadow:none}
+.ct-measurement-plate .plate-inset svg{max-height:none}
+.physical-plate{padding:clamp(1.5rem,5vw,3rem) clamp(1.65rem,6vw,3.5rem)}
+/* Nine-slice the irregular paper. The central 840×500 pixels are fully opaque.
+   Only this center is stretched under the text; all four torn edges remain outside it. */
+.authored-evidence[data-material=scrap] {
+ background:none;border:solid transparent;
+ border-width:clamp(28px,5.2vw,53px) clamp(24px,5.2vw,59px);
+ border-image: url(assets/paper/paper-scrap.webp) 200 180 200 180 fill stretch;
+ border-radius:0;box-shadow:none;padding:.35rem .5rem;min-width:0;
+}
+.authored-evidence[data-material=scrap] .note-writing{display:flow-root;min-width:0}
+.authored-evidence[data-material=scrap] .note-signature{clear:both;overflow-wrap:normal}
+.authored-evidence[data-material=scrap]>.folio-study{float:none;width:min(100%,280px);max-width:100%;margin:0 auto .55rem}
+.authored-evidence[data-material=scrap] .note-equation{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em;min-width:0}
+.authored-evidence[data-material=scrap] .note-equation math{max-width:100%;font-size:clamp(.8rem,2.6vw,1rem)}
+@media(max-width:600px){
+ .projection-inset{grid-template-columns:1fr;gap:.65rem}
+ .plate-figure img{max-height:150px}
+ .authored-evidence[data-material=scrap]{border-width:clamp(23px,6vw,32px) clamp(21px,5.7vw,31px);padding:.35rem .25rem}
+ .authored-evidence[data-material=scrap] .note-writing{font-size:clamp(1.1rem,3.8vw,1.3rem)}
+}
+/* A translucent polished brass field keeps text legible over dark patina;
+   the fasteners and outer metal remain exposed. */
+.physical-plate>h3,.physical-plate>p:not(.loupe-reading){
+ background:rgba(245,222,166,.76);
+ padding:.45rem .65rem;border-radius:3px;color:#20180f;text-shadow:none;
+}
+.physical-plate>h3{margin-bottom:.35rem}
+.physical-plate>p:not(.loupe-reading){margin:.4rem auto;max-width:100%}
+@media(max-width:480px){
+ .physical-plate{padding:.95rem .85rem}
+ .ct-axis-plate .plate-inset,#houseDetail .physical-plate .tower-loupe.plate-inset{padding:.45rem}
+ .physical-plate>h3,.physical-plate>p:not(.loupe-reading){padding:.4rem .45rem}
+}

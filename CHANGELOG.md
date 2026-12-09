@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.32
+
+- Chapter 2 high-contrast inset plaque audit and opaque-center torn-paper layout.
+- Existing numerical contracts, route map, checkpoints and Chapter 4 preserved. Local build and automated tests; live browser and student pacing remain pending.
+
 ## 0.2.31
 
 - Integrated documentary artwork, Python-composited vector folios and photographic brass plates and undercroft lock states.

@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.2.31 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.2.32 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -26,7 +26,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-The current executable is v0.2.31. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
+The current executable is v0.2.32. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
@@ -60,3 +60,5 @@ All new releases use three numeric components only (major.milestone.patch), incr
 - v0.2.30: Renaissance engineering plates, context-specific documents and photographic mechanical actuator finishing pass. Chapter 4 frozen; browser and human pilot pending.
 
 - v0.2.31: Integrated documentary artwork, Python-composited vector folios and photographic brass plates and undercroft lock states. Chapter 4 frozen; browser and human pilot pending.
+
+- v0.2.32: Chapter 2 high-contrast inset plaque audit and opaque-center torn-paper layout. Chapter 4 frozen; browser and human pilot pending.

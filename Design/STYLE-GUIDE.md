@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.31
+Last reviewed release: v0.2.32
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -425,3 +425,8 @@ Use individually framed, detailed historical instrument studies with exact live 
 - Show illustration only where it explains a device, geometry, provenance, or an environmental observation. A short record can be text alone.
 - Place precise schematic linework and pen studies on the same paper surface, with live text and equations arranged alongside or around them. On a book spread, reserve the illustration page; on narrow screens, reflow rather than shrinking the text. Do not infer calibrated data from generated art.
 - Photographic mechanical state variants must show the actual changed part, not only a label or colored highlight. Preserve accessible alternatives and existing scientific gates.
+
+### Plaque and scrap legibility — v0.2.32
+- When a diagram loses contrast on a textured metal face, mount it in a smooth, contrasting inset with readable, labeled lines; preserve scientific meaning, exact data and loupe alignment. Color reinforces but does not replace labels.
+- Polish or lighten the underlying metal under text when patina reduces legibility; retain physical edges and fittings.
+- Use a verified opaque writing-safe region on irregular paper. Nine-slice the torn perimeter rather than stretching an image behind unconstrained text. Let content determine height and keep diagrams, equations and signatures inside the safe area. Reflow at phone widths; never clip long records to fit a silhouette.

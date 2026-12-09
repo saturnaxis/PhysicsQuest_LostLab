@@ -79,3 +79,6 @@ Renaissance engineering plates, context-specific documents and photographic mech
 
 ## v0.2.31 — 2026-12-08
 Integrated documentary artwork, Python-composited vector folios and photographic brass plates and undercroft lock states. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.
+
+## v0.2.32 — 2026-12-08
+Chapter 2 high-contrast inset plaque audit and opaque-center torn-paper layout. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.
