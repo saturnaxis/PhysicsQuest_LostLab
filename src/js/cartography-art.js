@@ -934,10 +934,10 @@ const ctArtRegistry = {
         8
       ],
       "vaultProvenance": [
-        33,
-        40,
-        17,
-        14
+        81,
+        60,
+        34,
+        5
       ],
       "underChart": [
         67,

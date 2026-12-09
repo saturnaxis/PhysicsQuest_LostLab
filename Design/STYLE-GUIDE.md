@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.2.32
+Last reviewed release: v0.2.33
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -430,3 +430,8 @@ Use individually framed, detailed historical instrument studies with exact live 
 - When a diagram loses contrast on a textured metal face, mount it in a smooth, contrasting inset with readable, labeled lines; preserve scientific meaning, exact data and loupe alignment. Color reinforces but does not replace labels.
 - Polish or lighten the underlying metal under text when patina reduces legibility; retain physical edges and fittings.
 - Use a verified opaque writing-safe region on irregular paper. Nine-slice the torn perimeter rather than stretching an image behind unconstrained text. Let content determine height and keep diagrams, equations and signatures inside the safe area. Reflow at phone widths; never clip long records to fit a silhouette.
+
+### Integrated brass and discovery — v0.2.33
+- Metal typography is engraved-style live dark text on a continuous polished metal field. Avoid separate rounded highlights and visibly modern title/body cards. Fade any readability wash into the patina; use a metallic inset seam rather than a bright white panel when a diagram requires a separate plaque.
+- A clue's storage must match its physical identity: books on shelves, tied files and copy jackets in real filing drawers. Preserve the clue ID, access gates and optional loupe.
+- Do not expose undiscovered apparatus through map progress markers or bypass physical navigation with teleport shortcuts. Journal filters operate on recorded evidence only; diagnostic feedback matches meaningful near misses without granting acceptance or revealing solutions.

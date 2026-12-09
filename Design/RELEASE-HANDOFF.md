@@ -1,6 +1,6 @@
-# Rolling release handoff — v0.2.32
+# Rolling release handoff — v0.2.33
 
-**Baseline:** v0.2.31 cumulative source; **current:** v0.2.32 cumulative source at ZIP root. Date: 2026-12-08. Preserve existing room IDs, scientific gates, receipts and checkpoint schema. No old files deleted. Attach this source ZIP when branching.
+**Baseline:** v0.2.32 cumulative source; **current:** v0.2.33 cumulative source at ZIP root. Date: 2026-12-08. Preserve existing room IDs, scientific gates, receipts and checkpoint schema. No old files deleted. Attach this source ZIP when branching.
 
 ## v0.2.24 packaged changes
 - Contextual prerequisite popups, drafting evidence feedback, sepia notebook studies and optional indexed Map Archive cabinet.
@@ -28,6 +28,10 @@
 
 ## v0.2.32 packaged changes
 - Chapter 2 high-contrast inset plaque audit and opaque-center torn-paper layout.
+- Chapter 4 remains frozen; live browser and human pacing verification outstanding.
+
+## v0.2.33 packaged changes
+- Integrated brass and vault folder correction, curated Gemini feedback, journal and navigation shortcuts, departure evidence summary and bounded audio transitions.
 - Chapter 4 remains frozen; live browser and human pacing verification outstanding.
 
 ## v0.2.23 prior changes

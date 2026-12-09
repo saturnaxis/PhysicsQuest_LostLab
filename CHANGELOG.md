@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.33
+
+- Integrated brass and vault folder correction, curated Gemini feedback, journal and navigation shortcuts, departure evidence summary and bounded audio transitions.
+- Existing numerical contracts, route map, checkpoints and Chapter 4 preserved. Local build and automated tests; live browser and student pacing remain pending.
+
 ## 0.2.32
 
 - Chapter 2 high-contrast inset plaque audit and opaque-center torn-paper layout.

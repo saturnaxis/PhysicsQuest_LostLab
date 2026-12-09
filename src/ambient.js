@@ -40,7 +40,7 @@ var stationAmbient = (() => {
   const machineLevels = {'clock-miss':.48,'clock-steady':.48, timing:.38, generator:.42, tram:.46};
   let machineWanted = null, machineCurrent, machineRoom = null;
   const machineBuffers = new Map(), localCues = new Set();
-  let musicTrack = 'music', musicPending, musicSource, disposed = false;
+  let musicTrack = 'music', musicPending, musicSource, retiringMusic, disposed = false;
   let region = null, scene = null, cueEpoch = 0;
   const recordedEffects = {collapse:'collapseSample',gate:'gateSample',unlock:'unlockSample',drawer:'drawerSample',detent:'detentSample',shutter:'shutterSample',relay:'relaySample',hatch:'hatchSample',printer:'printerSample'};
   function preloadEffects() { if (['cartography-tower','arrival-hall','instrument-house'].includes(region)) for (const track of Object.values(recordedEffects)) if (tracks[track]) getBuffer(track).catch(()=>{}); }
@@ -149,9 +149,14 @@ var stationAmbient = (() => {
       if (disposed || musicPending !== pending || musicTrack !== track) return;
       const now = context.currentTime;
       if (musicSource) {
+        // A second transition during the first fade must not accumulate a third track.
+        if(retiringMusic){try{retiringMusic.source.stop(now);retiringMusic.gain.disconnect();}catch{}retiringMusic=undefined;}
         musicSource.gain.gain.cancelAndHoldAtTime(now);
         musicSource.gain.gain.linearRampToValueAtTime(0, now + transition);
         musicSource.source.stop(now + transition);
+        retiringMusic=musicSource;
+        const retired=retiringMusic;
+        retired.source.onended=()=>{if(retiringMusic===retired)retiringMusic=undefined;};
         musicSource = undefined;
       }
       if (!buffer) return;

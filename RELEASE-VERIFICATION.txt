@@ -1,5 +1,5 @@
-Lost Laboratory 0.2.32
-161 automated tests passed. Offline build succeeded.
+Lost Laboratory 0.2.33
+167 automated tests passed. Offline build succeeded.
 Browser verification blocked: Chromium executable missing (/usr/lib/chromium/chromium).
 Human pacing/audio/physical-device and GitHub deployment not verified.
 Numeric version, changelog and style guide synchronized.

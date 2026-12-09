@@ -82,3 +82,6 @@ Integrated documentary artwork, Python-composited vector folios and photographic
 
 ## v0.2.32 — 2026-12-08
 Chapter 2 high-contrast inset plaque audit and opaque-center torn-paper layout. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.
+
+## v0.2.33 — 2026-12-08
+Integrated brass and vault folder correction, curated Gemini feedback, journal and navigation shortcuts, departure evidence summary and bounded audio transitions. Source archive is cumulative. Chapter 4 deferred. Context measurements unavailable; branch with current source and handoff. Live browser and human playtest pending.

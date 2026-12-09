@@ -2366,3 +2366,30 @@ body {
  .ct-axis-plate .plate-inset,#houseDetail .physical-plate .tower-loupe.plate-inset{padding:.45rem}
  .physical-plate>h3,.physical-plate>p:not(.loupe-reading){padding:.4rem .45rem}
 }
+
+/* 0.2.33 — one continuous polished brass face, no modern label cards.
+   The smooth wash feathers into the existing photographic grain before the screws. */
+.physical-plate{
+ background-image:radial-gradient(ellipse at center,rgba(239,213,154,.78) 0%,rgba(239,213,154,.70) 82%,rgba(239,213,154,.18) 94%,transparent 100%),url(assets/cartography/engraved-plate.webp);
+ background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+.physical-plate>h3,.physical-plate>p:not(.loupe-reading){
+ background:none;border:0;border-radius:0;padding:0;color:#20160b;
+ text-shadow:0 1px 0 #f5deaa80;
+}
+.physical-plate>h3{font-weight:700;letter-spacing:.09em;margin-bottom:.75rem}
+.physical-plate>p:not(.loupe-reading){font:600 1rem/1.55 Georgia,serif;margin:.65rem 0 0}
+.ct-axis-plate .plate-inset,#houseDetail .physical-plate .tower-loupe.plate-inset{
+ background:repeating-linear-gradient(0deg,#70512108 0 1px,transparent 1px 4px),linear-gradient(150deg,#ead3a0,#d9bc83 55%,#ead1a0);
+ border:1px solid #80602e;border-radius:2px;
+ box-shadow:inset 0 0 0 1px #f8e0ad,inset 0 2px 3px #77552833,0 2px 3px #3b251c55;
+}
+#houseDetail .physical-plate .plate-inset .loupe-magnified{background:#e6cb93}
+#houseDetail .tower-loupe.archival-jacket{background:none;border:none;box-shadow:none;padding:0}
+#houseDetail .tower-loupe.archival-jacket .loupe-magnified{background:#e8dfc8}
+#journalAuthorLabel{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.45rem 0}
+#journalAuthorLabel[hidden],#journalAuthorEmpty[hidden],#journal-evidence .journal-entry[hidden]{display:none!important}
+.field-summary{border-top:1px solid #9c8056;margin:.9rem 0;padding-top:.6rem}
+.field-summary h4{margin:.15rem 0 .55rem;color:#604323}
+.field-summary p{margin:.35rem 0}
+@media(pointer:coarse){.maze-tools>button{min-width:44px;min-height:44px}}

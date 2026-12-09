@@ -1,0 +1,20 @@
+# Chapter 2 review — v0.2.33
+## Player artwork correction
+The v0.2.32 rectangular title and text fills read as modern interface cards rather than engraved metal. Replace them with a continuous, softly feathered polished brass field integrated with the original textured frame. Title and body are directly overlaid dark serif engraving-style text. Diagram plaques use warm brushed brass, a restrained metal seam, dark high-contrast lines and live labels; retain the original SVG, scientific data and loupe targets. The modeled inset palette has 5.25:1–7.22:1 contrast against a conservative dark brass tone; the polished writing field has at least 6.11:1 at the tested blend. Further visual and device validation is required.
+Survey vault copy jacket is a tied folder, not a book. Relocate its clue target to the upper foreground cabinet drawer (center 81%,60%, width 34%, height 5%); inspect the tied folder at the left side of the filed-record close-up. The jacket's small provenance mark sits directly on the physical label, without a framed paper box. Keep evidence ID, journal text, loupe discovery, cabinet gates and map topology unchanged.
+
+## Gemini suggestions — design disposition
+| Suggestion | Decision | Rationale and implementation |
+|---|---|---|
+| Clickable visited-room fast travel | Reject | The style guide requires physically consistent cardinal exits and stair views. Teleporting removes the architectural experience and can obscure gate/collapse continuity. Existing journal avoids retracing routes to reread acquired records. |
+| Room-status pips | Reject automatic puzzle/interlock pips; keep current-location marker | A visited room is not an inspected puzzle. Automatic status would expose unknown interactions and undermine discovery. Maintain only visited map/current position and existing physical gate indications. |
+| M/J/I plus movement keyboard | Accept with limits | Chapter 2 M = map, J = journal, I = satchel; WASD and arrows use the existing physical route table from the focused room. Shortcuts do not act in modals or text controls. S means back, never satchel. |
+| Sign/quadrant, radians, working precision | Accept | Exact wrong-sign matches, radian-mode component pairs, and premature three-digit rounding trigger contextual feedback **after** prerequisites. No answer reveal, new tolerance, change to accepted values, or elimination of the trial. |
+| Journal filters | Adapt | Existing Evidence / Experiments / My Notes / Formulas tabs and field-book selector already handle categories and current area. Add author filter for discovered Harlan/Vale witness claims only; do not infer authorship from incidental mentions or hide other evidence by default. |
+| Departure beat | Accept | Extend existing logbook with discovered claim/evidence distinctions; no invented packet, undiscovered clues, new route choice, compulsory task, culprit, or Chapter 3 content. |
+| Secondary WebP downsampling | Defer | Candidate 1024 px q76 conversion of five stair plates reduced 1,272,704 to 725,274 bytes, roughly 0.73 MB base64 saving. Not enough to justify unreviewed loss of native detail. Current 1254 px artwork remains required. |
+| Audio downsampling/mono | Defer | Keep approved mixes, source trims, stereo musical staging and loop seams; compare listening tests and actual savings first. |
+| Rapid room transitions | Accept engineering hardening | Bound music crossfades to current plus one retiring source; stop older fading source when a further transition occurs. Source-level mock proves rapid reversals; real-device listening remains pending. |
+| Touch target sizes and maze zoom | Adapt | Keep image-aligned drawer targets and nonoverlapping circuit switches instead of generic 44px invisible padding. Enlarge zoom buttons for coarse pointers; extend existing board zoom to 4×. Audit target sizes on real phones before claiming coverage. |
+
+No new required tasks, story flags, changes to accepted physics values, room topology or Chapter 4 content. Chapter 3 remains next. Browser executable unavailable in current workspace; visual, touch, listening and student pilot checks remain open.

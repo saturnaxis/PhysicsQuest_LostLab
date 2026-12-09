@@ -342,6 +342,13 @@ function openJournal(initial = 'evidence') {
     renderJournal(books.get(active.id), typeof initial === 'string' ? initial : 'evidence');
     $('journalDialog').showModal();
 }
+function journalAuthor(entry){
+ if(entry.kind!=='Witness claim')return '';
+ const title=String(entry.title||''),data=typeof entry.data==='string'?entry.data:'';
+ if(/^(?:Director(?: Harlan)?[’']s|Harlan[’']s)/i.test(title)||/—\s*(?:Director )?Harlan\.?\s*$/i.test(data))return 'harlan';
+ if(/^Vale[’']s/i.test(title)||/—\s*(?:Dr\.\s*)?(?:M\.\s*)?Vale\.?\s*$/i.test(data))return 'vale';
+ return '';
+}
 function renderJournal(book, initial = 'evidence') {
     journalSelection = book;
     const {area, progress} = book;
@@ -359,11 +366,23 @@ function renderJournal(book, initial = 'evidence') {
             : journalData(entry.data);
         const result = typeof entry.data?.accepted === 'boolean' && isHouse
             ? entry.data.accepted ? ' · Accepted' : ' · Retry needed' : '';
-        sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}" data-record-kind="${esc(entry.kind)}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
+        sections[category].push(`<article class="journal-entry ${category === 'evidence' ? 'evidence-entry' : 'trial-entry'}" data-record-kind="${esc(entry.kind)}" data-record-author="${journalAuthor(entry)}"><small>${String(index + 1).padStart(2, '0')} / ${esc(entry.kind)}${result}</small><h3>${esc(entry.title)}</h3>${contents}</article>`);
     });
     sections.notes.push(`<article class="journal-entry working-entry"><small>Personal record</small><h3>Working notes</h3><p>${esc(progress.notes || 'No notes entered.')}</p></article>`);
     $('journalBody').innerHTML = `<div class="notebook-title"><span>${esc(area.title)} ${area.chapter ? '· Field book ' + String(area.chapter).padStart(2, '0') : '· Prologue'}</span><h3>${progress.seed ? 'Investigation ' + esc(progress.seed) : 'Field record'}</h3><p>${done.filter(Boolean).length}/${done.length} ${area===tower?'investigations verified':isHouse ? 'tasks completed' : 'systems restored'}</p></div>${Object.entries(sections).map(([key, entries]) => `<section id="journal-${key}" class="notebook-pages" aria-label="${key}" hidden>${entries.join('') || '<p>No entries yet.</p>'}</section>`).join('')}`;
+    const authorFilter=$('journalAuthorFilter'),authorLabel=$('journalAuthorLabel');
+    authorFilter.value='all';
+    function applyAuthor(){
+        const items=[...$('journal-evidence').querySelectorAll('.journal-entry')];
+        let count=0;
+        for(const item of items){item.hidden=authorFilter.value!=='all'&&item.dataset.recordAuthor!==authorFilter.value;if(!item.hidden)count++;}
+        $('journalAuthorEmpty').hidden=authorFilter.value==='all'||count>0;
+    }
+    authorFilter.onchange=applyAuthor;
     function select(key) {
+        authorLabel.hidden=key!=='evidence'||area!==tower;
+        $('journalAuthorEmpty').hidden=true;
+        if(key==='evidence')applyAuthor();
         for (const button of $('journalTabs').querySelectorAll('button')) {
             const active = button.dataset.page === key;
             button.setAttribute('aria-pressed', String(active));

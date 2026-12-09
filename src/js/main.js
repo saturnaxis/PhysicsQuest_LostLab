@@ -153,6 +153,12 @@ function setupMobileDisplay() {
     update();
 }
 setupMobileDisplay();
+// Chapter 2 keyboard quick access; no modal, text entry or modifier conflicts.
+document.addEventListener('keydown',event=>{
+ if(!ctState||!titleScreen.hidden||document.querySelector('dialog[open]')||event.repeat||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest?.('input,textarea,select,[contenteditable]'))return;
+ const target={m:'routeMapButton',j:'journal',i:'satchelButton'}[event.key.toLowerCase()];
+ if(target){event.preventDefault();$(target).click();}
+});
 $('journal').onclick = openJournal;
 $('closeJournal').onclick = () => $('journalDialog').close();
 const resetDialog = $('resetDialog');

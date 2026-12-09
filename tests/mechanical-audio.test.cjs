@@ -110,3 +110,13 @@ test('production beds cover every tower room, stay continuous across floors and 
  f.api.setRoom(2,0);await f.settle();assert.equal(activeBeds().length,0);
  f.api.dispose();
 });
+test('rapid tower region reversals retire an older fade before starting another',async()=>{
+ const f=fixture({},null);f.api.setRoom('cartography-tower','ct-1f');f.unlock();await f.settle();
+ const first=f.recorded().find(n=>n.buffer.track.endsWith('meridian-register.mp3'));
+ f.api.setRoom('cartography-tower','ct-s10');await f.settle();
+ assert.deepEqual(first.stopped,[2.8]);
+ f.api.setRoom('cartography-tower','ct-1f');await f.settle();
+ assert.deepEqual(first.stopped,[2]);assert.equal(first.destination.disconnected,true);
+ assert.equal(f.recorded().filter(n=>n.playing&&/meridian-register|beneath-meridian/.test(n.buffer.track)).length,1);
+ f.api.dispose();
+});

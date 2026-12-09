@@ -7,7 +7,7 @@ test('projection plaque includes colored head-to-tail arrows and readable regist
  vm.runInContext(s.slice(a,b),ctx);
  const h=vm.runInContext('ctDocumentSurface("draftPlate","Projection plate","All strips share one datum")',ctx);
  assert.match(h,/plate-inset projection-inset/);assert.match(h,/not to scale/);assert.match(h,/plate-registration-etching\.webp/);
- for(const color of ['#173e6b','#92372f','#235940','#252c2b'])assert.ok(h.includes(color));
+ for(const color of ['#153454','#70291f','#18422f','#252c2b'])assert.ok(h.includes(color));
  for(const path of ['M32 164L142 63','M142 63L212 124','M212 124L312 41','M32 164L312 41'])assert.ok(h.includes(path));
  assert.match(vm.runInContext('ctDocumentSurface("underAxes","Shaft datum","Axes")',ctx),/plate-compass-etching\.webp/);
 });

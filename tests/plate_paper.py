@@ -20,7 +20,7 @@ with sync_playwright() as p:
   for id in plates:
    q.evaluate('id=>__platePaper.read(id)',id)
    inset=q.locator('#houseDetail .plate-inset');expect(inset).to_be_visible()
-   assert inset.evaluate("e=>getComputedStyle(e).backgroundColor==='rgb(245, 236, 213)'"),id
+   assert inset.evaluate("e=>getComputedStyle(e).backgroundImage.includes('linear-gradient')"),id
    assert inset.evaluate('e=>e.scrollWidth<=e.clientWidth+2'),id
    for img in inset.locator('img').all(): assert img.evaluate('e=>e.complete&&e.naturalWidth>0'),id
    q.locator('#closeHouseDetail').click()

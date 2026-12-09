@@ -5,7 +5,7 @@
 <header>
   <h1>Physics Quest <span>The Lost Laboratory</span></h1>
   <div class="header-actions" id="gameActions" hidden>
-    <button type="button" id="satchelButton" class="secondary" aria-haspopup="dialog" aria-controls="satchelDialog">Field Satchel</button>
+    <button type="button" id="satchelButton" title="Field Satchel (I in Cartography Tower)" class="secondary" aria-haspopup="dialog" aria-controls="satchelDialog">Field Satchel</button>
     <button type="button" id="menuButton" class="secondary" aria-haspopup="dialog" aria-controls="menuDialog">Menu</button>
   </div>
 </header>
@@ -27,9 +27,9 @@
   <div id="physicalInventory" class="physical-inventory" hidden></div>
   <div class="satchel-actions">
     <button type="button" id="loupeButton" class="secondary" aria-pressed="false">Take out brass loupe (L)</button>
-    <button type="button" id="routeMapButton" class="secondary" aria-haspopup="dialog" aria-controls="routeMapDialog">Route map</button>
+    <button type="button" id="routeMapButton" title="Route map (M in Cartography Tower)" class="secondary" aria-haspopup="dialog" aria-controls="routeMapDialog">Route map</button>
     <button type="button" id="ticketsButton" class="secondary" aria-haspopup="dialog" aria-controls="ticketsDialog" hidden>Tickets</button>
-    <button type="button" id="journal">Research journal</button>
+    <button type="button" id="journal" title="Research journal (J in Cartography Tower)">Research journal</button>
     <button type="button" id="workingButton" class="secondary">Working notes</button>
     <button type="button" id="objectivesButton" class="secondary" aria-haspopup="dialog">Field objectives</button>
     <button type="button" id="openHouseSeed" class="secondary" hidden>Investigation code</button>
@@ -181,7 +181,7 @@
   <button type="button" data-page="experiments" aria-controls="journal-experiments">Experiments</button>
   <button type="button" data-page="notes" aria-controls="journal-notes">My Notes</button>
   <button type="button" data-page="formulas" aria-controls="journal-formulas">Formulas</button>
-</div><label id="journalAreaLabel" hidden>Field book <select id="journalArea"></select></label><div id="journalBody"></div><div class="dialog-actions"><button id="exportMd">Export Markdown</button><button id="exportCsv">Export latest launch CSV</button></div></dialog>
+</div><label id="journalAreaLabel" hidden>Field book <select id="journalArea"></select></label><label id="journalAuthorLabel" hidden>Evidence author <select id="journalAuthorFilter"><option value="all">All evidence</option><option value="harlan">Harlan’s claims</option><option value="vale">Vale’s claims</option></select></label><p id="journalAuthorEmpty" hidden role="status">No matching discovered entries.</p><div id="journalBody"></div><div class="dialog-actions"><button id="exportMd">Export Markdown</button><button id="exportCsv">Export latest launch CSV</button></div></dialog>
 <dialog id="houseDetail" class="survey-detail" aria-labelledby="houseDetailTitle"><div class="dialog-head"><h2 id="houseDetailTitle"></h2><button type="button" id="closeHouseDetail" autofocus>Close</button></div><div id="houseDetailBody"></div></dialog>
 <dialog id="prerequisiteDialog" aria-labelledby="prerequisiteTitle" aria-describedby="prerequisiteMessage"><h2 id="prerequisiteTitle"></h2><p id="prerequisiteMessage"></p><button type="button" id="closePrerequisite" autofocus>Continue</button></dialog>
 <script src="physics.js"></script><script src="ambient.js"></script>
