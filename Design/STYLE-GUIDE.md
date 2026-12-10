@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.09
+Last reviewed release: v0.3.10
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -480,3 +480,7 @@ Use Matplotlib mathtext (or verified typeset mathematical artwork) for static sc
 
 ### Documentary workspace acceptance (v0.3.08)
 Include books, private memoranda, official records, technical folios and gated evidence in each laptop/tablet layout audit. Use horizontal space and concise mathematical lists before reducing type. Preserve source voice, full evidence, author attribution, context and distinction between testimony and observation. Do not add redundant clues or invent plot events to fill pages. One-time physical withdrawals should remain visibly recovered; no redundant action after discovery.
+
+### v0.3.10 — Contrast, grouping and interlock clarity
+
+Group registers by scientific purpose, preserve natural artwork aspect ratios, and check actual computed foreground contrast on both light paper and dark apparatus. If a correct numerical prediction is blocked by an independent physical prerequisite, show the missing prerequisite directly and keep documentary evidence separate from feedback.

@@ -2862,3 +2862,30 @@ body {
 .mo-detail .mo-p2-controls .feedback{padding:.4rem .55rem;font-size:.88rem}
 @media(min-width:681px) and (max-height:850px){.mo-detail .mo-trace-workspace .mo-p2-controls{gap:.25rem}.mo-detail .mo-p2-ticket .lab-receipt{font-size:.72rem}.mo-detail .mo-trace-workspace .mo-p2-controls>button{font-size:.84rem}}
 @media(max-width:680px){.mo-detail .mo-p2-ticket .lab-receipt{grid-template-columns:1fr}}
+
+/* v0.3.10 — legible ledger, undistorted plate and task-grouped comparator. */
+.reduction-workspace #productsLedger{font-size:.93rem;line-height:1.3}
+.reduction-workspace #productsLedger h4{font-size:.94rem}
+.reduction-workspace #productsLedger math{font-size:1.02em}
+.reduction-workspace #productsLedger .reduction-precision small{font-size:.85rem}
+.stage-projection #productsLedger .ledger-equations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.stage-projection #productsLedger .ledger-equations>div{min-width:0}
+@media(min-width:1100px){.stage-projection .reduction-ledger-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr)}}
+@media(max-width:1099px){.stage-projection #productsLedger .ledger-equations{grid-template-columns:1fr}}
+@media(max-width:680px){.stage-projection #productsLedger .ledger-equations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#houseDetail:has([data-evidence="underAxes"]){width:min(680px,calc(100vw - 16px))}
+#houseDetail [data-evidence="underAxes"]{padding:clamp(1rem,3vw,1.6rem) clamp(1rem,4vw,2.3rem)}
+#houseDetail [data-evidence="underAxes"] .plate-inset{width:min(100%,calc(min(240px,32dvh) + 2.4rem + 6px));max-width:100%;padding:.65rem 1.2rem}
+#houseDetail [data-evidence="underAxes"] .plate-inset .folio-study{width:100%;margin:0 auto}
+#houseDetail [data-evidence="underAxes"] .plate-inset img{width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:660/750}
+.mo-carriage-workspace .mo-register-pair{display:grid;gap:7px;align-content:start;min-width:0;padding-left:0}
+/* Keep the two quantities in each conceptual group together at every breakpoint. */
+.mo-detail .mo-carriage-workspace .mo-registers{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:10px}
+@media(min-width:1001px){.mo-carriage-workspace .mo-register-pair:nth-child(n+2){border-left:1px solid rgba(215,200,170,.38);padding-left:14px}}
+@media(max-width:1000px){.mo-detail .mo-carriage-workspace .mo-registers{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:10px}.mo-carriage-workspace .mo-register-pair:nth-child(even){border-left:1px solid rgba(215,200,170,.38);padding-left:12px}.mo-carriage-workspace .mo-register-pair:nth-child(3){grid-column:1/-1;border-top:1px solid rgba(215,200,170,.32);padding-top:10px}}
+@media(max-width:360px){.mo-detail .mo-carriage-workspace .mo-registers{grid-template-columns:1fr}.mo-carriage-workspace .mo-register-pair:nth-child(n+2){border-left:0;padding-left:0;border-top:1px solid rgba(215,200,170,.32);padding-top:10px}}
+.mo-detail .mo-strip small{color:#4d422c;font-weight:500}
+#moTraceGraphs text{fill:#4c402d}
+.mo-cursor-controls button[data-aligned="true"]{border-color:#9bbb87;box-shadow:inset 0 -2px #9bbb87}
+
+.reduction-workspace.stage-area #productsLedger{line-height:1.25}

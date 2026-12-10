@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.10 — Ledger, Carriage Grouping and Trace Interlock Clarity
+
+- Enlarge Ground Floor ledger text; group the projection dot product and unit vector separately from p and q. Restore shaft plate inset aspect ratio in a narrower document popup.
+- Group P1 registers by stops, displacement/path and velocity/speed; retain independent signed cylinders and whole-unit scientific contract.
+- Improve P2 chart and recording strip contrast, show live cursor alignment and interlock feedback, and separate trace provenance into a returnable evidence popup. Correct numbers with B at 2 s remain blocked until the measured 1–3 s interval is selected. No model, ticket, topology or save schema changes.
+- 188 automated tests, 45 focused layout checks, 40 P2 layout checks and P1/P2 browser walkthroughs pass. P3 moves to v0.3.11.
+
 ## 0.3.09 — Incline Recording and Trace Reader
 
 - Implement MO-P2 and MO-S1: three-reflector optical keeper, indexed incline observation, cover and crank, one-time trace recovery, aligned position/velocity graphs, time cursors, tangent arm, exact signed 10-unit registers, comparator trial and physical acceleration certificate.

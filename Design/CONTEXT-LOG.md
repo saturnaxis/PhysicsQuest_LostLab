@@ -130,3 +130,6 @@ Creator requested Chapter 2 note/book/lore audit, corrected projection theta/R v
 
 ## v0.3.09 — 2026-12-09
 Implemented approved incline recording and trace reader with independent optical state, analog detents, current observation, paper recovery, graph cursors/tangent, acceleration certificate and checkpoint migration. Both arrival routes and P1 verified in reduced-media browser fixtures; 188 automated tests; 40 P2 layout checks. Source and handoff authoritative; exact context measurements unavailable. Next v0.3.10 P3 only.
+
+## v0.3.10 — 2026-12-09
+Creator requested larger Ground Floor ledger type, correctly proportioned shaft datum plate, P1 register grouping and P2 strip contrast/answer diagnosis. Correct a=30 and v(2)=60 were blocked by B at 2 s instead of 3 s. Live feedback and aligned cursor indicators added; provenance opens separately. No scientific model or checkpoint changes. 188 automated tests, 45 focused layout checks and 40 P2 layout checks; P1 and P2 walkthroughs passed in reduced-media Chromium. Next P3 v0.3.11.

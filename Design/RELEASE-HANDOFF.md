@@ -1,3 +1,13 @@
+# Rolling release handoff — v0.3.10
+
+**Ledger, Carriage Grouping and Trace Interlock Clarity** · baseline v0.3.09.
+
+- Corrective UI release only. Larger reduction ledger, paired equation columns, properly proportioned shaft plate, three P1 register groups. P2 contrast, live interlock feedback and separate provenance popup. The P2 model still requires A=1 s, B=3 s before a comparator trial; no correct-number shortcut. Existing analog controls and all checkpoint contracts unchanged.
+- See `RELEASE-VERIFICATION.txt`, `Design/CORRECTIVE-310-LAYOUTS.json` and `Design/Chapter-03/P2-BROWSER-RESULTS.json`. Full-media and physical-device verification pending.
+- Next v0.3.11 Vertical Motion and Chronometer Reference (P3 only), v0.3.12 P4, v0.3.13–0.3.15 Work production. Preserve P1/P2, both arrivals, earlier chapter science and frozen Chapter 4.
+
+---
+
 # Rolling release handoff — v0.3.09
 
 **Incline Recording and Trace Reader** · baseline v0.3.08.
