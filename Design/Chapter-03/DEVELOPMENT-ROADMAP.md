@@ -53,3 +53,11 @@ All previous models, ticket contracts, and map topology remain authoritative. No
 ## Authoritative implementation update — v0.3.05
 
 Creator requested the interaction-first workspace standard and another Chapter 1/2 correction. No additional Museum investigation was implemented. Remaining functional stages: **v0.3.06 P2/MO-S1**, v0.3.07 P3, v0.3.08 P4. Production Work: v0.3.09 environment/folios, v0.3.10 sound/motion, v0.3.11 acceptance/design lock. Preserve the approved contracts, P1, both routes and all checkpoint formats.
+
+### Two-batch corrective pass (v0.3.06)
+
+Batch 1 v0.3.06; Batch 2 proposed v0.3.07 after creator review. Museum P2/MO-S1 v0.3.08, P3 v0.3.09, P4 v0.3.10. Production Work v0.3.11–0.3.13. No changes to numerical contracts.
+
+### Batch 2 complete (v0.3.07)
+
+Creator rejected carry/borrow and direct number-key replacement. Independent detents remain; traverse fractional reset only. Projection memorandum uses Matplotlib artwork and a compact equation list. Next v0.3.08 P2/MO-S1; v0.3.09 P3; v0.3.10 P4; Work v0.3.11–0.3.13.

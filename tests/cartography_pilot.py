@@ -1,5 +1,6 @@
 """Offline Chromium pilot, including attempts, local clues, exported checkpoint and independent replay."""
 from pathlib import Path
+from play_controls import set_digit
 from playwright.sync_api import sync_playwright, expect
 import os,json
 root=Path(__file__).resolve().parents[1]
@@ -45,7 +46,7 @@ with sync_playwright() as p:
   click('#ctJoin');expect(q.locator('#ctJoin')).to_have_attribute('aria-pressed','true');click('#ctA');expect(q.locator('#ctJoin')).to_have_attribute('aria-pressed','true');assert abs(float(q.locator('[data-ct-latch]').get_attribute('x'))-146)<.1;[click('#ctA') for _ in range(3)];expect(q.locator('#ctA')).to_contain_text('0° · E');
   def set_register(id,digits,decimals):
    host=q.locator('#'+id+'Register');ds=host.locator('[data-ct-digit]')
-   for i,d in enumerate(digits):ds.nth(i).press(d)
+   for i,d in enumerate(digits):set_digit(ds.nth(i),d)
    for _ in range(3):
     active=host.locator('[data-ct-point]:not(.ct-point-off)');current=3-int(active.get_attribute('data-ct-point')) if active.count() else 0
     if current==decimals:break

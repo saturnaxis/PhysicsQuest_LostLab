@@ -283,7 +283,7 @@ For vector/reference investigations, distinguish a passive change of coordinate 
 
 ## v0.2.02 — Three-digit sight registers
 
-The Crown sight registers use three independent combination-lock digit cylinders and a movable decimal point. Tap to advance, swipe vertically to increment/decrement, or use arrow keys or a digit key. Decimal placement cycles through X.XX, XX.X and XXX; leading zeros are intermediate settings, not additional significant figures. The two final readings use three significant digits (length 10.0 m; azimuth 53.1°, 323°, 233° or 143° in the four cardinal frames). The apparatus explicitly rejects out-of-range registers. Direct sight manipulation updates the same registers. Verification accepts the correctly rounded reading for the chosen frame and retains compatibility with legacy tenth-degree settings; on sealing, the arm seats at the canonical recorded direction (53.1° from east) and later coordinate changes display three significant digits without changing the canonical record. This preserves existing checkpoints and all later survey inputs. The historical component record remains unchanged. No new artwork or Survey Floor gameplay is included.
+The Crown sight registers use three independent combination-lock digit cylinders and a movable decimal point. Tap to advance, swipe vertically to increment/decrement, or use the up/down arrow keys. Decimal placement cycles through X.XX, XX.X and XXX; leading zeros are intermediate settings, not additional significant figures. The two final readings use three significant digits (length 10.0 m; azimuth 53.1°, 323°, 233° or 143° in the four cardinal frames). The apparatus explicitly rejects out-of-range registers. Direct sight manipulation updates the same registers. Verification accepts the correctly rounded reading for the chosen frame and retains compatibility with legacy tenth-degree settings; on sealing, the arm seats at the canonical recorded direction (53.1° from east) and later coordinate changes display three significant digits without changing the canonical record. This preserves existing checkpoints and all later survey inputs. The historical component record remains unchanged. No new artwork or Survey Floor gameplay is included.
 
 ## v0.2.03 — Crown usability refinement
 
@@ -464,3 +464,16 @@ The interactive scientific surface is the primary purpose of each apparatus popu
 - A physical rotary control and exact digit cylinders may coexist: coarse and fine controls must share a single bounded value and synchronize immediately in both directions. Retain useful tactile manipulation rather than replacing it with text entry.
 - Design for active, incorrect, newly verified and reopened certified states; avoid append-only solved panels. A physically discovered slip or long cabinet record should open in its own inspection popup, retain its journal identity, and allow return to the apparatus.
 - Test the complete workspace at 1280×720, 1024×768 and 820×1180, and inspect phone layouts separately. Compare actual graph dimensions with the previous release, check active/solved states and post-trial feedback, and verify clickable controls. Allow narrow/short phone scrolling, not clipping or horizontal overflow. Never change physics or acceptance tolerances to simplify a layout.
+
+### Interaction-first refinements (v0.3.06)
+
+- Keep action controls immediately adjacent to the physical object or register they operate; isolate nested layout rules from outer-grid placement. Comparison lamps and trial feedback must fit without obscuring the mechanism.
+- Indicate drag affordances before the first interaction, including separate slide and rotation symbols on optical relay grips; preserve the physical model and keyboard alternatives.
+- For a circuit board, default zoom should show the complete electrical network, including supply and return. Panning is intentional only after the player chooses to zoom.
+- Verify actual nested column occupancy, not just overall dialog overflow.
+
+### Analog register fidelity (v0.3.07)
+
+Digit cylinders on analog instruments are independent mechanical selectors. Tap, rotate/swipe, or use up/down arrow detents; do not allow direct number-key replacement or automatic carry/borrow across cylinders. A 9-to-0 transition changes only the selected cylinder. Preserve explicit sign selection and the established decimal precision. Where appropriate, a labeled fractional reset may zero only the fractional cylinders, retaining the whole-number portion and sign; it must not round, guess the answer, change the scale, or bypass verification. Certified controls stay locked. This principle applies prospectively to new Museum apparatus; existing Chapter 4 is frozen.
+
+Use Matplotlib mathtext (or verified typeset mathematical artwork) for static scientific diagrams with accented variables and Greek symbols. Group related definitions into a punctuated equation list, retaining explanatory narrative and readable phone wrapping.

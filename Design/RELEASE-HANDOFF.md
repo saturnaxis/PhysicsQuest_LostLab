@@ -1,3 +1,26 @@
+# Rolling release handoff — v0.3.07
+
+**Analog Register Fidelity and Projection Memorandum (Batch 2)** · Baseline v0.3.06.
+
+- Creator explicitly rejected automatic digit carry/borrow and numeric-key replacement for analog machines. Preserve independently rotating cylinders and keyboard detents; do not add shortcuts that replace a digit directly. Existing Chapter 4 frozen.
+- Traverse per-axis fractional reset zeros only the two fractional cylinders, preserving whole digits/sign, synchronization, verification and persistence. It locks with certification. No rounding or automatic correction.
+- Projection memorandum uses Matplotlib mathtext and retained archival mechanical artwork (`scripts/compose-projection-memorandum.py`); text names R-hat, p and q in the sentence and presents their definitions in one punctuated equation list. Original journal evidence unchanged.
+- Next v0.3.08 — Incline Recording and Trace Reader (P2/MO-S1), with P3 v0.3.09, P4 v0.3.10; Work v0.3.11–0.3.13. Read the revised Chapter 3 design package, measurement standard and interaction-first/analog-fidelity style principles. Do not alter prior scientific contracts or frozen Chapter 4.
+- Verification: see `RELEASE-VERIFICATION.txt` and `Design/WORKSPACE-AUDIT-307.md`. No source files removed.
+
+---
+
+# Rolling release handoff — v0.3.06
+
+**Apparatus Layout and Control Affordances (Batch 1)** · 2026-12-09. Baseline v0.3.05.
+
+- Generator actions under wrench selection; divider uses isolated visual/control columns with the existing synchronized dial and digit cylinders; live comparison lamps remain in control column.
+- Bearing diagrams to the left of their respective control columns; wider viewports show both stations side by side, intermediate viewports stack them. Optical slide/rotate marks visible before interaction; circuit fits at default zoom. No new media, model, gate, evidence or checkpoint changes.
+- Batch 2, proposed v0.3.07: carry/borrow and fractional reset for signed traverse registers, review applicability to other registers without changing precision; compact Vale projection memorandum with inline symbols and one equation list. Wait for creator review of Batch 1. Museum P2 moves to v0.3.08, P3 v0.3.09, P4 v0.3.10, Work milestones v0.3.11–0.3.13 (indicative).
+- Verification: 180 regression tests; 50 reduced-media fixture layout checks; actual timer and zoom interaction checks. See WORKSPACE-AUDIT-306.md and RELEASE-VERIFICATION.txt for limits.
+
+---
+
 # Rolling release handoff — v0.3.05
 
 **Interaction-First Apparatus Layout and Optical Relay Finish** · 2026-12-09. Baseline v0.3.04; corrective UI release only.

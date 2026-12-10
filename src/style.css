@@ -2721,3 +2721,83 @@ body {
 .dispatch-drawers #dispatchRecord{padding:9px 16px;min-height:44px}
 @media(min-width:681px) and (min-height:601px){.ct-bearing-workspace #ctScope svg,.ct-bearing-workspace #ctCarriage svg{max-height:min(32dvh,390px)}}
 @media(max-width:680px){#houseTimeForm>.timer-face{grid-template-columns:1fr}#houseTimeForm .timer-visual-column,#houseTimeForm .timer-input-column,#houseTimeForm .timer-face>.pulse-comparison:not([hidden]){grid-column:1;grid-row:auto}.dispatch-drawers .dispatch-row{width:100%}}
+
+/* 0.3.06 batch 1 — isolate nested workstations from legacy grid placements. */
+#houseTimeForm>.timer-face{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto auto;align-items:start;gap:8px 14px}
+#houseTimeForm .timer-visual-column,#houseTimeForm .timer-input-column{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%;min-width:0;margin:0;padding:0}
+#houseTimeForm .timer-visual-column>:is(.timer-access,#timerBolt),#houseTimeForm .timer-input-column>:is(.divider-setting,.digit-control,.timer-plunger,.timer-control-help){grid-column:auto;grid-row:auto;align-self:auto}
+#houseTimeForm .timer-input-column .divider-setting{display:flex;align-items:center;gap:10px;min-width:0}
+#houseTimeForm .divider-setting .digit-control{flex:1;min-width:0;grid-column:auto;grid-row:auto}
+#houseTimeForm .divider-setting .divider-knob{flex:none}
+#houseTimeForm .timer-visual-column .house-gear-train svg{width:100%;max-width:100%;max-height:min(35dvh,260px)}
+#houseTimeForm .timer-visual-column #timerBolt,#houseTimeForm .timer-input-column .timer-plunger{align-self:start}
+#houseTimeForm .timer-control-help{margin:0}
+#houseDetailBody:has(>.dynamo-face){display:block}
+#houseDetailBody .dynamo-face .generator-tool-column{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;grid-column:auto;grid-row:auto}
+.generator-tool-column .generator-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.generator-tool-column .generator-actions button{width:100%;margin:0;min-width:0}
+#houseDetailBody .dynamo-face>.generator-drive{grid-row:auto;align-self:start}
+#houseDetailBody:has(>.dynamo-face) #generatorRecord{width:100%;margin:.35rem 0}
+/* Fit the whole circuit at default zoom; deliberate zoom retains panning. */
+.ct-maze-workspace #mazeViewport{width:min(100%,calc(68dvh - 35px),610px);max-height:none;aspect-ratio:1;margin:0 auto;overflow:auto}
+.ct-maze-workspace .maze-tools{margin-bottom:5px}
+#ctRelayPlot [data-mirror]:hover{stroke:#fff0b8;stroke-width:2.5}
+#ctRelayPlot [data-mirror]:active{cursor:grabbing!important}
+/* Each scientific surface is immediately adjacent to its own controls. */
+.ct-bearing-workspace .bearing-control-column{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0}
+.ct-bearing-workspace .bearing-control-column .ct-bearing-reel{display:grid;gap:2px;justify-content:start}
+.ct-bearing-workspace .bearing-control-column .ct-component-reels{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.ct-bearing-workspace .bearing-control-column .ct-bearing-digits{flex-wrap:nowrap;gap:3px}
+.ct-bearing-workspace .bearing-control-column .ct-bearing-digits :is(.digit-cylinder,.ct-sign){width:32px;min-width:29px;min-height:42px;padding:2px;flex:none}
+.ct-bearing-workspace .bearing-control-column .mounted-actuator{max-width:100%;width:100%;gap:3px}
+.ct-bearing-workspace .bearing-control-column .photo-actuator-grip{width:53px;min-width:53px;height:50px}
+.ct-bearing-workspace .bearing-control-column .actuator-alternative{max-width:none;flex:1}
+@media(min-width:1060px){
+ .ct-bearing-workspace{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:8px 12px}
+ .ct-bearing-workspace .ct-bearing-section{grid-template-columns:minmax(0,1fr) 150px;gap:5px 8px;align-items:start}
+ .ct-bearing-workspace .ct-bearing-section h3{grid-column:1/-1}
+ .ct-bearing-workspace #ctScope svg,.ct-bearing-workspace #ctCarriage svg{max-height:min(58dvh,470px)}
+}
+@media(min-width:681px) and (max-width:1059px){
+ .ct-bearing-workspace{grid-template-columns:1fr;gap:9px}
+ .ct-bearing-workspace .ct-bearing-section{grid-template-columns:minmax(0,1fr) minmax(220px,.65fr);gap:4px 10px;align-items:start}
+ .ct-bearing-workspace .ct-bearing-section h3{grid-column:1/-1}
+ .ct-bearing-workspace #ctScope svg,.ct-bearing-workspace #ctCarriage svg{max-height:min(33dvh,350px)}
+ .ct-bearing-workspace .bearing-control-column .ct-component-reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ #houseTimeForm>.timer-face{grid-template-columns:1fr;grid-template-rows:auto}
+ #houseTimeForm .timer-visual-column,#houseTimeForm .timer-input-column,#houseTimeForm .timer-face>.pulse-comparison:not([hidden]){grid-column:1;grid-row:auto}
+ .generator-tool-column .generator-actions{grid-template-columns:1fr}
+ .ct-bearing-workspace{grid-template-columns:1fr}
+ .ct-bearing-workspace .bearing-control-column .ct-component-reels{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ct-maze-workspace #mazeViewport{width:min(100%,58dvh)}
+}
+@media(min-width:901px) and (max-width:1059px) and (max-height:850px){
+ .ct-bearing-workspace #ctScope svg,.ct-bearing-workspace #ctCarriage svg{max-height:28dvh}
+ .ct-bearing-workspace .bearing-control-column{gap:3px}
+ .ct-bearing-workspace .bearing-control-column .ct-component-reels{gap:2px}
+ .ct-bearing-workspace .ct-bearing-section h3{margin:0}
+ .ct-bearing-workspace #ctBearingReceipt .lab-receipt{padding:5px 8px}
+}
+@media(max-width:900px){
+ .ct-bearing-workspace .bearing-control-column .ct-component-reels{grid-template-columns:minmax(0,1fr)}
+}
+/* Single-column component list on narrow displays avoids clipped digit cylinders. */
+@media(max-width:680px){.ct-bearing-workspace #ctScope svg,.ct-bearing-workspace #ctCarriage svg{max-height:36dvh}}
+/* Reserve room for the live comparison lamps as well as the solved receipt actions. */
+@media(min-width:681px) and (max-height:850px){#houseTimeForm .timer-visual-column .house-gear-train svg{max-height:min(29dvh,220px)}}
+#houseTimeForm .timer-input-column>.pulse-comparison{grid-column:auto;grid-row:auto;min-width:0;margin:0}
+@media(min-width:901px) and (max-width:1059px) and (max-height:850px){.ct-bearing-workspace #ctScope svg,.ct-bearing-workspace #ctCarriage svg{max-height:25dvh}}
+
+/* v0.3.07: independently rotating cylinders and compact projection memorandum. */
+[data-draft-reel] .draft-zero-fraction{justify-self:start;min-height:30px;padding:3px 8px;font-size:.72rem;line-height:1.2;margin:0}
+#houseDetail:has([data-evidence="projectionNote"].scientific-note){width:min(940px,calc(100vw - 16px));max-height:94dvh}
+#houseDetail [data-evidence="projectionNote"].scientific-note{max-width:850px;line-height:1.35;border-width:clamp(24px,3.5vw,38px) clamp(22px,4vw,48px);padding:.25rem .45rem}
+#houseDetail [data-evidence="projectionNote"]>.projection-memorandum-study{float:none;width:100%;max-width:660px;margin:0 auto .3rem;mask-image:none;mix-blend-mode:multiply}
+#houseDetail [data-evidence="projectionNote"] .note-writing p{margin:0 0 .35em}
+#houseDetail [data-evidence="projectionNote"] .projection-definitions{display:flex;flex-wrap:wrap;gap:.2em .55em;margin:.25em 0 .5em;align-items:center}
+#houseDetail [data-evidence="projectionNote"] .projection-term{white-space:nowrap;font:normal 1em Georgia,serif}
+#houseDetail [data-evidence="projectionNote"] .projection-term math{font-size:1em}
+#houseDetail [data-evidence="projectionNote"] .note-signature{margin-top:.15em}
+@media(max-width:600px){#houseDetail [data-evidence="projectionNote"].scientific-note{border-width:24px 22px;padding:.25rem .2rem}#houseDetail [data-evidence="projectionNote"] .projection-definitions{gap:.35em}}

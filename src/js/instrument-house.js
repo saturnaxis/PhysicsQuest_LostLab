@@ -568,8 +568,8 @@ function houseTime() {
           </div>
           ${digitReels('housePrediction', 'Predicted interval (s, step 0.01 s)', 1, 2, houseState.prediction / 100, Boolean(solved))}
           <small class="timer-control-help">Turn the dial for coarse adjustment. Tap a cylinder or use ↑/↓ for individual digits.</small>
-          <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button></section>
-          <div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div>
+          <button class="mechanical-handle timer-plunger" ${solved ? 'disabled' : ''}>Run reference timer</button>
+          <div id="pulseComparison" class="pulse-comparison" hidden><span>Reference <i></i></span><span>Timer <i></i></span><small id="pulseRelation"></small></div></section>
           </div>
         </form><p id="houseTimeResult" role="status"></p><div class="house-solved-actions" ${solved?"":"hidden"}><button type="button" class="clock-compartment" id="timingPrint">Inspect printed timing strip</button><button type="button" class="clock-compartment" id="timingArchiveDrawer">Inspect timing drawer</button></div>`);
     houseFeedback('houseTimeResult', houseState.lastTime);
@@ -632,14 +632,6 @@ function houseTime() {
         if(step===undefined && !['Home','End'].includes(event.key)) return;
         event.preventDefault(); setDivider(event.key==='Home'?1:event.key==='End'?99:readDivider()+step);
     };
-    for(const group of $('houseTimeForm').querySelectorAll('[data-digits]')) for(const cylinder of group.querySelectorAll('.digit-cylinder')) {
-        const prior=cylinder.onkeydown;
-        cylinder.onkeydown=event=>{
-            if(!/^\d$/.test(event.key)){prior?.(event);return;}
-            if(cylinder.disabled)return;event.preventDefault();cylinder.textContent=event.key;cylinder.setAttribute('aria-valuenow',event.key);
-            const backing=$(group.dataset.digits);backing.value=[...group.querySelector('.digit-reels').children].map(node=>node.textContent).join('');backing.dispatchEvent(new Event('input'));
-        };
-    }
     $('housePrediction').oninput = event => {
         houseState.prediction = Math.round(event.currentTarget.valueAsNumber * 100);
         saveHouse();

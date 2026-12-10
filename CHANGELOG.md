@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.07 — Analog Register Fidelity and Projection Memorandum (Batch 2)
+
+- Preserve independent digit cylinders and reject automatic carry/borrow. Remove direct numeric-key replacement from Chapter 1 timer and Chapter 2 datum, bearing, traverse, reduction and shaft cylinders; retain step keys and pointer operation.
+- Add a per-axis fractional reset to the traverse carriage; keep whole digits and sign, commit and repaint the prediction, and lock after certification.
+- Recompose Vale’s projection note with a Matplotlib mathtext diagram, the existing mechanical sketch and a single punctuated list of definitions. Preserve the original journal evidence string.
+- Update governing analog-control and scientific typography standards. No numerical models, route, checkpoint schema, Museum functional scope or Chapter 4 source changes.
+
+## 0.3.06 — Apparatus Layout and Control Affordances (Batch 1)
+
+- Place generator actions immediately below the wrench tray. Rebuild pulse divider columns to remove inherited grid placement conflicts; keep coarse dial and fine cylinders linked and move comparison lamps next to the timer controls.
+- Put Bearing scope and component plots immediately beside their own compact control columns, with responsive stacking. Mark optical slide and rotation grips before interaction; fit the full projection relay circuit at default zoom while retaining zoom and pan.
+- First of two requested corrective batches. Reserve carry/borrow, fractional reset and Vale memorandum edits for Batch 2; Museum P2 remains deferred.
+- 180 automated tests pass; 50 reduced-media browser layout checks, newly solved timer and zoom round-trip verified. Real-device and full-media replay pending.
+
 ## 0.3.05 — Interaction-First Apparatus Layout and Optical Relay Finish
 
 - Restore the physical pulse-divider dial alongside synchronized digit cylinders; dedicate independent columns to the mechanism and its registers, group solved record actions and reduce collar-bench footprint. Move S-02 dispatch evidence into a separate popup.

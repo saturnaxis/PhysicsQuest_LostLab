@@ -116,3 +116,11 @@ Creator requested all three follow-up audits. Corrected Tower/Museum workspaces,
 ## v0.3.05 — 2026-12-09
 
 Creator clarified that interaction area must be maximized while data-entry space is compact. Restored synchronized coarse dial and exact cylinders; reduced fitting bench, separated S-02 popup, enlarged Crown and Bearing graphs and audited all nine Tower instruments. Optical relay receives procedural brass/metal/glass artwork using existing textures and original trace geometry. No new media or science contracts; Museum P1 and Chapter 4 frozen unchanged. Browser results and limitations in RELEASE-VERIFICATION.txt and Design/WORKSPACE-AUDIT-305.md. Next functional release v0.3.06 P2/MO-S1.
+
+## v0.3.06 — 2026-12-09
+
+Creator requested two batches after reviewing v0.3.05. Batch 1 repairs generator wrench/action grouping, pulse divider nested grid placement and comparison layout, Bearing plot/control adjacency, optical grip affordances and full circuit fit at initial zoom. Batch 2 is reserved for traverse carry/borrow, fractional reset and compact Vale projection memorandum. All scientific models and checkpoint contracts unchanged. Browser fixture audit: 50 layouts, no laptop/tablet scroll or horizontal overflow; actual timer success and circuit zoom verified. See WORKSPACE-AUDIT-306.md. Await creator review before Batch 2. Context measurements not available.
+
+## v0.3.07 — 2026-12-09
+
+Batch 2 completed after creator review: no carry/borrow, no direct number-key replacement, independent mechanical detents retained; per-axis traverse fractional zero only. Matplotlib projection diagram and compact scientific narrative with one equation list. No models, room routes, checkpoint schemas or Museum progress changed. Context size not available; cumulative source and handoff authoritative. Next v0.3.08 P2/MO-S1.

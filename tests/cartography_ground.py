@@ -1,5 +1,6 @@
 """Ground Floor: migrate a prior traverse, exercise mixed input, verify and depart."""
 from pathlib import Path
+from play_controls import set_digit
 from playwright.sync_api import sync_playwright, expect
 import os,json,tempfile,subprocess
 root=Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
   def read(k,text):
    click('[data-ct-target="'+k+'"]');expect(q.locator('#houseDetailBody')).to_contain_text(text);
    if k in ('projectionNote','angleNote','areaNote'):
-    assert q.locator('#houseDetailBody math').count()>=2;assert q.locator('#houseDetailBody .note-equation').count()>=2;assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');assert 'atan2' not in q.locator('#houseDetailBody').inner_text()
+    assert q.locator('#houseDetailBody math').count()>=2;assert q.locator('#houseDetailBody .note-equation').count()>=(1 if k=='projectionNote' else 2);assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');assert 'atan2' not in q.locator('#houseDetailBody').inner_text()
    click('#closeHouseDetail')
   click('#selectChapter');click('[data-direct="2"]');click('#menuButton');click('#loadButton');q.locator('#importCheckpoint').set_input_files(str(f));room('North Landing');read('landingNote','separate records');move('F');room('Ground Rotunda');q.locator('[data-ct-dir="L"]').press('Enter');expect(q.locator('#ctStatus')).to_contain_text('locked');expect(q.locator('#prerequisiteDialog')).to_be_visible();click('#closePrerequisite');click('[data-ct-target="products"]');click('#prodVerify');expect(q.locator('#prodFeedback')).to_contain_text('Both certified tickets');expect(q.locator('#prerequisiteDialog')).to_be_visible();click('#closePrerequisite');click('#finalP');expect(q.locator('#prodFeedback')).to_contain_text('No matching');click('#closePrerequisite');click('#closeHouseDetail');move('F');room('Service Corridor');read('corridorNote','sense of the turn');read('serviceHatch','comparison interlock');move('B');move('R');room('Warden Office');read('groundHarlan','authorized route');read('angleNote','projection record');click('[data-ct-target="angle"]');click('#prodVerify');expect(q.locator('#prodFeedback')).to_contain_text('slot is empty');expect(q.locator('#prerequisiteDialog')).to_be_visible();click('#closePrerequisite');click('#closeHouseDetail');move('F');room('Field Locker');read('projectionNote','unit direction');click('[data-ct-target="projection"]');click('#prodVerify');expect(q.locator('#prodFeedback')).to_contain_text('Both survey arms');expect(q.locator('#prerequisiteDialog')).to_be_visible();click('#closePrerequisite');
   def drag(grip,target):
@@ -41,7 +42,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
    if w>=1000:b.click()
    else:b.tap()
    expect(b).to_have_text(str((old+1)%10))
-   for i,d in enumerate(digits):g.nth(i).press(d)
+   for i,d in enumerate(digits):set_digit(g.nth(i),d)
   # Mouse and touch: seat one vector by drag, the other by latch; verify no reset.
   first='H' if w in (1280,390,360) else 'R';second='R' if first=='H' else 'H'
   drag(first,[70,235]);expect(q.locator('#stage'+first)).to_have_text(first+' seated');

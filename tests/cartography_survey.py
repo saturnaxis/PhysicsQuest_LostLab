@@ -2,6 +2,7 @@
 Runs with the standalone bundle; LAB_EMBEDDED_TEST=1 permits a local storage shim.
 """
 from pathlib import Path
+from play_controls import set_digit
 from playwright.sync_api import sync_playwright, expect
 import os,json,tempfile
 root=Path(__file__).resolve().parents[1]
@@ -44,7 +45,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
   click('#ctShutter');expect(q.locator('#ctRelayFeedback')).to_contain_text('exposing');expect(q.locator('#ctMirror1')).to_be_disabled();click('#closeHouseDetail');read('bearingRange',range_text);read('bearingStaff',staff_text);move('F');room('Bearing Room');click('[data-ct-target="bearing"]');expect(q.locator('#houseDetailTitle')).to_contain_text('Bearing scope');click('#ctBearingVerify');expect(q.locator('#ctBearingFeedback')).to_contain_text('Acquire');click('#ctSight');expect(q.locator('#ctSightFeedback')).to_contain_text('misses');
   def set_digits(key,s,negative=False):
    g=q.locator('[data-bearing-reel="'+key+'"]');digits=g.locator('.digit-cylinder');
-   for i,d in enumerate(s):digits.nth(i).press(d)
+   for i,d in enumerate(s):set_digit(digits.nth(i),d)
    sign=g.locator('.ct-sign')
    if sign.count() and (sign.inner_text()=='−')!=negative:sign.click()
   expect(q.locator('[data-bearing-reel="angle"] .digit-cylinder')).to_have_count(3 if modern else 4);set_digits('angle','999' if modern else '9999');click('#ctSight');expect(q.locator('#ctSightFeedback')).to_contain_text('valid azimuth');

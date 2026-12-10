@@ -1,14 +1,7 @@
-Lost Laboratory v0.3.05 — verification
-Baseline: v0.3.04. Interaction-first corrective release.
-
-PASS npm test: 180/180 (all original Node tests).
-PASS npm run build: standalone version 0.3.05 and version.json.
-PASS reduced-media embedded Chromium test: 115 Tower/Museum states at five viewport sizes, 26 extra early-chapter layout measurements, all required laptop/tablet states fit. No horizontal overflow. Phone vertical scrolling intentionally retained.
-PASS final browser test: 84 room/view definitions at two viewport sizes; 654 hotspot instances, 5,886 nine-point hit tests; zero failed points.
-PASS actual divider coarse keyboard and fine cylinder input synchronized; rejected off-target divider trial and accepted corrected trial, locked controls and printed-strip popup. At 1280×720, initial timer 459px; actual rejected 614px; newly verified 660px, with no scroll. Reopened solved 585px. Fitting bench verified state 515px, opened dispatch drawers 560px.
-PASS actual wrong drawer rejection, S-02 slip popup and return; repeated reading does not duplicate evidence.
-PASS baseline/final completed-state live SVG measurements at 1280×720. See audit table.
-PASS actual rejected and accepted projection; both valid Tower departure fixtures; Museum P1 real mouse and emulated touch walkthroughs, ticket collection and satchel.
-PASS runtime comparison: changed only instrument-house.js, house-discovery.js, cartography.js and style.css. Models, maps, assets, Chapter 4 and Museum source unchanged.
-
-Limitations: Browser tests ran embedded reduced-media copies with real source JS/CSS, original fonts, preserved image aspect ratios, in-memory localStorage and test-only state fixtures. Full-size final playable HTML built but not replayed. Actual physical dial drag, real-device tablet/phone touch on the new divider, all optional states and full campaign replay, zoom, audio and GitHub deployment were not verified. Some older Python walkthrough selectors were updated to follow new evidence popups and prediction controls; those complete walkthroughs were not separately executed. Optical artwork is a live procedural metal/texture pass, not new photorealistic artwork. No additional scientific stage implemented.
+Lost Laboratory v0.3.07 — Batch 2 verification (baseline v0.3.06)
+PASS npm test: 180/180.
+PASS npm run build: v0.3.07 standalone distribution.
+PASS focused Chromium test tests/analog_registers.py (reduced-media fixture): number keys ignored, independent 9/0 wrap in timer (both registers), datum, bearing, drafting, projection and shaft. Tap/click and arrow detents work. Fractional reset keeps sign and integer digits; other axes unchanged; ledger synchronizes. Incorrect result rejected, corrected result accepted after reopening, all reset buttons disabled on certification.
+PASS representative sealed drafting and projection memorandum layout at 1280x720, 1024x768, 820x1180, 390x844, 844x390: no horizontal overflow. Laptop/tablet states fit vertically; landscape phone may scroll; sealed draft portrait phone may scroll.
+PASS source comparison against v0.3.06: no removed runtime files; six existing runtime/interface files and asset manifest changed; one new artwork asset. All model files, Museum controller/map/art, Chapter 4 modules and all existing media unchanged. Browser-test scripts migrated from direct digit replacement to arrow detents; Python syntax checked. Journal evidence string preserved.
+LIMITS: Browser tests use reduced media and injected setup fixtures, not a full campaign replay. Full media browser run, real tablet/touch, checkpoint file roundtrip and live deployment not tested in this release. No automatic carry/borrow or direct numeric-key entry added. New Matplotlib artwork inspected visually.

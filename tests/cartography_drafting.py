@@ -1,5 +1,6 @@
 """Drafting Floor UI regression from a v0.2.06-format checkpoint."""
 from pathlib import Path
+from play_controls import set_digit
 from playwright.sync_api import sync_playwright, expect
 import os,json,tempfile
 root=Path(__file__).resolve().parents[1]
@@ -82,7 +83,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
       if w==1280:btn.click()
       else:btn.tap()
      assert btn.inner_text()==n,(w,key,i,n,btn.inner_text())
-    else:btn.press(n)
+    else:set_digit(btn,n)
    if (g.locator('.ct-sign').inner_text()=='−')!=(v<0):g.locator('.ct-sign').click()
   digits('x',rx);digits('y',ry);expect(q.locator('#draftLedger .draft-prediction').nth(0)).to_have_text('12.00 m');expect(q.locator('#draftLedger .draft-prediction').nth(1)).to_have_text('5.00 m');digits('z',2);click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Z carriage');digits('z',rz);click('#draftVerify');expect(q.locator('#draftFeedback')).to_contain_text('Original traverse confirmed');expect(q.locator('#draftFeedback')).to_contain_text('amended survey record is still missing');expect(q.locator('#prerequisiteTitle')).to_have_text('Original traverse confirmed');click('#closePrerequisite');expect(q.locator('#draftReceipt')).to_be_empty();click('#closeHouseDetail');move('F');move('R');room('Records Nook');inspect('draftH','12.00 m');move('B');move('L');room('Drafting Studio');click('[data-ct-target="draft"]');expect(q.locator('#draftRackStatus')).to_contain_text('Amended record: present');assert (reel('x'),reel('y'),reel('z'))==(12,5,0);click('#draftVerify');expect(q.locator('#draftReceipt')).to_contain_text('S21 released');expect(q.locator('#draftReceipt')).to_contain_text('13.00 m');old_order=q.locator('#draftLedger .draft-ledger-title span').inner_text();click('#draftReorder');assert q.locator('#draftLedger .draft-ledger-title span').inner_text()!=old_order;expect(q.locator('#draftReceipt')).to_contain_text('S21 released');assert q.locator('#houseDetail').evaluate('e=>e.scrollWidth<=e.clientWidth+1');
   if os.environ.get('LAB_LAYOUT_SCREENSHOTS'):q.screenshot(path=f'/tmp/draft207-{w}.png')

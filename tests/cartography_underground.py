@@ -1,5 +1,6 @@
 """P5: optional discovery, pre-collapse return, locked register, and completed departure restore."""
 from pathlib import Path
+from play_controls import set_digit
 from playwright.sync_api import sync_playwright, expect
 import os,json,tempfile,subprocess
 root=Path(__file__).resolve().parents[1]
@@ -60,7 +61,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
   close();path,partial=save('partial.json');assert partial['progress']['escape']=={'x':6,'y':-6,'z':1.01};load(path);target('escapeRegister');assert [value(k) for k in 'xyz']==[6,-6,1.01]
   for key,digits in [('x','1200'),('y','0600'),('z','0200')]:
    g=q.locator(f'[data-product-reel="{key}"]');btn=g.locator('.digit-cylinder').last;old=int(btn.inner_text());btn.scroll_into_view_if_needed();btn.click() if w>=1000 else btn.tap();expect(btn).to_have_text(str((old+1)%10));
-   for i,d in enumerate(digits):g.locator('.digit-cylinder').nth(i).press(d)
+   for i,d in enumerate(digits):set_digit(g.locator('.digit-cylinder').nth(i),d)
    desired='−' if key=='y' else '+'
    if g.locator('.ct-sign').inner_text()!=desired:g.locator('.ct-sign').click()
    assert value(key)==digits_value(key);assert float(dial(key).locator('.shaft-needle').get_attribute('transform').split('(')[1][:-1])==15*value(key)
