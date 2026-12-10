@@ -102,3 +102,7 @@ MO-P1 and MO-S2 implemented: reversible shunt and supply relay. The recorded lev
 
 ## Museum v0.3.09 — P2 and MO-S1 shipped
 The incline catch and indexed current run, optical keeper, drum cover/crank, trace recovery, interval cursors, tangent and acceleration comparator issue `mo-incline-v1`. P1 is not a prerequisite; both tickets will be required later. [Implementation and art registration](Chapter-03/P2-IMPLEMENTATION.md). P3/P4 still unimplemented.
+
+## Museum v0.3.12 — P3 shipped
+
+MO-P3 independent guarded reference drop: seat catch at −180 cm, latch shield, reset two clocks, predict flight time and signed pre-contact velocity, release and verify. `mo-drop-v1` records current agreement at 0.1 s resolution, not proof of historical clock synchronization. P1/P2 not prerequisites. See [P3 implementation](Chapter-03/P3-IMPLEMENTATION.md). P4 remains designed only.

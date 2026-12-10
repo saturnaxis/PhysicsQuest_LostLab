@@ -136,3 +136,7 @@ Creator requested larger Ground Floor ledger type, correctly proportioned shaft 
 
 ## v0.3.11 — 2026-12-10
 P1 register separators added. Creator reported GitHub build version rejection; original ZIP builds locally but had stale lockfile and release metadata. Repaired same unpublished release, centralized version parsing, synchronized metadata, and tested local CI packaging. Exact context measurement unavailable. Next P3 v0.3.12.
+
+## v0.3.12 — 2026-12-10
+
+Implemented P3 from corrected v0.3.11, preserving P1/P2, map and release parser. Drop reference uses integer-tenths prediction detents, separate clock resets, analytic flight and explicit catch/shield interlocks. Browser exposed solved-state overflow; removed obsolete reset/verification controls only after certification. Added six model tests, 25 layout checks, actual P3 walkthrough, P1/P2 and both route regressions. Next P4 v0.3.13. Exact context token count unavailable.

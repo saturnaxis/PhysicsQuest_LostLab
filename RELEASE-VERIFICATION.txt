@@ -1,8 +1,11 @@
-Lost Laboratory v0.3.11 — corrected deployment package
-Original v0.3.11 source ZIP reproduced a successful local Node 22 build; the exact reported GitHub failure was not reproduced. Original lockfile version, canonical style guide release marker and changelog were stale. Shared explicit numeric parser replaces regex and reads package.json directly; build and release packaging use same parser. Errors include actual received version.
-PASS npm ci on Node 22.16.0.
-PASS 190/190 tests on Node 22.16.0 and Node 24.11.1.
-PASS standalone build on both Node versions.
-PASS actual workflow packaging shell block locally: release notes nonempty, style review marker accepted, tag v0.3.11, web archive created.
-PASS corrected standalone HTML byte-identical to original 0.3.11 HTML.
-No runtime source or asset changes. GitHub runner Node 24.22.3 and actual Pages deployment not verified. Retained version 0.3.11 on assumption failed workflow did not publish that tag. Next P3 v0.3.12.
+Lost Laboratory v0.3.12 — Vertical Motion and Chronometer Reference
+Baseline: corrected v0.3.11 source ZIP. Scope: MO-P3 only. Date: 2026-12-10.
+
+PASS npm ci (Node 22.16.0, no dependencies); npm test 196/196, including 190 baseline and six new P3 tests; npm run build. Canonical version 0.3.12, package and lockfile, changelog and Style Guide agree. Corrected shared version parser and Pages workflow retained. Local release notes extraction and ZIP packaging checked.
+PASS independent Design/Chapter-03/validate-design.py: exact scientific contracts, 17 rooms, routes, optical and circuit configurations; drop time 0.6 s and velocity -5.9 m/s.
+PASS model tests: analytic contact boundary, separate tenth-second clock channels, catch/shield/clock interlocks, wrong sign and rounded-clock prediction rejection, exact detents, independent entry routes, single physical certificate, partial/legacy checkpoints, forged tickets and invalid state rejection.
+PASS actual P3 browser walkthrough (reduced-media fixture, both reduced and normal motion): room hotspot hit tests at 1280x720, direct catch drag, missing scale/label, wrong notch, blocked release, one-clock interlock, emulated tap, numeric key ignored, signed cylinder adjustments, failed trial, checkpoint restore, corrected comparison, ticket withdrawal, satchel, objective count, journal access. 25 layout checks per run: five states at 1280x720, 1024x768, 820x1180, 390x844 and 844x390; no overflow at three laptop/tablet sizes and no horizontal overflow at phone sizes. Vertical scrolling on phones permitted. Raw measurements P3-BROWSER-RESULTS.json.
+PASS existing P1 and P2 reduced-media browser walkthroughs, both Tower departure fixtures and earlier chapter startup isolation. P1/P2 models and artwork modules unchanged. P3 reachable without P1/P2.
+PASS baseline src comparison: 252 files byte-identical, five modified (index script registration, chapter-scoped CSS append, Museum model/art/controller integration), three new P3 modules, zero removed. All assets, earlier chapter modules, Chapter 4 scientific code and fixed Museum map untouched. Existing release workflow unchanged.
+
+Limitations: browser fixtures embed reduced-size images, original fonts, actual UI scripts, and simulated localStorage. P3 normal-motion run completed but not independently instrumented for animation frame pacing. Actual tablet hardware, full-media campaign replay, live GitHub runner (Node 24 in CI), GitHub Pages deployment, audio and student playthrough duration unverified. Current reference clocks are deterministic channels in the model, not real measured instruments. P4 remains unavailable; dispatch locked. No final art or audio added.

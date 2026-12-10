@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.12 — Vertical Motion and Chronometer Reference
+
+- Implement MO-P3 guarded vertical drop, independent master and module clocks, signed prediction registers, verification and physical certificate recovery.
+- Extend Museum checkpoint migration, journal, objectives and satchel without changing P1/P2 or the fixed map. P4 remains locked.
+- Add deterministic scientific and progression regression tests; retain provisional artwork and audio hooks for Work production.
+
 ## 0.3.11 — Carriage Register Dividers and Release Build Validation
 
 - Separate the three P1 register groups visually with responsive dividers and spacing. Independent mechanical cylinders and scientific contracts are unchanged.

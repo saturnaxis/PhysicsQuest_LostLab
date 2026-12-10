@@ -1,3 +1,15 @@
+# Rolling release handoff — v0.3.12
+
+**Vertical Motion and Chronometer Reference** · 2026-12-10. Baseline: corrected v0.3.11.
+
+- MO-P3 shipped independently of P1/P2. See `Design/Chapter-03/P3-IMPLEMENTATION.md` for scientific and mechanical contract, layer geometry, audio hooks, and production needs.
+- Three recoverable certificates: `mo-level-v1`, `mo-incline-v1`, `mo-drop-v1`. P4 still unimplemented, dispatch remains locked. P3 ticket fields: type, verified, scenario, y0, yf, g, t, v, master, module, agreement, resolution, axis. Use `MuseumDrop.certificate()` and validated collected state; never award credit based on text or inventory alone.
+- Checkpoint envelope remains v6; old saves receive fresh drop state with no credit. Existing scenario versions and P1/P2 are unchanged.
+- 196 tests pass; browser P3 25 layout checks, P1/P2 walkthroughs and both routes pass. See RELEASE-VERIFICATION.txt for limitations. Source includes corrected release version parser and synced metadata.
+- Next **v0.3.13 — Trigger Synchronization and Timing Module**, only P4. Read current contracts, discovery inventory and lore. Physical insertion of all three collected certificates, historical 3 s vs corrected 4 s settings, observable shutter and module withdrawal; no invented historical attribution. Work v0.3.14–0.3.16. Keep Chapter 4 frozen.
+
+---
+
 # Rolling release handoff — v0.3.11
 
 **Carriage Register Dividers and Release Build Validation** · corrected unpublished package.

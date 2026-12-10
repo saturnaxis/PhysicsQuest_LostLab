@@ -76,3 +76,7 @@ P1/P2 presentation and P2 cursor interlock clarity only; no scientific change. N
 ## v0.3.11 corrective release
 
 P1 register dividers and deployment metadata repair only. Next P3 v0.3.12; P4 v0.3.13; Work environment v0.3.14, sound/motion v0.3.15, acceptance v0.3.16.
+
+## v0.3.12 — P3 shipped
+
+Guarded drop frame and independent reference clocks, signed tenths registers and physical drop ticket implemented. Next v0.3.13 P4 only; Work v0.3.14 environment/folios, v0.3.15 sound/motion, v0.3.16 acceptance/design lock. See P3-IMPLEMENTATION.md.
