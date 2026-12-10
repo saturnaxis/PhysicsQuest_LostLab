@@ -17,3 +17,6 @@ P2, P3, P4, optical release, portable module, dispatch completion and physical r
 
 ## v0.3.08 register and layout revision
 New state scenarioVersion=2 uses independent whole-unit cylinders, nearest 1 cm/s means +13 and 67. Old sealed version-1 tickets remain valid and labeled; unsealed legacy saves migrate with settings retained and trial cleared. The 10 cm physical rail divisions and coarse drag remain. Single-use recording-strip withdrawal persists via MO-C03. No new investigation.
+
+## v0.3.09
+P2 and MO-S1 now shipped; the preceding scope limitations describe the initial pilot. See P2-IMPLEMENTATION.md for new model/state, layer coordinates, evidence and audio hooks.

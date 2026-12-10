@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.09 — Incline Recording and Trace Reader
+
+- Implement MO-P2 and MO-S1: three-reflector optical keeper, indexed incline observation, cover and crank, one-time trace recovery, aligned position/velocity graphs, time cursors, tangent arm, exact signed 10-unit registers, comparator trial and physical acceleration certificate.
+- Preserve P1, legacy sealed tickets, fixed map, both entrances and v6 envelope; migrate missing P2 state without credit. Integrate evidence, formulas, CSV, objectives and satchel. Keep P3/P4 and Chapter 4 frozen.
+- 188 automated tests and focused reduced-media browser walkthroughs; 40 P2 layout checks. Real-device, full-media and student pilot pending.
+
 ## 0.3.08 — Documentary Lore Audit and Whole-Unit Carriage Registers
 
 - Audit 54 Tower evidence views at three laptop/tablet sizes; compact six overflow-prone documents, preserve source text and historical evidence boundaries. Refine signatures and correct the Matplotlib projection diagram.

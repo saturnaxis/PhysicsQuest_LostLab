@@ -1,3 +1,14 @@
+# Rolling release handoff — v0.3.09
+
+**Incline Recording and Trace Reader** · baseline v0.3.08.
+
+- MO-P2 and MO-S1 implemented; read `Design/Chapter-03/P2-IMPLEMENTATION.md`, the approved scientific contracts, supporting puzzle design and measurement standard. P1 retained, P2 independent of P1, both arrivals and map unchanged.
+- New nested incline state in v6 checkpoint, backward-compatible missing state initialization, no award on load. Keep legacy P1 ticket precision and new `mo-incline-v1` certificate, physical pickup and source samples. Exact 10-unit P2 detents, independent cylinders and sign. Never reveal covered v(2) before certification.
+- Read `RELEASE-VERIFICATION.txt` and `Design/Chapter-03/P2-BROWSER-RESULTS.json`. 188 model/regression tests and 40 reduced-media layout checks; full-media, real devices, audio, GitHub deployment and student pacing pending. New art is temporary SVG; Work registration in P2-IMPLEMENTATION.md.
+- Next v0.3.10 **Vertical Motion and Chronometer Reference (P3 only)**. P4 v0.3.11; Work v0.3.12–0.3.14. Preserve current P1/P2, all prior checkpoint formats and protected Chapter 4. No weighted-platform implementation.
+
+---
+
 # Rolling release handoff — v0.3.08
 
 **Documentary Lore Audit and Whole-Unit Carriage Registers** · baseline v0.3.07.

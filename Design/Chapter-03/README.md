@@ -1,5 +1,5 @@
 # Chapter 3 — Museum of Motion
-**Implementation status: v0.3.00 functional pilot (2026-12-09).** The revised map and numerical contracts are approved by creator instruction. MO-P1 and MO-S2 are implemented. P2–P4 and MO-S1 remain design only; dispatch is inaccessible, and there is no chapter-completion flag. See [pilot implementation](PILOT-IMPLEMENTATION.md) and [release handoff](../RELEASE-HANDOFF.md). The following is the retained approved design dossier, whose proposed wording describes the original design stage.
+**Implementation status: v0.3.09 (2026-12-09).** MO-P1/MO-S2 and MO-P2/MO-S1 are implemented. P3 and P4 remain design only; dispatch is inaccessible and no chapter completion is awarded. See [P2 implementation](P2-IMPLEMENTATION.md), [pilot implementation](PILOT-IMPLEMENTATION.md) and [release handoff](../RELEASE-HANDOFF.md). The retained dossier below describes the original design stage.
 
 **Proposed design dossier, 2026-12-09.** Starting executable v0.2.34, final Chapter 2. This is neither an approved final map nor a playable release. Stable area ID `incline-railway`; planned scenario version 1. Course: PHYS 2425, [Motion along 1D](https://saturnaxis.github.io/IntroPhysics/Chapter03/motion-along-1D.html), sections 3.1–3.5 (reviewed 2026-12-09).
 

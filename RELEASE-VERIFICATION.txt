@@ -1,11 +1,13 @@
-Lost Laboratory v0.3.08 — verification
-Baseline v0.3.07. Documentary lore audit and whole-unit carriage registers.
-PASS npm test: 182/182.
-PASS independent Chapter 3 Python design validation (topology, physics, circuit and optical model design).
-PASS npm run build: v0.3.08.
-PASS reduced-media Chromium UI walkthrough: premature shunt, datum, supply relay, reference shunt, single-use strip, replay, independent digits, emulated touch tap, sign, ignored numeric key, wrong and corrected trial, ticket withdrawal, reopened certified controls locked; validated final progress.
-PASS 54 evidence views at 3 laptop/tablet sizes: 162 layout checks, no overflow. These views were opened directly in test fixtures rather than by a full campaign replay.
-PASS 10 carriage active/certified layout checks across five viewport sizes: no horizontal overflow; no vertical overflow at three laptop/tablet sizes. Phone vertical scrolling allowed.
-PASS source comparison: only seven runtime files modified. All other src files byte-identical; no Chapter 1 or Chapter 4 model, room, asset or audio changes. Shared CSS selectors scoped to Museum and Tower documentary classes.
-PASS old sealed and unsealed Museum checkpoint model tests: v1 sealed tickets preserved, unsealed settings migrated and old trial cleared; exact v2 predictions; no forged ticket accepted.
-LIMITATIONS: Reduced-media browser fixtures retain actual UI logic and fonts but downsample many images and omit audio. Gated documentary views opened via fixture, not all storage interactions replayed. Full-media offline browser run, real tablet hardware and swipe testing, full earlier-chapter replay, Chapter 2 route continuation browser retest, and GitHub deployment not performed this release. No new historical plot facts added; notes and books audited for existing lore and presentation. No new P2–P4 functionality.
+Lost Laboratory v0.3.09 — Incline Recording and Trace Reader
+Baseline v0.3.08; P2/MO-S1 only.
+
+PASS: npm test — 188/188 (182 baseline + 6 P2 tests), no failures.
+PASS: Python Chapter-03/validate-design.py — original map, numerical contracts, independent exhaustive ray geometry (1/1728), supply circuit (1/16).
+PASS: npm run build — standalone v0.3.09, 53,211,983 bytes.
+PASS: source comparison with v0.3.08 — no removed runtime files. Three new P2 JS modules; six modified runtime files (src/index.html, museum-model.js, museum-art.js, museum.js, ui.js, style.css). Shared ui.js changes restricted to Museum formula/CSV branches; appended P2-scoped styles. Existing Chapter 1/2/4 scientific models, maps, artwork and audio unchanged.
+PASS: tests/museum-incline-browser.py — reduced-media Chromium with localStorage shim and actual interface code/fonts. Direct assignment route; blocked early release/keeper/cover/crank, optical drag and button operation, one-time trace withdrawal, cursor and tangent drag, emulated touch detent, number-key rejection, incorrect trial, partial checkpoint import via parser, corrected trial, covered observation reveal, pickup, optional secant demonstration, provenance, satchel and strict model validation. 40 layout checks (8 states × 5 viewports): 24 laptop/tablet states with no vertical overflow; all 40 no horizontal overflow. Phone vertical scroll allowed. See P2-BROWSER-RESULTS.json. Reduced motion enabled.
+PASS: tests/museum-p1-regression-309.py — complete P1 browser regression, signed cylinders, failed/corrected trial, replay, single strip withdrawal, ticket collection and reopening.
+PASS: tests/museum-p2-regression.py — both valid v0.2.34-derived Tower departure fixtures enter correct Museum entrance, reach incline hall and recorder, independent P2 observation before P1, predecessor journal preserved, and direct chapter 1/2/4 startup isolation. Full P2 from both routes tested in pure model, actual full P2 browser walkthrough performed in assignment mode.
+PASS: old Museum missing incline state migrates fresh; sealed P1 legacy precision preserved; forged P2 flags/tickets rejected.
+
+LIMITATIONS: browser used reduced-media copies with real source and original fonts, simulated storage and reduced-motion mode. Full-media campaign replay, public GitHub deployment, physical mobile hardware, full-speed timing/animations, audio and student pacing not independently tested. Browser routes use valid predecessor fixtures, not complete Tower replay. P2 provisional artwork is SVG (incline slope illustrative, not a measured angle); cover/keeper/crank discrete state changes rather than final photo animation. No new music. No P3/P4 or final museum completion.

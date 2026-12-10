@@ -71,3 +71,6 @@ Both previously committed arrivals now reach the Museum. The public caption, Har
 
 ## v0.3.08 documentary audit
 The [documentary audit](WORKSPACE-AUDIT-308.md) records the current Tower evidence distribution and presentation. No new historical event, date, motive or culprit is established. Independent survey provenance and observed structural distress coexist with conflicting witness accounts; neither route proves who caused the demonstration failure. The Museum continues with the timing comparison.
+
+## Museum v0.3.09 — current acceleration record
+The current run from rest establishes constant acceleration and the instantaneous velocity at the marked time, not the earlier demonstration trigger. The trace jacket carries the current trial stamp; its provenance is separate from the earlier configuration record. No new culpability, motive, date or causal sequence is established.

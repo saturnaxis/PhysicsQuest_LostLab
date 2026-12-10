@@ -314,7 +314,7 @@ $('workingInput').onkeydown = event => {
 $('closeObjectives').onclick = () => $('objectivesDialog').close();
 $('closeWorking').onclick = () => $('workingDialog').close();
 function formulaPages(area, progress) {
-    const discovered = (area.id === "incline-railway" ? [["MO-C02","Motion handbook","Δx = x_f − x_i; distance = sum of absolute leg changes; averages use total elapsed time."]] : area.id === arrivalArea ? [] : area === tower ? ctFormulas : area === house ? houseFormulas : station.formulas)
+    const discovered = (area.id === "incline-railway" ? [["MO-C02","Motion handbook","Δx = x_f − x_i; distance = sum of absolute leg changes; averages use total elapsed time."],["MO-C05","Trace reader notebook","Average velocity = Δx/Δt; instantaneous velocity is the tangent slope of x(t); a = Δv/Δt; v = v₀ + at; x = x₀ + v₀t + ½at²."]] : area.id === arrivalArea ? [] : area === tower ? ctFormulas : area === house ? houseFormulas : station.formulas)
         .filter(([id]) => progress.clues[id])
         .map(([, title, equations]) => ['Discovered equation', title, equations]);
     if (area === station) discovered.unshift(['Constant', 'Standard gravity', 'g = 9.81 m/s²']);
@@ -394,8 +394,8 @@ function renderJournal(book, initial = 'evidence') {
     }
     for (const button of $('journalTabs').querySelectorAll('button'))
         button.onclick = () => select(button.dataset.page);
-    $('exportCsv').textContent = area.id==='incline-railway'?'Export observed shunt CSV':area===tower?'Export investigation trials CSV':isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
-    $('exportCsv').disabled = area.id==='incline-railway'?!progress.clues['MO-C03']:area===tower?!progress.entries.some(e=>e.kind==='Trial'):isHouse ? !progress.entries.some(entry => entry.kind === 'Trial') : !progress.lastLaunch;
+    $('exportCsv').textContent = area.id==='incline-railway'?(progress.clues['MO-C06']?'Export observed motion CSV':'Export observed shunt CSV'):area===tower?'Export investigation trials CSV':isHouse ? 'Export apparatus trials CSV' : 'Export latest launch CSV';
+    $('exportCsv').disabled = area.id==='incline-railway'?!(progress.clues['MO-C03']||progress.clues['MO-C06']):area===tower?!progress.entries.some(e=>e.kind==='Trial'):isHouse ? !progress.entries.some(entry => entry.kind === 'Trial') : !progress.lastLaunch;
     select(initial);
 }
 function download(name, text, type) {
@@ -429,7 +429,7 @@ function exportJournalMarkdown({area, progress}) {
     download(`${station.exportPrefix}-${progress.seed}-journal.md`, lines.join('\n'), 'text/markdown');
 }
 function exportJournalCsv({area, progress}) {
-    if(area.id==='incline-railway'){if(progress.clues['MO-C03'])download('ch03-shunt.csv','t_s,x_cm\n'+MuseumModel.samples.map(p=>p.t+','+p.x).join('\n'),'text/csv');return;}
+    if(area.id==='incline-railway'){if(progress.clues['MO-C06']){const rows=[...(progress.clues['MO-C03']?MuseumModel.samples.map(p=>`level,${p.t},${p.x},`):[]),...MuseumIncline.samples.map(p=>`incline,${p.t},${p.x},${p.v??(progress.done[1]?MuseumIncline.motion(p.t).v:'')}`)];download('ch03-motion.csv','investigation,t_s,x_cm,v_cm_s\n'+rows.join('\n'),'text/csv');}else if(progress.clues['MO-C03'])download('ch03-shunt.csv','t_s,x_cm\n'+MuseumModel.samples.map(p=>p.t+','+p.x).join('\n'),'text/csv');return;}
     if(area===tower){
         const fields=['plate','a','b','joined','angle','length','accepted','x','y','z','sighted','dataset','order','first','second','projection','area','normal','p','q'];
         const headings=['plate_deg','rail1_deg','rail2_deg','joined','angle_deg','length_m','accepted','x_m','y_m','z_m','sighted','dataset','addition_order','arm_I','arm_II','projection_m','area_m2','normal_z','parallel_m','perpendicular_m'];

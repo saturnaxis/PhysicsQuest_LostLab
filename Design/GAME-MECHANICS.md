@@ -140,3 +140,6 @@ Each interactive clue should have a distinct purpose: new physics, numerical dat
 ## v0.3.00 — prospective Museum instrument rules
 
 Adopt [measurement fidelity](Chapter-03/MEASUREMENT-STANDARD.md) for Chapter 3 and later: instrument context sets precision; retain exact intermediate results, round once and compare register ticks exactly. No artificial guard-digit requirement. Reuse supporting relay concepts with independent chapter state. Retain the [counterweight platform pattern](Chapter-03/SUPPORTING-PUZZLES.md#future-reusable-pattern--counterweight-platform-deferred) for a later suitable force/torque or environmental investigation; it is not implemented in the Museum.
+
+## v0.3.09 — independent recorder recovery
+MO-S1 demonstrates optical transfer separately from a mechanical keeper, cover and crank. MO-P2 exposes current observations only after actual release and paper withdrawal. Exact detents, separate verification and physical certificate; optional certified graph study never mutates accepted state. See Chapter-03/P2-IMPLEMENTATION.md.

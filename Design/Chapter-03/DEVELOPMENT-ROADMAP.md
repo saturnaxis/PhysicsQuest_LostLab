@@ -65,3 +65,6 @@ Creator rejected carry/borrow and direct number-key replacement. Independent det
 ### v0.3.08 corrective release
 
 Whole-unit carriage registers and one-time recording-strip withdrawal now supersede the P1 pilot reporting format; raw data, drive and topology unchanged. Next v0.3.09 P2/MO-S1, v0.3.10 P3, v0.3.11 P4, Work v0.3.12–0.3.14.
+
+### v0.3.09 implemented
+P2/MO-S1 shipped. Next P3 v0.3.10; P4 v0.3.11; Work environment v0.3.12, sound/motion v0.3.13, acceptance v0.3.14. See P2-IMPLEMENTATION.md and verification.

@@ -127,3 +127,6 @@ Batch 2 completed after creator review: no carry/borrow, no direct number-key re
 
 ## v0.3.08 — 2026-12-09
 Creator requested Chapter 2 note/book/lore audit, corrected projection theta/R vector and larger P1 rail with whole-unit tumblers and one-time strip. Completed 54 views × 3 laptop/tablet sizes. No new canon, restored retired clues or Chapter 2 science changes. P1 version-2 settings +13 and 67 cm/s; validated sealed legacy tickets retained; unfinished trial invalidated on migration. Next P2/MO-S1 v0.3.09.
+
+## v0.3.09 — 2026-12-09
+Implemented approved incline recording and trace reader with independent optical state, analog detents, current observation, paper recovery, graph cursors/tangent, acceleration certificate and checkpoint migration. Both arrival routes and P1 verified in reduced-media browser fixtures; 188 automated tests; 40 P2 layout checks. Source and handoff authoritative; exact context measurements unavailable. Next v0.3.10 P3 only.

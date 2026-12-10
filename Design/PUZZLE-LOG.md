@@ -99,3 +99,6 @@ P1–P4 and optional P5 are implemented, all model/receipt/gate contracts unchan
 ## Museum v0.3.00 — pilot
 
 MO-P1 and MO-S2 implemented: reversible shunt and supply relay. The recorded level ticket is `mo-level-v1`; see [contracts](Chapter-03/PUZZLE-CONTRACTS.md). MO-P2/MO-S1, MO-P3 and MO-P4 remain approved design only. No module, dispatch access or chapter-completion record can be earned in this release.
+
+## Museum v0.3.09 — P2 and MO-S1 shipped
+The incline catch and indexed current run, optical keeper, drum cover/crank, trace recovery, interval cursors, tangent and acceleration comparator issue `mo-incline-v1`. P1 is not a prerequisite; both tickets will be required later. [Implementation and art registration](Chapter-03/P2-IMPLEMENTATION.md). P3/P4 still unimplemented.

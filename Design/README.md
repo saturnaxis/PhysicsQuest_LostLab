@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.3.08.** Chapter 1 scientific content and Chapter 2 are locked; early-chapter presentation received the creator-requested v0.3.01 corrective pass; Chapter 3 Museum level-track pilot is implemented. Chapter 4 remains frozen. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
+**Current executable: v0.3.09.** Chapter 1 scientific content and Chapter 2 are locked; early-chapter presentation received the creator-requested v0.3.01 corrective pass; Chapter 3 Museum level-track and acceleration investigations are implemented. Chapter 4 remains frozen. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
 
 ## Document ownership
 
