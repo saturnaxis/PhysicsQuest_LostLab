@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.08 — Documentary Lore Audit and Whole-Unit Carriage Registers
+
+- Audit 54 Tower evidence views at three laptop/tablet sizes; compact six overflow-prone documents, preserve source text and historical evidence boundaries. Refine signatures and correct the Matplotlib projection diagram.
+- Museum P1 uses independent signed integer cylinders, larger rail and single-use recording-strip withdrawal. Whole-unit comparator reports +13 and 67 cm/s. Preserve sealed legacy tickets; migrate unfinished checkpoints without granting verification.
+- 182 automated tests passed; 162 documentary viewport checks and 10 carriage layout checks passed in reduced-media Chromium. No new Museum investigation; next P2/MO-S1 v0.3.09.
+
 ## 0.3.07 — Analog Register Fidelity and Projection Memorandum (Batch 2)
 
 - Preserve independent digit cylinders and reject automatic carry/borrow. Remove direct numeric-key replacement from Chapter 1 timer and Chapter 2 datum, bearing, traverse, reduction and shaft cylinders; retain step keys and pointer operation.

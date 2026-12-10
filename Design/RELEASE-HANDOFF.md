@@ -1,3 +1,14 @@
+# Rolling release handoff — v0.3.08
+
+**Documentary Lore Audit and Whole-Unit Carriage Registers** · baseline v0.3.07.
+
+- Read `Design/WORKSPACE-AUDIT-308.md`, raw results and updated Chapter-03 puzzle contracts. Chapter 2 story facts, routes and scientific model preserved; six long evidence layouts corrected and projection diagram regenerated with Matplotlib.
+- P1 uses independent whole-unit cylinders, separate sign, no direct numeric-key replacement or carry. Rail drag remains coarse, setting resolution is 1 cm or 1 cm/s. Raw motion unchanged. New means +13, 67 cm/s. Old sealed scenarioVersion 1 certificates retain their original precision; unsealed legacy progress migrates to version 2 with trial cleared. Do not invalidate old collected tickets in P4.
+- Strip withdrawal is one-time, gated by observed shunt; MO-C03 persists and strip remains visible. Preserve P1 and both entrance routes, Chapters 1/2 scientific contracts and frozen Chapter 4.
+- Next functional milestone **v0.3.09 — Incline Recording and Trace Reader (P2/MO-S1 only)**; P3 v0.3.10, P4 v0.3.11; Work production stages v0.3.12–0.3.14. Maintain interaction-first and analog register fidelity. Browser tests reduced-media; real device and full-media replay pending.
+
+---
+
 # Rolling release handoff — v0.3.07
 
 **Analog Register Fidelity and Projection Memorandum (Batch 2)** · Baseline v0.3.06.

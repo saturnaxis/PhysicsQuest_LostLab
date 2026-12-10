@@ -26,7 +26,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-The current executable is v0.3.07; Chapter 2 scientific content is locked. Both corrective batches are complete. Next Museum P2/MO-S1 v0.3.08. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
+The current executable is v0.3.08; Chapter 2 scientific content is locked. Documentary layout audit and whole-unit P1 registers complete. Next Museum P2/MO-S1 v0.3.09. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.

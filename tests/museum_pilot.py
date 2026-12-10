@@ -2,6 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 import json,tempfile,os
+from play_controls import set_digit
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -19,7 +20,8 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
   target('carriage');click('#moObserve');expect(q.locator('#moFeedback')).to_contain_text('datum');assert q.locator('#moStrip').count()==0;close()
   target('rail');click('#moSeatDatum');close();target('supply');click('#moEngage');expect(q.locator('#houseDetailBody')).to_contain_text('cannot engage');click('#moSupplyPlate');click('[data-mo-switch="0"]');click('[data-mo-switch="3"]');expect(q.locator('#moPower')).to_contain_text('illuminated');click('#moEngage');close()
   target('handbook');expect(q.locator('#houseDetailBody')).to_contain_text('stationary interval');close();target('carriage');click('#moObserve');expect(q.locator('#moStrip')).to_be_visible();assert q.locator('.mo-strip').count()==0;click('#moStrip');expect(q.locator('.mo-strip')).to_contain_text('+200');click('#moTrial');expect(q.locator('#moVerify')).to_be_enabled();click('#moVerify');expect(q.locator('#moFeedback')).to_contain_text('disagreement')
-  for k,v in dict(turn=200,end=40,dx=80,distance=400,meanV=10,meanSpeed=70).items():q.locator('#mo-'+k).fill(str(v))
+  for k,v in dict(turn=200,end=40,dx=80,distance=400,meanV=13,meanSpeed=67).items():
+   for i,d in enumerate(str(v).zfill(3)):set_digit(q.locator(f'[data-mo-register="{k}"] [data-mo-digit="{i}"]'),d)
   click('#moTrial');expect(q.locator('#moVerify')).to_be_enabled();click('#moVerify');expect(q.locator('#moCollect')).to_be_visible();click('#moCollect');expect(q.locator('#moFeedback')).to_contain_text('Field Satchel');close()
   click('#satchelButton');expect(q.locator('#ticketsButton')).to_contain_text('(1)');click('#ticketsButton');expect(q.locator('#ticketsBody')).to_contain_text('mo-level-v1');click('#closeTickets');click('#workingButton');q.locator('#workingInput').fill('Includes dwell');q.locator('#workingInput').press('Enter');expect(q.locator('#workingList')).to_contain_text('Includes dwell');click('#closeWorking');click('#objectivesButton');expect(q.locator('#progressText')).to_contain_text('1 / 4');click('#closeObjectives');click('#closeSatchel')
   click('#satchelButton');click('#journal');expect(q.locator('#journalBody')).to_contain_text('Current shunt strip');click('[data-page="experiments"]');expect(q.locator('#journalBody')).to_contain_text('mo-level-v1');click('#closeJournal');click('#closeSatchel')

@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.05
+Last reviewed release: v0.3.08
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -477,3 +477,6 @@ The interactive scientific surface is the primary purpose of each apparatus popu
 Digit cylinders on analog instruments are independent mechanical selectors. Tap, rotate/swipe, or use up/down arrow detents; do not allow direct number-key replacement or automatic carry/borrow across cylinders. A 9-to-0 transition changes only the selected cylinder. Preserve explicit sign selection and the established decimal precision. Where appropriate, a labeled fractional reset may zero only the fractional cylinders, retaining the whole-number portion and sign; it must not round, guess the answer, change the scale, or bypass verification. Certified controls stay locked. This principle applies prospectively to new Museum apparatus; existing Chapter 4 is frozen.
 
 Use Matplotlib mathtext (or verified typeset mathematical artwork) for static scientific diagrams with accented variables and Greek symbols. Group related definitions into a punctuated equation list, retaining explanatory narrative and readable phone wrapping.
+
+### Documentary workspace acceptance (v0.3.08)
+Include books, private memoranda, official records, technical folios and gated evidence in each laptop/tablet layout audit. Use horizontal space and concise mathematical lists before reducing type. Preserve source voice, full evidence, author attribution, context and distinction between testimony and observation. Do not add redundant clues or invent plot events to fill pages. One-time physical withdrawals should remain visibly recovered; no redundant action after discovery.

@@ -68,3 +68,6 @@ The v0.2.16 art pass contains no new canonical story claims. Existing clue texts
 ## Museum v0.3.00 — shipped evidence
 
 Both previously committed arrivals now reach the Museum. The public caption, Harlan red file, Vale blue folio, unsigned configuration jacket and workshop storage note are optional discoveries, not causal proof. The current level-track experiment certifies a reproducible signed motion reference only. No historical timing inference, module recovery or future geography is shipped. See Chapter-03/LORE.md for proposed later records.
+
+## v0.3.08 documentary audit
+The [documentary audit](WORKSPACE-AUDIT-308.md) records the current Tower evidence distribution and presentation. No new historical event, date, motive or culprit is established. Independent survey provenance and observed structural distress coexist with conflicting witness accounts; neither route proves who caused the demonstration failure. The Museum continues with the timing comparison.

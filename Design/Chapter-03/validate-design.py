@@ -38,7 +38,7 @@ dx=x[-1]-x[0]; dist=sum(abs(b-a) for a,b in zip(x,x[1:]))
 dt=t[-1]-t[0]; drive=(x[1]-x[0])/(t[1]-t[0])
 quant=lambda val,step: round(val/step)*step
 assert all(v%10==0 for v in x)
-assert (dx,dist,quant(dx/dt,10),quant(dist/dt,10),drive)==(80,400,10,70,80)
+assert (dx,dist,quant(dx/dt,1),quant(dist/dt,1),drive)==(80,400,13,67,80)
 a=(90-30)/(3-1)
 assert a==30 and a*2==60
 assert [.5*a*t*t for t in range(4)]==[0,15,60,135]
@@ -49,7 +49,7 @@ line=240; level=line/drive; incline=math.sqrt(2*line/a)
 assert level==3 and incline==4 and a*incline==120
 assert line-.5*a*level**2==105 and .5*a*5**2==375
 print('PASS: level track, acceleration, free fall and trigger hypotheses independently recomputed.')
-print('PASS: natural instrument ticks; means 10 and 70 cm/s; acceleration 30 cm/s²; drop reports 0.6 s and -5.9 m/s; original 3 s, corrected 4 s, crossing 120 cm/s.')
+print('PASS: natural instrument ticks; means 13 and 67 cm/s; acceleration 30 cm/s²; drop reports 0.6 s and -5.9 m/s; original 3 s, corrected 4 s, crossing 120 cm/s.')
 d=(p/'DISCOVERY.md').read_text()
 ids=re.findall(r'^\| (MO-C\d{2}) \|',d,re.M)
 assert ids==[f'MO-C{i:02d}' for i in range(1,23)]

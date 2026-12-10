@@ -1,15 +1,9 @@
-Museum of Motion — revised discovery design validation (2026-12-09)
-Actual baseline: LostLaboratory-0.2.34-source.zip; SHA256 59bfd5a55365a49559745f2f74c7711ff66f86c3cd16a97a082da3d5227a4c84.
-All 435 extracted baseline files compared byte-identical with the archive after tests.
-Baseline npm test: 170 passed, 0 failed (Node v24.22.3).
-(The baseline SHA, comparison and npm test are carried forward from original design review; baseline not modified in this revision.)
 PASS: 17 unique coordinates, 21 reciprocal edges, one rising stair; both arrivals and assignment reach all 16 unsealed views; dispatch gated.
 PASS: front → hub in 2 moves; service → hub in 4 moves.
 PASS: level track, acceleration, free fall and trigger hypotheses independently recomputed.
-PASS: natural instrument ticks; means 10 and 70 cm/s; acceleration 30 cm/s²; drop reports 0.6 s and -5.9 m/s; original 3 s, corrected 4 s, crossing 120 cm/s.
+PASS: natural instrument ticks; means 13 and 67 cm/s; acceleration 30 cm/s²; drop reports 0.6 s and -5.9 m/s; original 3 s, corrected 4 s, crossing 120 cm/s.
 PASS: 22 individually named clue IDs, each anchored to a valid room.
 PASS: time budget totals 59 minutes; actual time unmeasured.
 PASS: all 1728 optical poses evaluated using finite reflection geometry; 1 valid three-reflector receiver paths, initial dark.
 PASS: circuit graph all 16 throws combinations; unique closed supply/load/return path.
 PASS: deferred counterweight example achievable and unique with one of each mass.
-Not verified: implemented Chapter 3, browser interaction, art generation, audio, real playthrough, mobile, pilot pacing, learning outcomes, GitHub deployment. Chapter 3 remains proposed.

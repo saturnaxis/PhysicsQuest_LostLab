@@ -2801,3 +2801,37 @@ body {
 #houseDetail [data-evidence="projectionNote"] .projection-term math{font-size:1em}
 #houseDetail [data-evidence="projectionNote"] .note-signature{margin-top:.15em}
 @media(max-width:600px){#houseDetail [data-evidence="projectionNote"].scientific-note{border-width:24px 22px;padding:.25rem .2rem}#houseDetail [data-evidence="projectionNote"] .projection-definitions{gap:.35em}}
+
+/* v0.3.08: allocate space to the rail first; independent whole-unit cylinders. */
+.mo-detail .mo-carriage-workspace .mo-carriage-rail{grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);align-items:center}
+.mo-carriage-workspace .mo-carriage-rail>.mo-instrument{max-height:min(31dvh,235px);width:100%;height:auto}
+.mo-detail .mo-carriage-workspace .mo-registers{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 8px}
+.mo-carriage-workspace .mo-register-row.mo-cylinders{display:flex;gap:3px;flex-wrap:nowrap;justify-content:flex-start}
+.mo-carriage-workspace .mo-register-row.mo-cylinders>button{flex:0 1 38px;width:38px;min-width:0;min-height:44px;padding:2px;font-size:1.1rem;touch-action:none}
+.mo-carriage-workspace .mo-register-row.mo-cylinders>.ct-sign{flex-basis:30px;width:30px}
+.mo-carriage-workspace .mo-register small{font-size:.72rem}
+@media(min-width:681px) and (max-width:1000px){.mo-detail .mo-carriage-workspace .mo-registers{grid-template-columns:repeat(2,minmax(0,1fr))}.mo-detail .mo-carriage-workspace .mo-carriage-rail{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}}
+@media(max-width:680px){.mo-detail .mo-carriage-workspace .mo-carriage-rail{grid-template-columns:1fr}.mo-detail .mo-carriage-workspace .mo-registers{grid-template-columns:repeat(2,minmax(0,1fr))}.mo-carriage-workspace .mo-register-row.mo-cylinders>button{flex-basis:34px}.mo-carriage-workspace .mo-carriage-rail>.mo-instrument{max-height:none}}
+@media(max-width:360px){.mo-detail .mo-carriage-workspace .mo-registers{grid-template-columns:1fr}}
+
+/* Chapter 2 documentary audit: landscape paper, preserve live math and full evidence. */
+#houseDetail:has(.crown-manual,.crown-worked-note,[data-evidence="areaNote"]){width:min(960px,calc(100vw - 16px))}
+#houseDetail .record-signature{text-align:right;margin:.45em 0 0;font-style:italic}
+@media(min-width:681px){
+ #houseDetail .crown-manual{padding:7% 9% 8%;gap:7%;min-height:0}
+ #houseDetail .crown-manual section{font-size:.91rem;line-height:1.4}
+ #houseDetail .crown-manual .ct-blueprint{max-height:190px}
+ #houseDetail .crown-worked-note{max-width:860px;padding:1rem 1.25rem;line-height:1.42}
+ #houseDetail .crown-worked-note .ct-blueprint{float:right;width:43%;max-width:310px;margin:0 0 .4rem .9rem}
+ #houseDetail .crown-worked-note .note-signature{clear:both}
+ #houseDetail [data-evidence="areaNote"]{max-width:870px;border-width:28px 35px;padding:.25rem .5rem;line-height:1.35}
+ #houseDetail [data-evidence="areaNote"]>.folio-study{float:right;width:31%;max-width:225px;margin:0 0 .4rem .7rem}
+ #houseDetail [data-evidence="areaNote"] .note-writing{display:contents}
+ #houseDetail [data-evidence="areaNote"] .note-equation{margin:.15em 0 .35em}
+ #houseDetail [data-evidence="areaNote"] .area-definitions{display:flex;flex-wrap:wrap;gap:.3em}
+ #houseDetail [data-evidence="underAxes"] .plate-inset svg,#houseDetail [data-evidence="underAxes"] .plate-inset img{max-height:175px}
+ #houseDetail [data-evidence="underAxes"]{padding:1.4rem 2.3rem}
+}
+
+#houseDetail:has(.draft-record-folio){width:min(980px,calc(100vw - 16px))}
+@media(min-width:681px){#houseDetail .draft-record-folio{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;align-items:center;padding:1.15rem}.draft-record-text,.draft-record-diagram{min-width:0}.draft-record-diagram svg{width:100%;height:auto}.draft-record-diagram .tower-loupe{margin:0}}

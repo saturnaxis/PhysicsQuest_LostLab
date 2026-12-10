@@ -1,7 +1,11 @@
-Lost Laboratory v0.3.07 — Batch 2 verification (baseline v0.3.06)
-PASS npm test: 180/180.
-PASS npm run build: v0.3.07 standalone distribution.
-PASS focused Chromium test tests/analog_registers.py (reduced-media fixture): number keys ignored, independent 9/0 wrap in timer (both registers), datum, bearing, drafting, projection and shaft. Tap/click and arrow detents work. Fractional reset keeps sign and integer digits; other axes unchanged; ledger synchronizes. Incorrect result rejected, corrected result accepted after reopening, all reset buttons disabled on certification.
-PASS representative sealed drafting and projection memorandum layout at 1280x720, 1024x768, 820x1180, 390x844, 844x390: no horizontal overflow. Laptop/tablet states fit vertically; landscape phone may scroll; sealed draft portrait phone may scroll.
-PASS source comparison against v0.3.06: no removed runtime files; six existing runtime/interface files and asset manifest changed; one new artwork asset. All model files, Museum controller/map/art, Chapter 4 modules and all existing media unchanged. Browser-test scripts migrated from direct digit replacement to arrow detents; Python syntax checked. Journal evidence string preserved.
-LIMITS: Browser tests use reduced media and injected setup fixtures, not a full campaign replay. Full media browser run, real tablet/touch, checkpoint file roundtrip and live deployment not tested in this release. No automatic carry/borrow or direct numeric-key entry added. New Matplotlib artwork inspected visually.
+Lost Laboratory v0.3.08 — verification
+Baseline v0.3.07. Documentary lore audit and whole-unit carriage registers.
+PASS npm test: 182/182.
+PASS independent Chapter 3 Python design validation (topology, physics, circuit and optical model design).
+PASS npm run build: v0.3.08.
+PASS reduced-media Chromium UI walkthrough: premature shunt, datum, supply relay, reference shunt, single-use strip, replay, independent digits, emulated touch tap, sign, ignored numeric key, wrong and corrected trial, ticket withdrawal, reopened certified controls locked; validated final progress.
+PASS 54 evidence views at 3 laptop/tablet sizes: 162 layout checks, no overflow. These views were opened directly in test fixtures rather than by a full campaign replay.
+PASS 10 carriage active/certified layout checks across five viewport sizes: no horizontal overflow; no vertical overflow at three laptop/tablet sizes. Phone vertical scrolling allowed.
+PASS source comparison: only seven runtime files modified. All other src files byte-identical; no Chapter 1 or Chapter 4 model, room, asset or audio changes. Shared CSS selectors scoped to Museum and Tower documentary classes.
+PASS old sealed and unsealed Museum checkpoint model tests: v1 sealed tickets preserved, unsealed settings migrated and old trial cleared; exact v2 predictions; no forged ticket accepted.
+LIMITATIONS: Reduced-media browser fixtures retain actual UI logic and fonts but downsample many images and omit audio. Gated documentary views opened via fixture, not all storage interactions replayed. Full-media offline browser run, real tablet hardware and swipe testing, full earlier-chapter replay, Chapter 2 route continuation browser retest, and GitHub deployment not performed this release. No new historical plot facts added; notes and books audited for existing lore and presentation. No new P2–P4 functionality.

@@ -61,3 +61,7 @@ Batch 1 v0.3.06; Batch 2 proposed v0.3.07 after creator review. Museum P2/MO-S1 
 ### Batch 2 complete (v0.3.07)
 
 Creator rejected carry/borrow and direct number-key replacement. Independent detents remain; traverse fractional reset only. Projection memorandum uses Matplotlib artwork and a compact equation list. Next v0.3.08 P2/MO-S1; v0.3.09 P3; v0.3.10 P4; Work v0.3.11–0.3.13.
+
+### v0.3.08 corrective release
+
+Whole-unit carriage registers and one-time recording-strip withdrawal now supersede the P1 pilot reporting format; raw data, drive and topology unchanged. Next v0.3.09 P2/MO-S1, v0.3.10 P3, v0.3.11 P4, Work v0.3.12–0.3.14.

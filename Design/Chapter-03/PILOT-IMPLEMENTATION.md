@@ -14,3 +14,6 @@ Supply panel viewBox 460×235; source/load at x=25, y=60/170, return perimeter; 
 
 ## Scope and limitations
 P2, P3, P4, optical release, portable module, dispatch completion and physical reader insertion are future releases. No new music or environmental art. No true historical causal claim. P1 includes a compact readout strip and analytic carriage animation; production comparator needles and photo actuator states are deferred. Embedded Chromium uses a localStorage shim because file navigation is blocked; device/audio/human pacing and GitHub deployment not verified. Future release should expand validation for new state without altering existing checkpoint meaning.
+
+## v0.3.08 register and layout revision
+New state scenarioVersion=2 uses independent whole-unit cylinders, nearest 1 cm/s means +13 and 67. Old sealed version-1 tickets remain valid and labeled; unsealed legacy saves migrate with settings retained and trial cleared. The 10 cm physical rail divisions and coarse drag remain. Single-use recording-strip withdrawal persists via MO-C03. No new investigation.

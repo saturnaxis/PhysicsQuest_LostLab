@@ -1,0 +1,2398 @@
+{
+  "layouts": [
+    [
+      1280,
+      720,
+      false,
+      {
+        "w": 1172,
+        "h": 569,
+        "sw": 1172,
+        "sh": 569,
+        "rail": 797
+      }
+    ],
+    [
+      1280,
+      720,
+      true,
+      {
+        "w": 1172,
+        "h": 594,
+        "sw": 1172,
+        "sh": 594,
+        "rail": 797
+      }
+    ],
+    [
+      1024,
+      768,
+      false,
+      {
+        "w": 978,
+        "h": 551,
+        "sw": 978,
+        "sh": 551,
+        "rail": 659
+      }
+    ],
+    [
+      1024,
+      768,
+      true,
+      {
+        "w": 978,
+        "h": 608,
+        "sw": 978,
+        "sh": 608,
+        "rail": 659
+      }
+    ],
+    [
+      820,
+      1180,
+      false,
+      {
+        "w": 774,
+        "h": 645,
+        "sw": 774,
+        "sh": 645,
+        "rail": 465
+      }
+    ],
+    [
+      820,
+      1180,
+      true,
+      {
+        "w": 774,
+        "h": 671,
+        "sw": 774,
+        "sh": 671,
+        "rail": 465
+      }
+    ],
+    [
+      390,
+      844,
+      false,
+      {
+        "w": 347,
+        "h": 768,
+        "sw": 347,
+        "sh": 823,
+        "rail": 330
+      }
+    ],
+    [
+      390,
+      844,
+      true,
+      {
+        "w": 347,
+        "h": 768,
+        "sw": 347,
+        "sh": 1038,
+        "rail": 330
+      }
+    ],
+    [
+      844,
+      390,
+      false,
+      {
+        "w": 801,
+        "h": 351,
+        "sw": 801,
+        "sh": 554,
+        "rail": 496
+      }
+    ],
+    [
+      844,
+      390,
+      true,
+      {
+        "w": 801,
+        "h": 351,
+        "sw": 801,
+        "sh": 581,
+        "rail": 496
+      }
+    ]
+  ],
+  "records": [
+    {
+      "room": "ct-4a",
+      "id": "manifest",
+      "clue": [
+        "Receiving manifest",
+        "Historical record",
+        "Alignment crew: retain the original bearing alongside the amended register. Dispatch copies to the tower."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 257,
+        "sw": 738,
+        "sh": 257,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 257,
+            "sw": 738,
+            "sh": 257,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-4b",
+      "id": "receivingDocket",
+      "clue": [
+        "Receiving transfer docket",
+        "Historical record",
+        "Establish the common datum before comparing the amendment with the original survey. File each reading with its reference convention."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 257,
+        "sw": 738,
+        "sh": 257,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 257,
+            "sw": 738,
+            "sh": 257,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-4c",
+      "id": "example",
+      "clue": [
+        "Vale’s worked example",
+        "Witness claim",
+        "For a check of the datum method, take a separate traverse of 4 m east and 3 m north. The sight arm joins the original tail to the final tip. With +x east, the components are (4, 3) m and the angle is 36.9°; with +x north, they are (3, −4) m and the angle is 307°. Both describe a 5.00 m displacement, not the 7.00 m walked. I must keep the chosen reference consistent when I reduce the calibration traverse. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 958,
+        "h": 535,
+        "sw": 958,
+        "sh": 535,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 958,
+            "h": 535,
+            "sw": 958,
+            "sh": 535,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 780,
+            "h": 528,
+            "sw": 780,
+            "sh": 528,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-4c",
+      "id": "manual",
+      "clue": [
+        "Survey manual",
+        "Observation",
+        "Place the tail of the second arrow on the first arrow’s tip. The resultant runs from the first tail to the final tip. Opposite directions have opposite signs. Path length adds distances; displacement magnitude is √(x²+y²). For direction, use the inverse tangent of y/x and select the quadrant from the signs of x and y. A vertical resultant is 90° or 270°. Express the angle counterclockwise from +x, from 0° to less than 360°. Round the final sight angle and length to three significant digits. Rotating the axes changes components and angle, not the physical displacement."
+      ],
+      "storage": "bookshelf",
+      "layout": {
+        "w": 958,
+        "h": 548,
+        "sw": 958,
+        "sh": 548,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 958,
+            "h": 548,
+            "sw": 958,
+            "sh": 548,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 780,
+            "h": 549,
+            "sw": 780,
+            "sh": 549,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-4c",
+      "id": "slip",
+      "clue": [
+        "Calibration slip",
+        "Historical record",
+        "Datum traverse A: first calibrated rail 6.00 m east; second rail 8.00 m north. Use one common scale. Set both sight registers to three significant digits. Shift the decimal point to match the magnitude; trailing zeros after it matter."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 283,
+        "sw": 738,
+        "sh": 283,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 283,
+            "sw": 738,
+            "sh": 283,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 276,
+            "sw": 738,
+            "sh": 276,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-4c",
+      "id": "harlan",
+      "clue": [
+        "Harlan’s margin note",
+        "Witness claim",
+        "A reversed or shifted datum can make sound observations appear contradictory. Establish the reference before judging the correction. — Harlan"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 293,
+        "sw": 738,
+        "sh": 293,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 293,
+            "sw": 738,
+            "sh": 293,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 287,
+            "sw": 738,
+            "sh": 287,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-4c",
+      "id": "datum",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-4d",
+      "id": "referencePractice",
+      "clue": [
+        "Reference ring observation",
+        "Observation",
+        "The north fiducial and east fiducial are fixed. Rotating the reference ring changes the angle measured from +x, not the physical displacement."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 269,
+        "sw": 738,
+        "sh": 269,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 269,
+            "sw": 738,
+            "sh": 269,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 255,
+            "sw": 738,
+            "sh": 255,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-4d",
+      "id": "axes",
+      "clue": [
+        "Datum axis plate",
+        "Observation",
+        "The four cardinal fiducials are fixed. The reference plate may point +x east, north, west or south; +y is always 90° counterclockwise from +x, and +z is up. Measure every angle counterclockwise from the selected +x. The historic register uses east/north/up; convert to that convention when filing the result."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 633,
+        "sw": 738,
+        "sh": 633,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 633,
+            "sw": 738,
+            "sh": 633,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 627,
+            "sw": 738,
+            "sh": 627,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-4d",
+      "id": "provenance",
+      "clue": [
+        "Signal receipt",
+        "Historical record",
+        "Two versions of the survey arrived separately. Their receipt times were not preserved."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 232,
+        "sw": 738,
+        "sh": 232,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 232,
+            "sw": 738,
+            "sh": 232,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 225,
+            "sw": 738,
+            "sh": 225,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3a",
+      "id": "bearingBrief",
+      "clue": [
+        "Survey transfer docket",
+        "Historical record",
+        "Transfer the signed horizontal and vertical components of bearing B to the carriage before releasing the drafting stair."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 257,
+        "sw": 738,
+        "sh": 257,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 257,
+            "sw": 738,
+            "sh": 257,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3a",
+      "id": "bearingHarlan",
+      "clue": [
+        "Director’s annotation",
+        "Witness claim",
+        "The bearing must be reduced to the common datum before the amended record can be judged. Do not compare a horizontal distance with a slant distance. — Harlan"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 293,
+        "sw": 738,
+        "sh": 293,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 293,
+            "sw": 738,
+            "sh": 293,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 287,
+            "sw": 738,
+            "sh": 287,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3b",
+      "id": "bearingAxes",
+      "clue": [
+        "Bearing instrument plate",
+        "Observation",
+        "+x east, +y north, +z up. Mathematical azimuth increases counterclockwise from east; the scope measures the direction in the east–north plane. Carriage registers resolve to 0.01 m."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 557,
+        "sw": 738,
+        "sh": 557,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 557,
+            "sw": 738,
+            "sh": 557,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 549,
+            "sw": 738,
+            "sh": 549,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3b",
+      "id": "bearingManual",
+      "clue": [
+        "Bearing handbook",
+        "Observation",
+        "Resolve the plan-view displacement magnitude r at azimuth θ: x = r cos θ, y = r sin θ. Use degrees; retain signs in every quadrant. The staff measures z = Δheight independently. Magnitude is √(x² + y² + z²)."
+      ],
+      "storage": "bookshelf",
+      "layout": {
+        "w": 738,
+        "h": 635,
+        "sw": 738,
+        "sh": 635,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 635,
+            "sw": 738,
+            "sh": 635,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 635,
+            "sw": 738,
+            "sh": 635,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3b",
+      "id": "bearingVale",
+      "clue": [
+        "Vale’s instrument log",
+        "Witness claim",
+        "Do not erase a bearing simply because the reference clock is suspect. Record the components, and retain the sign of the descent. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 268,
+        "sw": 738,
+        "sh": 268,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 268,
+            "sw": 738,
+            "sh": 268,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 262,
+            "sw": 738,
+            "sh": 262,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3b",
+      "id": "bearing",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-3c",
+      "id": "archiveCatalogue",
+      "clue": [
+        "Archive catalogue",
+        "Historical record",
+        "Register I: original field copies. Register II: Director’s amendments. Register III: transit charts. Compare the record types before pulling the indexed drawer."
+      ],
+      "storage": "bookshelf",
+      "layout": {
+        "w": 738,
+        "h": 257,
+        "sw": 738,
+        "sh": 257,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 257,
+            "sw": 738,
+            "sh": 257,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3c",
+      "id": "bearingArchive",
+      "clue": [
+        "Amended trace jacket",
+        "Historical record",
+        "Amended trace issued under Director Harlan’s order. Original to be retained pending reconciliation."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 265,
+        "sw": 738,
+        "sh": 265,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 265,
+            "sw": 738,
+            "sh": 265,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 259,
+            "sw": 738,
+            "sh": 259,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3c",
+      "id": "archiveGlobe",
+      "clue": [
+        "Survey globe",
+        "Observation",
+        "An elevation is measured separately from the horizontal plan. A globe shows why a map is a projection of a curved surface; the tower’s local surveys use a common planar datum."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 577,
+        "sw": 738,
+        "sh": 577,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 577,
+            "sw": 738,
+            "sh": 577,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 575,
+            "sw": 738,
+            "sh": 575,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3d",
+      "id": "relay",
+      "clue": [
+        "Optical relay plate",
+        "Observation",
+        "The lamp sends a narrow beam along the lower channel. Slide the three reflecting plates along their guides and turn them until the receiver lights. The illuminated receiver energizes the shutter catch; only then will the lever withdraw the cover."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 319,
+        "sw": 738,
+        "sh": 319,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 319,
+            "sw": 738,
+            "sh": 319,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 305,
+            "sw": 738,
+            "sh": 305,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3d",
+      "id": "bearingRange",
+      "clue": null,
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 596,
+        "sw": 738,
+        "sh": 596,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 596,
+            "sw": 738,
+            "sh": 596,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 589,
+            "sw": 738,
+            "sh": 589,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-3d",
+      "id": "bearingStaff",
+      "clue": null,
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 566,
+        "sw": 738,
+        "sh": 566,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 566,
+            "sw": 738,
+            "sh": 566,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 558,
+            "sw": 738,
+            "sh": 558,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2a",
+      "id": "draftManual",
+      "clue": [
+        "Drafting manual",
+        "Observation",
+        "Translate each displacement without rotating or scaling it. Seat any strip at the datum, then either remaining strip at the preceding tip. Changing the addition order changes the intermediate path, not the resultant. Add the signed east, north and up components independently. The resultant joins the original datum to the final endpoint; the difference of two surveys is amended minus original."
+      ],
+      "storage": "bookshelf",
+      "layout": {
+        "w": 738,
+        "h": 635,
+        "sw": 738,
+        "sh": 635,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 635,
+            "sw": 738,
+            "sh": 635,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 635,
+            "sw": 738,
+            "sh": 635,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2a",
+      "id": "draftVale",
+      "clue": [
+        "Vale’s drafting note",
+        "Witness claim",
+        "The original field notebook must survive the correction. Keep the elevation entries with the plan, even if they cancel. The drawer catch shares the relay’s supply circuit. I shall preserve the original strip before reconciling the traces. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 304,
+        "sw": 738,
+        "sh": 304,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 304,
+            "sw": 738,
+            "sh": 304,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 297,
+            "sw": 738,
+            "sh": 297,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2a",
+      "id": "draft",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-2b",
+      "id": "maze",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-2b",
+      "id": "draftC",
+      "clue": null,
+      "storage": null,
+      "layout": {
+        "w": 978,
+        "h": 429,
+        "sw": 978,
+        "sh": 429,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 978,
+            "h": 429,
+            "sw": 978,
+            "sh": 429,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 780,
+            "h": 459,
+            "sw": 780,
+            "sh": 459,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2b",
+      "id": "draftPlate",
+      "clue": [
+        "Projection plate",
+        "Observation",
+        "All strips use the same east/north/up datum, in meters. Historical field route: A, then B, then C. The plan and elevation registers must agree."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 521,
+        "sw": 738,
+        "sh": 521,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 521,
+            "sw": 738,
+            "sh": 521,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 510,
+            "sw": 738,
+            "sh": 510,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2c",
+      "id": "workshopIndex",
+      "clue": [
+        "Registration notebook",
+        "Observation",
+        "Slide the field strip until its witness line meets the fixed index. Both keeper tabs must sit flush before the release lever can free the copy drawer."
+      ],
+      "storage": "bookshelf",
+      "layout": {
+        "w": 738,
+        "h": 635,
+        "sw": 738,
+        "sh": 635,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 635,
+            "sw": 738,
+            "sh": 635,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 635,
+            "sw": 738,
+            "sh": 635,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2c",
+      "id": "draftWorkshop",
+      "clue": [
+        "Reconciliation file",
+        "Historical record",
+        "The original notebook and amended trace were filed separately. A blank endorsement remains where reconciliation should have been recorded."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 519,
+        "sw": 738,
+        "sh": 519,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 519,
+            "sw": 738,
+            "sh": 519,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 517,
+            "sw": 738,
+            "sh": 517,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2d",
+      "id": "draftDocket",
+      "clue": [
+        "Traverse transfer docket",
+        "Historical record",
+        "Datum A and bearing B are certified transfers. Recover the remaining original traverse strip and compare the assembled trace with the amended sheet."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 257,
+        "sw": 738,
+        "sh": 257,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 257,
+            "sw": 738,
+            "sh": 257,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2e",
+      "id": "draftH",
+      "clue": null,
+      "storage": "drawer",
+      "layout": {
+        "w": 978,
+        "h": 441,
+        "sw": 978,
+        "sh": 441,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 978,
+            "h": 441,
+            "sw": 978,
+            "sh": 441,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 780,
+            "h": 484,
+            "sw": 780,
+            "sh": 484,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-2e",
+      "id": "draftHarlan",
+      "clue": [
+        "Director’s amendment",
+        "Witness claim",
+        "I authorized a revised alignment for the demonstration. The revision and original are to be compared at the common datum before conclusions are drawn. — Harlan"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 297,
+        "sw": 738,
+        "sh": 297,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 297,
+            "sw": 738,
+            "sh": 297,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 291,
+            "sw": 738,
+            "sh": 291,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1g",
+      "id": "landingNote",
+      "clue": [
+        "Vale’s landing scrap",
+        "Witness claim",
+        "The reduction is too easily confused when all readings are taken on one board. I shall keep the projection, angular comparison and area as separate records, with their certified slips carrying the intermediate results. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 398,
+        "sw": 738,
+        "sh": 398,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 398,
+            "sw": 738,
+            "sh": 398,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 376,
+            "sw": 738,
+            "sh": 376,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1a",
+      "id": "areaNote",
+      "clue": [
+        "Vale’s folded area memorandum",
+        "Witness claim",
+        "With both reductions complete, I can obtain the parallelogram area from the base and perpendicular height, |R⃗ × H⃗| = |R⃗|q, and check it using the angular record, |R⃗ × H⃗| = |R⃗||H⃗| sin θ. Neither magnitude gives the sense of the turn. The ordered cross product is R⃗ × H⃗ = (RₓHᵧ − RᵧHₓ) k̂; its sign distinguishes the sense of the amended bearing. I must round the final certificate, not the intermediate readings. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 958,
+        "h": 496,
+        "sw": 958,
+        "sh": 496,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 958,
+            "h": 496,
+            "sw": 958,
+            "sh": 496,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 780,
+            "h": 496,
+            "sw": 780,
+            "sh": 496,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1a",
+      "id": "productsManual",
+      "clue": [
+        "Comparator handbook",
+        "Observation",
+        "For two vectors at a shared origin, R · H = RxHx + RyHy + RzHz = |R||H| cos θ. The signed scalar projection of H along R is (R · H)/|R|. The angle between vectors is 0°–180°; use degrees. For planar vectors R × H = (RxHy − RyHx) k̂. The area is the magnitude of the cross product, in square meters. The normal direction follows the right-hand rule."
+      ],
+      "storage": "bookshelf",
+      "layout": {
+        "w": 738,
+        "h": 635,
+        "sw": 738,
+        "sh": 635,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 635,
+            "sw": 738,
+            "sh": 635,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 635,
+            "sw": 738,
+            "sh": 635,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1a",
+      "id": "productsPlate",
+      "clue": [
+        "Ordered arm plate",
+        "Observation",
+        "Seat the original R in arm I and the amended H in arm II. East × North = Up (+z). Curl from the first vector toward the second through the smaller angle; the right thumb points along their cross product. Reversing the order reverses the normal but leaves the dot product and angle unchanged. Use four significant digits for working readings and three for the final certificate."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 583,
+        "sw": 738,
+        "sh": 583,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 583,
+            "sw": 738,
+            "sh": 583,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 574,
+            "sw": 738,
+            "sh": 574,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1a",
+      "id": "products",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-1a",
+      "id": "productsDocket",
+      "clue": [
+        "Departure docket",
+        "Historical record",
+        "The comparison must be certified before either departure is authorized. Both surveys are recorded from the same datum; their direction difference is not itself a route instruction."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 283,
+        "sw": 738,
+        "sh": 283,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 283,
+            "sw": 738,
+            "sh": 283,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1c",
+      "id": "groundVale",
+      "clue": [
+        "Vale’s retained note",
+        "Witness claim",
+        "I retained an independent copy of the earlier survey beneath the tower. The service key rests in the field locker, beside the old register. I should compare the original with the museum carriage register. The Director’s warning about the supports may be justified; inspect them before proceeding. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 339,
+        "sw": 738,
+        "sh": 339,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 339,
+            "sw": 738,
+            "sh": 339,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 332,
+            "sw": 738,
+            "sh": 332,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1c",
+      "id": "groundHarlan",
+      "clue": [
+        "Director’s departure order",
+        "Witness claim",
+        "The museum road remains the authorized route. The older underground passage was closed after reports of displaced masonry. The revised survey was issued to compensate for suspected instrumental error; the comparison alone cannot establish its cause. — Harlan"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 349,
+        "sw": 738,
+        "sh": 349,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 349,
+            "sw": 738,
+            "sh": 349,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 316,
+            "sw": 738,
+            "sh": 316,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1c",
+      "id": "angle",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-1c",
+      "id": "angleNote",
+      "clue": [
+        "Vale’s folded angular memorandum",
+        "Witness claim",
+        "The projection record supplies the legs of the triangle. For the present acute separation, I can determine the included angle from θ = tan⁻¹(q/p), or check it using cos θ = p / |H⃗|. I must record degrees and retain the extra digit until certification. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 532,
+        "sw": 738,
+        "sh": 532,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 532,
+            "sw": 738,
+            "sh": 532,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 526,
+            "sw": 738,
+            "sh": 526,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1d",
+      "id": "groundCorridor",
+      "clue": [
+        "Maintenance notice",
+        "Historical record",
+        "Undercroft access restricted. Inspect structural condition before entry. The old transit passage has not been certified since the demonstration."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 259,
+        "sw": 738,
+        "sh": 259,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 259,
+            "sw": 738,
+            "sh": 259,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 253,
+            "sw": 738,
+            "sh": 253,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1d",
+      "id": "serviceHatch",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-1d",
+      "id": "underLock",
+      "clue": [
+        "Service access plate",
+        "Observation",
+        "Service key · restricted passage. Both surveys must be certified before the service hatch can be opened."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 269,
+        "sw": 738,
+        "sh": 269,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 269,
+            "sw": 738,
+            "sh": 269,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 255,
+            "sw": 738,
+            "sh": 255,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1e",
+      "id": "groundLocker",
+      "clue": [
+        "Field locker register",
+        "Historical record",
+        "Service access equipment was retained here after the old survey passage was closed. The vault copy is not part of the official departure packet."
+      ],
+      "storage": "bookshelf",
+      "layout": {
+        "w": 738,
+        "h": 257,
+        "sw": 738,
+        "sh": 257,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 257,
+            "sw": 738,
+            "sh": 257,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1e",
+      "id": "projection",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-1e",
+      "id": "projectionNote",
+      "clue": [
+        "Vale’s folded projection memorandum",
+        "Witness claim",
+        "For the next reduction I must establish the original unit direction, R̂ = R⃗ / |R⃗|. With this reference I can determine the parallel scalar, p = H⃗ · R̂, and the transverse magnitude, q = √(|H⃗|² − p²). I must retain one extra digit in both readings for the angular reduction. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 938,
+        "h": 611,
+        "sw": 938,
+        "sh": 611,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 938,
+            "h": 605,
+            "sw": 938,
+            "sh": 605,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 780,
+            "h": 622,
+            "sw": 780,
+            "sh": 622,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1e",
+      "id": "serviceKey",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-1h",
+      "id": "groundRoad",
+      "clue": [
+        "Roadside dispatch copy",
+        "Historical record",
+        "The authorized route leads to the Museum of Motion’s main entrance. The official packet records a revised alignment but does not contain the original underground copy."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 257,
+        "sw": 738,
+        "sh": 257,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 257,
+            "sw": 738,
+            "sh": 257,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-1h",
+      "id": "departure",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-b1a",
+      "id": "vaultIndex",
+      "clue": [
+        "Vault index",
+        "Historical record",
+        "Independent survey copy retained before the amended register was issued. Date of the amendment is not established by this copy."
+      ],
+      "storage": "bookshelf",
+      "layout": {
+        "w": 738,
+        "h": 257,
+        "sw": 738,
+        "sh": 257,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 257,
+            "sw": 738,
+            "sh": 257,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 251,
+            "sw": 738,
+            "sh": 251,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b1b",
+      "id": "vaultCopy",
+      "clue": null,
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 327,
+        "sw": 738,
+        "sh": 327,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 327,
+            "sw": 738,
+            "sh": 327,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 325,
+            "sw": 738,
+            "sh": 325,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b1b",
+      "id": "vaultProvenance",
+      "clue": [
+        "Copy jacket",
+        "Historical record",
+        "Duplicate original field survey and passage survey filed separately from the amended record. The provenance mark identifies the retained copy, not the cause of the discrepancy."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 524,
+        "sw": 738,
+        "sh": 524,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 524,
+            "sw": 738,
+            "sh": 524,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 524,
+            "sw": 738,
+            "sh": 524,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b1c",
+      "id": "underSupport",
+      "clue": [
+        "Support inspection tag",
+        "Historical record",
+        "The Director ordered this passage closed after displacement was observed in the supports. A second report remains filed near the museum end."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 294,
+        "sw": 738,
+        "sh": 294,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 294,
+            "sw": 738,
+            "sh": 294,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 280,
+            "sw": 738,
+            "sh": 280,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b1d",
+      "id": "underBend",
+      "clue": [
+        "Cracked masonry notice",
+        "Observation",
+        "Dust gathers beneath displaced stones. Fresh fragments lie beneath the joints. The old supports show visible distress."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 577,
+        "sw": 738,
+        "sh": 577,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 577,
+            "sw": 738,
+            "sh": 577,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 575,
+            "sw": 738,
+            "sh": 575,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b1e",
+      "id": "drainValve",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-b1e",
+      "id": "underDrain",
+      "clue": [
+        "Drain inspection sheet",
+        "Historical record",
+        "Seepage was reported before the passage closure. The maintenance crew marked the supports for inspection."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 493,
+        "sw": 738,
+        "sh": 493,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 493,
+            "sw": 738,
+            "sh": 493,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 489,
+            "sw": 738,
+            "sh": 489,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b1f",
+      "id": "underTransit",
+      "clue": [
+        "Transit passage plate",
+        "Historical record",
+        "The service shaft lies beyond the eastward gallery. The shaft register refers to survey offsets from the tunnel datum, not the number of turns or rooms."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 269,
+        "sw": 738,
+        "sh": 269,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 269,
+            "sw": 738,
+            "sh": 269,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 255,
+            "sw": 738,
+            "sh": 255,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b2c",
+      "id": "underChart",
+      "clue": [
+        "Backup passage survey",
+        "Historical record",
+        "Tunnel datum, east/north/up: segment A = (0, −6, 0) m; B = (+8, 0, 0) m; C = (+4, 0, +2) m. A is the earlier surveyed approach; all three are relative to the separate tunnel datum. Identify the intact shaft by the signed total, not by distance traveled."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 646,
+        "sw": 738,
+        "sh": 646,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 646,
+            "sw": 738,
+            "sh": 646,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 645,
+            "sw": 738,
+            "sh": 645,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b2c",
+      "id": "underAxes",
+      "clue": [
+        "Shaft datum plate",
+        "Observation",
+        "Shaft datum: +x east, +y north, +z up. Signed offsets are in meters, to 0.01 m."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 418,
+        "sw": 738,
+        "sh": 418,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 418,
+            "sw": 738,
+            "sh": 418,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 418,
+            "sw": 738,
+            "sh": 418,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b2c",
+      "id": "underMethod",
+      "clue": [
+        "Vale’s passage memorandum",
+        "Witness claim",
+        "For the shaft register I must use the original passage datum. Add the component records, D⃗ = A⃗ + B⃗ + C⃗; the resulting position will identify the surveyed shaft. I must not mistake the sum of traveled distances for the straight displacement. — M. Vale"
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 529,
+        "sw": 738,
+        "sh": 529,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 529,
+            "sw": 738,
+            "sh": 529,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 526,
+            "sw": 738,
+            "sh": 526,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b2c",
+      "id": "escapeRegister",
+      "clue": null,
+      "storage": null
+    },
+    {
+      "room": "ct-b2d",
+      "id": "underRepair",
+      "clue": [
+        "Support repair order",
+        "Historical record",
+        "Inspection confirms displaced masonry in the old passage. Maintenance observations support Harlan’s closure warning."
+      ],
+      "storage": "drawer",
+      "layout": {
+        "w": 738,
+        "h": 261,
+        "sw": 738,
+        "sh": 261,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 261,
+            "sw": 738,
+            "sh": 261,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 255,
+            "sw": 738,
+            "sh": 255,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b2e",
+      "id": "underEmergence",
+      "clue": [
+        "Museum service plate",
+        "Historical record",
+        "Lower workshop service entrance. Compare the retained survey with the carriage register when access is restored."
+      ],
+      "storage": null,
+      "layout": {
+        "w": 738,
+        "h": 269,
+        "sw": 738,
+        "sh": 269,
+        "rail": 0
+      },
+      "additionalLayouts": [
+        [
+          1024,
+          768,
+          {
+            "w": 738,
+            "h": 269,
+            "sw": 738,
+            "sh": 269,
+            "rail": 0
+          }
+        ],
+        [
+          820,
+          1180,
+          {
+            "w": 738,
+            "h": 255,
+            "sw": 738,
+            "sh": 255,
+            "rail": 0
+          }
+        ]
+      ]
+    },
+    {
+      "room": "ct-b2e",
+      "id": "underDeparture",
+      "clue": null,
+      "storage": null
+    }
+  ]
+}
