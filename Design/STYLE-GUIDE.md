@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.10
+Last reviewed release: v0.3.11
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -484,3 +484,6 @@ Include books, private memoranda, official records, technical folios and gated e
 ### v0.3.10 — Contrast, grouping and interlock clarity
 
 Group registers by scientific purpose, preserve natural artwork aspect ratios, and check actual computed foreground contrast on both light paper and dark apparatus. If a correct numerical prediction is blocked by an independent physical prerequisite, show the missing prerequisite directly and keep documentary evidence separate from feedback.
+
+### v0.3.11 — Register group separation
+Use subtle vertical dividers and spacing between adjacent scientific register groups; when groups wrap, use horizontal separation as appropriate. Preserve readable labels and independent cylinder controls.

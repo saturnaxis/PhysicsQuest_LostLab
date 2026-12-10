@@ -1,9 +1,8 @@
-Lost Laboratory v0.3.10 — Ledger, Carriage Grouping and Trace Interlock Clarity
-Baseline v0.3.09. Corrective presentation/feedback only.
-PASS npm test: 188/188.
-PASS npm run build: v0.3.10 standalone.
-PASS tests/corrective-310-browser.py: 45 checks, 5 viewports, active/certified projection, angle, area, P1 carriage and shaft datum plate. All 27 laptop/tablet checks fit vertically; all 45 fit horizontally. Actual plate aspect ratio checked against 660:750; at 1280x720, 234x266 px inset, dialog 505 px. Completed area 653 px; completed projection 633 px.
-PASS tests/museum-incline-browser.py: 40 layout checks; actual mirror/cursor/tangent drags, correct values with B=2 s rejected with explicit interlock, no stale trial; provenance popup and return retain status; move B=3 s, trial, verify, reveal, pickup. Computed dark graph/strip text colors checked. Wrong values, checkpoint restoration, touch detent, ticket and secant demo passed.
-PASS tests/museum-p1-regression-309.py: actual P1 walkthrough including strip, signs, independent cylinders, wrong/correct trials, certificate and reopen.
-LIMITATIONS: browser used reduced-media fixtures, actual source and fonts, simulated localStorage and reduced-motion mode. Real device, full-media replay, audio, GitHub deployment and full chapter replays not tested. No P3 implementation. No scientific model or state schema changes. Phone vertical scrolling retained. Earlier chapters not replayed in full.
-PASS baseline runtime comparison: only src/js/ground.js, src/js/museum-incline.js, src/js/museum.js, src/style.css differ; all other runtime files byte-identical.
+Lost Laboratory v0.3.11 — corrected deployment package
+Original v0.3.11 source ZIP reproduced a successful local Node 22 build; the exact reported GitHub failure was not reproduced. Original lockfile version, canonical style guide release marker and changelog were stale. Shared explicit numeric parser replaces regex and reads package.json directly; build and release packaging use same parser. Errors include actual received version.
+PASS npm ci on Node 22.16.0.
+PASS 190/190 tests on Node 22.16.0 and Node 24.11.1.
+PASS standalone build on both Node versions.
+PASS actual workflow packaging shell block locally: release notes nonempty, style review marker accepted, tag v0.3.11, web archive created.
+PASS corrected standalone HTML byte-identical to original 0.3.11 HTML.
+No runtime source or asset changes. GitHub runner Node 24.22.3 and actual Pages deployment not verified. Retained version 0.3.11 on assumption failed workflow did not publish that tag. Next P3 v0.3.12.

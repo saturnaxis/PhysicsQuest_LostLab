@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.11 — Carriage Register Dividers and Release Build Validation
+
+- Separate the three P1 register groups visually with responsive dividers and spacing. Independent mechanical cylinders and scientific contracts are unchanged.
+- Use a single explicit numeric version parser for the offline build and Pages packaging. Synchronize the lockfile and release documentation. Add regression tests for version formatting and release metadata.
+- Correct the unpublished 0.3.11 release package; next P3 is v0.3.12.
+
 ## 0.3.10 — Ledger, Carriage Grouping and Trace Interlock Clarity
 
 - Enlarge Ground Floor ledger text; group the projection dot product and unit vector separately from p and q. Restore shaft plate inset aspect ratio in a narrower document popup.

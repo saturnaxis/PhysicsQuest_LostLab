@@ -1,3 +1,13 @@
+# Rolling release handoff — v0.3.11
+
+**Carriage Register Dividers and Release Build Validation** · corrected unpublished package.
+
+- Responsive P1 register dividers retained. No model, state or asset changes relative to the initial v0.3.11 package.
+- Shared numeric version parser, synchronized package lock, current Style Guide and changelog, version metadata regression tests. See RELEASE-VERIFICATION.txt for local CI reproduction and limitations.
+- Next v0.3.12 P3, v0.3.13 P4; Work v0.3.14–0.3.16. Preserve prior scientific contracts and Chapter 4 freeze.
+
+---
+
 # Rolling release handoff — v0.3.10
 
 **Ledger, Carriage Grouping and Trace Interlock Clarity** · baseline v0.3.09.

@@ -3,11 +3,8 @@ const path = require('node:path');
 const { Script } = require('node:vm');
 const {deduplicateCssAssets} = require('./asset-css.cjs');
 const root = path.resolve(__dirname, '..');
-const {version} = require('../package.json');
-
-const versionParts = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(version);
-if (!versionParts) throw Error('Expected three numeric semantic version components');
-const display = `${versionParts[1]}.${versionParts[2]}.${versionParts[3].padStart(2, '0')}`;
+const {readReleaseVersion} = require('./release-version.cjs');
+const {version, display} = readReleaseVersion(root);
 const dist = path.join(root, 'dist');
 const read = name => fs.readFileSync(path.join(root, 'src', name), 'utf8');
 const assetData = (name, mime) => `data:${mime};base64,${fs.readFileSync(path.join(root, 'src', name)).toString('base64')}`;

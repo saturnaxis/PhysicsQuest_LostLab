@@ -133,3 +133,6 @@ Implemented approved incline recording and trace reader with independent optical
 
 ## v0.3.10 — 2026-12-09
 Creator requested larger Ground Floor ledger type, correctly proportioned shaft datum plate, P1 register grouping and P2 strip contrast/answer diagnosis. Correct a=30 and v(2)=60 were blocked by B at 2 s instead of 3 s. Live feedback and aligned cursor indicators added; provenance opens separately. No scientific model or checkpoint changes. 188 automated tests, 45 focused layout checks and 40 P2 layout checks; P1 and P2 walkthroughs passed in reduced-media Chromium. Next P3 v0.3.11.
+
+## v0.3.11 — 2026-12-10
+P1 register separators added. Creator reported GitHub build version rejection; original ZIP builds locally but had stale lockfile and release metadata. Repaired same unpublished release, centralized version parsing, synchronized metadata, and tested local CI packaging. Exact context measurement unavailable. Next P3 v0.3.12.

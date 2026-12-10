@@ -32,13 +32,11 @@ jobs:
         id: package
         if: github.ref == 'refs/heads/main'
         run: |
-          version=$(node -p 'require("./package.json").version')
-          if [[ ! "$version" =~ ^0\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "Expected numeric 0.milestone.patch: $version" >&2
+          display=$(node scripts/release-version.cjs)
+          if [[ "$display" != 0.* ]]; then
+            echo "Expected major version 0 for the current development cycle: $display" >&2
             exit 1
           fi
-          IFS=. read -r major milestone patch <<< "$version"
-          printf -v display '%s.%s.%02d' "$major" "$milestone" "$patch"
           if ! grep -Fxq "Last reviewed release: v$display" Design/STYLE-GUIDE.md; then
             echo "Review Design/STYLE-GUIDE.md and set Last reviewed release to v$display" >&2
             exit 1
