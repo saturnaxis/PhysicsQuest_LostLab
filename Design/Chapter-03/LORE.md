@@ -1,5 +1,5 @@
 # Museum of Motion — proposed narrative
-Status: draft, not shipped canon. Preserve existing claims in Story Bible and Chapter 2 lore. The museum's task is to restore the timing module and investigate what the old carriage record can establish. Keep both Harlan and M. Vale credible; neither branch is a morality choice. No asserted villain, missing core location, motive or final catastrophe cause. No new year or dates; use relative chronology only.
+Status: v0.3.13 functional narrative; temporary presentation. Preserve existing claims in Story Bible and Chapter 2 lore. The museum's task is to restore the timing module and investigate what the old carriage record can establish. Keep both Harlan and M. Vale credible; neither branch is a morality choice. No asserted villain, missing core location, motive or final catastrophe cause. No new year or dates; use relative chronology only.
 
 ## Opening and sequence
 - Overland entry: maintained museum front, dignified public façade; player's existing dispatch contextualizes Harlan's recommendation. No new dispatch copy. Service entry: old lower workshop threshold, dry stair up; surviving passage and retained survey already in journal if acquired. No duplicate copy or automatic new lore. Neither return route connects back to Tower in this chapter. Common central hall is reached quickly and bears the same central mechanical exhibit.
@@ -8,7 +8,8 @@ Status: draft, not shipped canon. Preserve existing claims in Story Bible and Ch
 - Archive: three independent pieces of evidence. Harlan questions temporal reference. Vale describes sequence as he remembers it. Retained configuration indicates incline mode selected but not synchronized timing. These are optional and do not give the required present numerical data.
 - Level shunt, incline trace, gravity reference: current reproducible results establish real physical differences in the model. Present clock agreement does not prove both old instruments were in phase.
 - Timing chamber: historical card and rebuilt trial show old delay would be premature under the reconstructed incline model. Corrected timing visibly synchronizes replica only; avoid depicting the historic portal event. Earn portable timing module.
-- Dispatch: the onward destination is Coastal Signal Station, named without map of coast, island, or other districts. Land continuation beyond station is interrupted; no scenic ocean reveal. End at museum's dispatch boundary until Chapter 4 modernization is authorized. Chapter 3 supplies no core.
+- Optional incline exhibit: successful current carriage run closes a projector contact. A cropped historic railway fragment traces the recognizable earlier campaign corridor, then an unexplained interruption at a coastal town. The record does not establish the reason or connect it causally to the historic shutter event.
+- Dispatch: the onward destination is Coastal Signal Station, named without an additional regional map, island, or other districts. Land continuation beyond station is interrupted; no scenic ocean reveal. End at museum's dispatch boundary until Chapter 4 modernization is authorized. Chapter 3 supplies no core.
 
 ## Draft documents (live text; actual titles and exact IDs in DISCOVERY)
 | ID / source | Category | Proposed player-facing text |

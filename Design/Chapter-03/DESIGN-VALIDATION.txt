@@ -2,7 +2,7 @@ PASS: 17 unique coordinates, 21 reciprocal edges, one rising stair; both arrival
 PASS: front → hub in 2 moves; service → hub in 4 moves.
 PASS: level track, acceleration, free fall and trigger hypotheses independently recomputed.
 PASS: natural instrument ticks; means 13 and 67 cm/s; acceleration 30 cm/s²; drop reports 0.6 s and -5.9 m/s; original 3 s, corrected 4 s, crossing 120 cm/s.
-PASS: 22 individually named clue IDs, each anchored to a valid room.
+PASS: 23 individually named clue IDs, each anchored to a valid room.
 PASS: time budget totals 59 minutes; actual time unmeasured.
 PASS: all 1728 optical poses evaluated using finite reflection geometry; 1 valid three-reflector receiver paths, initial dark.
 PASS: circuit graph all 16 throws combinations; unique closed supply/load/return path.

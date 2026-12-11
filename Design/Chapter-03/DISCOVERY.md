@@ -25,6 +25,7 @@ Clue distinctiveness (v0.2.34) is binding. One physical document per entry, not 
 | MO-C20 | west-gallery | escapement model behind glass | optional hand-cranked motion demonstration: angle clock period is not measured gate time | optional physical curiosity, no record unless deliberately inspect |
 | MO-C21 | library | motion manual, neutral leather | optional separate symbolic example: constant v and nonuniform v in plots | optional extension; no identical numerical example |
 | MO-C22 | level-track | engraved local supply plate | supply, return and isolator sequence | operation (MO-S2) |
+| MO-C23 | incline-hall | illuminated historical railway reel | cropped transport corridor and ambiguous interrupted journey, not certified science | optional deliberate viewing after current incline run |
 | MO-O01/02/03/04 | respective benches | verified level, incline, drop, timing tickets | measured quantities and verified result | explicit success |
 | MO-O05 | synchronizer | portable cartridge | physical module inventory, one-time removal | required collect |
 | MO-O06 | dispatch | logbook | actual experiment summary and observed evidence only | completion |

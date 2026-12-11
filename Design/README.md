@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.3.12.** Chapter 1 scientific content and Chapter 2 are locked; early-chapter presentation received the creator-requested v0.3.01 corrective pass; Chapter 3 Museum level-track, acceleration and vertical-drop investigations are implemented. Chapter 4 remains frozen. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
+**Current executable: v0.3.13.** Chapter 1 scientific content and Chapter 2 are locked; early-chapter presentation received the creator-requested v0.3.01 corrective pass; All four Chapter 3 Museum investigations and dispatch are functional; art/audio production pending. Chapter 4 remains frozen. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
 
 ## Document ownership
 
@@ -21,7 +21,7 @@
 |---|---|---|
 | [01](Chapter-01/README.md) | Arrival Hall, Pantheon Walk, Instrument House and tram boundary | Implemented v0.1.75 |
 | [02](Chapter-02/README.md) | Cartography Tower and alternative exits | Four common investigations and both route boundaries locked at v0.2.34 |
-| [03](Chapter-03/README.md) | Museum of Motion | v0.3.00 functional pilot; remaining stations deferred |
+| [03](Chapter-03/README.md) | Museum of Motion | v0.3.13 functional phase complete; Work production pending |
 | [04](Chapter-04/README.md) | Coastal Signal Station | Existing standalone prototype; frozen until Chapter 3 complete |
 | [05](Chapter-05/README.md)–[08](Chapter-08/README.md) | Unit 2 | Reserved |
 | [09](Chapter-09/README.md)–[11](Chapter-11/README.md) | Unit 3 | Reserved |

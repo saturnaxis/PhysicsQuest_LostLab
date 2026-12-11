@@ -106,3 +106,6 @@ The incline catch and indexed current run, optical keeper, drum cover/crank, tra
 ## Museum v0.3.12 — P3 shipped
 
 MO-P3 independent guarded reference drop: seat catch at −180 cm, latch shield, reset two clocks, predict flight time and signed pre-contact velocity, release and verify. `mo-drop-v1` records current agreement at 0.1 s resolution, not proof of historical clock synchronization. P1/P2 not prerequisites. See [P3 implementation](Chapter-03/P3-IMPLEMENTATION.md). P4 remains designed only.
+
+## Museum v0.3.13 — P4 and optional coastal railway exhibit
+Three collected reference tickets seat in typed slots. Cam trial compares shutter event independently against the crossing; wrong early/late settings and velocity remain retryable. Seal generates timing certificate; physical cartridge collection opens dispatch. MO-C23 is optional, powered by P2 but independent of its scientific model and credit.

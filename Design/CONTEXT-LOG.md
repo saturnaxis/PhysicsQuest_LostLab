@@ -140,3 +140,6 @@ P1 register separators added. Creator reported GitHub build version rejection; o
 ## v0.3.12 — 2026-12-10
 
 Implemented P3 from corrected v0.3.11, preserving P1/P2, map and release parser. Drop reference uses integer-tenths prediction detents, separate clock resets, analytic flight and explicit catch/shield interlocks. Browser exposed solved-state overflow; removed obsolete reset/verification controls only after certification. Added six model tests, 25 layout checks, actual P3 walkthrough, P1/P2 and both route regressions. Next P4 v0.3.13. Exact context token count unavailable.
+
+## v0.3.13 — 2026-12-10
+Creator approved carriage-triggered historical railway exhibit and recognizable earlier landmarks. Implemented P4 and the optional exhibit, preserving all earlier scientific contracts and the fixed map. Functional stage complete; production handoff consolidated. Exact context measurement unavailable. See RELEASE-VERIFICATION.txt for actual validation and limits.

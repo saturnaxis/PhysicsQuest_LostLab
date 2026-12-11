@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.13 — Trigger Synchronization, Timing Module and Coastal Railway Reel
+
+- Complete MO-P4 with three physical ticket slots, original and corrected shutter trials, early/late feedback, timing certificate, portable module and dispatch completion.
+- Add optional carriage-activated historical railway reel with recognizable earlier campaign landmarks, persistent one-time discovery, replay and reduced-motion final map.
+- Preserve the fixed map, all earlier numerical contracts and Chapter 4. Chapter 3 functional phase complete; final art and sound remain Work scope.
+
 ## 0.3.12 — Vertical Motion and Chronometer Reference
 
 - Implement MO-P3 guarded vertical drop, independent master and module clocks, signed prediction registers, verification and physical certificate recovery.

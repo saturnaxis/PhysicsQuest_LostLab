@@ -52,10 +52,10 @@ print('PASS: level track, acceleration, free fall and trigger hypotheses indepen
 print('PASS: natural instrument ticks; means 13 and 67 cm/s; acceleration 30 cm/s²; drop reports 0.6 s and -5.9 m/s; original 3 s, corrected 4 s, crossing 120 cm/s.')
 d=(p/'DISCOVERY.md').read_text()
 ids=re.findall(r'^\| (MO-C\d{2}) \|',d,re.M)
-assert ids==[f'MO-C{i:02d}' for i in range(1,23)]
+assert ids==[f'MO-C{i:02d}' for i in range(1,24)]
 for line in d.splitlines():
     if re.match(r'^\| MO-C\d{2} \|',line): assert line.split('|')[2].strip() in r
-print('PASS: 22 individually named clue IDs, each anchored to a valid room.')
+print('PASS: 23 individually named clue IDs, each anchored to a valid room.')
 assert len([e for v in r.values() for e in v['exits'].values()])==42
 assert sum([4,6,12,12,8,12,5])==59
 print('PASS: time budget totals 59 minutes; actual time unmeasured.')

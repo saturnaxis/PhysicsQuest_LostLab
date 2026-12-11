@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.12
+Last reviewed release: v0.3.13
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -487,3 +487,6 @@ Group registers by scientific purpose, preserve natural artwork aspect ratios, a
 
 ### v0.3.12 — Register group separation
 Use subtle vertical dividers and spacing between adjacent scientific register groups; when groups wrap, use horizontal separation as appropriate. Preserve readable labels and independent cylinder controls.
+
+### v0.3.13 — Mechanically triggered historical exhibits
+A successful scientific operation may activate an optional historical exhibit. Keep the exhibit’s fictional timing and artwork independent of the scientific experiment. Preserve first-view evidence, replay without duplicate credit, and an accessible static final frame. No forced cutscene or speculative historical causation.

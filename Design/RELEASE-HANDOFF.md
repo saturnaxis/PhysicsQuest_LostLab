@@ -1,3 +1,14 @@
+# Rolling release handoff — v0.3.13
+
+**Trigger Synchronization, Timing Module and Coastal Railway Reel** · 2026-12-10. Baseline v0.3.12. All four Museum investigations are implemented. See `Chapter-03/P4-IMPLEMENTATION.md` and consolidated `Chapter-03/PRODUCTION-HANDOFF.md`.
+
+- Three canonical collected certificates seat in P4 reader; original 3 s comparison independent of corrected 4 s test, signed crossing speed, physical timing cartridge withdrawal and dispatch completion. No Chapter 4 entry. Old P1 legacy certificates accepted via outbound speed. v6 checkpoint migration adds fresh sync state; no unearned credit.
+- Optional MO-C23 historical railway reel powered by successful P2 run. Recognizable Arrival Hall, Pantheon Walk, Instrument House, Cartography Tower, Museum and coastal town. No explanation of abrupt stop; full coastline/island remains Chapter 4 boundary.
+- No new final artwork or sound; see production inventory and actual coordinates. No repository files removed. Verification recorded in `RELEASE-VERIFICATION.txt`.
+- Next Work v0.3.14 (environment and folios), v0.3.15 (sound/motion), v0.3.16 (acceptance/design lock). Preserve earlier chapters and Chapter 4. Creator review of functional build precedes production.
+
+---
+
 # Rolling release handoff — v0.3.12
 
 **Vertical Motion and Chronometer Reference** · 2026-12-10. Baseline: corrected v0.3.11.

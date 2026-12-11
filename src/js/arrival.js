@@ -272,7 +272,7 @@ function showTitle(chapters = false) {
             <ul class="opening-chapters">
                 <li><button data-direct="1" class="secondary"><strong>Chapter 1 · Instrument House</strong><span>Units and measurement</span></button></li>
                 <li><button data-direct="2" class="secondary"><strong>Chapter 2 · Cartography Tower</strong><span>Vectors · Datum and bearing investigations</span></button></li>
-                <li><button data-direct="3" class="secondary"><strong>Chapter 3 · Museum of Motion</strong><span>One-dimensional kinematics · Level-track pilot</span></button></li>${moRead("linked")?'<li><button id="moResumeLinked" class="secondary">Resume linked Museum visit</button></li>':''}
+                <li><button data-direct="3" class="secondary"><strong>Chapter 3 · Museum of Motion</strong><span>One-dimensional kinematics · Four investigations</span></button></li>${moRead("linked")?'<li><button id="moResumeLinked" class="secondary">Resume linked Museum visit</button></li>':''}
                 <li><button data-direct="4" class="secondary"><strong>Chapter 4 · Coastal Signal Station</strong><span>Motion in two and three dimensions</span></button></li>
             </ul>
             <button id="backToTitle" class="secondary">Back to Main Menu</button>
