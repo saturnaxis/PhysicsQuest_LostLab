@@ -6,5 +6,5 @@ test('room motion uses registered photographic strips, only when powered and mot
  assert.match(src,/class="room-running-photo timing-rim-motion"/);assert.match(src,/class="room-running-photo generator-shaft-motion"/);assert.match(css,/\.room-running-photo\{position:absolute;display:none;pointer-events:none/);assert.match(css,/@media\(prefers-reduced-motion:no-preference\)\{\s*\[data-repair-powered="true"\] \.room-running-photo\{display:block/);assert.match(css,/dialog\[open\].*animation-play-state:paused/);
 });
 test('locked room exits remain discoverable and report a prerequisite without changing the route',()=>{
- const src=read('src/js/instrument-house.js');assert.match(src,/button.setAttribute\('aria-disabled',String\(locked\)\)/);assert.match(src,/target\.getAttribute\('aria-disabled'\)==='true'/);assert.match(src,/Complete the certification press first/);assert.match(src,/Secure the coupling and engage the main drive first/);assert.match(src,/!houseCanEnter\(room, houseState\)/);
+ const src=read('src/js/instrument-house.js');assert.match(src,/button.setAttribute\('aria-disabled',String\(locked\)\)/);assert.match(src,/target\.getAttribute\('aria-disabled'\)==='true'/);assert.match(src,/Its certificate catch is still engaged/);assert.match(src,/The supply indicator is dark/);assert.match(src,/!houseCanEnter\(room, houseState\)/);
 });

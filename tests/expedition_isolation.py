@@ -18,7 +18,7 @@ with sync_playwright() as playwright:
     player.locator('#newCampaign').press('Enter'); player.locator('#closeArrivalNote').click()
     expect(player.get_by_role('heading', name='Arrival Hall')).to_be_visible()
     player.locator('#arrivalDoorHotspot').click()
-    expect(player.locator('#arrivalDoorStatus')).to_have_text('The rear door is locked.')
+    expect(player.locator('#arrivalDoorStatus')).to_have_text('The rear door is locked; its electrical latch is dark.')
     expect(player.locator('#room .room-content')).to_have_count(0)
     def check_view(expected, clues):
         expect(player.locator('.arrival-scene')).to_have_attribute('data-hall-view', expected)

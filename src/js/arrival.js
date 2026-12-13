@@ -404,7 +404,7 @@ function renderArrival() {
         if (arrival.unlocked) movePantheon(1);
         else {
             stationAmbient.cue('lever');
-            $('arrivalDoorStatus').textContent = 'The rear door is locked.';
+            $('arrivalDoorStatus').textContent = 'The rear door is locked; its electrical latch is dark.';
         }
     };
     $('room').focus();
@@ -435,7 +435,7 @@ function openReservePanel() {
 $('closeReserve').onclick = () => $('reserveDialog').close();
 function openReserveCover() {
     if (!arrival || arrival.reserveCoverOpen) return;
-    if (!arrival.serviceTool) { houseFeedback('arrivalResult',{ok:false,prerequisite:'Access bolt locked',text:'The access bolt is locked. Its keyway is stamped A-01; the warden’s desk may hold the service key.'}); return; }
+    if (!arrival.serviceTool) { houseFeedback('arrivalResult',{ok:false,prerequisite:'Access bolt locked',text:'The access bolt will not slide. A-01 is stamped beside the keyway.'}); return; }
     arrival.reserveCoverOpen = true;
     saveArrival();
     updateReserveBoard();

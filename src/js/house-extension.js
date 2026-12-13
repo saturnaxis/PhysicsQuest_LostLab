@@ -49,7 +49,7 @@ function openGenerator() {
 
         <div class="dynamo-face"><p class="machine-legend">Split-clamp coupling · Timing interlock · Main drive</p><div class="generator-interlocks"><span>Reference ${houseState.timing?"steady":"idle"}</span><span>Certificate ${houseState.certified?"accepted":"missing"}</span><span>Coupling ${houseState.generator||houseState.couplingSeated?"tightened":"loose"}</span></div>
         <div data-tool-fit="${houseState.generator ? 'running' : houseState.couplingSeated?'seated':''}" class="generator-drive ${houseState.generator ? 'running' : ''}" id="generatorDrive">${industrialDriveArtwork()}</div>
-        <section class="generator-tool-column"><p class="machine-legend">The sleeve joins two aligned shafts. One clamp screw is secure; tighten the remaining captive screw with the matching wrench, then engage the drive.</p><div class="collar-tray" role="group" aria-label="Coupling tools">
+        <section class="generator-tool-column"><p class="machine-legend">The sleeve joins two aligned shafts. One clamp screw is secure; the other is loose.</p><div class="collar-tray" role="group" aria-label="Coupling tools">
           ${[10, 12, 14].map(size => `<button type="button" class="stock-collar" data-tool="${size}" aria-pressed="false" ${houseState.generator ? 'disabled' : ''}><img class="spanner-profile" src="assets/apparatus/industrial-spanner.webp" alt="">${size.toFixed(1)} mm</button>`).join('')}
         </div><div class="generator-actions"><button type="button" id="testGenerator" class="mechanical-handle" ${houseState.generator || houseState.couplingSeated ? 'disabled' : ''}>Tighten coupling</button><button type="button" id="engageGenerator" class="mechanical-handle" ${houseState.generator?'disabled':''} aria-disabled="${Boolean(houseState.generator||!houseState.couplingSeated)}">Engage main drive</button></div></section></div><button type="button" id="generatorRecord" class="clock-compartment" ${houseState.generator?'':'hidden'}>Inspect recorder cabinet</button>
         <p id="generatorStatus" class="feedback ${houseState.generator ? 'good' : ''}" role="status">${houseState.generator ? 'Drive running. Power is available at the roof tram.' : ''}</p>`);
@@ -96,7 +96,7 @@ function openGenerator() {
     $('engageGenerator').onclick=()=>{
         if(houseState.generator)return;
         if(!houseState.couplingSeated||!houseState.certified||!houseState.timing||$('generatorDrive').classList.contains('tightening')) {
-            const text=!houseState.couplingSeated?'The main drive is locked. Tighten the captive clamp screw first.':!houseState.certified?'The main drive is locked. A certified instrument is required.':!houseState.timing?'The main drive is locked. Verify the reference timing first.':'The wrench is still engaged. Wait for it to withdraw before starting the drive.';
+            const text=!houseState.couplingSeated?'The main drive is locked. The captive clamp screw is loose.':!houseState.certified?'The main drive is locked. The certificate indicator is dark.':!houseState.timing?'The main drive is locked. The reference indicator is dark.':'The wrench is still engaged with the clamp screw.';
             houseFeedback('generatorStatus',{ok:false,text,prerequisite:'Main drive locked'});stationAmbient.cue('latch');return;
         }
         houseState.generator = true;
@@ -160,7 +160,7 @@ function openTram() {
         if (!departed) {
             const fault = !pressed('tramLine') ? 'Select the southbound line to Cartography Tower.' :
                 !pressed('tramGate') ? 'Gate interlock open. Close the platform gate.' :
-                    !pressed('tramBrake') ? 'Brake engaged. Release it before applying traction.' : '';
+                    !pressed('tramBrake') ? 'The traction lever will not move; the brake is engaged.' : '';
             if (fault) {
                 houseFeedback('tramStatus', {ok: false, text: fault,prerequisite:'Tram interlock engaged'});
                 return;
@@ -192,7 +192,7 @@ function showTowerArrival() {
     const campaign=arrivalHouseActive;
     const oldRecords=houseState.entries.some(e=>e.title.startsWith('Archived · '));
     const archiveNote=oldRecords?' Older records remain in the journal; revisit their sources for the current transcription.':'';
-    const coreNote=campaign?'Portal cores recovered: '+portalCoreCount()+' of 3.':expeditionMode==='assignment'?'Independent Chapter 1 assignment complete.':'Chapter 1 campaign complete.';
+    const coreNote=campaign?'Portal cores recovered: '+portalCoreCount()+' of 3.':expeditionMode==='assignment'?'The Instrument House is back in service.':'The Instrument House is back in service.';
     $('arrivalNoteTitle').textContent='Chapter 1 complete · Field log';
     $('arrivalNoteBody').innerHTML=bookSpread([['Restoration verified',text],['What remains uncertain',observed+archiveNote]],'field')+`<p class="chapter-finale-core">${esc(coreNote)}</p><p class="chapter-finale-next">Cartography Tower lies ahead. The Crown datum investigation is now open.</p><div class="chapter-finale-actions"><button type="button" id="finaleExport">Export Journal</button><button type="button" id="finaleContinue">Continue exploring</button><button type="button" id="finaleTower">Enter Cartography Tower</button><button type="button" id="finaleTitle">Chapter Select</button></div>`;
     $('finaleExport').onclick=()=>exportJournalMarkdown({area:house,progress:houseState});

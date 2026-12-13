@@ -10,3 +10,6 @@ The three creator-directed addenda are implemented by the scoped railway model, 
 
 ## Verification and limits
 207 automated tests; four new model tests cover valid/invalid route combinations, old checkpoints, interlocks, review mistakes, both review orders, and forged arrival. Browser walkthrough uses validated P4 predecessor fixture, actual Workshop and dispatch interfaces, commissioning controls, both review apparatuses, lore, restored onward travel and persisted arrival. Five viewports across four active workspaces (20 checks); no horizontal overflow or laptop/tablet modal overflow. Reduced media and reduced motion; no physical tablet, full campaign replay, live deployment or student timing verification. Travel visuals in this release remain provisional, sound hooks silent; v0.3.15 visual production, v0.3.16 sound/motion, v0.3.17 acceptance. 
+
+## v0.3.18 corrective behavior
+Returning from the Museum platform now explicitly withdraws a docked timing module and returns to Dispatch. All coupling, route, commissioning and scientific states survive. Boarding still requires an empty socket, and departure still requires commissioning. The player can always go back to repair the Workshop coupling before departure.

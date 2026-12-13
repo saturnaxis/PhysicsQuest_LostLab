@@ -158,3 +158,8 @@ See `Design/Chapter-03/VISUAL-316.md` and `ART-316-PROVENANCE.json`. First half 
 
 ## v0.3.17 — Museum arrival artwork
 Four arrival candidates shipped; four public galleries remain open. User split production into four focused releases then acceptance. See `Chapter-03/VISUAL-317.md` and `Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md`. No science or railway changes. Continuity risk high given long release history; source ZIP and handoff authoritative. Exact context usage unavailable.
+
+## v0.3.18 — Museum mechanics audit
+Creator reported Return to Museum failed. Reproduced silent rejection while the module was seated; added explicit safe withdrawal and return, board/commission feedback, railway location reporting, and review cylinder accessibility. No numerical or artwork changes. See current verification and focused production roadmap.
+
+| v0.3.20 | Chapter 3 / early consistency | Not available / not available / not available | High (qualitative) | Cumulative source packaged, current production roadmap and acceptance limitations documented. | `RELEASE-HANDOFF.md` |

@@ -143,3 +143,13 @@ Adopt [measurement fidelity](Chapter-03/MEASUREMENT-STANDARD.md) for Chapter 3 a
 
 ## v0.3.09 — independent recorder recovery
 MO-S1 demonstrates optical transfer separately from a mechanical keeper, cover and crank. MO-P2 exposes current observations only after actual release and paper withdrawal. Exact detents, separate verification and physical certificate; optional certified graph study never mutates accepted state. See Chapter-03/P2-IMPLEMENTATION.md.
+
+### Discovery-oriented feedback (pending next release)
+On blocked or incorrect attempts, report the local physical blockage or scientific relationship as a hint. Do not prescribe the next room, exact numerical setting or corrective sequence. Keep physical control labels and measured outcomes explicit, and place procedures and conventions in discoverable evidence. Never silently ignore a blocked attempt. The safe return action may explicitly describe retrieval of a docked module.
+
+
+### Player-facing terminology
+Use concrete names for physical actions and observed states (e.g., Check track alignment, Insert timing module, Engage departure mechanism). Do not surface implementation terms, internal IDs, version plans, placeholders, or test terminology in story-facing UI. Technical scientific terms and authentic operating plates remain appropriate. Distinguish control labels from hints: label what a control does, report observable consequences, and reserve the reasoning and solution for discovery. Journal and map labels must use in-world names.
+
+## Earlier chapter consistency review (v0.3.20)
+Physical interlock feedback must not prescribe the next room or exact solution. Retain optional graduated journal hints, scientific references and clear physical control names; preserve the content locks and checkpoint contracts. See `EARLY-CONSISTENCY-AUDIT-320.md`.

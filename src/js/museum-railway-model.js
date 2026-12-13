@@ -13,7 +13,8 @@ const MuseumRailway=(()=>{
  function rotate(p,delta){let r=p.railway;if(!at(p,'interior')||p.room!=='workshop'||r.coupled||!Number.isInteger(delta))return false;r.angle=((r.angle+delta)%8+8)%8;return true;}
  function couple(p){const r=p.railway;if(!at(p,'interior')||p.room!=='workshop'||r.angle!==2)return false;r.coupled=true;return true;}
  function platform(p){if(!at(p,'interior')||p.room!=='dispatch'||!completed(p))return false;p.railway.phase='platform';return true;}
- function back(p){if(!at(p,'platform')||p.railway.docked)return false;p.railway.phase='interior';return true;}
+ // Returning is always possible: explicitly withdraw the temporarily seated module before leaving.
+ function back(p){if(!at(p,'platform'))return false;if(p.railway.docked&&!recover(p))return false;p.railway.phase='interior';return true;}
  function point(p,i){const r=p.railway;if(!at(p,'platform')||![0,1].includes(i))return false;r.points[i]=!r.points[i];r.proved=false;r.commissioned=false;return true;}
  function prove(p){const r=p.railway;if(!at(p,'platform')||!r.points.every(Boolean))return false;r.proved=true;return true;}
  function dock(p){if(!at(p,'platform')||!completed(p)||p.railway.docked)return false;p.railway.docked=true;return true;}

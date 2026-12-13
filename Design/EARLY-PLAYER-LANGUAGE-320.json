@@ -1,0 +1,452 @@
+[
+  {
+    "file": "arrival.js",
+    "old": "The rear door is locked.",
+    "new": "The rear door is locked; its electrical latch is dark.",
+    "count": 1
+  },
+  {
+    "file": "arrival.js",
+    "old": "The access bolt is locked. Its keyway is stamped A-01; the warden’s desk may hold the service key.",
+    "new": "The access bolt will not slide. A-01 is stamped beside the keyway.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Collar stowed. Use the back arrow to descend to the Clock Hall and open the lower service hatch.",
+    "new": "Collar stowed in the Field Satchel. Its bore matches the tested shaft.",
+    "count": 3
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "The collar seats. The clock ticks steadily. Use the open arch ahead and climb to the Fitting Workshop, then turn right toward the Timing staircase.",
+    "new": "The collar seats. The clock ticks steadily; the timing input begins to pulse.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "The prediction agrees and the reference relay locks in. Take the right-hand stair to the certification press.",
+    "new": "The prediction agrees, the reference relay locks in, and a timing slip emerges.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Seat a reference instrument that meets the 0.02 mm uncertainty limit and check its specification",
+    "new": "The reference instrument has not passed its check",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Insert the verified fitting slip",
+    "new": "The fitting slip slot is empty",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Insert the verified timing slip",
+    "new": "The timing slip slot is empty",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Press ready — pull the wooden handle to stamp the certificate.",
+    "new": "All three catches are free; the press is ready.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Load both verified slips and pass the reference check. Pull the wooden handle to stamp.",
+    "new": "Instrument certification · reference check · fitting and timing slips",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "The green door is locked. Complete the certification press first.",
+    "new": "The green door is locked. Its certificate catch is still engaged.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "The roof access is locked. Secure the coupling and engage the main drive first.",
+    "new": "The roof access is locked. The supply indicator is dark.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "The reference clock skips beats. Inspect the lower service hatch.",
+    "new": "The reference clock skips beats; an irregular rattle comes from below.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "The generator shaft is stopped. Inspect the coupling.",
+    "new": "The generator shaft is stopped; the drive sleeve is motionless.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Fit and install the reference clock collar",
+    "new": "Restore the reference clock",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Calibrate the timing controller",
+    "new": "Restore the timing reference",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Issue the instrument certificate",
+    "new": "Certify the instruments",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Take the tram to Cartography Tower",
+    "new": "Reach Cartography Tower",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Optional screening passed.",
+    "new": "Specimen accepted.",
+    "count": 1
+  },
+  {
+    "file": "instrument-house.js",
+    "old": "Reference case passed: precision micrometer, u = 0.01 mm.",
+    "new": "Reference accepted: precision micrometer, u = 0.01 mm.",
+    "count": 1
+  },
+  {
+    "file": "house-discovery.js",
+    "old": "Release both brass keepers, then pull the cabinet handle.",
+    "new": "Two brass keepers hold the cabinet shut.",
+    "count": 2
+  },
+  {
+    "file": "house-discovery.js",
+    "old": "Both keepers released. Pull the handle.",
+    "new": "Both keepers are clear; the handle is free.",
+    "count": 1
+  },
+  {
+    "file": "house-discovery.js",
+    "old": "The cabinet is open. Take the dispatch tag.",
+    "new": "The cabinet is open. A dispatch tag hangs inside.",
+    "count": 2
+  },
+  {
+    "file": "house-discovery.js",
+    "old": "The trace breaks. Start again at the signal source.",
+    "new": "The trace breaks; the contacts fall dark.",
+    "count": 1
+  },
+  {
+    "file": "house-discovery.js",
+    "old": "Touch the contacts in signal-flow order.",
+    "new": "The contacts follow the engraved signal path.",
+    "count": 1
+  },
+  {
+    "file": "house-extension.js",
+    "old": "The sleeve joins two aligned shafts. One clamp screw is secure; tighten the remaining captive screw with the matching wrench, then engage the drive.",
+    "new": "The sleeve joins two aligned shafts. One clamp screw is secure; the other is loose.",
+    "count": 1
+  },
+  {
+    "file": "house-extension.js",
+    "old": "The main drive is locked. Tighten the captive clamp screw first.",
+    "new": "The main drive is locked. The captive clamp screw is loose.",
+    "count": 1
+  },
+  {
+    "file": "house-extension.js",
+    "old": "The main drive is locked. A certified instrument is required.",
+    "new": "The main drive is locked. The certificate indicator is dark.",
+    "count": 1
+  },
+  {
+    "file": "house-extension.js",
+    "old": "The main drive is locked. Verify the reference timing first.",
+    "new": "The main drive is locked. The reference indicator is dark.",
+    "count": 1
+  },
+  {
+    "file": "house-extension.js",
+    "old": "The wrench is still engaged. Wait for it to withdraw before starting the drive.",
+    "new": "The wrench is still engaged with the clamp screw.",
+    "count": 1
+  },
+  {
+    "file": "house-extension.js",
+    "old": "Brake engaged. Release it before applying traction.",
+    "new": "The traction lever will not move; the brake is engaged.",
+    "count": 1
+  },
+  {
+    "file": "house-extension.js",
+    "old": "Independent Chapter 1 assignment complete.",
+    "new": "The Instrument House is back in service.",
+    "count": 1
+  },
+  {
+    "file": "house-extension.js",
+    "old": "Chapter 1 campaign complete.",
+    "new": "The Instrument House is back in service.",
+    "count": 1
+  },
+  {
+    "file": "cartography.js",
+    "old": "The datum table is out of alignment. Inspect the table and nearby records.",
+    "new": "The datum table is out of alignment; its seal remains lifted.",
+    "count": 1
+  },
+  {
+    "file": "cartography.js",
+    "old": "Survey Floor complete. The landing opens onto the Drafting Floor.",
+    "new": "The bearing is registered. The stair to the Drafting Floor is open.",
+    "count": 1
+  },
+  {
+    "file": "cartography.js",
+    "old": "Drafting Floor complete. The landing opens into the Ground Rotunda.",
+    "new": "The original traverse is sealed. The stair to the Ground Rotunda is open.",
+    "count": 1
+  },
+  {
+    "file": "cartography.js",
+    "old": "The overland departure is recorded. Inspect the service lock to reconsider it.",
+    "new": "The overland departure is recorded; the service hatch remains closed.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "One or both rail directions disagree with the survey slip. Use your selected reference consistently.",
+    "new": "One or both rails disagree with the survey slip and selected reference.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The second rail must start at the tip of the first.",
+    "new": "The rail junction is open; the second tail is not in the first tip’s socket.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The sight line misses the reference fiducial. Adjust the azimuth.",
+    "new": "The sight line misses the reference fiducial.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "Acquire the reference bearing before engaging the carriage.",
+    "new": "The bearing register is empty; the carriage remains locked.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The overland departure is already recorded. Inspect the service lock to reconsider it.",
+    "new": "The overland departure is already recorded; the service hatch is still closed.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The next survey suite is not yet open in this demo.",
+    "new": "There is no passage in that direction.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The shaft register is locked. Verify the signed displacement.",
+    "new": "The shaft latch is held by the unconfirmed passage register.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The overland gate is locked. Certify the area integrator.",
+    "new": "The overland gate is locked; the comparison seal is missing.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The stair is locked. Verify the original traverse.",
+    "new": "The stair is locked; the traverse seal is missing.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The stair is locked. Verify the bearing carriage.",
+    "new": "The stair is locked; the bearing seal is missing.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The stair is locked. Seat the datum seal in the Crown Rotunda.",
+    "new": "The stair is locked; the datum seal is missing.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "Seat the original strips head to tail, beginning at the datum.",
+    "new": "The original strips do not yet form a continuous trace.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "Original traverse matches, but the original field record must be recovered before sealing.",
+    "new": "The traverse matches, but the original record slot is empty.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "Seat the original R in the first arm and amended H in the second. The ordered cross product matters.",
+    "new": "The arm order disagrees with the engraved convention.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The projection slider misses the perpendicular foot. Check H · R divided by |R|.",
+    "new": "The projection slider misses the perpendicular foot.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The parallel carriage misses the projection. Check the dot product divided by the reference length.",
+    "new": "The parallel carriage misses the foot of the perpendicular.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "Both survey arms must be seated.",
+    "new": "One or both survey arm sockets are empty.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "Both certified tickets must be seated.",
+    "new": "One or both certificate slots are empty.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "Check the normal using the ordered vectors and right-hand rule.",
+    "new": "The normal points to the wrong side of the ordered plane.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The key fits, but the comparison interlock remains engaged. Complete the area integrator certification.",
+    "new": "The key fits, but the comparison seal is missing and the lock will not turn.",
+    "count": 1
+  },
+  {
+    "file": "cartography-model.js",
+    "old": "The service lock is open. Close this view and proceed through the hatch.",
+    "new": "The service lock is open; the hatch is free.",
+    "count": 1
+  },
+  {
+    "file": "cartography-mechanisms.js",
+    "old": "Return the +x pointer to the fixed east fiducial and seat the catch. The north arrow will then be +y.",
+    "new": "The fixed east fiducial and north arrow mark the reference ring. The catch follows the pointer.",
+    "count": 1
+  },
+  {
+    "file": "ground.js",
+    "old": "Next question: does the museum carriage register support either survey? Your departure and Research Journal have been saved. Close this record to enter the Museum of Motion.",
+    "new": "Does the Museum carriage register support either survey? Your departure and field record are saved.",
+    "count": 1
+  },
+  {
+    "file": "underground.js",
+    "old": "Withdraw the two captive keeper tabs, then lift the lid.",
+    "new": "Two captive keeper tabs hold the lid against its frame.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Use the passage survey to identify the intact service shaft.",
+    "new": "The fallen passage has cut off the return route. An intact shaft may lead onward.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "The shared comparison is certified. Choose a departure through exploration.",
+    "new": "The comparison is certified. The road and service passage lie beyond the tower.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Resolve the projected distances, certify the angle, and use both tickets to certify the oriented area.",
+    "new": "The two surveys disagree in direction. Establish the extent of that disagreement.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Recover the original field record, assemble the traverse and compare the amended trace.",
+    "new": "The original traverse and the amended survey are separate records.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Sight the reference fiducial, resolve the horizontal and vertical components, and verify the carriage.",
+    "new": "The bearing room preserves a sight line and its elevation record.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Recover the calibration instructions and seat the datum clamp to release the stair.",
+    "new": "The tower’s survey instruments share a common reference that has fallen out of alignment.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Verify datum A",
+    "new": "Datum reference",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Verify bearing B",
+    "new": "Bearing reference",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Verify original traverse R",
+    "new": "Original traverse",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Verify alignment comparison",
+    "new": "Survey comparison",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "The overland road and optional service passage are available after the common comparison.",
+    "new": "The overland gate and service hatch share the comparison seal.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Fit the shaft collar, verify the output interval and file the service certificate.",
+    "new": "The Instrument House is silent. Restore its scientific instruments and the tram’s power.",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "4 available investigations verified",
+    "new": "4 investigations verified",
+    "count": 1
+  },
+  {
+    "file": "ui.js",
+    "old": "Chapter 3 Museum of Motion is available after a recorded departure.",
+    "new": "The recorded departure leads toward the Museum of Motion.",
+    "count": 1
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "service-landing": {
+    "native_crop_px": [
+      627,
+      627
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "3dd1ae711f3a80e364e669fd1d35fbc812149721bf652d657d99c6f3749347d3",
+    "source": "Generated photographic-style 2x2 sheet; cropped without labels",
+    "crop_box": [
+      0,
+      0,
+      627,
+      627
+    ]
+  },
+  "west-gallery": {
+    "native_crop_px": [
+      627,
+      627
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "24b142a5878d6fe4bb0fc907077b5302270a5fb94330df34e6a0fd9a2ca51fbd",
+    "source": "Generated photographic-style 2x2 sheet; cropped without labels",
+    "crop_box": [
+      627,
+      0,
+      1254,
+      627
+    ]
+  },
+  "central-hall": {
+    "native_crop_px": [
+      627,
+      627
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "e1e9183684905fb39dde20579185b0721243728601b5154048369e0632b04b62",
+    "source": "Generated photographic-style 2x2 sheet; cropped without labels",
+    "crop_box": [
+      0,
+      627,
+      627,
+      1254
+    ]
+  },
+  "public-gallery": {
+    "native_crop_px": [
+      627,
+      627
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "647f5f5705ac7ebd15ef89aa6f27917ab61f1fb6ea3609f05978f8ca3569dbc5",
+    "source": "Generated photographic-style 2x2 sheet; cropped without labels",
+    "crop_box": [
+      627,
+      627,
+      1254,
+      1254
+    ]
+  }
+}

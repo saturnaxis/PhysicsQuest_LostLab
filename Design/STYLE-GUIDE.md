@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.17
+Last reviewed release: v0.3.20
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -144,7 +144,7 @@ Track remaining apparatus artwork and guidance placement in [DEVELOPMENT.md](DEV
 - For transition views, restore available native detail without reusing identical stair scenes; keep landscape assets proportionate and remap inspection regions to the actual contained image. Lower staircase (519 square), middle stair (542 square) and crossing (717 square) are recovered older original art; roof stair (850 square) is a crop, not a full independent replacement. The boarding interior and the four 623-square discovery rooms remain legacy artwork. Tower landing is now a dedicated native 1254-square image (v0.1.72). These limitations are not a requirement to delay Chapter 2. The forward cursor hotspot is the single disembark control.
 
 ### Interlock feedback
-- Do not silently disable the only physical action on a machine when a prerequisite is missing. A player may attempt the certification handle, but the mechanism must remain locked and explain exactly which prerequisite is missing in a local live status message. Update the message as each prerequisite is satisfied. A completed press remains stamped and cannot issue duplicate certificates.
+- Do not silently disable the only physical action on a machine when a prerequisite is missing. A player may attempt the certification handle, but the mechanism must remain locked and describe the observable local blockage in a live status message without giving the corrective action or its location. Update the message as each prerequisite is satisfied. A completed press remains stamped and cannot issue duplicate certificates.
 - Verify every environmental replacement against the fixed Instrument House floor plan, using genuine native detail and no baked-in UI or navigation arrows. Preserve the existing room art when generation fails to deliver a coherent replacement.
 
 ### Colored narrative bindings
@@ -225,11 +225,11 @@ Before writing a new widget, inspect the shared implementations in `src/js/ui.js
 - Precision contract: derive the full-precision reference model, then choose scenario values and display rules so a student using only displayed data can calculate an accepted result. Exhaustively test finite scenario combinations when feasible. Round at the documented step; compare using integer ticks or a justified tolerance. Never introduce a hidden calibration factor, mismatch of displayed values and expected answer, or arbitrary extra significant digits. In a vector investigation, state coordinate axes, angular reference and sense, signed components, units and reading precision; account for equivalent angles and reject physically invalid settings consistently.
 - Trial sequence: show the player's preset, execute the visible action, report the actual measurement or result, and make the next action available. Preserve a failed setting for correction, expose the relevant mismatch, and do not penalize exploratory attempts. Evidence receipts and journal values must derive from the same accepted result, not a second independently rounded calculation.
 - Tactile interaction: where appropriate use a physical key, movable part, layered cabinet, alignment reticle or lens investigation. At least two meaningful tactile/optical interactions per chapter are a design goal carried over from the earlier adventure interaction standard, not a requirement to manufacture extra mandatory puzzles. Use HTML/SVG/CSS and accessible equivalents. The existing caliper lens clones only noninteractive live artwork; any new lens must leave controls and IDs unique, follow the actual image on resize, and log an optional clue once after a deliberate scan.
-- Interlocks: allow a blocked physical attempt when safe in the simulation and report the exact missing item, input, reading or state in a live status. Distinguish failure, ready and completed states. Update status as requirements change; avoid silently inert controls, duplicate certificates, repeating acquisition, or animation that indicates success before the underlying model accepts it.
+- Interlocks: allow a blocked physical attempt when safe in the simulation and report the observable local held state or relevant physical mismatch in a live status, as a hint rather than an explicit solution. Distinguish failure, ready and completed states. Update status as requirements change; avoid silently inert controls, duplicate certificates, repeating acquisition, or animation that indicates success before the underlying model accepts it.
 
 ### 5. Local evidence, narrative and chapter closure
 
-- Keep at least three distinct inspectable clues per playable subarea across its views: (a) the physical data or observation; (b) the relationship/convention or operating procedure; (c) the tolerance, target or operational context. Not all clues need a new asset. Reuse paper backgrounds, a book or plate and furniture as anchors. Optional hints can be more explicit but essential facts must be available without the hints, external course notes, or the optional loupe.
+- Keep at least three distinct inspectable clues per playable subarea across its views: (a) the physical data or observation; (b) the relationship/convention or operating procedure; (c) the tolerance, target or operational context. Not all clues need a new asset. Reuse paper backgrounds, a book or plate and furniture as anchors. Optional hints may narrow the conceptual question without supplying the solution; essential facts must be available without the hints, external course notes, or the optional loupe.
 - Assign stable evidence IDs before drafting. Record observations only when the player has inspected them and verified results only when the trial succeeds. Separate witness claim, historical record, observation, formula, result and student working note. Never replace a student's own note during a migration. If historical wording changes, deliberately version the evidence or retain the original until revisited.
 - Use the shared `src/assets/paper/` families: blank/red/blue open books, field-paper, paper-scrap, sticky-note/torn/taped, stone-grain and trail-marker. Red/blue books have visible corresponding leather borders and ribbons on opened spreads; ordinary manuals remain neutral. Paper on a trail post must look nailed to weathered wood; statue messages remain stone. Use readable live ink and MathML/formulas; no generated letters or quantitative data on an asset. Paper texture must not repeat conspicuously or reduce contrast.
 - Maintain the Harlan–Vale conflict as an investigation of evidence, not a predetermined good/evil choice. Director **Harlan** is the Red Book author; Dr. M. Vale the Blue Book author. Preserve their disagreements over timing and alignment. Unit 1 restores infrastructure and yields no portal core. The optional bezel inscription hints east without specifying the island or underwater destination. Do not reveal later geography, recovery locations or the culprit prematurely. The original story bible remains the separate developer-facing authority for long-range narrative decisions.
@@ -483,7 +483,7 @@ Include books, private memoranda, official records, technical folios and gated e
 
 ### v0.3.10 — Contrast, grouping and interlock clarity
 
-Group registers by scientific purpose, preserve natural artwork aspect ratios, and check actual computed foreground contrast on both light paper and dark apparatus. If a correct numerical prediction is blocked by an independent physical prerequisite, show the missing prerequisite directly and keep documentary evidence separate from feedback.
+Group registers by scientific purpose, preserve natural artwork aspect ratios, and check actual computed foreground contrast on both light paper and dark apparatus. If a correct numerical prediction is blocked by an independent physical prerequisite, show the observable interlock state as a hint, without prescribing a setting or action, and keep documentary evidence separate from feedback.
 
 ### v0.3.12 — Register group separation
 Use subtle vertical dividers and spacing between adjacent scientific register groups; when groups wrap, use horizontal separation as appropriate. Preserve readable labels and independent cylinder controls.
@@ -502,3 +502,16 @@ Photographic replacements must be inspected against actual prop bounds. Preserve
 
 ### v0.3.17 — room-specific image registration
 Use inspected door bounds per room, retaining fixed topology and the bottom-edge reverse convention. Preserve supplied photographic plates when regenerating illustrations. Record native crop resolution separately from delivered image dimensions. Promotional sheets are not game assets.
+
+### Chapter 3 interlock audit (v0.3.18)
+- Never silently ignore a visible navigation action because a temporary inventory object is seated. Provide explicit, safe withdrawal and return without destroying progress; retain all operational interlocks for boarding/departure. Working Notes and the route map identify external transition locations rather than the last interior room.
+
+### Discovery-oriented feedback (integrated v0.3.19)
+Report observed physical state, measured disagreement or a conceptual question. Never turn automatic feedback into a checklist of actions, exact settings, a room destination or a solution. Keep control labels and accessibility text clear; separately discovered plates and notebooks may give operating procedures, conventions and actual data. Display combined interval readiness rather than highlighting each correct endpoint individually. Safe inventory retrieval/return, certificate acceptance, and navigation status remain explicit actions or confirmations. Preserve all progression gates, original evidence and numerical contracts.
+
+
+### Player-facing terminology
+Use concrete names for physical actions and observed states (e.g., Check track alignment, Insert timing module, Engage departure mechanism). Do not surface implementation terms, internal IDs, version plans, placeholders, or test terminology in story-facing UI. Technical scientific terms and authentic operating plates remain appropriate. Distinguish control labels from hints: label what a control does, report observable consequences, and reserve the reasoning and solution for discovery. Journal and map labels must use in-world names.
+
+### Consistency review at unit boundaries
+Back-propagate new player-facing and discovery standards to earlier chapters while retaining content locks, evidence IDs, historical records, scientific precision and routes. Distinguish observed physical states, explicit control labels and optional discovered operating instructions. Record cosmetic and verification limitations rather than reopening locked chapters.

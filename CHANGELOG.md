@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.20 — Prologue and Early Chapter Consistency Audit
+
+- Back-propagate discovery-oriented feedback and player-facing wording to the Prologue and Chapters 1–2; preserve documentary evidence, scientific models, puzzle topology and checkpoints.
+- Retain Chapter 4 as frozen; integrate all v0.3.19 changes.
+
+## 0.3.19 — Public Galleries and Player-Facing Language
+
+- Replace four public-gallery backgrounds and register doors and exhibit targets.
+- Integrate the cumulative Chapter 3 discovery feedback and player-facing language patch; preserve scientific models and checkpoints.
+
+## 0.3.18 — Museum Mechanics Audit and Railway Return
+
+- Repair the platform return when the timing module is docked: the explicit recovery-and-return action restores the module to the satchel and returns to Dispatch without losing progress.
+- Explain blocked boarding and specific railway commissioning prerequisites; use the actual railway location in the route map and Working Notes. Improve wayside cylinder accessibility.
+- Audit all Chapter 3 investigations and travel transitions, with additional platform-return regression coverage. Preserve numerical contracts, topology, art and earlier chapters.
+
 ## 0.3.17 — Museum Arrival Artwork and Navigation Registration
 
 - Replace four arrival plates (front, vestibule, service entrance, service stair) with cropped photographic-style artwork; register each north passage against its own image.

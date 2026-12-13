@@ -4,7 +4,7 @@ const houseStage = VERSION.startsWith('0.1.') ? Number(VERSION.split('.')[2]) : 
 const activeHouseKey = 'lost-laboratory-active-house';
 const houseSessions = new Map();
 let houseState = null;
-const houseGoals = ['Fit and install the reference clock collar', 'Calibrate the timing controller', 'Issue the instrument certificate', 'Restore the generator', 'Take the tram to Cartography Tower'];
+const houseGoals = ['Restore the reference clock', 'Restore the timing reference', 'Certify the instruments', 'Restore the generator', 'Reach Cartography Tower'];
 const houseDetail = $('houseDetail');
 $('closeHouseDetail').onclick = () => houseDetail.close();
 
@@ -354,9 +354,10 @@ function houseEvidence(id) {
 }
 function houseFeedback(id, result) {
     const output = $(id);
-    output.textContent = result?.text ?? '';
+    const text = (result?.text ?? '').replace(' Take the right-hand stair to the certification press.','');
+    output.textContent = text;
     output.className = 'feedback' + (result ? result.ok ? ' good' : ' bad' : '');
-    if(result?.prerequisite&&!result.ok)showPrerequisite(result.prerequisite,result.text);
+    if(result?.prerequisite&&!result.ok)showPrerequisite(result.prerequisite,text);
 }
 // Click handlers keep trials available in embedded previews that block form submission.
 function bindHouseForm(id, run) {
@@ -397,7 +398,7 @@ function houseFit() {
           <p id="houseFitResult" role="status"></p></div>
         </form><span id="heldCollar" class="held-collar" aria-hidden="true" hidden></span>`);
     houseFeedback('houseFitResult', houseState.collarPacked && !houseState.clockCollarInstalled
-        ? {ok:true, text:'Collar stowed. Use the back arrow to descend to the Clock Hall and open the lower service hatch.'}
+        ? {ok:true, text:'Collar stowed in the Field Satchel. Its bore matches the tested shaft.'}
         : houseState.lastFit);
     const take = $('takeCollar');
     take.hidden = !solved || houseState.clockCollarInstalled !== false;
@@ -405,11 +406,11 @@ function houseFit() {
     take.onclick = () => {
         if (!houseState.fit || houseState.collarPacked) return;
         houseState.collarPacked = true;
-        houseLog('Milestone', 'Collar packed', 'Collar stowed. Use the back arrow to descend to the Clock Hall and open the lower service hatch.');
+        houseLog('Milestone', 'Collar packed', 'Collar stowed in the Field Satchel. Its bore matches the tested shaft.');
         stationAmbient.cue('detent');
         take.textContent = 'Collar in Field Satchel';
         take.disabled = true;
-        houseFeedback('houseFitResult', {ok:true, text:'Collar stowed. Use the back arrow to descend to the Clock Hall and open the lower service hatch.'});
+        houseFeedback('houseFitResult', {ok:true, text:'Collar stowed in the Field Satchel. Its bore matches the tested shaft.'});
         $('houseFitResult').focus();
         updateHouseRoom();
     };
@@ -531,7 +532,7 @@ function openReferenceClock() {
     const seat = () => {
         if (!install || install.disabled || !houseState.clockCabinetOpen || houseState.clockCollarInstalled) return;
         houseState.clockCollarInstalled = true;
-        $('clockServiceStatus').textContent = 'The collar seats. The clock ticks steadily. Use the open arch ahead and climb to the Fitting Workshop, then turn right toward the Timing staircase.';
+        $('clockServiceStatus').textContent = 'The collar seats. The clock ticks steadily; the timing input begins to pulse.';
         houseLog('Milestone', 'Reference clock repaired', 'Installed collar ' + houseState.fit.collar + ' on the clock shaft.');
         install.disabled = true;
         $('clockSecret').hidden = false;
@@ -649,7 +650,7 @@ function houseTime() {
         }
         const measured = fmt(result.measured / 100) + ' s';
         $('pulseRegister').classList.remove('pulse-running'); void $('pulseRegister').offsetWidth; $('pulseRegister').classList.add('pulse-running');
-        const text = result.accepted ? `Measured ${measured}. The prediction agrees and the reference relay locks in. Take the right-hand stair to the certification press.`
+        const text = result.accepted ? `Measured ${measured}. The prediction agrees, the reference relay locks in, and a timing slip emerges.`
             : `Measured ${measured}. ${result.meetsTarget ? 'The interval meets the service target.' : 'The relay remains out of cadence.'} ${result.predictionMatches ? 'The prediction agrees with the measurement.' : 'The prediction differs from the measurement.'}`;
         const comparison = $('pulseComparison');
         comparison.hidden = false;
@@ -714,13 +715,13 @@ function referenceCaseMarkup() {
       <div class="reference-instruments" role="group" aria-label="Reference instruments">${HousePhysics.referenceInstruments.map(item=>`<button type="button" data-reference-instrument="${item.id}" aria-pressed="${Boolean(houseState.uncertaintyPassed&&item.id==='micrometer')}" ${houseState.uncertaintyPassed?'disabled':''}><svg viewBox="0 0 360 174" aria-hidden="true">${referenceToolArtwork(item.id)}</svg><strong>${item.name}</strong><span>Resolution ${item.resolution} mm</span><span>u = ${item.uncertainty.toFixed(2)} mm</span></button>`).join('')}</div>
       ${referenceWorkstation()}
       <button type="button" id="referenceTrial" class="mechanical-handle" ${houseState.uncertaintyPassed?'disabled':''}>Seat instrument and check specification</button>
-      <p id="referenceResult" class="feedback ${houseState.uncertaintyPassed?'good':''}" role="status">${houseState.uncertaintyPassed?'Reference case passed: precision micrometer, u = 0.01 mm.':''}</p>
+      <p id="referenceResult" class="feedback ${houseState.uncertaintyPassed?'good':''}" role="status">${houseState.uncertaintyPassed?'Reference accepted: precision micrometer, u = 0.01 mm.':''}</p>
       <details id="uncertaintyExtension" ${houseState.uncertaintyPassed?'':'hidden'}><summary>Optional: inspector’s clearance calculation</summary>
         <div class="doc-scrap">Independent standard uncertainties: u<sub>C</sub> = √(u<sub>bore</sub>² + u<sub>shaft</sub>²). Use the stated decision rule: release the separate specimen only when the entire C ± u<sub>C</sub> interval is inside 0.05–0.15 mm. This is a one-standard-uncertainty screening rule, not a guarantee of conformance.</div>
         <p>Bore: 25.10 mm, u = 0.02 mm. Shaft: 25.00 mm, u = 0.01 mm.</p>
         <label for="clearanceU">Combined standard uncertainty (mm), round to 0.01 mm</label><input id="clearanceU" type="text" inputmode="decimal" maxlength="6" ${houseState.uncertaintyExtension?'value="0.02" disabled':''}>
         <div class="reference-decision"><button type="button" data-uncertainty-decision="release" ${houseState.uncertaintyExtension?'disabled':''}>Release reference specimen</button><button type="button" data-uncertainty-decision="hold" ${houseState.uncertaintyExtension?'disabled':''}>Hold reference specimen</button></div>
-        <p id="uncertaintyResult" class="feedback ${houseState.uncertaintyExtension?'good':''}" role="status">${houseState.uncertaintyExtension?'Optional screening passed.':''}</p>
+        <p id="uncertaintyResult" class="feedback ${houseState.uncertaintyExtension?'good':''}" role="status">${houseState.uncertaintyExtension?'Specimen accepted.':''}</p>
       </details>
     </section>`;
 }
@@ -749,10 +750,10 @@ function bindReferenceCase() {
 function pressReadiness(state) {
     if (state.certified) return {ready:false, missing:[], message:'Certificate stamped · Released for service.'};
     const missing=[];
-    if (!state.uncertaintyPassed) missing.push('Seat a reference instrument that meets the 0.02 mm uncertainty limit and check its specification');
-    if (!state.fitSlip) missing.push('Insert the verified fitting slip');
-    if (!state.timeSlip) missing.push('Insert the verified timing slip');
-    return {ready:missing.length===0,missing,message:missing.length?'Press locked — '+missing.join('. ')+'.':'Press ready — pull the wooden handle to stamp the certificate.'};
+    if (!state.uncertaintyPassed) missing.push('The reference instrument has not passed its check');
+    if (!state.fitSlip) missing.push('The fitting slip slot is empty');
+    if (!state.timeSlip) missing.push('The timing slip slot is empty');
+    return {ready:missing.length===0,missing,message:missing.length?'Press locked — '+missing.join('. ')+'.':'All three catches are free; the press is ready.'};
 }
 function updatePressReadiness(attempted=false) {
     const readiness=pressReadiness(houseState),caption=$('pressCaption'),handle=$('houseCertify');
@@ -768,7 +769,7 @@ function houseCertify() {
     const fit = houseState.clockCollarInstalled && houseState.fit && HousePhysics.fit(spec, houseState.fit.collar);
     const timing = houseState.timing && HousePhysics.time(spec, houseState.timing.divider, houseState.timing.predicted);
     openHouseDetail('Instrument certification press', `
-        ${referenceCaseMarkup()}<div id="housePress" class="house-press" data-certified="${Boolean(houseState.certified)}"><p class="machine-legend">Load both verified slips and pass the reference check. Pull the wooden handle to stamp.</p><div class="press-workstation">${pressArtwork()}<button type="button" class="press-lever-target" id="houseCertify" aria-describedby="pressCaption" aria-label="Pull seal press" title="Pull seal press" ${houseState.certified ? 'disabled' : ''}></button></div><p class="press-caption" id="pressCaption" role="status">${esc(pressReadiness(houseState).message)}</p><div class="lab-receipt-stack">
+        ${referenceCaseMarkup()}<div id="housePress" class="house-press" data-certified="${Boolean(houseState.certified)}"><p class="machine-legend">Instrument certification · reference check · fitting and timing slips</p><div class="press-workstation">${pressArtwork()}<button type="button" class="press-lever-target" id="houseCertify" aria-describedby="pressCaption" aria-label="Pull seal press" title="Pull seal press" ${houseState.certified ? 'disabled' : ''}></button></div><p class="press-caption" id="pressCaption" role="status">${esc(pressReadiness(houseState).message)}</p><div class="lab-receipt-stack">
           ${slipSlot('fitSlip', 'Fitting slip', fit?.accepted)}
           ${slipSlot('timeSlip', 'Timing slip', timing?.accepted)}
         </div>
@@ -939,7 +940,7 @@ const houseActions = {'clock-service':openReferenceClock, fit: houseFit, time: h
     generator: openGenerator, tram: openTram, towernote: showTowerArrival, ...discoveryActions};
 const houseRepairViews = {
     'timing-workshop': ['timing', 'The timing comparison has not been verified.', 'The timing comparison is verified; the reference register is ready.'],
-    'generator-room': ['generator', 'The generator shaft is stopped. Inspect the coupling.', 'The coupled shafts are turning together and the supply lamp is lit.'],
+    'generator-room': ['generator', 'The generator shaft is stopped; the drive sleeve is motionless.', 'The coupled shafts are turning together and the supply lamp is lit.'],
     'tram-platform': ['generator', 'The tram cabin is unpowered.', 'The tram cabin is lit and the wet rails reflect its light.']
 };
 function houseRepairOverlay(room) {
@@ -963,7 +964,7 @@ function updateHouseRoom() {
     scene.classList.toggle('tram-powered', Boolean(houseState.generator));
     scene.dataset.certified=String(Boolean(houseState.certified));
     $('houseRoomStatus').textContent = room === 'clock-hall'
-        ? installed ? 'The reference clock beats steadily.' : 'The reference clock skips beats. Inspect the lower service hatch.'
+        ? installed ? 'The reference clock beats steadily.' : 'The reference clock skips beats; an irregular rattle comes from below.'
         : room === 'timing-workshop' && !installed ? 'No input pulses reach the timing wheel.' : done ? status : '';
     const carried = $('carriedCollar');
     carried.hidden = !houseState.collarPacked || Boolean(installed);
@@ -1036,7 +1037,7 @@ function renderHouse() {
             const action = target.dataset.houseTarget;
             if (target.dataset.houseExit && target.getAttribute('aria-disabled')==='true') {
                 const destination=target.dataset.houseExit;
-                $('houseRoomStatus').textContent=destination==='generator-room'?'The green door is locked. Complete the certification press first.':destination==='stair-to-tram-platform'?'The roof access is locked. Secure the coupling and engage the main drive first.':'This passage is not ready for service.';
+                $('houseRoomStatus').textContent=destination==='generator-room'?'The green door is locked. Its certificate catch is still engaged.':destination==='stair-to-tram-platform'?'The roof access is locked. The supply indicator is dark.':'This passage is not ready for service.';
                 stationAmbient.cue('latch');
                 showPrerequisite('Passage locked',$('houseRoomStatus').textContent);
                 return;

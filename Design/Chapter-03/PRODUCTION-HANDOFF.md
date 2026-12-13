@@ -33,3 +33,11 @@ See `Design/Chapter-03/VISUAL-316.md` and `ART-316-PROVENANCE.json`. First half 
 
 ## Current schedule supersession (v0.3.17)
 Use `FOCUSED-PRODUCTION-ROADMAP.md` for the current schedule and `VISUAL-317.md` for delivered work and blockers. Earlier schedules above are historical.
+
+
+## v0.3.18 — Museum mechanics audit (current schedule)
+The platform return is available before departure even with a seated module; the explicit withdrawal-and-return action safely recovers it. See `Design/Chapter-03/MECHANICS-AUDIT-318.md` and `FOCUSED-PRODUCTION-ROADMAP.md` (in Chapter-03). Next: v0.3.19 finish four public gallery plates; v0.3.20 research rooms; v0.3.21 railway environments/cinematics; v0.3.22 mechanical motion/audio; v0.3.23 acceptance. Preserve existing topology, contracts, artwork, and all earlier chapters.
+
+
+## v0.3.20 schedule update
+Current schedule: see `FOCUSED-PRODUCTION-ROADMAP.md`. Earlier chapter consistency pass delivered; next research rooms and apparatus artwork (v0.3.21).
