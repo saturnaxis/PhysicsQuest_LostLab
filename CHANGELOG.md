@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.21 — Railway Drive Discovery and Outstanding Audit
+
+- Link the Workshop shaft to departure gear through the existing dispatch record and service sketch; retain physical feedback and correct collar rotation labels.
+- Complete Survey, Drafting and Ground Floor browser regressions at all 13 configured viewports without restoring retired clues; add remaining journal display labels, fix inspection grille overflow, and verify early full-media handoff.
+
 ## 0.3.20 — Prologue and Early Chapter Consistency Audit
 
 - Back-propagate discovery-oriented feedback and player-facing wording to the Prologue and Chapters 1–2; preserve documentary evidence, scientific models, puzzle topology and checkpoints.

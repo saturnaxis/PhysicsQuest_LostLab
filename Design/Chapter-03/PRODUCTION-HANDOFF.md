@@ -41,3 +41,6 @@ The platform return is available before departure even with a seated module; the
 
 ## v0.3.20 schedule update
 Current schedule: see `FOCUSED-PRODUCTION-ROADMAP.md`. Earlier chapter consistency pass delivered; next research rooms and apparatus artwork (v0.3.21).
+
+## v0.3.21 update — corrective release
+See `AUDIT-321.md` and `FOCUSED-PRODUCTION-ROADMAP.md`. The Workshop drive link is discoverable in MO-C19; preserve the clue and correct rotation labels during artwork production. The next release is v0.3.22, research rooms and scientific apparatuses. All 13 outstanding Tower viewport regressions passed; full-media Museum replay timed out.

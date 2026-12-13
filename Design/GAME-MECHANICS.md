@@ -153,3 +153,6 @@ Use concrete names for physical actions and observed states (e.g., Check track a
 
 ## Earlier chapter consistency review (v0.3.20)
 Physical interlock feedback must not prescribe the next room or exact solution. Retain optional graduated journal hints, scientific references and clear physical control names; preserve the content locks and checkpoint contracts. See `EARLY-CONSISTENCY-AUDIT-320.md`.
+
+## Remote mechanical dependencies (v0.3.21)
+An out-of-room prerequisite must be discoverable through an existing physical connection or documentary clue, not just a generic held lamp. Describe the equipment and its relationship to the local machine; do not reveal the actuator setting or solution sequence. Preserve interlocks, and verify the blocked state, return path, recovery of carried objects, and success after the player independently restores the remote machine. The Museum dispatch document and Workshop shaft are the reference example.

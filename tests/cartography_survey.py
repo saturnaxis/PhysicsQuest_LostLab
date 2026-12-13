@@ -20,9 +20,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  file=Path(tmp)/'legacy.json';file.write_text(json.dumps(dict(format='lost-laboratory-checkpoint',version=5,gameVersion='0.2.04',activeArea='cartography-tower',progress=legacy)))
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  for w,h in [(1280,800),(844,390),(390,844)]:
+  if os.environ.get("LAB_VIEWPORT") and w!=int(os.environ["LAB_VIEWPORT"]):continue
   q=b.new_page(viewport={'width':w,'height':h},accept_downloads=True,reduced_motion='reduce',has_touch=w<1000);q.set_default_timeout(8000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
   if os.environ.get('LAB_EMBEDDED_TEST')=='1':
-   html=(root/'dist/index.html').read_text().replace('<head>','<head><script>const mem={};Object.defineProperty(window,"localStorage",{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=String(v),removeItem:k=>delete mem[k]}})</script>',1);q.set_content(html,timeout=30000)
+   html=Path(os.environ.get('LAB_TEST_HTML',str(root/'dist/index.html'))).read_text().replace('<head>','<head><script>const mem={};Object.defineProperty(window,"localStorage",{value:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=String(v),removeItem:k=>delete mem[k]}})</script>',1);q.set_content(html,timeout=30000)
   else:q.goto((root/'dist/index.html').as_uri(),timeout=20000)
   def click(s):
    q.locator(s).click()

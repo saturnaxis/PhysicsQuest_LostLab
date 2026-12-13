@@ -362,7 +362,7 @@ function renderJournal(book, initial = 'evidence') {
     if (currentBook) setupJournalHints();
     const sections = { evidence: [], experiments: [], notes: [], formulas: formulaPages(area, progress) };
     const done = isHouse ? houseDone(progress) : progress.done;
-    const towerTitles={'ct-datum-v1':'Datum certificate','ct-bearing-v1':'Bearing certificate','ct-traverse-v1':'Original traverse certificate','ct-comparison-v1':'Survey comparison certificate','ct-escape-v1':'Service passage certificate','ct-departure-v1':'Departure record'};
+    const towerTitles={'ct-datum-v1':'Datum certificate','ct-bearing-v1':'Bearing certificate','ct-traverse-v1':'Original traverse certificate','ct-comparison-v1':'Survey comparison certificate','ct-escape-v1':'Service passage certificate','ct-departure-v1':'Departure record','ct-draft-relay-v1':'Projection relay inspection','ct-draft-c-v1':'Original survey strip','ct-draft-h-v1':'Amended survey strip','ct-projection-v2':'Projection certificate','ct-angle-v2':'Angular certificate','ct-collapse-v1':'Passage collapse record','ct-departure-reconsidered-v1':'Departure reconsidered','ct-service-key-v1':'Service key','ct-vale-access-v1':'Vale’s access record','ct-vault-copy-v1':'Original vault copy'};
     progress.entries.forEach((entry, index) => {
         const category = ['Observation','Witness claim','Historical record'].includes(entry.kind) ? 'evidence' : 'experiments';
         const contents = entry.kind === 'Receipts'

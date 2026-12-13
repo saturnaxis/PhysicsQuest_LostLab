@@ -1,4 +1,27 @@
-# Rolling release handoff — v0.3.20
+# Rolling release handoff — v0.3.21
+
+# v0.3.21 — Railway Drive Discovery and Outstanding Audit
+
+Baseline: clean extraction of v0.3.20 source archive. This corrective release precedes the research-room artwork pass to keep scope focused. No media, scientific model, room topology, evidence IDs, save schema or locked puzzle content changed. Chapter 4 remains frozen. Unity remains excluded.
+
+## Changes
+- The existing dispatch document MO-C19 now identifies the keyed transmission in the Inventor’s Workshop as the source of the railway departure drive. Its paper service sketch shows the connection, not the collar orientation, route selection or solution sequence. Existing checkpoints use the updated clue content because the journal resolves the same evidence ID to live text. The Workshop maintenance slip MO-C18 distinguishes the shaft from the recorder. Local feedback refers to the Workshop shaft and still reports the physical state. No new clue or gate.
+- The collar drawing uses a negative SVG rotation for positive model detents. The clockwise/anticlockwise buttons and keyboard handlers now correspond to the visible direction, preserving the original saved angle convention and valid detent. Tests updated to verify both directions, blocked seating and successful latching.
+- Remaining Cartography Tower journal record titles are translated to natural labels at render time; persisted record IDs/CSV data remain unchanged. The Ground Floor browser test now expects the actual certificate label rather than an internal ID. Survey and Ground test harnesses accept reduced-media HTML and the Survey test accepts a viewport selector.
+- The early chapter layout audit detected inspection grille overflow at 1280×720 (771px content in 654px dialog). Constrain the closed grille photograph while retaining its aspect ratio and proportional hotspots; retest gives 617px content in a 617px dialog. Phone layout unchanged.
+- Add a governing principle for discoverable remote mechanical dependencies in Style Guide and Game Mechanics.
+
+## Verified
+- 217/217 automated Node tests; version and build pass.
+- Survey Floor: 1280×800, 844×390, 390×844; all 3 pass. Drafting Floor: 1280×800, 844×390, 390×844, 667×375, 360×640; all 5 pass. Ground Floor: same 5; all pass. Reduced-media standalone, simulated localStorage, genuine migrated prior-floor checkpoints, actual UI actions, receipts, wrong-answer/interlock handling, checkpoint export/import and departure. No retired clue restored.
+- Full-media Arrival Hall through Pantheon Walk, complete Instrument House, sky tram, Chapter 2 datum, resume and assignment isolation: passed using Chromium set_content with simulated localStorage; run before final CSS-only grille sizing correction. The grille-specific layout retest passed after that correction.
+- Early layout test: 60 measured dialog states over 4 viewports (1280×720, 1024×768, 820×1180, 390×844), plus note/margin and control checks; no horizontal overflow; all wide required dialogs fit after grille correction. Reduced-media test fixture; portrait phone may scroll.
+- Museum platform browser: dispatch sketch accessible and readable ink, module docked, drive held, failed commissioning, blocked boarding, checkpoint restoration, safe return and onward Museum navigation; passed. Railway browser: both rotation directions and complete control walkthrough, 20 responsive layout checks, both wayside reviews and final checkpoint; passed. Reduced-media fixture, valid predecessor state.
+
+## Still outstanding / not claimed
+- Final full-media Museum replay was attempted but timed out before reporting any stages. Previous v0.3.19 full-media campaign remains historical evidence, not a new v0.3.21 pass. The new focused railway tests pass; full-media replay should be repeated at final acceptance.
+- Full-media uninterrupted campaign across the entire Tower and both Museum arrivals has not been performed in this release; individual Tower floors have passing reduced-media regressions with predecessor checkpoints. The existing underground and both arrival-route regressions from previous releases are retained.
+- Physical phone/tablet testing, student completion time, final artwork sightline/native detail, audio, complete campaign and live GitHub deployment remain acceptance tasks. Chapter 4 remains frozen. No research-room or railway artwork produced here: 9/17 Museum photographic candidates remain; eight research rooms and close-ups shift to v0.3.22, railway art v0.3.23, mechanical motion/sound v0.3.24, Unit 1 acceptance v0.3.25.
 
 # v0.3.20 — Prologue and Early Chapter Consistency Audit
 

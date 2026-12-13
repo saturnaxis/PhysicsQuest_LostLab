@@ -2948,3 +2948,8 @@ body {
 .mo-detail .mo-review-paper text{fill:#443827;font-weight:500}
 
 .mo-folio-content.has-study{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;align-items:center}.mo-folio-content p{margin:0}.mo-folio-study{margin:0;padding:0;color:#58442e}.mo-folio-study svg{width:100%;height:auto;display:block;max-height:170px}.mo-folio-study svg text{font:12px Georgia,serif;fill:#513f2a;stroke:none}.mo-folio-study figcaption{font:.78rem Georgia,serif;color:#58442e;text-align:center;margin-top:.2rem}@media(max-width:600px){.mo-folio-content.has-study{grid-template-columns:1fr}.mo-folio-study{width:min(100%,280px);margin:auto}}
+
+/* Dispatch maintenance sketch: dark ink on paper, independent of instrument legends. */
+.mo-detail .mo-service-sketch{display:block;width:100%;max-width:480px;height:auto;margin:.65rem auto}.mo-detail .mo-service-sketch text{fill:#594a32;font-size:13px}
+/* Keep the closed inspection grille's photographic aspect ratio within a laptop dialog. */
+@media(min-width:760px){.rear-grille[data-open=false] .photo-grille-face{width:min(100%,850px,calc(171.8dvh - 330px));margin-inline:auto}}

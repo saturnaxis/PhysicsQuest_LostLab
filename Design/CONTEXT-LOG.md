@@ -163,3 +163,6 @@ Four arrival candidates shipped; four public galleries remain open. User split p
 Creator reported Return to Museum failed. Reproduced silent rejection while the module was seated; added explicit safe withdrawal and return, board/commission feedback, railway location reporting, and review cylinder accessibility. No numerical or artwork changes. See current verification and focused production roadmap.
 
 | v0.3.20 | Chapter 3 / early consistency | Not available / not available / not available | High (qualitative) | Cumulative source packaged, current production roadmap and acceptance limitations documented. | `RELEASE-HANDOFF.md` |
+
+## v0.3.21 — Railway Drive Discovery and Outstanding Audit
+Context measurement: not available. Baseline v0.3.20; preserve numeric cumulative releases. Existing dispatch sketch and Workshop clue now establish physical relationship; correct collar directions, close 13 Tower viewport replays, early layout and journal title corrections. Full-media Museum attempt timed out. Remaining artwork intentionally moved one version; see Chapter-03/AUDIT-321.md and FOCUSED-PRODUCTION-ROADMAP.md.

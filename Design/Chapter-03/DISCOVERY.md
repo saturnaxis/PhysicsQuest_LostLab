@@ -20,8 +20,8 @@ Clue distinctiveness (v0.2.34) is binding. One physical document per entry, not 
 | MO-C15 | archive | signed red file in drawer | Harlan's concern about clock reference | optional witness |
 | MO-C16 | archive | blue folio on shelf | Vale's observation of shutter before mark | optional witness |
 | MO-C17 | archive | trace jacket in separate cabinet slot | retained configuration record (incline vs level) but stamps not on common timebase | optional corroboration |
-| MO-C18 | workshop | bench maintenance slip | storage history and why recorder cover was secured | optional context; no duplicate instructions |
-| MO-C19 | dispatch | folded dispatch document | onward destination land route interruption; no coast reveal | chapter completion context |
+| MO-C18 | workshop | bench maintenance slip | storage history, recorder keeper, and identification of the adjacent shaft as railway equipment | optional context; no duplicate instructions |
+| MO-C19 | dispatch | folded dispatch document | onward destination, land route interruption, and Workshop-to-platform service sketch; no coast reveal | chapter completion context |
 | MO-C20 | west-gallery | escapement model behind glass | optional hand-cranked motion demonstration: angle clock period is not measured gate time | optional physical curiosity, no record unless deliberately inspect |
 | MO-C21 | library | motion manual, neutral leather | optional separate symbolic example: constant v and nonuniform v in plots | optional extension; no identical numerical example |
 | MO-C22 | level-track | engraved local supply plate | supply, return and isolator sequence | operation (MO-S2) |

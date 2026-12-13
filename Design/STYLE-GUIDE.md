@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.20
+Last reviewed release: v0.3.21
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -29,6 +29,8 @@ Use the Instrument House (Chapter 1, v0.1.75) as the primary reference for new a
 - Ground the title screen in the setting. The Arrival Hall illustration frames the starting choices with warm light and a compact brass title plate.
 
 ## Clues, books, and journals
+
+- When an interlock depends on machinery in another room, establish the physical connection through an inspectable service document, labeled pipe/shaft, or other in-world evidence available before the gate. Local feedback identifies the affected system, not the sequence or numerical solution. Verify the remote dependency on a first visit and after checkpoint restoration.
 
 - Use faded, lightly stained sticky-note artwork with small tears and worn or curled edges. Assign variants consistently by location, preserve clean central text margins, and render legible ink separately from the paper surface. Do not expose hidden clues or replace hotspots with visible boxes.
 
