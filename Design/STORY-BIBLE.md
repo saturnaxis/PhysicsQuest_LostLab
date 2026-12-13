@@ -74,3 +74,6 @@ The [documentary audit](WORKSPACE-AUDIT-308.md) records the current Tower eviden
 
 ## Museum v0.3.09 — current acceleration record
 The current run from rest establishes constant acceleration and the instantaneous velocity at the marked time, not the earlier demonstration trigger. The trace jacket carries the current trial stamp; its provenance is separate from the earlier configuration record. No new culpability, motive, date or causal sequence is established.
+
+## v0.3.14 — Railway and wayside evidence
+The Museum was a transportation instrument testing facility. Current commissioning restores local departure control, not the entire historical network. Present-day train stops at wayside; Harlan’s precautionary notice, Vale’s note and unsigned keeper log are separate historical evidence, not proof of the film’s cause. The missing continuation page and recurring Pantheon motifs remain unexplained. Town station is distinct from the Coastal Signal Station.

@@ -1,0 +1,308 @@
+[
+  {
+    "room": "front-entry",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 1,
+    "missedCenters": []
+  },
+  {
+    "room": "vestibule",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 2,
+    "missedCenters": []
+  },
+  {
+    "room": "service-entry",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 1,
+    "missedCenters": []
+  },
+  {
+    "room": "service-stair",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 2,
+    "missedCenters": []
+  },
+  {
+    "room": "service-landing",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 2,
+    "missedCenters": []
+  },
+  {
+    "room": "west-gallery",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 4,
+    "missedCenters": []
+  },
+  {
+    "room": "central-hall",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 4,
+    "missedCenters": []
+  },
+  {
+    "room": "public-gallery",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 5,
+    "missedCenters": []
+  },
+  {
+    "room": "library",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 4,
+    "missedCenters": []
+  },
+  {
+    "room": "archive",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 5,
+    "missedCenters": []
+  },
+  {
+    "room": "workshop",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 4,
+    "missedCenters": []
+  },
+  {
+    "room": "level-track",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 7,
+    "missedCenters": []
+  },
+  {
+    "room": "incline-hall",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 7,
+    "missedCenters": []
+  },
+  {
+    "room": "trace-room",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 6,
+    "missedCenters": []
+  },
+  {
+    "room": "drop-lab",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 6,
+    "missedCenters": []
+  },
+  {
+    "room": "synchronizer",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 7,
+    "missedCenters": []
+  },
+  {
+    "room": "dispatch",
+    "viewport": [
+      1280,
+      720
+    ],
+    "targets": 2,
+    "missedCenters": []
+  },
+  {
+    "room": "front-entry",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 1,
+    "missedCenters": []
+  },
+  {
+    "room": "vestibule",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 2,
+    "missedCenters": []
+  },
+  {
+    "room": "service-entry",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 1,
+    "missedCenters": []
+  },
+  {
+    "room": "service-stair",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 2,
+    "missedCenters": []
+  },
+  {
+    "room": "service-landing",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 2,
+    "missedCenters": []
+  },
+  {
+    "room": "west-gallery",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 4,
+    "missedCenters": []
+  },
+  {
+    "room": "central-hall",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 4,
+    "missedCenters": []
+  },
+  {
+    "room": "public-gallery",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 5,
+    "missedCenters": []
+  },
+  {
+    "room": "library",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 4,
+    "missedCenters": []
+  },
+  {
+    "room": "archive",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 5,
+    "missedCenters": []
+  },
+  {
+    "room": "workshop",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 4,
+    "missedCenters": []
+  },
+  {
+    "room": "level-track",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 7,
+    "missedCenters": []
+  },
+  {
+    "room": "incline-hall",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 7,
+    "missedCenters": []
+  },
+  {
+    "room": "trace-room",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 6,
+    "missedCenters": []
+  },
+  {
+    "room": "drop-lab",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 6,
+    "missedCenters": []
+  },
+  {
+    "room": "synchronizer",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 7,
+    "missedCenters": []
+  },
+  {
+    "room": "dispatch",
+    "viewport": [
+      390,
+      844
+    ],
+    "targets": 2,
+    "missedCenters": []
+  }
+]

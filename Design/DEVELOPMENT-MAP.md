@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.3.13 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.3.17 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -7,7 +7,8 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
        ├ Harlan: overland gate → Museum front
        └ Vale: survey vault → collapse → escape shaft → Museum service entrance
     → Museum of Motion (Ch3, common investigation)
-    → Coastal Signal Station (Ch4, coastal reveal and departure)
+    → Museum railway → wayside review interlude → coastal town station
+    → Coastal Signal Station (Ch4, future coastal reveal and departure)
     → Unit 2 / eastern island (Ch5–8; Core I)
     → Unit 3 / far eastern coast (Ch9–11; Core II)
     → Unit 4 / submarine + undersea city (Ch12–14; Core III)

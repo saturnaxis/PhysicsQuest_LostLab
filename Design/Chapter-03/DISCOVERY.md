@@ -44,3 +44,6 @@ See [SUPPORTING-PUZZLES](SUPPORTING-PUZZLES.md) for exact proposed fixture geome
 - P4 ticket insertion and physical cartridge withdrawal; gate opens from same valid state.
 - Optional escapement hand crank only demonstrates motion, not a timed riddle or required tool. 
 - Discoveries/receipts reopen through existing journal without repeating animation; no single-use clue.
+
+## v0.3.14 — External discoveries
+Workshop coupling and platform controller are physical mechanisms; local lore IDs use the scoped railway records `notice`, `vale`, `keeper`, `crest`. See RAILWAY-IMPLEMENTATION.md and RAILWAY-WAYSIDE-ADDENDUM.md.

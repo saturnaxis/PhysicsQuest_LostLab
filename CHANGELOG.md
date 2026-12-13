@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.17 — Museum Arrival Artwork and Navigation Registration
+
+- Replace four arrival plates (front, vestibule, service entrance, service stair) with cropped photographic-style artwork; register each north passage against its own image.
+- Preserve remaining four public-gallery illustrations pending usable art; exclude three unsuitable promotional outputs. Retain all science, lore, map, checkpoints and railway mechanics.
+- Adopt the focused production roadmap and retain unfinished public-gallery work as an explicit acceptance blocker.
+
+## 0.3.16 — Museum Visual Finishing, Part I
+
+- Replace the Incline Hall illustration with a photographic-style generated plate, register its physical clue and apparatus bounds, and retain the live exhibit indicator.
+- Add photograph-derived walnut and brass materials to live instruments, improve folio surfaces and digit-cylinder finishing; no changes to physical models or progression.
+- Split remaining production: v0.3.17 remaining artwork, mechanical motion, audio and cinematic finishing; v0.3.18 acceptance. This is a partial photographic conversion, not final art acceptance.
+
+## 0.3.15 — Registered Museum and Railway Visual Candidate
+
+- Add 17 1254 px illustrated Museum scene plates, open dispatch door alternate, eight external railway plates and four reference-derived statue cutouts.
+- Register scene artwork separately from live controls; add a fixed carriage window and documentary folio material variants. Preserve v0.3.14 mechanics and all earlier assets.
+- This is a texture-based visual candidate, not final photorealistic production. Final environmental art and cinematic/audio finishing remain open.
+
+## 0.3.14 — Railway Commissioning and Wayside Review
+
+- Add keyed Workshop coupling, platform route selector, temporary module docking and recovery.
+- Add two-leg journey, wayside survey and motion-reference review, local restore lever, optional lore and Pantheon motifs. End at coastal town station without entering Chapter 4.
+- Preserve prior scientific contracts, checkpoints and Museum interior topology.
+
 ## 0.3.13 — Trigger Synchronization, Timing Module and Coastal Railway Reel
 
 - Complete MO-P4 with three physical ticket slots, original and corrected shutter trials, early/late feedback, timing certificate, portable module and dispatch completion.

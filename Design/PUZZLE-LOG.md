@@ -109,3 +109,6 @@ MO-P3 independent guarded reference drop: seat catch at −180 cm, latch shield,
 
 ## Museum v0.3.13 — P4 and optional coastal railway exhibit
 Three collected reference tickets seat in typed slots. Cam trial compares shutter event independently against the crossing; wrong early/late settings and velocity remain retryable. Seal generates timing certificate; physical cartridge collection opens dispatch. MO-C23 is optional, powered by P2 but independent of its scientific model and credit.
+
+## v0.3.14 — External railway
+MO-S3 keyed drive coupling; MO-S4 two-point route selector and temporary module commissioning. WR-P1 survey scale/components/magnitude (+30, −40, 50 m); WR-P2 trolley displacement/velocity (+100 cm, +20 cm/s). Both review confirmations and local restore lever gate onward departure, independent of optional lore.

@@ -1,0 +1,114 @@
+{
+  "front-entry": {
+    "origin": "AI-generated photographic-style four-panel asset sheet, cropped independently",
+    "source_sha256": "4840de16dc826552cbaf7661dd1dbf47849211e1a84e752918b86553caddc2f4",
+    "source_crop_px": [
+      0,
+      0,
+      627,
+      627
+    ],
+    "native_crop_px": [
+      627,
+      627
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "a48854ceff48d998bda2d59760b5bb93a2cff85b0b4549308fa1fea8bd1d2bb8",
+    "description": "Open north entrance in sandstone facade.",
+    "door_overrides500": {
+      "F": [
+        202,
+        188,
+        119,
+        166
+      ]
+    }
+  },
+  "vestibule": {
+    "origin": "AI-generated photographic-style four-panel asset sheet, cropped independently",
+    "source_sha256": "4840de16dc826552cbaf7661dd1dbf47849211e1a84e752918b86553caddc2f4",
+    "source_crop_px": [
+      627,
+      0,
+      1254,
+      627
+    ],
+    "native_crop_px": [
+      627,
+      627
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "f826701562e5ed8b5563a74d22bf29de797dc8884ab48afc7875af3ea68b8aac",
+    "description": "Central interior arch and passage; south return uses floor-edge convention.",
+    "door_overrides500": {
+      "F": [
+        165,
+        102,
+        175,
+        262
+      ]
+    }
+  },
+  "service-entry": {
+    "origin": "AI-generated photographic-style four-panel asset sheet, cropped independently",
+    "source_sha256": "4840de16dc826552cbaf7661dd1dbf47849211e1a84e752918b86553caddc2f4",
+    "source_crop_px": [
+      0,
+      627,
+      627,
+      1254
+    ],
+    "native_crop_px": [
+      627,
+      627
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "27c5ea5974592f680d7b6a0fd7c9acfe98d85f742ba6797234baa378595c935a",
+    "description": "Stone arch leading to service staircase.",
+    "door_overrides500": {
+      "F": [
+        186,
+        157,
+        146,
+        190
+      ]
+    }
+  },
+  "service-stair": {
+    "origin": "AI-generated photographic-style four-panel asset sheet, cropped independently",
+    "source_sha256": "4840de16dc826552cbaf7661dd1dbf47849211e1a84e752918b86553caddc2f4",
+    "source_crop_px": [
+      627,
+      627,
+      1254,
+      1254
+    ],
+    "native_crop_px": [
+      627,
+      627
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "3c1c7d279cc5e81e0ac8673cea4ed632bb69f755757544edcf4a262c7f6a9643",
+    "description": "Ascending stair flight between brass rails; south return at bottom edge.",
+    "door_overrides500": {
+      "F": [
+        112,
+        147,
+        276,
+        270
+      ]
+    }
+  }
+}

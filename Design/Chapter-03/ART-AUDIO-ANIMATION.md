@@ -50,3 +50,7 @@ One original regional instrumental ~2 min loop: restrained mysterious chamber so
 Candidate sounds (reuse existing finite synthesized or licensed CC0 recordings where appropriate): door wood/iron latch, light hallway air, subdued clock tick, trolley wheels, relay/stop click, receiver solenoid, drive gear engagement, keeper slide, drum paper feed, shield closure, catch soft impact, press clack, cartridge lift, wood door opening. Real ambience only when relevant; do not play full motion loop when stationary. All scientific clocks visual/text, no timing inferred from sound. Preserve channel defaults Ambient 10%, Effects 20%, Music 5% and saved preferences, source trim, one bed per state; no shared behavior change for frozen chapters. Document actual source ID/license, edit bounds, intended channel, duration, peak/RMS, gain and loop seam when acquired. Test mute/pause/restart/rapid moves and listener comparisons. 
 
 See `INCLINE-DIORAMA-ADDENDUM.md` and `P4-IMPLEMENTATION.md` for the v0.3.13 implementation and asset registration.
+
+
+## v0.3.15 status (supersedes older production status)
+Registered illustrated visual candidate shipped; see `Design/Chapter-03/VISUAL-315.md`. Final photorealistic art remains open, along with motion/audio and acceptance. External railway ends at town station.

@@ -48,3 +48,6 @@ The schematic shows the staircase rise; use the coordinates and table below as a
 - No permanent arrow overlay, teleport or unseen map markers. All exits register against the actual image bounds; drawn closed doors remain visually closed. B is physical reverse, not history. Doors behind camera use near threshold cursor targets.
 - Completion saves actual dispatch location, completion log and portable module. The future Chapter 4 transition remains deferred.
 - Any later change to topology requires updating this file, JSON and visual briefs together.
+
+## v0.3.14 external transition
+Interior remains unchanged: Dispatch → platform → carriage → wayside halt → relay house → carriage → coastal town station. Chapter 4 is not entered.

@@ -83,3 +83,18 @@ Guarded drop frame and independent reference clocks, signed tenths registers and
 
 ## v0.3.13 — P4 and optional historical exhibit shipped
 All four investigations functional. Work v0.3.14 environment and scientific folios, v0.3.15 sound and mechanical motion finishing, v0.3.16 acceptance/design lock. No Chapter 4 import.
+
+
+## v0.3.14 update (supersedes earlier release plan)
+See `Design/Chapter-03/RAILWAY-IMPLEMENTATION.md` for external transition and verified contracts. v0.3.15 visual production; v0.3.16 sound and motion; v0.3.17 acceptance. The current boundary is coastal town station, not Chapter 4.
+
+
+## v0.3.15 status (supersedes older production status)
+Registered illustrated visual candidate shipped; see `Design/Chapter-03/VISUAL-315.md`. Final photorealistic art remains open, along with motion/audio and acceptance. External railway ends at town station.
+
+
+## v0.3.16 — first visual finishing release (supersedes earlier production schedule)
+See `Design/Chapter-03/VISUAL-316.md` and `ART-316-PROVENANCE.json`. First half includes photographic Incline Hall, material finishing and folios; remaining photographic rooms and railway views, close-up art, motion and audio remain open for v0.3.17. Acceptance and design lock move to v0.3.18. Retain fixed topology, all puzzle contracts, wayside stop, recurring Pantheon motifs, and coastal town station boundary. Unity remains exploratory and is not part of this roadmap.
+
+## Current schedule supersession (v0.3.17)
+Use `FOCUSED-PRODUCTION-ROADMAP.md` for the current schedule and `VISUAL-317.md` for delivered work and blockers. Earlier schedules above are historical.

@@ -1,0 +1,63 @@
+{
+  "room-incline-hall.webp": {
+    "origin": "AI-generated photographic-style artwork produced for this release",
+    "native": [
+      1254,
+      1254
+    ],
+    "description": "Museum Incline Hall, sandstone archways, brass release plate and inclined rail above a glass-front wooden railway diorama",
+    "bounds500": {
+      "MO-C04": [
+        106,
+        238,
+        66,
+        39
+      ],
+      "incline": [
+        177,
+        262,
+        231,
+        50
+      ],
+      "diorama": [
+        128,
+        331,
+        246,
+        59
+      ]
+    },
+    "lamp500": [
+      367,
+      378
+    ],
+    "sha256": "5ec0b658a77bffe40940256fc23a75d79b06d86a6a13a40bed90050456a99d3a"
+  },
+  "material-walnut.webp": {
+    "origin": "Crop from generated Incline Hall master",
+    "sourceCrop": [
+      225,
+      1010,
+      1020,
+      1045
+    ],
+    "size": [
+      320,
+      112
+    ],
+    "sha256": "dd5d8bbf7e249b6b4594e5e3759e953183e201e540b246f959c04d6c7184e015"
+  },
+  "material-brass.webp": {
+    "origin": "Crop from generated Incline Hall master",
+    "sourceCrop": [
+      289,
+      615,
+      410,
+      665
+    ],
+    "size": [
+      320,
+      112
+    ],
+    "sha256": "eb5530be0d99ad18666923e4fcc341e4e9e7afee69d6727de5af841f93fe702d"
+  }
+}

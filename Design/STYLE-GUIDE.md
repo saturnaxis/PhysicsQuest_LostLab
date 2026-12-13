@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.13
+Last reviewed release: v0.3.17
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -490,3 +490,15 @@ Use subtle vertical dividers and spacing between adjacent scientific register gr
 
 ### v0.3.13 — Mechanically triggered historical exhibits
 A successful scientific operation may activate an optional historical exhibit. Keep the exhibit’s fictional timing and artwork independent of the scientific experiment. Preserve first-view evidence, replay without duplicate credit, and an accessible static final frame. No forced cutscene or speculative historical causation.
+
+### v0.3.14 — Railway and cumulative review
+Keep travel restoration separate from the four Museum certificates. Preserve optional historical discoveries and Pantheon recurrence; skip travel only, never the wayside gates.
+
+### v0.3.15 — registered scene candidate
+Keep artwork separable from live scientific overlays and registered hotspots; existing Pantheon sculpture silhouettes may be reused as reference cutouts in new compositions. Texture-based illustrated plates are production candidates, not final photorealistic acceptance.
+
+### v0.3.16 — visual finishing, part I
+Photographic replacements must be inspected against actual prop bounds. Preserve live calibrated overlays and state-specific geometry. Do not bake answers or inscriptions into generated images. Photograph-derived material tiles may be shared by Museum apparatuses; keep graph labels legible and scientific positions independent of texture. Only Incline Hall has a new photographic plate in this pass.
+
+### v0.3.17 — room-specific image registration
+Use inspected door bounds per room, retaining fixed topology and the bottom-edge reverse convention. Preserve supplied photographic plates when regenerating illustrations. Record native crop resolution separately from delivered image dimensions. Promotional sheets are not game assets.

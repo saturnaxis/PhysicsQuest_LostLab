@@ -36,3 +36,6 @@ Keep exact data separate on current trace strip. Use neutral technical notebook 
 ## Completion record, dynamically derived
 Required verified result (not historical claim): under the **present** constant-acceleration model, the old timer preset releases the shutter at 3 s when the cart is short of the marker; synchronized setting is 4 s. The level-drive model predicts a different crossing time. Present reference clocks agree at display resolution. 
 Optional records appear by author and category only if collected. If not acquired, do not summarize their contents or claim they were seen. Both route histories persist independently of findings. Player takeaway: plausible timing mismatch under specified conditions, but the historical chronology and causes remain unresolved. No answer about intent or true event ordering. Future chapter reveal remains deferred. 
+
+## v0.3.14 wayside lore
+Three separate local records and optional crest observation, as shipped in museum-railway-model.js. No historical cause or new date established.

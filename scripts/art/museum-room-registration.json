@@ -1,0 +1,679 @@
+{
+  "doors": {
+    "F": [
+      200,
+      65,
+      100,
+      155
+    ],
+    "B": [
+      195,
+      442,
+      110,
+      58
+    ],
+    "L": [
+      0,
+      175,
+      83,
+      180
+    ],
+    "R": [
+      417,
+      175,
+      83,
+      180
+    ]
+  },
+  "targets": {
+    "drop-lab": [
+      [
+        "drop",
+        "Operate guarded drop frame",
+        110,
+        225,
+        180,
+        180,
+        "operate"
+      ],
+      [
+        "MO-C08",
+        "Inspect frame scale plate",
+        305,
+        235,
+        95,
+        48,
+        "read"
+      ],
+      [
+        "MO-C09",
+        "Inspect free-fall note",
+        305,
+        295,
+        95,
+        48,
+        "book"
+      ],
+      [
+        "MO-C10",
+        "Inspect shield operating label",
+        305,
+        355,
+        95,
+        48,
+        "read"
+      ]
+    ],
+    "incline-hall": [
+      [
+        "MO-C04",
+        "Inspect release plate",
+        106,
+        238,
+        66,
+        39,
+        "read"
+      ],
+      [
+        "incline",
+        "Operate incline carriage",
+        177,
+        262,
+        231,
+        50,
+        "operate"
+      ],
+      [
+        "diorama",
+        "Inspect historical exhibit",
+        128,
+        331,
+        246,
+        59,
+        "operate"
+      ]
+    ],
+    "synchronizer": [
+      [
+        "sync",
+        "Operate shutter and ticket reader",
+        98,
+        235,
+        300,
+        140,
+        "operate"
+      ],
+      [
+        "MO-C11",
+        "Inspect cam plate",
+        100,
+        385,
+        94,
+        46,
+        "read"
+      ],
+      [
+        "MO-C12",
+        "Open timer drawer",
+        203,
+        385,
+        94,
+        46,
+        "drawer"
+      ],
+      [
+        "MO-C13",
+        "Inspect ticket reader plate",
+        306,
+        385,
+        94,
+        46,
+        "read"
+      ]
+    ],
+    "dispatch": [
+      [
+        "dispatch",
+        "Inspect dispatch desk",
+        105,
+        240,
+        290,
+        160,
+        "read"
+      ]
+    ],
+    "trace-room": [
+      [
+        "optical",
+        "Operate optical alignment bench",
+        95,
+        235,
+        90,
+        85,
+        "operate"
+      ],
+      [
+        "trace",
+        "Inspect recorder drum",
+        205,
+        250,
+        100,
+        110,
+        "operate"
+      ],
+      [
+        "MO-C05",
+        "Inspect technical notebook",
+        320,
+        240,
+        90,
+        70,
+        "book"
+      ]
+    ],
+    "level-track": [
+      [
+        "rail",
+        "Inspect rail datum",
+        95,
+        235,
+        88,
+        65,
+        "operate"
+      ],
+      [
+        "supply",
+        "Inspect supply panel",
+        315,
+        230,
+        90,
+        75,
+        "operate"
+      ],
+      [
+        "handbook",
+        "Inspect handbook",
+        95,
+        340,
+        88,
+        65,
+        "book"
+      ],
+      [
+        "carriage",
+        "Inspect carriage and recorder",
+        205,
+        290,
+        90,
+        105,
+        "operate"
+      ]
+    ],
+    "public-gallery": [
+      [
+        "MO-C14",
+        "Inspect exhibit plaque",
+        170,
+        265,
+        160,
+        85,
+        "read"
+      ]
+    ],
+    "archive": [
+      [
+        "MO-C15",
+        "Open red drawer",
+        100,
+        245,
+        85,
+        70,
+        "drawer"
+      ],
+      [
+        "MO-C16",
+        "Open blue folio",
+        205,
+        245,
+        85,
+        70,
+        "book"
+      ],
+      [
+        "MO-C17",
+        "Open cabinet slot",
+        310,
+        245,
+        85,
+        70,
+        "drawer"
+      ]
+    ],
+    "workshop": [
+      [
+        "MO-C18",
+        "Inspect maintenance slip",
+        100,
+        280,
+        105,
+        80,
+        "read"
+      ],
+      [
+        "coupling",
+        "Inspect keyed drive coupling",
+        225,
+        250,
+        165,
+        120,
+        "operate"
+      ]
+    ],
+    "west-gallery": [
+      [
+        "MO-C20",
+        "Inspect escapement model",
+        165,
+        275,
+        170,
+        100,
+        "operate"
+      ]
+    ],
+    "library": [
+      [
+        "MO-C21",
+        "Inspect motion manual",
+        160,
+        265,
+        180,
+        90,
+        "book"
+      ]
+    ]
+  },
+  "rooms": {
+    "front-entry": {
+      "name": "Museum Front",
+      "xyz": [
+        0,
+        -2,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Stone portico, road behind, open front doors ahead; no coastal vista",
+      "exits": {
+        "F": {
+          "to": "vestibule"
+        }
+      }
+    },
+    "vestibule": {
+      "name": "Entrance Vestibule",
+      "xyz": [
+        0,
+        -1,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Ticket desk and panorama of central hall; no toll or admission puzzle",
+      "exits": {
+        "B": {
+          "to": "front-entry"
+        },
+        "F": {
+          "to": "central-hall"
+        }
+      }
+    },
+    "service-entry": {
+      "name": "Lower Workshop Entrance",
+      "xyz": [
+        -2,
+        -2,
+        -1
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Stone service threshold, exposed dry masonry, ascent ahead; no return into collapsed tunnel",
+      "exits": {
+        "F": {
+          "to": "service-stair"
+        }
+      }
+    },
+    "service-stair": {
+      "name": "Service Stair",
+      "xyz": [
+        -2,
+        -1,
+        -1
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Upward stairs, workshop warm light above, lower threshold behind",
+      "exits": {
+        "B": {
+          "to": "service-entry"
+        },
+        "F": {
+          "to": "service-landing"
+        }
+      }
+    },
+    "service-landing": {
+      "name": "Workshop Landing",
+      "xyz": [
+        -2,
+        0,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Brick arch toward west gallery, descending stairs behind",
+      "exits": {
+        "B": {
+          "to": "service-stair"
+        },
+        "R": {
+          "to": "west-gallery"
+        }
+      }
+    },
+    "west-gallery": {
+      "name": "Mechanical Gallery",
+      "xyz": [
+        -1,
+        0,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Antique mechanisms behind glass; north library arch, east central hall",
+      "exits": {
+        "L": {
+          "to": "service-landing"
+        },
+        "R": {
+          "to": "central-hall"
+        },
+        "F": {
+          "to": "library"
+        }
+      }
+    },
+    "central-hall": {
+      "name": "Central Museum Hall",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Tall gallery, central clock case offset from passage, recognizable skylight",
+      "exits": {
+        "B": {
+          "to": "vestibule"
+        },
+        "L": {
+          "to": "west-gallery"
+        },
+        "F": {
+          "to": "public-gallery"
+        },
+        "R": {
+          "to": "workshop"
+        }
+      }
+    },
+    "public-gallery": {
+      "name": "Exhibition Gallery",
+      "xyz": [
+        0,
+        1,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Public demonstration display, track visible through north and east arches",
+      "exits": {
+        "B": {
+          "to": "central-hall"
+        },
+        "L": {
+          "to": "library"
+        },
+        "R": {
+          "to": "level-track"
+        },
+        "F": {
+          "to": "incline-hall"
+        }
+      }
+    },
+    "library": {
+      "name": "Research Library",
+      "xyz": [
+        -1,
+        1,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Tall oak bookshelves; public gallery east, archive north, mechanical gallery south",
+      "exits": {
+        "B": {
+          "to": "west-gallery"
+        },
+        "R": {
+          "to": "public-gallery"
+        },
+        "F": {
+          "to": "archive"
+        }
+      }
+    },
+    "archive": {
+      "name": "Carriage Archive",
+      "xyz": [
+        -1,
+        2,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Filing cabinet and red/blue records; east window into incline hall",
+      "exits": {
+        "B": {
+          "to": "library"
+        },
+        "R": {
+          "to": "incline-hall"
+        }
+      }
+    },
+    "workshop": {
+      "name": "Inventor\u2019s Workshop",
+      "xyz": [
+        1,
+        0,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Workbench and spare mechanism parts, level track north, hall west",
+      "exits": {
+        "L": {
+          "to": "central-hall"
+        },
+        "F": {
+          "to": "level-track"
+        }
+      }
+    },
+    "level-track": {
+      "name": "Level Track Hall",
+      "xyz": [
+        1,
+        1,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Horizontal rail and shunting carriage, clock drum and stop markers; clear north/east wall",
+      "exits": {
+        "L": {
+          "to": "public-gallery"
+        },
+        "B": {
+          "to": "workshop"
+        },
+        "F": {
+          "to": "trace-room"
+        }
+      }
+    },
+    "incline-hall": {
+      "name": "Incline Hall",
+      "xyz": [
+        0,
+        2,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Straight rising rail across bays with release at x=0; north synchronizer, east recorder",
+      "exits": {
+        "B": {
+          "to": "public-gallery"
+        },
+        "L": {
+          "to": "archive"
+        },
+        "R": {
+          "to": "trace-room"
+        },
+        "F": {
+          "to": "synchronizer"
+        }
+      }
+    },
+    "trace-room": {
+      "name": "Motion Recording Room",
+      "xyz": [
+        1,
+        2,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Paper drum and optical trace bench; incline west and level hall south",
+      "exits": {
+        "B": {
+          "to": "level-track"
+        },
+        "L": {
+          "to": "incline-hall"
+        },
+        "F": {
+          "to": "drop-lab"
+        }
+      }
+    },
+    "drop-lab": {
+      "name": "Vertical Motion Laboratory",
+      "xyz": [
+        1,
+        3,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Enclosed 1.8 m drop frame, raised catch, clock and shield; west synchronizer",
+      "exits": {
+        "B": {
+          "to": "trace-room"
+        },
+        "L": {
+          "to": "synchronizer"
+        }
+      }
+    },
+    "synchronizer": {
+      "name": "Timing Chamber",
+      "xyz": [
+        0,
+        3,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Twin track links, isolated shutter replica and timing cartridge; north dispatch door",
+      "exits": {
+        "B": {
+          "to": "incline-hall"
+        },
+        "R": {
+          "to": "drop-lab"
+        },
+        "F": {
+          "to": "dispatch",
+          "gate": "moduleCollected"
+        }
+      }
+    },
+    "dispatch": {
+      "name": "Dispatch Office",
+      "xyz": [
+        0,
+        4,
+        0
+      ],
+      "facing": "N",
+      "view": "scene",
+      "brief": "Bench for module carrier, road dispatch map turned inward; no Chapter 4 scene",
+      "exits": {
+        "B": {
+          "to": "synchronizer"
+        }
+      }
+    }
+  },
+  "roomDoorOverrides": {
+    "front-entry": {
+      "F": [
+        202,
+        188,
+        119,
+        166
+      ]
+    },
+    "vestibule": {
+      "F": [
+        165,
+        102,
+        175,
+        262
+      ]
+    },
+    "service-entry": {
+      "F": [
+        186,
+        157,
+        146,
+        190
+      ]
+    },
+    "service-stair": {
+      "F": [
+        112,
+        147,
+        276,
+        270
+      ]
+    }
+  }
+}

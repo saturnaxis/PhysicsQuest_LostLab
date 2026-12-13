@@ -1,0 +1,16 @@
+# v0.3.15 — Registered Museum and railway visual candidate
+
+Baseline: cumulative v0.3.14. This is an integrated, original texture-based illustrated candidate; it does not meet the final photorealistic production requirement in ART-AUDIO-ANIMATION.md. Do not design-lock it as final artwork. The original request for v0.3.15 is partially fulfilled: registration, visual plates, documentary surfaces and recurring sculptures are playable, but the intended photographic-quality environments, fully rendered apparatus close-ups and polished historical reel remain pending. No final audio or cinematic parallax added.
+
+## Shipped asset inventory
+- 17 unique 1254×1254 WebP room plates plus one matched open timing chamber door alternate. All use the original 500×500 coordinate registration; the original scientific SVGs and apparatus controls remain live. Room lamp and door states use live overlay or alternate plate. The registration data is retained at `scripts/art/museum-room-registration.json`.
+- Eight 1254×1254 railway plates: platform, boarded, outbound, stopped, wayside, ready, resumed and town arrival. A fixed drawn carriage window and separate landscape layer provide the existing provisional 10-second leg movement. Reduced-motion/skip users may revisit stationary crossing and coastal views; no gate bypass.
+- Four reference-derived sculpture cutouts: Hephaestus (house lane), Hermes (wooded lane), Athena and Poseidon (stone crossing). Composited into new scenic arrangements; original Pantheon assets remain untouched. These are hand-masked reference silhouettes, not freshly generated sculpture photography. Terrain textures are derived from cropped prior environment assets; no complete earlier scene reused as a new room. No offshore island revealed.
+- Material variants for live Museum folios (brass, neutral paper, blue manual and red official record), plus wayside paper/field-note/keeper surfaces. Source text and evidence IDs are preserved. Final manuscript illustrations and archive physical-state plates remain production tasks.
+- Deterministic regeneration: `python scripts/art/render-museum-scenes.py` from repo root (Pillow, NumPy, CairoSVG). Generated assets registered in `src/asset-manifest.json` and mapped in `museum-scene-art.js`. Original geometry is separate; new visual art can be replaced one plate at a time without scientific changes.
+
+## Verification
+209 automated tests (207 functional + 2 visual registration). All 17 room images loaded at native resolution in Chromium at 1280×720 and 390×844; all hotspot centers hit their intended targets (34 checks). Railway end-to-end browser regression, 20 viewport/modal checks, reduced media and reduced motion. P1, P2 arrival routes, P3 and P4/diorama browser regressions also passed; earlier chapter and frozen Chapter 4 direct startup passed. The remaining visual acceptance work is full photographic-style scene composition and actual device/campaign testing, not numerical puzzle redesign. No live GitHub deployment or student timing test.
+
+## Next steps
+v0.3.16: final photographic Museum/railway assets, apparatus textures, historical reel refinement and cinematic motion/audio; v0.3.17: full campaign replay and acceptance/design lock, subject to actual artwork and student timing. Preserve the Chapter 4 boundary and all earlier source assets.
