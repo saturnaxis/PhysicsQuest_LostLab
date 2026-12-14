@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.37 — Railway Geography, Direct Controls and Coastal Continuity
+
+Direct railway points, clickable timing socket, physical departure lever and indicator. Worn readable timetable with preserved first-light instruction; doorway-aligned wayside target, separated reel labels, refined scenic candidate and matched morning mist. Reconcile the railway and coastal narrative.
+
+## 0.3.36 — Museum Architecture, Folios and Direct Instrument Controls
+
+Direct supply contacts, improved optical guides and mirror faces, photographic recorder state layers, and gold certificate collection controls. Reconcile Museum clue and narrative boundaries without changing the scientific contracts.
+
 ## 0.3.35 — Vertical Motion and Synchronization Refinement
 
 Refined drop release catch, shield and independent clock-channel feedback. Added a state-linked shutter witness at the actual trigger coordinate, tactile cam detent index and module tray details. Preserved all numerical contracts, scientific gates, evidence scope and checkpoint records. Added independent P3/P4 reference tests and updated governing design, lore and development narrative.

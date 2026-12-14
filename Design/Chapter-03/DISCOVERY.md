@@ -55,3 +55,13 @@ MO-C21, MO-C05, MO-C09, MO-C16 and railway `vale` are the same physical discover
 ### v0.3.32 — Wayside register and references
 
 Optional railway evidence IDs survey-reference (closed leather folio) and motion-reference (small drawers), illustrated generic signed component and secant relationships. Both are journaled once, independent of verification. Registration in museum-scene-art.js.
+
+
+## v0.3.36 — Museum interaction and narrative review
+
+No evidence IDs added or removed. The four Museum folios plus three wayside leaves use existing canonical text and accessible alternatives. Museum acquisition controls remain explicit.
+
+
+## v0.3.37 — Railway and coastal continuity
+
+The coastal notice retains its original evidence ID and discovery action. Journal text represents the missing phrase as [paper missing]; no essential scheduling clue is lost. The wayside doorway is the disembark target, while both optional Vale review notes remain hidden. The reel labels are typographically separated, not new evidence.

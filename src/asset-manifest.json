@@ -263,8 +263,6 @@
     "assets/museum/vale-fall-reference.webp": "image/webp",
     "assets/museum/vale-clock-provenance.webp": "image/webp",
     "assets/museum/vale-wayside-reference.webp": "image/webp",
-    "assets/museum/material-recorder-paper.webp": "image/webp",
-    "assets/museum/material-recorder-metal.webp": "image/webp",
     "assets/museum/material-timing-brass.webp": "image/webp",
     "assets/museum/rail-window-platform.webp": "image/webp",
     "assets/museum/rail-town-window.webp": "image/webp",
@@ -288,6 +286,12 @@
     "assets/museum/wayside-survey-diagram.webp": "image/webp",
     "assets/museum/wayside-motion-leaf.webp": "image/webp",
     "assets/museum/wayside-motion-diagram.webp": "image/webp",
-    "assets/museum/rail-departure-handle.webp": "image/webp"
+    "assets/museum/rail-departure-handle.webp": "image/webp",
+    "assets/museum/recorder-crank-336.webp": "image/webp",
+    "assets/museum/recorder-cover-336.webp": "image/webp",
+    "assets/museum/recorder-strip-336.webp": "image/webp",
+    "assets/museum/recorder-base-336.webp": "image/webp",
+    "assets/museum/recorder-closed-base-336.webp": "image/webp",
+    "assets/museum/timetable-worn-337.webp": "image/webp"
   }
 }

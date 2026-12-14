@@ -231,3 +231,13 @@ Improved carriage stop grips, indexed recording-strip feedback and stationary cl
 Refined drop release catch, shield and independent clock-channel feedback. Added a state-linked shutter witness at the actual trigger coordinate, tactile cam detent index and module tray details. Preserved all numerical contracts, scientific gates, evidence scope and checkpoint records. Added independent P3/P4 reference tests and updated governing design, lore and development narrative.
 
 249 staged automated tests passed. P3 actual normal-motion walkthrough passed (25 layout checks), including wrong sign, interlocks, independently latched clocks, checkpoint and certificate. P4 and diorama actual UI walkthrough passed (45 layout checks), including all three witness positions, incorrect and correct trials, ticket insertion, physical module recovery, dispatch, checkpoint and normal-speed diorama cancellation. A separate normal-motion photographic departure-handle test passed using the original lever asset and reduced other media. Compared all runtime files against v0.3.31: no non-Museum JS changes or deletions; shared CSS additions are Museum-scoped. Browser checks use reduced media; phone vertical scrolling remains intentional. Physical devices, full-media campaign, subjective art/audio acceptance, student timing, and final fresh-browser coastal import remain pending.
+
+
+### Delivery record: v0.3.36
+
+Museum direct control, recorder and certificate updates implemented; room/folio and narrative review recorded in `Chapter-03/RELEASE-0336.md` (relative to Design). 249 Node tests; 85 scene/viewport, 350 target and 15 reward checks passed. Native-detail acceptance and physical device testing remain open. Next v0.3.37.
+
+
+### Delivery record: v0.3.37
+
+Railway direct points, socket and photographic lever; doorway target, torn timetable, corrected reel labels, incremental coastal scene and dawn art implemented. 249 Node tests; 45 scene/viewports, 155 target cases, five controller/notice/reel checks, railway review walkthrough and normal/skip/reduced-motion travel and shuttle tests passed. Native independent coastal master and remaining acceptance checks not complete. See RELEASE-0337.md. Next v0.3.38 audiovisual acceptance.

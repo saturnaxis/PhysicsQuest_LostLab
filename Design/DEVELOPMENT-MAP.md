@@ -123,3 +123,13 @@ Improved carriage stop grips, indexed recording-strip feedback and stationary cl
 Refined drop release catch, shield and independent clock-channel feedback. Added a state-linked shutter witness at the actual trigger coordinate, tactile cam detent index and module tray details. Preserved all numerical contracts, scientific gates, evidence scope and checkpoint records. Added independent P3/P4 reference tests and updated governing design, lore and development narrative.
 
 249 staged automated tests passed. P3 actual normal-motion walkthrough passed (25 layout checks), including wrong sign, interlocks, independently latched clocks, checkpoint and certificate. P4 and diorama actual UI walkthrough passed (45 layout checks), including all three witness positions, incorrect and correct trials, ticket insertion, physical module recovery, dispatch, checkpoint and normal-speed diorama cancellation. A separate normal-motion photographic departure-handle test passed using the original lever asset and reduced other media. Compared all runtime files against v0.3.31: no non-Museum JS changes or deletions; shared CSS additions are Museum-scoped. Browser checks use reduced media; phone vertical scrolling remains intentional. Physical devices, full-media campaign, subjective art/audio acceptance, student timing, and final fresh-browser coastal import remain pending.
+
+
+## v0.3.36 — Museum interaction and narrative review
+
+v0.3.36: interior topology unchanged; supply contacts, optical affordances and recorder photo states refined. The 17 rooms and document evidence ledger were reviewed; remaining native-detail art acceptance is not certified.
+
+
+## v0.3.37 — Railway and coastal continuity
+
+v0.3.37 retains the existing external phases, both travel legs, optional crossing, wayside house, coastal arrival, overnight rest and morning headland transfer to the existing Chapter 4 entrance. The controller and doorway target are direct, state-linked interactions. Chapter 4 science frozen. Next audiovisual acceptance v0.3.38.

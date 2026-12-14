@@ -12,7 +12,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage']);q=b.new_page(viewport={'width':1280,'height':720},reduced_motion='reduce');q.set_default_timeout(6000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.set_content(html,timeout=60000)
  def load(k):q.evaluate('p=>audit.load(p)',refs[k]);assert not errors,errors
  def action(k):q.locator(f'[data-rail-act="{k}"]').first.click();assert not errors,errors
- def check_phase(k):assert q.evaluate('audit.state().railway.phase')==k
+ def check_phase(k):q.wait_for_function('k=>audit.state().railway.phase===k',arg=k,timeout=8000)
  def shot(k):q.locator('.mo-rail-scene').screenshot(path=f'/mnt/data/LostLaboratory-{release}-{k}-preview.png')
  rows=[]
  for w,h in [(1280,720),(820,1180),(390,844)]:

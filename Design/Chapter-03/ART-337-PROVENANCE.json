@@ -1,0 +1,61 @@
+{
+  "release": "0.3.37",
+  "source": {
+    "coastal": {
+      "path": "Design/Chapter-03/art-source/railway-337-coastal-crop.png",
+      "size": [
+        514,
+        242
+      ],
+      "sha256": "14faf76bc3f1457470da2e99c844c3428d454fa741fa02beededbe8bc5de98ad"
+    },
+    "station": {
+      "path": "Design/Chapter-03/art-source/railway-331-station.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "2f9576140c0e39b89f54bc7fce90565fb2a290592780df61bdc36b9e49922c55"
+    },
+    "paper": {
+      "path": "src/assets/paper/field-paper.webp",
+      "size": [
+        704,
+        1240
+      ],
+      "sha256": "572474645c649ba30864f0ea6e852b39c8d9a52acabd12acdf9bdeae08b5a15c"
+    }
+  },
+  "runtime": {
+    "rail-resumed.webp": {
+      "path": "src/assets/museum/rail-resumed.webp",
+      "size": [
+        1028,
+        484
+      ],
+      "sha256": "1c365f14f7485012ca7df74c8486e1fb3204214a7a223089d407b4827191ce84"
+    },
+    "rail-town-morning.webp": {
+      "path": "src/assets/museum/rail-town-morning.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "e6188898516a846680244ecbe0d365225a818274970b80d000614b5190f8bd57"
+    },
+    "timetable-worn-337.webp": {
+      "path": "src/assets/museum/timetable-worn-337.webp",
+      "size": [
+        1200,
+        850
+      ],
+      "sha256": "059be151162ab48d62cd1e28453b70cff780f7be92a45144cb15979f595c5d45"
+    }
+  },
+  "reproduction": "scripts/art/render-railway-337.py",
+  "limitations": [
+    "Coastal approach uses a clean 514\u00d7242 scenic crop from a generated composite, enlarged to 1028\u00d7484; independent native-resolution master remains outstanding. No poster text or release statistics enter the game.",
+    "Morning mist is an aligned derivative of the approved station master.",
+    "Headland shuttle uses existing carriage photography with a separate service plaque rather than a separately generated railcar interior."
+  ]
+}

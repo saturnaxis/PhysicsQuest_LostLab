@@ -129,3 +129,13 @@ P1: indexed record, signed travel and stationary clock. P2: current acceleration
 
 ### v0.3.35 — Drop and synchronization presentation
 P3 release latch, shield handle and clock state appearance refined. P4 shutter witness, cam index and module tray refined; no puzzle, reward, precision or route contract changes.
+
+
+## v0.3.36 — Museum interaction and narrative review
+
+MO-S2 direct selectors retain the approved circuit topology and unique connected path; P2 recorder photo preserves keeper, cover, observed run, crank and read gates.
+
+
+## v0.3.37 — Railway and coastal continuity
+
+Railway restoration gates and review data remain unchanged; the direct control artwork, doorway target, worn timetable and reel label layout are presentation changes. No new academic gate at the coastal station.

@@ -1,3 +1,15 @@
+# Current release — v0.3.37
+
+Cumulative Museum and railway refinement through v0.3.37. Read `Design/Chapter-03/RELEASE-0337.md`, `ART-337-PROVENANCE.json`, `RUNTIME-DIFF-335-337.json`, the two railway browser result ledgers and the finishing roadmap. Next v0.3.38 audiovisual acceptance, not yet performed. Chapter 3 not locked; Chapter 4 science frozen. Earlier sections are historical.
+
+---
+
+# Current release — v0.3.36
+
+Museum direct instrument controls, photographic recorder, gold certificate rewards, room registration and narrative review. Read `Design/Chapter-03/RELEASE-0336.md`, `ART-336-PROVENANCE.json`, `MUSEUM-336-BROWSER-RESULTS.json` and the finishing roadmap. Next v0.3.37 railway/coastal continuity, then v0.3.38 audiovisual acceptance. Chapter 3 not locked. Earlier entries are historical.
+
+---
+
 # Current release — v0.3.35
 
 Refined drop release catch, shield and independent clock-channel feedback. Added a state-linked shutter witness at the actual trigger coordinate, tactile cam detent index and module tray details. Preserved all numerical contracts, scientific gates, evidence scope and checkpoint records. Added independent P3/P4 reference tests and updated governing design, lore and development narrative.

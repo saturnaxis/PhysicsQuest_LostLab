@@ -46,3 +46,8 @@ Use the governing [game mechanics](GAME-MECHANICS.md#clue-distinctiveness--v0234
 ### v0.3.32 — Wayside register and references
 
 Pacing is flexible across adjacent chapters: approximately 120 minutes for Chapters 3 and 4 together, provisionally 70–80 and 40–50 minutes. These are planning estimates, not hard limits or measured timings.
+
+
+## v0.3.36 — Museum interaction and narrative review
+
+Use direct visible apparatus controls with equivalent accessible activation. Verify scene targets against artwork, keep evidence IDs stable and distinguish historical drafts from current implementation. Balance productive time across the unit.

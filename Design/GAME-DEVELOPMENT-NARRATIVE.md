@@ -241,3 +241,13 @@ The visual refinement distinguishes recorded time stamps from continuous motion,
 
 ### v0.3.35 — Drop and synchronization presentation
 In the final timing investigations, physical apparatus feedback makes the measurement events legible without replacing the reasoning. The drop clocks latch independently at contact; the shutter witness persists at the event position even when the carriage continues. The reconstruction establishes a current experimental mismatch, not historical causation.
+
+
+## v0.3.36 — Museum interaction and narrative review
+
+The Museum now prioritizes manipulating a visible mechanism over duplicate selector menus. The photographic chart recorder separates fixed plate, lid, crank and exposed strip from deterministic trace samples. Gold certificate collection makes the physical reward distinct without guiding the scientific solution. These are design intentions and regression observations, not measured student learning outcomes.
+
+
+## v0.3.37 — Railway and coastal continuity
+
+The railway stage extends environmental discovery into transportation machinery. The v0.3.37 revision makes points, socket and latch the controls rather than duplicate abstract buttons. The damaged timetable preserves the scheduling clue while suggesting abandonment. The historical reel preserves the earlier corridor order without converting historical testimony into proven cause. The dawn grade retains the station geometry. These are implemented design choices, not measured student learning gains.

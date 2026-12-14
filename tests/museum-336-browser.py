@@ -1,0 +1,28 @@
+"""Chapter 3 registered hit regions, every apparatus pre/completed state, contrast and wayside input regression. Reduced-media fixture; actual DOM, browser events and rendered CSS."""
+from pathlib import Path
+exec(Path(__file__).with_name('workspace_audit.py').read_text().split('with sync_playwright() as p:')[0])
+ref=json.loads(subprocess.check_output(['node','-e',"const F=require('./tests/museum-sync-fixture.cjs'),M=require('./src/js/museum-model.js'),R=M.railway,A=require('assert/strict');let p=F.seal(F.ready());A(M.sync.collect(p));A(M.move(p,'F'));A(M.discover(p,'MO-C19'));A(M.sync.complete(p));p.room='workshop';A(R.rotate(p,2));A(R.couple(p));p.room='dispatch';A(R.platform(p));A(R.point(p,0));A(R.point(p,1));A(R.prove(p));A(R.dock(p));A(R.commission(p));A(R.recover(p));for(const s of ['boarded','outbound','stopped','wayside'])A(R.transition(p,s));A(R.observe(p));A(R.read(p));A(M.validate(p));const way=JSON.parse(JSON.stringify(p));for(const [k,v] of Object.entries({...R.survey,...R.motion}))A(R.set(p,k,v));R.marker(p,1,5);A(R.verify(p,'survey'));A(R.verify(p,'motion'));A(R.restore(p));A(M.validate(p));console.log(JSON.stringify({way,done:p}))"],cwd=root,text=True))
+html=html.replace('window.audit={','''window.audit={
+ state(){return JSON.parse(JSON.stringify(moState));},
+ screen(p,name,done){if(houseDetail.open)houseDetail.close();moLeave();moState=JSON.parse(JSON.stringify(p));if(!done&&!['moRailController','survey','motion','moLocal'].includes(name))moState=MuseumModel.fresh();const rooms={moRail:'level-track',moSupply:'level-track',moCarriage:'level-track',moEscapement:'west-gallery',moInclineRun:'incline-hall',moDiorama:'incline-hall',moOptical:'trace-room',moTrace:'trace-room',moDropBench:'drop-lab',moSyncBench:'synchronizer',moCoupling:'workshop'};if(rooms[name]){moState.room=rooms[name];moState.railway.phase='interior';}if(name==='moRailController'){moState.railway.phase='platform';moState.railway.docked=done;moState.railway.commissioned=done;moState.railway.proved=done;moState.railway.points=[done,done];}if(name==='moTrace'&&!done){moState.incline.traceRead=true;}if(name==='moCarriage'&&!done){moState.observedShunt=true;moState.clues.push('MO-C03');}moRender();const actions={moRail,moSupply,moCarriage,moEscapement,moInclineRun,moDiorama,moOptical,moTrace,moDropBench,moSyncBench,moCoupling,moRailController,survey:()=>moReview('survey'),motion:()=>moReview('motion'),moLocal};actions[name]();},
+ phase(p,phase){if(houseDetail.open)houseDetail.close();moLeave();moState=JSON.parse(JSON.stringify(p));moState.railway.phase=phase;moState.room='dispatch';moRender();},
+ ''',1)
+
+# Valid snapshots just before each certificate is taken. Reuse the predecessor fixture's real solve sequence.
+source=(root/'tests/museum-sync-fixture.cjs').read_text().replace("require('../src/js/museum-model.js')","require('./src/js/museum-model.js')")
+certs=[]
+for needle,action,button,title,key in [('assert.ok(M.collect(p));','carriage','moCollect','Take level-track certificate','collected'),('assert.ok(I.collect(p));','trace','moInclineCollect','Take acceleration certificate','incline'),('assert.ok(D.collect(p));','drop','moDropCollect','Take drop-reference certificate','drop')]:
+ js=source.replace(needle,'return p;',1)+'\nconsole.log(JSON.stringify(references()));'
+ snap=json.loads(subprocess.check_output(['node','-e',js],cwd=root,text=True).splitlines()[-1]);certs.append((snap,action,button,title,key))
+html=html.replace('window.audit={',"""window.audit={loadCertificate(p){if(houseDetail.open)houseDetail.close();moLeave();moOpen('assignment',MuseumModel.parseCheckpoint(MuseumModel.envelope(p),Cartography.validate,validArrival));},""",1)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage']);q=b.new_page(viewport={'width':1280,'height':720},reduced_motion='reduce',has_touch=True);q.set_default_timeout(5000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.set_content(html,timeout=40000);q.evaluate('audit.start()');rows=[];cert=[]
+ for w,h in [(1280,720),(1024,768),(820,1180),(390,844),(844,390)]:
+  q.set_viewport_size({'width':w,'height':h})
+  for room in q.evaluate('audit.ids().museum'):
+   q.evaluate('id=>audit.museum(id)',room);r=q.evaluate('audit.info()');assert all(t['hit']==9 and t['center'] for t in r['targets']),(room,w,h,r['targets']);rows.append([room,w,h,len(r['targets'])])
+  for snap,action,button,title,key in certs:
+   q.evaluate('p=>audit.loadCertificate(p)',snap);q.locator(f'[data-mo-target="{action}"]').click();take=q.locator('#'+button);expect(take).to_have_text(title);assert take.evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(233, 189, 119)';take.click();assert q.evaluate('audit.museumValid()');assert q.locator('#'+button).count()==0;cert.append([button,w,h])
+  print('Museum room and gold rewards',w,h,'PASS',flush=True)
+ q.set_viewport_size({'width':1280,'height':720});q.evaluate('p=>audit.screen(p,"moSupply",false)',ref['way']);assert q.locator('svg [data-mo-switch]').count()==4;assert q.locator('.mo-switches').count()==0;sw=q.locator('[data-mo-switch="0"]');before=q.evaluate('audit.state().switches[0]');sw.press('Enter');assert q.evaluate('audit.state().switches[0]')!=before;sw.tap();assert q.evaluate('audit.state().switches[0]')==before
+ assert not errors,errors;(root/'Design/Chapter-03/MUSEUM-336-BROWSER-RESULTS.json').write_text(json.dumps({'rooms':rows,'certificates':cert},indent=2));print('PASS',len(rows),'room/viewports',sum(x[3] for x in rows),'target cases;',len(cert),'certificate clicks; direct keyboard/touch supply',flush=True);b.close()

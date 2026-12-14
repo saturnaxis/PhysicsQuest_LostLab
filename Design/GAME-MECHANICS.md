@@ -193,3 +193,13 @@ Departure handle swings from −23° to +23° only when the actual railway inter
 
 ### v0.3.35 — Drop and synchronization presentation
 Drop release latch and shutter witness are state-linked presentation only. No new interactions or gates; old controls, ticket verification and existing save states remain canonical.
+
+
+## v0.3.36 — Museum interaction and narrative review
+
+The four carriage supply selectors are direct apparatus controls with the existing isolator gate; keyboard activation must match touch and mouse. Certificate collection is a clearly named primary action; do not change the physical module or ticket dependencies.
+
+
+## v0.3.37 — Railway and coastal continuity
+
+Railway points are directly operated on their brass junctions, with equivalent Enter/Space activation. The indicator checks the selected path; the clickable timing socket inserts or withdraws the same module; the photographic lever engages the existing interlock. No redundant button bank, new prerequisite or new scientific answer. Wayside disembarkation is registered to the visible cottage doorway through the lower carriage pane. Weathered notes must preserve critical information despite cosmetic damage.

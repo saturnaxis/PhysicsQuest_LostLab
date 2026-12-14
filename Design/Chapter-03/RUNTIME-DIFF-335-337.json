@@ -1,0 +1,27 @@
+{
+  "changed": [
+    "src/style.css",
+    "src/asset-manifest.json",
+    "src/js/museum-scene-art.js",
+    "src/js/museum-railway.js",
+    "src/js/museum-art.js",
+    "src/js/museum-diorama-art.js",
+    "src/js/museum-incline.js",
+    "src/js/museum-railway-model.js",
+    "src/js/museum-drop.js",
+    "src/js/museum.js",
+    "src/js/museum-railway-art.js",
+    "src/js/museum-incline-art.js",
+    "src/assets/museum/rail-resumed.webp",
+    "src/assets/museum/rail-town-morning.webp"
+  ],
+  "added": [
+    "src/assets/museum/recorder-base-336.webp",
+    "src/assets/museum/recorder-closed-base-336.webp",
+    "src/assets/museum/recorder-cover-336.webp",
+    "src/assets/museum/recorder-crank-336.webp",
+    "src/assets/museum/recorder-strip-336.webp",
+    "src/assets/museum/timetable-worn-337.webp"
+  ],
+  "removed": []
+}

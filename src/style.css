@@ -3048,3 +3048,26 @@ body {
 /* 0.3.35: local chronometer and timing cam finishes; original detents preserved. */
 .mo-drop-clock[data-clock-channel="master"]{border-top:3px solid #d9b77b}.mo-drop-clock[data-clock-channel="module"]{border-top:3px solid #97b9ac}.mo-drop-clock .mo-clock-status{color:#f1e3c3;display:block;text-align:center;padding:.18rem;background:#15231d;border-radius:3px}.mo-drop-clock .mo-clock-status[data-clock-state="latched"]{background:#e1d4a9;color:#302a1d;font-weight:700}.mo-drop-clock .mo-clock-status[data-clock-state="running"]{outline:1px solid #e4c58b}
 .mo-sync-cam #moSyncCam{position:relative;isolation:isolate;background:radial-gradient(circle,#5d4832 0 39%,#0000 41%),url('assets/museum/material-timing-brass.webp') center/cover;color:#fff0cf;text-shadow:0 1px 2px #211b13;box-shadow:inset 0 0 0 3px #6e542e}.mo-sync-cam #moSyncCam::after{content:"";position:absolute;inset:4px;pointer-events:none;border-radius:50%;background:linear-gradient(#fff0c7,#fff0c7) center top/3px 7px no-repeat;transform:rotate(var(--cam-angle,-125deg))}.mo-sync-cam #moSyncCam:disabled{color:#fff0cf}
+
+/* v0.3.36 — direct instrument surfaces and reward hierarchy */
+#houseDetailBody.mo-detail .mo-direct-control{cursor:pointer;outline:none;touch-action:manipulation}
+#houseDetailBody.mo-detail .mo-direct-control[aria-disabled=true]{cursor:default}
+#houseDetailBody.mo-detail .mo-direct-control:not([aria-disabled=true]):is(:hover,:focus-visible)>rect:first-child{stroke:#f5d792;stroke-width:2.5}
+#houseDetailBody.mo-detail .mo-take-certificate:not(:disabled){background:#e9bd77;color:#262019;border:1px solid #f4d28b;font-weight:750}
+#houseDetailBody.mo-detail .mo-control-caption{font-size:.85rem;color:#d5c9af}
+
+/* v0.3.37: railway controls are the mechanism, not a second menu. */
+#houseDetailBody.mo-detail .mo-departure-map{min-width:0;display:grid;gap:.4rem;align-content:start}
+#houseDetailBody.mo-detail .mo-route-point:is(:hover,:focus-visible)>rect:first-child{stroke:#fff1c5;stroke-width:2.5;fill-opacity:.45}
+#houseDetailBody.mo-detail .mo-departure-hardware{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#houseDetailBody.mo-detail .mo-physical-control{min-width:0;width:100%;max-width:none;display:grid;justify-items:center;align-content:center;gap:.3rem;padding:.45rem;background:#26362d;color:#f3e5c7;border:2px ridge #9a8257;line-height:1.2;text-align:center;font-size:.84rem}
+#houseDetailBody.mo-detail .mo-physical-control:is(:hover,:focus-visible){border-color:#f1ce88;background:#33483b}
+#houseDetailBody.mo-detail .mo-rail-module-display{grid-column:1/-1;margin:0}
+#houseDetailBody.mo-detail .mo-rail-module-display svg{display:block;width:min(100%,280px);height:auto;max-height:64px;overflow:visible}
+#houseDetailBody.mo-detail .mo-route-check svg,#houseDetailBody.mo-detail .mo-departure-lever svg{width:min(100%,130px);height:88px;display:block}
+.mo-coastal-timetable{box-sizing:border-box;width:min(100%,730px);margin:.2rem auto .5rem;padding:clamp(1.7rem,5.5vw,3.5rem) clamp(1.6rem,7vw,4.5rem);background:url('assets/museum/timetable-worn-337.webp') center/100% 100% no-repeat;color:#38281c;font:clamp(1rem,2.2vw,1.28rem)/1.45 Georgia,serif;text-align:center;overflow-wrap:break-word}
+.mo-coastal-timetable h3{font:700 clamp(1.3rem,3vw,1.8rem)/1.15 Georgia,serif;margin:0 0 .4rem;color:#38281c}
+.mo-coastal-timetable h4{font:600 clamp(1.05rem,2.4vw,1.3rem)/1.2 Georgia,serif;margin:0 0 .8rem;color:#54402c}
+.mo-coastal-timetable p{margin:.6rem 0;color:#38281c}.mo-coastal-timetable .mo-timetable-schedule{font-weight:bold;border-top:1px solid #9e8054;border-bottom:1px solid #9e8054;padding:.45rem 0}
+.mo-timetable-tear{display:inline-block;width:4em;height:1.15em;vertical-align:-.24em;background:#192923;clip-path:polygon(0 43%,8% 18%,24% 26%,37% 5%,53% 18%,66% 0,80% 33%,100% 24%,95% 69%,77% 87%,63% 74%,44% 100%,24% 81%,6% 93%)}
+@media(max-width:480px){.mo-coastal-timetable{padding:1.8rem 1.5rem;font-size:1rem}.mo-timetable-tear{width:2.5em}.mo-departure-hardware{gap:.3rem}}

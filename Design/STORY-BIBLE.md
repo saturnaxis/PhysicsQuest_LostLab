@@ -85,3 +85,13 @@ The unattended headland shuttle departs once daily at first light; afternoon arr
 ### v0.3.32 — Wayside register and references
 
 Vale’s wayside scientific leaves provide local conceptual reminders, not evidence of who caused the historical halt. Present verification remains distinct from historical testimony.
+
+
+## v0.3.36 — Museum interaction and narrative review
+
+Museum evidence is reconciled in Chapter-03/LORE.md. The current reconstructed delay discrepancy is not a historical verdict. Both arrivals retain predecessor provenance; dispatch opens the railway, rather than concluding the chapter.
+
+
+## v0.3.37 — Railway and coastal continuity
+
+The restored train runs through the woodland/wayside corridor to the coastal town. Hermes is inspected at the rear crossing; Athena at the relay house; Hephaestus at the Museum platform; Poseidon offshore at town. The archived reel is a partial route fragment, not proof of the cause of either historical or current interruption. The worn timetable provides the intact first-light departure rule, station-clock regulation and sheltered bench; a nonessential middle phrase is lost. The unattended daily headland service takes the player to the existing coastal house after overnight rest. No new dates, culprit, core or later destination is revealed.

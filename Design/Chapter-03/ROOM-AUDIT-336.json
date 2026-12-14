@@ -1,0 +1,634 @@
+{
+  "front-entry": {
+    "runtime": "src/assets/museum/room-front-entry.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "a48854ceff48d998bda2d59760b5bb93a2cff85b0b4549308fa1fea8bd1d2bb8",
+    "targets": [],
+    "doorOverrides": {
+      "F": [
+        202,
+        188,
+        119,
+        166
+      ]
+    }
+  },
+  "vestibule": {
+    "runtime": "src/assets/museum/room-vestibule.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "f826701562e5ed8b5563a74d22bf29de797dc8884ab48afc7875af3ea68b8aac",
+    "targets": [],
+    "doorOverrides": {
+      "F": [
+        165,
+        102,
+        175,
+        262
+      ]
+    }
+  },
+  "service-entry": {
+    "runtime": "src/assets/museum/room-service-entry.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "27c5ea5974592f680d7b6a0fd7c9acfe98d85f742ba6797234baa378595c935a",
+    "targets": [],
+    "doorOverrides": {
+      "F": [
+        186,
+        157,
+        146,
+        190
+      ]
+    }
+  },
+  "service-stair": {
+    "runtime": "src/assets/museum/room-service-stair.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "3c1c7d279cc5e81e0ac8673cea4ed632bb69f755757544edcf4a262c7f6a9643",
+    "targets": [],
+    "doorOverrides": {
+      "F": [
+        112,
+        147,
+        276,
+        270
+      ]
+    }
+  },
+  "service-landing": {
+    "runtime": "src/assets/museum/room-service-landing.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "3dd1ae711f3a80e364e669fd1d35fbc812149721bf652d657d99c6f3749347d3",
+    "targets": [],
+    "doorOverrides": {
+      "R": [
+        442,
+        112,
+        58,
+        285
+      ]
+    }
+  },
+  "west-gallery": {
+    "runtime": "src/assets/museum/room-west-gallery.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "24b142a5878d6fe4bb0fc907077b5302270a5fb94330df34e6a0fd9a2ca51fbd",
+    "targets": [
+      [
+        "MO-C20",
+        "Inspect escapement model",
+        48,
+        143,
+        164,
+        194,
+        "operate"
+      ]
+    ],
+    "doorOverrides": {
+      "L": [
+        0,
+        90,
+        47,
+        255
+      ],
+      "F": [
+        243,
+        147,
+        92,
+        174
+      ],
+      "R": [
+        440,
+        102,
+        60,
+        247
+      ]
+    }
+  },
+  "central-hall": {
+    "runtime": "src/assets/museum/room-central-hall.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "e1e9183684905fb39dde20579185b0721243728601b5154048369e0632b04b62",
+    "targets": [],
+    "doorOverrides": {
+      "L": [
+        0,
+        154,
+        75,
+        228
+      ],
+      "F": [
+        201,
+        190,
+        107,
+        173
+      ],
+      "R": [
+        422,
+        142,
+        78,
+        240
+      ]
+    }
+  },
+  "public-gallery": {
+    "runtime": "src/assets/museum/room-public-gallery.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "647f5f5705ac7ebd15ef89aa6f27917ab61f1fb6ea3609f05978f8ca3569dbc5",
+    "targets": [
+      [
+        "MO-C14",
+        "Inspect exhibit plaque",
+        319,
+        298,
+        166,
+        78,
+        "read"
+      ]
+    ],
+    "doorOverrides": {
+      "L": [
+        0,
+        85,
+        48,
+        150
+      ],
+      "F": [
+        171,
+        112,
+        145,
+        236
+      ],
+      "R": [
+        455,
+        110,
+        45,
+        169
+      ]
+    }
+  },
+  "library": {
+    "runtime": "src/assets/museum/room-library.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "11884db4a96abb13fc93e82a75f5f971ffc7aec9208453c9f9068bfbf04e0f33",
+    "targets": [
+      [
+        "MO-C21",
+        "Inspect motion manual",
+        118,
+        378,
+        300,
+        72,
+        "book"
+      ]
+    ],
+    "doorOverrides": {
+      "F": [
+        204,
+        118,
+        144,
+        238
+      ],
+      "R": [
+        451,
+        103,
+        49,
+        235
+      ],
+      "B": [
+        195,
+        450,
+        110,
+        50
+      ]
+    }
+  },
+  "archive": {
+    "runtime": "src/assets/museum/room-archive.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "b89b052a145e64e24a860191f3c3ea7497b9e2bbea4c96210d7ef2f062924e39",
+    "targets": [
+      [
+        "MO-C15",
+        "Open red drawer",
+        29,
+        250,
+        88,
+        48,
+        "drawer"
+      ],
+      [
+        "MO-C16",
+        "Open blue folio",
+        145,
+        196,
+        100,
+        68,
+        "book"
+      ],
+      [
+        "MO-C17",
+        "Open cabinet slot",
+        293,
+        217,
+        81,
+        71,
+        "drawer"
+      ]
+    ],
+    "doorOverrides": {
+      "R": [
+        445,
+        118,
+        55,
+        299
+      ]
+    }
+  },
+  "workshop": {
+    "runtime": "src/assets/museum/room-workshop.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "3f5febbd594dfe037594e68518afa7e5f068e364ead7226c797977c0e1a7b4a0",
+    "targets": [
+      [
+        "MO-C18",
+        "Inspect maintenance slip",
+        12,
+        386,
+        212,
+        91,
+        "read"
+      ],
+      [
+        "coupling",
+        "Inspect keyed drive coupling",
+        68,
+        245,
+        432,
+        135,
+        "operate"
+      ]
+    ],
+    "doorOverrides": {
+      "L": [
+        12,
+        62,
+        135,
+        180
+      ],
+      "F": [
+        247,
+        73,
+        125,
+        148
+      ]
+    }
+  },
+  "level-track": {
+    "runtime": "src/assets/museum/room-level-track.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "3da050fe07d2f0fb8f84eae6612338b3452f9bf3139ecc50fff6df0571a44a46",
+    "targets": [
+      [
+        "rail",
+        "Inspect rail datum",
+        19,
+        286,
+        104,
+        101,
+        "operate"
+      ],
+      [
+        "supply",
+        "Inspect supply panel",
+        379,
+        229,
+        115,
+        103,
+        "operate"
+      ],
+      [
+        "handbook",
+        "Inspect handbook",
+        12,
+        397,
+        141,
+        66,
+        "book"
+      ],
+      [
+        "carriage",
+        "Inspect carriage and recorder",
+        205,
+        265,
+        168,
+        100,
+        "operate"
+      ]
+    ],
+    "doorOverrides": {
+      "L": [
+        0,
+        83,
+        55,
+        195
+      ],
+      "F": [
+        165,
+        63,
+        186,
+        190
+      ],
+      "B": [
+        195,
+        442,
+        110,
+        58
+      ]
+    }
+  },
+  "incline-hall": {
+    "runtime": "src/assets/museum/room-incline-hall.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "5ec0b658a77bffe40940256fc23a75d79b06d86a6a13a40bed90050456a99d3a",
+    "targets": [
+      [
+        "MO-C04",
+        "Inspect release plate",
+        102,
+        232,
+        72,
+        48,
+        "read"
+      ],
+      [
+        "incline",
+        "Operate incline carriage",
+        177,
+        258,
+        231,
+        56,
+        "operate"
+      ],
+      [
+        "diorama",
+        "Inspect historical exhibit",
+        128,
+        331,
+        246,
+        59,
+        "operate"
+      ]
+    ],
+    "doorOverrides": {}
+  },
+  "trace-room": {
+    "runtime": "src/assets/museum/room-trace-room.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "19e84dc675eaf886d38808a9c6af813a0a48d5cfa39bbf3c9a49c3ee710ba2b4",
+    "targets": [
+      [
+        "optical",
+        "Operate optical alignment bench",
+        0,
+        283,
+        119,
+        162,
+        "operate"
+      ],
+      [
+        "trace",
+        "Inspect recorder drum",
+        124,
+        291,
+        230,
+        150,
+        "operate"
+      ],
+      [
+        "MO-C05",
+        "Inspect technical notebook",
+        359,
+        392,
+        141,
+        66,
+        "book"
+      ]
+    ],
+    "doorOverrides": {
+      "L": [
+        0,
+        40,
+        85,
+        237
+      ],
+      "F": [
+        231,
+        90,
+        148,
+        187
+      ],
+      "B": [
+        195,
+        455,
+        110,
+        45
+      ]
+    }
+  },
+  "drop-lab": {
+    "runtime": "src/assets/museum/room-drop-lab.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "88ce161dcadac9389d2d1677a45b19fa360f366b4991141b78190b832716d54f",
+    "targets": [
+      [
+        "drop",
+        "Operate guarded drop frame",
+        128,
+        12,
+        135,
+        313,
+        "operate"
+      ],
+      [
+        "MO-C08",
+        "Inspect frame scale plate",
+        265,
+        125,
+        46,
+        195,
+        "read"
+      ],
+      [
+        "MO-C09",
+        "Inspect free-fall note",
+        211,
+        379,
+        167,
+        71,
+        "book"
+      ],
+      [
+        "MO-C10",
+        "Inspect shield operating label",
+        379,
+        381,
+        106,
+        64,
+        "read"
+      ]
+    ],
+    "doorOverrides": {
+      "L": [
+        0,
+        55,
+        80,
+        266
+      ],
+      "B": [
+        195,
+        455,
+        110,
+        45
+      ]
+    }
+  },
+  "synchronizer": {
+    "runtime": "src/assets/museum/room-synchronizer.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "2e7597631b1c91ef97818806f3bdf3a8af03e4a5a4fa75a330664a229f66ef1a",
+    "targets": [
+      [
+        "sync",
+        "Operate shutter and ticket reader",
+        62,
+        268,
+        398,
+        130,
+        "operate"
+      ],
+      [
+        "MO-C11",
+        "Inspect cam plate",
+        65,
+        402,
+        88,
+        49,
+        "read"
+      ],
+      [
+        "MO-C12",
+        "Open timer drawer",
+        205,
+        403,
+        112,
+        52,
+        "drawer"
+      ],
+      [
+        "MO-C13",
+        "Inspect ticket reader plate",
+        361,
+        405,
+        93,
+        45,
+        "read"
+      ]
+    ],
+    "doorOverrides": {
+      "F": [
+        132,
+        79,
+        158,
+        183
+      ],
+      "R": [
+        438,
+        65,
+        62,
+        203
+      ],
+      "B": [
+        195,
+        455,
+        110,
+        45
+      ]
+    }
+  },
+  "dispatch": {
+    "runtime": "src/assets/museum/room-dispatch.webp",
+    "output": [
+      1254,
+      1254
+    ],
+    "sha256": "a4013110b6557b26d34ba5ac0d54d13ca372a726409379e7bf07a57497d24132",
+    "targets": [
+      [
+        "dispatch",
+        "Inspect dispatch desk",
+        130,
+        378,
+        281,
+        77,
+        "read"
+      ]
+    ],
+    "doorOverrides": {
+      "B": [
+        195,
+        455,
+        110,
+        45
+      ]
+    }
+  }
+}

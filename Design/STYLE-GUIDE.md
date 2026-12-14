@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.35
+Last reviewed release: v0.3.37
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -560,3 +560,13 @@ Stop flags use distinct nonoverlapping grip lanes, textured edges and full acces
 
 ### v0.3.35 — Drop and synchronization presentation
 Distinguish clock channels by label and border, and show latched text in dark ink. Use a separate physical witness marker for a completed shutter event and a textured cam with a detent index. Preserve exact coordinate transforms under decorative artwork.
+
+
+## v0.3.36 — Museum interaction and narrative review
+
+Direct physical controls replace redundant side-button rows when a visible contact or lever is available; use keyboard focus and equivalent incremental operation. Released certificate acquisition uses the gold primary color. Recorder art uses separate photo layers and remains state linked.
+
+
+## v0.3.37 — Railway and coastal continuity
+
+Weathered documents use a safe opaque interior for live text at all tested widths; ragged edges and holes may obscure only nonessential material. Use direct visible controls with focus and hover affordances, and legible legends separated from map landmarks. Distinguish an enlarged scenic fragment from a native-resolution master in provenance.

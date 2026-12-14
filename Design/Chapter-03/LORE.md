@@ -1,5 +1,5 @@
-# Museum of Motion — proposed narrative
-Status: v0.3.13 functional narrative; temporary presentation. Preserve existing claims in Story Bible and Chapter 2 lore. The museum's task is to restore the timing module and investigate what the old carriage record can establish. Keep both Harlan and M. Vale credible; neither branch is a morality choice. No asserted villain, missing core location, motive or final catastrophe cause. No new year or dates; use relative chronology only.
+# Museum of Motion — current narrative and historical design notes
+Status: v0.3.36 Museum narrative review; earlier draft document quotations below are historical. The live evidence table in `src/js/museum.js` is authoritative for text and discovery conditions. Preserve existing claims in Story Bible and Chapter 2 lore. The museum's task is to restore the timing module and investigate what the old carriage record can establish. Keep both Harlan and M. Vale credible; neither branch is a morality choice. No asserted villain, missing core location, motive or final catastrophe cause. No new year or dates; use relative chronology only.
 
 ## Opening and sequence
 - Overland entry: maintained museum front, dignified public façade; player's existing dispatch contextualizes Harlan's recommendation. No new dispatch copy. Service entry: old lower workshop threshold, dry stair up; surviving passage and retained survey already in journal if acquired. No duplicate copy or automatic new lore. Neither return route connects back to Tower in this chapter. Common central hall is reached quickly and bears the same central mechanical exhibit.
@@ -9,7 +9,7 @@ Status: v0.3.13 functional narrative; temporary presentation. Preserve existing 
 - Level shunt, incline trace, gravity reference: current reproducible results establish real physical differences in the model. Present clock agreement does not prove both old instruments were in phase.
 - Timing chamber: historical card and rebuilt trial show old delay would be premature under the reconstructed incline model. Corrected timing visibly synchronizes replica only; avoid depicting the historic portal event. Earn portable timing module.
 - Optional incline exhibit: successful current carriage run closes a projector contact. A cropped historic railway fragment traces the recognizable earlier campaign corridor, then an unexplained interruption at a coastal town. The record does not establish the reason or connect it causally to the historic shutter event.
-- Dispatch: the onward destination is Coastal Signal Station, named without an additional regional map, island, or other districts. Land continuation beyond station is interrupted; no scenic ocean reveal. End at museum's dispatch boundary until Chapter 4 modernization is authorized. Chapter 3 supplies no core.
+- Dispatch: the onward destination is Coastal Signal Station, named without an additional regional map, island, or other districts. The historic dispatch describes the land continuation as interrupted. Present service is restored through the Workshop and platform controls. Dispatch is an interior milestone, not the end of Chapter 3; the railway and scheduled morning headland shuttle lead to the existing Chapter 4 approach. Chapter 3 supplies no core.
 
 ## Draft documents (live text; actual titles and exact IDs in DISCOVERY)
 | ID / source | Category | Proposed player-facing text |
@@ -51,3 +51,11 @@ The folio and drawers contain local scientific notes separate from the historic 
 
 ### v0.3.35 — Drop and synchronization presentation
 The shutter witness illustrates the current experiment only. The original and corrected cam demonstrations do not establish who caused the historical halt; preserve competing evidence and optional discoveries.
+
+## v0.3.36 — Shipped Museum narrative ledger
+The 23 MO-C IDs remain stable. The four Museum Vale leaves (MO-C05, 09, 16, 21) retain method or witness roles; three wayside leaves are separate, making seven total. The route-specific margin on MO-C21 appears only for validated recovered undercroft evidence. MO-C15 is Harlan’s uncertainty about clock reference; MO-C16 is Vale’s recollection rather than a verdict; MO-C17 records incline configuration, not timing. MO-C12 records an old 3 s setting; MO-C19 records an onward destination and identifies the keyed shaft. MO-C23 is an optional archival reel, not the current trip. Current P1–P4 measurements and reconstructed timing show only what follows under their models. The service interruption in the reel and the current wayside halt are not identified as the same event or cause. No additional authors, dates, culprit or core location added. The circuit and optical release retain their scientific gates; the recorder photo changes appearance only.
+
+
+## v0.3.37 — Railway and coastal continuity
+
+The archive map order is Arrival Hall → Pantheon Walk → Instrument House → Cartography Tower → Museum of Motion → coastal town. Present railway travel begins at the Museum and is interrupted at wayside. Neither interruption establishes historical blame. The aged station timetable identifies an automatic daily first-light departure, clock regulation and shelter; its damaged phrase is not reconstructed in the Journal. Rest bridges the night; the headland service carries the player to the existing Chapter 4 approach.
