@@ -1,8 +1,11 @@
-v0.3.28 — Wayside Artwork and Photographic Apparatus Layers
-Baseline: clean cumulative v0.3.27 source archive.
-PASS final npm test: 238/238. Includes new provenance/registered photographic skin test and updated signal-state test.
-PASS final npm run build: v0.3.28, 77,552,063-byte standalone index.
-PASS actual railway control walkthrough: 20 layout checks, both review mechanisms, safe return, timing module, commissioning, arrival, checkpoint. Reduced media/motion fixture.
-PASS railway scene registration: 18 scene/viewport checks, full-resolution railway art; three viewport sizes. The extended normal-speed test timed out after scene checks, so cinematic replay not certified in this release.
-PASS source comparison: 8 existing runtime files modified (one image, manifest, six art modules); four new runtime images; zero runtime deletions. Models, checkpoint format, audio, all prior-chapter runtime and assets unchanged.
-LIMITATIONS: coastal approach redraw and full photographic apparatus layers incomplete. Three promotional generations rejected, none integrated. No new complete full-media campaign, subjective listening, physical device, student timing or live deployment verification. Repository housekeeping remains open; Chapter 3 not locked.
+v0.3.29 — Chapter 3 Interaction and Readability Audit
+Baseline: cumulative v0.3.28 source.
+PASS final npm test: 241/241; npm run build: 77,560,073-byte standalone.
+PASS expanded Chromium audit: 115 stationary scene/viewport states, 400 registered target cases, 3,600 sampled points, all reachable. Minimum measured target dimension 24.5 CSS pixels.
+PASS 150 apparatus layout cases: 15 apparatus views, two representative states, five viewports. 460 disabled-control contrast measurements; minimum rounded ratio 7.34:1; zero horizontal overflow. Desktop/tablet fit, phone vertical scroll allowed. Controlled fixtures, reduced media.
+PASS actual mouse/touch/keyboard bounded cylinders, A/B markers, observation table, one contextual notebook return, stone monument inspection.
+PASS focused UI regressions: P1/P2 and wayside manuscript on earlier v0.3.29 candidates; final runtime P3/P4 including historical reel, platform, railway (20 layout cases).
+PASS real Web Audio: 20 recordings decode, 17 source-start/stop assertions, independent slider mute, cinematic transitions, 0.20 sample peak with all sliders at 100%.
+PASS final full-media campaign: title to coastal arrival, all 17 Museum rooms, 23 clues, four investigations, four wayside records, both review references in reverse order, normal-speed outbound leg, actual file export/import while docked, safe return, journal/CSV, campaign resumption. Chromium set_content with simulated localStorage; reduced motion except outbound. First run stopped on old monument title expectation; corrected test and final rerun passed.
+No changes to accepted scientific values, evidence identifiers, route topology or checkpoint format. Chapter 4 frozen. No source files removed.
+LIMITATIONS: physical devices, subjective listening, final coastal approach/close-up artwork, housekeeping, student completion times, live deployment and license review not certified. Final replay of both predecessor arrivals and normal-speed resumed leg not repeated in this release. Chapter 3 not locked.

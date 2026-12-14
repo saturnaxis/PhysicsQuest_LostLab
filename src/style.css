@@ -2981,3 +2981,35 @@ body {
 @media(max-width:680px){.mo-esc-workspace .mo-instrument{max-height:none}.mo-rail-module-display{max-width:190px}}
 .mo-signal-lever{display:grid;justify-items:center;gap:.4rem;margin:auto;max-width:280px;width:100%;}
 .mo-signal-lever svg{display:block;width:100%;max-height:145px}
+
+/* 0.3.29 — Museum interaction/readability. Disabled mechanisms remain legible, not active. */
+#houseDetailBody.mo-detail button:disabled:not(.digit-cylinder){opacity:1;color:#f4e6c9;background:#4b493c;border-color:#b39b73;cursor:default;box-shadow:none;text-shadow:none}
+#houseDetailBody.mo-detail button.digit-cylinder:disabled{opacity:1;color:#f7e9cc;background:#263a31;border-color:#a28c60;cursor:default}
+#houseDetailBody.mo-detail button.ticket-slot.ticket-seated:disabled{color:#382c1b;background:#e0d1ac;border-color:#a48b5f;opacity:1}
+#houseDetailBody.mo-detail button:disabled svg{opacity:1}
+#houseDetailBody.mo-detail .mo-review-workspace{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:12px 16px}
+#houseDetailBody.mo-detail .mo-review-workspace #moReviewGraphic{min-width:0}
+#houseDetailBody.mo-detail .mo-review-workspace .mo-instrument{width:100%;height:auto;max-height:min(62dvh,460px);margin:0 auto;display:block}
+#houseDetailBody.mo-detail .mo-motion-workspace .mo-instrument{max-height:min(44dvh,355px)}
+#houseDetailBody.mo-detail .mo-review-registers{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+#houseDetailBody.mo-detail .mo-survey-workspace .mo-review-registers{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,.83fr)}
+#houseDetailBody.mo-detail .mo-review-registers .mo-register{min-width:0;display:grid;grid-template-rows:auto 1fr;align-content:start;align-items:start;padding-left:6px;font-size:.88rem;line-height:1.25}
+#houseDetailBody.mo-detail .mo-review-registers .mo-register>span{white-space:normal;overflow-wrap:normal;word-break:normal;min-height:2.5em}
+#houseDetailBody.mo-detail .mo-review-cylinders{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;min-width:0}
+#houseDetailBody.mo-detail .mo-review-cylinders button{min-width:0;width:clamp(28px,3.1vw,43px);flex:0 1 43px;min-height:44px;padding:3px;touch-action:none}
+#houseDetailBody.mo-detail .mo-fixed-digit{padding:2px;flex:none}
+#houseDetailBody.mo-detail .mo-review-data{padding:5px 9px;margin:5px auto 0;max-width:100%;color:#3b3020;background:#e5d7b5}
+#houseDetailBody.mo-detail .mo-review-data table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center;font-size:.86rem;line-height:1.15;color:#3b3020}
+#houseDetailBody.mo-detail .mo-review-data caption{font-weight:700;text-align:left;padding:0 0 4px}
+#houseDetailBody.mo-detail .mo-review-data th,#houseDetailBody.mo-detail .mo-review-data td{border:1px solid #9b8867;padding:3px 7px}
+#houseDetailBody.mo-detail .mo-review-data th{background:#cdbb91;color:#382a18}
+#houseDetailBody.mo-detail .mo-review-data small{display:block;font-size:.72rem;margin-top:4px}
+#houseDetailBody.mo-detail .mo-marker-select.marker-0:not(:disabled){background:#815018;color:#fff9e7;border-color:#d5ad70}
+#houseDetailBody.mo-detail .mo-marker-select.marker-1:not(:disabled){background:#285974;color:#fff9e7;border-color:#8cb7ca}
+.mo-monument-inspection{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:18px;align-items:center;max-width:800px;margin:0 auto}
+.mo-monument-inspection .mo-monument-art{display:block;width:100%;height:min(55dvh,390px);object-fit:contain;filter:drop-shadow(2px 4px 6px #17120e90)}
+.mo-monument-inspection .arrival-stone{margin:0}
+@media(max-width:900px){#houseDetailBody.mo-detail .mo-survey-workspace .mo-review-registers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#houseDetailBody.mo-detail .mo-review-workspace,.mo-monument-inspection{grid-template-columns:1fr}#houseDetailBody.mo-detail .mo-review-workspace .mo-instrument{max-height:none}#houseDetailBody.mo-detail .mo-review-cylinders button{width:40px;flex-basis:40px}.mo-monument-inspection .mo-monument-art{height: min(42dvh,300px)}}
+/* Only an attempted, held action shows the scene status; the ordinary discovery scene stays uncluttered. */
+#moStatus.mo-feedback-visible{position:static;width:auto;height:auto;clip-path:none;overflow:visible;max-width:680px;margin:4px auto;padding:6px 10px;color:#f8e8c7;background:#3f382c;border:1px solid #ad9162;border-radius:5px;line-height:1.3;font-size:.87rem}

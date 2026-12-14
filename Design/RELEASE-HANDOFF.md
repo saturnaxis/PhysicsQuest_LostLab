@@ -436,3 +436,7 @@ Cumulative v0.3.26. See `Design/Chapter-03/MECHANICAL-327.md`, `ART-327-PROVENAN
 
 ## v0.3.28 — artwork-focused release
 Current executable 0.3.28. Independent 1254-square wayside master, registered red/green lens state, actual Athena inspection, photo carriage body/wheel and bob layers. Previous coastal approach retained after three unsuitable generations. All scientific and audio contracts unchanged; no design lock. See `Design/Chapter-03/VISUAL-328.md`, `ART-328-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt`. Remaining visual acceptance and housekeeping v0.3.29, prior-chapter audio audit v0.3.30 after lock.
+
+
+## v0.3.29 — interaction and readability audit
+Current executable 0.3.29, cumulative v0.3.28. Read `Design/Chapter-03/READABILITY-329.md`, `READABILITY-329-BROWSER-RESULTS.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt` for verified scope. All stationary targets and 15 apparatus workspaces audited at five viewports; enlarged Dispatch exit, high contrast locked states, bounded digit detents, marked A/B cursors and actual table, single contextual return, isolated stone-style monuments, visible interlock feedback, forest/idle wayside mix with no music. Existing physics and checkpoint contracts retained. Next v0.3.30 residual artwork, housekeeping and acceptance; v0.3.31 prior-chapter audio after lock. Chapter 4 frozen; Unity excluded.

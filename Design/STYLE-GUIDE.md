@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.28
+Last reviewed release: v0.3.29
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -534,3 +534,6 @@ Keep the passenger compartment stationary; exterior layers may move and crossfad
 ### Operational mechanical exhibits (v0.3.27)
 
 Animate physical parts in accordance with their role: rolling hubs follow signed track displacement, a driven escapement advances only as its pallets release, and a module moves between its socket and storage. Illustrative clockwork is not a calibrated timing instrument. Decorative transitions must not change the scientific model, gate, or checkpoint; reduced motion shows the same final state, and closing an exhibit cancels its local animation. Sound should follow actual motion, including stationary intervals.
+
+### Interactive readability and physical inspection (v0.3.29)
+Register passages across the visible opening and objects across their usable physical extent without overlapping neighboring targets. Verify phone portrait and landscape as well as laptop/tablet; prefer 44 CSS px where feasible, with 24 CSS px as the minimum audit threshold at supported test sizes. Maintain at least 4.5:1 text contrast for legible completed or held states, including seated tickets and locked cylinders. Do not fade meaningful status text. Make graphs larger than decorative inputs where practical, identify markers directly, use meaningful column widths and genuine tabular observations with units. Nested documents have a single contextual return; ordinary notes have one close. Monument inspection isolates the statue with the established stone inscription style rather than repeating the entire environment.

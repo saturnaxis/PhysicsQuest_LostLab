@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.29 — Museum Interaction and Readability Audit
+
+- Enlarge registered passage and object targets; distinguish completed controls without faded text.
+- Revise wayside survey and motion workspaces, bounded cylinder detents, marked cursors, observation table, single notebook return and isolated monument inscriptions.
+- Mix woodland ambience with distant locomotive idle at the wayside; no score. Preserve all scientific and checkpoint contracts.
+
 ## 0.3.28 — Wayside Artwork and Photographic Apparatus Layers
 
 - Replace the composite wayside workbench with a native photographic-style environment and matched signal-lens states. Register the actual cabinet, recorder, documents and Athena monument.

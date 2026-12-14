@@ -22,6 +22,8 @@ const MuseumRailway=(()=>{
  function recover(p){if(!at(p,'platform')||!p.railway.docked)return false;p.railway.docked=false;return true;}
  function transition(p,next){const r=p.railway;const allowed={platform:['boarded'],boarded:['platform','outbound'],outbound:['stopped'],stopped:['wayside'],wayside:['stopped','ready'],ready:['wayside','resumed'],resumed:['arrived']};if(!allowed[r.phase]?.includes(next))return false;if(next==='boarded'&&r.docked||next==='outbound'&&!unlocked(p)||next==='ready'&&!r.restored||next==='resumed'&&!r.restored)return false;r.phase=next;return true;}
  function set(p,k,n){const r=p.railway;if(!at(p,'wayside')||!Object.hasOwn(specs,k)||!valid(k,n))return false;const isSurvey=Object.hasOwn(survey,k);if(isSurvey?r.surveyOK:r.motionOK)return false;r[isSurvey?'survey':'motion'][k]=n;return true;}
+ // Cycle through legal detents without carrying into another cylinder.
+ function spin(k,value,index,delta,negative=value<0){if(!Object.hasOwn(specs,k)||!valid(k,value)||!Number.isInteger(index)||!Number.isInteger(delta))return null;const [min,max,step]=specs[k],digits=String(Math.floor(max/step)).length;if(index<0||index>=digits)return null;const place=step*10**(digits-index-1),sign=min<0&&negative?-1:1;let mag=Math.abs(value);for(let j=0;j<Math.abs(delta)%10;j++){const d=Math.floor(mag/place)%10;for(let l=1;l<=10;l++){const next=mag+(((d+Math.sign(delta)*l+100)%10)-d)*place;if(valid(k,sign*next)){mag=next;break;}}}return sign*mag||0;}
  function marker(p,i,t){const r=p.railway;if(!at(p,'wayside')||r.motionOK||![0,1].includes(i)||![0,2,5].includes(t))return false;r.marker[i]=t;return true;}
  function observe(p){if(!at(p,'wayside'))return false;p.railway.observed=true;return true;}
  function read(p){if(!at(p,'wayside')||!p.railway.observed)return false;p.railway.traceSeen=true;return true;}
@@ -34,6 +36,6 @@ const MuseumRailway=(()=>{
  const after=phases.indexOf(r.phase)>=4;if(phases.indexOf(r.phase)>=3&&!unlocked(p)||!after&&(r.surveyOK||r.motionOK||r.observed||r.traceSeen||r.restored||r.lore.length||r.marker.some(Boolean)||Object.values(r.survey).some(Boolean)||Object.values(r.motion).some(Boolean)))return false;
  if(r.traceSeen&&!r.observed||r.surveyOK&&!match(r.survey,survey)||r.motionOK&&(!r.traceSeen||!match(r.motion,motion)||r.marker[0]!==0||r.marker[1]!==5)||r.restored&&(!r.surveyOK||!r.motionOK)||['ready','resumed','arrived'].includes(r.phase)&&!r.restored)return false;return true;}catch{return false;}}
  function normalize(p){if(!p.railway)p.railway=fresh();if(p.railway.phase==='outbound')p.railway.phase='stopped';if(p.railway.phase==='resumed')p.railway.phase='arrived';return p;}
- return {fresh,rotate,couple,platform,back,point,prove,dock,commission,recover,transition,set,marker,observe,read,verify,restore,discover,validate,normalize,unlocked,specs,survey,motion,records};
+ return {fresh,rotate,couple,platform,back,point,prove,dock,commission,recover,transition,set,spin,marker,observe,read,verify,restore,discover,validate,normalize,unlocked,specs,survey,motion,records};
 })();
 if(typeof module==='object')module.exports=MuseumRailway;

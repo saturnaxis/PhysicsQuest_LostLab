@@ -111,7 +111,7 @@ var stationAmbient = (() => {
     platform:{bed:bed('windAmbience',.42,8500),local:bed('idle',.72,7000),music:score('measure',.30)},
     boarded:{bed:bed('idle',.46,2600),music:score('measure',.24)},
     outbound:{bed:bed('trainInterior',.94,7000),local:bed('rattle',.38,4900),music:score('beyond',1.0,false)},
-    stopped:{bed:bed('idle',.36,2400)},wayside:{bed:bed('forest',.56,9500)},
+    stopped:{bed:bed('idle',.36,2400),local:bed('forest',.18,2200)},wayside:{bed:bed('forest',.78,9500),local:bed('idle',.20,2200)},
     ready:{bed:bed('idle',.47,3200)},
     resumed:{bed:bed('trainInterior',.85,7000),local:bed('rattle',.32,5000),music:score('sea',1.0,false)},
     arrived:{bed:bed('coast',.50,7500),local:bed('idle',.27,5500)},
@@ -175,6 +175,7 @@ var stationAmbient = (() => {
   function museumSync(){if(!museumScene||!context||context.state!=='running'||document.hidden)return;museumInit();
     const profile={...museumProfiles[museumScene]};if(museumReduced()&&['outbound','resumed'].includes(museumScene)){for(const key of [...museumSlots.keys(),...museumPending.keys()])museumStopSlot(key,.04);return;}
     if(museumDetail==='Escapement model')delete profile.local;
+    if(museumScene==='wayside'&&/Wayside (survey cabinet|motion recorder|signal box)/.test(museumDetail)){profile.bed=bed('forest',.58,7000);profile.local=bed('idle',.12,1800);}
     if(museumFilm){profile.bed=bed('room',.22,3500);profile.local=bed('projector',.85,6800);profile.music=score('measure',0);profile.cinematic=score('echoes',.92,false);}
     if(museumScene==='resumed'&&profile.music){profile.music=[profile.music[0],profile.music[1],profile.music[2]*Math.min(1,Math.max(0,(1-museumTravelFraction)*6)),profile.music[3],profile.music[4]];}
     if(museumMotion){profile.motion=['cart','effects',.70,6500,true];if(profile.music)profile.music=[profile.music[0],profile.music[1],profile.music[2]*.6,profile.music[3],profile.music[4]];}

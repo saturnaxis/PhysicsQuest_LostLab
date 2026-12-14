@@ -3,19 +3,19 @@
 const MuseumArt=(()=>{
  const doors={F:[200,65,100,155],B:[195,442,110,58],L:[0,175,83,180],R:[417,175,83,180]};
  // Per-room image registration, in the same 500×500 coordinate system.
- const roomDoorOverrides=Object.freeze({"front-entry":{"F":[202,188,119,166]},"vestibule":{"F":[165,102,175,262]},"service-entry":{"F":[186,157,146,190]},"service-stair":{"F":[112,147,276,270]},"service-landing":{"R":[442,112,58,285]},"west-gallery":{"L":[0,90,28,255],"F":[243,147,92,174],"R":[440,102,60,247]},"central-hall":{"L":[0,154,75,228],"F":[201,190,107,173],"R":[422,142,78,240]},"public-gallery":{"L":[0,85,48,150],"F":[171,112,145,236],"R":[455,110,45,169]},"library":{"F":[204,118,144,238],"R":[451,103,49,235],"B":[195,450,110,50]},"archive":{"R":[445,118,55,299]},"workshop":{"L":[12,62,135,180],"F":[247,73,125,148]},"level-track":{"L":[0,83,43,195],"F":[165,63,186,190],"B":[195,442,110,58]},"trace-room":{"L":[0,40,85,237],"F":[231,90,148,187],"B":[195,463,110,37]},"drop-lab":{"L":[0,55,80,266],"B":[195,469,110,31]},"synchronizer":{"F":[132,79,158,183],"R":[438,65,62,203],"B":[195,465,110,35]},"dispatch":{"B":[195,468,110,32]}});
+ const roomDoorOverrides=Object.freeze({"front-entry":{"F":[202,188,119,166]},"vestibule":{"F":[165,102,175,262]},"service-entry":{"F":[186,157,146,190]},"service-stair":{"F":[112,147,276,270]},"service-landing":{"R":[442,112,58,285]},"west-gallery":{"L":[0,90,47,255],"F":[243,147,92,174],"R":[440,102,60,247]},"central-hall":{"L":[0,154,75,228],"F":[201,190,107,173],"R":[422,142,78,240]},"public-gallery":{"L":[0,85,48,150],"F":[171,112,145,236],"R":[455,110,45,169]},"library":{"F":[204,118,144,238],"R":[451,103,49,235],"B":[195,450,110,50]},"archive":{"R":[445,118,55,299]},"workshop":{"L":[12,62,135,180],"F":[247,73,125,148]},"level-track":{"L":[0,83,55,195],"F":[165,63,186,190],"B":[195,442,110,58]},"trace-room":{"L":[0,40,85,237],"F":[231,90,148,187],"B":[195,455,110,45]},"drop-lab":{"L":[0,55,80,266],"B":[195,455,110,45]},"synchronizer":{"F":[132,79,158,183],"R":[438,65,62,203],"B":[195,455,110,45]},"dispatch":{"B":[195,455,110,45]}});
  const doorBounds=(id,d)=>roomDoorOverrides[id]?.[d]??doors[d];
  const targets={
- 'drop-lab':[["drop","Operate guarded drop frame",128,12,135,313,"operate"],["MO-C08","Inspect frame scale plate",267,125,31,195,"read"],["MO-C09","Inspect free-fall note",211,379,167,71,"book"],["MO-C10","Inspect shield operating label",379,381,106,64,"read"]],
- 'incline-hall':[['MO-C04','Inspect release plate',106,238,66,39,'read'],['incline','Operate incline carriage',177,262,231,50,'operate'],['diorama','Inspect historical exhibit',128,331,246,59,'operate']],
+ 'drop-lab':[["drop","Operate guarded drop frame",128,12,135,313,"operate"],["MO-C08","Inspect frame scale plate",265,125,46,195,"read"],["MO-C09","Inspect free-fall note",211,379,167,71,"book"],["MO-C10","Inspect shield operating label",379,381,106,64,"read"]],
+ 'incline-hall':[['MO-C04','Inspect release plate',102,232,72,48,'read'],['incline','Operate incline carriage',177,258,231,56,'operate'],['diorama','Inspect historical exhibit',128,331,246,59,'operate']],
  'synchronizer':[["sync","Operate shutter and ticket reader",62,268,398,130,"operate"],["MO-C11","Inspect cam plate",65,402,88,49,"read"],["MO-C12","Open timer drawer",205,403,112,52,"drawer"],["MO-C13","Inspect ticket reader plate",361,405,93,45,"read"]],
- 'dispatch':[["dispatch","Inspect dispatch desk",130,378,281,85,"read"]],
+ 'dispatch':[["dispatch","Inspect dispatch desk",130,378,281,77,"read"]],
  'trace-room':[["optical","Operate optical alignment bench",0,283,119,162,"operate"],["trace","Inspect recorder drum",124,291,230,150,"operate"],["MO-C05","Inspect technical notebook",359,392,141,66,"book"]],
  'level-track':[["rail","Inspect rail datum",19,286,104,101,"operate"],["supply","Inspect supply panel",379,229,115,103,"operate"],["handbook","Inspect handbook",12,397,141,66,"book"],["carriage","Inspect carriage and recorder",205,265,168,100,"operate"]],
  'public-gallery':[['MO-C14','Inspect exhibit plaque',319,298,166,78,'read']],
- 'archive':[["MO-C15","Open red drawer",31,256,83,36,"drawer"],["MO-C16","Open blue folio",151,200,90,59,"book"],["MO-C17","Open cabinet slot",293,217,81,71,"drawer"]],
+ 'archive':[["MO-C15","Open red drawer",29,250,88,48,"drawer"],["MO-C16","Open blue folio",145,196,100,68,"book"],["MO-C17","Open cabinet slot",293,217,81,71,"drawer"]],
  'workshop':[["MO-C18","Inspect maintenance slip",12,386,212,91,"read"],["coupling","Inspect keyed drive coupling",68,245,432,135,"operate"]],
- 'west-gallery':[['MO-C20','Inspect escapement model',34,143,178,194,'operate']],
+ 'west-gallery':[['MO-C20','Inspect escapement model',48,143,164,194,'operate']],
  'library':[["MO-C21","Inspect motion manual",118,378,300,72,"book"]]
  };
  function room(id,p=null){const r=MuseumModel.map.rooms[id];const color={ 'front-entry':'#a6987e','service-entry':'#625e52','service-stair':'#6b6352','service-landing':'#776754','archive':'#765e4a','library':'#685844','workshop':'#89765a','level-track':'#7c827a','trace-room':'#666f68','drop-lab':'#777f7d','synchronizer':'#676760'}[id]||'#8b806b';
