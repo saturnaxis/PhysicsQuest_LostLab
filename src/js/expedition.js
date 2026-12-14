@@ -1,12 +1,14 @@
 'use strict';
-function openExpedition(mode) {
+function openExpedition(mode,{fromMuseum=false}={}) {
     if(mode==='campaign')try{localStorage.removeItem('lost-laboratory-tower-active');}catch{}
     menu.close();
     showGame();
     houseState = null;
     expeditionMode = mode;
     setActiveHouse(false);
-    state = stationProgress(mode) ?? fresh('DEMO-04');
+    const saved=stationProgress(mode);
+    state = saved ?? fresh('DEMO-04');
+    if(fromMuseum&&!saved){state.approach=1;state.fromMuseum=true;}
     s = station.scenario(state.seed);
     go(state.room, savedView(state.room, undefined), 'restore');
 }

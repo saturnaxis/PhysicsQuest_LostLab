@@ -1,0 +1,49 @@
+{
+  "release": "0.3.31",
+  "source": "Original generated coastal-station scene with Poseidon beyond seawall; matching color-graded morning and final carriage-window crop.",
+  "master": {
+    "path": "Design/Chapter-03/art-source/railway-331-station.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "2f9576140c0e39b89f54bc7fce90565fb2a290592780df61bdc36b9e49922c55",
+    "bytes": 3333248
+  },
+  "runtime": {
+    "rail-arrived.webp": {
+      "path": "src/assets/museum/rail-arrived.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "0479fc3c23d6a5625d03ce089a23003ad6a35844c4f4f8a1c65d0b895bb8ebbe",
+      "bytes": 558050
+    },
+    "rail-town-morning.webp": {
+      "path": "src/assets/museum/rail-town-morning.webp",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "ceb207e548249f81d9238bbe8e718e9e4b7808a1399efd98667e84255c8af0c0",
+      "bytes": 359716
+    },
+    "rail-town-window.webp": {
+      "path": "src/assets/museum/rail-town-window.webp",
+      "size": [
+        840,
+        557
+      ],
+      "sha256": "1f56640062fef0d0193388d52127141ccb661e959f1a21842baca60d1b3b92b5",
+      "bytes": 145224
+    }
+  },
+  "reproduction": "scripts/art/render-coastal-station-331.py",
+  "supersedes": "ART-330-PROVENANCE.json for the three coastal station derivatives",
+  "open": [
+    "Morning is color graded, not an independently generated weather scene.",
+    "Earlier coastal approach remains provisional.",
+    "Final artwork acceptance and repository housekeeping remain open."
+  ]
+}

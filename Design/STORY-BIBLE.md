@@ -77,3 +77,6 @@ The current run from rest establishes constant acceleration and the instantaneou
 
 ## v0.3.14 — Railway and wayside evidence
 The Museum was a transportation instrument testing facility. Current commissioning restores local departure control, not the entire historical network. Present-day train stops at wayside; Harlan’s precautionary notice, Vale’s note and unsigned keeper log are separate historical evidence, not proof of the film’s cause. The missing continuation page and recurring Pantheon motifs remain unexplained. Town station is distinct from the Coastal Signal Station.
+
+### Coastal connection — v0.3.31
+The unattended headland shuttle departs once daily at first light; afternoon arrival has missed the service. Rest beneath the canopy bridges the night and change in weather. Poseidon stands offshore, visible above the seawall. No staff or visitors are established. The historical railway halt remains unexplained.

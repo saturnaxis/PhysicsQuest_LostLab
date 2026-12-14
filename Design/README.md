@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.3.28.** Chapter 1 and Chapter 2 scientific content remain locked. Chapter 3 Museum and railway are playable, with integrated audio and notebook artwork; document UX and the platform passage have been revised; mechanical motion and a new coastal station master are integrated. See [current Chapter 3 roadmap](Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md). Chapter 4 remains frozen. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; the Pages build publishes only `dist/`.
+**Current executable: v0.3.31.** Chapter 1 and 2 scientific content remains locked. Chapter 3 Museum and railway are playable with object-driven travel and a scheduled overnight shuttle handoff to the existing Chapter 4 entrance. Chapter 4 scientific investigations remain frozen. Read the [current Chapter 3 roadmap](Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md). The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; Pages publishes only `dist/`.
 
 ## Document ownership
 
@@ -21,7 +21,7 @@
 |---|---|---|
 | [01](Chapter-01/README.md) | Arrival Hall, Pantheon Walk, Instrument House and tram boundary | Implemented v0.1.75 |
 | [02](Chapter-02/README.md) | Cartography Tower and alternative exits | Four common investigations and both route boundaries locked at v0.2.34 |
-| [03](Chapter-03/README.md) | Museum of Motion | v0.3.13 functional phase complete; Work production pending |
+| [03](Chapter-03/README.md) | Museum of Motion | v0.3.31 polish; final acceptance pending |
 | [04](Chapter-04/README.md) | Coastal Signal Station | Existing standalone prototype; frozen until Chapter 3 complete |
 | [05](Chapter-05/README.md)–[08](Chapter-08/README.md) | Unit 2 | Reserved |
 | [09](Chapter-09/README.md)–[11](Chapter-11/README.md) | Unit 3 | Reserved |

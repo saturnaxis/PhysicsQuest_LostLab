@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.3.28 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.3.31 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -8,6 +8,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
        └ Vale: survey vault → collapse → escape shaft → Museum service entrance
     → Museum of Motion (Ch3, common investigation)
     → Museum railway → wayside review interlude → coastal town station
+    → overnight rest → automatic first-light headland shuttle → Coastal Signal Station (Ch4)
     → Coastal Signal Station (Ch4, future coastal reveal and departure)
     → Unit 2 / eastern island (Ch5–8; Core I)
     → Unit 3 / far eastern coast (Ch9–11; Core II)
@@ -86,3 +87,11 @@ Cumulative v0.3.26. See `Design/Chapter-03/MECHANICAL-327.md`, `ART-327-PROVENAN
 
 ## v0.3.28 — artwork-focused release
 Current executable 0.3.28. Independent 1254-square wayside master, registered red/green lens state, actual Athena inspection, photo carriage body/wheel and bob layers. Previous coastal approach retained after three unsuitable generations. All scientific and audio contracts unchanged; no design lock. See `Design/Chapter-03/VISUAL-328.md`, `ART-328-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt`. Remaining visual acceptance and housekeeping v0.3.29, prior-chapter audio audit v0.3.30 after lock.
+
+## v0.3.30 — Object-driven railway and coastal handoff
+
+Stationary railway travel uses scene targets and directional cursors; the moving train retains Skip. Inspect the monument in the scene, show the Pantheon stone inscription alone. Rear crossing is optional and reversible. Poseidon stands at the coastal station. Evening footpath closure, sheltered bench and a short morning fade establish elapsed time and mist before entry to the existing Chapter 4 house. Campaign evidence, certificates and timing module remain accessible without completing any Chapter 4 investigation. See `Chapter-03/COASTAL-330.md`. Chapter 3 not locked; Chapter 4 science frozen. Next v0.3.31 acceptance and housekeeping, v0.3.32 previous-chapter audio.
+
+
+### v0.3.31 — Coastal shuttle and certificate readability
+See `Chapter-03/POLISH-331.md` for scope and verification. Remaining artwork/housekeeping and acceptance now v0.3.32; earlier chapter audio audit v0.3.33.

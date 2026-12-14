@@ -195,3 +195,11 @@ Current executable 0.3.28. Independent 1254-square wayside master, registered re
 
 ## v0.3.29 — interaction and readability audit
 Current executable 0.3.29, cumulative v0.3.28. Read `Design/Chapter-03/READABILITY-329.md`, `READABILITY-329-BROWSER-RESULTS.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt` for verified scope. All stationary targets and 15 apparatus workspaces audited at five viewports; enlarged Dispatch exit, high contrast locked states, bounded digit detents, marked A/B cursors and actual table, single contextual return, isolated stone-style monuments, visible interlock feedback, forest/idle wayside mix with no music. Existing physics and checkpoint contracts retained. Next v0.3.30 residual artwork, housekeeping and acceptance; v0.3.31 prior-chapter audio after lock. Chapter 4 frozen; Unity excluded.
+
+## v0.3.30 — Object-driven railway and coastal handoff
+
+Stationary railway travel uses scene targets and directional cursors; the moving train retains Skip. Inspect the monument in the scene, show the Pantheon stone inscription alone. Rear crossing is optional and reversible. Poseidon stands at the coastal station. Evening footpath closure, sheltered bench and a short morning fade establish elapsed time and mist before entry to the existing Chapter 4 house. Campaign evidence, certificates and timing module remain accessible without completing any Chapter 4 investigation. See `Chapter-03/COASTAL-330.md`. Chapter 3 not locked; Chapter 4 science frozen. Next v0.3.31 acceptance and housekeeping, v0.3.32 previous-chapter audio.
+
+
+### v0.3.31 — Coastal shuttle and certificate readability
+See `Chapter-03/POLISH-331.md` for scope and verification. Remaining artwork/housekeeping and acceptance now v0.3.32; earlier chapter audio audit v0.3.33.

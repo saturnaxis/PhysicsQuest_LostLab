@@ -1,11 +1,16 @@
-v0.3.29 — Chapter 3 Interaction and Readability Audit
-Baseline: cumulative v0.3.28 source.
-PASS final npm test: 241/241; npm run build: 77,560,073-byte standalone.
-PASS expanded Chromium audit: 115 stationary scene/viewport states, 400 registered target cases, 3,600 sampled points, all reachable. Minimum measured target dimension 24.5 CSS pixels.
-PASS 150 apparatus layout cases: 15 apparatus views, two representative states, five viewports. 460 disabled-control contrast measurements; minimum rounded ratio 7.34:1; zero horizontal overflow. Desktop/tablet fit, phone vertical scroll allowed. Controlled fixtures, reduced media.
-PASS actual mouse/touch/keyboard bounded cylinders, A/B markers, observation table, one contextual notebook return, stone monument inspection.
-PASS focused UI regressions: P1/P2 and wayside manuscript on earlier v0.3.29 candidates; final runtime P3/P4 including historical reel, platform, railway (20 layout cases).
-PASS real Web Audio: 20 recordings decode, 17 source-start/stop assertions, independent slider mute, cinematic transitions, 0.20 sample peak with all sliders at 100%.
-PASS final full-media campaign: title to coastal arrival, all 17 Museum rooms, 23 clues, four investigations, four wayside records, both review references in reverse order, normal-speed outbound leg, actual file export/import while docked, safe return, journal/CSV, campaign resumption. Chromium set_content with simulated localStorage; reduced motion except outbound. First run stopped on old monument title expectation; corrected test and final rerun passed.
-No changes to accepted scientific values, evidence identifiers, route topology or checkpoint format. Chapter 4 frozen. No source files removed.
-LIMITATIONS: physical devices, subjective listening, final coastal approach/close-up artwork, housekeeping, student completion times, live deployment and license review not certified. Final replay of both predecessor arrivals and normal-speed resumed leg not repeated in this release. Chapter 3 not locked.
+Physics Quest v0.3.31 — verification
+Baseline v0.3.30; source release at repository root.
+
+Automated regression suite: 242 passed, 0 failed.
+Standalone build: PASS (77,989,945 bytes).
+Readability regression: 115/115 scene/viewport; 150/150 apparatus/state/viewport; 460/460 parent disabled-control contrast.
+Nested disabled text: 94/94 across 15 workspaces, pre/post, laptop; minimum 7.34:1.
+Seated child labels: 15/15, ratio 8.99:1 (3 slots at 5 sizes).
+Separate printed certificate retrieval: 15/15 actual button clicks and valid post-collection state.
+Railway target audit: 45/45 scene/viewport, 145/145 targets, nine-point hit checks and ≥24 CSS px.
+Coastal station and overnight gate, inscription inspections, morning checkpoint export/import, Chapter 4 handoff, campaign retained inventory/journal and resume: PASS.
+Dedicated automatic shuttle tests: normal speed, skip, interruption, reduced motion PASS.
+Coastal extended script's final fresh-browser import: timed out, not claimed passed.
+Uninterrupted full-media Chapter 3 campaign replay: not repeated in v0.3.31; prior v0.3.30 pass retained separately.
+Browser fixtures use simulated local storage and reduced media except railway artwork in the coastal audit. Physical devices, live deployment and subjective listening unverified.
+Scientific calculation models and earlier chapter content unchanged.

@@ -1,3 +1,15 @@
+# Current release — v0.3.31
+
+Offshore Poseidon at the coastal station, unattended clock-controlled headland shuttle (one departure per day at first light), separate named Take buttons for all three printed Museum certificates, and readable nested status labels. Read `Design/Chapter-03/POLISH-331.md`, `ART-331-PROVENANCE.json`, the focused production roadmap, and root `RELEASE-VERIFICATION.txt`. Preserve existing `arrived`, `morning` and `coastal-path` checkpoint values, physical discovery, evidence IDs and scientific contracts. Chapter 4's existing approach is reached by the automatic shuttle; its investigations remain frozen. Chapter 3 is not yet design-locked. Next v0.3.32 residual artwork, repository housekeeping and acceptance; v0.3.33 prior-chapter audio audit. Older release descriptions below are historical.
+
+---
+
+# Current release — v0.3.30
+
+Object-driven railway navigation, Pantheon inscription-only monuments, new native-resolution coastal station with Poseidon, and an overnight transition into the existing Chapter 4 approach. Read `Design/Chapter-03/COASTAL-330.md`, `ART-330-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and root `RELEASE-VERIFICATION.txt`. Campaign saves retain prior Museum evidence and tickets, and linked coastal checkpoints include validated history. Chapter 4 scientific content remains frozen; only its entry is connected. Chapter 3 is not locked. Next: v0.3.31 residual visual acceptance and repository housekeeping, then v0.3.32 earlier-chapter audio audit. Older sections below are historical.
+
+---
+
 # Current production handoff — v0.3.27
 
 Read `MECHANICAL-327.md`, `ART-327-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and root `RELEASE-VERIFICATION.txt` before continuing. Mechanical motion and new coastal station integrated; no scientific or save changes. Residual native-resolution coastal approach/wayside artwork and close-up quality remain acceptance items. Next v0.3.28 Chapter 3 acceptance and repository housekeeping; then v0.3.29 earlier-chapter audio audit, after lock. The older material below is historical.
@@ -75,3 +87,7 @@ Current executable 0.3.28. Independent 1254-square wayside master, registered re
 
 ## v0.3.29 — interaction and readability audit
 Current executable 0.3.29, cumulative v0.3.28. Read `Design/Chapter-03/READABILITY-329.md`, `READABILITY-329-BROWSER-RESULTS.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt` for verified scope. All stationary targets and 15 apparatus workspaces audited at five viewports; enlarged Dispatch exit, high contrast locked states, bounded digit detents, marked A/B cursors and actual table, single contextual return, isolated stone-style monuments, visible interlock feedback, forest/idle wayside mix with no music. Existing physics and checkpoint contracts retained. Next v0.3.30 residual artwork, housekeeping and acceptance; v0.3.31 prior-chapter audio after lock. Chapter 4 frozen; Unity excluded.
+
+
+### v0.3.31 — Coastal shuttle and certificate readability
+See `POLISH-331.md` for scope and verification. Remaining artwork/housekeeping and acceptance now v0.3.32; earlier chapter audio audit v0.3.33.

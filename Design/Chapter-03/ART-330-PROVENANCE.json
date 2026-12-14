@@ -1,0 +1,46 @@
+{
+  "release": "0.3.30",
+  "source": "Original generated station master, matched window crop and color-graded morning derivative",
+  "master": {
+    "path": "Design/Chapter-03/art-source/railway-330-station.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "ea4a7cff9fc5339a06ddda0f717b4057f564c61d3698df3a64537d2a4bb183d5",
+    "bytes": 3181842
+  },
+  "runtime": {
+    "rail-arrived.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "5585423448c408eddb9ff0d2a4cba0567322859e0ab807416cd116bcf720f153",
+      "bytes": 526670
+    },
+    "rail-town-window.webp": {
+      "size": [
+        840,
+        557
+      ],
+      "sha256": "741ab1fa06e6c9d16bade5e24f4fdce35996ae7a4d4391bdc6d8665118a17521",
+      "bytes": 147560
+    },
+    "rail-town-morning.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "0d332762c0f408930d259faaa42c1ae385cae20ef30caca463d981e3fa6086c8",
+      "bytes": 327840
+    }
+  },
+  "reproduction": "scripts/art/render-coastal-station-330.py",
+  "supersedes": "ART-327-PROVENANCE.json for the two changed station assets only",
+  "open": [
+    "Coastal approach retains its prior low-resolution scenic candidate.",
+    "Morning is a color-grade, not separately generated weather photography.",
+    "Final close-up visual acceptance and repository housekeeping remain outstanding."
+  ]
+}

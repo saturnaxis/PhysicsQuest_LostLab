@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.31 — Coastal Shuttle and Certificate Readability
+
+- Place Poseidon offshore behind the seawall; register the monument and matching morning and window views.
+- Use a once-daily automated headland shuttle at first light; preserve the overnight rest and checkpoint continuity.
+- Provide named Take buttons for printed Museum certificates and correct nested seated-label contrast.
+
+## 0.3.30 — Object-Driven Railway and Coastal Handoff
+
+- Use environmental interaction targets and directional travel; remove redundant stationary railway action menus. Hermes is discovered from the rear crossing viewpoint.
+- Use Pantheon-style inscription-only monument inspections. Install a native-resolution coastal station master with Poseidon, notice and sheltered bench, and a matching morning grade.
+- Establish an overnight weather transition and physical path into the existing Chapter 4 approach; retain Chapter 3 completion, prior campaign evidence and existing Chapter 4 investigations.
+
 ## 0.3.29 — Museum Interaction and Readability Audit
 
 - Enlarge registered passage and object targets; distinguish completed controls without faded text.

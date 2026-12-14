@@ -115,6 +115,8 @@ var stationAmbient = (() => {
     ready:{bed:bed('idle',.47,3200)},
     resumed:{bed:bed('trainInterior',.85,7000),local:bed('rattle',.32,5000),music:score('sea',1.0,false)},
     arrived:{bed:bed('coast',.50,7500),local:bed('idle',.27,5500)},
+    crossing:{bed:bed('forest',.65,9000),local:bed('idle',.09,1700)},
+    morning:{bed:bed('coast',.62,5500)},'coastal-path':{bed:bed('coast',.62,5500)},
   };
   const museumEffects={
     footstep:['step',.55],paper:['page',.60],escapement:['gear',.65],'escapement-beat':['precision',.26], 'coupling-turn':['gear',.70],

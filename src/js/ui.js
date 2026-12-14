@@ -176,7 +176,8 @@ function houseTicketCards(h){
  time?.accepted?receiptCard('Timing strip · IH-T',[`Input ${spec.pulses} pulses / ${spec.referenceSeconds} s`,`Divider ${h.timing.divider} pulses`,`Interval ${(time.measured/100).toFixed(2)} s`],h.timeSlip||h.certified?'Original seated · archive copy':'Verified · archive copy','ih:timing'):'',
  h.certified?receiptCard('Instrument service certificate · IH-S',['Clearance and timing verified','Reference instrument check accepted'],'Certified · archive copy','ih:service'):''].filter(Boolean);
 }
-function activeTicketCards(){return moState?moTicketCards():ctState?towerTicketCards():houseState&&!arrivalActive?houseTicketCards(houseState):[];}
+function coastalMuseumHistory(){if(moState||ctState||houseState||arrivalActive||arrivalHouseActive||expeditionMode!=='campaign')return null;const b=moRead('campaign');return b?.progress.railway?.phase==='coastal-path'?b:null;}
+function activeTicketCards(){return moState?moTicketCards():ctState?towerTicketCards():houseState&&!arrivalActive?houseTicketCards(houseState):moTicketCards(coastalMuseumHistory()?.progress);}
 $('ticketsButton').onclick=()=>{const cards=activeTicketCards();$('ticketsBody').innerHTML=cards.length?cards.join(''):'<p>No certified tickets yet.</p>';$('ticketsDialog').showModal();};
 $('closeTickets').onclick=()=>$('ticketsDialog').close();
 const menu = $('menuDialog');
@@ -330,6 +331,8 @@ function openJournal(initial = 'evidence') {
     const houseBook = houseState ?? (ctInArrival?arrival.house:null) ?? loadHouse();
     const books = new Map([[house.id, {area: house, progress: houseBook}], [station.id, {area: station, progress: stationBook}]]);
     if(ctState)books.set(tower.id,{area:tower,progress:ctState});
+    const coastalHistory=active===station?coastalMuseumHistory():null;
+    if(coastalHistory){books.set(museumArea.id,{area:museumArea,progress:moJournalProgress(coastalHistory.progress)});if(coastalHistory.predecessor?.tower)books.set(tower.id,{area:tower,progress:coastalHistory.predecessor.tower});const prior=coastalHistory.predecessor?.arrival;if(prior?.house)books.set(house.id,{area:house,progress:prior.house});if(prior)books.set(hall.id,{area:hall,progress:{clues:{},notes:'',done:[prior.unlocked],entries:Object.values(prior.discoveries??{}).map(e=>({...e,kind:e.kind??'Observation'}))}});}
     if (arrival && (arrivalActive || arrivalHouseActive || ctInArrival)) {
         books.set(hall.id, {area:hall, progress:{
             clues:{}, notes:'', done:[arrival.unlocked],
@@ -337,7 +340,7 @@ function openJournal(initial = 'evidence') {
         }});
     }
     const filter = $('journalArea');
-    $('journalAreaLabel').hidden = !ctState && houseStage < 6;
+    $('journalAreaLabel').hidden = !ctState && houseStage < 6 && !books.has(museumArea.id);
     filter.innerHTML = [...books.values()].map(({area, progress}) =>
         `<option value="${area.id}" ${progress ? '' : 'disabled'}>${area.title}</option>`).join('');
     filter.value = active.id;
@@ -453,6 +456,7 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 
 function paintPhysicalInventory() {
     if(moState){moInventory();return;}
+    const prior=coastalMuseumHistory();if(prior){moInventory(prior.progress);return;}
     const box = $('physicalInventory');
     $('ticketsButton').hidden=!ctState&&(!houseState||arrivalActive);
     $('ticketsButton').textContent=`Tickets (${activeTicketCards().length})`;

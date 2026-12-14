@@ -258,6 +258,7 @@ function legacyCampaign() {
 function showTitle(chapters = false) {
     moLeave();
     const museumCampaign=moRead("campaign");
+    const coastalCampaign=museumCampaign?.progress.railway?.phase==='coastal-path';
     ctState=null;ctInArrival=false;
     clearTimeout(labAnimation);
     stationAmbient.clearRoom();
@@ -283,7 +284,7 @@ function showTitle(chapters = false) {
             <div class="title-choices">
                 <button id="newCampaign">New Campaign</button>
                 <button id="resumeCampaign" class="secondary" ${arrival || legacy || museumCampaign ? 'aria-describedby="resumeAt"' : 'disabled'}>Resume Campaign</button>
-                ${arrival || legacy || museumCampaign ? `<p id="resumeAt">${museumCampaign ? "Museum of Motion" : arrival ? ({hall: 'Arrival Hall', threshold: 'Rear threshold', walk: 'Pantheon Walk', house: 'Instrument House', tower: 'Cartography Tower'})[arrival.room] : legacy.title}</p>` : ''}
+                ${arrival || legacy || museumCampaign ? `<p id="resumeAt">${coastalCampaign ? "Coastal Signal Station" : museumCampaign ? "Museum of Motion" : arrival ? ({hall: 'Arrival Hall', threshold: 'Rear threshold', walk: 'Pantheon Walk', house: 'Instrument House', tower: 'Cartography Tower'})[arrival.room] : legacy.title}</p>` : ''}
                 <button id="selectChapter" class="secondary">Select Chapter</button>
             </div>
             <div class="title-tools">
@@ -301,7 +302,8 @@ function showTitle(chapters = false) {
     } else {
         $('newCampaign').onclick = () => arrival || legacy || museumCampaign ? $('newCampaignDialog').showModal() : startArrival();
         $('resumeCampaign').onclick = () => {
-            if (museumCampaign) moOpen("campaign",museumCampaign);
+            if (coastalCampaign) openExpedition("campaign",{fromMuseum:true});
+            else if (museumCampaign) moOpen("campaign",museumCampaign);
             else if (arrival) resumeArrival();
             else if (legacy === tower) openTower('campaign');
             else if (legacy === house) openHouse('campaign');
@@ -320,6 +322,7 @@ function resumeArrival() {
     else renderArrival();
 }
 function startArrival() {
+    if(moRead("campaign")?.progress.railway?.phase==="coastal-path"){const key=expeditionKey("campaign",station.id);sessionExpeditions.delete(key);try{localStorage.removeItem(key);}catch{storageOK=false;}}
     moClearCampaign();
     try{localStorage.removeItem('lost-laboratory-tower-active');}catch{}
     arrival = {room:'hall', view:'desk', reserveCoverOpen:false, unlocked:false, circuit:'lamps', shortCleared:false, portalCores:[], discoveries:{}};

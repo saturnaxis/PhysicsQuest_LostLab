@@ -1,4 +1,6 @@
 # Chapter 3 — Museum of Motion
+**Current implementation: v0.3.31.** See [current polish release](POLISH-331.md) and [coastal handoff](COASTAL-330.md) and [current roadmap](FOCUSED-PRODUCTION-ROADMAP.md). The following original implementation description is historical.
+
 **Implementation status: v0.3.13 (2026-12-10).** All four investigations and both supporting relays are functional, including dispatch and optional coastal railway reel. See [P4 implementation](P4-IMPLEMENTATION.md), [production handoff](PRODUCTION-HANDOFF.md), [P3 implementation](P3-IMPLEMENTATION.md), [P2 implementation](P2-IMPLEMENTATION.md), [pilot implementation](PILOT-IMPLEMENTATION.md), and [release handoff](../RELEASE-HANDOFF.md). The retained dossier below describes the original design stage.
 
 **Proposed design dossier, 2026-12-09.** Starting executable v0.2.34, final Chapter 2. This is neither an approved final map nor a playable release. Stable area ID `incline-railway`; planned scenario version 1. Course: PHYS 2425, [Motion along 1D](https://saturnaxis.github.io/IntroPhysics/Chapter03/motion-along-1D.html), sections 3.1–3.5 (reviewed 2026-12-09).
@@ -33,3 +35,7 @@ No fixed significant-figure count. See [MEASUREMENT-STANDARD](MEASUREMENT-STANDA
 
 ## v0.3.28 — artwork-focused release
 Current executable 0.3.28. Independent 1254-square wayside master, registered red/green lens state, actual Athena inspection, photo carriage body/wheel and bob layers. Previous coastal approach retained after three unsuitable generations. All scientific and audio contracts unchanged; no design lock. See `Design/Chapter-03/VISUAL-328.md`, `ART-328-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt`. Remaining visual acceptance and housekeeping v0.3.29, prior-chapter audio audit v0.3.30 after lock.
+
+
+### v0.3.31 — Coastal shuttle and certificate readability
+See `POLISH-331.md` for scope and verification. Remaining artwork/housekeeping and acceptance now v0.3.32; earlier chapter audio audit v0.3.33.

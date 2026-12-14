@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.29
+Last reviewed release: v0.3.31
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -537,3 +537,9 @@ Animate physical parts in accordance with their role: rolling hubs follow signed
 
 ### Interactive readability and physical inspection (v0.3.29)
 Register passages across the visible opening and objects across their usable physical extent without overlapping neighboring targets. Verify phone portrait and landscape as well as laptop/tablet; prefer 44 CSS px where feasible, with 24 CSS px as the minimum audit threshold at supported test sizes. Maintain at least 4.5:1 text contrast for legible completed or held states, including seated tickets and locked cylinders. Do not fade meaningful status text. Make graphs larger than decorative inputs where practical, identify markers directly, use meaningful column widths and genuine tabular observations with units. Nested documents have a single contextual return; ordinary notes have one close. Monument inspection isolates the statue with the established stone inscription style rather than repeating the entire environment.
+
+### Railway transitions and monuments (v0.3.30)
+Stationary railway scenes use physical targets and directional navigation, not duplicate action lists. Inspect monuments in the scene; present only the same stone inscription used on Pantheon Walk. Keep elapsed narrative time visible through environmental evidence and an intentional player interaction. The coastal station bench provides shelter overnight; morning opens the headland path to Chapter 4. Do not change a scientific result or fabricate a completed investigation to advance a narrative transition.
+
+### Printed certificates and status labels (v0.3.31)
+Removable printed certificates have a separate named Take button; mounted exhibits remain directly inspectable. All text within a pale slot, including nested small labels, must use dark ink. Check actual foreground and background pairs, not just the parent button color.

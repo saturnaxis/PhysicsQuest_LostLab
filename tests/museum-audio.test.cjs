@@ -14,14 +14,14 @@ function fixture(){
 }
 const map=JSON.parse(fs.readFileSync(path.join(root,'Design/Chapter-03/museum-map.json')));
 const ledger=JSON.parse(fs.readFileSync(path.join(root,'Design/Chapter-03/AUDIO-IMPORTS-323.json')));
-const phases=['platform','boarded','outbound','stopped','wayside','ready','resumed','arrived'];
+const phases=['platform','boarded','outbound','stopped','wayside','ready','resumed','arrived','crossing','morning','coastal-path'];
 test('all 20 supplied sources are registered, measured, hash-verifiable and used by museum mixer',()=>{
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/asset-manifest.json'))).assets;assert.equal(Object.keys(ledger).length,20);
  const crypto=require('node:crypto');for(const v of Object.values(ledger)){assert.equal(manifest[v.game_file],'audio/mpeg');const data=fs.readFileSync(path.join(root,'src',v.game_file));assert.equal(crypto.createHash('sha256').update(data).digest('hex'),v.game_sha256);assert.ok(v.peak_dbfs<0);assert.ok(v.decoded_seconds>0);assert.ok(script.includes(v.game_file));}
  assert.equal(Object.values(ledger).filter(v=>v.freesound_id).length,16);
  assert.ok(Object.values(ledger).reduce((n,v)=>n+v.bytes,0)<6e6);
 });
-test('all 17 Museum rooms and eight railway phases get appropriate distinct beds; score survives same region',async()=>{
+test('all 17 Museum rooms and eleven railway phases get appropriate distinct beds; score survives same region',async()=>{
  const f=fixture();f.api.clearRoom();f.api.setMuseumScene('vestibule');f.unlock();await f.settle();const music=f.active('measure-of-motion')[0];assert.ok(music);assert.equal(f.active('museum-room').length,1);
  for(const id of ['central-hall','public-gallery','library','archive','level-track','incline-hall','trace-room','drop-lab','synchronizer','dispatch']){f.api.setMuseumScene(id);await f.settle();assert.equal(f.active('measure-of-motion')[0],music,id);}
  for(const id of [...Object.keys(map.rooms),...phases]){f.api.setMuseumScene(id);await f.settle();assert.ok(f.nodes.some(n=>n.kind==='source'&&n.playing),id);}

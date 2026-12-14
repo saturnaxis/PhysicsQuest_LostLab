@@ -170,3 +170,13 @@ Cumulative v0.3.26. See `Design/Chapter-03/MECHANICAL-327.md`, `ART-327-PROVENAN
 
 ### Bounded controls and observable states (v0.3.29)
 A bounded digit tumbler skips illegal combinations within the selected place without carry. If no alternative detent exists, report the physical stop rather than silently ignoring input. Keep accepted values, precision, signed components and scientific models unchanged. Completed/disabled controls retain readable values. Display held-gate feedback in the actual scene, not only in assistive text. Contextual note inspection returns once to its parent apparatus. Wayside ambience is woodland with distant locomotive idle and no musical score; duck local ambience during instrument operation, preserving independent user volume settings.
+
+## v0.3.30 — Object-driven railway and coastal handoff
+
+Stationary railway travel uses scene targets and directional cursors; the moving train retains Skip. Inspect the monument in the scene, show the Pantheon stone inscription alone. Rear crossing is optional and reversible. Poseidon stands at the coastal station. Evening footpath closure, sheltered bench and a short morning fade establish elapsed time and mist before entry to the existing Chapter 4 house. Campaign evidence, certificates and timing module remain accessible without completing any Chapter 4 investigation. See `Chapter-03/COASTAL-330.md`. Chapter 3 not locked; Chapter 4 science frozen. Next v0.3.31 acceptance and housekeeping, v0.3.32 previous-chapter audio.
+
+### Scheduled coastal connection (v0.3.31)
+The unattended shuttle departs once daily at first light. Inspect its timetable and rest on the sheltered bench to advance narrative time. The morning forward target boards the automatic shuttle; a short skippable ride reaches the existing Chapter 4 entrance. No real-world timer or extra scientific gate. The existing phase identifiers remain compatible. Printed certificates have separate Take buttons, preserving collection/seating contracts.
+
+### Self-contained review investigations (v0.3.32 integration)
+A cumulative review may ask the player to recall earlier concepts, but all essential operating knowledge, equations, scales, and measured observations must also be recoverable within its current accessible area. Conceal optional scientific references in plausible objects rather than display a solution or a help menu. References must never auto-fill an instrument or become a progression gate; the original scientific verification remains required.

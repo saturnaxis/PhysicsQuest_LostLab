@@ -35,10 +35,18 @@ Dedicated artwork pass requested by creator. Independent native-resolution waysi
 ## v0.3.29 — Chapter 3 Interaction and Readability Audit (implemented)
 Expanded target geometry, completed-state contrast, bounded tumblers, wayside graphs and table, single contextual return, isolated stone-style monuments and woodland/locomotive ambience. See `READABILITY-329.md` and raw browser results. Preserve scientific contracts and earlier chapters.
 
-## v0.3.30 — Remaining Visual Acceptance and Repository Housekeeping
+## v0.3.30 — Object-Driven Railway and Coastal Handoff (implemented)
+Inscription-only monument inspections, physical railway targets, optional rear crossing, new native Poseidon station and overnight transition into the existing Chapter 4 approach. Campaign checkpoint retains prior evidence. See `COASTAL-330.md`. Chapter 4 scientific investigations remain frozen.
+
+## v0.3.31 — Coastal Shuttle and Certificate Readability (implemented)
+Offshore Poseidon, matching coastal art, daily automatic shuttle, named Take buttons and nested seated-text contrast. Preserve checkpoint IDs and scientific contracts.
+
+## v0.3.32 — Remaining Visual Acceptance and Repository Housekeeping
+Integrate two optional hidden wayside scientific references (closed leather folio and wooden drawers). Each review must be independently solvable using the local apparatus, local reference leaves and ordinary arithmetic; no previous chapter or external resource required. Preserve all numerical contracts and optional discovery. See `WAYSIDE-REVIEW-332.md`.
+
 Resolve residual coastal approach and close-up art; review previous upscaled room backgrounds and architectural continuity. Complete repository housekeeping (retain reproducible source artwork and provide explicit deletion list if needed), full-media replay and both arrivals, final scientific/discovery consistency, responsive layout, real-device and student timing checks, subjective audiovisual review and source license verification. Lock Chapter 3 only after acceptance.
 
-## v0.3.31 — Prior-Chapter Audio Consistency Audit and Unit 1 Readiness
-After Chapter 3 is finished, evaluate Prologue and Chapters 1–2 against the scene-based mix and quiet-output standard. Measure source levels, investigate legacy high gains, compare real listening, tune existing state-linked sounds, crossfades and regional music; preserve locked puzzle content and saved settings. Verify uninterrupted full-media campaign. Chapter 4 remains frozen until separately approved. Unity excluded.
+## v0.3.33 — Prior-Chapter Audio Consistency Audit and Unit 1 Readiness
+After Chapter 3 is finished, evaluate Prologue and Chapters 1–2 against the scene-based mix and quiet-output standard. Measure source levels, investigate legacy high gains, compare real listening, tune existing state-linked sounds, crossfades and regional music; preserve locked puzzle content and saved settings. Verify uninterrupted full-media campaign. Chapter 4 scientific investigations remain frozen until separately approved; only the campaign handoff is connected. Unity excluded.
 
 Every release is numeric, cumulative, regression-tested and packaged at repository root with standalone and web outputs. No arbitrary rounding changes, duplicate clues or new puzzles in finishing passes. Back-propagate meaningful design principles at unit boundaries without reopening locked chapter content.

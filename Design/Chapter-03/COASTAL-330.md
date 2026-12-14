@@ -1,0 +1,26 @@
+# v0.3.30 — Object-driven railway and coastal handoff
+
+Baseline: v0.3.29. This is a focused response to the creator’s railway navigation and monument feedback, not a Chapter 3 design lock.
+
+## Player experience
+
+- All stationary railway scenes now use physical object targets and cursor-matching direction targets; there is no duplicate row of action buttons. The skip control remains available only during motion, and operating controls inside instruments remain intact. The platform return still safely withdraws a docked timing module.
+- Hephaestus, Hermes, Athena and Poseidon use the exact existing Pantheon `showArrivalNote(..., 'stone')` inspection treatment: inscription only. No clipped or duplicated statue illustrations in the popup. Athena retains the existing crest observation. The other monuments retain their existing wording.
+- At the wayside halt, the back direction navigates to the woodland crossing. Hermes is inspected by clicking the statue in that scene; a forward direction leads back to the stopped carriage. This is a saved stationary viewpoint, not replay of the cinematic or a bypass of either wayside review.
+- The coastal station uses an independent native 1254 × 1254 photographic-style master, with Poseidon in the actual environment, a notice board and a sheltered bench. The last carriage-window view comes from this same master. The coastal approach before that final view remains provisional.
+- The headland footpath closes after the evening service. The notice board establishes that passage resumes at first light, weather permitting. The player may inspect Poseidon and the notice, then click the sheltered bench to rest. A brief fade advances the story to the following morning, with a subdued overcast grade of the same station. Reduced motion shows the morning immediately. No real-time waiting, puzzle, or forced notice-reading requirement is added.
+- The forward target along the platform opens the existing Coastal Signal Station approach after morning. The original Chapter 4 house artwork, investigations and numeric contracts remain unchanged. A new station visit starts at the approach with DEMO-04; an existing Chapter 4 save in the selected mode is retained.
+
+## State and checkpoint contracts
+
+The railway gains three phases: `crossing`, `morning`, `coastal-path`. The original nine phase values still import and normalize as before. The `crossing` route can return only to the halted carriage; night and coastal path require the restored railway and actual arrival. The coastal notice is optional historical evidence, only discoverable at town; the night is recorded as a milestone only after rest. Chapter 3 completion and module ownership survive the transition. No scientific credit is granted to Chapter 4.
+
+Campaign-mode handoff continues in the existing Chapter 4 campaign. Resume Campaign returns to that station after the player takes the coastal path. The Field Satchel keeps the Museum certificates and timing module visible; the Journal retains Museum and saved predecessor history. A Chapter 4 campaign checkpoint after this handoff includes an optional validated `museumHistory` envelope (v6) alongside the existing v2 station checkpoint. Import validates both portions and requires an explicitly committed coastal path. Standalone and linked assignment visits enter the existing independent Chapter 4 assignment mode; their earlier Chapter 3 checkpoints remain separate. The independent Chapter 4 selection and old checkpoint files remain supported. New Campaign clears the linked prior coastal campaign only when the player explicitly restarts. The direct assignment may retain an already-existing Chapter 4 assignment save, rather than erase it.
+
+## Artwork and audio
+
+Original master, reproducible script and hash ledger: `ART-330-PROVENANCE.json`. The morning view is a grade of the same composition; the original misty coastal house appears on entry to Chapter 4. This is not a new high-resolution coastal journey master. Crossing uses woodland and distant idle; morning and coastal path use quiet coastal surf without score. Existing Chapter 3 output ceiling and earlier audio profiles are retained. The Chapter 4 sound engine is unchanged.
+
+## Verification scope
+
+242 automated tests passed, including new phase round-trips, optional note gate and restored railway requirement. Actual Chromium focused test passed 45 stationary scene/viewport combinations, 145 target cases (nine hit samples each), with 24 CSS pixel minimum required. All four inscription popups, rear viewpoint, blocked evening path, notice, morning, Chapter 3 file checkpoint restoration, direct Chapter 4 arrival, continuous campaign journal/tickets/module, title resumption, combined campaign checkpoint import in a clean context, and entry into the existing Survey office passed. A separate railway controller walkthrough passed 20 layout checks and both wayside reviews. Focused tests use validated model fixtures, full railway/approach imagery, other media reduced and simulated localStorage. See RELEASE-VERIFICATION.txt for final campaign result. Physical device, listening, live deployment, student time, repository housekeeping, prior-chapter sound audit, and final artwork acceptance remain open.

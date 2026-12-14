@@ -131,6 +131,7 @@ $('exportCheckpoint').onclick = () => {
     else save();
     const checkpoint = ctState && !ctInArrival ? towerCheckpoint() : arrivalActive || arrivalHouseActive || ctInArrival ? {format: checkpointFormat, version: 4, gameVersion: VERSION, activeArea: arrivalArea, progress: arrival} :
         houseState ? houseCheckpoint() : writeCheckpoint(state, VERSION);
+    const prior=coastalMuseumHistory();if(prior&&checkpoint.activeArea===station.id)checkpoint.museumHistory=prior;
     const name = ctState ? ctState.seed : arrivalActive || arrivalHouseActive ? arrivalArea : (houseState ?? state).seed;
     download(`lost-laboratory-${name}-checkpoint.json`, JSON.stringify(checkpoint, null, 2), 'application/json');
     $('saveCheckpointStatus').textContent = 'Checkpoint downloaded. Keep it for the next version.';
@@ -145,6 +146,7 @@ function clearPendingCheckpoint() {
     loadConfirmation.hidden = true;
 }
 function restoreCheckpoint(restored) {
+    if(restored?.coastalCampaign){const b=restored.museumHistory;moSessions.set("campaign",b);try{localStorage.setItem(moKey("campaign"),JSON.stringify(b));}catch{storageOK=false;}showGame();expeditionMode="campaign";houseState=null;setActiveHouse(false);state=restored.station;s=station.scenario(state.seed);loadDialog.close();menu.close();go(state.room,savedView(state.room,undefined),"restore");return;}
     if(restored?.version===6&&restored.activeArea===museumArea.id){moRestore(restored);return;}
     if (restored.location?.area === "cartography-tower") {
         const mode=ctState&&!ctInArrival?expeditionMode:"assignment";loadDialog.close();menu.close();openTower(mode,false,restored);return;
@@ -214,6 +216,7 @@ $('importCheckpoint').onchange = async (event) => {
         if(backup?.version===6){const b=MuseumModel.parseCheckpoint(backup,Cartography.validate,validArrival);if(moRead(b.mode)){pendingCheckpoint=b;loadStatus.textContent="Replace the saved Museum visit in this mode?";loadConfirmation.hidden=false;$("cancelLoad").focus();}else moRestore(b);return;}
         const restored = backup?.version === 5 ? parseTowerCheckpoint(backup) : backup?.version === 4 ? readArrivalCheckpoint(backup) :
             backup?.version === 3 ? parseHouseCheckpoint(backup) : readCheckpoint(contents);
+        if(backup?.version===2&&backup.activeArea===station.id&&backup.museumHistory!==undefined){const history=MuseumModel.parseCheckpoint(backup.museumHistory,Cartography.validate,validArrival);if(history.mode!=="campaign"||history.progress.railway?.phase!=="coastal-path")throw Error("Invalid coastal campaign history.");const joined={coastalCampaign:true,museumHistory:history,station:restored};if(moRead("campaign")||stationProgress("campaign")){pendingCheckpoint=joined;loadStatus.textContent="Replace the saved campaign with this coastal checkpoint?";loadConfirmation.hidden=false;$("cancelLoad").focus();}else restoreCheckpoint(joined);return;}
         const hallFile = restored.activeArea === arrivalArea;
         const mode = arrivalActive || arrivalHouseActive || ctInArrival || !titleScreen.hidden ? 'assignment' : expeditionMode;
         const destination = hallFile ? null : restored.location?.area === "cartography-tower" ? loadTower(mode) : restored.location?.area === house.id ? loadHouse(mode) : stationProgress(mode);
