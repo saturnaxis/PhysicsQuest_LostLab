@@ -1,0 +1,54 @@
+{
+  "release": "0.3.28",
+  "master": {
+    "path": "Design/Chapter-03/art-source/railway-328-wayside.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "42eaace8417c0d7ae5501d28e4075cfa7734be97caf5e5e8da9ee4123aada051"
+  },
+  "method": "Independent wayside master, state-dependent lens attenuation, exact-bounds photo skins from existing room artwork",
+  "runtime": {
+    "rail-wayside.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "5fcb64db75811bafe9c7ad44a2e0162d17b1c44e21df442762244639bed3b0b2"
+    },
+    "rail-wayside-clear.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "274a8129a74c7a14d0f33f1964ea8c1b668b1e8e486e228fed16ef0aa7d23ca1"
+    },
+    "part-carriage-body.webp": {
+      "size": [
+        156,
+        43
+      ],
+      "sha256": "a0f5c834091eae5fc2c2f891b08074bab1a7c090e637c73a88772be1313e4738"
+    },
+    "part-carriage-wheel.webp": {
+      "size": [
+        40,
+        42
+      ],
+      "sha256": "b385759d9423f679f1148605e8984e8aaf225c2573ee466d74779ad2a69a353a"
+    },
+    "part-pendulum-bob.webp": {
+      "size": [
+        50,
+        50
+      ],
+      "sha256": "ceee90b3214fbdb8556792ea960ca8cf255f618077859e81ef194c1c09bef81e"
+    }
+  },
+  "open": [
+    "Native coastal approach redraw was rejected (promotional layouts); existing view retained.",
+    "Escapement wheel, anchor, shutter, optical reflectors and coupling remain precisely registered illustrative geometry.",
+    "Human artwork acceptance, audio listening and device testing outstanding."
+  ]
+}

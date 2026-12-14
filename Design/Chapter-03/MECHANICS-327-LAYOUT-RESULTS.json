@@ -1,0 +1,765 @@
+{
+  "rooms": [
+    {
+      "room": "front-entry",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 1,
+      "missedCenters": []
+    },
+    {
+      "room": "vestibule",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "service-entry",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 1,
+      "missedCenters": []
+    },
+    {
+      "room": "service-stair",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "service-landing",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "west-gallery",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "central-hall",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "public-gallery",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 5,
+      "missedCenters": []
+    },
+    {
+      "room": "library",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "archive",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 5,
+      "missedCenters": []
+    },
+    {
+      "room": "workshop",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "level-track",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "incline-hall",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "trace-room",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 6,
+      "missedCenters": []
+    },
+    {
+      "room": "drop-lab",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 6,
+      "missedCenters": []
+    },
+    {
+      "room": "synchronizer",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "dispatch",
+      "viewport": [
+        1280,
+        720
+      ],
+      "targets": 3,
+      "missedCenters": []
+    },
+    {
+      "room": "front-entry",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 1,
+      "missedCenters": []
+    },
+    {
+      "room": "vestibule",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "service-entry",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 1,
+      "missedCenters": []
+    },
+    {
+      "room": "service-stair",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "service-landing",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "west-gallery",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "central-hall",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "public-gallery",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 5,
+      "missedCenters": []
+    },
+    {
+      "room": "library",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "archive",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 5,
+      "missedCenters": []
+    },
+    {
+      "room": "workshop",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "level-track",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "incline-hall",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "trace-room",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 6,
+      "missedCenters": []
+    },
+    {
+      "room": "drop-lab",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 6,
+      "missedCenters": []
+    },
+    {
+      "room": "synchronizer",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "dispatch",
+      "viewport": [
+        820,
+        1180
+      ],
+      "targets": 3,
+      "missedCenters": []
+    },
+    {
+      "room": "front-entry",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 1,
+      "missedCenters": []
+    },
+    {
+      "room": "vestibule",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "service-entry",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 1,
+      "missedCenters": []
+    },
+    {
+      "room": "service-stair",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "service-landing",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 2,
+      "missedCenters": []
+    },
+    {
+      "room": "west-gallery",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "central-hall",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "public-gallery",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 5,
+      "missedCenters": []
+    },
+    {
+      "room": "library",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "archive",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 5,
+      "missedCenters": []
+    },
+    {
+      "room": "workshop",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 4,
+      "missedCenters": []
+    },
+    {
+      "room": "level-track",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "incline-hall",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "trace-room",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 6,
+      "missedCenters": []
+    },
+    {
+      "room": "drop-lab",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 6,
+      "missedCenters": []
+    },
+    {
+      "room": "synchronizer",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 7,
+      "missedCenters": []
+    },
+    {
+      "room": "dispatch",
+      "viewport": [
+        390,
+        844
+      ],
+      "targets": 3,
+      "missedCenters": []
+    }
+  ],
+  "layouts": [
+    [
+      1280,
+      720,
+      "moRail",
+      false,
+      {
+        "w": 1172,
+        "h": 268,
+        "sw": 1172,
+        "sh": 268
+      }
+    ],
+    [
+      1280,
+      720,
+      "moSupply",
+      false,
+      {
+        "w": 1172,
+        "h": 394,
+        "sw": 1172,
+        "sh": 394
+      }
+    ],
+    [
+      1280,
+      720,
+      "moCarriage",
+      false,
+      {
+        "w": 1172,
+        "h": 569,
+        "sw": 1172,
+        "sh": 569
+      }
+    ],
+    [
+      1280,
+      720,
+      "moCarriage",
+      true,
+      {
+        "w": 1172,
+        "h": 594,
+        "sw": 1172,
+        "sh": 594
+      }
+    ],
+    [
+      1280,
+      720,
+      "moEscapement",
+      false,
+      {
+        "w": 1172,
+        "h": 518,
+        "sw": 1172,
+        "sh": 518
+      }
+    ],
+    [
+      1024,
+      768,
+      "moRail",
+      false,
+      {
+        "w": 978,
+        "h": 238,
+        "sw": 978,
+        "sh": 238
+      }
+    ],
+    [
+      1024,
+      768,
+      "moSupply",
+      false,
+      {
+        "w": 978,
+        "h": 370,
+        "sw": 978,
+        "sh": 370
+      }
+    ],
+    [
+      1024,
+      768,
+      "moCarriage",
+      false,
+      {
+        "w": 978,
+        "h": 550,
+        "sw": 978,
+        "sh": 550
+      }
+    ],
+    [
+      1024,
+      768,
+      "moCarriage",
+      true,
+      {
+        "w": 978,
+        "h": 608,
+        "sw": 978,
+        "sh": 608
+      }
+    ],
+    [
+      1024,
+      768,
+      "moEscapement",
+      false,
+      {
+        "w": 978,
+        "h": 499,
+        "sw": 978,
+        "sh": 499
+      }
+    ],
+    [
+      820,
+      1180,
+      "moRail",
+      false,
+      {
+        "w": 774,
+        "h": 236,
+        "sw": 774,
+        "sh": 236
+      }
+    ],
+    [
+      820,
+      1180,
+      "moSupply",
+      false,
+      {
+        "w": 774,
+        "h": 365,
+        "sw": 774,
+        "sh": 365
+      }
+    ],
+    [
+      820,
+      1180,
+      "moCarriage",
+      false,
+      {
+        "w": 774,
+        "h": 720,
+        "sw": 774,
+        "sh": 720
+      }
+    ],
+    [
+      820,
+      1180,
+      "moCarriage",
+      true,
+      {
+        "w": 774,
+        "h": 744,
+        "sw": 774,
+        "sh": 744
+      }
+    ],
+    [
+      820,
+      1180,
+      "moEscapement",
+      false,
+      {
+        "w": 774,
+        "h": 410,
+        "sw": 774,
+        "sh": 410
+      }
+    ],
+    [
+      390,
+      844,
+      "moRail",
+      false,
+      {
+        "w": 347,
+        "h": 276,
+        "sw": 347,
+        "sh": 276
+      }
+    ],
+    [
+      390,
+      844,
+      "moSupply",
+      false,
+      {
+        "w": 347,
+        "h": 487,
+        "sw": 347,
+        "sh": 487
+      }
+    ],
+    [
+      390,
+      844,
+      "moCarriage",
+      false,
+      {
+        "w": 347,
+        "h": 768,
+        "sw": 347,
+        "sh": 903
+      }
+    ],
+    [
+      390,
+      844,
+      "moCarriage",
+      true,
+      {
+        "w": 347,
+        "h": 768,
+        "sw": 347,
+        "sh": 1120
+      }
+    ],
+    [
+      390,
+      844,
+      "moEscapement",
+      false,
+      {
+        "w": 347,
+        "h": 555,
+        "sw": 347,
+        "sh": 555
+      }
+    ],
+    [
+      844,
+      390,
+      "moRail",
+      false,
+      {
+        "w": 801,
+        "h": 185,
+        "sw": 801,
+        "sh": 185
+      }
+    ],
+    [
+      844,
+      390,
+      "moSupply",
+      false,
+      {
+        "w": 801,
+        "h": 310,
+        "sw": 801,
+        "sh": 310
+      }
+    ],
+    [
+      844,
+      390,
+      "moCarriage",
+      false,
+      {
+        "w": 801,
+        "h": 351,
+        "sw": 801,
+        "sh": 654
+      }
+    ],
+    [
+      844,
+      390,
+      "moCarriage",
+      true,
+      {
+        "w": 801,
+        "h": 351,
+        "sw": 801,
+        "sh": 654
+      }
+    ],
+    [
+      844,
+      390,
+      "moEscapement",
+      false,
+      {
+        "w": 801,
+        "h": 300,
+        "sw": 801,
+        "sh": 300
+      }
+    ]
+  ]
+}

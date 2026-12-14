@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.3.13.** Chapter 1 scientific content and Chapter 2 are locked; early-chapter presentation received the creator-requested v0.3.01 corrective pass; All four Chapter 3 Museum investigations and dispatch are functional; art/audio production pending. Chapter 4 remains frozen. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; do not publish it as student-facing instructions. The Pages build publishes `dist/`, not this folder.
+**Current executable: v0.3.28.** Chapter 1 and Chapter 2 scientific content remain locked. Chapter 3 Museum and railway are playable, with integrated audio and notebook artwork; document UX and the platform passage have been revised; mechanical motion and a new coastal station master are integrated. See [current Chapter 3 roadmap](Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md). Chapter 4 remains frozen. The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; the Pages build publishes only `dist/`.
 
 ## Document ownership
 

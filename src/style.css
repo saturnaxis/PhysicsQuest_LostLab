@@ -2954,18 +2954,30 @@ body {
 /* Keep the closed inspection grille's photographic aspect ratio within a laptop dialog. */
 @media(min-width:760px){.rear-grille[data-open=false] .photo-grille-face{width:min(100%,850px,calc(171.8dvh - 330px));margin-inline:auto}}
 
-/* v0.3.24: Vale's original ink leaves; no redundant second paper panel. */
-.mo-vale-leaf{width:min(100%,820px);margin:auto;color:#4c3523;min-width:0}
-.mo-vale-leaf figure{margin:0;display:flex;justify-content:center}
-.mo-vale-page{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 235px);object-fit:contain;margin:0 auto;border:1px solid #997950;box-shadow:0 3px 8px #15120e44}
-.mo-vale-transcript,.mo-vale-margin{background:#e8d8b7;color:#49341e;padding:.6rem .85rem;margin:.35rem auto 0;max-width:100%;font:1rem/1.45 Georgia,serif;overflow-wrap:anywhere}
-.mo-vale-transcript summary,.mo-vale-journal summary{cursor:pointer;font-weight:600}
-.mo-vale-transcript p,.mo-vale-margin p{margin:.45rem 0 0}
-.mo-vale-margin{border-left:3px solid #8c6d46;font-style:italic}
-.mo-vale-margin small{font-style:normal;font-weight:600}
-.mo-vale-description{font-size:.92rem;color:#5e492e}
-.mo-vale-journal{margin:.6rem 0}.mo-vale-journal .mo-vale-page{max-height:none;margin:.6rem auto 0}
-@media(max-width:600px){.mo-vale-page{width:100%;height:auto;max-height:none}.mo-vale-transcript,.mo-vale-margin{font-size:1rem}}
+/* 0.3.26: One notebook reading surface; field annotation in a true margin. */
+.mo-vale-leaf{width:min(100%,1000px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(.5rem,1.3vw,1rem);align-items:start;margin:0 auto}
+.mo-vale-leaf.has-margin{grid-template-columns:minmax(0,1fr) minmax(145px,21%)}
+.mo-vale-reading{min-width:0}.mo-vale-leaf figure{margin:0;display:flex;justify-content:center}.mo-vale-page{display:block;object-fit:contain;border:1px solid #997950;box-shadow:0 3px 8px #15120e44;max-height:calc(100dvh - 170px);width:auto;max-width:100%;height:auto;margin:auto}
+.mo-vale-leaf:has(.mo-vale-margin) .mo-vale-page{max-height:calc(100dvh - 170px)}
+.mo-vale-leaf:has(+ #moLoreReturn) .mo-vale-page,.mo-vale-leaf:has(+ #moDropBack) .mo-vale-page{max-height:calc(100dvh - 235px)}
+.mo-vale-margin{margin:0;background:#e9d9b4 url(assets/paper/field-paper.webp) center/cover;border-left:3px solid #8f704a;color:#392b1b;padding:.8rem;font:italic 1rem/1.5 Georgia,serif;box-shadow:0 2px 7px #0003}
+.mo-vale-margin small{display:block;font:700 .83rem/1.3 Georgia,serif;color:#304b55!important;letter-spacing:.035em;border-bottom:1px solid #8d7657;padding-bottom:.45rem}
+.mo-vale-margin p{color:#392b1b!important;margin:.55rem 0 0}
+.mo-vale-mobile{display:none}.mo-vale-journal{width:100%;margin:.5rem auto}.mo-vale-journal .mo-vale-page{max-height:none;margin:0 auto}
+.mo-handbook.open-book{width:min(100%,820px);margin:0 auto;padding:9% 10% 10%;gap:9%;min-height:0;align-items:start}
+.mo-handbook.open-book section{font:clamp(.95rem,1.65vw,1.15rem)/1.48 Georgia,serif;color:#352919;position:relative}
+.mo-handbook.open-book h3{font-size:1.08em;color:#30485d;margin:0 0 .6em;padding-bottom:.4em;border-bottom:1px solid #b3a17e}
+.mo-book-equation{font-family:Georgia,serif;font-size:1em;color:#30485d;margin:.7em 0 1em;line-height:1.5}
+.mo-handbook small{display:block;color:#6e5436;font-size:.7em;margin-top:.8em}
+.mo-dispatch-seal{color:#6de0a1;text-align:center;font-weight:600}
+@media(max-width:700px){.mo-vale-leaf.has-margin{grid-template-columns:1fr}.mo-vale-leaf .mo-vale-reading>figure{display:none}.mo-vale-mobile{display:block;background:#eadbb9 url(assets/paper/field-paper.webp) center/cover;color:#382917;padding:.85rem 1rem;font:1.04rem/1.55 Georgia,serif;border:1px solid #a3875b}.mo-vale-mobile h3{font:700 1.23rem/1.2 Georgia,serif;color:#523820;margin:0 0 .4rem}.mo-vale-mobile small{color:#665033}.mo-vale-mobile p{font:inherit!important;color:inherit!important;margin:.65rem 0}.mo-vale-mobile .mo-vale-signature{text-align:right;font-style:italic!important}.mo-vale-ink{display:grid;gap:.4rem}.mo-vale-ink img{display:block;width:100%;height:auto}.mo-handbook.open-book{display:grid;grid-template-columns:1fr;gap:.8rem;padding:.9rem;background:linear-gradient(90deg,#ad93623d,transparent 7%,transparent 94%,#ad93623d),url(assets/paper/field-paper.webp) center/cover;border:6px solid #25446c;border-radius:4px;box-shadow:inset 0 0 0 1px #c4a776}.mo-handbook.open-book::before{display:none!important}.mo-handbook.open-book section{padding:.35rem 0;font-size:1rem}.mo-handbook.open-book section+section{border-top:1px solid #a88b5e;padding-top:.8rem}}
 
-@media(min-width:601px){.mo-vale-leaf:has(.mo-vale-margin) .mo-vale-page{max-height:calc(100dvh - 325px)}}
-@media(min-width:601px){.mo-vale-leaf:has(+ #moLoreReturn) .mo-vale-page,.mo-vale-leaf:has(+ #moDropBack) .mo-vale-page{max-height:calc(100dvh - 305px)}}
+/* v0.3.27: illustrated mechanical exhibit and compact visible socket. */
+.mo-esc-workspace .mo-instrument{width:100%;height:auto;max-height:min(59dvh,465px)}
+.mo-esc-reserve{display:grid;gap:.3rem;color:#e8d8b6;font-size:.85rem}
+.mo-esc-reserve meter{width:100%;height:1rem;accent-color:#bfa36a}
+.mo-rail-module-display{max-width:240px;margin:4px auto;line-height:0}
+.mo-rail-module-display svg{width:100%;height:auto;max-height:56px;overflow:hidden}
+@media(max-width:680px){.mo-esc-workspace .mo-instrument{max-height:none}.mo-rail-module-display{max-width:190px}}
+.mo-signal-lever{display:grid;justify-items:center;gap:.4rem;margin:auto;max-width:280px;width:100%;}
+.mo-signal-lever svg{display:block;width:100%;max-height:145px}

@@ -1,4 +1,7 @@
-# Current production handoff — v0.3.24
+# Current production handoff — v0.3.27
+
+Read `MECHANICAL-327.md`, `ART-327-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and root `RELEASE-VERIFICATION.txt` before continuing. Mechanical motion and new coastal station integrated; no scientific or save changes. Residual native-resolution coastal approach/wayside artwork and close-up quality remain acceptance items. Next v0.3.28 Chapter 3 acceptance and repository housekeeping; then v0.3.29 earlier-chapter audio audit, after lock. The older material below is historical.
+
 
 All 17 primary Museum backgrounds now have photographic-style candidates. Four final research room backgrounds, the matched timing door and three photographic material swatches are integrated; five Vale leaves and the route-specific observation are part of the cumulative release. See VISUAL-324.md, VALE-NOTEBOOK-324.md and RELEASE-VERIFICATION.txt. Next: v0.3.25 railway environments and cinematic retiming, then v0.3.26 mechanical motion and final close-up layers, v0.3.27 Museum acceptance/design lock, v0.3.28 prior-chapter audio audit. Native detail, physical devices, student timing and subjective listening remain open. Chapter 4 frozen.
 
@@ -58,3 +61,13 @@ See `VISUAL-322.md` and `ART-322-PROVENANCE.json`. Four photographic-style resea
 ## v0.3.23 — Chapter 3 scene-based sound engineering (current)
 
 All 16 supplied field recordings and four original scores integrated in 25 scene profiles. See `AUDIO-MIX-323.md` and `AUDIO-IMPORTS-323.json` in Chapter-03; earlier audio plans are historical. User requests dedicated audio release and prior-chapter audio consistency audit **after Chapter 3 is finished**. Existing 10/20/5 sliders and saved values preserved; browser cannot read OS output, Chapter 3 digital sample-peak ceiling ±0.20. No art or numerical/route/checkpoint changes. Current roadmap in `FOCUSED-PRODUCTION-ROADMAP.md`: 0.3.24 remaining research-room art, 0.3.25 railway visuals and sound retiming, 0.3.26 mechanical motion, 0.3.27 Chapter 3 acceptance/design lock, 0.3.28 prior-chapter audio audit and Unit 1 readiness. Chapter 4 frozen. Actual verification and limits in RELEASE-VERIFICATION.txt.
+
+## v0.3.25 — railway artwork and cinematic timing
+Current release: 0.3.25. The eight railway phases now have revised candidates, with a fixed photographic carriage, registered platform and wayside objects, matching signal-lens states, and provisional coastal masters. See `Design/Chapter-03/VISUAL-325.md`, `ART-325-PROVENANCE.json` and `FOCUSED-PRODUCTION-ROADMAP.md`. The film remains an illustrative archival map with a sepia view of the crossing, not proof of a cause for the historical halt. Both travel legs are 24 s and the film is 26 s; existing skip/reduced-motion behavior and all scientific/railway/checkpoint contracts remain. Next v0.3.26 mechanical motion and final artwork layers, v0.3.27 Chapter 3 acceptance and repository housekeeping, v0.3.28 earlier-chapter audio audit. Chapter 4 remains frozen.
+
+## v0.3.26 — Museum Document UX and Platform Passage
+Cumulative v0.3.25 plus creator-requested document and dispatch correction. Read `Chapter-03/DOCUMENT-UX-326.md` for all 23 Museum and four wayside evidence items, the one-reading-surface standard, and the separate platform exit. Five Vale leaves no longer display duplicated transcripts; direct archive/room inspection, dark-ink margin and blue-bound handbook. Existing signed-log gate, models, audio and predecessor evidence unchanged. New passage art is a registered composite, not a final master. Next v0.3.27 mechanical motion/escapement and outstanding native railway art; v0.3.28 Chapter 3 acceptance/repository housekeeping; v0.3.29 prior-chapter audio audit. Chapter 4 frozen. Follow current `FOCUSED-PRODUCTION-ROADMAP.md` rather than older historical schedules.
+
+
+## v0.3.28 — artwork-focused release
+Current executable 0.3.28. Independent 1254-square wayside master, registered red/green lens state, actual Athena inspection, photo carriage body/wheel and bob layers. Previous coastal approach retained after three unsuitable generations. All scientific and audio contracts unchanged; no design lock. See `Design/Chapter-03/VISUAL-328.md`, `ART-328-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt`. Remaining visual acceptance and housekeeping v0.3.29, prior-chapter audio audit v0.3.30 after lock.

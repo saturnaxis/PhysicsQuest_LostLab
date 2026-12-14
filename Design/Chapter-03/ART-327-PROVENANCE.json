@@ -1,0 +1,35 @@
+{
+  "release": "0.3.27",
+  "source": "Generated original single scene; no promotional layout used",
+  "master": {
+    "path": "Design/Chapter-03/art-source/railway-327-station.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "sha256": "e129b6abc0533b4e6bdabbbf6cd338b9a49aff61d508809dab74c7753175bf5a"
+  },
+  "runtime": {
+    "rail-arrived.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "795ab605a3bd0beee2a211e0aadc4751fa9b382ecb1d329d6df1ab6e017e8f92",
+      "bytes": 469756
+    },
+    "rail-town-window.webp": {
+      "size": [
+        1254,
+        759
+      ],
+      "sha256": "0ecde902b5a3eb1a1e380f6b9bd10c887a0c46fb9236c4bd0ac0ef9a404db850",
+      "bytes": 277640
+    }
+  },
+  "open": [
+    "Coastal approach retains v0.3.25 low-resolution composition",
+    "Wayside workbench remains v0.3.25 composite",
+    "Remaining apparatus art is textured illustrative vector geometry, not photographic close-ups"
+  ]
+}

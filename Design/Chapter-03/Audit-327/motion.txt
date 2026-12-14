@@ -1,0 +1,1 @@
+Normal escapement winding/stop, close cancellation, reduced-motion final pose and level-track wheel dwell/reversal PASS

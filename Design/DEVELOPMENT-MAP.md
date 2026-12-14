@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.3.22 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.3.28 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -75,3 +75,14 @@ All 16 supplied field recordings and four original scores integrated in 25 scene
 
 ## v0.3.24 — Research rooms and Vale notebooks (current)
 All 17 Museum primary room photographic-style candidates integrated, with matched timing door and live recorder/shutter material refinements. Vale manuscripts and undercroft evidence continuity integrated. Remaining railway and close-up/mechanical visual work and acceptance as set out in Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md.
+
+## v0.3.25 — railway artwork and cinematic timing
+Current release: 0.3.25. The eight railway phases now have revised candidates, with a fixed photographic carriage, registered platform and wayside objects, matching signal-lens states, and provisional coastal masters. See `Design/Chapter-03/VISUAL-325.md`, `ART-325-PROVENANCE.json` and `FOCUSED-PRODUCTION-ROADMAP.md`. The film remains an illustrative archival map with a sepia view of the crossing, not proof of a cause for the historical halt. Both travel legs are 24 s and the film is 26 s; existing skip/reduced-motion behavior and all scientific/railway/checkpoint contracts remain. Next v0.3.26 mechanical motion and final artwork layers, v0.3.27 Chapter 3 acceptance and repository housekeeping, v0.3.28 earlier-chapter audio audit. Chapter 4 remains frozen.
+
+
+## v0.3.27 — Mechanical Motion and Escapement
+Cumulative v0.3.26. See `Design/Chapter-03/MECHANICAL-327.md`, `ART-327-PROVENANCE.json` and `FOCUSED-PRODUCTION-ROADMAP.md` (Chapter-03). Optional illustrative escapement has finite winding, pendulum and alternating pallets, with sound at release. Four carriage wheel sets track analytic displacement; rolling audio pauses at dwell. Coupling, drum, module, track points and signal lever are state-linked; visual-only animations never change scientific results or require extra gates. Native coastal station and matching final train-window view replace a low-resolution crop. Remaining wayside, coastal approach and close-up visual quality remain open; v0.3.28 acceptance and repository housekeeping, then v0.3.29 prior-chapter audio audit after Chapter 3 lock. Chapter 4 frozen; Unity excluded.
+
+
+## v0.3.28 — artwork-focused release
+Current executable 0.3.28. Independent 1254-square wayside master, registered red/green lens state, actual Athena inspection, photo carriage body/wheel and bob layers. Previous coastal approach retained after three unsuitable generations. All scientific and audio contracts unchanged; no design lock. See `Design/Chapter-03/VISUAL-328.md`, `ART-328-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt`. Remaining visual acceptance and housekeeping v0.3.29, prior-chapter audio audit v0.3.30 after lock.

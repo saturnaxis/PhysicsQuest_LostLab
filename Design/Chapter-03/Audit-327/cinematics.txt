@@ -1,0 +1,4 @@
+Railway scene artwork and registered centers PASS 18
+Normal outbound window and interruption-preserving skip PASS
+Normal-speed resumed travel and arrival PASS
+Both skip and reduced-motion destinations PASS

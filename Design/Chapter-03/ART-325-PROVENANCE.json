@@ -1,0 +1,140 @@
+{
+  "release": "0.3.25",
+  "script": "scripts/art/compose-railway-325.py",
+  "source_inputs": {
+    "railway-325-master.png": {
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "ed5c8406031252fdf11fea988ec8a44ae75247a1013eb00d7905e9b1ad9ea0cb"
+    },
+    "railway-325-coastal-crop.png": {
+      "size": [
+        359,
+        168
+      ],
+      "sha256": "807cfc6b4b83616c377d1d3c5bf473a0e04470cd0250c95f71479dabe6b88b29"
+    },
+    "railway-325-town-crop.png": {
+      "size": [
+        503,
+        227
+      ],
+      "sha256": "e1471348c5a022122458feee0ca9d522db7aafb866a9220578a5e7f81453830f"
+    }
+  },
+  "runtime_assets": {
+    "rail-arrived.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 149216,
+      "sha256": "2fbd577a825cc08352386a8c8c700ecf605f654fccaafc81db37a59769954e40",
+      "provenance": "503×227 clean scenic crop from unsuitable layout, square recrop for static scene",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-boarded.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 193102,
+      "sha256": "c724690b975f451d07b24847f3879d701ae5e6909f81d849d8d8ca76d80df5b1",
+      "provenance": "clean 622×622 crop of generated sheet",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-outbound.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 383078,
+      "sha256": "ef3cb5ed70fe604aea41d40b5a7bd7de6f11982e3d832358533eb362d3d1ca3a",
+      "provenance": "clean 622×622 crop of generated sheet",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-platform.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 231948,
+      "sha256": "4b7e9951e9b3c978aa25a7888aecaf44841aac7c9ece97bcc4be412a4818ef9d",
+      "provenance": "clean 622×622 crop of generated sheet",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-ready.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 341384,
+      "sha256": "c174001f4933a24ee24abf7435663f1e80f0792087e7841c8869395b0525fbff",
+      "provenance": "matched signal-lens edit of stopped photograph",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-resumed.webp": {
+      "size": [
+        718,
+        336
+      ],
+      "bytes": 77526,
+      "sha256": "06ee3f2cbda9fdc76f6f498dbb00ee405ba204d88992d94c95d3a6e095eb0e79",
+      "provenance": "359×168 clean scenic crop from unsuitable layout; Poseidon cutout composite",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-stopped.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 344890,
+      "sha256": "15de3bff2be125b5e492c61d6f033d2aae89152a297210e4d5c2d17a1813a0e4",
+      "provenance": "clean 622×622 crop of generated sheet",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-town-window.webp": {
+      "size": [
+        1006,
+        454
+      ],
+      "bytes": 129126,
+      "sha256": "8d363d2f698e058d9849eb83003df2dc45287a67fe0cb79c3ce4c13587ed12f0",
+      "provenance": "panoramic version of town crop",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-wayside.webp": {
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 306886,
+      "sha256": "8cb5fe2495d059994676d7eadcdc9e802ec4fd88a8842b459cccc322751713fe",
+      "provenance": "composite of new cottage, existing Museum instrument and paper crops, original Athena cutout",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-window-foreground.webp": {
+      "size": [
+        119,
+        624
+      ],
+      "bytes": 22450,
+      "sha256": "a7741d02a02cbfb38366e050e843a503beca7fbe6957602e6f7f3785eed88fac",
+      "provenance": "masked tree crop of clean woodland scene",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    },
+    "rail-window-platform.webp": {
+      "size": [
+        396,
+        267
+      ],
+      "bytes": 38164,
+      "sha256": "4b6ff7cb496420c7319d507a27ae9aff2f41428bb005059727629621f740b49b",
+      "provenance": "crop of actual boarded window",
+      "acceptance": "candidate; final native-detail and continuity review pending"
+    }
+  },
+  "notes": "Generated release posters as a whole rejected. Only two text-free scenic fragments were salvaged as low-resolution candidates. No fabricated UI, progress, version, or metrics from those layouts are included."
+}

@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.24
+Last reviewed release: v0.3.28
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -522,3 +522,15 @@ Back-propagate new player-facing and discovery standards to earlier chapters whi
 
 ### Integrated scientific notebook leaves (v0.3.24 planned)
 Personal research manuscripts may combine deterministic Python-authored linework, mathematical annotation and first-person prose on a common paper surface. The manuscript must have a readable live transcript and meaningful description. Reuse existing unique evidence identities; separate schematic drawings from calibrated data and avoid invented measurements, solution values, or new historical claims. Route-specific personal observations require actual recovered evidence. The notebook is a scientific artifact rather than an instruction screen.
+
+### Railway visual continuity (v0.3.25)
+Keep the passenger compartment stationary; exterior layers may move and crossfade only inside the window. The stop remains a gameplay boundary, not an optional cinematic detail. Retain stationary views and reduced-motion/skip behavior. Match visible objects to inspection targets and do not identify new historical causes from illustrative footage. Low-resolution scenic crops and composite workbenches are provisional, not accepted production masters.
+
+### Single-surface documents and physical exits (v0.3.26)
+- Open documents directly from their physical hotspot. No empty drawer popup or reveal button unless a genuine lock or manipulation is involved.
+- An illustrated leaf is the reading surface, not a preview followed by repeated prose. On narrow screens use a single readable text-and-ink layout instead; keep accessible alternatives and journal/export data. Field observations are distinct from historical authorship, in a contrasting right margin where space permits.
+- Use the established open-book artwork and bindings for actual books. Physical onward travel uses a visible passage and normal directional cursor rather than a navigation button embedded in a document.
+
+### Operational mechanical exhibits (v0.3.27)
+
+Animate physical parts in accordance with their role: rolling hubs follow signed track displacement, a driven escapement advances only as its pallets release, and a module moves between its socket and storage. Illustrative clockwork is not a calibrated timing instrument. Decorative transitions must not change the scientific model, gate, or checkpoint; reduced motion shows the same final state, and closing an exhibit cancels its local animation. Sound should follow actual motion, including stationary intervals.

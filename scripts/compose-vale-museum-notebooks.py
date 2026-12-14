@@ -53,13 +53,13 @@ def save(f,slug):
 for k,p in PAGES.items():
  f,a=canvas(p['title'])
  if k=='MO-C21':
-  note(a,70,205,'The passage survey has its own datum.\nI cannot carry its coordinates over to this\nrail without a common reference.')
-  # Independent frames deliberately not positioned as a measured map.
-  x,y=190,620;arrow(a,(x,y),(x+205,y));arrow(a,(x,y),(x,y-190));line(a,[(x,y),(x+95,y-95),(x+165,y-95)],2.1);circle(a,x,y,7);label(a,x-57,y+20,'Oₚ');label(a,x+210,y-22,'E');label(a,x-22,y-226,'N');note(a,70,665,'passage datum')
-  line(a,[(480,575),(770,575)]);line(a,[(480,592),(770,592)]);hatch(a,480,594,290,30);carriage(a,590,495);arrow(a,(505,648),(770,648));circle(a,505,648,6);label(a,485,666,'Oᵣ');label(a,775,630,'x');note(a,495,711,'rail datum')
-  line(a,[(840,214),(840,856)],.9,faint,'--');label(a,906,210,'x');g=graph(a,924,442,378,200);line(a,[g(0,.10),g(.95,.88)],2.2);note(a,930,483,'equal changes in equal times',34)
-  label(a,906,565,'x');g=graph(a,924,805,378,205);ts=np.linspace(0,1,80);line(a,[g(t,.1+.85*t*t) for t in ts]);line(a,[g(.2,.134),g(.9,.7885)],1.4,faint,'--');note(a,934,850,'a secant gives the mean',34)
-  note(a,70,805,'For steady motion, equal times give equal signed\nchanges of position. A curved trace betrays\na change of velocity.',38)
+  note(a,70,205,'The passage survey has its own datum.\nI cannot carry its coordinates over to this\nrail without a common reference.',42)
+  # Two separate coordinate studies, each with its own heading and origin.
+  label(a,100,382,'I. Passage datum',29); x,y=190,610;arrow(a,(x,y),(x+205,y));arrow(a,(x,y),(x,y-170));line(a,[(x,y),(x+95,y-95),(x+165,y-95)],2.1);circle(a,x,y,7);label(a,x-57,y+15,'Oₚ');label(a,x+210,y-22,'E');label(a,x-22,y-201,'N')
+  label(a,475,382,'II. Rail datum',29);line(a,[(480,575),(770,575)]);line(a,[(480,592),(770,592)]);hatch(a,480,594,290,30);carriage(a,590,495);arrow(a,(505,648),(770,648));circle(a,505,648,6);label(a,485,666,'Oᵣ');label(a,775,630,'x')
+  line(a,[(840,205),(840,927)],.9,faint,'--');label(a,890,205,'III. Motion traces',29);label(a,906,274,'x');g=graph(a,924,465,378,170);line(a,[g(0,.10),g(.95,.88)],2.2);note(a,927,497,'equal changes in equal times',34)
+  label(a,906,565,'x');g=graph(a,924,805,378,205);ts=np.linspace(0,1,80);line(a,[g(t,.1+.85*t*t) for t in ts]);line(a,[g(.2,.134),g(.9,.7885)],1.4,faint,'--');note(a,927,850,'a secant gives the mean',34)
+  note(a,70,755,'For steady motion, equal times give equal signed\nchanges of position. A curved trace betrays\na change of velocity.',40)
  elif k=='MO-C05':
   note(a,70,205,'The secant of x(t) gives the mean velocity.\nIts tangent gives the velocity at an instant.')
   label(a,100,349,'x');g=graph(a,125,660,560,290);ts=np.linspace(0,1,90);curve=lambda t:.08+.85*t*t;line(a,[g(t,curve(t)) for t in ts],2.7);line(a,[g(.18,curve(.18)),g(.85,curve(.85))],1.7,faint,'--');t0=.5;line(a,[g(t,curve(t0)+1.7*t0*(t-t0)) for t in [.12,.92]],1.6);circle(a,*g(t0,curve(t0)),5);note(a,220,394,'secant',33);arrow(a,(315,430),g(.65,curve(.18)+(.65-.18)*(curve(.85)-curve(.18))/(.85-.18)),1,faint);note(a,380,593,'tangent',33);arrow(a,(490,617),g(.68,curve(t0)+1.7*t0*(.68-t0)),1,faint)

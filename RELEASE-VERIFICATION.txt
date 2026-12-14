@@ -1,12 +1,8 @@
-Physics Quest: The Lost Laboratory — v0.3.24
-Baseline: cumulative v0.3.23 source + Vale notebook patch.
-
-PASS: npm test — 228 tests, 228 pass, 0 fail (224 baseline + 2 Vale + 2 research-art checks).
-PASS: npm run build — standalone version 0.3.24.
-PASS: tests/museum-research-324-browser.py — 51 full-resolution Museum room / viewport hotspot-center checks (1280×720, 820×1180, 390×844).
-PASS: tests/museum-vale-notebooks-browser.py — both validated Tower predecessor arrivals, four discovered Vale leaves per route, 40 layout checks, journal reinspection and actual checkpoint export/import.
-PASS: tests/museum-vale-wayside-browser.py — original note, native image, phone transcript, unique journal entry and return; 5 layout checks.
-PASS: tests/museum-timing-art-324-browser.py — validated closed/open module checkpoints, actual image asset identity, registered target centers, disabled/enabled forward gate and real dispatch navigation.
-PASS: tests/museum-full-campaign-browser.py — standalone full-media browser game from title, no injected puzzle completion; all four investigations, historical reel, all 17 rooms and 23 clues, all four railway records, docked-module save/load and recovery, commissioned railway, normal-speed outbound leg, both wayside reviews and coastal-town arrival; journal/CSV export, title resumption and final inventory.
-
-Browser: Chromium, simulated localStorage (file and loopback navigation unavailable); actual checkpoint export/import. Full-media campaign at desktop viewport, reduced motion for most sequences except normal-speed outbound leg. Targeted notebook and door tests use full relevant images and reduced other media; viewport checks are not physical-device tests. No independent subjective audio assessment or live deployment. Scientific models, prior chapters, audio mixer and checkpoint schema retained. New room art is a 627×627 crop per room upscaled to 1254×1254, not native detail. Open timing gate is a registered composite; final spatial/architectural review, fully photographic close-up layers and railway plates remain outstanding. No claim that entire Chapter 3 has reached final visual acceptance. Earlier chapter full-media continuous Tower replay, physical devices, student completion time and license/listening review remain acceptance work. Chapter 4 frozen.
+v0.3.28 — Wayside Artwork and Photographic Apparatus Layers
+Baseline: clean cumulative v0.3.27 source archive.
+PASS final npm test: 238/238. Includes new provenance/registered photographic skin test and updated signal-state test.
+PASS final npm run build: v0.3.28, 77,552,063-byte standalone index.
+PASS actual railway control walkthrough: 20 layout checks, both review mechanisms, safe return, timing module, commissioning, arrival, checkpoint. Reduced media/motion fixture.
+PASS railway scene registration: 18 scene/viewport checks, full-resolution railway art; three viewport sizes. The extended normal-speed test timed out after scene checks, so cinematic replay not certified in this release.
+PASS source comparison: 8 existing runtime files modified (one image, manifest, six art modules); four new runtime images; zero runtime deletions. Models, checkpoint format, audio, all prior-chapter runtime and assets unchanged.
+LIMITATIONS: coastal approach redraw and full photographic apparatus layers incomplete. Three promotional generations rejected, none integrated. No new complete full-media campaign, subjective listening, physical device, student timing or live deployment verification. Repository housekeeping remains open; Chapter 3 not locked.

@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.3.28 — Wayside Artwork and Photographic Apparatus Layers
+
+- Replace the composite wayside workbench with a native photographic-style environment and matched signal-lens states. Register the actual cabinet, recorder, documents and Athena monument.
+- Apply isolated photographic carriage body, wheel and pendulum-bob layers to the existing live geometry. Preserve scientific models and timing.
+- Retain the prior coastal approach rather than use rejected promotional layouts; visual acceptance and housekeeping remain open.
+
+## 0.3.27 — Mechanical Motion and Escapement
+
+- Replace the decorative escapement with a finite winding reserve, alternating anchor pallets, pendulum motion and stepped escape wheel; retain optional evidence.
+- Rotate the four carriage wheel sets from existing analytic trajectories; stop rolling audio during the level-track pause.
+- Animate the drive collar, track points, recorder crank and emerging strip, and portable timing module movement; display the platform socket.
+- Preserve all science, gates, evidence IDs, saved formats and earlier chapters. Final photographic masters remain pending.
+
+## 0.3.26 — Museum Document UX and Platform Passage
+
+- Remove duplicate visible notebook prose and journal reveal steps; use one illustrated reading surface on large screens and one readable illustrated transcription on small screens.
+- Reorganize Vale’s motion notebook and put the undercroft field observation in a contrasting side margin.
+- Open the Archive documents and timing-room plates directly; restore the blue-bound two-page Motion handbook.
+- Sign the dispatch log once, then leave through a visible state-linked platform passage. Preserve the existing gate, checkpoint and return behavior.
+- Defer mechanical finishing and native railway artwork to v0.3.27; no scientific or audio changes.
+
+## 0.3.25 — Railway Environments and Cinematic Timing
+
+- Install registered photographic-style railway platform and carriage, woodland crossing and halt; construct a matched ready signal, wayside workbench composite and provisional coastal scenic views.
+- Retain the fixed carriage frame, move the scenery within clipped panes with distinct near-layer movement, and make the departure handle inspectable.
+- Extend both travel legs to 24 seconds; preserve skip, interruption and restoration. Retain the original scores, fade the resumed score before arrival, and extend the archival reel to 26 seconds with a sepia crossing insert.
+- Preserve all science, notebook discoveries, railway model, earlier chapter content and checkpoint formats. Native artwork and human listening acceptance remain open.
+
 ## 0.3.24 — Research Rooms, Vale’s Notebooks and Undercroft Continuity
 
 - Complete the four remaining primary Museum photographic-style room candidates and register all live navigation and inspection targets.

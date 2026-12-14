@@ -265,6 +265,23 @@
     "assets/museum/vale-wayside-reference.webp": "image/webp",
     "assets/museum/material-recorder-paper.webp": "image/webp",
     "assets/museum/material-recorder-metal.webp": "image/webp",
-    "assets/museum/material-timing-brass.webp": "image/webp"
+    "assets/museum/material-timing-brass.webp": "image/webp",
+    "assets/museum/rail-window-platform.webp": "image/webp",
+    "assets/museum/rail-town-window.webp": "image/webp",
+    "assets/museum/rail-window-foreground.webp": "image/webp",
+    "assets/museum/vale-datum-motion-diagram-2.webp": "image/webp",
+    "assets/museum/vale-trace-slopes-diagram-2.webp": "image/webp",
+    "assets/museum/vale-fall-reference-diagram-1.webp": "image/webp",
+    "assets/museum/vale-wayside-reference-diagram-1.webp": "image/webp",
+    "assets/museum/vale-trace-slopes-diagram-1.webp": "image/webp",
+    "assets/museum/vale-datum-motion-diagram-1.webp": "image/webp",
+    "assets/museum/vale-wayside-reference-diagram-2.webp": "image/webp",
+    "assets/museum/vale-clock-provenance-diagram-1.webp": "image/webp",
+    "assets/museum/room-dispatch-platform-closed.webp": "image/webp",
+    "assets/museum/room-dispatch-platform-open.webp": "image/webp",
+    "assets/museum/rail-wayside-clear.webp": "image/webp",
+    "assets/museum/part-carriage-body.webp": "image/webp",
+    "assets/museum/part-carriage-wheel.webp": "image/webp",
+    "assets/museum/part-pendulum-bob.webp": "image/webp"
   }
 }

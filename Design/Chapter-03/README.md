@@ -29,3 +29,7 @@ No fixed significant-figure count. See [MEASUREMENT-STANDARD](MEASUREMENT-STANDA
 3. Reused delay is a testable historical hypothesis, not omniscient exposition; proposed records and values below are new fictional content requiring approval.
 4. Gallery architecture and photographic mechanical workshop; graph and scientific diagrams computed rather than generated.
 5. Start with topology + one station pilot at 0.3.00 only after design acceptance.
+
+
+## v0.3.28 — artwork-focused release
+Current executable 0.3.28. Independent 1254-square wayside master, registered red/green lens state, actual Athena inspection, photo carriage body/wheel and bob layers. Previous coastal approach retained after three unsuitable generations. All scientific and audio contracts unchanged; no design lock. See `Design/Chapter-03/VISUAL-328.md`, `ART-328-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt`. Remaining visual acceptance and housekeeping v0.3.29, prior-chapter audio audit v0.3.30 after lock.

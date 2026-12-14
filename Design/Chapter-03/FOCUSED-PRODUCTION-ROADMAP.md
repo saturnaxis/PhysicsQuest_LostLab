@@ -20,16 +20,22 @@ Four remaining photographic-style room candidates, matched timing-door composite
 
 Integrate the prepared Vale notebook patch (see `VALE-NOTEBOOK-324.md`): five discoverable, Python-composed manuscript leaves using existing clue IDs; an undercroft-specific field observation derived only from validated recovered predecessor evidence; responsive readable transcripts and journal reinspection. Preserve common investigations and both arrival routes, no auto-discovery or new gates. Verify the five existing hotspots against the finished photographic research-room/wayside plates as those are installed. The notebook work is integrated into the cumulative v0.3.24.
 
-## v0.3.25 — Railway Environments and Cinematics
-Photographic railway environments, historical reel, both travel legs, Pantheon statues, wayside review and coastal town station. Preserve interruption, review mechanics, lore and geography. Retune cue timing and fades against any new cinematic length using the v0.3.23 mixer and supplied music, not a new score.
+## v0.3.25 — Railway Environments and Cinematic Timing (implemented; visual acceptance pending)
+Eight railway phase candidates updated, including fixed photographic carriage and platform, woodland crossing, matched stop/ready signal, wayside workbench composite, and provisional low-resolution coastal views. Two 24-second travel legs, near-layer motion, 26-second archival reel and timed coastal score fade. Preserve interruption, review mechanics, all prior evidence, geography and checkpoint behavior. See `VISUAL-325.md` and `ART-325-PROVENANCE.json`. Final native-resolution coastal masters and integrated wayside artwork are open; do not describe these provisional composites as final photographic artwork.
 
-## v0.3.26 — Mechanical Motion Finishing
-Finish animated gears, clockwork escapement, recording drums, lever and module motion. Align existing audio events with actual animation. No science changes or new sound engine.
+## v0.3.26 — Museum Document UX and Platform Passage (implemented)
+Direct document inspection, nonduplicated notebook reading surfaces, high-contrast undercroft margin, reorganized motion leaf, open-book handbook and registered dispatch platform exit. Chapter 3 evidence inventory retained; mechanical finishing deferred.
 
-## v0.3.27 — Museum Acceptance and Chapter 3 Design Lock
-Full-media Chapter 3 replay, both arrivals, scientific/discovery consistency, visual continuity, responsive layout, physical-device and student timing review, subjective audiovisual review at a common OS/device level, and source license verification. Do not lock Chapter 3 until its criteria are met.
+## v0.3.27 — Mechanical Motion and Escapement (implemented; visual acceptance pending)
+Optional finite-winding escapement, signed rolling wheels, collar motion, track points, recorder feed, timing module socket and signal lever. State-linked sound including level-track dwell and escapement beat. New native-resolution coastal station and final window; coastal approach and wayside composite remain provisional, and full photographic close-up art is not finished. See `MECHANICAL-327.md` and `ART-327-PROVENANCE.json`.
 
-## v0.3.28 — Prior-Chapter Audio Consistency Audit and Unit 1 Readiness
+## v0.3.28 — Wayside Artwork and Photographic Apparatus Layers (implemented; partial visual scope)
+Dedicated artwork pass requested by creator. Independent native-resolution wayside scene, matched signal lens states, and photographic carriage and pendulum layers integrated. Coastal approach generation returned unusable promotional layouts; retain previous candidate. Full photographic moving layers are not complete. See `VISUAL-328.md` and `ART-328-PROVENANCE.json` for actual scope and limitations. Chapter 3 not locked.
+
+## v0.3.29 — Remaining Visual Acceptance and Repository Housekeeping
+Resolve residual coastal approach and close-up art; review previous upscaled room backgrounds and architectural continuity. Complete repository housekeeping (retain reproducible source artwork and provide explicit deletion list if needed), full-media replay and both arrivals, final scientific/discovery consistency, responsive layout, real-device and student timing checks, subjective audiovisual review and source license verification. Lock Chapter 3 only after acceptance.
+
+## v0.3.30 — Prior-Chapter Audio Consistency Audit and Unit 1 Readiness
 After Chapter 3 is finished, evaluate Prologue and Chapters 1–2 against the scene-based mix and quiet-output standard. Measure source levels, investigate legacy high gains, compare real listening, tune existing state-linked sounds, crossfades and regional music; preserve locked puzzle content and saved settings. Verify uninterrupted full-media campaign. Chapter 4 remains frozen until separately approved. Unity excluded.
 
 Every release is numeric, cumulative, regression-tested and packaged at repository root with standalone and web outputs. No arbitrary rounding changes, duplicate clues or new puzzles in finishing passes. Back-propagate meaningful design principles at unit boundaries without reopening locked chapter content.

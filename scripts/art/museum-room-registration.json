@@ -867,5 +867,20 @@
         32
       ]
     }
+  },
+  "externalExits": {
+    "dispatch": {
+      "platform-exit": {
+        "bounds": [
+          325,
+          113,
+          123,
+          99
+        ],
+        "direction": "right",
+        "gate": "sync.completed",
+        "destination": "platform"
+      }
+    }
   }
 }
