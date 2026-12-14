@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.23 — Chapter 3 Scene-Based Sound Engineering
+
+- Import all sixteen supplied field recordings and four original music tracks; preserve source hashes, edits, attribution and measured levels.
+- Route all seventeen Museum rooms and eight railway phases through a dedicated three-bus scene mixer with a conservative 0.20 full-scale digital peak ceiling, while retaining saved sound settings and all legacy chapter routing.
+- Add synchronized mechanical cues, moving carriage beds, projector score/ambience, outbound and resumed railway music, locomotive and coastal transitions. Stop stale audio on exit, skip, hidden tab and checkpoint restoration.
+- Preserve all science, navigation, artwork and checkpoints. Defer the four remaining research-room plates and earlier-chapter audio audit to the focused production roadmap.
+
+## 0.3.22 — Research Rooms and Apparatus Detail, Part I
+
+- Install four photographic-style candidates for the Research Library, Carriage Archive, Inventor’s Workshop and Level Track Hall. Register every existing passage and inspection target against the new images. Preserve the room graph and evidence IDs.
+- Refine the live carriage wheels and keyed drive collar/socket appearance; the seated collar now aligns with the visible socket. No change to models, detents, scales or validation.
+- Four additional research rooms, matched timing chamber gate artwork and final photographic close-ups remain unfinished; reject generated promotional graphics as room masters.
+
 ## 0.3.21 — Railway Drive Discovery and Outstanding Audit
 
 - Link the Workshop shaft to departure gear through the existing dispatch record and service sketch; retain physical feedback and correct collar rotation labels.

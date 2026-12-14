@@ -1,0 +1,17 @@
+# v0.3.23 — Chapter 3 Scene-Based Sound Engineering
+
+## Delivered
+- Clean baseline v0.3.22. Integrated all 16 uploaded Freesound recordings and four original music tracks, compressed to 5.59 MB total. Original masters untouched. Source and encoded SHA256 hashes, exact excerpt bounds, loop treatment, RMS and peak levels in `Design/Chapter-03/AUDIO-IMPORTS-323.json`; reproducible preparation script `scripts/prepare-museum-audio.py`.
+- `src/ambient.js` now contains the isolated Museum mixer with 25 profiles, distinct ambient/effects/music gains, scene-specific source trims and low-pass filters, 0.8 s ambience crossfades, source reuse across rooms and state-dependent local sound. Existing volume controls and saved preferences unchanged. Defaults 10/20/5%. A soft-knee digital output ceiling of about 0.20 full scale (−14 dBFS sample peak) substitutes for unavailable operating-system volume reference; it is not a calibrated acoustic or OS level.
+- Four compositions follow Museum exploration, historical film, outbound train and onward coastal reveal; the current 14.6/10/10-second sequences use timed excerpts, full compressed tracks retained for later cinematic retiming. Historical film ducks the Museum score without restarting it. Motion uses localized rolling sounds and quieter score; steam start, whistle, interior/rattle, stop and idle follow actual railway state. Wayside exterior remains music-free; coastal arrival uses surf and quieter idle. Mechanical sound events follow actual controls and validated state changes; no sounds convey solutions or measurements.
+- Controlled voice retirement, asynchronous decode cancellation, repeated-cue throttling, reduced-motion and skip handling, hidden-tab handling, checkpoint/reset/title lifecycle, independent mute and legacy isolation. Existing Chapter 4 and earlier chapter audio assets, routes and models preserved. No artwork changes.
+- Scene table, actual effect routes, source measurement table and prior-chapter audit acceptance criteria: `Design/Chapter-03/AUDIO-MIX-323.md`.
+
+## Verification
+See `RELEASE-VERIFICATION.txt`. 224/224 automated tests passed. Real Web Audio decoding and transition test passed (actual 0.20 sample ceiling observed with all sliders at 100%). Full-media Museum campaign and focused railway walkthrough passed; no page errors in final runs. Corrected a blocked-boarding branch typo found during initial testing. Build and packaged archive integrity checked.
+
+## Remaining acceptance items
+Objective measurements and browser audio graph tests do not substitute for subjective listening, acoustic measurement, or actual device QA. Source selection followed the earlier CC0 list; license pages not independently rechecked in this release. Re-audition and re-time sound cues after the final railway visuals and mechanical animations. Four research-room photographic plates, matched timing-door art and close-ups remain pending. No new puzzles or Chapter 4 changes.
+
+## Next scope
+v0.3.24 complete research rooms; v0.3.25 railway environments and cinematic retiming; v0.3.26 mechanical motion; v0.3.27 Chapter 3 acceptance and design lock; v0.3.28 **prior-chapter audio consistency audit and Unit 1 readiness**, only after Chapter 3 is finished. Audit actual old source levels, scene trims, state-linked sound, transitions, loudness balance and legacy gain outliers under the same device/OS listening conditions, without reopening locked content.

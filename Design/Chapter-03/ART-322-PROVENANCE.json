@@ -1,0 +1,78 @@
+{
+  "library": {
+    "native_crop_px": [
+      623,
+      623
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "11884db4a96abb13fc93e82a75f5f971ffc7aec9208453c9f9068bfbf04e0f33",
+    "source": "Generated photographic-style 2\u00d72 sheet, trimmed seam and enlarged; no labels or interface",
+    "source_sha256": "5141c188c053da7404afd176a8b29d449747773fe41123b8fa8516d22d4f170a",
+    "crop_box": [
+      2,
+      2,
+      625,
+      625
+    ]
+  },
+  "archive": {
+    "native_crop_px": [
+      623,
+      623
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "b89b052a145e64e24a860191f3c3ea7497b9e2bbea4c96210d7ef2f062924e39",
+    "source": "Generated photographic-style 2\u00d72 sheet, trimmed seam and enlarged; no labels or interface",
+    "source_sha256": "5141c188c053da7404afd176a8b29d449747773fe41123b8fa8516d22d4f170a",
+    "crop_box": [
+      629,
+      2,
+      1252,
+      625
+    ]
+  },
+  "workshop": {
+    "native_crop_px": [
+      623,
+      623
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "3f5febbd594dfe037594e68518afa7e5f068e364ead7226c797977c0e1a7b4a0",
+    "source": "Generated photographic-style 2\u00d72 sheet, trimmed seam and enlarged; no labels or interface",
+    "source_sha256": "5141c188c053da7404afd176a8b29d449747773fe41123b8fa8516d22d4f170a",
+    "crop_box": [
+      2,
+      629,
+      625,
+      1252
+    ]
+  },
+  "level-track": {
+    "native_crop_px": [
+      623,
+      623
+    ],
+    "shipped_px": [
+      1254,
+      1254
+    ],
+    "sha256": "3da050fe07d2f0fb8f84eae6612338b3452f9bf3139ecc50fff6df0571a44a46",
+    "source": "Generated photographic-style 2\u00d72 sheet, trimmed seam and enlarged; no labels or interface",
+    "source_sha256": "5141c188c053da7404afd176a8b29d449747773fe41123b8fa8516d22d4f170a",
+    "crop_box": [
+      629,
+      629,
+      1252,
+      1252
+    ]
+  }
+}

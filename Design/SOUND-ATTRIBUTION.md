@@ -48,3 +48,29 @@ All nine supplied recordings are CC0. See [asset and excerpt ledger](Chapter-02/
 ## v0.2.23 — environmental recordings
 
 Wind Over Holehead Hill — Sandy-Ogilvie, Freesound 847257; Underground Ambiance — William020304, Freesound 593650. Both CC0, source and edit details in Chapter-02/AUDIO-IMPORTS.json. All 11 selected recordings are now included offline.
+
+
+## v0.3.23 — Chapter 3 supplied field recordings and score
+
+All sixteen field recordings were supplied as the exact Freesound originals selected earlier under the CC0-only policy. The prior selection reported CC0; listings have not been independently rechecked in this release. Keep original attribution and source hashes in [Chapter-03/AUDIO-IMPORTS-323.json](Chapter-03/AUDIO-IMPORTS-323.json). Verify source licensing at final publication acceptance.
+
+| Game edit | Freesound recording / source filename | Source |
+|---|---|---|
+| `museum-room.mp3` | 697579__composingatnight__1800s-church-room-tone.m4a | [697579](https://freesound.org/s/697579/) |
+| `clock-tick.mp3` | 212181__owlstorm__loopable-ticking-clock.wav | [212181](https://freesound.org/s/212181/) |
+| `gear-turn.mp3` | 524027__sidequesting__gears.wav | [524027](https://freesound.org/s/524027/) |
+| `precision-gear.mp3` | 831394__sheyvan__small-metal-gear.wav | [831394](https://freesound.org/s/831394/) |
+| `cart-roll.mp3` | 481113__craigsmith__r20-27-large-metal-cart.wav | [481113](https://freesound.org/s/481113/) |
+| `metal-catch.mp3` | 761156__wasserbjorn__small-metal-clank-2.wav | [761156](https://freesound.org/s/761156/) |
+| `page-turn.mp3` | 749880__beussa__page-turned.wav | [749880](https://freesound.org/s/749880/) |
+| `stone-step.mp3` | 757207__henkonen__footsteps-stone-floor.wav | [757207](https://freesound.org/s/757207/) |
+| `projector-run.mp3` | 864881__oldome__communications-audio-visual-projector-16mm-switch-on-switch-off-forward-rewind-empty.wav | [864881](https://freesound.org/s/864881/) |
+| `projector-end.mp3` | 411981__stefan021__film-projector-reel-runs-out.wav | [411981](https://freesound.org/s/411981/) |
+| `train-idle.mp3` | 817161__craigsmith__train-idle.wav | [817161](https://freesound.org/s/817161/) |
+| `train-start.mp3` | 473904__cauby43__steam-train-leaving-the-station.m4a | [473904](https://freesound.org/s/473904/) |
+| `train-interior.mp3` | 133099__allh__steam-train-interior.mp3 | [133099](https://freesound.org/s/133099/) |
+| `train-rattle.mp3` | 179348__lolamadeus__steam-train-in-motion-4-from-inside-window-rattling.wav | [179348](https://freesound.org/s/179348/) |
+| `train-whistle.mp3` | 699746__jpgls__train-whistling.wav | [699746](https://freesound.org/s/699746/) |
+| `train-stop.mp3` | 438765__craigsmith__g47-16-steam-train-in-stop.wav | [438765](https://freesound.org/s/438765/) |
+
+Original music supplied by Billy Quarles: **The Measure of Motion**, **Echoes of the Iron Road**, **Beyond the Museum**, **Where the Land Meets the Sea**. Full game-compressed tracks are included; see the mix specification for current cue points.

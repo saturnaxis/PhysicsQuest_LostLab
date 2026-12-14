@@ -106,3 +106,8 @@ The platform return is available before departure even with a seated module; the
 
 ## v0.3.20 schedule update
 Current schedule: see `FOCUSED-PRODUCTION-ROADMAP.md`. Earlier chapter consistency pass delivered; next research rooms and apparatus artwork (v0.3.21).
+
+
+## v0.3.23 — Chapter 3 scene-based sound engineering (current)
+
+All 16 supplied field recordings and four original scores integrated in 25 scene profiles. See `AUDIO-MIX-323.md` and `AUDIO-IMPORTS-323.json` in Chapter-03; earlier audio plans are historical. User requests dedicated audio release and prior-chapter audio consistency audit **after Chapter 3 is finished**. Existing 10/20/5 sliders and saved values preserved; browser cannot read OS output, Chapter 3 digital sample-peak ceiling ±0.20. No art or numerical/route/checkpoint changes. Current roadmap in `FOCUSED-PRODUCTION-ROADMAP.md`: 0.3.24 remaining research-room art, 0.3.25 railway visuals and sound retiming, 0.3.26 mechanical motion, 0.3.27 Chapter 3 acceptance/design lock, 0.3.28 prior-chapter audio audit and Unit 1 readiness. Chapter 4 frozen. Actual verification and limits in RELEASE-VERIFICATION.txt.

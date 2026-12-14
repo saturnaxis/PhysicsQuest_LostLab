@@ -44,3 +44,11 @@ Current schedule: see `FOCUSED-PRODUCTION-ROADMAP.md`. Earlier chapter consisten
 
 ## v0.3.21 update — corrective release
 See `AUDIT-321.md` and `FOCUSED-PRODUCTION-ROADMAP.md`. The Workshop drive link is discoverable in MO-C19; preserve the clue and correct rotation labels during artwork production. The next release is v0.3.22, research rooms and scientific apparatuses. All 13 outstanding Tower viewport regressions passed; full-media Museum replay timed out.
+
+## v0.3.22 update — research art, Part I
+See `VISUAL-322.md` and `ART-322-PROVENANCE.json`. Four photographic-style research room candidates shipped; thirteen of seventeen primary rooms now have photographic-style candidates. Full-media Museum campaign passed. Remaining four research rooms, matched timing-door states and photographic close-ups move to v0.3.23, then railway art v0.3.24, motion/sound v0.3.25 and acceptance v0.3.26. Follow `FOCUSED-PRODUCTION-ROADMAP.md`; older schedule entries are historical.
+
+
+## v0.3.23 — Chapter 3 scene-based sound engineering (current)
+
+All 16 supplied field recordings and four original scores integrated in 25 scene profiles. See `AUDIO-MIX-323.md` and `AUDIO-IMPORTS-323.json` in Chapter-03; earlier audio plans are historical. User requests dedicated audio release and prior-chapter audio consistency audit **after Chapter 3 is finished**. Existing 10/20/5 sliders and saved values preserved; browser cannot read OS output, Chapter 3 digital sample-peak ceiling ±0.20. No art or numerical/route/checkpoint changes. Current roadmap in `FOCUSED-PRODUCTION-ROADMAP.md`: 0.3.24 remaining research-room art, 0.3.25 railway visuals and sound retiming, 0.3.26 mechanical motion, 0.3.27 Chapter 3 acceptance/design lock, 0.3.28 prior-chapter audio audit and Unit 1 readiness. Chapter 4 frozen. Actual verification and limits in RELEASE-VERIFICATION.txt.

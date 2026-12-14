@@ -64,7 +64,7 @@ var stationAmbient = (() => {
       slider.value = channels[name];
       slider.setAttribute('aria-valuetext', channels[name]+'%');
       reading.textContent = channels[name]+'%';
-      gains[name]?.gain.setTargetAtTime(channels[name]/100, context.currentTime, .035);
+      if(context){gains[name]?.gain.setTargetAtTime(museumScene?0:channels[name]/100, context.currentTime, .035);museumVolume(name);}
     };
     update();
     slider.disabled = !Context;
@@ -76,7 +76,129 @@ var stationAmbient = (() => {
       if (name==='ambient') syncMachine();
     };
   }
-  if (!Context) return {setRoom() {}, setHouseMachines() {}, clearRoom() {}, cue() {}, dispose() {}};
+  if (!Context) return {setRoom() {}, setHouseMachines() {}, clearRoom() {}, cue() {}, dispose() {}, setMuseumScene(){}, setMuseumDetail(){}, museumCue(){}, museumMotion(){}, leaveMuseum(){}};
+
+  // Chapter 3 owns an isolated mixer. Legacy Chapters 0–2 and 4 retain their exact routing.
+  const museumTracks = {
+    room:'assets/audio/museum/museum-room.mp3', tick:'assets/audio/museum/clock-tick.mp3',
+    gear:'assets/audio/museum/gear-turn.mp3', precision:'assets/audio/museum/precision-gear.mp3',
+    cart:'assets/audio/museum/cart-roll.mp3', catch:'assets/audio/museum/metal-catch.mp3',
+    page:'assets/audio/museum/page-turn.mp3', step:'assets/audio/museum/stone-step.mp3',
+    projector:'assets/audio/museum/projector-run.mp3', reelEnd:'assets/audio/museum/projector-end.mp3',
+    idle:'assets/audio/museum/train-idle.mp3', trainStart:'assets/audio/museum/train-start.mp3',
+    trainInterior:'assets/audio/museum/train-interior.mp3', rattle:'assets/audio/museum/train-rattle.mp3',
+    whistle:'assets/audio/museum/train-whistle.mp3', trainStop:'assets/audio/museum/train-stop.mp3',
+    measure:'assets/audio/museum/measure-of-motion.mp3', echoes:'assets/audio/museum/echoes-of-iron-road.mp3',
+    beyond:'assets/audio/museum/beyond-museum.mp3', sea:'assets/audio/museum/land-meets-sea.mp3'
+  };
+  Object.assign(tracks,museumTracks);
+  // Each slot is [recording, bus, relative gain, lowpass Hz, loop].
+  // Bus sliders are actual linear multipliers; .2 is a DIGITAL peak ceiling, not OS volume.
+  const bed=(track,level,cutoff=8500)=>[track,'ambient',level,cutoff,true];
+  const score=(track,level,loop=true)=>[track,'music',level,16000,loop];
+  const hallMix=(level=.75,music=.70)=>({bed:bed('room',level),music:score('measure',music)});
+  const museumProfiles={
+    'front-entry':{bed:bed('forest',.48,10000),music:score('measure',.45)},
+    vestibule:hallMix(.70,.65), 'service-entry':{bed:bed('undergroundAmbience',.54,2200)},
+    'service-stair':{bed:bed('undergroundAmbience',.35,3000),music:score('measure',.35)},
+    'service-landing':hallMix(.65,.58), 'west-gallery':{...hallMix(.72,.62),local:bed('tick',.40,5200)},
+    'central-hall':hallMix(1.0,.76),'public-gallery':hallMix(.88,.72),
+    library:hallMix(.52,.42),archive:hallMix(.48,.40),
+    workshop:{bed:bed('lab',.55,3900),music:score('measure',.44)},
+    'level-track':hallMix(.65,.48),'incline-hall':hallMix(.68,.49),
+    'trace-room':hallMix(.54,.38),'drop-lab':hallMix(.54,.38),
+    synchronizer:hallMix(.55,.40),dispatch:hallMix(.54,.55),
+    platform:{bed:bed('windAmbience',.42,8500),local:bed('idle',.72,7000),music:score('measure',.30)},
+    boarded:{bed:bed('idle',.46,2600),music:score('measure',.24)},
+    outbound:{bed:bed('trainInterior',.94,7000),local:bed('rattle',.38,4900),music:score('beyond',1.0,false)},
+    stopped:{bed:bed('idle',.36,2400)},wayside:{bed:bed('forest',.56,9500)},
+    ready:{bed:bed('idle',.47,3200)},
+    resumed:{bed:bed('trainInterior',.85,7000),local:bed('rattle',.32,5000),music:score('sea',1.0,false)},
+    arrived:{bed:bed('coast',.50,7500),local:bed('idle',.27,5500)},
+  };
+  const museumEffects={
+    footstep:['step',.55],paper:['page',.60],escapement:['gear',.65], 'coupling-turn':['gear',.70],
+    'coupling-latch':['catch',.78],detent:['precision',.45],'mirror-detent':['precision',.42],
+    'datum-seat':['catch',.62],selector:['relaySample',.58],isolator:['catch',.76],
+    'shunt-stop':['catch',.76],'incline-catch':['catch',.60],'incline-stop':['catch',.72],
+    'diorama-contact':['relaySample',.50],'keeper-release':['unlockSample',.63],
+    'cover-open':['hatchSample',.52],'drum-feed':['gear',.55],'trace-stylus':['precision',.50],
+    'drop-catch-seat':['catch',.64],'drop-shield-latch':['hatchSample',.53],'drop-shield-open':['hatchSample',.45],
+    'drop-clock-reset':['precision',.48],'drop-release':['relaySample',.60],
+    'drop-capture':['catch',.75],'drop-clock-latch':['relaySample',.50],
+    'ticket-eject':['printerSample',.65],'ticket-print':['printerSample',.65],
+    'ticket-pickup':['page',.55],'ticket-withdraw':['page',.55],'ticket-seat':['page',.44],
+    'shutter-open':['shutterSample',.64],'phase-latch':['catch',.70],
+    'module-pickup':['catch',.55],'module-withdraw':['catch',.55],'module-dock':['catch',.68],
+    'dispatch-complete':['page',.65],'rail-points':['gear',.74],'rail-check':['relaySample',.55],
+    'rail-commission':['catch',.78],'rail-signal':['catch',.72], 'review-confirm':['relaySample',.58],
+    'rail-board':['step',.60],'rail-brake':['trainStop',.82],'rail-whistle':['whistle',.72],
+    'rail-start':['trainStart',.82],'reel-cut':['reelEnd',.68]
+  };
+  let museumScene=null,museumDetail='',museumFilm=false,museumMotion=null,museumGraph=null,museumEpoch=0,museumFilmStarted=0,museumSceneStarted=0;
+  const museumSlots=new Map(), museumRetired=new Map(), museumShots=new Set(), museumPending=new Map(), museumLast=new Map();
+  const museumClock=()=>typeof performance==='undefined'?Date.now()/1000:performance.now()/1000;
+  const museumReduced=()=>typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function museumInit(){
+    if(museumGraph||!context)return;
+    const master=context.createGain(), buses={};
+    // Near-linear below .15; soft knee above it, hard asymptote +/- .20 FS.
+    const curve=Float32Array.from({length:8193},(_,i)=>{const x=i/4096-1,a=Math.abs(x);return Math.sign(x)*(a<=.15?a:.15+.05*Math.tanh((a-.15)/.05));});
+    if(context.createWaveShaper){const limiter=context.createWaveShaper();limiter.curve=curve;master.connect(limiter).connect(context.destination);}
+    else {master.gain.value=.2;master.connect(context.destination);}
+    for(const name of Object.keys(channels)){const g=context.createGain();g.gain.value=channels[name]/100;g.connect(master);buses[name]=g;}
+    museumGraph={master,buses};
+  }
+  function museumVolume(name){if(museumGraph&&context)museumGraph.buses[name].gain.setTargetAtTime(channels[name]/100,context.currentTime,.025);}
+  function museumLegacyMute(){if(!context)return;for(const name of Object.keys(channels))gains[name]?.gain.setTargetAtTime(museumScene?0:channels[name]/100,context.currentTime,.025);}
+  function museumStopVoice(v,fade=.12){if(!v)return;const t=context.currentTime;try{const param=v.gain.gain;if(param.cancelAndHoldAtTime)param.cancelAndHoldAtTime(t);else{const value=param.value;param.cancelScheduledValues(t);param.setValueAtTime(value,t);}param.linearRampToValueAtTime(0,t+fade);}catch{}try{v.source.stop(t+fade+.01);}catch{}}
+  function museumStopShots(){museumEpoch++;for(const v of museumShots)museumStopVoice(v,.025);museumShots.clear();}
+  function museumStopSlot(key,fade=.8){museumPending.delete(key);const v=museumSlots.get(key);if(!v)return;museumSlots.delete(key);const old=museumRetired.get(key);if(old){try{old.source.stop();}catch{}}museumRetired.set(key,v);museumStopVoice(v,fade);}
+  function museumQuiet(){museumStopShots();for(const v of museumRetired.values())try{v.source.stop();}catch{}museumRetired.clear();for(const key of [...museumSlots.keys()])museumStopSlot(key,.035);museumPending.clear();}
+  async function museumSlot(key,spec,started=0){
+    if(!spec){museumStopSlot(key,key==='motion'||key==='cinematic'?.07:key==='music'&&museumScene==='stopped'?.06:.75);return;}
+    const [track,bus,level,cutoff,loop]=spec;
+    if(!museumGraph||context.state!=='running'||document.hidden)return;
+    const current=museumSlots.get(key);
+    if(current?.track===track&&current.loop===loop){museumPending.delete(key);current.gain.gain.setTargetAtTime(level,context.currentTime,.15);current.filter.frequency.setTargetAtTime(cutoff,context.currentTime,.15);return;}
+    const previous=museumPending.get(key);if(previous?.track===track&&previous?.level===level&&previous?.cutoff===cutoff)return;
+    const token={track,level,cutoff};museumPending.set(key,token);
+    try{const buffer=await getBuffer(track);if(museumPending.get(key)!==token||!museumScene||document.hidden||disposed)return;
+      const offset=!loop&&started?Math.max(0,museumClock()-started):0;if(!loop&&offset>=buffer.duration)return;
+      museumStopSlot(key,.8);const t=context.currentTime,source=context.createBufferSource(),filter=context.createBiquadFilter(),gain=context.createGain();
+      source.buffer=buffer;source.loop=loop;filter.type='lowpass';filter.frequency.value=cutoff;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(level,t+(loop?.8:.16));
+      source.connect(filter).connect(gain).connect(museumGraph.buses[bus]);const v={track,loop,source,gain,filter};museumSlots.set(key,v);
+      source.onended=()=>{if(museumSlots.get(key)===v)museumSlots.delete(key);if(museumRetired.get(key)===v)museumRetired.delete(key);source.disconnect();filter.disconnect();gain.disconnect();};source.start(t,offset);
+    }catch{}finally{if(museumPending.get(key)===token)museumPending.delete(key);}
+  }
+  function museumSync(){if(!museumScene||!context||context.state!=='running'||document.hidden)return;museumInit();
+    const profile={...museumProfiles[museumScene]};if(museumReduced()&&['outbound','resumed'].includes(museumScene)){for(const key of [...museumSlots.keys(),...museumPending.keys()])museumStopSlot(key,.04);return;}
+    if(museumFilm){profile.bed=bed('room',.22,3500);profile.local=bed('projector',.85,6800);profile.music=score('measure',0);profile.cinematic=score('echoes',.92,false);}
+    if(museumMotion){profile.motion=['cart','effects',.70,6500,true];if(profile.music)profile.music=[profile.music[0],profile.music[1],profile.music[2]*.6,profile.music[3],profile.music[4]];}
+    for(const key of ['bed','local','music','motion','cinematic'])museumSlot(key,profile[key],museumFilm?museumFilmStarted:museumSceneStarted);
+  }
+  function museumPreload(){if(!museumScene||!context||context.state!=='running')return;const list=['cart',...new Set(Object.values(museumEffects).map(v=>v[0]))];if(museumScene==='incline-hall')list.push('echoes','projector');if(['platform','boarded','wayside','stopped','ready'].includes(museumScene))list.push('trainInterior','rattle',museumScene==='platform'||museumScene==='boarded'?'beyond':'sea');for(const track of new Set(list))if(!buffers.has(track))getBuffer(track).catch(()=>{});}
+  function museumSetScene(id){if(!museumProfiles[id])return;if(id!==museumScene){museumStopShots();museumScene=id;museumDetail='';museumFilm=false;museumMotion=null;museumSceneStarted=museumClock();museumLegacyMute();}museumSync();museumPreload();}
+  function museumSetDetail(title){if(!museumScene||title===museumDetail)return;museumDetail=title;museumFilm=false;museumMotion=null;museumSync();}
+  function museumSetMotion(active){museumMotion=active&&!museumReduced();museumSync();}
+  function museumLeave(){if(!museumScene)return;museumQuiet();museumScene=null;museumDetail='';museumFilm=false;museumMotion=null;museumLast.clear();museumLegacyMute();}
+  async function museumShot(name){const spec=museumEffects[name];if(!spec||!museumScene||!context||document.hidden||context.state!=='running'||!channels.effects)return;
+    museumInit();const now=context.currentTime;const last=museumLast.get(name)??-100;if(now-last<(['detent','mirror-detent','coupling-turn'].includes(name)?.085:.15))return;museumLast.set(name,now);
+    const epoch=museumEpoch;try{const buffer=await getBuffer(spec[0]);if(epoch!==museumEpoch||!museumScene||document.hidden||!channels.effects||disposed)return;
+      // Bound transient polyphony, even when a control is spun rapidly.
+      if(museumShots.size>=4){const oldest=museumShots.values().next().value;museumShots.delete(oldest);museumStopVoice(oldest,.015);}
+      const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer;gain.gain.value=spec[1];source.connect(gain).connect(museumGraph.buses.effects);const v={source,gain};museumShots.add(v);source.onended=()=>{museumShots.delete(v);source.disconnect();gain.disconnect();};source.start();
+    }catch{}
+  }
+  function museumCue(name){if(!museumScene)return;
+    if(name==='projector-start'||name==='projector-loop'){if(!museumFilm&&!museumReduced()){museumFilm=true;museumFilmStarted=museumClock();museumSync();}return;}
+    if(name==='projector-stop'||name==='reel-cut'){const active=museumFilm;museumFilm=false;museumSync();if(name==='reel-cut'&&active)museumShot(name);return;}
+    if(name==='shunt-start'){museumSetMotion(true);return;}
+    if(name==='shunt-stop')museumSetMotion(false);
+    if(name==='rail-brake'&&museumReduced())return;
+    if(name==='rail-depart'||name==='rail-resume'){if(!museumReduced()){museumShot('rail-start');museumShot('rail-whistle');}return;}
+    museumShot(name);
+  }
 
   function getBuffer(track) {
     if (!buffers.has(track)) {
@@ -177,6 +299,7 @@ var stationAmbient = (() => {
   }
   function startAudio() {
     if (disposed) return;
+    if(museumScene){museumLegacyMute();museumSync();museumPreload();return;}
     if (!current) syncRoom();
     startMusic();
     syncMachine();
@@ -270,7 +393,7 @@ var stationAmbient = (() => {
     param.setTargetAtTime(base,now+seconds,.22);
   }
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) {stopMachine(true);stopLocalCues();} else syncMachine();
+    if(document.hidden) {stopMachine(true);stopLocalCues();if(museumScene)museumQuiet();} else {syncMachine();if(museumScene)museumSync();}
   },{signal:listeners.signal});
 
   const cues = {
@@ -387,6 +510,7 @@ var stationAmbient = (() => {
 
   return {
     cue,
+    setMuseumScene:museumSetScene,setMuseumDetail:museumSetDetail,museumCue,museumMotion:museumSetMotion,leaveMuseum:museumLeave,
     setHouseMachines(room, state) {
       if (machineRoom !== room) {
         const arriving = machineRoom==='tram-ride' && (room==='tower-landing'||room==='tram');
@@ -399,6 +523,7 @@ var stationAmbient = (() => {
         room==='tram-ride' && state.departed ? 'tram' : null);
     },
     dispose() {
+      museumLeave();
       disposed = true;
       stopMachine(true); stopLocalCues();
       listeners.abort();
@@ -406,6 +531,7 @@ var stationAmbient = (() => {
       if (context) context.close().catch(() => {});
     },
     clearRoom() {
+      museumLeave();
       machineRoom=null; region=null; scene=null; setMachine(null); stopLocalCues();
       profile = null;
       musicTrack = null;
@@ -413,6 +539,7 @@ var stationAmbient = (() => {
       startMusic();
     },
     setRoom(room, dockStep, houseScore) {
+      museumLeave();
       const house = room === 'instrument-house';
       if (region!==room || scene!==dockStep) {stopLocalCues();region=room;scene=dockStep;}
       if (!house) {machineRoom=null;setMachine(null);}

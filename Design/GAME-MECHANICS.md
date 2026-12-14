@@ -156,3 +156,7 @@ Physical interlock feedback must not prescribe the next room or exact solution. 
 
 ## Remote mechanical dependencies (v0.3.21)
 An out-of-room prerequisite must be discoverable through an existing physical connection or documentary clue, not just a generic held lamp. Describe the equipment and its relationship to the local machine; do not reveal the actuator setting or solution sequence. Preserve interlocks, and verify the blocked state, return path, recovery of carried objects, and success after the player independently restores the remote machine. The Museum dispatch document and Workshop shaft are the reference example.
+
+## Scene-based sound standard (v0.3.23)
+
+Chapter 3 audio is an isolated scene mixer with all three independently saved channels (10/20/5 defaults), per-scene relative gain and filtering, crossfades, state-linked mechanical cues and cinematic scores. A soft-knee digital output cap of about 0.20 FS replaces unavailable OS volume reference; no calibrated SPL claim. Recorded cues must reinforce observable physical behavior without revealing answers. Audio is never a required scientific signal. Finish Chapter 3 before back-propagating the sound design to Prologue and Chapters 1–2; Chapter 4 remains frozen. See `Chapter-03/AUDIO-MIX-323.md`.

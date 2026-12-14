@@ -237,6 +237,26 @@
     "assets/museum/statue-hermes.webp": "image/webp",
     "assets/museum/statue-poseidon.webp": "image/webp",
     "assets/museum/material-walnut.webp": "image/webp",
-    "assets/museum/material-brass.webp": "image/webp"
+    "assets/museum/material-brass.webp": "image/webp",
+    "assets/audio/museum/museum-room.mp3": "audio/mpeg",
+    "assets/audio/museum/clock-tick.mp3": "audio/mpeg",
+    "assets/audio/museum/gear-turn.mp3": "audio/mpeg",
+    "assets/audio/museum/precision-gear.mp3": "audio/mpeg",
+    "assets/audio/museum/cart-roll.mp3": "audio/mpeg",
+    "assets/audio/museum/metal-catch.mp3": "audio/mpeg",
+    "assets/audio/museum/page-turn.mp3": "audio/mpeg",
+    "assets/audio/museum/stone-step.mp3": "audio/mpeg",
+    "assets/audio/museum/projector-run.mp3": "audio/mpeg",
+    "assets/audio/museum/projector-end.mp3": "audio/mpeg",
+    "assets/audio/museum/train-idle.mp3": "audio/mpeg",
+    "assets/audio/museum/train-start.mp3": "audio/mpeg",
+    "assets/audio/museum/train-interior.mp3": "audio/mpeg",
+    "assets/audio/museum/train-rattle.mp3": "audio/mpeg",
+    "assets/audio/museum/train-whistle.mp3": "audio/mpeg",
+    "assets/audio/museum/train-stop.mp3": "audio/mpeg",
+    "assets/audio/museum/measure-of-motion.mp3": "audio/mpeg",
+    "assets/audio/museum/echoes-of-iron-road.mp3": "audio/mpeg",
+    "assets/audio/museum/beyond-museum.mp3": "audio/mpeg",
+    "assets/audio/museum/land-meets-sea.mp3": "audio/mpeg"
   }
 }

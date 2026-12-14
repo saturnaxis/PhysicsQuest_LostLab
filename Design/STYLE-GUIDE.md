@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.21
+Last reviewed release: v0.3.23
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -60,6 +60,8 @@ Use the Instrument House (Chapter 1, v0.1.75) as the primary reference for new a
 
 - Separate ambience, effects, and music. Use ambience to suggest exposure and distance, effects to confirm actions, and music as quiet background. Crossfade ambience where the player crosses a threshold. Keep the regional track playing across nearby views.
 - The implemented v0.1.75 defaults are Ambient 10%, Effects 20%, and Music 5%; these are legacy baseline settings, not a proven good listening mix. Honor saved settings and allow each channel to reach 0%. v0.1.75 retains these defaults but rebalances internal source gains; subjective listening remains outstanding. Do not change Chapter 4 profiles as a side effect of tuning other areas.
+- Use scene-specific source trims and filters referenced to the existing ambient/effects/music sliders. Browser code cannot read system volume; Chapter 3 has an isolated soft-knee digital sample-peak ceiling of approximately 0.20 full scale, independent of the three saved controls. Never claim this is acoustic SPL.
+- Keep music continuous across related rooms; use deliberate silence and state-linked ambient beds during cinematics, stop stale sounds on scene changes, skip, reset and checkpoint restoration. Preserve non-audio evidence for every operation and do not derive scientific timing from sound. Measure source peak/RMS, retain source credits/edit ledger, and perform device listening tests before lock. After Chapter 3 is finished, audit prior chapters against this standard; preserve their locked content.
 - Keep investigation tools in the Field Satchel and save, load, sound, and reset in the Menu. Return focus to the opener when a panel closes. Use in-game confirmations for replacing or clearing progress.
 - Respect reduced motion and preserve the outcome of each trial when animations are shortened or disabled.
 
