@@ -13,7 +13,7 @@ test('Five integrated notebook leaves reuse existing evidence IDs with exact acc
  const manifest=JSON.parse(fs.readFileSync('src/asset-manifest.json','utf8')).assets;
  assert.deepEqual(Object.keys(ctx.leaves).sort(),['MO-C05','MO-C09','MO-C16','MO-C21','vale']);
  for(const [k,v] of Object.entries(ctx.leaves)){
-  assert.equal(v.text,ledger[k].notes.join(' '));assert.equal(manifest[v.asset],'image/webp');assert.ok(fs.statSync('src/'+v.asset).size>10000);assert.match(ctx.render(k),/Read notebook text/);assert.match(ctx.render(k,{journal:true}),/Inspect notebook leaf/);
+  assert.equal(v.text,ledger[k].notes.join(' '));assert.equal(manifest[v.asset],'image/webp');assert.ok(fs.statSync('src/'+v.asset).size>10000);assert.doesNotMatch(ctx.render(k),/<details|Read notebook text/);assert.match(ctx.render(k),/mo-vale-mobile/);assert.match(ctx.render(k,{journal:true}),/mo-vale-journal/);assert.equal(ctx.render(k).match(/class="mo-vale-page"/g).length,1);
   if(k!=='vale'){assert.equal(ctx.clues[k][2],v.text);assert.ok(M.clueRooms[k]);}
   assert.doesNotMatch(v.text,/135 cm|240 cm|60 cm\/s|30 cm\/s|−5\.9/);
  }

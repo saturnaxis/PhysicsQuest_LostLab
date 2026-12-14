@@ -16,20 +16,19 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as p:
   def heading(s):expect(q.locator('#room h2')).to_have_text(s)
   def state():return q.evaluate("JSON.parse(localStorage.getItem('lost-laboratory-museum-v1-linked'))")
   def layouts(k):
-   expect(q.locator('.mo-vale-leaf img')).to_be_visible();assert q.locator('.mo-vale-leaf img').evaluate('im=>im.complete&&im.naturalWidth===1440')
+   expect(q.locator('.mo-vale-leaf .mo-vale-page')).to_be_visible();assert q.locator('.mo-vale-leaf .mo-vale-page').evaluate('im=>im.complete&&im.naturalWidth===1440')
    for w,h in [(1280,720),(1024,768),(820,1180),(390,844),(844,390)]:
     q.set_viewport_size({'width':w,'height':h});z=q.locator('#houseDetail').evaluate('d=>({w:d.clientWidth,h:d.clientHeight,sw:d.scrollWidth,sh:d.scrollHeight})');assert z['sw']<=z['w']+2 and (w<800 or h<600 or z['sh']<=z['h']+2),(route,k,w,h,z);rows.append([route,k,w,h,z])
    q.set_viewport_size({'width':1280,'height':720})
   def read(k,storage=False):
    click(f'[data-mo-target="{k}"]')
-   if storage:click('#moOpenRecord')
-   layouts(k);click('.mo-vale-transcript summary');expect(q.locator('.mo-vale-transcript p').first).to_be_visible();assert k in state()['progress']['clues'];return q.locator('.mo-vale-margin').count()
+   layouts(k);expect(q.locator('.mo-vale-leaf details')).to_have_count(0);assert k in state()['progress']['clues'];return q.locator('.mo-vale-margin').count()
   click('#titleLoad');q.locator('#importCheckpoint').set_input_files(str(Path(tmp)/(route+'.json')));expect(q.locator('#moContinue')).to_be_visible();click('#moContinue');heading(entry)
   if route=='underground':expect(q.locator('#moStatus')).to_contain_text('collapse')
   walk(steps);heading('Central Museum Hall');assert not state()['progress']['clues'];walk('FL');heading('Research Library');assert read('MO-C21')==int(route=='underground')
   if route=='underground':expect(q.locator('.mo-vale-margin')).to_contain_text('retained copy')
   click('#closeHouseDetail');walk('F');heading('Carriage Archive');assert read('MO-C16',True)==0;click('#closeHouseDetail');walk('RR');heading('Motion Recording Room');read('MO-C05');click('#closeHouseDetail');walk('F');heading('Vertical Motion Laboratory');read('MO-C09');click('#closeHouseDetail')
-  click('#satchelButton');click('#journal');expect(q.locator('#journalBody')).to_contain_text('Vale’s motion notebook');expect(q.locator('.mo-vale-journal')).to_have_count(4);click('.mo-vale-journal summary');expect(q.locator('.mo-vale-journal[open] img')).to_be_visible();assert q.locator('#journalBody .mo-vale-margin').count()==int(route=='underground');q.locator('#journalArea').select_option('cartography-tower');expect(q.locator('#journalBody')).to_contain_text('Departure record')
+  click('#satchelButton');click('#journal');expect(q.locator('#journalBody')).to_contain_text('Vale’s motion notebook');expect(q.locator('.mo-vale-journal')).to_have_count(4);expect(q.locator('.mo-vale-journal .mo-vale-page').first).to_be_visible();assert q.locator('#journalBody .mo-vale-margin').count()==int(route=='underground');q.locator('#journalArea').select_option('cartography-tower');expect(q.locator('#journalBody')).to_contain_text('Departure record')
   if route=='underground':expect(q.locator('#journalBody')).to_contain_text('Original vault copy');expect(q.locator('#journalBody')).to_contain_text('Service passage certificate')
   click('#closeJournal');click('#closeSatchel');click('#menuButton');click('#saveCheckpointButton')
   with q.expect_download() as dl:click('#exportCheckpoint')
