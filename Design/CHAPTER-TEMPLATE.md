@@ -41,3 +41,8 @@ When a complex model benefits from decomposition, assign each scientific operati
 
 ## Clue distinctiveness check (v0.2.34)
 Use the governing [game mechanics](GAME-MECHANICS.md#clue-distinctiveness--v0234-binding-for-future-chapters). Inventory each clue and its unique function. Consolidate paraphrases, and permit empty transition rooms. Preserve essential data, distinct evidence types and post-irreversible-event backups.
+
+
+### v0.3.32 — Wayside register and references
+
+Pacing is flexible across adjacent chapters: approximately 120 minutes for Chapters 3 and 4 together, provisionally 70–80 and 40–50 minutes. These are planning estimates, not hard limits or measured timings.

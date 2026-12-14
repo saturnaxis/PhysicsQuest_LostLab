@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.35 — Vertical Motion and Synchronization Refinement
+
+Refined drop release catch, shield and independent clock-channel feedback. Added a state-linked shutter witness at the actual trigger coordinate, tactile cam detent index and module tray details. Preserved all numerical contracts, scientific gates, evidence scope and checkpoint records. Added independent P3/P4 reference tests and updated governing design, lore and development narrative.
+
+## 0.3.34 — Level-Track and Acceleration Refinement
+
+Improved carriage stop grips, indexed recording-strip feedback and stationary clock cue; enlarged mirror and trace manipulation handles with scoped compact layout. Preserved all scientific datasets and existing optional secant study. Added independent P1/P2 reference tests and reconciled affected design contracts.
+
+## 0.3.33 — Photographic Railway Mechanisms
+
+Replaced the passenger-carriage departure handle with a registered photographic brass and wood layer, real interlock-dependent motion and physical held feedback. Reused the handle in the wayside signal; retained the route schematic, socket, checkpoint phases and existing sound hooks. Updated mechanical/art documentation.
+
+## 0.3.32 — Wayside Controls and Hidden References
+
+Integrated the supplied wayside patch and two illustrated Vale leaves; independent whole-centimeter displacement cylinders with preserved validation, optional discovery and journal persistence. Updated governing design, clue inventory, measurement and narrative documents.
+
 ## 0.3.31 — Coastal Shuttle and Certificate Readability
 
 - Place Poseidon offshore behind the seawall; register the monument and matching morning and window views.

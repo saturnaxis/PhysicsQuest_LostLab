@@ -50,3 +50,8 @@ Workshop coupling and platform controller are physical mechanisms; local lore ID
 
 ## v0.3.24 — Vale manuscript integration (prepared patch)
 MO-C21, MO-C05, MO-C09, MO-C16 and railway `vale` are the same physical discoveries and evidence IDs as before. Their original scientific/witness purpose is retained in integrated notebook leaves. The library notebook distinguishes independent datums; only a player carrying the validated recovered undercroft copy receives the associated personal field observation. See `VALE-NOTEBOOK-324.md`. No additional room, mandatory clue, acquisition flag or progression requirement.
+
+
+### v0.3.32 — Wayside register and references
+
+Optional railway evidence IDs survey-reference (closed leather folio) and motion-reference (small drawers), illustrated generic signed component and secant relationships. Both are journaled once, independent of verification. Registration in museum-scene-art.js.

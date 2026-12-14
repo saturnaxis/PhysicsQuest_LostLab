@@ -3034,3 +3034,17 @@ body {
 .mo-detail .mo-hidden-reference{max-width:720px;color:#44321f;font-family:ValeHand,Georgia,serif;font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.38}
 .mo-detail .mo-hidden-reference h3{font:inherit;font-size:1.25em;font-weight:700;margin:0}
 .mo-detail .mo-hidden-reference p{margin:.55em 0}
+
+/* v0.3.33: visible registered photograph; pointer target remains the actual scene button. */
+.mo-rail-scene [data-rail-act="depart"],.mo-rail-scene [data-rail-act="resume"]{cursor:grab}.mo-rail-scene [data-rail-act="depart"]:active,.mo-rail-scene [data-rail-act="resume"]:active{cursor:grabbing}
+
+/* v0.3.34: distinct stop handles, paper tab and indexed clock linkage. */
+.mo-strip-withdraw{display:flex;align-items:center;justify-content:center;gap:.5rem}.mo-strip-withdraw:before{content:"";display:block;width:19px;height:23px;flex:none;background:repeating-linear-gradient(0deg,#ded1ad 0 5px,#aa9870 5px 6px);border:1px solid #aa9870;box-shadow:2px 2px 0 #17140e80;transform:rotate(-5deg)}
+.mo-strip td.mo-stamp-current{background:#c3ccaa;color:#283a2c;box-shadow:inset 0 -2px #627f5c;font-weight:700}
+#moOpticalBoard [data-mo-slide],#moOpticalBoard [data-mo-rotate],#moTracePlot [data-mo-cursor],#moTracePlot [data-mo-tangent]{cursor:grab;touch-action:none}
+#moOpticalBoard [data-mo-slide]:active,#moOpticalBoard [data-mo-rotate]:active,#moTracePlot [data-mo-cursor]:active,#moTracePlot [data-mo-tangent]:active{cursor:grabbing}
+@media(min-width:681px) and (min-height:650px){.mo-detail #moOpticalBoard .mo-instrument,.mo-detail #moTracePlot .mo-instrument{max-height:min(68dvh,580px)}}
+
+/* 0.3.35: local chronometer and timing cam finishes; original detents preserved. */
+.mo-drop-clock[data-clock-channel="master"]{border-top:3px solid #d9b77b}.mo-drop-clock[data-clock-channel="module"]{border-top:3px solid #97b9ac}.mo-drop-clock .mo-clock-status{color:#f1e3c3;display:block;text-align:center;padding:.18rem;background:#15231d;border-radius:3px}.mo-drop-clock .mo-clock-status[data-clock-state="latched"]{background:#e1d4a9;color:#302a1d;font-weight:700}.mo-drop-clock .mo-clock-status[data-clock-state="running"]{outline:1px solid #e4c58b}
+.mo-sync-cam #moSyncCam{position:relative;isolation:isolate;background:radial-gradient(circle,#5d4832 0 39%,#0000 41%),url('assets/museum/material-timing-brass.webp') center/cover;color:#fff0cf;text-shadow:0 1px 2px #211b13;box-shadow:inset 0 0 0 3px #6e542e}.mo-sync-cam #moSyncCam::after{content:"";position:absolute;inset:4px;pointer-events:none;border-radius:50%;background:linear-gradient(#fff0c7,#fff0c7) center top/3px 7px no-repeat;transform:rotate(var(--cam-angle,-125deg))}.mo-sync-cam #moSyncCam:disabled{color:#fff0cf}

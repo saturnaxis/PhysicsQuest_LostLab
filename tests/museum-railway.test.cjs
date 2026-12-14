@@ -32,3 +32,5 @@ test('Hidden wayside reference leaves are optional, locally discoverable, unique
  const q=M.parseCheckpoint(M.envelope(p),C.validate).progress;assert.deepEqual(q.railway.lore,keys);assert.ok(M.validate(q));
  for(const [k,v] of Object.entries(R.survey))assert.ok(R.set(q,k,v));assert.ok(R.verify(q,'survey'));assert.ok(R.observe(q));assert.ok(R.read(q));for(const [k,v] of Object.entries(R.motion))assert.ok(R.set(q,k,v));assert.ok(R.marker(q,1,5));assert.ok(R.verify(q,'motion'));assert.ok(R.restore(q));assert.ok(M.validate(q));
 });
+
+test('Wayside displacement units cylinder independently adjusts, preserves checkpoint and rejects wrong prediction',()=>{const p=wayside();R.observe(p);R.read(p);R.marker(p,1,5);R.set(p,'v',20);assert.equal(R.spin('dx',100,2,1),101);assert.equal(R.spin('dx',109,2,1),100);assert.equal(R.spin('dx',-100,2,1),-101);assert.ok(R.set(p,'dx',101));assert.equal(R.verify(p,'motion'),false);assert.equal(M.parseCheckpoint(M.envelope(p),C.validate).progress.railway.motion.dx,101);assert.ok(R.set(p,'dx',100));assert.ok(R.verify(p,'motion'));assert.equal(R.set(p,'dx',101),false);assert.ok(M.validate(p));});

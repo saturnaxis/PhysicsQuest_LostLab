@@ -50,3 +50,15 @@ Resolve residual coastal approach and close-up art; review previous upscaled roo
 After Chapter 3 is finished, evaluate Prologue and Chapters 1–2 against the scene-based mix and quiet-output standard. Measure source levels, investigate legacy high gains, compare real listening, tune existing state-linked sounds, crossfades and regional music; preserve locked puzzle content and saved settings. Verify uninterrupted full-media campaign. Chapter 4 scientific investigations remain frozen until separately approved; only the campaign handoff is connected. Unity excluded.
 
 Every release is numeric, cumulative, regression-tested and packaged at repository root with standalone and web outputs. No arbitrary rounding changes, duplicate clues or new puzzles in finishing passes. Back-propagate meaningful design principles at unit boundaries without reopening locked chapter content.
+
+
+**Current schedule:** FINISHING-ROADMAP-332-341.md supersedes future sections above. v0.3.32: Wayside Controls and Hidden References. See release record.
+
+
+**Current schedule:** FINISHING-ROADMAP-332-341.md supersedes future sections above. v0.3.33: Photographic Railway Mechanisms. See release record.
+
+
+**Current schedule:** FINISHING-ROADMAP-332-341.md supersedes future sections above. v0.3.34: Level-Track and Acceleration Refinement. See release record.
+
+
+**Current schedule:** FINISHING-ROADMAP-332-341.md supersedes future sections above. v0.3.35: Vertical Motion and Synchronization Refinement. See release record.

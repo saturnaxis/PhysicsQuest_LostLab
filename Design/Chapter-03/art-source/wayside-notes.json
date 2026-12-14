@@ -1,0 +1,23 @@
+{
+  "status": "standalone integration assets; no runtime IDs assigned",
+  "survey": {
+    "title": "Notes on a survey offset",
+    "author": "M. Vale",
+    "target": "Closed leather folio",
+    "documentedRegistration500": [10,390,116,61],
+    "paragraphs": ["A plan gives lengths on paper, not on the ground. I use its scale to turn each measured leg into a ground distance. East and north are positive; west and south are negative.","For perpendicular legs, the straight offset satisfies the relation below. The magnitude itself has no sign. I must judge the last digit by the divisions on the plan."],
+    "math": "R^2=(\\Delta E)^2+(\\Delta N)^2",
+    "alt": "A generic offset from the origin toward the northwest. The horizontal leg is a negative east component, the vertical leg a positive north component, and R is the magnitude of their resultant. No numerical scale or readings.",
+    "optional": true
+  },
+  "motion": {
+    "title": "Notes on a recorded interval",
+    "author": "M. Vale",
+    "target": "Small wooden drawers",
+    "documentedRegistration500": [333,289,59,65],
+    "paragraphs": ["A rail coordinate is a position, not a distance from the start of a run. I mark the beginning and end of the whole test on the strip, even when the first reading is not zero.","The signed change is the final coordinate less the initial coordinate. The mean velocity is the slope of the secant between these observations. The rail and clock divisions govern the precision of the readings."],
+    "math": "\\Delta x=x_B-x_A,\\qquad \\bar{v}=\\frac{\\Delta x}{t_B-t_A}",
+    "alt": "A symbolic position versus time graph with a nonzero initial position. Two observations A and B define a right triangle whose legs are the time interval and signed change of position. The secant slope is mean velocity. No numerical times or readings.",
+    "optional": true
+  }
+}

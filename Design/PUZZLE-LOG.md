@@ -112,3 +112,20 @@ Three collected reference tickets seat in typed slots. Cam trial compares shutte
 
 ## v0.3.14 — External railway
 MO-S3 keyed drive coupling; MO-S4 two-point route selector and temporary module commissioning. WR-P1 survey scale/components/magnitude (+30, −40, 50 m); WR-P2 trolley displacement/velocity (+100 cm, +20 cm/s). Both review confirmations and local restore lever gate onward departure, independent of optional lore.
+
+
+### v0.3.32 — Wayside register and references
+
+Wayside review: 0,2,5 s at 20,60,120 cm; correct full-interval displacement +100 cm and mean velocity +20 cm/s. Register increment 1 cm for displacement; wrong whole-unit settings remain representable.
+
+
+### v0.3.33 — Photographic railway mechanisms
+The carriage handle remains the existing departure action; no new railway prerequisite. The module must be recovered and commissioning complete; signal requires both references.
+
+
+### v0.3.34 — Level-track and acceleration refinement
+P1: indexed record, signed travel and stationary clock. P2: current acceleration comparator, original secant study retained, no additional required puzzle.
+
+
+### v0.3.35 — Drop and synchronization presentation
+P3 release latch, shield handle and clock state appearance refined. P4 shutter witness, cam index and module tray refined; no puzzle, reward, precision or route contract changes.

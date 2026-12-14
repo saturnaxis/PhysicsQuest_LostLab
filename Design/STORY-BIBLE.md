@@ -80,3 +80,8 @@ The Museum was a transportation instrument testing facility. Current commissioni
 
 ### Coastal connection — v0.3.31
 The unattended headland shuttle departs once daily at first light; afternoon arrival has missed the service. Rest beneath the canopy bridges the night and change in weather. Poseidon stands offshore, visible above the seawall. No staff or visitors are established. The historical railway halt remains unexplained.
+
+
+### v0.3.32 — Wayside register and references
+
+Vale’s wayside scientific leaves provide local conceptual reminders, not evidence of who caused the historical halt. Present verification remains distinct from historical testimony.

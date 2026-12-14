@@ -95,3 +95,31 @@ Stationary railway travel uses scene targets and directional cursors; the moving
 
 ### v0.3.31 — Coastal shuttle and certificate readability
 See `Chapter-03/POLISH-331.md` for scope and verification. Remaining artwork/housekeeping and acceptance now v0.3.32; earlier chapter audio audit v0.3.33.
+
+
+## v0.3.32 — Wayside Controls and Hidden References
+
+Integrated the supplied wayside patch and two illustrated Vale leaves; independent whole-centimeter displacement cylinders with preserved validation, optional discovery and journal persistence. Updated governing design, clue inventory, measurement and narrative documents.
+
+244/244 automated tests passed before final version metadata. Browser: 10 local note discovery/layout checks at five viewports, and actual railway walkthrough with 20 layout checks, incorrect 101 cm then correct 100 cm. Both processes printed PASS; wrapper timed out after outputs. Reduced-media harness except wayside scene. Physical devices, full-media campaign and student playtesting not performed.
+
+
+## v0.3.33 — Photographic Railway Mechanisms
+
+Replaced the passenger-carriage departure handle with a registered photographic brass and wood layer, real interlock-dependent motion and physical held feedback. Reused the handle in the wayside signal; retained the route schematic, socket, checkpoint phases and existing sound hooks. Updated mechanical/art documentation.
+
+245/245 automated tests passed before version metadata; actual railway controls including held departure, commissioning, module recovery, both reviews and onward departure passed, with 20 layout checks. Browser used reduced media and reduced motion. Full normal-motion photographic scene acceptance and physical devices remain pending.
+
+
+## v0.3.34 — Level-Track and Acceleration Refinement
+
+Improved carriage stop grips, indexed recording-strip feedback and stationary clock cue; enlarged mirror and trace manipulation handles with scoped compact layout. Preserved all scientific datasets and existing optional secant study. Added independent P1/P2 reference tests and reconciled affected design contracts.
+
+247 automated tests in staged source; actual P1 browser walkthrough at three viewport sizes, including normal-motion stationary interval, and P2 walkthrough with direct drags, wrong and accepted trials, checkpoint, certificates and optional demonstration passed. Phone layouts may scroll vertically by design. Reduced media used in browser harness; physical devices and complete campaign remain unverified.
+
+
+## v0.3.35 — Vertical Motion and Synchronization Refinement
+
+Refined drop release catch, shield and independent clock-channel feedback. Added a state-linked shutter witness at the actual trigger coordinate, tactile cam detent index and module tray details. Preserved all numerical contracts, scientific gates, evidence scope and checkpoint records. Added independent P3/P4 reference tests and updated governing design, lore and development narrative.
+
+249 staged automated tests passed. P3 actual normal-motion walkthrough passed (25 layout checks), including wrong sign, interlocks, independently latched clocks, checkpoint and certificate. P4 and diorama actual UI walkthrough passed (45 layout checks), including all three witness positions, incorrect and correct trials, ticket insertion, physical module recovery, dispatch, checkpoint and normal-speed diorama cancellation. A separate normal-motion photographic departure-handle test passed using the original lever asset and reduced other media. Compared all runtime files against v0.3.31: no non-Museum JS changes or deletions; shared CSS additions are Museum-scoped. Browser checks use reduced media; phone vertical scrolling remains intentional. Physical devices, full-media campaign, subjective art/audio acceptance, student timing, and final fresh-browser coastal import remain pending.

@@ -42,3 +42,12 @@ Three separate local records and optional crest observation, as shipped in museu
 
 ## v0.3.24 — Continuity of Vale’s investigation (prepared patch)
 Vale's manuscript leaves connect the independent service-passage datum to the rail datum, the distinction between mean and instantaneous velocity, the gravity reference, and the importance of separate clock/record provenance. His original testimony and folded wayside note remain witness claims; the added scientific reasoning does not assert a new chronology or cause. A personal field observation accompanies the motion notebook only if the player actually recovered the independent survey copy in Chapter 2 and completed the underground departure. Both routes discover the same core physics. See `VALE-NOTEBOOK-324.md`.
+
+
+### v0.3.32 — Wayside register and references
+
+The folio and drawers contain local scientific notes separate from the historic folded note. Both may be omitted without blocking either review.
+
+
+### v0.3.35 — Drop and synchronization presentation
+The shutter witness illustrates the current experiment only. The original and corrected cam demonstrations do not establish who caused the historical halt; preserve competing evidence and optional discoveries.

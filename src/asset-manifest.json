@@ -283,6 +283,11 @@
     "assets/museum/part-carriage-body.webp": "image/webp",
     "assets/museum/part-carriage-wheel.webp": "image/webp",
     "assets/museum/part-pendulum-bob.webp": "image/webp",
-    "assets/museum/rail-town-morning.webp": "image/webp"
+    "assets/museum/rail-town-morning.webp": "image/webp",
+    "assets/museum/wayside-survey-leaf.webp": "image/webp",
+    "assets/museum/wayside-survey-diagram.webp": "image/webp",
+    "assets/museum/wayside-motion-leaf.webp": "image/webp",
+    "assets/museum/wayside-motion-diagram.webp": "image/webp",
+    "assets/museum/rail-departure-handle.webp": "image/webp"
   }
 }

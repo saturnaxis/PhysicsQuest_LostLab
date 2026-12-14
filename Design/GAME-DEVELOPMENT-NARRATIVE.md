@@ -224,3 +224,20 @@ Photorealistic artwork must also be credible as an explorable physical facility:
 
 ## Chapter 2 final content milestone — v0.2.34
 The 42-room Cartography Tower is complete in scope: datum, bearing, traverse, and three-stage vector comparison; optional underground escape; context-sensitive discovery, tickets, tactile feedback, original regional music and localized effects. The final pass removed twelve redundant evidence hotspots without changing any physics or route gate. The design lesson is that distinct evidence, purposeful scenery, and independent corroboration are more valuable than raw clue counts. 170 automated regressions pass; student pacing and learning outcomes, physical-device use, browser visuals/audio and deployment remain unverified. Next: design the Museum of Motion with two converging entrances; Chapter 4 remains frozen until Chapter 3 is complete.
+
+
+### v0.3.32 — Wayside register and references
+
+The cumulative review now offers concealed symbolic notebook references and an independent units cylinder, allowing representable incorrect predictions without revealing answers. These are intended learning and UX benefits, not measured learning gains.
+
+
+### v0.3.33 — Photographic railway mechanisms
+The railway actuator now reuses a photographic handle with a registered rotation, responding to the real interlock rather than adding a separate action button. This maintains the tactile mechanical metaphor.
+
+
+### v0.3.34 — Level-track and acceleration refinement
+The visual refinement distinguishes recorded time stamps from continuous motion, strengthens tactile grip cues and retains the existing optional comparison between average and instantaneous velocity. Intended to reduce operational friction without reducing scientific reasoning.
+
+
+### v0.3.35 — Drop and synchronization presentation
+In the final timing investigations, physical apparatus feedback makes the measurement events legible without replacing the reasoning. The drop clocks latch independently at contact; the shutter witness persists at the event position even when the carriage continues. The reconstruction establishes a current experimental mismatch, not historical causation.

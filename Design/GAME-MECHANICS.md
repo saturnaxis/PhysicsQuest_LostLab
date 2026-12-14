@@ -180,3 +180,16 @@ The unattended shuttle departs once daily at first light. Inspect its timetable 
 
 ### Self-contained review investigations (v0.3.32 integration)
 A cumulative review may ask the player to recall earlier concepts, but all essential operating knowledge, equations, scales, and measured observations must also be recoverable within its current accessible area. Conceal optional scientific references in plausible objects rather than display a solution or a help menu. References must never auto-fill an instrument or become a progression gate; the original scientific verification remains required.
+
+
+### v0.3.32 — Wayside register and references
+
+The wayside displacement register has three independent magnitude cylinders at 1 cm increments, within ±900 cm. Preserve rail division 10 cm; no carry/borrow or direct replacement. Both hidden scientific references are optional.
+
+
+### v0.3.33 — Photographic railway mechanisms
+Departure handle swings from −23° to +23° only when the actual railway interlock permits departure. Held handle moves a small amount and reports physical feedback; no state change. Reduced motion commits immediately. Signal handle reuses the same photographic layer.
+
+
+### v0.3.35 — Drop and synchronization presentation
+Drop release latch and shutter witness are state-linked presentation only. No new interactions or gates; old controls, ticket verification and existing save states remain canonical.

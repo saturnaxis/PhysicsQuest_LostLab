@@ -63,3 +63,11 @@ All 16 supplied field recordings and four original scores integrated in 25 scene
 
 ## v0.3.27 — Mechanical Motion and Escapement
 Cumulative v0.3.26. See `Design/Chapter-03/MECHANICAL-327.md`, `ART-327-PROVENANCE.json` and `FOCUSED-PRODUCTION-ROADMAP.md` (Chapter-03). Optional illustrative escapement has finite winding, pendulum and alternating pallets, with sound at release. Four carriage wheel sets track analytic displacement; rolling audio pauses at dwell. Coupling, drum, module, track points and signal lever are state-linked; visual-only animations never change scientific results or require extra gates. Native coastal station and matching final train-window view replace a low-resolution crop. Remaining wayside, coastal approach and close-up visual quality remain open; v0.3.28 acceptance and repository housekeeping, then v0.3.29 prior-chapter audio audit after Chapter 3 lock. Chapter 4 frozen; Unity excluded.
+
+
+### v0.3.33 — Photographic railway mechanisms
+Rail departure and signal share the existing Chapter 2 isolated lever asset (120×495 RGBA); mount, stops, pivot, foreground rim and moving handle remain separate SVG layers. Existing route diagram and timing module geometry retained.
+
+
+### v0.3.34 — Level-track and acceleration refinement
+P1 recorded clock pairs are indexed during replay; the clock runs through dwell. Stop markers preserve 10 cm drag and 1 cm setting increments. P2 optical slide/rotate grips and tangent/cursor grips are enlarged; computed finite mirror lengths, positions, plot axes and exact physics remain unchanged.

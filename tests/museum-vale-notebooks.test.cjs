@@ -9,12 +9,12 @@ const prefix=code.slice(0,code.indexOf('const moKey='));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const ctx={MuseumModel:M,MuseumIncline:M.incline,esc,matchMedia:()=>({matches:false})};vm.createContext(ctx);vm.runInContext(prefix+'\nthis.leaves=moValeLeaves;this.clues=moClues;this.render=moValeLeaf;this.prior=(p,t)=>{moState=p;moPredecessor=t?{tower:t}:null;};',ctx);
 const ledger=JSON.parse(fs.readFileSync('Design/Chapter-03/VALE-NOTEBOOK-LEDGER.json','utf8'));
-test('Five integrated notebook leaves reuse existing evidence IDs with exact accessible text and registered local art',()=>{
+test('Seven integrated notebook leaves reuse existing evidence IDs with exact accessible text and registered local art',()=>{
  const manifest=JSON.parse(fs.readFileSync('src/asset-manifest.json','utf8')).assets;
- assert.deepEqual(Object.keys(ctx.leaves).sort(),['MO-C05','MO-C09','MO-C16','MO-C21','vale']);
+ assert.deepEqual(Object.keys(ctx.leaves).sort(),['MO-C05','MO-C09','MO-C16','MO-C21','motion-reference','survey-reference','vale']);
  for(const [k,v] of Object.entries(ctx.leaves)){
-  assert.equal(v.text,ledger[k].notes.join(' '));assert.equal(manifest[v.asset],'image/webp');assert.ok(fs.statSync('src/'+v.asset).size>10000);assert.doesNotMatch(ctx.render(k),/<details|Read notebook text/);assert.match(ctx.render(k),/mo-vale-mobile/);assert.match(ctx.render(k,{journal:true}),/mo-vale-journal/);assert.equal(ctx.render(k).match(/class="mo-vale-page"/g).length,1);
-  if(k!=='vale'){assert.equal(ctx.clues[k][2],v.text);assert.ok(M.clueRooms[k]);}
+  if(k.endsWith('-reference'))assert.ok(M.railway.records[k]);else assert.equal(v.text,ledger[k].notes.join(' '));assert.equal(manifest[v.asset],'image/webp');assert.ok(fs.statSync('src/'+v.asset).size>10000);assert.doesNotMatch(ctx.render(k),/<details|Read notebook text/);assert.match(ctx.render(k),/mo-vale-mobile/);assert.match(ctx.render(k,{journal:true}),/mo-vale-journal/);assert.equal(ctx.render(k).match(/class="mo-vale-page"/g).length,1);
+  if(k.startsWith('MO-C')){assert.equal(ctx.clues[k][2],v.text);assert.ok(M.clueRooms[k]);}
   assert.doesNotMatch(v.text,/135 cm|240 cm|60 cm\/s|30 cm\/s|−5\.9/);
  }
 });

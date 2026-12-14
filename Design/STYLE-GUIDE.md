@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.31
+Last reviewed release: v0.3.35
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -543,3 +543,20 @@ Stationary railway scenes use physical targets and directional navigation, not d
 
 ### Printed certificates and status labels (v0.3.31)
 Removable printed certificates have a separate named Take button; mounted exhibits remain directly inspectable. All text within a pale slot, including nested small labels, must use dark ink. Check actual foreground and background pairs, not just the parent button color.
+
+
+### v0.3.32 — Wayside register and references
+
+Wayside scientific leaves use the existing responsive Vale manuscript treatment: one illustrated surface on wide screens, readable text and symbolic diagram on narrow screens. No duplicate visible text or reveal button.
+
+
+### v0.3.33 — Photographic railway mechanisms
+Reuse the isolated brass-and-wood photographic handle with fixed plate, pivot and arc; register it beneath the carriage window at (250,370) on the 500-square scene. No decorative duplicate control.
+
+
+### v0.3.34 — Level-track and acceleration refinement
+Stop flags use distinct nonoverlapping grip lanes, textured edges and full accessible labels. Paper strip tab communicates retrieval; trace and optical grip sizes increase locally without scaling the scientific geometry.
+
+
+### v0.3.35 — Drop and synchronization presentation
+Distinguish clock channels by label and border, and show latched text in dark ink. Use a separate physical witness marker for a completed shutter event and a textured cam with a detent index. Preserve exact coordinate transforms under decorative artwork.

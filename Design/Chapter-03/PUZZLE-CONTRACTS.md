@@ -87,3 +87,16 @@ Historical dispatch card original cam delay set to **3 s**, trigger-line specifi
 ## Teaching and time
 Budget (estimates, not measured): arrival 4 min; circulation/history and reading 6; level 12; incline + recorder 12; vertical 8; synchronization 12; dispatch/reflection 5 = 59 minutes. Optional gallery curiosities/loupe 3–5 min. Direct assignment uses same required science and is self-contained. Student pilot 3–5 participants, note reading, calculation, disorientation and retries separately; adjust clues before increasing explicit hints. No countdown, grade penalty, random variant, extra core.
 Optional after-game notebook exercise: export measured samples and accepted settings as CSV, plot x(t), v(t), a(t); calculate and compare secant/tangent, verify roots with Python. Use Problem → Model → Math → Conclusion → Verification. No code required to play. 
+
+
+### v0.3.32 — Wayside register and references
+
+Wayside review correction: displacement ±900 cm in 1 cm detents, verified answer unchanged; observation rail divisions 10 cm.
+
+
+### v0.3.34 — Level-track and acceleration refinement
+P1 values and original/whole-unit compatibility preserved; P2 retains 10-unit predictions, fixed covered sample until verification, existing optional secant study. Independent reference tests compare continuous model outputs and certificate results.
+
+
+### v0.3.35 — Drop and synchronization presentation
+P3 retains first-contact free fall, signed velocity, two independent tenths-resolution clocks and existing catch/shield gates. P4 retains all cam detents and typed certificate interlocks. The trigger witness is computed from the actual modeled trigger coordinate, not the final cart position.

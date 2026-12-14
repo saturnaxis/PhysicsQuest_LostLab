@@ -12,3 +12,12 @@ Creator direction (2026-12-09); prospective standard for Chapter 3 and subsequen
 8. Integrate the educational lesson in the experiments, not as extra homework. Let students see that a recurring quotient can map to a modest instrument reading and that a specialized chronometer can resolve shorter intervals than a seconds-only timer.
 
 Before implementing each station: verify measurements align with ticks; independently recompute using original inputs; test display precision, units, rounding, edge cases, typed equivalent values, downstream ticket use, and analytic simulation independent of animation.
+
+
+### v0.3.32 — Wayside register and references
+
+The wayside displacement cylinder resolves 1 cm while the observed rail divisions remain 10 cm. A setting increment is not measurement accuracy.
+
+
+### v0.3.35 — Drop and synchronization presentation
+The drop reference uses an analytic contact time and rounds only the displayed clock and velocity values; graphical release and catch layers do not change the datum. The synchronization witness indicates the actual trigger event at its model coordinate; it is not an extra measurement channel.

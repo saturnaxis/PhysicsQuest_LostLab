@@ -1,3 +1,35 @@
+# Current release — v0.3.35
+
+Refined drop release catch, shield and independent clock-channel feedback. Added a state-linked shutter witness at the actual trigger coordinate, tactile cam detent index and module tray details. Preserved all numerical contracts, scientific gates, evidence scope and checkpoint records. Added independent P3/P4 reference tests and updated governing design, lore and development narrative.
+
+See `Design/Chapter-03/RELEASE-0335.md` and `FINISHING-ROADMAP-332-341.md`. Earlier sections are historical.
+
+---
+
+# Current release — v0.3.34
+
+Improved carriage stop grips, indexed recording-strip feedback and stationary clock cue; enlarged mirror and trace manipulation handles with scoped compact layout. Preserved all scientific datasets and existing optional secant study. Added independent P1/P2 reference tests and reconciled affected design contracts.
+
+See `Design/Chapter-03/RELEASE-0334.md` and `FINISHING-ROADMAP-332-341.md`. Earlier sections are historical.
+
+---
+
+# Current release — v0.3.33
+
+Replaced the passenger-carriage departure handle with a registered photographic brass and wood layer, real interlock-dependent motion and physical held feedback. Reused the handle in the wayside signal; retained the route schematic, socket, checkpoint phases and existing sound hooks. Updated mechanical/art documentation.
+
+See `Design/Chapter-03/RELEASE-0333.md` and `FINISHING-ROADMAP-332-341.md`. Earlier sections are historical.
+
+---
+
+# Current release — v0.3.32
+
+Integrated the supplied wayside patch and two illustrated Vale leaves; independent whole-centimeter displacement cylinders with preserved validation, optional discovery and journal persistence. Updated governing design, clue inventory, measurement and narrative documents.
+
+See `Design/Chapter-03/RELEASE-0332.md` and `FINISHING-ROADMAP-332-341.md`. Earlier sections are historical.
+
+---
+
 # Current release — v0.3.31
 
 Offshore Poseidon at the coastal station, unattended clock-controlled headland shuttle (one departure per day at first light), separate named Take buttons for all three printed Museum certificates, and readable nested status labels. Read `Design/Chapter-03/POLISH-331.md`, `ART-331-PROVENANCE.json`, the focused production roadmap, and root `RELEASE-VERIFICATION.txt`. Preserve existing `arrived`, `morning` and `coastal-path` checkpoint values, physical discovery, evidence IDs and scientific contracts. Chapter 4's existing approach is reached by the automatic shuttle; its investigations remain frozen. Chapter 3 is not yet design-locked. Next v0.3.32 residual artwork, repository housekeeping and acceptance; v0.3.33 prior-chapter audio audit. Older release descriptions below are historical.
