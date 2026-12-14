@@ -1,0 +1,1193 @@
+{
+  "release": "0.3.39",
+  "asset_files": 303,
+  "manifest_entries": 291,
+  "registered_bytes": 54679860,
+  "references": {
+    "assets/apparatus/bench-bearing.webp": [
+      "src/js/hardware.js",
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/brass-collar-seated.webp": [
+      "src/js/hardware.js",
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/brass-collar.webp": [
+      "src/js/hardware.js",
+      "src/js/instrument-house.js",
+      "src/style.css"
+    ],
+    "assets/apparatus/cabinet-oak.webp": [
+      "src/style.css"
+    ],
+    "assets/apparatus/caliper-fixed.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/caliper-moving.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/caliper-specimen.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/clock-anchor.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/clock-door.webp": [
+      "src/js/instrument-house.js",
+      "src/style.css"
+    ],
+    "assets/apparatus/clock-gear-large.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/clock-gear-small.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/clock-knob.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/clock-panel.webp": [
+      "src/js/hardware.js",
+      "src/js/cartography.js",
+      "src/style.css"
+    ],
+    "assets/apparatus/clock-pendulum-bob.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/clock-pendulum-rod.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/gallery-keeper-1.webp": [
+      "src/style.css"
+    ],
+    "assets/apparatus/gallery-keeper-2.webp": [
+      "src/style.css"
+    ],
+    "assets/apparatus/gallery-keeper-face.webp": [
+      "src/style.css"
+    ],
+    "assets/apparatus/generator-bearing.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/generator-brass-texture.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/generator-housing.webp": [
+      "src/js/hardware.js"
+    ],
+    "assets/apparatus/grille-catch-1.webp": [
+      "src/style.css"
+    ],
+    "assets/apparatus/grille-catch-2.webp": [
+      "src/style.css"
+    ],
+    "assets/apparatus/grille-catch-face.webp": [
+      "src/style.css"
+    ],
+    "assets/apparatus/industrial-contact.webp": [
+      "src/js/house-extension.js",
+      "src/style.css",
+      "src/index.html"
+    ],
+    "assets/apparatus/industrial-lever.webp": [
+      "src/js/tactile.js",
+      "src/js/house-extension.js",
+      "src/style.css",
+      "src/index.html"
+    ],
+    "assets/apparatus/industrial-spanner.webp": [
+      "src/js/hardware.js",
+      "src/js/house-extension.js"
+    ],
+    "assets/apparatus/micrometer-frame.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/micrometer-spindle.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/press-frame.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/press-lever.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/press-ram.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/reference-rule.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/register-brass.webp": [
+      "src/js/hardware.js",
+      "src/js/cartography-mechanisms.js",
+      "src/js/underground.js",
+      "src/style.css"
+    ],
+    "assets/apparatus/service-key.webp": [
+      "src/js/arrival.js"
+    ],
+    "assets/apparatus/steel-shaft.webp": [
+      "src/js/hardware.js",
+      "src/js/instrument-house.js"
+    ],
+    "assets/apparatus/workbench-wood.webp": [
+      "src/js/hardware.js",
+      "src/js/instrument-house.js",
+      "src/style.css"
+    ],
+    "assets/arrival-bookcases.webp": [
+      "src/style.css"
+    ],
+    "assets/arrival-hall-open.webp": [
+      "src/style.css"
+    ],
+    "assets/arrival-hall.webp": [
+      "src/style.css"
+    ],
+    "assets/arrival-switchboard-open.webp": [
+      "src/style.css"
+    ],
+    "assets/arrival-switchboard.webp": [
+      "src/style.css"
+    ],
+    "assets/audio/beneath-meridian.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/brass-caliper.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/coastal-surf.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/electrical-relay.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/iron-gate.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/lab-room-tone.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/masonry-collapse.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/mechanical-detent.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/meridian-register.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/metal-hatch.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/beyond-museum.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/cart-roll.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/clock-tick.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/echoes-of-iron-road.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/gear-turn.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/land-meets-sea.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/measure-of-motion.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/metal-catch.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/museum-room.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/page-turn.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/precision-gear.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/projector-end.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/projector-run.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/stone-step.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/train-idle.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/train-interior.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/train-rattle.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/train-start.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/train-stop.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/museum/train-whistle.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/optical-shutter.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/pantheon-forest.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/river-flow.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/service-lock.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/solitary-waltz.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/ticket-printer.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/timber-and-tide.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/tower-wind.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/underground-ambience.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/window-rain.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/audio/wood-drawer.mp3": [
+      "src/ambient.js"
+    ],
+    "assets/cartography/archive-index-open.webp": [
+      "src/js/cartography-mechanisms.js"
+    ],
+    "assets/cartography/archive-index.webp": [
+      "src/js/cartography-mechanisms.js"
+    ],
+    "assets/cartography/archive-jacket.webp": [
+      "src/style.css"
+    ],
+    "assets/cartography/bearing-room.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/book-area.webp": [
+      "src/style.css"
+    ],
+    "assets/cartography/book-bearing.webp": [
+      "src/style.css"
+    ],
+    "assets/cartography/book-registration.webp": [
+      "src/style.css"
+    ],
+    "assets/cartography/book-traverse.webp": [
+      "src/style.css"
+    ],
+    "assets/cartography/buried-gallery-open.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/buried-gallery.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/central-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/clue-filed.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/clue-folded.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/clue-scraps.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/clue-shelf.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/collapse-chamber-intact.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/collapse-chamber.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/cracked-bend.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/crown-rotunda.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/drafting-descending-stair.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/drafting-south-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/drafting-studio.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/drain-gallery.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/east-stair-landing-closed.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/east-stair-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/engraved-plate.webp": [
+      "src/style.css"
+    ],
+    "assets/cartography/escape-passage.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/evidence-closeups.webp": [
+      "src/style.css"
+    ],
+    "assets/cartography/field-locker.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/folio-angle.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/folio-area.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/folio-bearing.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/folio-compass.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/folio-drain.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/folio-passage.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/folio-projection.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/folio-registration.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/folio-traverse.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ground-descending-stair.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/ground-north-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/ground-rotunda.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/hardware-atlas.webp": [
+      "src/js/cartography-mechanisms.js",
+      "src/style.css"
+    ],
+    "assets/cartography/ink-angle.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ink-area.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ink-bearing.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ink-compass.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ink-drain.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ink-passage.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ink-projection.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ink-registration.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/ink-traverse.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/lower-passage-descending-stair.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/lower-passage-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/map-archive.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/meridian-hall.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/museum-service-emergence.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/notebook-study.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/observation-gallery-closed.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/observation-gallery.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/overland-gate.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/overland-road.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/plate-compass-etching.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/plate-registration-etching.webp": [
+      "src/js/cartography.js"
+    ],
+    "assets/cartography/projection-memorandum-study.webp": [
+      "src/js/ground.js"
+    ],
+    "assets/cartography/projection-room-open.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/projection-room.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/receiving-hall.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/records-nook.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/service-corridor-open.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/service-corridor.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/service-junction.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/service-lock-closed.webp": [
+      "src/js/underground.js"
+    ],
+    "assets/cartography/service-lock-open.webp": [
+      "src/js/underground.js"
+    ],
+    "assets/cartography/signal-alcove.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/survey-north-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/survey-south-landing-open.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/survey-south-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/survey-vault.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/survey-workshop.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/tram-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/transit-tunnel.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/undercroft-access.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/undercroft-descending-stair.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/undercroft-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/upper-descending-stair.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/upper-stair-landing-open.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/upper-stair-landing.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/cartography/vault-bolt.webp": [
+      "src/js/underground.js"
+    ],
+    "assets/cartography/vault-case-clean.webp": [
+      "src/js/underground.js"
+    ],
+    "assets/cartography/vault-case-open.webp": [
+      "src/js/underground.js"
+    ],
+    "assets/cartography/warden-office.webp": [
+      "src/js/cartography-art.js"
+    ],
+    "assets/ferry-room.webp": [
+      "src/style.css"
+    ],
+    "assets/fonts/dancing-script.ttf": [
+      "src/style.css"
+    ],
+    "assets/instrument-house/approach.webp": [
+      "src/js/instrument-house.js",
+      "src/style.css"
+    ],
+    "assets/instrument-house/archive-passage.webp": [
+      "src/js/house-discovery.js"
+    ],
+    "assets/instrument-house/certification-office.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/instrument-house/clock-hall-running.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/instrument-house/clock-hall.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/instrument-house/clock-pendulum-moving.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/instrument-house/dispatch-detail.webp": [
+      "src/style.css"
+    ],
+    "assets/instrument-house/fitting-workshop.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/instrument-house/generator-shaft-motion.webp": [
+      "src/style.css"
+    ],
+    "assets/instrument-house/generator.webp": [
+      "src/js/house-extension.js"
+    ],
+    "assets/instrument-house/reference-archive.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/instrument-house/service-gallery.webp": [
+      "src/js/house-discovery.js"
+    ],
+    "assets/instrument-house/stock-room.webp": [
+      "src/js/house-discovery.js"
+    ],
+    "assets/instrument-house/timing-rear.webp": [
+      "src/js/house-discovery.js"
+    ],
+    "assets/instrument-house/timing-rim-motion.webp": [
+      "src/style.css"
+    ],
+    "assets/instrument-house/timing-workshop.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/instrument-house/trace-detail.webp": [
+      "src/style.css"
+    ],
+    "assets/instrument-house/tram.webp": [
+      "src/js/house-extension.js"
+    ],
+    "assets/lab-staircase.webp": [
+      "src/style.css"
+    ],
+    "assets/launcher-passage.webp": [
+      "src/style.css"
+    ],
+    "assets/launcher-room.webp": [
+      "src/style.css"
+    ],
+    "assets/museum/material-brass.webp": [
+      "src/js/museum-scene-art.js",
+      "src/js/museum-railway-art.js",
+      "src/js/museum-drop-art.js",
+      "src/js/museum-incline-art.js",
+      "src/js/museum-sync-art.js",
+      "src/js/museum-art.js",
+      "src/js/museum-motion-art.js",
+      "src/style.css"
+    ],
+    "assets/museum/material-timing-brass.webp": [
+      "src/js/museum-sync-art.js",
+      "src/style.css"
+    ],
+    "assets/museum/material-walnut.webp": [
+      "src/js/museum-railway-art.js",
+      "src/js/museum-drop-art.js",
+      "src/js/museum-incline-art.js",
+      "src/js/museum-sync-art.js",
+      "src/js/museum-art.js",
+      "src/js/museum-motion-art.js"
+    ],
+    "assets/museum/part-carriage-body.webp": [
+      "src/js/museum-railway-art.js",
+      "src/js/museum-incline-art.js",
+      "src/js/museum-sync-art.js",
+      "src/js/museum-art.js"
+    ],
+    "assets/museum/part-carriage-wheel.webp": [
+      "src/js/museum-railway-art.js",
+      "src/js/museum-incline-art.js",
+      "src/js/museum-sync-art.js",
+      "src/js/museum-art.js"
+    ],
+    "assets/museum/part-pendulum-bob.webp": [
+      "src/js/museum-motion-art.js"
+    ],
+    "assets/museum/rail-arrived.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-boarded.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-departure-handle.webp": [
+      "src/js/museum-scene-art.js",
+      "src/js/museum-railway.js"
+    ],
+    "assets/museum/rail-outbound.webp": [
+      "src/js/museum-scene-art.js",
+      "src/js/museum-diorama-art.js"
+    ],
+    "assets/museum/rail-platform.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-ready.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-resumed.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-stopped.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-town-morning.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-town-window.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-wayside-clear.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-wayside.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-window-foreground.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/rail-window-platform.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/recorder-base-338.webp": [
+      "src/js/museum-incline.js"
+    ],
+    "assets/museum/recorder-closed-base-338.webp": [
+      "src/js/museum-incline.js"
+    ],
+    "assets/museum/recorder-crank-338.webp": [
+      "src/js/museum-incline.js"
+    ],
+    "assets/museum/recorder-strip-338.webp": [
+      "src/js/museum-incline.js"
+    ],
+    "assets/museum/room-archive.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-central-hall.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-dispatch-platform-closed.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-dispatch-platform-open.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-dispatch.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-drop-lab.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-front-entry.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-incline-hall.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-level-track.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-library.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-public-gallery.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-service-entry.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-service-landing.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-service-stair.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-synchronizer-open.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-synchronizer.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-trace-room.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-vestibule.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-west-gallery.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/room-workshop.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/statue-athena.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/statue-hephaestus.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/statue-hermes.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/statue-poseidon.webp": [
+      "src/js/museum-scene-art.js"
+    ],
+    "assets/museum/timetable-worn-337.webp": [
+      "src/style.css"
+    ],
+    "assets/museum/vale-clock-provenance-diagram-1.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-clock-provenance.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-datum-motion-diagram-1.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-datum-motion-diagram-2.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-datum-motion.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-fall-reference-diagram-1.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-fall-reference.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-trace-slopes-diagram-1.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-trace-slopes-diagram-2.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-trace-slopes.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-wayside-reference-diagram-1.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-wayside-reference-diagram-2.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/vale-wayside-reference.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/wayside-motion-diagram.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/wayside-motion-leaf.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/wayside-survey-diagram.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/museum/wayside-survey-leaf.webp": [
+      "src/js/museum.js"
+    ],
+    "assets/pantheon/hall-steps.webp": [
+      "src/style.css"
+    ],
+    "assets/pantheon/house-lane.webp": [
+      "src/style.css"
+    ],
+    "assets/pantheon/stone-crossing.webp": [
+      "src/style.css"
+    ],
+    "assets/pantheon/wooded-lane.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/field-paper.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/open-book-blue.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/open-book-red.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/open-book.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/paper-scrap.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/sticky-note-taped.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/sticky-note-torn.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/sticky-note.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/stone-grain.webp": [
+      "src/style.css"
+    ],
+    "assets/paper/trail-marker.webp": [
+      "src/style.css"
+    ],
+    "assets/polish/bench.webp": [
+      "src/style.css"
+    ],
+    "assets/polish/desk.webp": [
+      "src/style.css"
+    ],
+    "assets/polish/portal.webp": [
+      "src/style.css"
+    ],
+    "assets/polish/stair-lower.webp": [
+      "src/js/house-extension.js"
+    ],
+    "assets/polish/stair-middle.webp": [
+      "src/js/house-extension.js"
+    ],
+    "assets/polish/stair-upper.webp": [
+      "src/js/house-extension.js"
+    ],
+    "assets/polish/tower-arrival.webp": [
+      "src/js/house-extension.js",
+      "src/js/cartography.js"
+    ],
+    "assets/polish/tram-boarding.webp": [
+      "src/js/instrument-house.js"
+    ],
+    "assets/polish/tram-crossing.webp": [
+      "src/js/house-extension.js"
+    ],
+    "assets/roof-climb.webp": [
+      "src/style.css"
+    ],
+    "assets/roof-deck.webp": [
+      "src/style.css"
+    ],
+    "assets/station-approach.webp": [
+      "src/js/rooms/approach.js"
+    ],
+    "assets/survey-office.webp": [
+      "src/js/rooms/survey.js"
+    ],
+    "assets/test-lab.webp": [
+      "src/style.css"
+    ]
+  },
+  "nonembedded": [
+    {
+      "path": "src/assets/fonts/OFL-DancingScript.txt",
+      "bytes": 4443,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json",
+        "scripts/build.cjs"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/museum/recorder-base-336.webp",
+      "bytes": 200722,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json",
+        "Design/Chapter-03/RUNTIME-DIFF-335-337.json",
+        "Design/Chapter-03/ART-336-PROVENANCE.json",
+        "scripts/art/render-recorder-336.py"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/museum/material-recorder-paper.webp",
+      "bytes": 1338,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/museum/material-recorder-metal.webp",
+      "bytes": 2246,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/museum/recorder-strip-336.webp",
+      "bytes": 23388,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json",
+        "Design/Chapter-03/RUNTIME-DIFF-335-337.json",
+        "Design/Chapter-03/ART-336-PROVENANCE.json",
+        "scripts/art/render-recorder-336.py"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/museum/recorder-cover-338.webp",
+      "bytes": 78256,
+      "historical_references": [
+        "Design/Chapter-03/RUNTIME-DIFF-337-338.json",
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/museum/recorder-cover-336.webp",
+      "bytes": 56780,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json",
+        "Design/Chapter-03/RUNTIME-DIFF-335-337.json",
+        "Design/Chapter-03/ART-336-PROVENANCE.json",
+        "scripts/art/render-recorder-336.py"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/museum/recorder-closed-base-336.webp",
+      "bytes": 155006,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json",
+        "Design/Chapter-03/RUNTIME-DIFF-335-337.json",
+        "Design/Chapter-03/ART-336-PROVENANCE.json",
+        "scripts/art/render-recorder-336.py"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/museum/recorder-crank-336.webp",
+      "bytes": 14674,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json",
+        "Design/Chapter-03/RUNTIME-DIFF-335-337.json",
+        "Design/Chapter-03/ART-336-PROVENANCE.json",
+        "scripts/art/render-recorder-336.py"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/cartography/document-surfaces.webp",
+      "bytes": 210136,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json",
+        "scripts/compose-cartography-folios.py"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/cartography/renaissance-studies.webp",
+      "bytes": 345662,
+      "historical_references": [
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json",
+        "scripts/compose-projection-memorandum.py",
+        "scripts/compose-cartography-folios.py"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    },
+    {
+      "path": "src/assets/cartography/vault-case.webp",
+      "bytes": 247512,
+      "historical_references": [
+        "Design/Chapter-02/INTERACTION-IMPLEMENTATION-026.md",
+        "Design/Chapter-03/REPOSITORY-AUDIT-339.json"
+      ],
+      "decision": "retain: license text, prior art, test or reproducibility; not embedded by manifest"
+    }
+  ],
+  "byte_identical_groups": [
+    [
+      "src/assets/museum/rail-departure-handle.webp",
+      "src/assets/apparatus/industrial-lever.webp"
+    ]
+  ],
+  "audio_ledger": [
+    {
+      "asset": "museum-room",
+      "source": "697579__composingatnight__1800s-church-room-tone.m4a",
+      "url": "https://freesound.org/s/697579/",
+      "runtime_hash_matches": true,
+      "license_review": "Prior CC0 selection; listing inaccessible in this check"
+    },
+    {
+      "asset": "clock-tick",
+      "source": "212181__owlstorm__loopable-ticking-clock.wav",
+      "url": "https://freesound.org/s/212181/",
+      "runtime_hash_matches": true,
+      "license_review": "CC0 displayed on Freesound listing (checked 2026-12-14)"
+    },
+    {
+      "asset": "gear-turn",
+      "source": "524027__sidequesting__gears.wav",
+      "url": "https://freesound.org/s/524027/",
+      "runtime_hash_matches": true,
+      "license_review": "Prior CC0 selection; listing inaccessible in this check"
+    },
+    {
+      "asset": "precision-gear",
+      "source": "831394__sheyvan__small-metal-gear.wav",
+      "url": "https://freesound.org/s/831394/",
+      "runtime_hash_matches": true,
+      "license_review": "CC0 displayed on Freesound listing (checked 2026-12-14)"
+    },
+    {
+      "asset": "cart-roll",
+      "source": "481113__craigsmith__r20-27-large-metal-cart.wav",
+      "url": "https://freesound.org/s/481113/",
+      "runtime_hash_matches": true,
+      "license_review": "Prior CC0 selection; listing inaccessible in this check"
+    },
+    {
+      "asset": "metal-catch",
+      "source": "761156__wasserbjorn__small-metal-clank-2.wav",
+      "url": "https://freesound.org/s/761156/",
+      "runtime_hash_matches": true,
+      "license_review": "Prior CC0 selection; listing inaccessible in this check"
+    },
+    {
+      "asset": "page-turn",
+      "source": "749880__beussa__page-turned.wav",
+      "url": "https://freesound.org/s/749880/",
+      "runtime_hash_matches": true,
+      "license_review": "CC0 displayed on Freesound listing (checked 2026-12-14)"
+    },
+    {
+      "asset": "stone-step",
+      "source": "757207__henkonen__footsteps-stone-floor.wav",
+      "url": "https://freesound.org/s/757207/",
+      "runtime_hash_matches": true,
+      "license_review": "CC0 displayed on Freesound listing (checked 2026-12-14)"
+    },
+    {
+      "asset": "projector-run",
+      "source": "864881__oldome__communications-audio-visual-projector-16mm-switch-on-switch-off-forward-rewind-empty.wav",
+      "url": "https://freesound.org/s/864881/",
+      "runtime_hash_matches": true,
+      "license_review": "CC0 displayed on Freesound listing (checked 2026-12-14)"
+    },
+    {
+      "asset": "projector-end",
+      "source": "411981__stefan021__film-projector-reel-runs-out.wav",
+      "url": "https://freesound.org/s/411981/",
+      "runtime_hash_matches": true,
+      "license_review": "CC0 displayed on Freesound listing (checked 2026-12-14)"
+    },
+    {
+      "asset": "train-idle",
+      "source": "817161__craigsmith__train-idle.wav",
+      "url": "https://freesound.org/s/817161/",
+      "runtime_hash_matches": true,
+      "license_review": "Prior CC0 selection; listing inaccessible in this check"
+    },
+    {
+      "asset": "train-start",
+      "source": "473904__cauby43__steam-train-leaving-the-station.m4a",
+      "url": "https://freesound.org/s/473904/",
+      "runtime_hash_matches": true,
+      "license_review": "Prior CC0 selection; listing inaccessible in this check"
+    },
+    {
+      "asset": "train-interior",
+      "source": "133099__allh__steam-train-interior.mp3",
+      "url": "https://freesound.org/s/133099/",
+      "runtime_hash_matches": true,
+      "license_review": "CC0 displayed on Freesound listing (checked 2026-12-14)"
+    },
+    {
+      "asset": "train-rattle",
+      "source": "179348__lolamadeus__steam-train-in-motion-4-from-inside-window-rattling.wav",
+      "url": "https://freesound.org/s/179348/",
+      "runtime_hash_matches": true,
+      "license_review": "CC0 displayed on Freesound listing (checked 2026-12-14)"
+    },
+    {
+      "asset": "train-whistle",
+      "source": "699746__jpgls__train-whistling.wav",
+      "url": "https://freesound.org/s/699746/",
+      "runtime_hash_matches": true,
+      "license_review": "Prior CC0 selection; listing inaccessible in this check"
+    },
+    {
+      "asset": "train-stop",
+      "source": "438765__craigsmith__g47-16-steam-train-in-stop.wav",
+      "url": "https://freesound.org/s/438765/",
+      "runtime_hash_matches": true,
+      "license_review": "Prior CC0 selection; listing inaccessible in this check"
+    },
+    {
+      "asset": "measure-of-motion",
+      "source": "The Measure of Motion.mp3",
+      "url": null,
+      "runtime_hash_matches": true,
+      "license_review": "User-supplied composition; confirm distribution rights with creator/provider"
+    },
+    {
+      "asset": "echoes-of-iron-road",
+      "source": "Echoes of the Iron Road.mp3",
+      "url": null,
+      "runtime_hash_matches": true,
+      "license_review": "User-supplied composition; confirm distribution rights with creator/provider"
+    },
+    {
+      "asset": "beyond-museum",
+      "source": "Beyond the Museum.mp3",
+      "url": null,
+      "runtime_hash_matches": true,
+      "license_review": "User-supplied composition; confirm distribution rights with creator/provider"
+    },
+    {
+      "asset": "land-meets-sea",
+      "source": "Where the Land Meets the Sea.mp3",
+      "url": null,
+      "runtime_hash_matches": true,
+      "license_review": "User-supplied composition; confirm distribution rights with creator/provider"
+    }
+  ],
+  "deletions": [],
+  "decision": "Retain historical art and duplicate handle (distinct registered references and provenance); no destructive source cleanup or unproven compression changes."
+}

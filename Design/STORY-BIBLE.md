@@ -20,8 +20,8 @@ Shipped Chapter 1: current clock, timer, certification and generator can be rest
 | Arrival Hall/Pantheon | Dormant portal, missing inserts, conflicting books, surviving route | Who removed all cores, where they are, why crossing failed |
 | Instrument House (shipped) | Reference fault and restored transport | Who caused fault, whether changed bearing was related |
 | Cartography Tower (designed) | Original and revised vectors differ even at same length; Harlan's rationale vs Vale's independent copy | Why change was authorized, order relative to surge |
-| Museum of Motion (concept) | Carriage records and timing of trigger; compare measured motion to claims | Whether a timing mismatch alone caused catastrophe |
-| Coastal Signal Station (prototype) | Practical signal delivery, ferry crossing, coast reveal on eventual campaign integration | Missing cores still beyond Unit 1 |
+| Museum of Motion (implemented) | Current carriage experiments and timing reconstruction; historic reel, railway halt, local review and first-light shuttle | Whether a timing mismatch alone caused catastrophe |
+| Coastal Signal Station (prototype) | Existing coastal entrance connected; signal delivery and ferry prototype frozen | Missing cores still beyond Unit 1 |
 | Units 2–4 (planned) | Recovery and contextual interpretation of each core | Exact locations, guardians, revelations and final interpretation undecided |
 
 ## Chapter 2 branch rule
@@ -95,3 +95,16 @@ Museum evidence is reconciled in Chapter-03/LORE.md. The current reconstructed d
 ## v0.3.37 — Railway and coastal continuity
 
 The restored train runs through the woodland/wayside corridor to the coastal town. Hermes is inspected at the rear crossing; Athena at the relay house; Hephaestus at the Museum platform; Poseidon offshore at town. The archived reel is a partial route fragment, not proof of the cause of either historical or current interruption. The worn timetable provides the intact first-light departure rule, station-clock regulation and sheltered bench; a nonessential middle phrase is lost. The unattended daily headland service takes the player to the existing coastal house after overnight rest. No new dates, culprit, core or later destination is revealed.
+
+
+## v0.3.38 — Recorder and audiovisual refinement
+
+No new testimony or canonical event introduced in v0.3.38. The current recorder strip depicts the player’s reconstructed experiment only; the independent historical reel and records remain separate evidence.
+
+## Current Chapter 3 canon and reveal boundary — v0.3.39
+
+Both entrances converge without credit. Harlan questions clock provenance; Vale recalls a premature shutter; the jacket records incline configuration, and the timer card records a 3 s setting. The reconstructed 4 s synchronization is current evidence only. The archival reel and present wayside interruption remain distinct; the railway is restored by verified local reference investigations. The worn timetable contains a missing phrase and the Journal must not reconstruct it. The automatic first-light shuttle establishes elapsed time, not the cause of the original catastrophe. No culprit, core, new date, island location or historical ordering is confirmed. The existing Chapter 4 entrance is connected; all Chapter 4 science remains frozen. Earlier entries are chronological history, not competing current specifications.
+
+
+### v0.3.40 — Museum acceptance candidate
+Current implementation and narrative consolidated; no new historical claims or runtime changes. 251 Node tests; 130 scene and 150 apparatus viewport cases; actual prior-route and earlier-chapter browser regressions passed on identical runtime. No student/device/listening or complete rights approval. See RELEASE-0340.md and ACCEPTANCE-REGISTER.md for current acceptance evidence. Design lock deferred; no post-lock audio or Chapter 4 science until approval.

@@ -1,8 +1,8 @@
 # Physics Quest: The Lost Laboratory — Chapter 3 finishing roadmap
 
-**Baseline:** v0.3.31 cumulative release, plus the separately prepared v0.3.32 wayside-reference patch (not yet a cumulative release).
+**Original planning baseline:** v0.3.31 plus wayside reference patch. **Current executable:** v0.3.40; the delivery records below supersede original planning assumptions.
 
-**Status:** Approved creator directions incorporated into a proposed development schedule; no implementation or design lock is claimed by this document. This schedule supersedes the future-release sections of `Design/Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md` from v0.3.32 onward. Preserve the delivered-release history through v0.3.31. Suggested repository location: `Design/Chapter-03/FINISHING-ROADMAP-332-341.md`.
+**Status:** Implemented through v0.3.40 acceptance candidate; actual lock deferred. Final design lock remains conditional on human evidence. This schedule supersedes the future-release sections of `Design/Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md` from v0.3.32 onward. Preserve the delivered-release history through v0.3.31. Suggested repository location: `Design/Chapter-03/FINISHING-ROADMAP-332-341.md`.
 
 ## Governing constraints
 
@@ -172,3 +172,15 @@ Museum direct control, recorder and certificate updates implemented; room/folio 
 ### Delivery record: v0.3.37
 
 Railway direct points, socket and photographic lever; doorway target, torn timetable, corrected reel labels, incremental coastal scene and dawn art implemented. 249 Node tests; 45 scene/viewports, 155 target cases, five controller/notice/reel checks, railway review walkthrough and normal/skip/reduced-motion travel and shuttle tests passed. Native independent coastal master and remaining acceptance checks not complete. See RELEASE-0337.md. Next v0.3.38 audiovisual acceptance.
+
+
+### v0.3.38 implementation status
+Recorder/catch/optical corrections and technical audiovisual pass implemented. 251 automated tests, focused P2 and shuttle walkthroughs, 20/20 real audio decodes and source hash checks passed. Subjective listening, device and license acceptance remain open and must be completed before v0.3.40 design lock. Next v0.3.39. See RELEASE-0338.md.
+
+
+### v0.3.39 — Technical, repository and narrative acceptance
+251 tests, full-media independent Chapter 3 walkthrough and 8 fresh-page checkpoint cases pass; 364 runtime files unchanged. Current narrative, pacing, design inventory and source licensing audit reconciled. See Chapter-03/RELEASE-0339.md and acceptance register. Human, native storage, full predecessor campaign, license and deployment gates remain open.
+
+
+### v0.3.40 — Museum acceptance candidate
+Current implementation and narrative consolidated; no new historical claims or runtime changes. 251 Node tests; 130 scene and 150 apparatus viewport cases; actual prior-route and earlier-chapter browser regressions passed on identical runtime. No student/device/listening or complete rights approval. See RELEASE-0340.md and ACCEPTANCE-REGISTER.md for current acceptance evidence. Design lock deferred; no post-lock audio or Chapter 4 science until approval.

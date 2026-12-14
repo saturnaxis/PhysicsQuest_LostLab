@@ -74,3 +74,6 @@ All sixteen field recordings were supplied as the exact Freesound originals sele
 | `train-stop.mp3` | 438765__craigsmith__g47-16-steam-train-in-stop.wav | [438765](https://freesound.org/s/438765/) |
 
 Original music supplied by Billy Quarles: **The Measure of Motion**, **Echoes of the Iron Road**, **Beyond the Museum**, **Where the Land Meets the Sea**. Full game-compressed tracks are included; see the mix specification for current cue points.
+
+### v0.3.39 — Licensing audit
+All 20 Chapter 3 runtime hashes match the recorded import ledger. Freesound listings 757207, 411981, 133099, 179348, 212181, 831394, 749880 and 864881 explicitly displayed CC0 on 2026-12-14. The remaining 8 listings were inaccessible; earlier CC0 selection is not independent confirmation. Four supplied compositions require creator/provider distribution-rights confirmation. See Chapter-03/REPOSITORY-AUDIT-339.json for each source URL and status. Retain original credits; publication approval remains open.

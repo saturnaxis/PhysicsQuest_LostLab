@@ -1,0 +1,52 @@
+{
+  "release": "0.3.38",
+  "source": {
+    "path": "Design/Chapter-03/art-source/recorder-336-master.png",
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "24f9f44cee5d2ea9a422eb9ae4b68fb4bde45ce4e5b96a89fec6dcbd6ce3b472",
+    "bytes": 2321641
+  },
+  "runtime": {
+    "base": {
+      "path": "src/assets/museum/recorder-base-338.webp",
+      "size": [
+        1648,
+        928
+      ],
+      "sha256": "2e12678ee5c2f48d16c885f09efeb3cc3e1ec8f9fce4a3e9d02794796bf4161e",
+      "bytes": 213368
+    },
+    "closed-base": {
+      "path": "src/assets/museum/recorder-closed-base-338.webp",
+      "size": [
+        1648,
+        928
+      ],
+      "sha256": "ae192b08b001e0ac84c258772d6a39b13f62683449203205ab2b1262b42a779b",
+      "bytes": 161752
+    },
+    "crank": {
+      "path": "src/assets/museum/recorder-crank-338.webp",
+      "size": [
+        358,
+        300
+      ],
+      "sha256": "49425eab548cf22ab7812243b2e71d3d96a5dfcd2671264065cfb8569349bcf9",
+      "bytes": 15658
+    },
+    "strip": {
+      "path": "src/assets/museum/recorder-strip-338.webp",
+      "size": [
+        664,
+        190
+      ],
+      "sha256": "b44d5e68e6ed86ff07af545e77c5bc8ea2a382b772c42ef6435c374a99b950ad",
+      "bytes": 21164
+    }
+  },
+  "reproduction": "scripts/art/render-recorder-338.py",
+  "note": "Photographic compositing; closed cover is derivative. Ink generated from MuseumIncline.samples at runtime. Historical v0.3.36 art kept; only new layers embedded."
+}

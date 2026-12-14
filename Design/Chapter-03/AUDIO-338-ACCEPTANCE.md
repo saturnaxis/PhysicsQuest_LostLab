@@ -1,0 +1,5 @@
+# v0.3.38 technical audiovisual acceptance
+
+All 20 original source hashes match AUDIO-IMPORTS-323.json. All 20 runtime recordings decode in Chromium. Existing scene beds, quiet defaults, independent buses, and digital peak limiter remain. Optical gesture cue .26 relative gain and .52 s minimum interval; source duration .504 s. The cue fires only after changed committed drags or changed discrete adjustments. Detail exit cancels pending/playing shots for incline, optical and recorder. First-light transfer bed uses train interior .56 (4600 Hz) and rattle .18 (3500 Hz), with no score. The morning save phase is retained until arrival.
+
+Real browser tests: optical repeat burst and close cancellation, shuttle bed and interrupted return, projector interruption, cart motion cancellation, train transitions, independent mute, sampled peak 0.20 FS at maximum sliders. Node fixtures exercise all Museum scene profiles and legacy handoff. Human listening, physical speakers/headphones, subjective timing and independent license confirmation are **not accepted**. Carry these forward as design-lock requirements.

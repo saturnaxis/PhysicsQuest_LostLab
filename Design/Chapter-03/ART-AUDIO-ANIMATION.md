@@ -71,3 +71,8 @@ Rail departure and signal share the existing Chapter 2 isolated lever asset (120
 
 ### v0.3.34 — Level-track and acceleration refinement
 P1 recorded clock pairs are indexed during replay; the clock runs through dwell. Stop markers preserve 10 cm drag and 1 cm setting increments. P2 optical slide/rotate grips and tangent/cursor grips are enlarged; computed finite mirror lengths, positions, plot axes and exact physics remain unchanged.
+
+
+### v0.3.38 implementation note
+
+The physical catch at the zero datum is directly operable with the existing guarded actions; paper feed displays the actual four indexed position samples, not a fabricated trace. The covered velocity remains hidden until comparator verification. Optical gestures emit sound only for changed final pose. No dataset, historical testimony, dependencies or reveal boundary changed. See RELEASE-0338.md.

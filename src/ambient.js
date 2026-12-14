@@ -116,13 +116,13 @@ var stationAmbient = (() => {
     resumed:{bed:bed('trainInterior',.85,7000),local:bed('rattle',.32,5000),music:score('sea',1.0,false)},
     arrived:{bed:bed('coast',.50,7500),local:bed('idle',.27,5500)},
     crossing:{bed:bed('forest',.65,9000),local:bed('idle',.09,1700)},
-    morning:{bed:bed('coast',.62,5500)},'coastal-path':{bed:bed('coast',.62,5500)},
+    morning:{bed:bed('coast',.62,5500)},transfer:{bed:bed('trainInterior',.56,4600),local:bed('rattle',.18,3500)},'coastal-path':{bed:bed('coast',.62,5500)},
   };
   const museumEffects={
     footstep:['step',.55],paper:['page',.60],escapement:['gear',.65],'escapement-beat':['precision',.26], 'coupling-turn':['gear',.70],
-    'coupling-latch':['catch',.78],detent:['precision',.45],'mirror-detent':['precision',.42],
+    'coupling-latch':['catch',.78],detent:['precision',.45],'mirror-detent':['precision',.26],
     'datum-seat':['catch',.62],selector:['relaySample',.58],isolator:['catch',.76],
-    'shunt-stop':['catch',.76],'incline-catch':['catch',.60],'incline-stop':['catch',.72],
+    'shunt-stop':['catch',.76],'incline-catch':['catch',.60],'incline-release':['relaySample',.44],'incline-stop':['catch',.72],
     'diorama-contact':['relaySample',.50],'keeper-release':['unlockSample',.63],
     'cover-open':['hatchSample',.52],'drum-feed':['gear',.55],'trace-stylus':['precision',.50],
     'drop-catch-seat':['catch',.64],'drop-shield-latch':['hatchSample',.53],'drop-shield-open':['hatchSample',.45],
@@ -185,12 +185,12 @@ var stationAmbient = (() => {
   }
   function museumPreload(){if(!museumScene||!context||context.state!=='running')return;const list=['cart',...new Set(Object.values(museumEffects).map(v=>v[0]))];if(museumScene==='incline-hall')list.push('echoes','projector');if(['platform','boarded','wayside','stopped','ready'].includes(museumScene))list.push('trainInterior','rattle',museumScene==='platform'||museumScene==='boarded'?'beyond':'sea');for(const track of new Set(list))if(!buffers.has(track))getBuffer(track).catch(()=>{});}
   function museumSetScene(id){if(!museumProfiles[id])return;if(id!==museumScene){museumStopShots();museumScene=id;museumTravelFraction=0;museumDetail='';museumFilm=false;museumMotion=null;museumSceneStarted=museumClock();museumLegacyMute();}museumSync();museumPreload();}
-  function museumSetDetail(title){if(!museumScene||title===museumDetail)return;if(museumDetail==='Escapement model')museumStopShots();museumDetail=title;museumFilm=false;museumMotion=null;museumSync();}
+  function museumSetDetail(title){if(!museumScene||title===museumDetail)return;if(['Escapement model','Optical recorder release','Recording drum · keeper and cover','Incline carriage · release catch'].includes(museumDetail))museumStopShots();museumDetail=title;museumFilm=false;museumMotion=null;museumSync();}
   function museumTravelProgress(f){if(museumScene!=='resumed')return;const previous=museumTravelFraction;museumTravelFraction=Math.max(0,Math.min(1,f));if(museumTravelFraction<=5/6&&previous<=5/6)return;const v=museumSlots.get('music');if(v&&context)v.gain.gain.setTargetAtTime(Math.min(1,Math.max(0,(1-museumTravelFraction)*6)),context.currentTime,.10);}
   function museumSetMotion(active){const next=active&&!museumReduced();if(museumMotion===next)return;museumMotion=next;museumSync();}
   function museumLeave(){if(!museumScene)return;museumQuiet();museumScene=null;museumDetail='';museumFilm=false;museumMotion=null;museumLast.clear();museumLegacyMute();}
   async function museumShot(name){const spec=museumEffects[name];if(!spec||!museumScene||!context||document.hidden||context.state!=='running'||!channels.effects)return;
-    museumInit();const now=context.currentTime;const last=museumLast.get(name)??-100;if(now-last<(['detent','mirror-detent','coupling-turn'].includes(name)?.085:.15))return;museumLast.set(name,now);
+    museumInit();const now=context.currentTime;const last=museumLast.get(name)??-100;if(now-last<(name==='mirror-detent'?.52:['detent','coupling-turn'].includes(name)?.085:.15))return;museumLast.set(name,now);
     const epoch=museumEpoch;try{const buffer=await getBuffer(spec[0]);if(epoch!==museumEpoch||!museumScene||document.hidden||!channels.effects||disposed)return;
       // Bound transient polyphony, even when a control is spun rapidly.
       if(museumShots.size>=4){const oldest=museumShots.values().next().value;museumShots.delete(oldest);museumStopVoice(oldest,.015);}

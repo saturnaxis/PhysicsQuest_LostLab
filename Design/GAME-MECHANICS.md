@@ -28,7 +28,7 @@ Historical evidence is not automatically fact. Player observations, experimental
 Mobile investigation dialogs adapt width/height, keep critical controls accessible, and retain scrolling only when needed. Reduced motion preserves visible final outcome. Essential feedback is visual/text as well as sound. `src/ambient.js` owns the shared mix: localized ambience and sustained machinery on Ambient, finite cues on Effects, score on Music; default 10/20/5%, source-level gain, smooth fades, one loop per active state, pause/mute/visibility handling, no new persistent audio settings. Inspect existing sound before adding a recording. Use low-volume regional music, not a separate track per puzzle. State-dependent sound and photographic moving layers reinforce causal feedback. Do not put generated values or scientific scale text into artwork.
 
 ## Release acceptance
-Read [DEVELOPMENT.md](DEVELOPMENT.md) for actual build and testing procedures. Test numerical models, topology, gates and backwards checkpoint parsing; desktop and mobile interaction, keyboard, reduced motion, journal/export, audio lifecycle and offline assets. Verify both independent and campaign routes, old chapters unchanged, clean vs overlay build. Use the chapter puzzle contract to record tests and explicit exceptions. First-play target 45–60 minutes per chapter, including retries; actual timings require student testing.
+Read [DEVELOPMENT.md](DEVELOPMENT.md) for actual build and testing procedures. Test numerical models, topology, gates and backwards checkpoint parsing; desktop and mobile interaction, keyboard, reduced motion, journal/export, audio lifecycle and offline assets. Verify both independent and campaign routes, old chapters unchanged, clean vs overlay build. Use the chapter puzzle contract to record tests and explicit exceptions. First-play pacing is a flexible chapter-pair budget, including retries; actual timings require student testing.
 
 ## v0.2.00 Crown pilot additions
 
@@ -203,3 +203,11 @@ The four carriage supply selectors are direct apparatus controls with the existi
 ## v0.3.37 — Railway and coastal continuity
 
 Railway points are directly operated on their brass junctions, with equivalent Enter/Space activation. The indicator checks the selected path; the clickable timing socket inserts or withdraws the same module; the photographic lever engages the existing interlock. No redundant button bank, new prerequisite or new scientific answer. Wayside disembarkation is registered to the visible cottage doorway through the lower carriage pane. Weathered notes must preserve critical information despite cosmetic damage.
+
+
+## v0.3.38 — Recorder and audiovisual refinement
+
+The physical brass incline catch at the zero datum accepts the same guarded seat/release actions as its accessible buttons. It swings clear during a run. The recorder feeds the actual four sampled positions; the covered velocity remains an independent comparator prediction. Optical pointer movement is silent unless the gesture commits a changed detent.
+
+### v0.3.39 — Pacing and acceptance policy
+The Chapter 3–4 planning allocation is approximately 70–80 and 40–50 minutes respectively, not a measured outcome or an enforced limit. Distinguish productive reasoning/exploration from operational friction. Preserve exact science, independent analog cylinders, local discovery and frozen earlier chapters. A chapter is not design-locked by numbering alone; record actual student, device, audiovisual and license acceptance and any unresolved gates.

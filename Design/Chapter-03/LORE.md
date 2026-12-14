@@ -1,5 +1,5 @@
 # Museum of Motion — current narrative and historical design notes
-Status: v0.3.36 Museum narrative review; earlier draft document quotations below are historical. The live evidence table in `src/js/museum.js` is authoritative for text and discovery conditions. Preserve existing claims in Story Bible and Chapter 2 lore. The museum's task is to restore the timing module and investigate what the old carriage record can establish. Keep both Harlan and M. Vale credible; neither branch is a morality choice. No asserted villain, missing core location, motive or final catastrophe cause. No new year or dates; use relative chronology only.
+Status: v0.3.40 reconciled Museum and railway narrative; earlier draft document quotations below are historical. The live evidence table in `src/js/museum.js` is authoritative for text and discovery conditions. Preserve existing claims in Story Bible and Chapter 2 lore. The museum's task is to restore the timing module and investigate what the old carriage record can establish. Keep both Harlan and M. Vale credible; neither branch is a morality choice. No asserted villain, missing core location, motive or final catastrophe cause. No new year or dates; use relative chronology only.
 
 ## Opening and sequence
 - Overland entry: maintained museum front, dignified public façade; player's existing dispatch contextualizes Harlan's recommendation. No new dispatch copy. Service entry: old lower workshop threshold, dry stair up; surviving passage and retained survey already in journal if acquired. No duplicate copy or automatic new lore. Neither return route connects back to Tower in this chapter. Common central hall is reached quickly and bears the same central mechanical exhibit.
@@ -11,8 +11,8 @@ Status: v0.3.36 Museum narrative review; earlier draft document quotations below
 - Optional incline exhibit: successful current carriage run closes a projector contact. A cropped historic railway fragment traces the recognizable earlier campaign corridor, then an unexplained interruption at a coastal town. The record does not establish the reason or connect it causally to the historic shutter event.
 - Dispatch: the onward destination is Coastal Signal Station, named without an additional regional map, island, or other districts. The historic dispatch describes the land continuation as interrupted. Present service is restored through the Workshop and platform controls. Dispatch is an interior milestone, not the end of Chapter 3; the railway and scheduled morning headland shuttle lead to the existing Chapter 4 approach. Chapter 3 supplies no core.
 
-## Draft documents (live text; actual titles and exact IDs in DISCOVERY)
-| ID / source | Category | Proposed player-facing text |
+## Historical draft excerpts (runtime text and exact IDs in DISCOVERY)
+| ID / source | Category | Historical proposed wording |
 |---|---|---|
 | MO-C14 public caption | Historical record | “The early demonstration trials were completed on the level track. A shutter opened when the carriage reached its register mark.” |
 | MO-C15 Harlan red file | Witness claim | “We must not assign an order to events recorded by clocks whose reference pulses disagree. The amended bearing is not, by itself, evidence that the shutter was early.” |
@@ -59,3 +59,12 @@ The 23 MO-C IDs remain stable. The four Museum Vale leaves (MO-C05, 09, 16, 21) 
 ## v0.3.37 — Railway and coastal continuity
 
 The archive map order is Arrival Hall → Pantheon Walk → Instrument House → Cartography Tower → Museum of Motion → coastal town. Present railway travel begins at the Museum and is interrupted at wayside. Neither interruption establishes historical blame. The aged station timetable identifies an automatic daily first-light departure, clock regulation and shelter; its damaged phrase is not reconstructed in the Journal. Rest bridges the night; the headland service carries the player to the existing Chapter 4 approach.
+
+
+### v0.3.38 implementation note
+
+The physical catch at the zero datum is directly operable with the existing guarded actions; paper feed displays the actual four indexed position samples, not a fabricated trace. The covered velocity remains hidden until comparator verification. Optical gestures emit sound only for changed final pose. No dataset, historical testimony, dependencies or reveal boundary changed. See RELEASE-0338.md.
+
+
+### v0.3.40 — Museum acceptance candidate
+Current implementation and narrative consolidated; no new historical claims or runtime changes. 251 Node tests; 130 scene and 150 apparatus viewport cases; actual prior-route and earlier-chapter browser regressions passed on identical runtime. No student/device/listening or complete rights approval. See RELEASE-0340.md and ACCEPTANCE-REGISTER.md for current acceptance evidence. Design lock deferred; no post-lock audio or Chapter 4 science until approval.

@@ -1,4 +1,6 @@
-# Chapter 3 — Scientific investigations (proposed)
+# Chapter 3 — Scientific investigations (original contracts and shipped amendments)
+
+**Current interpretation:** The implemented model and later approved release amendments govern; historical initial values are not substitutes for shipped scenarios. See RELEASE-0339.md and the measurement standard.
 Developer/instructor answer sheet; never render this file as player-facing output. Course: [Motion along 1D](https://saturnaxis.github.io/IntroPhysics/Chapter03/motion-along-1D.html). Source baseline 0.2.34; planned scenario mo-v1. Chapter 3 is kinematics: prescribed motion, not the causes of forces, rolling inertia or friction. Use one particle reference point on a rigid carriage, a fixed local axis and elapsed time measured from release. Simulated experiments idealized and reproducible; do not imply laboratory accuracy or measurement uncertainty from digit resolution.
 
 ## Shared model and controls
@@ -100,3 +102,14 @@ P1 values and original/whole-unit compatibility preserved; P2 retains 10-unit pr
 
 ### v0.3.35 — Drop and synchronization presentation
 P3 retains first-contact free fall, signed velocity, two independent tenths-resolution clocks and existing catch/shield gates. P4 retains all cam detents and typed certificate interlocks. The trigger witness is computed from the actual modeled trigger coordinate, not the final cart position.
+
+
+### v0.3.38 implementation note
+
+The physical catch at the zero datum is directly operable with the existing guarded actions; paper feed displays the actual four indexed position samples, not a fabricated trace. The covered velocity remains hidden until comparator verification. Optical gestures emit sound only for changed final pose. No dataset, historical testimony, dependencies or reveal boundary changed. See RELEASE-0338.md.
+
+### v0.3.39 — Shipped numerical cross-check (instructor only)
+- P1 current scenario: (t,x) = (0,-40), (3,200), (4,200), (6,40) in s, cm. Accepted +80 cm displacement, 400 cm path, +13 cm/s mean velocity and 67 cm/s mean speed; drive +80 cm/s; legacy checkpoints preserve their scenario-specific quantization.
+- P2: samples 0,15,60,135 cm at indexed seconds 0–3, v=0,30,covered,90 cm/s. Verified a=30 cm/s² and v(2)=60 cm/s, 10-unit registers; fed strip uses measured position points only.
+- P3: y=-1.8 m, g=9.8 m/s², signed velocity -5.9 m/s and both clocks 0.6 s. P4: 240 cm fiducial, level 3 s, incline 4 s; original 135 cm trigger, shortfall 105 cm; corrected crossing velocity +120 cm/s.
+- Wayside: east +30 m, north -40 m, magnitude 50 m (10 m register steps); motion 0–5 s, displacement +100 cm and mean velocity +20 cm/s (whole-unit cylinders). 101 cm is adjustable but incorrect. The two local reference leaves are optional; review gate uses only verified measurements. No numerical runtime modification in technical acceptance.

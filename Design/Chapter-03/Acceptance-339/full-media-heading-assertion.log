@@ -1,0 +1,46 @@
+All public galleries, service route, archive documents and escapement reached by normal navigation
+P1 complete
+P2 complete; historical reel, provenance, secant exhibit verified
+P3 complete
+P4 and dispatch complete; all four certificates and module recovered
+Actual save/load while docked, location reporting and recovery-and-return complete
+Railway commissioning and normal-speed outbound leg complete; early wayside return works
+Both wayside references verified in reverse order; all 17 rooms, 23 clues, three optional historical records, no hidden scientific references, coastal arrival
+Traceback (most recent call last):
+  File "/mnt/data/work339/tests/museum-final-full-media-browser.py", line 62, in <module>
+    click('#menuButton');click('#returnTitle');click('#selectChapter');click('[data-direct="3"]');heading('Coastal town railway station');assert state()['railway']['restored'];assert not errors,errors;action('station-notice');click('#closeArrivalNote');action('rest');action('coastal-walk');heading('Station entrance');stage('FULL-MEDIA CAMPAIGN PASS: real title, all controls, normal-speed train, file save/load, journal/CSV, return-to-title resume and final inventory');b.close()
+                                                                                                                                                                                                                                                                                                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/work339/tests/museum-final-full-media-browser.py", line 24, in heading
+    def heading(s):expect(q.locator('#room h2')).to_have_text(s)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 20086, in to_have_text
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.to_have_text(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_assertions.py", line 561, in to_have_text
+    await self._expect_impl(
+    ...<9 lines>...
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_assertions.py", line 85, in _expect_impl
+    raise AssertionError(
+        f"{out_message}\nActual value: {actual}{error_message} {format_call_log(result.get('log'))}"
+    )
+AssertionError: Locator expected to have text 'Station entrance'
+Actual value: None
+Error: strict mode violation: locator("#room h2") resolved to 2 elements:
+    1) <h2>Station entrance</h2> aka get_by_role("heading", name="Station entrance")
+    2) <h2 id="stationNoticeTitle">Station notice</h2> aka get_by_text("Station notice")
+ 
+Call log:
+  - Expect "to_have_text" with timeout 5000ms
+  - waiting for locator("#room h2")
+

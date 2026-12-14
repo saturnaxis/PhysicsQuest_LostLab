@@ -1,3 +1,21 @@
+# Current release — v0.3.40
+
+Final Museum acceptance candidate; **design lock not approved**. Read Chapter-03/RELEASE-0340.md, ACCEPTANCE-REGISTER.md, ACCEPTANCE-PILOT-340.md, PILOT-OBSERVATIONS-340.csv and FINISHING-ROADMAP-332-341.md. 251 automated tests, final five-viewport audit, earlier campaign/route tests and full-media independent Museum walkthrough on identical runtime pass. Human/device, native-origin storage, full predecessor campaign, live deployment and rights approval remain open. No runtime changes or deletions. Do not begin v0.3.41 or Chapter 4 scientific development until acceptance. Earlier entries are historical.
+
+---
+
+# Current release — v0.3.39
+
+Technical, repository and narrative acceptance candidate. Read Chapter-03/RELEASE-0339.md, ACCEPTANCE-REGISTER.md, REPOSITORY-AUDIT-339.json, CLEAN-IMPORT-339-RESULTS.json and FINISHING-ROADMAP-332-341.md. Serial full-media independent Museum walkthrough and fresh-page imports for both predecessor routes pass. Native storage, human/device/audio and license acceptance remain open. No runtime change or deletion. Chapter 4 science remains frozen. v0.3.40 is a conditional lock candidate. Earlier entries are historical.
+
+---
+
+# Current release — v0.3.38
+
+Recorder artwork and actual model-derived fed strip, direct incline catch and corrected optical cue cadence; moving first-light shuttle audio. See `Design/Chapter-03/RELEASE-0338.md`, `ART-338-PROVENANCE.json`, `AUDIO-338-ACCEPTANCE.md` and `P2-338-BROWSER-RESULTS.json`. Technical tests pass; real listening remains open. Next v0.3.39 technical/repository/documentation acceptance. Chapter 3 not locked; Chapter 4 science frozen. Earlier entries are historical.
+
+---
+
 # Current release — v0.3.37
 
 Cumulative Museum and railway refinement through v0.3.37. Read `Design/Chapter-03/RELEASE-0337.md`, `ART-337-PROVENANCE.json`, `RUNTIME-DIFF-335-337.json`, the two railway browser result ledgers and the finishing roadmap. Next v0.3.38 audiovisual acceptance, not yet performed. Chapter 3 not locked; Chapter 4 science frozen. Earlier sections are historical.

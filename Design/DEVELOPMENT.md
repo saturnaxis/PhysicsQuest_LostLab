@@ -422,3 +422,11 @@ All 16 supplied field recordings and four original scores integrated in 25 scene
 
 ## v0.3.28 — artwork-focused release
 Current executable 0.3.28. Independent 1254-square wayside master, registered red/green lens state, actual Athena inspection, photo carriage body/wheel and bob layers. Previous coastal approach retained after three unsuitable generations. All scientific and audio contracts unchanged; no design lock. See `Design/Chapter-03/VISUAL-328.md`, `ART-328-PROVENANCE.json`, `FOCUSED-PRODUCTION-ROADMAP.md` and `RELEASE-VERIFICATION.txt`. Remaining visual acceptance and housekeeping v0.3.29, prior-chapter audio audit v0.3.30 after lock.
+
+
+### v0.3.39 — Technical, repository and narrative acceptance
+251 tests, full-media independent Chapter 3 walkthrough and 8 fresh-page checkpoint cases pass; 364 runtime files unchanged. Current narrative, pacing, design inventory and source licensing audit reconciled. See Chapter-03/RELEASE-0339.md and acceptance register. Human, native storage, full predecessor campaign, license and deployment gates remain open.
+
+
+### v0.3.40 — Museum acceptance candidate
+Current implementation and narrative consolidated; no new historical claims or runtime changes. 251 Node tests; 130 scene and 150 apparatus viewport cases; actual prior-route and earlier-chapter browser regressions passed on identical runtime. No student/device/listening or complete rights approval. See RELEASE-0340.md and ACCEPTANCE-REGISTER.md for current acceptance evidence. Design lock deferred; no post-lock audio or Chapter 4 science until approval.

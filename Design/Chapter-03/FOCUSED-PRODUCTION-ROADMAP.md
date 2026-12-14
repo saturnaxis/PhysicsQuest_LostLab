@@ -1,4 +1,6 @@
-# Focused production roadmap — current
+# Historical focused production roadmap
+
+The current authoritative schedule is [FINISHING-ROADMAP-332-341.md](FINISHING-ROADMAP-332-341.md). Numbered proposals from v0.3.32 onward below are historical and superseded.
 
 ## v0.3.19 — Public Galleries and Player-Facing Language
 Four photographic-style gallery candidates installed, registered and tested; cumulative Chapter 3 language and discovery-feedback patches integrated. Nine of seventeen primary Museum plates are now photographic-style candidates. Native detail and final architectural continuity remain acceptance items.

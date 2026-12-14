@@ -139,3 +139,11 @@ MO-S2 direct selectors retain the approved circuit topology and unique connected
 ## v0.3.37 — Railway and coastal continuity
 
 Railway restoration gates and review data remain unchanged; the direct control artwork, doorway target, worn timetable and reel label layout are presentation changes. No new academic gate at the coastal station.
+
+
+## v0.3.38 — Recorder and audiovisual refinement
+
+P2 refinement: directly operate the brass catch after the fixed-plate discovery; optical gestures play one changed-setting cue, and fed paper displays the indexed position samples. Existing answer and dependencies unchanged.
+
+### v0.3.39 — Technical acceptance reconciliation
+Existing MO-P1–P4 and railway-review numerical contracts remain authoritative; no runtime calculation or schema changed. See Chapter-03/PUZZLE-CONTRACTS.md, MEASUREMENT-STANDARD.md and RELEASE-0339.md. The whole-centimeter wayside displacement register does not alter the rail graduations. The current-model shutter event is not historical proof.

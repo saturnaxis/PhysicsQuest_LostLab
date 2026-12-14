@@ -1,0 +1,17 @@
+{
+  "changed": [
+    "src/ambient.js",
+    "src/asset-manifest.json",
+    "src/js/museum-incline.js",
+    "src/js/museum-incline-art.js",
+    "src/js/museum-railway.js"
+  ],
+  "added": [
+    "src/assets/museum/recorder-crank-338.webp",
+    "src/assets/museum/recorder-closed-base-338.webp",
+    "src/assets/museum/recorder-strip-338.webp",
+    "src/assets/museum/recorder-cover-338.webp",
+    "src/assets/museum/recorder-base-338.webp"
+  ],
+  "removed": []
+}

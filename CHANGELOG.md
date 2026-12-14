@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.40 — Museum Acceptance Candidate and Design Consolidation
+
+- Consolidate scientific and narrative design, acceptance register, anonymous student pilot protocol and physical-device/audio review.
+- Verify earlier campaign handoff, both predecessor arrival paths and independent assignment isolation; retain actual regression records.
+- Keep the design lock conditional on documented human acceptance, remaining license checks and native-device/deployment validation. No new science or runtime features.
+
+## 0.3.39 — Technical, Repository and Narrative Acceptance
+
+- Audit all registered runtime assets, unembedded historical files, duplicate hashes and source licensing. Retain provenance; no file deletion.
+- Refresh the full-media browser walkthrough and add actual fresh-page checkpoint export/import cases for both arrival routes.
+- Reconcile the faculty development narrative, Story Bible, roadmap, pacing and current documentation; human acceptance remains open.
+
+## 0.3.38 — Recorder, Release Catch and Audiovisual Acceptance Pass
+
+Re-register photographic recorder states, expose the measured position trace on fed paper, identify and operate the incline catch directly, suppress repeated mirror sounds, and add a moving shuttle sound bed. Automated audiovisual verification; subjective listening remains open.
+
 ## 0.3.37 — Railway Geography, Direct Controls and Coastal Continuity
 
 Direct railway points, clickable timing socket, physical departure lever and indicator. Worn readable timetable with preserved first-light instruction; doorway-aligned wayside target, separated reel labels, refined scenic candidate and matched morning mist. Reconcile the railway and coastal narrative.

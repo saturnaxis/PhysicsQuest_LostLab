@@ -30,3 +30,8 @@ Audio placeholders: `incline-catch`, `incline-stop`, `mirror-detent`, `keeper-re
 
 ## Verification and next release
 See `P2-BROWSER-RESULTS.json`, tests and release verification. P3 v0.3.10, P4 v0.3.11, Work v0.3.12–0.3.14. Preserve current measurements, optional history and both ticket types. No weighted-platform feature.
+
+
+### v0.3.38 implementation note
+
+The physical catch at the zero datum is directly operable with the existing guarded actions; paper feed displays the actual four indexed position samples, not a fabricated trace. The covered velocity remains hidden until comparator verification. Optical gestures emit sound only for changed final pose. No dataset, historical testimony, dependencies or reveal boundary changed. See RELEASE-0338.md.

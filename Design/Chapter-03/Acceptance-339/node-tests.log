@@ -1,0 +1,1520 @@
+
+> physics-quest-lost-laboratory@0.3.39 test
+> node --test tests/*.test.cjs
+
+TAP version 13
+# Subtest: integrated caliper and fitting bench use photo layers rather than duplicate hero photos
+ok 1 - integrated caliper and fitting bench use photo layers rather than duplicate hero photos
+  ---
+  duration_ms: 7.550266
+  type: 'test'
+  ...
+# Subtest: collar occlusion switches only for through-shaft fits, with a shared rim crossing
+ok 2 - collar occlusion switches only for through-shaft fits, with a shared rim crossing
+  ---
+  duration_ms: 3.915686
+  type: 'test'
+  ...
+# Subtest: every legacy room and viewpoint round-trips, including each approach step
+ok 3 - every legacy room and viewpoint round-trips, including each approach step
+  ---
+  duration_ms: 1.917964
+  type: 'test'
+  ...
+# Subtest: registry rejects duplicate IDs and invalid default views
+ok 4 - registry rejects duplicate IDs and invalid default views
+  ---
+  duration_ms: 0.69702
+  type: 'test'
+  ...
+# Subtest: baseline checkpoint identifies the ferry helm
+ok 5 - baseline checkpoint identifies the ferry helm
+  ---
+  duration_ms: 0.278512
+  type: 'test'
+  ...
+# Subtest: route history restores the originating viewpoint and respects milestone locks
+ok 6 - route history restores the originating viewpoint and respects milestone locks
+  ---
+  duration_ms: 0.308445
+  type: 'test'
+  ...
+# Subtest: Chapter 4 scenario namespace retains the original seed mapping
+ok 7 - Chapter 4 scenario namespace retains the original seed mapping
+  ---
+  duration_ms: 4.453932
+  type: 'test'
+  ...
+# Subtest: campaign and assignment saves are isolated and future chapters have no save slots
+ok 8 - campaign and assignment saves are isolated and future chapters have no save slots
+  ---
+  duration_ms: 0.457416
+  type: 'test'
+  ...
+# Subtest: shared photo inspection defers evidence until a selected document callback; all four variants are stable and have registered bounds
+ok 9 - shared photo inspection defers evidence until a selected document callback; all four variants are stable and have registered bounds
+  ---
+  duration_ms: 4.508542
+  type: 'test'
+  ...
+# Subtest: house ticket archive is earned, exact and nonconsuming even after physical insertion
+ok 10 - house ticket archive is earned, exact and nonconsuming even after physical insertion
+  ---
+  duration_ms: 2.210866
+  type: 'test'
+  ...
+# Subtest: optional loupe evidence is scoped to registered rooms; checkpoints reject unknown or unreachable marks without changing gates
+ok 11 - optional loupe evidence is scoped to registered rooms; checkpoints reject unknown or unreachable marks without changing gates
+  ---
+  duration_ms: 8.343398
+  type: 'test'
+  ...
+# Subtest: narrative book bindings have separate textured artwork; neutral manuals retain the master
+ok 12 - narrative book bindings have separate textured artwork; neutral manuals retain the master
+  ---
+  duration_ms: 6.051832
+  type: 'test'
+  ...
+# Subtest: reviewed tower artwork registry covers all forty-two rooms, fifty separate native square assets, with fixed map ports
+ok 13 - reviewed tower artwork registry covers all forty-two rooms, fifty separate native square assets, with fixed map ports
+  ---
+  duration_ms: 18.147786
+  type: 'test'
+  ...
+# Subtest: normalized door and apparatus hotspot centers do not intercept adjacent actions
+ok 14 - normalized door and apparatus hotspot centers do not intercept adjacent actions
+  ---
+  duration_ms: 1.030392
+  type: 'test'
+  ...
+# Subtest: art state follows the actual relay and drawer flags, not new puzzle gates
+ok 15 - art state follows the actual relay and drawer flags, not new puzzle gates
+  ---
+  duration_ms: 0.873351
+  type: 'test'
+  ...
+# Subtest: reference renderer cannot overwrite production photographic assets
+ok 16 - reference renderer cannot overwrite production photographic assets
+  ---
+  duration_ms: 0.312502
+  type: 'test'
+  ...
+# Subtest: every runtime door and evidence target has an authored room-specific registration
+ok 17 - every runtime door and evidence target has an authored room-specific registration
+  ---
+  duration_ms: 2.362071
+  type: 'test'
+  ...
+# Subtest: archive UI separates index and lever from actual document discovery
+ok 18 - archive UI separates index and lever from actual document discovery
+  ---
+  duration_ms: 4.755337
+  type: 'test'
+  ...
+# Subtest: workshop UI keeps incomplete attempts recoverable, releases only after both keepers
+ok 19 - workshop UI keeps incomplete attempts recoverable, releases only after both keepers
+  ---
+  duration_ms: 1.73902
+  type: 'test'
+  ...
+# Subtest: reference and drain controls show physical state and only reveal observations on read
+ok 20 - reference and drain controls show physical state and only reveal observations on read
+  ---
+  duration_ms: 1.594776
+  type: 'test'
+  ...
+# Subtest: vault case requires both keepers and actual record read; completed copy never duplicates milestone
+ok 21 - vault case requires both keepers and actual record read; completed copy never duplicates milestone
+  ---
+  duration_ms: 2.96411
+  type: 'test'
+  ...
+# Subtest: datum result matches independent geometry and displayed precision
+ok 22 - datum result matches independent geometry and displayed precision
+  ---
+  duration_ms: 1.056862
+  type: 'test'
+  ...
+# Subtest: clamp refuses each misaligned setting, nonfinite and off-grid ticks
+ok 23 - clamp refuses each misaligned setting, nonfinite and off-grid ticks
+  ---
+  duration_ms: 0.324189
+  type: 'test'
+  ...
+# Subtest: pilot route matches approved map, stairs and explicit future boundary
+ok 24 - pilot route matches approved map, stairs and explicit future boundary
+  ---
+  duration_ms: 1.070131
+  type: 'test'
+  ...
+# Subtest: checkpoint validation rejects gate bypass and bogus verified receipts
+ok 25 - checkpoint validation rejects gate bypass and bogus verified receipts
+  ---
+  duration_ms: 2.852996
+  type: 'test'
+  ...
+# Subtest: all four rotated reference frames accept the identical physical traverse and preserve canonical evidence
+ok 26 - all four rotated reference frames accept the identical physical traverse and preserve canonical evidence
+  ---
+  duration_ms: 0.787834
+  type: 'test'
+  ...
+# Subtest: free tail remains finite and bounded; optional fields preserve prior checkpoints
+ok 27 - free tail remains finite and bounded; optional fields preserve prior checkpoints
+  ---
+  duration_ms: 0.439489
+  type: 'test'
+  ...
+# Subtest: three-cylinder register preserves significant trailing zeros and accepts frame-specific rounding
+ok 28 - three-cylinder register preserves significant trailing zeros and accepts frame-specific rounding
+  ---
+  duration_ms: 0.415844
+  type: 'test'
+  ...
+# Subtest: rail seating is idempotent, stays attached during direction changes, and release retains tail coordinates
+ok 29 - rail seating is idempotent, stays attached during direction changes, and release retains tail coordinates
+  ---
+  duration_ms: 0.373932
+  type: 'test'
+  ...
+# Subtest: bearing components follow displayed azimuth and horizontal range at 0.01 m; wrong signs are rejected
+ok 30 - bearing components follow displayed azimuth and horizontal range at 0.01 m; wrong signs are rejected
+  ---
+  duration_ms: 0.510675
+  type: 'test'
+  ...
+# Subtest: legacy Crown checkpoint migrates without loss; bearing gate requires verified result and receipt
+ok 31 - legacy Crown checkpoint migrates without loss; bearing gate requires verified result and receipt
+  ---
+  duration_ms: 1.149488
+  type: 'test'
+  ...
+# Subtest: optical relay reflects rays and unlocks only when both mirrors direct the beam to the receiver
+ok 32 - optical relay reflects rays and unlocks only when both mirrors direct the beam to the receiver
+  ---
+  duration_ms: 0.458047
+  type: 'test'
+  ...
+# Subtest: unrevealed measurement evidence and invalid relay state cannot be imported
+ok 33 - unrevealed measurement evidence and invalid relay state cannot be imported
+  ---
+  duration_ms: 0.405719
+  type: 'test'
+  ...
+# Subtest: new integer azimuth dataset is consistent with the plan-view and signed carriage readings
+ok 34 - new integer azimuth dataset is consistent with the plan-view and signed carriage readings
+  ---
+  duration_ms: 0.192204
+  type: 'test'
+  ...
+# Subtest: fresh traverse consumes revised B and C, preserves planned comparator, and binds dataset to checkpoint
+ok 35 - fresh traverse consumes revised B and C, preserves planned comparator, and binds dataset to checkpoint
+  ---
+  duration_ms: 0.60268
+  type: 'test'
+  ...
+# Subtest: descending routes advance forward through the Survey and Drafting arrival corridors, never into a two-room loop
+ok 36 - descending routes advance forward through the Survey and Drafting arrival corridors, never into a two-room loop
+  ---
+  duration_ms: 0.346242
+  type: 'test'
+  ...
+# Subtest: fixed room cameras agree with architectural coordinates and reverse ports, including planned Ground Floor
+ok 37 - fixed room cameras agree with architectural coordinates and reverse ports, including planned Ground Floor
+  ---
+  duration_ms: 0.356617
+  type: 'test'
+  ...
+# Subtest: all six head-to-tail permutations preserve original traverse in both survey datasets
+ok 38 - all six head-to-tail permutations preserve original traverse in both survey datasets
+  ---
+  duration_ms: 1.907809
+  type: 'test'
+  ...
+# Subtest: releasing a strip releases its descendants at unchanged positions, and can seat in a different order
+ok 39 - releasing a strip releases its descendants at unchanged positions, and can seat in a different order
+  ---
+  duration_ms: 0.293033
+  type: 'test'
+  ...
+# Subtest: ordered seating rejects malformed checkpoint order; old isolated seats migrate to free strips without moving them
+ok 40 - ordered seating rejects malformed checkpoint order; old isolated seats migrate to free strips without moving them
+  ---
+  duration_ms: 0.384318
+  type: 'test'
+  ...
+# Subtest: underground fixed room ports and stair flights match approved map, with south-facing descent and reciprocal geometry
+ok 41 - underground fixed room ports and stair flights match approved map, with south-facing descent and reciprocal geometry
+  ---
+  duration_ms: 0.378439
+  type: 'test'
+  ...
+# Subtest: Level 3 gallery shortcut is reciprocal, preserves former routes and stair gate
+ok 42 - Level 3 gallery shortcut is reciprocal, preserves former routes and stair gate
+  ---
+  duration_ms: 0.14892
+  type: 'test'
+  ...
+# Subtest: draft submission distinguishes accurate original trace from missing amendment without changing the saved carriage
+ok 43 - draft submission distinguishes accurate original trace from missing amendment without changing the saved carriage
+  ---
+  duration_ms: 0.516533
+  type: 'test'
+  ...
+# Subtest: optional archive cabinet selects, rejects wrong register, releases correct drawer; older discoveries migrate
+ok 44 - optional archive cabinet selects, rejects wrong register, releases correct drawer; older discoveries migrate
+  ---
+  duration_ms: 0.621187
+  type: 'test'
+  ...
+# Subtest: prerequisites are distinct from numerical failure
+ok 45 - prerequisites are distinct from numerical failure
+  ---
+  duration_ms: 0.458838
+  type: 'test'
+  ...
+# Subtest: workshop requires registration before securing both keepers, then releases optional record
+ok 46 - workshop requires registration before securing both keepers, then releases optional record
+  ---
+  duration_ms: 0.252974
+  type: 'test'
+  ...
+# Subtest: optional signal, float and vault mechanisms are bounded, repeatable and require visible room visit
+ok 47 - optional signal, float and vault mechanisms are bounded, repeatable and require visible room visit
+  ---
+  duration_ms: 0.380922
+  type: 'test'
+  ...
+# Subtest: optional aids migrate from prior versions without losing evidence or imposing main route gates
+ok 48 - optional aids migrate from prior versions without losing evidence or imposing main route gates
+  ---
+  duration_ms: 0.334013
+  type: 'test'
+  ...
+# Subtest: certification and archive use single integrated photo mechanisms with state-linked movement
+ok 49 - certification and archive use single integrated photo mechanisms with state-linked movement
+  ---
+  duration_ms: 20.632037
+  type: 'test'
+  ...
+# Subtest: legacy migration and stable envelope preserve Chapter 4 progress
+ok 50 - legacy migration and stable envelope preserve Chapter 4 progress
+  ---
+  duration_ms: 4.375035
+  type: 'test'
+  ...
+# Subtest: checkpoint reader rejects unknown areas, invalid views, and impossible routes
+ok 51 - checkpoint reader rejects unknown areas, invalid views, and impossible routes
+  ---
+  duration_ms: 1.608828
+  type: 'test'
+  ...
+# Subtest: retired station stops migrate to the playable destinations and retain their origin
+ok 52 - retired station stops migrate to the playable destinations and retain their origin
+  ---
+  duration_ms: 0.29077
+  type: 'test'
+  ...
+# Subtest: all 16 switchboard configurations: one continuous loop through the load
+ok 53 - all 16 switchboard configurations: one continuous loop through the load
+  ---
+  duration_ms: 4.098226
+  type: 'test'
+  ...
+# Subtest: both alternatives wire back into each downstream junction, with one internal open contact
+ok 54 - both alternatives wire back into each downstream junction, with one internal open contact
+  ---
+  duration_ms: 0.367704
+  type: 'test'
+  ...
+# Subtest: standalone prototype embeds the exact tested model
+ok 55 - standalone prototype embeds the exact tested model
+  ---
+  duration_ms: 0.579136
+  type: 'test'
+  ...
+# Subtest: exact approved maze geometry, exactly one closed route, and no authoring solution included in model
+ok 56 - exact approved maze geometry, exactly one closed route, and no authoring solution included in model
+  ---
+  duration_ms: 13.924074
+  type: 'test'
+  ...
+# Subtest: maze latch requires live continuity, remains locked after success, wrong states fail validation
+ok 57 - maze latch requires live continuity, remains locked after success, wrong states fail validation
+  ---
+  duration_ms: 1.627084
+  type: 'test'
+  ...
+# Subtest: signed traverse sums, elevation cancellation, amended displacement and component-by-component trial
+ok 58 - signed traverse sums, elevation cancellation, amended displacement and component-by-component trial
+  ---
+  duration_ms: 1.11003
+  type: 'test'
+  ...
+# Subtest: checkpoint stages enforce no premature notebook or traverse and ground landing requires valid receipt
+ok 59 - checkpoint stages enforce no premature notebook or traverse and ground landing requires valid receipt
+  ---
+  duration_ms: 20.033692
+  type: 'test'
+  ...
+# Subtest: old two-investigation checkpoint upgrades without changing earned evidence
+ok 60 - old two-investigation checkpoint upgrades without changing earned evidence
+  ---
+  duration_ms: 5.29901
+  type: 'test'
+  ...
+# Subtest: verified legacy ABC save and all reordered saves retain the same evidence and stair access
+ok 61 - verified legacy ABC save and all reordered saves retain the same evidence and stair access
+  ---
+  duration_ms: 3.578478
+  type: 'test'
+  ...
+# Subtest: clock and divider render photographic moving components without duplicate apparatus photos
+ok 62 - clock and divider render photographic moving components without duplicate apparatus photos
+  ---
+  duration_ms: 15.641222
+  type: 'test'
+  ...
+# Subtest: all 42 rooms remain; exactly 12 obsolete clue hotspots removed and surviving targets unique
+ok 63 - all 42 rooms remain; exactly 12 obsolete clue hotspots removed and surviving targets unique
+  ---
+  duration_ms: 4.21593
+  type: 'test'
+  ...
+# Subtest: revised notes keep distinct data, conventions and narrative evidence
+ok 64 - revised notes keep distinct data, conventions and narrative evidence
+  ---
+  duration_ms: 1.05612
+  type: 'test'
+  ...
+# Subtest: older journal discoveries survive; rename only the workshop record and refresh only discovered revised clues
+ok 65 - older journal discoveries survive; rename only the workshop record and refresh only discovered revised clues
+  ---
+  duration_ms: 2.640972
+  type: 'test'
+  ...
+# Subtest: two voices preserve the disputed sequence without spoiling later destinations
+ok 66 - two voices preserve the disputed sequence without spoiling later destinations
+  ---
+  duration_ms: 2.637687
+  type: 'test'
+  ...
+# Subtest: all eight statues remain optional and point at evidence rather than a new lock
+ok 67 - all eight statues remain optional and point at evidence rather than a new lock
+  ---
+  duration_ms: 0.353042
+  type: 'test'
+  ...
+# Subtest: certification office and closed optional passages follow the fixed door assignments
+ok 68 - certification office and closed optional passages follow the fixed door assignments
+  ---
+  duration_ms: 1.672611
+  type: 'test'
+  ...
+# Subtest: photographic discovery faces use physical state, keep hidden records and distinct carried tag
+ok 69 - photographic discovery faces use physical state, keep hidden records and distinct carried tag
+  ---
+  duration_ms: 5.279701
+  type: 'test'
+  ...
+# Subtest: every discovery room has three local clues, a registered scene and reciprocal connection
+ok 70 - every discovery room has three local clues, a registered scene and reciprocal connection
+  ---
+  duration_ms: 1.302344
+  type: 'test'
+  ...
+# Subtest: discovery flags remain compatible with old checkpoints and reject impossible records
+ok 71 - discovery flags remain compatible with old checkpoints and reject impossible records
+  ---
+  duration_ms: 0.339912
+  type: 'test'
+  ...
+# Subtest: document helper preserves decimal values and escapes text in generated book spread
+ok 72 - document helper preserves decimal values and escapes text in generated book spread
+  ---
+  duration_ms: 2.192339
+  type: 'test'
+  ...
+# Subtest: merged release retains discovery module, generated document assets and invisible clue hotspots
+ok 73 - merged release retains discovery module, generated document assets and invisible clue hotspots
+  ---
+  duration_ms: 3.295098
+  type: 'test'
+  ...
+# Subtest: worn note variants are bundled and tied to fixed clue locations
+ok 74 - worn note variants are bundled and tied to fixed clue locations
+  ---
+  duration_ms: 1.67174
+  type: 'test'
+  ...
+# Subtest: explicit margin notes become separate accessible asides; author and date survive
+ok 75 - explicit margin notes become separate accessible asides; author and date survive
+  ---
+  duration_ms: 1.589198
+  type: 'test'
+  ...
+# Subtest: early note rendering is separated from canonical evidence strings and press retains physical controls
+ok 76 - early note rendering is separated from canonical evidence strings and press retains physical controls
+  ---
+  duration_ms: 0.246864
+  type: 'test'
+  ...
+# Subtest: portal is the fourth optional loupe mark and writes only Arrival Hall evidence
+ok 77 - portal is the fourth optional loupe mark and writes only Arrival Hall evidence
+  ---
+  duration_ms: 4.372572
+  type: 'test'
+  ...
+# Subtest: new competing annotations preserve practical clues and keep facts separate from the cause
+ok 78 - new competing annotations preserve practical clues and keep facts separate from the cause
+  ---
+  duration_ms: 0.527339
+  type: 'test'
+  ...
+# Subtest: historical records keep their gates, record type and frequency
+ok 79 - historical records keep their gates, record type and frequency
+  ---
+  duration_ms: 2.047465
+  type: 'test'
+  ...
+# Subtest: finale requires actual tower arrival, filters inspected records and offers non-destructive exit
+ok 80 - finale requires actual tower arrival, filters inspected records and offers non-destructive exit
+  ---
+  duration_ms: 0.358139
+  type: 'test'
+  ...
+# Subtest: every authored secondary evidence entry has a context and physical subject, with unchanged live text
+ok 81 - every authored secondary evidence entry has a context and physical subject, with unchanged live text
+  ---
+  duration_ms: 3.203594
+  type: 'test'
+  ...
+# Subtest: all nine composed folios have an accessible diagram and separate paper and ink assets
+ok 82 - all nine composed folios have an accessible diagram and separate paper and ink assets
+  ---
+  duration_ms: 2.748541
+  type: 'test'
+  ...
+# Subtest: mounted lever forwards completed drags and keyboard activation exactly once to original action
+ok 83 - mounted lever forwards completed drags and keyboard activation exactly once to original action
+  ---
+  duration_ms: 1.33348
+  type: 'test'
+  ...
+# Subtest: photo vault bolt and ticket mouth support real state-linked mechanical parts
+ok 84 - photo vault bolt and ticket mouth support real state-linked mechanical parts
+  ---
+  duration_ms: 2.153061
+  type: 'test'
+  ...
+# Subtest: record surfaces avoid duplicate placeholders and preserve the inspection loupe
+ok 85 - record surfaces avoid duplicate placeholders and preserve the inspection loupe
+  ---
+  duration_ms: 6.312538
+  type: 'test'
+  ...
+# Subtest: both survey datasets give independently calculated projection, included angle, dot and oriented area
+ok 86 - both survey datasets give independently calculated projection, included angle, dot and oriented area
+  ---
+  duration_ms: 2.251226
+  type: 'test'
+  ...
+# Subtest: ordered comparator rejects each wrong register, swapped arms, nonfinite and invalid precision
+ok 87 - ordered comparator rejects each wrong register, swapped arms, nonfinite and invalid precision
+  ---
+  duration_ms: 0.316618
+  type: 'test'
+  ...
+# Subtest: old verified traverse migrates with no loss; ground path and backtracking are reciprocal
+ok 88 - old verified traverse migrates with no loss; ground path and backtracking are reciprocal
+  ---
+  duration_ms: 6.089178
+  type: 'test'
+  ...
+# Subtest: ground checkpoint gates reject forged verification or premature departure
+ok 89 - ground checkpoint gates reject forged verification or premature departure
+  ---
+  duration_ms: 6.430081
+  type: 'test'
+  ...
+# Subtest: ground rooms and comparator state cannot bypass previous investigation or the gated road
+ok 90 - ground rooms and comparator state cannot bypass previous investigation or the gated road
+  ---
+  duration_ms: 1.726481
+  type: 'test'
+  ...
+# Subtest: four-significant-digit reductions agree for both historical datasets and both calculation routes
+ok 91 - four-significant-digit reductions agree for both historical datasets and both calculation routes
+  ---
+  duration_ms: 0.393641
+  type: 'test'
+  ...
+# Subtest: either seating order preserves other arm and register state; repeat is idempotent
+ok 92 - either seating order preserves other arm and register state; repeat is idempotent
+  ---
+  duration_ms: 0.281355
+  type: 'test'
+  ...
+# Subtest: typed ticket readers reject wrong, missing, or unverified certificates; insertion is nonconsuming
+ok 93 - typed ticket readers reject wrong, missing, or unverified certificates; insertion is nonconsuming
+  ---
+  duration_ms: 0.195118
+  type: 'test'
+  ...
+# Subtest: each stage rejects unmet prerequisites, incorrect guard digits and wrong sign
+ok 94 - each stage rejects unmet prerequisites, incorrect guard digits and wrong sign
+  ---
+  duration_ms: 0.816657
+  type: 'test'
+  ...
+# Subtest: partial reduction and inserted tickets survive checkpoint validation; forged seals fail
+ok 95 - partial reduction and inserted tickets survive checkpoint validation; forged seals fail
+  ---
+  duration_ms: 5.490092
+  type: 'test'
+  ...
+# Subtest: completed v0.2.12 comparison recovers both tickets without inventing historical trials or losing departure
+ok 96 - completed v0.2.12 comparison recovers both tickets without inventing historical trials or losing departure
+  ---
+  duration_ms: 1.022441
+  type: 'test'
+  ...
+# Subtest: P5 signed component calculation retains separate datum, path length and three-figure report
+ok 97 - P5 signed component calculation retains separate datum, path length and three-figure report
+  ---
+  duration_ms: 0.207537
+  type: 'test'
+  ...
+# Subtest: both routes remain available after comparison; optional vault approach returns before collapse, later passage is one way
+ok 98 - both routes remain available after comparison; optional vault approach returns before collapse, later passage is one way
+  ---
+  duration_ms: 16.62104
+  type: 'test'
+  ...
+# Subtest: legacy 0.2.13 comparison checkpoints migrate with empty underground state; forged collapse and premature escape fail
+ok 99 - legacy 0.2.13 comparison checkpoints migrate with empty underground state; forged collapse and premature escape fail
+  ---
+  duration_ms: 2.199129
+  type: 'test'
+  ...
+# Subtest: service hatch feedback matches interlocks and explicit reconsideration preserves surveys
+ok 100 - service hatch feedback matches interlocks and explicit reconsideration preserves surveys
+  ---
+  duration_ms: 7.57942
+  type: 'test'
+  ...
+# Subtest: shaft rotary increments preserve hundredths, signed bounds and full-turn scale
+ok 101 - shaft rotary increments preserve hundredths, signed bounds and full-turn scale
+  ---
+  duration_ms: 0.159045
+  type: 'test'
+  ...
+# Subtest: fixed floor plan has unique coordinates, reciprocal physical doors, and no progress-dependent rerouting
+ok 102 - fixed floor plan has unique coordinates, reciprocal physical doors, and no progress-dependent rerouting
+  ---
+  duration_ms: 4.000291
+  type: 'test'
+  ...
+# Subtest: door movement remains cursor-only and the floor plan is the source for the player map
+ok 103 - door movement remains cursor-only and the floor plan is the source for the player map
+  ---
+  duration_ms: 1.513717
+  type: 'test'
+  ...
+# Subtest: every available room direction has a distinct unobstructed invisible cursor target
+ok 104 - every available room direction has a distinct unobstructed invisible cursor target
+  ---
+  duration_ms: 6.709974
+  type: 'test'
+  ...
+# Subtest: industrial components are registered and generator and tram use one working apparatus
+ok 105 - industrial components are registered and generator and tram use one working apparatus
+  ---
+  duration_ms: 9.823055
+  type: 'test'
+  ...
+# Subtest: generator service tightens the captive screw and runs the coaxial assembly only behind the guard
+ok 106 - generator service tightens the captive screw and runs the coaxial assembly only behind the guard
+  ---
+  duration_ms: 2.665649
+  type: 'test'
+  ...
+# Subtest: visible shaft and stock readings accept the tolerance boundaries and reject other stock
+ok 107 - visible shaft and stock readings accept the tolerance boundaries and reject other stock
+  ---
+  duration_ms: 78.316637
+  type: 'test'
+  ...
+# Subtest: displayed pulse count and service target solve every timer scenario at displayed precision
+ok 108 - displayed pulse count and service target solve every timer scenario at displayed precision
+  ---
+  duration_ms: 0.513498
+  type: 'test'
+  ...
+# Subtest: reference instrument selection uses specified uncertainty rather than resolution
+ok 109 - reference instrument selection uses specified uncertainty rather than resolution
+  ---
+  duration_ms: 0.15562
+  type: 'test'
+  ...
+# Subtest: independent clearance uncertainty uses quadrature and both stated screening limits
+ok 110 - independent clearance uncertainty uses quadrature and both stated screening limits
+  ---
+  duration_ms: 0.293534
+  type: 'test'
+  ...
+# Subtest: final integration eliminates duplicate photo injection and retains four controls on the tram face
+ok 111 - final integration eliminates duplicate photo injection and retains four controls on the tram face
+  ---
+  duration_ms: 1.652913
+  type: 'test'
+  ...
+# Subtest: live caliper and timer loupe use the working SVG and retain the survey chart
+ok 112 - live caliper and timer loupe use the working SVG and retain the survey chart
+  ---
+  duration_ms: 1.577661
+  type: 'test'
+  ...
+# Subtest: repaired clock uses registered photo layers and reduced-motion still
+ok 113 - repaired clock uses registered photo layers and reduced-motion still
+  ---
+  duration_ms: 2.630327
+  type: 'test'
+  ...
+# Subtest: local mechanical beds follow repair, room, mute and visibility without duplicate starts
+ok 114 - local mechanical beds follow repair, room, mute and visibility without duplicate starts
+  ---
+  duration_ms: 284.964101
+  type: 'test'
+  ...
+# Subtest: Chapter 1 source gains improve balance without changing Chapter 4 profiles or saved preferences
+ok 115 - Chapter 1 source gains improve balance without changing Chapter 4 profiles or saved preferences
+  ---
+  duration_ms: 2.010511
+  type: 'test'
+  ...
+# Subtest: distinct tool cues use Effects gain, duck regional music only, cancel scheduled cues when leaving
+ok 116 - distinct tool cues use Effects gain, duck regional music only, cancel scheduled cues when leaving
+  ---
+  duration_ms: 2.185279
+  type: 'test'
+  ...
+# Subtest: unsupported audio has a safe no-op machine interface
+ok 117 - unsupported audio has a safe no-op machine interface
+  ---
+  duration_ms: 1.592533
+  type: 'test'
+  ...
+# Subtest: tower and underground music stay continuous within regions and crossfade on boundary
+ok 118 - tower and underground music stay continuous within regions and crossfade on boundary
+  ---
+  duration_ms: 2.036549
+  type: 'test'
+  ...
+# Subtest: selected imported audio routes, local one-shots and Chapter 4 exclusion
+ok 119 - selected imported audio routes, local one-shots and Chapter 4 exclusion
+  ---
+  duration_ms: 4.42669
+  type: 'test'
+  ...
+# Subtest: shipped recordings load for all nine physical cues and remain excluded from Chapter 4
+ok 120 - shipped recordings load for all nine physical cues and remain excluded from Chapter 4
+  ---
+  duration_ms: 6.428749
+  type: 'test'
+  ...
+# Subtest: production beds cover every tower room, stay continuous across floors and exclude other chapters
+ok 121 - production beds cover every tower room, stay continuous across floors and exclude other chapters
+  ---
+  duration_ms: 8.731352
+  type: 'test'
+  ...
+# Subtest: rapid tower region reversals retire an older fade before starting another
+ok 122 - rapid tower region reversals retire an older fade before starting another
+  ---
+  duration_ms: 2.100804
+  type: 'test'
+  ...
+# Subtest: Photographic arrival door bounds agree with reviewed registration and preserve every fixed route
+ok 123 - Photographic arrival door bounds agree with reviewed registration and preserve every fixed route
+  ---
+  duration_ms: 2.384003
+  type: 'test'
+  ...
+# Subtest: Four arrival art candidates match provenance and cannot be overwritten by the illustration generator
+ok 124 - Four arrival art candidates match provenance and cannot be overwritten by the illustration generator
+  ---
+  duration_ms: 2.818044
+  type: 'test'
+  ...
+# Subtest: Photographic part skins remain inside existing model-linked wheel and carriage groups; ledger and manifest agree
+ok 125 - Photographic part skins remain inside existing model-linked wheel and carriage groups; ledger and manifest agree
+  ---
+  duration_ms: 6.000696
+  type: 'test'
+  ...
+# Subtest: all 20 supplied sources are registered, measured, hash-verifiable and used by museum mixer
+ok 126 - all 20 supplied sources are registered, measured, hash-verifiable and used by museum mixer
+  ---
+  duration_ms: 13.947419
+  type: 'test'
+  ...
+# Subtest: all 17 Museum rooms and eleven railway phases get appropriate distinct beds; score survives same region
+ok 127 - all 17 Museum rooms and eleven railway phases get appropriate distinct beds; score survives same region
+  ---
+  duration_ms: 19.908517
+  type: 'test'
+  ...
+# Subtest: projector playback, cut and cancellation restore same background score; motion ducks score and stops
+ok 128 - projector playback, cut and cancellation restore same background score; motion ducks score and stops
+  ---
+  duration_ms: 8.475434
+  type: 'test'
+  ...
+# Subtest: independent persisted bus controls, output ceiling, bounded effects and rapid cancellation
+ok 129 - independent persisted bus controls, output ceiling, bounded effects and rapid cancellation
+  ---
+  duration_ms: 8.468924
+  type: 'test'
+  ...
+# Subtest: reduced motion skips travel/film audio and stale loads; previous chapters remain on legacy path
+ok 130 - reduced motion skips travel/film audio and stale loads; previous chapters remain on legacy path
+  ---
+  duration_ms: 26.260854
+  type: 'test'
+  ...
+# Subtest: coastal music fades during the last sixth of travel, cancels at arrival, and resets for replay
+ok 131 - coastal music fades during the last sixth of travel, cancels at arrival, and resets for replay
+  ---
+  duration_ms: 6.850213
+  type: 'test'
+  ...
+# Subtest: optical cues cannot overlap at pointer sampling rate and shuttle has a quiet moving bed
+ok 132 - optical cues cannot overlap at pointer sampling rate and shuttle has a quiet moving bed
+  ---
+  duration_ms: 8.096774
+  type: 'test'
+  ...
+# Subtest: both railway legs retain stationary cabin, continuous clipped scenic layers and defined endpoints
+ok 133 - both railway legs retain stationary cabin, continuous clipped scenic layers and defined endpoints
+  ---
+  duration_ms: 4.44621
+  type: 'test'
+  ...
+# Subtest: registered railway targets are in-frame and non-overlapping; signal lamp reflects release
+ok 134 - registered railway targets are in-frame and non-overlapping; signal lamp reflects release
+  ---
+  duration_ms: 1.395041
+  type: 'test'
+  ...
+# Subtest: historical reel has bounded sepia insert and retains the original final archival map
+ok 135 - historical reel has bounded sepia insert and retains the original final archival map
+  ---
+  duration_ms: 0.633336
+  type: 'test'
+  ...
+# Subtest: Photographic departure layer is registered and engaged during travel
+ok 136 - Photographic departure layer is registered and engaged during travel
+  ---
+  duration_ms: 0.295016
+  type: 'test'
+  ...
+# Subtest: Every illustrated leaf has one canonical text, one image surface and a responsive alternative without a disclosure step
+ok 137 - Every illustrated leaf has one canonical text, one image surface and a responsive alternative without a disclosure step
+  ---
+  duration_ms: 2.284055
+  type: 'test'
+  ...
+# Subtest: Dispatch exit is a registered directional action independent of the historical evidence popup and uses the existing gate
+ok 138 - Dispatch exit is a registered directional action independent of the historical evidence popup and uses the existing gate
+  ---
+  duration_ms: 0.680014
+  type: 'test'
+  ...
+# Subtest: P3 analytic free fall, signed velocity, independently quantized clocks and no motion after contact
+ok 139 - P3 analytic free fall, signed velocity, independently quantized clocks and no motion after contact
+  ---
+  duration_ms: 1.341052
+  type: 'test'
+  ...
+# Subtest: P3 mechanical interlocks and one clock cannot substitute for both
+ok 140 - P3 mechanical interlocks and one clock cannot substitute for both
+  ---
+  duration_ms: 1.426188
+  type: 'test'
+  ...
+# Subtest: P3 detents independent, exact, signed, bounded; rounded-clock velocity is rejected
+ok 141 - P3 detents independent, exact, signed, bounded; rounded-clock velocity is rejected
+  ---
+  duration_ms: 0.40636
+  type: 'test'
+  ...
+# Subtest: All three entries reach P3 independently; no optional-note gate; physical ticket is unique
+ok 142 - All three entries reach P3 independently; no optional-note gate; physical ticket is unique
+  ---
+  duration_ms: 0.743499
+  type: 'test'
+  ...
+# Subtest: Legacy P1/P2 checkpoint receives fresh P3 without credit; forged P3 rejected
+ok 143 - Legacy P1/P2 checkpoint receives fresh P3 without credit; forged P3 rejected
+  ---
+  duration_ms: 2.308371
+  type: 'test'
+  ...
+# Subtest: Partial drop state survives checkpoint; reopening shield invalidates trial and clock readiness
+ok 144 - Partial drop state survives checkpoint; reopening shield invalidates trial and clock readiness
+  ---
+  duration_ms: 0.476844
+  type: 'test'
+  ...
+# Subtest: P1 runtime matches independent reference throughout outward, dwell and return
+ok 145 - P1 runtime matches independent reference throughout outward, dwell and return
+  ---
+  duration_ms: 1.715355
+  type: 'test'
+  ...
+# Subtest: P2 current trace and certificate match independent motion and secant
+ok 146 - P2 current trace and certificate match independent motion and secant
+  ---
+  duration_ms: 0.353072
+  type: 'test'
+  ...
+# Subtest: P3 independent analytic reference agrees with actual free fall, first contact and clocks
+ok 147 - P3 independent analytic reference agrees with actual free fall, first contact and clocks
+  ---
+  duration_ms: 6.9842
+  type: 'test'
+  ...
+# Subtest: P4 independent analytic reference agrees with all cam detents and original/corrected certificate
+ok 148 - P4 independent analytic reference agrees with all cam detents and original/corrected certificate
+  ---
+  duration_ms: 4.060099
+  type: 'test'
+  ...
+# Subtest: Four gallery masters retain their reviewed registration and hashes
+ok 149 - Four gallery masters retain their reviewed registration and hashes
+  ---
+  duration_ms: 8.508353
+  type: 'test'
+  ...
+# Subtest: Incline contract exact indexed positions and covered v(2); analytic motion limited to 3 s
+ok 150 - Incline contract exact indexed positions and covered v(2); analytic motion limited to 3 s
+  ---
+  duration_ms: 1.652432
+  type: 'test'
+  ...
+# Subtest: Every one of 1728 optical poses: only approved physical receiver path, initial dark
+ok 151 - Every one of 1728 optical poses: only approved physical receiver path, initial dark
+  ---
+  duration_ms: 17.975811
+  type: 'test'
+  ...
+# Subtest: P2 accessible independently of P1 from both routes; valid partial and completed states
+ok 152 - P2 accessible independently of P1 from both routes; valid partial and completed states
+  ---
+  duration_ms: 2.94373
+  type: 'test'
+  ...
+# Subtest: Keeper, cover, observation, crank and read gates; no clue or premature credit
+ok 153 - Keeper, cover, observation, crank and read gates; no clue or premature credit
+  ---
+  duration_ms: 0.426411
+  type: 'test'
+  ...
+# Subtest: Signed exact detents, mismatch and invalidation, independent wheels and bounded settings
+ok 154 - Signed exact detents, mismatch and invalidation, independent wheels and bounded settings
+  ---
+  duration_ms: 0.518767
+  type: 'test'
+  ...
+# Subtest: Strict validation rejects forged P2 state and legacy checkpoints migrate without credit
+ok 155 - Strict validation rejects forged P2 state and legacy checkpoints migrate without credit
+  ---
+  duration_ms: 2.388811
+  type: 'test'
+  ...
+# Subtest: New photographic incline plate uses inspected prop bounds and no overlapping targets
+ok 156 - New photographic incline plate uses inspected prop bounds and no overlapping targets
+  ---
+  duration_ms: 3.951399
+  type: 'test'
+  ...
+# Subtest: Ink studies remain limited to the four approved existing notes
+ok 157 - Ink studies remain limited to the four approved existing notes
+  ---
+  duration_ms: 1.517572
+  type: 'test'
+  ...
+# Subtest: Photograph-derived material definitions are local and namespaced
+ok 158 - Photograph-derived material definitions are local and namespaced
+  ---
+  duration_ms: 4.790508
+  type: 'test'
+  ...
+# Subtest: Museum runtime topology equals approved 17-room map; all reciprocal and both approaches reach 16 accessible rooms
+ok 159 - Museum runtime topology equals approved 17-room map; all reciprocal and both approaches reach 16 accessible rooms
+  ---
+  duration_ms: 5.058224
+  type: 'test'
+  ...
+# Subtest: Exact analytic shunt, dwell and reversal; raw means retained and comparator quantizes once
+ok 160 - Exact analytic shunt, dwell and reversal; raw means retained and comparator quantizes once
+  ---
+  duration_ms: 0.860992
+  type: 'test'
+  ...
+# Subtest: All 16 switch poses checked by connectivity; separate isolator gate and locked switches
+ok 161 - All 16 switch poses checked by connectivity; separate isolator gate and locked switches
+  ---
+  duration_ms: 0.932338
+  type: 'test'
+  ...
+# Subtest: Registers require exact quantized ticks, equivalent formatting accepted, not rounded extra digits
+ok 162 - Registers require exact quantized ticks, equivalent formatting accepted, not rounded extra digits
+  ---
+  duration_ms: 0.317369
+  type: 'test'
+  ...
+# Subtest: Premature actions cannot reveal strip, seat datum or certify; observation and reading separately required
+ok 163 - Premature actions cannot reveal strip, seat datum or certify; observation and reading separately required
+  ---
+  duration_ms: 0.594428
+  type: 'test'
+  ...
+# Subtest: Every incorrect prediction rejects; changed register invalidates trial; ticket is collected once
+ok 164 - Every incorrect prediction rejects; changed register invalidates trial; ticket is collected once
+  ---
+  duration_ms: 6.026895
+  type: 'test'
+  ...
+# Subtest: Checkpoint round trips partial and complete states; rejects forged evidence, ticket, visit, dispatch, progression and trial
+ok 165 - Checkpoint round trips partial and complete states; rejects forged evidence, ticket, visit, dispatch, progression and trial
+  ---
+  duration_ms: 8.319874
+  type: 'test'
+  ...
+# Subtest: Departure discriminator requires current committed route and correct boundary; historical claims cannot authorize entry
+ok 166 - Departure discriminator requires current committed route and correct boundary; historical claims cannot authorize entry
+  ---
+  duration_ms: 0.492729
+  type: 'test'
+  ...
+# Subtest: Whole-unit cylinder detents are independent, signed, bounded and never carry
+ok 167 - Whole-unit cylinder detents are independent, signed, bounded and never carry
+  ---
+  duration_ms: 0.383176
+  type: 'test'
+  ...
+# Subtest: Legacy sealed certificates stay exact; unsealed v1 attempts migrate without credit
+ok 168 - Legacy sealed certificates stay exact; unsealed v1 attempts migrate without credit
+  ---
+  duration_ms: 0.625945
+  type: 'test'
+  ...
+# Subtest: Illustrative escapement alternates pallets and releases one half tooth per beat without frame-dependent accumulation
+ok 169 - Illustrative escapement alternates pallets and releases one half tooth per beat without frame-dependent accumulation
+  ---
+  duration_ms: 3.50555
+  type: 'test'
+  ...
+# Subtest: Decorative wheel motion is signed, stationary during dwell, and reverses on the return path
+ok 170 - Decorative wheel motion is signed, stationary during dwell, and reverses on the return path
+  ---
+  duration_ms: 0.502472
+  type: 'test'
+  ...
+# Subtest: Decorative visual transitions do not introduce new puzzle state; preserve module ownership and reduced-motion rendering
+ok 171 - Decorative visual transitions do not introduce new puzzle state; preserve module ownership and reduced-motion rendering
+  ---
+  duration_ms: 0.46046
+  type: 'test'
+  ...
+# Subtest: Railway coupling and platform require legitimate prior investigation
+ok 172 - Railway coupling and platform require legitimate prior investigation
+  ---
+  duration_ms: 6.400378
+  type: 'test'
+  ...
+# Subtest: All four route states; moving points revokes commissioning; module cannot be lost
+ok 173 - All four route states; moving points revokes commissioning; module cannot be lost
+  ---
+  duration_ms: 4.537465
+  type: 'test'
+  ...
+# Subtest: Wayside review in either order; sign, units, marker and position mistakes rejected
+ok 174 - Wayside review in either order; sign, units, marker and position mistakes rejected
+  ---
+  duration_ms: 1.84113
+  type: 'test'
+  ...
+# Subtest: Checkpoint migration and safe interruption, optional records once, forged arrival rejected
+ok 175 - Checkpoint migration and safe interruption, optional records once, forged arrival rejected
+  ---
+  duration_ms: 4.599266
+  type: 'test'
+  ...
+# Subtest: Return from platform safely recovers module, preserves coupling and commissioning, and permits return to Workshop
+ok 176 - Return from platform safely recovers module, preserves coupling and commissioning, and permits return to Workshop
+  ---
+  duration_ms: 5.559795
+  type: 'test'
+  ...
+# Subtest: All nine railway phases round-trip checkpoints and enforce onward restoration
+ok 177 - All nine railway phases round-trip checkpoints and enforce onward restoration
+  ---
+  duration_ms: 13.953598
+  type: 'test'
+  ...
+# Subtest: Rear crossing is an optional reversible viewpoint; coastal night and onward path require completed railway
+ok 178 - Rear crossing is an optional reversible viewpoint; coastal night and onward path require completed railway
+  ---
+  duration_ms: 3.541313
+  type: 'test'
+  ...
+# Subtest: Hidden wayside reference leaves are optional, locally discoverable, unique and checkpoint-safe
+ok 179 - Hidden wayside reference leaves are optional, locally discoverable, unique and checkpoint-safe
+  ---
+  duration_ms: 2.021467
+  type: 'test'
+  ...
+# Subtest: Wayside displacement units cylinder independently adjusts, preserves checkpoint and rejects wrong prediction
+ok 180 - Wayside displacement units cylinder independently adjusts, preserves checkpoint and rejects wrong prediction
+  ---
+  duration_ms: 5.537403
+  type: 'test'
+  ...
+# Subtest: Wayside cylinder detents skip illegal combinations without carry and remain recoverable at both limits
+ok 181 - Wayside cylinder detents skip illegal combinations without carry and remain recoverable at both limits
+  ---
+  duration_ms: 19.45045
+  type: 'test'
+  ...
+# Subtest: All registered Museum and railway targets remain positive, in-frame and disjoint, including the tall dispatch passage
+ok 182 - All registered Museum and railway targets remain positive, in-frame and disjoint, including the tall dispatch passage
+  ---
+  duration_ms: 1.979455
+  type: 'test'
+  ...
+# Subtest: Both selected cursor positions have distinct labels and the survey arm follows entered components
+ok 183 - Both selected cursor positions have distinct labels and the survey arm follows entered components
+  ---
+  duration_ms: 1.185101
+  type: 'test'
+  ...
+# Subtest: paper displays only the four actual indexed position samples and keeps covered velocity separate
+ok 184 - paper displays only the four actual indexed position samples and keeps covered velocity separate
+  ---
+  duration_ms: 2.418013
+  type: 'test'
+  ...
+# Subtest: Remaining research plates and matched state have registered, nonoverlapping targets and exact master hashes
+ok 185 - Remaining research plates and matched state have registered, nonoverlapping targets and exact master hashes
+  ---
+  duration_ms: 4.620036
+  type: 'test'
+  ...
+# Subtest: Recorder uses registered photographic state layers; original material sources remain archived and shutter retains separate art
+ok 186 - Recorder uses registered photographic state layers; original material sources remain archived and shutter retains separate art
+  ---
+  duration_ms: 3.481715
+  type: 'test'
+  ...
+# Subtest: Four research room assets retain approved master hashes and non-overlapping registered navigation and prop regions
+ok 187 - Four research room assets retain approved master hashes and non-overlapping registered navigation and prop regions
+  ---
+  duration_ms: 4.157443
+  type: 'test'
+  ...
+# Subtest: Keyed collar seats concentrically with the visible socket without changing the eight model detents
+ok 188 - Keyed collar seats concentrically with the visible socket without changing the eight model detents
+  ---
+  duration_ms: 0.991665
+  type: 'test'
+  ...
+# Subtest: Museum visual plates cover every fixed room and each external railway phase; all assets are local and registered
+ok 189 - Museum visual plates cover every fixed room and each external railway phase; all assets are local and registered
+  ---
+  duration_ms: 1.110351
+  type: 'test'
+  ...
+# Subtest: Open dispatch plate, diorama lamp and rail indicators reflect current state without changing scientific model
+ok 190 - Open dispatch plate, diorama lamp and rail indicators reflect current state without changing scientific model
+  ---
+  duration_ms: 0.607208
+  type: 'test'
+  ...
+# Subtest: P4 independent trigger/crossing events, original early and late extended run
+ok 191 - P4 independent trigger/crossing events, original early and late extended run
+  ---
+  duration_ms: 7.182603
+  type: 'test'
+  ...
+# Subtest: P4 ticket prerequisites, wrong slot, no seals from original replay, independent detents
+ok 192 - P4 ticket prerequisites, wrong slot, no seals from original replay, independent detents
+  ---
+  duration_ms: 4.492639
+  type: 'test'
+  ...
+# Subtest: P4 completes from all three entries and legacy P1; original evidence optional
+ok 193 - P4 completes from all three entries and legacy P1; original evidence optional
+  ---
+  duration_ms: 13.423654
+  type: 'test'
+  ...
+# Subtest: P4 partial and finished checkpoint round trip; forged module, source, seal and dispatch rejected
+ok 194 - P4 partial and finished checkpoint round trip; forged module, source, seal and dispatch rejected
+  ---
+  duration_ms: 5.981529
+  type: 'test'
+  ...
+# Subtest: Old checkpoints gain fresh synchronization without automatic credit
+ok 195 - Old checkpoints gain fresh synchronization without automatic credit
+  ---
+  duration_ms: 1.214434
+  type: 'test'
+  ...
+# Subtest: Railway discovery requires an actual current incline run; optional and persistent
+ok 196 - Railway discovery requires an actual current incline run; optional and persistent
+  ---
+  duration_ms: 0.550283
+  type: 'test'
+  ...
+# Subtest: Railway route anchors respect prior journey; animation ends at town, hold does not move train
+ok 197 - Railway route anchors respect prior journey; animation ends at town, hold does not move train
+  ---
+  duration_ms: 0.592115
+  type: 'test'
+  ...
+# Subtest: Seven integrated notebook leaves reuse existing evidence IDs with exact accessible text and registered local art
+ok 198 - Seven integrated notebook leaves reuse existing evidence IDs with exact accessible text and registered local art
+  ---
+  duration_ms: 2.433015
+  type: 'test'
+  ...
+# Subtest: Undercroft manuscript connection requires recovered predecessor evidence; both routes preserve the same puzzle state and old checkpoint format
+ok 199 - Undercroft manuscript connection requires recovered predecessor evidence; both routes preserve the same puzzle state and old checkpoint format
+  ---
+  duration_ms: 8.403758
+  type: 'test'
+  ...
+# Subtest: portal inspection uses three accessible empty mounts integrated in the actual scene
+ok 200 - portal inspection uses three accessible empty mounts integrated in the actual scene
+  ---
+  duration_ms: 1.885677
+  type: 'test'
+  ...
+# Subtest: narrative artwork uses registered live-text material surfaces without changing the evidence categories
+ok 201 - narrative artwork uses registered live-text material surfaces without changing the evidence categories
+  ---
+  duration_ms: 2.831945
+  type: 'test'
+  ...
+# Subtest: vault jacket is a tied file in a real drawer, not a bookshelf; provenance still has its original loupe
+ok 202 - vault jacket is a tied file in a real drawer, not a bookshelf; provenance still has its original loupe
+  ---
+  duration_ms: 3.366394
+  type: 'test'
+  ...
+# Subtest: bearing sign and radians diagnostics reject only the wrong attempted settings, retain prerequisites and exact success
+ok 203 - bearing sign and radians diagnostics reject only the wrong attempted settings, retain prerequisites and exact success
+  ---
+  duration_ms: 0.701206
+  type: 'test'
+  ...
+# Subtest: field summary never fabricates evidence, and records no new progress
+ok 204 - field summary never fabricates evidence, and records no new progress
+  ---
+  duration_ms: 1.295575
+  type: 'test'
+  ...
+# Subtest: journal author filtering applies only to actual attributed claims
+ok 205 - journal author filtering applies only to actual attributed claims
+  ---
+  duration_ms: 2.261361
+  type: 'test'
+  ...
+# Subtest: working guard-digit diagnostic never relaxes the reduction acceptance contract
+ok 206 - working guard-digit diagnostic never relaxes the reduction acceptance contract
+  ---
+  duration_ms: 0.746343
+  type: 'test'
+  ...
+# Subtest: every registered offline asset is present and all static source references are registered
+ok 207 - every registered offline asset is present and all static source references are registered
+  ---
+  duration_ms: 15.168133
+  type: 'test'
+  ...
+# Subtest: offline CSS shares repeated image URLs without altering distinct or one-use assets
+ok 208 - offline CSS shares repeated image URLs without altering distinct or one-use assets
+  ---
+  duration_ms: 1.485795
+  type: 'test'
+  ...
+# Subtest: all manifest assets exist; no stale files are embedded by the offline builder
+ok 209 - all manifest assets exist; no stale files are embedded by the offline builder
+  ---
+  duration_ms: 6.479485
+  type: 'test'
+  ...
+# Subtest: Pantheon signs have scene-aligned transparent inspection targets at the path edges
+ok 210 - Pantheon signs have scene-aligned transparent inspection targets at the path edges
+  ---
+  duration_ms: 7.597576
+  type: 'test'
+  ...
+# Subtest: reproducible and variable investigation codes
+ok 211 - reproducible and variable investigation codes
+  ---
+  duration_ms: 1.69159
+  type: 'test'
+  ...
+# Subtest: survey coordinates and directly measured laboratory speed agree
+ok 212 - survey coordinates and directly measured laboratory speed agree
+  ---
+  duration_ms: 4.498246
+  type: 'test'
+  ...
+# Subtest: all sampled seeds have a solvable descending launch with direct speed rounded to 0.1 m/s
+ok 213 - all sampled seeds have a solvable descending launch with direct speed rounded to 0.1 m/s
+  ---
+  duration_ms: 591.279051
+  type: 'test'
+  ...
+# Subtest: short shot stops at ground and fails; high shot fails
+ok 214 - short shot stops at ground and fails; high shot fails
+  ---
+  duration_ms: 0.319352
+  type: 'test'
+  ...
+# Subtest: ferry cancels current in shore frame
+ok 215 - ferry cancels current in shore frame
+  ---
+  duration_ms: 0.226945
+  type: 'test'
+  ...
+# Subtest: invalid settings rejected
+ok 216 - invalid settings rejected
+  ---
+  duration_ms: 0.303248
+  type: 'test'
+  ...
+# Subtest: survey head locks only at receiver after signed relative travel
+ok 217 - survey head locks only at receiver after signed relative travel
+  ---
+  duration_ms: 3.11992
+  type: 'test'
+  ...
+# Subtest: horizontal test measures flight time and range independently of timer prediction
+ok 218 - horizontal test measures flight time and range independently of timer prediction
+  ---
+  duration_ms: 4.2905
+  type: 'test'
+  ...
+# Subtest: speed bench and final computer accept a consistent measured record for every sampled investigation
+ok 219 - speed bench and final computer accept a consistent measured record for every sampled investigation
+  ---
+  duration_ms: 42.093409
+  type: 'test'
+  ...
+# Subtest: invalid timer and comparator settings are rejected
+ok 220 - invalid timer and comparator settings are rejected
+  ---
+  duration_ms: 0.621429
+  type: 'test'
+  ...
+# Subtest: flight predictions use three significant figures, not decimal places or a fixed tolerance
+ok 221 - flight predictions use three significant figures, not decimal places or a fixed tolerance
+  ---
+  duration_ms: 0.273604
+  type: 'test'
+  ...
+# Subtest: fixed-throttle ferry heading reaches the opposite dock for 10,000 seeds
+ok 222 - fixed-throttle ferry heading reaches the opposite dock for 10,000 seeds
+  ---
+  duration_ms: 30.856464
+  type: 'test'
+  ...
+# Subtest: exhaust every supported launcher, laboratory and ferry parameter combination with displayed precision
+ok 223 - exhaust every supported launcher, laboratory and ferry parameter combination with displayed precision
+  ---
+  duration_ms: 0.699093
+  type: 'test'
+  ...
+# Subtest: three-significant-figure measurements reproduce the true speed without hidden digits
+ok 224 - three-significant-figure measurements reproduce the true speed without hidden digits
+  ---
+  duration_ms: 0.261066
+  type: 'test'
+  ...
+# Subtest: all nine roof targets accept the nearest 0.01 s and reject a neighboring setting
+ok 225 - all nine roof targets accept the nearest 0.01 s and reject a neighboring setting
+  ---
+  duration_ms: 0.328886
+  type: 'test'
+  ...
+# Subtest: every seeded buoy position has a signed, verifiable three-dimensional displacement
+ok 226 - every seeded buoy position has a signed, verifiable three-dimensional displacement
+  ---
+  duration_ms: 0.718531
+  type: 'test'
+  ...
+# Subtest: projection plaque includes colored head-to-tail arrows and readable registration rails in an inset
+ok 227 - projection plaque includes colored head-to-tail arrows and readable registration rails in an inset
+  ---
+  duration_ms: 2.210867
+  type: 'test'
+  ...
+# Subtest: all live diagram plates retain inset surfaces and optional loupe hooks
+ok 228 - all live diagram plates retain inset surfaces and optional loupe hooks
+  ---
+  duration_ms: 0.537915
+  type: 'test'
+  ...
+# Subtest: scrap evidence uses an opaque center and intrinsic-height border-image, not a fixed paper texture
+ok 229 - scrap evidence uses an opaque center and intrinsic-height border-image, not a fixed paper texture
+  ---
+  duration_ms: 1.758869
+  type: 'test'
+  ...
+# Subtest: Unit I core state is empty, old checkpoints migrate, forged cores are rejected
+ok 230 - Unit I core state is empty, old checkpoints migrate, forged cores are rejected
+  ---
+  duration_ms: 1.067257
+  type: 'test'
+  ...
+# Subtest: new lore keys preserve older observed records without duplicating current inspections
+ok 231 - new lore keys preserve older observed records without duplicating current inspections
+  ---
+  duration_ms: 0.4194
+  type: 'test'
+  ...
+# Subtest: blocked action dialog opens once, preserves content and restores focus on close
+ok 232 - blocked action dialog opens once, preserves content and restores focus on close
+  ---
+  duration_ms: 1.79991
+  type: 'test'
+  ...
+# Subtest: only tagged failed submissions open the shared dialog; successful and numerical trials remain inline
+ok 233 - only tagged failed submissions open the shared dialog; successful and numerical trials remain inline
+  ---
+  duration_ms: 1.359669
+  type: 'test'
+  ...
+# Subtest: certification press explains every incomplete interlock and only permits all three prerequisites
+ok 234 - certification press explains every incomplete interlock and only permits all three prerequisites
+  ---
+  duration_ms: 1.514769
+  type: 'test'
+  ...
+# Subtest: all 8000 discrete three-mirror geometries have exactly one receiver-reaching route
+ok 235 - all 8000 discrete three-mirror geometries have exactly one receiver-reaching route
+  ---
+  duration_ms: 49.150967
+  type: 'test'
+  ...
+# Subtest: direct manipulation snaps positions and orientations; shutter lock preserves solved geometry
+ok 236 - direct manipulation snaps positions and orientations; shutter lock preserves solved geometry
+  ---
+  duration_ms: 0.45332
+  type: 'test'
+  ...
+# Subtest: migration preserves completed two-mirror latch and untouched Crown checkpoint
+ok 237 - migration preserves completed two-mirror latch and untouched Crown checkpoint
+  ---
+  duration_ms: 1.880379
+  type: 'test'
+  ...
+# Subtest: series routing selectors have exactly one powered path; each wrong throw stops at an insulated post
+ok 238 - series routing selectors have exactly one powered path; each wrong throw stops at an insulated post
+  ---
+  duration_ms: 0.417747
+  type: 'test'
+  ...
+# Subtest: a completed v0.2.05 bearing checkpoint remains fully valid after the optical upgrade
+ok 239 - a completed v0.2.05 bearing checkpoint remains fully valid after the optical upgrade
+  ---
+  duration_ms: 1.009652
+  type: 'test'
+  ...
+# Subtest: numeric release parser accepts canonical versions and pads only display patch
+ok 240 - numeric release parser accepts canonical versions and pads only display patch
+  ---
+  duration_ms: 11.798494
+  type: 'test'
+  ...
+# Subtest: release metadata matches current version and Pages release-note format
+ok 241 - release metadata matches current version and Pages release-note format
+  ---
+  duration_ms: 2.324775
+  type: 'test'
+  ...
+# Subtest: room motion uses registered photographic strips, only when powered and motion is enabled
+ok 242 - room motion uses registered photographic strips, only when powered and motion is enabled
+  ---
+  duration_ms: 4.042424
+  type: 'test'
+  ...
+# Subtest: locked room exits remain discoverable and report a prerequisite without changing the route
+ok 243 - locked room exits remain discoverable and report a prerequisite without changing the route
+  ---
+  duration_ms: 0.566828
+  type: 'test'
+  ...
+# Subtest: clock hall and fitting workshop use dedicated larger square images and legacy scenes retain native framing
+ok 244 - clock hall and fitting workshop use dedicated larger square images and legacy scenes retain native framing
+  ---
+  duration_ms: 2.698487
+  type: 'test'
+  ...
+# Subtest: transition artwork preserves recovered native detail and avoids stretched legacy landscapes
+ok 245 - transition artwork preserves recovered native detail and avoids stretched legacy landscapes
+  ---
+  duration_ms: 2.759729
+  type: 'test'
+  ...
+# Subtest: real service key is shared and cabinet keeps the collectible inside a stable hinged recess
+ok 246 - real service key is shared and cabinet keeps the collectible inside a stable hinged recess
+  ---
+  duration_ms: 2.854167
+  type: 'test'
+  ...
+# Subtest: keeper follows pointer, rejects wrong direction and incomplete stroke, and commits exactly once
+ok 247 - keeper follows pointer, rejects wrong direction and incomplete stroke, and commits exactly once
+  ---
+  duration_ms: 2.424572
+  type: 'test'
+  ...
+# Subtest: vault cannot re-engage keepers once lid opened; incomplete records remain distinct
+ok 248 - vault cannot re-engage keepers once lid opened; incomplete records remain distinct
+  ---
+  duration_ms: 5.515139
+  type: 'test'
+  ...
+# Subtest: live survey folio draws exact H vector from data with a single equal-axis scale
+ok 249 - live survey folio draws exact H vector from data with a single equal-axis scale
+  ---
+  duration_ms: 1.564412
+  type: 'test'
+  ...
+# Subtest: nailed-paper trail markers are distinct from statue inscriptions and retain evidence IDs
+ok 250 - nailed-paper trail markers are distinct from statue inscriptions and retain evidence IDs
+  ---
+  duration_ms: 2.269103
+  type: 'test'
+  ...
+# Subtest: square landing keeps direct physical hotspots, without the placeholder overlay, and preserves the tram return link
+ok 251 - square landing keeps direct physical hotspots, without the placeholder overlay, and preserves the tram return link
+  ---
+  duration_ms: 0.586717
+  type: 'test'
+  ...
+1..251
+# tests 251
+# suites 0
+# pass 251
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2373.612918
