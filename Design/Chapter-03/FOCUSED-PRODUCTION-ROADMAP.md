@@ -15,8 +15,10 @@ Install and register Research Library, Carriage Archive, Inventor’s Workshop a
 ## v0.3.23 — Chapter 3 Scene-Based Sound Engineering (implemented; listening acceptance pending)
 Dedicated audio release: all 20 supplied recordings, isolated 25-scene mixer, synchronized sound events and cinematics, preserved 10/20/5% defaults with 0.20 digital peak ceiling. Original music and field recording preparation ledger, actual browser audio verification. Remaining art moved forward; subjective listening and retiming remain acceptance requirements.
 
-## v0.3.24 — Research Rooms and Scientific Apparatuses, Part II
-Finish Motion Recording Room, Vertical Motion Laboratory, Timing Chamber and Dispatch Office. Matched timing-door states and final photographic close-ups/layers. Keep live scientific geometry and audio hooks; inspect native detail and architectural sightlines.
+## v0.3.24 — Research Rooms, Scientific Apparatuses and Vale’s Notebook Leaves (implemented; final visual acceptance pending)
+Four remaining photographic-style room candidates, matched timing-door composite and recorder/shutter photographic material detail integrated. All 17 primary Museum candidates now installed. Keep live scientific geometry and audio hooks; inspect native detail and architectural sightlines, and finish fully photographic close-ups during mechanical finishing where practical.
+
+Integrate the prepared Vale notebook patch (see `VALE-NOTEBOOK-324.md`): five discoverable, Python-composed manuscript leaves using existing clue IDs; an undercroft-specific field observation derived only from validated recovered predecessor evidence; responsive readable transcripts and journal reinspection. Preserve common investigations and both arrival routes, no auto-discovery or new gates. Verify the five existing hotspots against the finished photographic research-room/wayside plates as those are installed. The notebook work is integrated into the cumulative v0.3.24.
 
 ## v0.3.25 — Railway Environments and Cinematics
 Photographic railway environments, historical reel, both travel legs, Pantheon statues, wayside review and coastal town station. Preserve interruption, review mechanics, lore and geography. Retune cue timing and fades against any new cinematic length using the v0.3.23 mixer and supplied music, not a new score.

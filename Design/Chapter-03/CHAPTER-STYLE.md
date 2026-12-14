@@ -27,3 +27,6 @@ Follow [MEASUREMENT-STANDARD](MEASUREMENT-STANDARD.md). Engraved scale ticks, cl
 
 ### Supporting relay artwork
 Draw actual contact geometry and live beam paths on physical brass hardware. A visible receiver and separate mechanical actuator are mandatory. Keep the circuit selectors dispersed, the three mirrors on separate guides, and all essential observations inaccessible until their respective gate releases. See SUPPORTING-PUZZLES.md.
+
+## v0.3.24 — Vale's integrated manuscript leaves
+Use the Chapter 2 paper texture, bundled manuscript hand, brown ink, construction lines and hatching. Compose text and scientifically correct schematic diagrams together with Python/Matplotlib; explicitly distinguish non-scale sketches from calibrated experimental records. Keep a selectable live transcript and descriptive alternative text, and make it readily readable on phones. Use first-person scientific reasoning, not developer instructions. Previously discovered leaves are available in the Research Journal; do not introduce duplicate records or extra gates. See `VALE-NOTEBOOK-324.md` and the reproducible script `scripts/compose-vale-museum-notebooks.py`.

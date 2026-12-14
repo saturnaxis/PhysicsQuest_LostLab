@@ -1,0 +1,47 @@
+{
+  "MO-C21": {
+    "slug": "datum-motion",
+    "title": "Concerning origins & motion",
+    "alt": "Ink study comparing independent passage and rail origins, with a straight and a curved position trace.",
+    "notes": [
+      "The passage survey has its own datum. I cannot carry its coordinates over to this rail without a common reference.",
+      "For steady motion, equal times give equal signed changes of position. A curved trace betrays a change of velocity; a secant gives the mean over the interval."
+    ]
+  },
+  "MO-C05": {
+    "slug": "trace-slopes",
+    "title": "On the reading of traces",
+    "alt": "Position-time curve with a secant and tangent, and a linear velocity-time graph with a slope triangle.",
+    "notes": [
+      "The secant of x(t) gives the mean velocity. Its tangent gives the velocity at an instant. On the velocity trace, a = Δv/Δt.",
+      "For constant acceleration, v = v₀ + at and x = x₀ + v₀t + ½at². For the current strip I marked 1 s and 3 s for comparison; the tangent at 2 s remains covered."
+    ]
+  },
+  "MO-C09": {
+    "slug": "fall-reference",
+    "title": "On the fall of a body",
+    "alt": "Guarded vertical frame with release origin, upward positive axis, downward gravity arrow and catch plane.",
+    "notes": [
+      "I take the release point as the origin, with upward positive. From rest, neglecting air resistance, y − y₀ = ½aᵧt², vᵧ = aᵧt, and aᵧ = −g.",
+      "I must keep the units consistent and retain the unrounded time. The velocity belongs to the instant before contact; the free-fall model ceases at the catch."
+    ]
+  },
+  "MO-C16": {
+    "slug": "clock-provenance",
+    "title": "A question of reference",
+    "alt": "Two unaligned schematic clock strips, each with a separate reference pulse; no shared chronology is asserted.",
+    "notes": [
+      "I heard the shutter before the carriage reached the mark. The timer was still reading from the old test, I believe; I cannot place that sound on the director’s clock.",
+      "A recollection is not a common time reference. The origins of the two records remain to be established."
+    ]
+  },
+  "vale": {
+    "slug": "wayside-reference",
+    "title": "A note upon the halted service",
+    "alt": "An original strip set apart from a later test strip, and a sketch of an instrument with an unconfirmed reference lamp.",
+    "notes": [
+      "A stop tells me that the mechanism responded. It does not tell me which observation was in error. I must retain the original strip before attempting another run.",
+      "The next observation belongs on a separate strip. Agreement now cannot establish the sequence of the old service."
+    ]
+  }
+}

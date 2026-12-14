@@ -1,0 +1,10 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto');
+const M=require('../src/js/museum-model.js'),ctx={MuseumModel:M};vm.createContext(ctx);vm.runInContext(fs.readFileSync('src/js/museum-art.js','utf8')+'\nthis.art=MuseumArt;',ctx);const A=ctx.art;
+const reg=JSON.parse(fs.readFileSync('scripts/art/museum-room-registration.json','utf8')),prov=JSON.parse(fs.readFileSync('Design/Chapter-03/ART-324-PROVENANCE.json','utf8')).assets;
+test('Remaining research plates and matched state have registered, nonoverlapping targets and exact master hashes',()=>{
+ for(const [id,p] of Object.entries(prov)){const path=`src/assets/museum/${p.nativeCrop?'room':'material'}-${id}.webp`;assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path)).digest('hex'),p.sha256);}
+ for(const id of ['trace-room','drop-lab','synchronizer','dispatch']){const boxes=[];for(const d of Object.keys(M.map.rooms[id].exits)){const b=Array.from(A.doorBounds(id,d));assert.deepEqual(b,reg.roomDoorOverrides[id]?.[d]??reg.doors[d]);boxes.push([d,b]);}assert.deepEqual(JSON.parse(JSON.stringify(A.targets[id])),reg.targets[id]);for(const t of A.targets[id])boxes.push([t[0],Array.from(t.slice(2,6))]);for(const [k,[x,y,w,h]] of boxes){assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=500&&y+h<=500,`${id} ${k}`);for(const [q,[u,v,a,b]] of boxes)if(k!==q)assert.ok(x+w<=u||u+a<=x||y+h<=v||v+b<=y,`${id} ${k} vs ${q}`);}}
+ assert.notEqual(prov.synchronizer.sha256,prov['synchronizer-open'].sha256);
+});
+test('Live recorder and shutter use local photographic material crops without replacing scientific plots',()=>{const manifest=JSON.parse(fs.readFileSync('src/asset-manifest.json','utf8')).assets;for(const k of ['recorder-paper','recorder-metal','timing-brass'])assert.equal(manifest[`assets/museum/material-${k}.webp`],'image/webp');assert.match(fs.readFileSync('src/js/museum-incline.js','utf8'),/fill="url\(#drumPhotoPaper\)"/);assert.match(fs.readFileSync('src/js/museum-sync-art.js','utf8'),/material-timing-brass.webp/);});

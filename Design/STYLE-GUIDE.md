@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.23
+Last reviewed release: v0.3.24
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -519,3 +519,6 @@ Use concrete names for physical actions and observed states (e.g., Check track a
 
 ### Consistency review at unit boundaries
 Back-propagate new player-facing and discovery standards to earlier chapters while retaining content locks, evidence IDs, historical records, scientific precision and routes. Distinguish observed physical states, explicit control labels and optional discovered operating instructions. Record cosmetic and verification limitations rather than reopening locked chapters.
+
+### Integrated scientific notebook leaves (v0.3.24 planned)
+Personal research manuscripts may combine deterministic Python-authored linework, mathematical annotation and first-person prose on a common paper surface. The manuscript must have a readable live transcript and meaningful description. Reuse existing unique evidence identities; separate schematic drawings from calibrated data and avoid invented measurements, solution values, or new historical claims. Route-specific personal observations require actual recovered evidence. The notebook is a scientific artifact rather than an instruction screen.

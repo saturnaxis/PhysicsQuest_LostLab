@@ -30,37 +30,37 @@
       [
         "drop",
         "Operate guarded drop frame",
-        110,
-        225,
-        180,
-        180,
+        128,
+        12,
+        135,
+        313,
         "operate"
       ],
       [
         "MO-C08",
         "Inspect frame scale plate",
-        305,
-        235,
-        95,
-        48,
+        267,
+        125,
+        31,
+        195,
         "read"
       ],
       [
         "MO-C09",
         "Inspect free-fall note",
-        305,
-        295,
-        95,
-        48,
+        211,
+        379,
+        167,
+        71,
         "book"
       ],
       [
         "MO-C10",
         "Inspect shield operating label",
-        305,
-        355,
-        95,
-        48,
+        379,
+        381,
+        106,
+        64,
         "read"
       ]
     ],
@@ -97,37 +97,37 @@
       [
         "sync",
         "Operate shutter and ticket reader",
-        98,
-        235,
-        300,
-        140,
+        62,
+        268,
+        398,
+        130,
         "operate"
       ],
       [
         "MO-C11",
         "Inspect cam plate",
-        100,
-        385,
-        94,
-        46,
+        65,
+        402,
+        88,
+        49,
         "read"
       ],
       [
         "MO-C12",
         "Open timer drawer",
-        203,
-        385,
-        94,
-        46,
+        205,
+        403,
+        112,
+        52,
         "drawer"
       ],
       [
         "MO-C13",
         "Inspect ticket reader plate",
-        306,
-        385,
-        94,
-        46,
+        361,
+        405,
+        93,
+        45,
         "read"
       ]
     ],
@@ -135,10 +135,10 @@
       [
         "dispatch",
         "Inspect dispatch desk",
-        105,
-        240,
-        290,
-        160,
+        130,
+        378,
+        281,
+        85,
         "read"
       ]
     ],
@@ -146,28 +146,28 @@
       [
         "optical",
         "Operate optical alignment bench",
-        95,
-        235,
-        90,
-        85,
+        0,
+        283,
+        119,
+        162,
         "operate"
       ],
       [
         "trace",
         "Inspect recorder drum",
-        205,
-        250,
-        100,
-        110,
+        124,
+        291,
+        230,
+        150,
         "operate"
       ],
       [
         "MO-C05",
         "Inspect technical notebook",
-        320,
-        240,
-        90,
-        70,
+        359,
+        392,
+        141,
+        66,
         "book"
       ]
     ],
@@ -803,6 +803,68 @@
         442,
         110,
         58
+      ]
+    },
+    "trace-room": {
+      "L": [
+        0,
+        40,
+        85,
+        237
+      ],
+      "F": [
+        231,
+        90,
+        148,
+        187
+      ],
+      "B": [
+        195,
+        463,
+        110,
+        37
+      ]
+    },
+    "drop-lab": {
+      "L": [
+        0,
+        55,
+        80,
+        266
+      ],
+      "B": [
+        195,
+        469,
+        110,
+        31
+      ]
+    },
+    "synchronizer": {
+      "F": [
+        132,
+        79,
+        158,
+        183
+      ],
+      "R": [
+        438,
+        65,
+        62,
+        203
+      ],
+      "B": [
+        195,
+        465,
+        110,
+        35
+      ]
+    },
+    "dispatch": {
+      "B": [
+        195,
+        468,
+        110,
+        32
       ]
     }
   }

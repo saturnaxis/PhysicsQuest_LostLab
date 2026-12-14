@@ -1,0 +1,77 @@
+{
+  "master_sha256": "ee4435946f943f47ff2f712e35109eb73edde6816822d10afed1e1f4d324f08f",
+  "assets": {
+    "trace-room": {
+      "sha256": "19e84dc675eaf886d38808a9c6af813a0a48d5cfa39bbf3c9a49c3ee710ba2b4",
+      "nativeCrop": [
+        627,
+        627
+      ],
+      "output": [
+        1254,
+        1254
+      ],
+      "method": "generated photographic-style quadrant"
+    },
+    "drop-lab": {
+      "sha256": "88ce161dcadac9389d2d1677a45b19fa360f366b4991141b78190b832716d54f",
+      "nativeCrop": [
+        627,
+        627
+      ],
+      "output": [
+        1254,
+        1254
+      ],
+      "method": "generated photographic-style quadrant"
+    },
+    "synchronizer": {
+      "sha256": "2e7597631b1c91ef97818806f3bdf3a8af03e4a5a4fa75a330664a229f66ef1a",
+      "nativeCrop": [
+        627,
+        627
+      ],
+      "output": [
+        1254,
+        1254
+      ],
+      "method": "generated photographic-style quadrant"
+    },
+    "dispatch": {
+      "sha256": "a4013110b6557b26d34ba5ac0d54d13ca372a726409379e7bf07a57497d24132",
+      "nativeCrop": [
+        627,
+        627
+      ],
+      "output": [
+        1254,
+        1254
+      ],
+      "method": "generated photographic-style quadrant"
+    },
+    "synchronizer-open": {
+      "sha256": "701bc39a2d4807fdb169d6bfd5e56a44a38ddb882400c8303f4dfbf492ce88e0",
+      "nativeCrop": [
+        627,
+        627
+      ],
+      "output": [
+        1254,
+        1254
+      ],
+      "method": "matched composite from same timing/dispatch master"
+    },
+    "recorder-paper": {
+      "sha256": "303538aa39f770fa54ad0be6846e55200f0174b9dc650ce41164454269721df2",
+      "method": "photographic material crop; live geometry retained"
+    },
+    "recorder-metal": {
+      "sha256": "91266efc1552dd666058f1fa8893fabd324f039acbf5d9c60add94ba353c7b3c",
+      "method": "photographic material crop; live geometry retained"
+    },
+    "timing-brass": {
+      "sha256": "6de0583294347666ba981d4a89e167909ccc2cb35df79326e3afbf17aa28e02b",
+      "method": "photographic material crop; live geometry retained"
+    }
+  }
+}

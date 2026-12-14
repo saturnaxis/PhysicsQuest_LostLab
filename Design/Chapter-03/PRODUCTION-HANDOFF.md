@@ -1,3 +1,9 @@
+# Current production handoff — v0.3.24
+
+All 17 primary Museum backgrounds now have photographic-style candidates. Four final research room backgrounds, the matched timing door and three photographic material swatches are integrated; five Vale leaves and the route-specific observation are part of the cumulative release. See VISUAL-324.md, VALE-NOTEBOOK-324.md and RELEASE-VERIFICATION.txt. Next: v0.3.25 railway environments and cinematic retiming, then v0.3.26 mechanical motion and final close-up layers, v0.3.27 Museum acceptance/design lock, v0.3.28 prior-chapter audio audit. Native detail, physical devices, student timing and subjective listening remain open. Chapter 4 frozen.
+
+---
+
 # Museum of Motion — consolidated Work production handoff
 **Baseline v0.3.13. Functional stage complete; visual/aural acceptance remains.**
 

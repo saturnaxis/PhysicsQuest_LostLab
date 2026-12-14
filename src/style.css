@@ -2953,3 +2953,19 @@ body {
 .mo-detail .mo-service-sketch{display:block;width:100%;max-width:480px;height:auto;margin:.65rem auto}.mo-detail .mo-service-sketch text{fill:#594a32;font-size:13px}
 /* Keep the closed inspection grille's photographic aspect ratio within a laptop dialog. */
 @media(min-width:760px){.rear-grille[data-open=false] .photo-grille-face{width:min(100%,850px,calc(171.8dvh - 330px));margin-inline:auto}}
+
+/* v0.3.24: Vale's original ink leaves; no redundant second paper panel. */
+.mo-vale-leaf{width:min(100%,820px);margin:auto;color:#4c3523;min-width:0}
+.mo-vale-leaf figure{margin:0;display:flex;justify-content:center}
+.mo-vale-page{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 235px);object-fit:contain;margin:0 auto;border:1px solid #997950;box-shadow:0 3px 8px #15120e44}
+.mo-vale-transcript,.mo-vale-margin{background:#e8d8b7;color:#49341e;padding:.6rem .85rem;margin:.35rem auto 0;max-width:100%;font:1rem/1.45 Georgia,serif;overflow-wrap:anywhere}
+.mo-vale-transcript summary,.mo-vale-journal summary{cursor:pointer;font-weight:600}
+.mo-vale-transcript p,.mo-vale-margin p{margin:.45rem 0 0}
+.mo-vale-margin{border-left:3px solid #8c6d46;font-style:italic}
+.mo-vale-margin small{font-style:normal;font-weight:600}
+.mo-vale-description{font-size:.92rem;color:#5e492e}
+.mo-vale-journal{margin:.6rem 0}.mo-vale-journal .mo-vale-page{max-height:none;margin:.6rem auto 0}
+@media(max-width:600px){.mo-vale-page{width:100%;height:auto;max-height:none}.mo-vale-transcript,.mo-vale-margin{font-size:1rem}}
+
+@media(min-width:601px){.mo-vale-leaf:has(.mo-vale-margin) .mo-vale-page{max-height:calc(100dvh - 325px)}}
+@media(min-width:601px){.mo-vale-leaf:has(+ #moLoreReturn) .mo-vale-page,.mo-vale-leaf:has(+ #moDropBack) .mo-vale-page{max-height:calc(100dvh - 305px)}}

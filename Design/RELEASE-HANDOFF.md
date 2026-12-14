@@ -1,3 +1,13 @@
+# Rolling release handoff — v0.3.24
+
+## Current release: research rooms, Vale notebooks and undercroft continuity
+
+Cumulative v0.3.23 + tested Vale patch + four remaining primary room photographic-style candidates, matched timing-door state and three live material swatches. All 17 primary Museum backgrounds now have candidates. Scientific models, mixer, route graph, prior chapters and checkpoint schema unchanged. Read Chapter-03/VISUAL-324.md, VALE-NOTEBOOK-324.md, ART-324-PROVENANCE.json, FOCUSED-PRODUCTION-ROADMAP.md and RELEASE-VERIFICATION.txt before making changes. All 228 automated tests and full-media Chapter 3 campaign passed. 51 room/viewport checks, 45 manuscript checks, both predecessor arrivals and matched gate verification passed. New source room crops are 627 square, enlarged to 1254; close-ups remain live textured vector geometry pending final mechanical work. Do not count railway placeholders as finished. No physical-device or listening acceptance yet.
+
+Next: v0.3.25 railway environments/cinematics and audio retiming; v0.3.26 mechanical motion/escapement and final close-up layers; v0.3.27 Chapter 3 acceptance/design lock; v0.3.28 earlier-chapter audio audit and Unit 1 readiness. Chapter 4 frozen; Unity excluded. Use cumulative numeric releases, root-level source archive, standalone and web ZIP. No new puzzle content in finishing passes.
+
+---
+
 # Rolling release handoff — v0.3.22
 
 # v0.3.22 — Research Rooms and Apparatus Detail, Part I

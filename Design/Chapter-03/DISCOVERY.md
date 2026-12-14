@@ -47,3 +47,6 @@ See [SUPPORTING-PUZZLES](SUPPORTING-PUZZLES.md) for exact proposed fixture geome
 
 ## v0.3.14 — External discoveries
 Workshop coupling and platform controller are physical mechanisms; local lore IDs use the scoped railway records `notice`, `vale`, `keeper`, `crest`. See RAILWAY-IMPLEMENTATION.md and RAILWAY-WAYSIDE-ADDENDUM.md.
+
+## v0.3.24 — Vale manuscript integration (prepared patch)
+MO-C21, MO-C05, MO-C09, MO-C16 and railway `vale` are the same physical discoveries and evidence IDs as before. Their original scientific/witness purpose is retained in integrated notebook leaves. The library notebook distinguishes independent datums; only a player carrying the validated recovered undercroft copy receives the associated personal field observation. See `VALE-NOTEBOOK-324.md`. No additional room, mandatory clue, acquisition flag or progression requirement.

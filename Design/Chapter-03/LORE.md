@@ -39,3 +39,6 @@ Optional records appear by author and category only if collected. If not acquire
 
 ## v0.3.14 wayside lore
 Three separate local records and optional crest observation, as shipped in museum-railway-model.js. No historical cause or new date established.
+
+## v0.3.24 — Continuity of Vale’s investigation (prepared patch)
+Vale's manuscript leaves connect the independent service-passage datum to the rail datum, the distinction between mean and instantaneous velocity, the gravity reference, and the importance of separate clock/record provenance. His original testimony and folded wayside note remain witness claims; the added scientific reasoning does not assert a new chronology or cause. A personal field observation accompanies the motion notebook only if the player actually recovered the independent survey copy in Chapter 2 and completed the underground departure. Both routes discover the same core physics. See `VALE-NOTEBOOK-324.md`.

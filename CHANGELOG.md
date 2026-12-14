@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.24 — Research Rooms, Vale’s Notebooks and Undercroft Continuity
+
+- Complete the four remaining primary Museum photographic-style room candidates and register all live navigation and inspection targets.
+- Match the timing chamber open and closed door artwork using a registered view into the Dispatch Office; preserve the state gate.
+- Integrate photographic material crops into the recording drum and shutter demonstrator without altering scientific controls.
+- Add five discoverable Vale manuscript leaves with live transcripts, journal reinspection and undercroft-specific evidence continuity.
+- Keep all scientific models, sound profiles, room topology, previous chapters and checkpoint formats unchanged. Final native-resolution artwork, apparatus photorealism and railway cinematics remain acceptance work.
+
 ## 0.3.23 — Chapter 3 Scene-Based Sound Engineering
 
 - Import all sixteen supplied field recordings and four original music tracks; preserve source hashes, edits, attribution and measured levels.

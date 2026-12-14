@@ -257,6 +257,14 @@
     "assets/audio/museum/measure-of-motion.mp3": "audio/mpeg",
     "assets/audio/museum/echoes-of-iron-road.mp3": "audio/mpeg",
     "assets/audio/museum/beyond-museum.mp3": "audio/mpeg",
-    "assets/audio/museum/land-meets-sea.mp3": "audio/mpeg"
+    "assets/audio/museum/land-meets-sea.mp3": "audio/mpeg",
+    "assets/museum/vale-datum-motion.webp": "image/webp",
+    "assets/museum/vale-trace-slopes.webp": "image/webp",
+    "assets/museum/vale-fall-reference.webp": "image/webp",
+    "assets/museum/vale-clock-provenance.webp": "image/webp",
+    "assets/museum/vale-wayside-reference.webp": "image/webp",
+    "assets/museum/material-recorder-paper.webp": "image/webp",
+    "assets/museum/material-recorder-metal.webp": "image/webp",
+    "assets/museum/material-timing-brass.webp": "image/webp"
   }
 }
