@@ -1,0 +1,207 @@
+[
+  {
+    "file": "src/assets/audio/service-lock.mp3",
+    "mean_dbfs": -32.3,
+    "peak_dbfs": -5.8
+  },
+  {
+    "file": "src/assets/audio/iron-gate.mp3",
+    "mean_dbfs": -22.7,
+    "peak_dbfs": -9.4
+  },
+  {
+    "file": "src/assets/audio/optical-shutter.mp3",
+    "mean_dbfs": -37.0,
+    "peak_dbfs": -6.1
+  },
+  {
+    "file": "src/assets/audio/metal-hatch.mp3",
+    "mean_dbfs": -23.3,
+    "peak_dbfs": -1.8
+  },
+  {
+    "file": "src/assets/audio/window-rain.mp3",
+    "mean_dbfs": -25.9,
+    "peak_dbfs": -3.4
+  },
+  {
+    "file": "src/assets/audio/solitary-waltz.mp3",
+    "mean_dbfs": -16.7,
+    "peak_dbfs": -1.3
+  },
+  {
+    "file": "src/assets/audio/brass-caliper.mp3",
+    "mean_dbfs": -17.1,
+    "peak_dbfs": -1.6
+  },
+  {
+    "file": "src/assets/audio/pantheon-forest.mp3",
+    "mean_dbfs": -49.7,
+    "peak_dbfs": -31.6
+  },
+  {
+    "file": "src/assets/audio/river-flow.mp3",
+    "mean_dbfs": -23.3,
+    "peak_dbfs": -5.6
+  },
+  {
+    "file": "src/assets/audio/underground-ambience.mp3",
+    "mean_dbfs": -27.2,
+    "peak_dbfs": -2.8
+  },
+  {
+    "file": "src/assets/audio/electrical-relay.mp3",
+    "mean_dbfs": -23.7,
+    "peak_dbfs": -3.5
+  },
+  {
+    "file": "src/assets/audio/tower-wind.mp3",
+    "mean_dbfs": -26.4,
+    "peak_dbfs": -4.0
+  },
+  {
+    "file": "src/assets/audio/timber-and-tide.mp3",
+    "mean_dbfs": -12.8,
+    "peak_dbfs": 0.0
+  },
+  {
+    "file": "src/assets/audio/meridian-register.mp3",
+    "mean_dbfs": -17.2,
+    "peak_dbfs": -1.6
+  },
+  {
+    "file": "src/assets/audio/coastal-surf.mp3",
+    "mean_dbfs": -24.1,
+    "peak_dbfs": -3.4
+  },
+  {
+    "file": "src/assets/audio/wood-drawer.mp3",
+    "mean_dbfs": -23.9,
+    "peak_dbfs": -5.2
+  },
+  {
+    "file": "src/assets/audio/lab-room-tone.mp3",
+    "mean_dbfs": -23.4,
+    "peak_dbfs": -9.3
+  },
+  {
+    "file": "src/assets/audio/masonry-collapse.mp3",
+    "mean_dbfs": -22.6,
+    "peak_dbfs": -3.7
+  },
+  {
+    "file": "src/assets/audio/beneath-meridian.mp3",
+    "mean_dbfs": -17.1,
+    "peak_dbfs": -2.1
+  },
+  {
+    "file": "src/assets/audio/mechanical-detent.mp3",
+    "mean_dbfs": -28.8,
+    "peak_dbfs": -5.9
+  },
+  {
+    "file": "src/assets/audio/ticket-printer.mp3",
+    "mean_dbfs": -24.1,
+    "peak_dbfs": -4.9
+  },
+  {
+    "file": "src/assets/audio/museum/precision-gear.mp3",
+    "mean_dbfs": -22.0,
+    "peak_dbfs": -4.2
+  },
+  {
+    "file": "src/assets/audio/museum/page-turn.mp3",
+    "mean_dbfs": -26.6,
+    "peak_dbfs": -3.5
+  },
+  {
+    "file": "src/assets/audio/museum/clock-tick.mp3",
+    "mean_dbfs": -27.5,
+    "peak_dbfs": -2.8
+  },
+  {
+    "file": "src/assets/audio/museum/stone-step.mp3",
+    "mean_dbfs": -28.5,
+    "peak_dbfs": -3.5
+  },
+  {
+    "file": "src/assets/audio/museum/projector-run.mp3",
+    "mean_dbfs": -22.4,
+    "peak_dbfs": -8.2
+  },
+  {
+    "file": "src/assets/audio/museum/train-stop.mp3",
+    "mean_dbfs": -20.4,
+    "peak_dbfs": -8.2
+  },
+  {
+    "file": "src/assets/audio/museum/train-whistle.mp3",
+    "mean_dbfs": -20.4,
+    "peak_dbfs": -10.5
+  },
+  {
+    "file": "src/assets/audio/museum/echoes-of-iron-road.mp3",
+    "mean_dbfs": -19.4,
+    "peak_dbfs": -4.0
+  },
+  {
+    "file": "src/assets/audio/museum/measure-of-motion.mp3",
+    "mean_dbfs": -19.4,
+    "peak_dbfs": -3.8
+  },
+  {
+    "file": "src/assets/audio/museum/projector-end.mp3",
+    "mean_dbfs": -26.3,
+    "peak_dbfs": -3.5
+  },
+  {
+    "file": "src/assets/audio/museum/museum-room.mp3",
+    "mean_dbfs": -29.7,
+    "peak_dbfs": -14.1
+  },
+  {
+    "file": "src/assets/audio/museum/metal-catch.mp3",
+    "mean_dbfs": -22.5,
+    "peak_dbfs": -3.1
+  },
+  {
+    "file": "src/assets/audio/museum/train-start.mp3",
+    "mean_dbfs": -19.5,
+    "peak_dbfs": -5.0
+  },
+  {
+    "file": "src/assets/audio/museum/train-interior.mp3",
+    "mean_dbfs": -27.5,
+    "peak_dbfs": -3.3
+  },
+  {
+    "file": "src/assets/audio/museum/beyond-museum.mp3",
+    "mean_dbfs": -19.9,
+    "peak_dbfs": -3.6
+  },
+  {
+    "file": "src/assets/audio/museum/land-meets-sea.mp3",
+    "mean_dbfs": -20.3,
+    "peak_dbfs": -3.9
+  },
+  {
+    "file": "src/assets/audio/museum/cart-roll.mp3",
+    "mean_dbfs": -22.4,
+    "peak_dbfs": -9.8
+  },
+  {
+    "file": "src/assets/audio/museum/train-rattle.mp3",
+    "mean_dbfs": -27.1,
+    "peak_dbfs": -3.6
+  },
+  {
+    "file": "src/assets/audio/museum/train-idle.mp3",
+    "mean_dbfs": -21.4,
+    "peak_dbfs": -7.2
+  },
+  {
+    "file": "src/assets/audio/museum/gear-turn.mp3",
+    "mean_dbfs": -19.5,
+    "peak_dbfs": -5.8
+  }
+]

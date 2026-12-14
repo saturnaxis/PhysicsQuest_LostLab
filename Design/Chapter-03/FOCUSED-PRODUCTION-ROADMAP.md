@@ -64,3 +64,5 @@ Every release is numeric, cumulative, regression-tested and packaged at reposito
 
 
 **Current schedule:** FINISHING-ROADMAP-332-341.md supersedes future sections above. v0.3.35: Vertical Motion and Synchronization Refinement. See release record.
+
+**Current status v0.3.41:** the authoritative finishing roadmap is `FINISHING-ROADMAP-332-341.md`. Creator approved Chapter 3 for development and the earlier-chapter audio pass has been delivered. Independent acceptance/rights checks remain open. Chapter 4 remains frozen.

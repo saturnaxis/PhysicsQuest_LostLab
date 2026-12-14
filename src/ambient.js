@@ -42,8 +42,54 @@ var stationAmbient = (() => {
   const machineBuffers = new Map(), localCues = new Set();
   let musicTrack = 'music', musicPending, musicSource, retiringMusic, disposed = false;
   let region = null, scene = null, cueEpoch = 0;
+  const earlyRegion = r => ['arrival-hall','pantheon','instrument-house','cartography-tower'].includes(r);
+  const earlyLast=new Map(), earlyRecorded=new Set();
+  let earlyMaster, retiringRoom, earlyRouted=false;
+  // Same soft knee and hard digital ceiling as the Museum. The numeric coastal
+  // prototype retains its original bus routing and profiles.
+  function routeLegacy(early) {
+    if(!context||earlyRouted===early)return;
+    earlyRouted=early;
+    if(early&&!earlyMaster){
+      earlyMaster=context.createGain();
+      if(context.createWaveShaper){const limiter=context.createWaveShaper();limiter.curve=Float32Array.from({length:8193},(_,i)=>{const x=i/4096-1,a=Math.abs(x);return Math.sign(x)*(a<=.15?a:.15+.05*Math.tanh((a-.15)/.05));});earlyMaster.connect(limiter).connect(context.destination);}
+      else {earlyMaster.gain.value=.04;earlyMaster.connect(context.destination);}
+    }
+    for(const g of Object.values(gains)){g.disconnect();g.connect(early?earlyMaster:context.destination);}
+  }
+  const houseProfiles={
+    approach:{track:'forest',level:6,cutoff:9500},
+    'clock-hall':{track:'lab',level:.46,cutoff:4200},
+    'service-gallery':{track:'lab',level:.48,cutoff:3100},
+    'archive-passage':{track:'lab',level:.36,cutoff:2900},
+    'reference-archive':{track:'lab',level:.35,cutoff:3500},
+    'stair-to-fitting-workshop':{track:'lab',level:.42,cutoff:3700},
+    'fitting-workshop':{track:'lab',level:.56,cutoff:4900},
+    'stock-room':{track:'lab',level:.40,cutoff:3500},
+    'stair-to-timing-workshop':{track:'lab',level:.42,cutoff:3700},
+    'timing-workshop':{track:'lab',level:.43,cutoff:4000},
+    'timing-rear':{track:'lab',level:.35,cutoff:2700},
+    'certification-office':{track:'lab',level:.38,cutoff:4000},
+    'generator-room':{track:'lab',level:.39,cutoff:3300},
+    'stair-to-tram-platform':{track:'windAmbience',level:.36,cutoff:3800},
+    'tram-platform':{track:'windAmbience',level:.65,cutoff:9000},
+    'tram-ride':{track:'windAmbience',level:.46,cutoff:4500},
+    'tower-landing':{track:'windAmbience',level:.63,cutoff:9000}
+  };
+  function quietLegacy(){
+    request++;musicPending=undefined;
+    for(const v of [current,retiringRoom,musicSource,retiringMusic])if(v){try{v.source.stop();v.gain.disconnect();}catch{}}
+    current=retiringRoom=musicSource=retiringMusic=undefined;
+    stopMachine(true);stopLocalCues();
+  }
+  function retireRoom(){if(!current)return;const now=context.currentTime;
+    if(retiringRoom){try{retiringRoom.source.stop(now);retiringRoom.gain.disconnect();}catch{}}
+    const old=current;current=undefined;retiringRoom=old;
+    old.gain.gain.setTargetAtTime(0,now,transition/5);old.source.stop(now+transition);
+    old.source.onended=()=>{if(retiringRoom===old)retiringRoom=undefined;old.source.disconnect();old.filter.disconnect();old.gain.disconnect();};
+  }
   const recordedEffects = {collapse:'collapseSample',gate:'gateSample',unlock:'unlockSample',drawer:'drawerSample',detent:'detentSample',shutter:'shutterSample',relay:'relaySample',hatch:'hatchSample',printer:'printerSample'};
-  function preloadEffects() { if (['cartography-tower','arrival-hall','instrument-house'].includes(region)) for (const track of Object.values(recordedEffects)) if (tracks[track]) getBuffer(track).catch(()=>{}); }
+  function preloadEffects() { if (earlyRegion(region)) for (const track of [...Object.values(recordedEffects),'page','step']) if (tracks[track]) getBuffer(track).catch(()=>{}); }
 
   try {
     const oldMute = localStorage.getItem('lost-laboratory-ambient-muted') === 'true';
@@ -74,11 +120,12 @@ var stationAmbient = (() => {
       update();
       unlock();
       if (name==='ambient') syncMachine();
+      if(name==='effects'&&!channels.effects&&earlyRegion(region))stopLocalCues();
     };
   }
-  if (!Context) return {setRoom() {}, setHouseMachines() {}, clearRoom() {}, cue() {}, dispose() {}, setMuseumScene(){}, setMuseumDetail(){}, museumCue(){}, museumMotion(){}, leaveMuseum(){}};
+  if (!Context) return {setRoom() {}, stopEarlyCues(){}, setHouseMachines() {}, clearRoom() {}, cue() {}, dispose() {}, setMuseumScene(){}, setMuseumDetail(){}, museumCue(){}, museumMotion(){}, leaveMuseum(){}};
 
-  // Chapter 3 owns an isolated mixer. Legacy Chapters 0–2 and 4 retain their exact routing.
+  // Chapter 3 owns an isolated mixer. Earlier chapters use their own protected legacy bus; Chapter 4 remains unchanged.
   const museumTracks = {
     room:'assets/audio/museum/museum-room.mp3', tick:'assets/audio/museum/clock-tick.mp3',
     gear:'assets/audio/museum/gear-turn.mp3', precision:'assets/audio/museum/precision-gear.mp3',
@@ -184,7 +231,7 @@ var stationAmbient = (() => {
     for(const key of ['bed','local','music','motion','cinematic'])museumSlot(key,profile[key],museumFilm?museumFilmStarted:museumSceneStarted);
   }
   function museumPreload(){if(!museumScene||!context||context.state!=='running')return;const list=['cart',...new Set(Object.values(museumEffects).map(v=>v[0]))];if(museumScene==='incline-hall')list.push('echoes','projector');if(['platform','boarded','wayside','stopped','ready'].includes(museumScene))list.push('trainInterior','rattle',museumScene==='platform'||museumScene==='boarded'?'beyond':'sea');for(const track of new Set(list))if(!buffers.has(track))getBuffer(track).catch(()=>{});}
-  function museumSetScene(id){if(!museumProfiles[id])return;if(id!==museumScene){museumStopShots();museumScene=id;museumTravelFraction=0;museumDetail='';museumFilm=false;museumMotion=null;museumSceneStarted=museumClock();museumLegacyMute();}museumSync();museumPreload();}
+  function museumSetScene(id){if(!museumProfiles[id])return;if(id!==museumScene){if(!museumScene&&earlyRegion(region))quietLegacy();museumStopShots();museumScene=id;museumTravelFraction=0;museumDetail='';museumFilm=false;museumMotion=null;museumSceneStarted=museumClock();museumLegacyMute();}museumSync();museumPreload();}
   function museumSetDetail(title){if(!museumScene||title===museumDetail)return;if(['Escapement model','Optical recorder release','Recording drum · keeper and cover','Incline carriage · release catch'].includes(museumDetail))museumStopShots();museumDetail=title;museumFilm=false;museumMotion=null;museumSync();}
   function museumTravelProgress(f){if(museumScene!=='resumed')return;const previous=museumTravelFraction;museumTravelFraction=Math.max(0,Math.min(1,f));if(museumTravelFraction<=5/6&&previous<=5/6)return;const v=museumSlots.get('music');if(v&&context)v.gain.gain.setTargetAtTime(Math.min(1,Math.max(0,(1-museumTravelFraction)*6)),context.currentTime,.10);}
   function museumSetMotion(active){const next=active&&!museumReduced();if(museumMotion===next)return;museumMotion=next;museumSync();}
@@ -224,15 +271,10 @@ var stationAmbient = (() => {
     return buffers.get(track);
   }
   async function syncRoom() {
-    if (!context || disposed || context.state !== 'running') return;
+    if (!context || disposed || context.state !== 'running' || (earlyRegion(region)&&document.hidden)) return;
     const expected = ++request;
     if (!profile) {
-      if (current) {
-        const now = context.currentTime;
-        current.gain.gain.setTargetAtTime(0, now, transition/5);
-        current.source.stop(now+transition);
-        current = undefined;
-      }
+      retireRoom();
       return;
     }
     const {track, level, cutoff} = profile;
@@ -245,10 +287,7 @@ var stationAmbient = (() => {
         current.filter.frequency.setTargetAtTime(cutoff, now, transition/4);
         return;
       }
-      if (current) {
-        current.gain.gain.setTargetAtTime(0, now, transition/5);
-        current.source.stop(now+transition);
-      }
+      retireRoom();
       const source = context.createBufferSource();
       const filter = context.createBiquadFilter();
       const gain = context.createGain();
@@ -267,9 +306,10 @@ var stationAmbient = (() => {
   }
 
   async function startMusic() {
-    if (disposed || context?.state !== 'running') return;
+    if (disposed || context?.state !== 'running' || (earlyRegion(region)&&document.hidden)) return;
     const track = musicTrack;
-    if (musicSource?.track === track || musicPending?.track === track) return;
+    if(musicSource?.track===track){musicPending=undefined;return;}
+    if(musicPending?.track===track)return;
     if (track && !channels.music && !musicSource) return;
     const pending = {track};
     musicPending = pending;
@@ -307,6 +347,7 @@ var stationAmbient = (() => {
   function startAudio() {
     if (disposed) return;
     if(museumScene){museumLegacyMute();museumSync();museumPreload();return;}
+    if (earlyRegion(region)&&document.hidden)return;
     if (!current) syncRoom();
     startMusic();
     syncMachine();
@@ -323,6 +364,7 @@ var stationAmbient = (() => {
           gain.connect(context.destination);
           gains[name] = gain;
         }
+        if(earlyRegion(region))routeLegacy(true);
       }
       if (context.state !== 'running') context.resume().then(startAudio).catch(() => {});
       else startAudio();
@@ -390,7 +432,7 @@ var stationAmbient = (() => {
   function stopLocalCues() {
     cueEpoch++;
     for (const source of localCues) {try {source.stop();} catch {}}
-    localCues.clear();
+    localCues.clear();earlyRecorded.clear();earlyLast.clear();
   }
   function duckMusic(seconds) {
     if (!musicSource || !['hallMusic','houseMusic','towerMusic','underMusic'].includes(musicSource.track)) return;
@@ -400,7 +442,7 @@ var stationAmbient = (() => {
     param.setTargetAtTime(base,now+seconds,.22);
   }
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) {stopMachine(true);stopLocalCues();if(museumScene)museumQuiet();} else {syncMachine();if(museumScene)museumSync();}
+    if(document.hidden) {if(museumScene)museumQuiet();else if(earlyRegion(region))quietLegacy();else {stopMachine(true);stopLocalCues();}} else {if(museumScene)museumSync();else if(earlyRegion(region))startAudio();else syncMachine();}
   },{signal:listeners.signal});
 
   const cues = {
@@ -442,24 +484,28 @@ var stationAmbient = (() => {
   let noise, lastDetent = -1;
   function cue(name) {
     if (!context || disposed || document.hidden || context.state!=='running' || !channels.effects) return;
-    const local = /^(wrench-|tram-|generator-start)/.test(name);
+    const early=earlyRegion(region)&&!museumScene;
+    if(museumScene)return;
+    const local = early || /^(wrench-|tram-|generator-start)/.test(name);
     if (['wrench-tighten','generator-start','tram-depart','tram-arrive'].includes(name)) duckMusic(1.1);
     const now = context.currentTime;
-    if (name==='detent') {
+    if(early){const interval=name==='mirror-detent'?.52:name==='detent'?.12:.16;if(now-(earlyLast.get(name)??-100)<interval)return;earlyLast.set(name,now);}
+    else if (name==='detent') {
       if (now-lastDetent<.06) return;
       lastDetent=now;
     }
     // Only the Prologue, Chapter 1 and Chapter 2 are eligible for replacement cues.
-    const sample = ['cartography-tower','arrival-hall','instrument-house'].includes(region) ? recordedEffects[name] : null;
+    const sample = early ? ({paper:'page',step:'step','mirror-detent':'detentSample'}[name]||recordedEffects[name]) : null;
     if (sample && tracks[sample]) {
       const epoch=cueEpoch;
       getBuffer(sample).then(buffer=>{
         if(disposed||epoch!==cueEpoch||document.hidden||!channels.effects||context.state!=='running')return;
         const source=context.createBufferSource(), gain=context.createGain();
-        source.buffer=buffer; gain.gain.value=name==='collapse'?.72:.48;
+        if(earlyRecorded.size>=4){const old=earlyRecorded.values().next().value;earlyRecorded.delete(old);localCues.delete(old);try{old.stop();}catch{}}
+        source.buffer=buffer; gain.gain.value=({collapse:.60,paper:.44,step:.38,stone:.34,detent:.42,'mirror-detent':.32,shutter:.58,unlock:.52,hatch:.38}[name]??.44);
         if(source.playbackRate)source.playbackRate.value=['detent','drawer'].includes(name)? .95+Math.random()*.10:1;
-        source.connect(gain).connect(gains.effects); localCues.add(source);
-        source.onended=()=>{localCues.delete(source);source.disconnect();gain.disconnect();};
+        source.connect(gain).connect(gains.effects); localCues.add(source);earlyRecorded.add(source);
+        source.onended=()=>{localCues.delete(source);earlyRecorded.delete(source);source.disconnect();gain.disconnect();};
         if(name==='collapse')duckMusic(Math.min(5,buffer.duration));
         source.start();
       }).catch(()=>{if(epoch===cueEpoch&&!disposed&&!document.hidden&&channels.effects) synthCue(name,local);});
@@ -469,6 +515,8 @@ var stationAmbient = (() => {
     synthCue(name,local);
   }
   function synthCue(name,local) {
+    if(name==='mirror-detent')name='detent';
+    if(earlyRegion(region))while(localCues.size>=12){const old=localCues.values().next().value;localCues.delete(old);earlyRecorded.delete(old);try{old.stop();}catch{}}
     const now=context.currentTime;
     const pitch = variedCues.has(name) ? .92+Math.random()*.16 : 1;
     for (const [delay,duration,frequency,level,tone,endFrequency] of cues[name]??[]) {
@@ -517,6 +565,7 @@ var stationAmbient = (() => {
 
   return {
     cue,
+    stopEarlyCues(){if(earlyRegion(region)&&!museumScene)stopLocalCues();},
     setMuseumScene:museumSetScene,setMuseumDetail:museumSetDetail,museumCue,museumMotion:museumSetMotion,museumTravelProgress,leaveMuseum:museumLeave,
     setHouseMachines(room, state) {
       if (machineRoom !== room) {
@@ -532,6 +581,7 @@ var stationAmbient = (() => {
     dispose() {
       museumLeave();
       disposed = true;
+      if(earlyRegion(region))quietLegacy();
       stopMachine(true); stopLocalCues();
       listeners.abort();
       request++;
@@ -539,6 +589,8 @@ var stationAmbient = (() => {
     },
     clearRoom() {
       museumLeave();
+      if(earlyRegion(region))quietLegacy();
+      routeLegacy(false);
       machineRoom=null; region=null; scene=null; setMachine(null); stopLocalCues();
       profile = null;
       musicTrack = null;
@@ -548,6 +600,8 @@ var stationAmbient = (() => {
     setRoom(room, dockStep, houseScore) {
       museumLeave();
       const house = room === 'instrument-house';
+      if(earlyRegion(region)!==earlyRegion(room))quietLegacy();
+      routeLegacy(earlyRegion(room));
       if (region!==room || scene!==dockStep) {stopLocalCues();region=room;scene=dockStep;}
       if (!house) {machineRoom=null;setMachine(null);}
       const hall = room === 'arrival-hall';
@@ -560,12 +614,13 @@ var stationAmbient = (() => {
       const exposed=['ct-4a','ct-3d','ct-1h'].includes(dockStep);
       const floor=Number(/^ct-([1-4])/.exec(dockStep)?.[1] || ({'ct-s43':3.5,'ct-s32':2.5,'ct-s21':1.5}[dockStep]??1));
       const next = tower ? underground
-        ? {track:tracks.undergroundAmbience?'undergroundAmbience':'lab',level:.46,cutoff:2300}
-        : {track:tracks.windAmbience?'windAmbience':exposed?'forest':'lab',level:exposed?.85:.13+floor*.10,cutoff:exposed?10000:1400+floor*950}
-        : outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .30 : 3.0, cutoff:10000} :
-        hall || house ? {track:'lab', level:.60, cutoff:dockStep==='approach' ? 7200 : 4000} :
+        ? {track:tracks.undergroundAmbience?'undergroundAmbience':'lab',level:.52,cutoff:2300}
+        : {track:tracks.windAmbience?'windAmbience':exposed?'forest':'lab',level:exposed?.72:.13+floor*.085,cutoff:exposed?10000:1400+floor*950}
+        : outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .38 : 6.0, cutoff:10000} :
+        house ? (houseProfiles[dockStep]||{track:'lab',level:.46,cutoff:4000}) : hall ? {track:'lab',level:.60,cutoff:4000} :
         room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
-      if (!next || (next.track===profile?.track && next.level===profile.level && next.cutoff===profile.cutoff)) return;
+      if (!next) return;
+      if(next.track===profile?.track&&next.level===profile.level&&next.cutoff===profile.cutoff){if(!current)syncRoom();return;}
       profile = next;
       syncRoom();
     }

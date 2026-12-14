@@ -4,14 +4,14 @@ function fixture(saved={}, imported={}){
  const events={}, nodes=[],elements={},contexts=[];let hidden=false;
  class Param{constructor(){this.value=0;this.calls=[];} setTargetAtTime(v,t,c){this.value=v;this.calls.push(['target',v,t,c]);}setValueAtTime(v,t){this.value=v;this.calls.push(['set',v,t]);}linearRampToValueAtTime(v,t){this.value=v;this.calls.push(['ramp',v,t]);}exponentialRampToValueAtTime(v,t){this.value=v;}cancelAndHoldAtTime(t){this.calls.push(['hold',t]);}}
  class Node{constructor(kind){this.kind=kind;this.gain=new Param();this.frequency=new Param();this.Q=new Param();nodes.push(this);} connect(n){this.destination=n;return n;}disconnect(){this.disconnected=true;}start(...args){this.started=args;this.playing=true;}stop(...args){this.stopped=args;this.playing=false;}}
- class Context{constructor(){this.state='running';this.currentTime=2;this.sampleRate=8000;this.destination={};contexts.push(this);}createGain(){return new Node('gain');}createBiquadFilter(){return new Node('filter');}createBufferSource(){return new Node('source');}createOscillator(){return new Node('oscillator');}createBuffer(ch,len,rate){const data=new Float32Array(len);return{duration:len/rate,getChannelData:()=>data,synthetic:true};}decodeAudioData(bytes){return Promise.resolve({duration:20,recorded:true,track:bytes.track});}close(){this.state='closed';return Promise.resolve();}}
+ class Context{constructor(){this.state='running';this.currentTime=2;this.sampleRate=8000;this.destination={};contexts.push(this);}createGain(){return new Node('gain');}createWaveShaper(){return new Node('limiter');}createBiquadFilter(){return new Node('filter');}createBufferSource(){return new Node('source');}createOscillator(){return new Node('oscillator');}createBuffer(ch,len,rate){const data=new Float32Array(len);return{duration:len/rate,getChannelData:()=>data,synthetic:true};}decodeAudioData(bytes){return Promise.resolve({duration:20,recorded:true,track:bytes.track});}close(){this.state='closed';return Promise.resolve();}}
  const document={get hidden(){return hidden},getElementById(id){return elements[id]??=( {setAttribute(){},showModal(){},close(){}});},addEventListener(name,fn){events[name]=fn;}};
  const sandbox={document,window:{AudioContext:Context},localStorage:{getItem:k=>saved[k]??null,setItem:(k,v)=>saved[k]=v},AbortController,fetch:url=>Promise.resolve({ok:true,arrayBuffer:()=>Promise.resolve({track:url})}),console};
  vm.createContext(sandbox);vm.runInContext(imported===null?script:script.replace(/\/\* IMPORTED_AUDIO \*\/ \{[^;]*\}/, '/* IMPORTED_AUDIO */ '+JSON.stringify(imported)),sandbox);const api=sandbox.stationAmbient;
  const beds=()=>nodes.filter(n=>n.kind==='source'&&n.loop&&n.buffer?.synthetic);
  const active=()=>beds().filter(n=>n.playing);const recorded=()=>nodes.filter(n=>n.kind==='source'&&n.loop&&n.buffer?.recorded);
  const settle=()=>new Promise(resolve=>setImmediate(resolve));
- return {api,nodes,contexts,beds,active,recorded,elements,events,saved,settle,unlock:()=>events.pointerdown(),hide(v){hidden=v;events.visibilitychange();},slider(name,v){const el=elements[name+'Volume'];el.valueAsNumber=v;el.oninput();}};
+ return {api,nodes,contexts,beds,active,recorded,elements,events,saved,settle,advance(dt){contexts[0].currentTime+=dt;},unlock:()=>events.pointerdown(),hide(v){hidden=v;events.visibilitychange();},slider(name,v){const el=elements[name+'Volume'];el.valueAsNumber=v;el.oninput();}};
 }
 const state={clock:false,timing:false,generator:false,departed:false};
 test('local mechanical beds follow repair, room, mute and visibility without duplicate starts',async()=>{
@@ -26,7 +26,7 @@ test('local mechanical beds follow repair, room, mute and visibility without dup
 });
 test('Chapter 1 source gains improve balance without changing Chapter 4 profiles or saved preferences',async()=>{
  const f=fixture({'lost-laboratory-sound-music':'37','lost-laboratory-sound-ambient':'18','lost-laboratory-sound-effects':'0'});f.api.setRoom('arrival-hall');f.unlock();await f.settle();const sources=f.recorded();const music=sources.find(n=>n.buffer.track.endsWith('solitary-waltz.mp3'));const ambient=sources.find(n=>n.buffer.track.endsWith('lab-room-tone.mp3'));assert.equal(music.destination.gain.value,.3);assert.equal(music.destination.destination.gain.value,.37);assert.equal(ambient.destination.destination.gain.value,.6);assert.equal(ambient.destination.destination.destination.gain.value,.18);
- f.api.setRoom('pantheon',false);await f.settle();assert.equal(f.recorded().find(n=>n.buffer.track.endsWith('pantheon-forest.mp3')).destination.destination.gain.value,3);
+ f.api.setRoom('pantheon',false);await f.settle();assert.equal(f.recorded().find(n=>n.buffer.track.endsWith('pantheon-forest.mp3')).destination.destination.gain.value,6);
  f.api.setRoom(2,0);await f.settle();assert.equal(f.recorded().at(-1).destination.gain.value,1);assert.equal(f.recorded().filter(n=>n.buffer.track.endsWith('lab-room-tone.mp3')).at(-1).destination.destination.gain.value,.19);assert.equal(f.elements.musicVolume.value,37);assert.equal(f.elements.effectsVolume.value,0);f.api.dispose();
 });
 test('distinct tool cues use Effects gain, duck regional music only, cancel scheduled cues when leaving',async()=>{
@@ -119,4 +119,15 @@ test('rapid tower region reversals retire an older fade before starting another'
  assert.deepEqual(first.stopped,[2]);assert.equal(first.destination.disconnected,true);
  assert.equal(f.recorded().filter(n=>n.playing&&/meridian-register|beneath-meridian/.test(n.buffer.track)).length,1);
  f.api.dispose();
+});
+
+test('early mixer protects the summed buses and restores the unmodified coastal path after title',async()=>{
+ const f=fixture();f.api.setRoom('arrival-hall');f.unlock();await f.settle();const music=f.recorded().find(n=>n.buffer.track.endsWith('solitary-waltz.mp3'));const bus=music.destination.destination;const limiter=bus.destination.destination;assert.equal(limiter.kind,'limiter');assert.ok(Math.max(...limiter.curve)<=.20000001);assert.ok(Math.min(...limiter.curve)>=-.20000001);
+ f.api.clearRoom();f.api.setRoom(2,0);await f.settle();assert.equal(bus.destination,f.contexts[0].destination);assert.ok(music.stopped);f.api.dispose();
+});
+test('house rooms change sound perspective; quiet tabs cancel pending cues and resume one bed',async()=>{
+ const f=fixture();f.api.setRoom('instrument-house','reference-archive',true);f.unlock();await f.settle();const lab=f.recorded().find(n=>n.buffer.track.endsWith('lab-room-tone.mp3'));assert.equal(lab.destination.destination.gain.value,.35);f.api.setRoom('instrument-house','fitting-workshop',true);await f.settle();assert.equal(lab.destination.destination.gain.value,.56);f.api.cue('paper');f.hide(true);await f.settle();assert.ok(lab.stopped);assert.equal(f.nodes.filter(n=>!n.loop&&n.started).length,0);f.hide(false);await f.settle();assert.equal(f.recorded().filter(n=>n.playing&&n.buffer.track.endsWith('lab-room-tone.mp3')).length,1);f.api.dispose();
+});
+test('early optical cue is debounced, muted effects stop and changed region cancels pending decode',async()=>{
+ const f=fixture({},null);f.api.setRoom('cartography-tower','ct-3d');f.unlock();await f.settle();f.api.cue('mirror-detent');for(let i=0;i<5;i++){f.advance(.06);f.api.cue('mirror-detent');}await f.settle();const shots=()=>f.nodes.filter(n=>!n.loop&&n.started&&n.buffer?.track?.endsWith('mechanical-detent.mp3'));assert.equal(shots().length,1);f.advance(.55);f.api.cue('mirror-detent');await f.settle();assert.equal(shots().length,2);f.slider('effects',0);assert.ok(shots().every(n=>n.stopped));f.slider('effects',20);f.api.cue('mirror-detent');f.api.setRoom('cartography-tower','ct-3e');await f.settle();assert.equal(shots().length,2);f.api.dispose();
 });

@@ -211,3 +211,7 @@ The physical brass incline catch at the zero datum accepts the same guarded seat
 
 ### v0.3.39 — Pacing and acceptance policy
 The Chapter 3–4 planning allocation is approximately 70–80 and 40–50 minutes respectively, not a measured outcome or an enforced limit. Distinguish productive reasoning/exploration from operational friction. Preserve exact science, independent analog cylinders, local discovery and frozen earlier chapters. A chapter is not design-locked by numbering alone; record actual student, device, audiovisual and license acceptance and any unresolved gates.
+
+### v0.3.41 — Mechanical audio
+
+Committed changes, not raw pointer samples, trigger optical detents. Earlier rooms use state-linked machinery and bounded local cues, with independent ambience/effects/music preferences and quiet output protection. Audio does not change any prerequisites, correct answers, progress or checkpoint values. Muting or failed decoding must not prevent play.

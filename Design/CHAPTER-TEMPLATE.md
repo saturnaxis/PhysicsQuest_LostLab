@@ -54,3 +54,7 @@ Use direct visible apparatus controls with equivalent accessible activation. Ver
 
 ### v0.3.39 — Pacing and acceptance policy
 The Chapter 3–4 planning allocation is approximately 70–80 and 40–50 minutes respectively, not a measured outcome or an enforced limit. Distinguish productive reasoning/exploration from operational friction. Preserve exact science, independent analog cylinders, local discovery and frozen earlier chapters. A chapter is not design-locked by numbering alone; record actual student, device, audiovisual and license acceptance and any unresolved gates.
+
+### Audio handoff after v0.3.41
+
+Specify scene-specific beds/score, state-dependent machinery and committed event cues. Record source mean/peak and trim rationale, reuse documented assets, preserve quiet digital ceiling and user sliders, test cancel/mute/visibility and crossfades. Do not certify human listening, device behavior or rights solely from automated tests.

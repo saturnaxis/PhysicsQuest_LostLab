@@ -254,3 +254,7 @@ v0.3.38: recovered v0.3.37 cumulative source; implemented recorder corrections, 
 
 ### v0.3.40 — Museum acceptance candidate
 Current implementation and narrative consolidated; no new historical claims or runtime changes. 251 Node tests; 130 scene and 150 apparatus viewport cases; actual prior-route and earlier-chapter browser regressions passed on identical runtime. No student/device/listening or complete rights approval. See RELEASE-0340.md and ACCEPTANCE-REGISTER.md for current acceptance evidence. Design lock deferred; no post-lock audio or Chapter 4 science until approval.
+
+### v0.3.41 — Earlier-chapter audio consistency
+
+Creator approved Chapter 3 for development on 2026-12-14; remaining independent acceptance and distribution evidence is open. Runtime change limited to audio mixer and two earlier-chapter optical cue hooks. 254 Node tests, real early/Museum audio, earlier reduced-media campaign and focused optical browser checks pass. Full-media Tower survey timed out. Preserve original assets and physics/checkpoint contracts; use v0.3.41 for the next authorized development. Chapter 4 frozen.

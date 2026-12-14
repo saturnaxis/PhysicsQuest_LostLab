@@ -2,7 +2,7 @@
 
 *A running account for faculty interested in designing a course-aligned scientific adventure*
 
-**Edition:** v0.3.40 final acceptance candidate (not design-locked); Prologue and Chapter 1 playable, Chapter 2 content locked, Museum of Motion and railway implemented through the Coastal Signal Station entrance. Chapter 3 human acceptance remains open; Chapter 4 scientific content is frozen. This account records design and engineering, not measured learning gains.
+**Edition:** v0.3.41; Chapter 3 creator-approved development lock, earlier-chapter audio consistency delivered; Prologue and Chapter 1 playable, Chapter 2 content locked, Museum of Motion and railway implemented through the Coastal Signal Station entrance. Independent student, device, listening and rights evidence remains open; Chapter 4 scientific content is frozen. This account records design and engineering, not measured learning gains.
 
 ## 1. Introduction and motivation
 
@@ -276,3 +276,7 @@ The v0.3.38 playtest corrections connected the observable physical release to th
 
 ### v0.3.40 — Museum acceptance candidate
 Current implementation and narrative consolidated; no new historical claims or runtime changes. 251 Node tests; 130 scene and 150 apparatus viewport cases; actual prior-route and earlier-chapter browser regressions passed on identical runtime. No student/device/listening or complete rights approval. See RELEASE-0340.md and ACCEPTANCE-REGISTER.md for current acceptance evidence. Design lock deferred; no post-lock audio or Chapter 4 science until approval.
+
+### v0.3.41 — Audio consistency across the earlier adventure
+
+The creator approved the Museum content and requested the deferred Unit 1 sound pass. The same quiet digital-output protection now governs the early rooms, while ambience differentiates the archive, workshops, roof and tram. Regional scores stay continuous within regions. Local mechanical cues follow actual machine state and changed gestures, rather than pointer sampling. Existing audio was measured and reused; no scientific puzzle or story was reopened. The intended effect is better immersion and less distraction, not a measured educational outcome. See EARLY-AUDIO-341.md for tests and independent acceptance limits. Chapter 4 remains separately gated.

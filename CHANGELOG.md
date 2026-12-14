@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.41 — Earlier-Chapter Audio Consistency and Unit 1 Readiness
+
+- Extend quiet-output peak protection and room-specific mixing to the Prologue and Chapters 1–2; keep Chapter 4 routing and Museum profiles unchanged.
+- Improve local cue cancellation, bounded playback, recorded paper and steps, and committed optical detent sounds.
+- Record creator approval of Chapter 3 for development; independent human and distribution checks remain open.
+
 ## 0.3.40 — Museum Acceptance Candidate and Design Consolidation
 
 - Consolidate scientific and narrative design, acceptance register, anonymous student pilot protocol and physical-device/audio review.

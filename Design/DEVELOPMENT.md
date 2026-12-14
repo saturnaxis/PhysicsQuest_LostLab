@@ -430,3 +430,7 @@ Current executable 0.3.28. Independent 1254-square wayside master, registered re
 
 ### v0.3.40 — Museum acceptance candidate
 Current implementation and narrative consolidated; no new historical claims or runtime changes. 251 Node tests; 130 scene and 150 apparatus viewport cases; actual prior-route and earlier-chapter browser regressions passed on identical runtime. No student/device/listening or complete rights approval. See RELEASE-0340.md and ACCEPTANCE-REGISTER.md for current acceptance evidence. Design lock deferred; no post-lock audio or Chapter 4 science until approval.
+
+### v0.3.41 — Earlier-chapter audio consistency
+
+See EARLY-AUDIO-341.md for implementation, source level measurements, targeted tests and remaining acceptance limitations. Chapter 3 development approved by creator; Chapter 4 scientific scope unchanged.

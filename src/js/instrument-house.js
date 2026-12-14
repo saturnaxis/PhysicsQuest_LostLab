@@ -7,6 +7,7 @@ let houseState = null;
 const houseGoals = ['Restore the reference clock', 'Restore the timing reference', 'Certify the instruments', 'Restore the generator', 'Reach Cartography Tower'];
 const houseDetail = $('houseDetail');
 $('closeHouseDetail').onclick = () => houseDetail.close();
+houseDetail.addEventListener('close',()=>{if($('houseDetailTitle').textContent==='Observation gallery · optical relay')stationAmbient.stopEarlyCues();});
 
 // Canonical building plan. All room views face the same plan north; stairs
 // have their own forward/up and back/down view. Coordinates align across floors; the tram is a separate exterior journey.

@@ -1,6 +1,6 @@
-# Chapter 3 acceptance register — v0.3.40
+# Chapter 3 acceptance register — v0.3.40, creator sign-off at v0.3.41
 
-This is an engineering acceptance candidate. Human approval remains a gate, not an automatically checked box. The authoritative scope is FINISHING-ROADMAP-332-341.md.
+Creator stated on 2026-12-14 that Chapter 3 is done and authorized the audio consistency release. This approves the development design lock, not a claim of independent human testing or rights clearance. The authoritative scope is FINISHING-ROADMAP-332-341.md.
 
 | Gate | Status / required evidence |
 |---|---|
@@ -15,11 +15,11 @@ This is an engineering acceptance candidate. Human approval remains a gate, not 
 | Human listening, visual acceptance | Open; check recorder composite, coastal approach, morning shuttle and sound transitions in real playback |
 | Student pilot and paired timing | Open; no participants or measured student times |
 | Faculty narrative and canonical docs | Reconciled, subject to instructor review |
-| Final design lock | **NOT APPROVED**; explicit instructor acceptance and unresolved gates required |
+| Development design lock | **CREATOR APPROVED** (2026-12-14, v0.3.40 content); unresolved independent validation/publication gates remain open |
 
-Preserve Chapters 1–2 scientific content and Chapter 4 frozen scope. Do not begin v0.3.41 as post-lock work until actual acceptance.
+Preserve Chapters 1–2 scientific content and Chapter 4 frozen scope. v0.3.41 authorized by creator; Chapter 4 still requires separate authorization.
 
-## Instructor sign-off (not completed)
+## Independent acceptance evidence (not completed)
 
 - [ ] Student pilot evidence reviewed
 - [ ] Actual laptop/tablet/phone and offline checkpoint behavior accepted
@@ -27,6 +27,6 @@ Preserve Chapters 1–2 scientific content and Chapter 4 frozen scope. Do not be
 - [ ] Source distribution rights confirmed
 - [ ] Native storage and deployment verified
 - [ ] Outstanding campaign regression reviewed
-- [ ] Chapter 3 design and narrative approved
+- [x] Chapter 3 design and narrative approved for continued development by creator (2026-12-14; not independent validation)
 
-Approved by: __________  Date: __________  Candidate/version: __________
+Development approval: creator, 2026-12-14, v0.3.40. Independent acceptance evidence reviewer: __________  Date: __________

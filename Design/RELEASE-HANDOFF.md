@@ -1,3 +1,9 @@
+# Current release — v0.3.41
+
+Creator approved Chapter 3 for development on 2026-12-14; remaining independent acceptance and distribution evidence is open. Earlier-chapter audio consistency delivered. Read `Design/EARLY-AUDIO-341.md`, `Design/EARLY-AUDIO-341-LEVELS.json`, `Design/Chapter-03/ACCEPTANCE-REGISTER.md`, `Design/Chapter-03/FINISHING-ROADMAP-332-341.md` and root `RELEASE-VERIFICATION.txt`. Use v0.3.41 cumulative source; no files to delete. All scientific models, clues, artwork and checkpoint schemas retained. Chapter 4 remains frozen until separately authorized. Previous entries are historical.
+
+---
+
 # Current release — v0.3.40
 
 Final Museum acceptance candidate; **design lock not approved**. Read Chapter-03/RELEASE-0340.md, ACCEPTANCE-REGISTER.md, ACCEPTANCE-PILOT-340.md, PILOT-OBSERVATIONS-340.csv and FINISHING-ROADMAP-332-341.md. 251 automated tests, final five-viewport audit, earlier campaign/route tests and full-media independent Museum walkthrough on identical runtime pass. Human/device, native-origin storage, full predecessor campaign, live deployment and rights approval remain open. No runtime changes or deletions. Do not begin v0.3.41 or Chapter 4 scientific development until acceptance. Earlier entries are historical.

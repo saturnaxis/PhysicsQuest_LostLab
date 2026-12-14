@@ -18,3 +18,5 @@ See [Survey refinement](SURVEY-REFINEMENT.md) for the active data contract and n
 See [Discovery and circulation review](DISCOVERY-AND-CIRCULATION.md) for room-by-room art audit and typography.
 
 - [Final clue consolidation and lock](CLUE-CONSOLIDATION-034.md). Chapter 3 design is next; browser/pilot acceptance remains unverified.
+
+**v0.3.41:** content lock unchanged; regional audio mix, cue lifecycle and optical gesture feedback updated. See [audio consistency](../EARLY-AUDIO-341.md).

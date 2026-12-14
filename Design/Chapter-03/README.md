@@ -1,5 +1,5 @@
 # Chapter 3 — Museum of Motion
-**Current implementation: v0.3.40.** See [current release](RELEASE-0340.md) and [coastal handoff](COASTAL-330.md) and [current roadmap](FINISHING-ROADMAP-332-341.md). The following original implementation description is historical. Design lock remains pending; see [acceptance register](ACCEPTANCE-REGISTER.md).
+**Current executable: v0.3.41.** Museum content approved at v0.3.40; audio consistency applied to earlier chapters only. See [current audio release](../EARLY-AUDIO-341.md) and [Museum acceptance release](RELEASE-0340.md) and [coastal handoff](COASTAL-330.md) and [current roadmap](FINISHING-ROADMAP-332-341.md). The following original implementation description is historical. Creator approved the Chapter 3 development lock; independent acceptance evidence remains open; see [acceptance register](ACCEPTANCE-REGISTER.md).
 
 **Implementation status: v0.3.13 (2026-12-10).** All four investigations and both supporting relays are functional, including dispatch and optional coastal railway reel. See [P4 implementation](P4-IMPLEMENTATION.md), [production handoff](PRODUCTION-HANDOFF.md), [P3 implementation](P3-IMPLEMENTATION.md), [P2 implementation](P2-IMPLEMENTATION.md), [pilot implementation](PILOT-IMPLEMENTATION.md), and [release handoff](../RELEASE-HANDOFF.md). The retained dossier below describes the original design stage.
 

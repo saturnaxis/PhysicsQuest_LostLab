@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.3.40**. Museum acceptance candidate (design lock not approved). The Museum and railway are playable; Chapter 3 final human acceptance is pending, and Chapter 4 scientific content is frozen. See [release handoff](Design/RELEASE-HANDOFF.md), [context log](Design/CONTEXT-LOG.md), [acceptance report](Design/Chapter-03/RELEASE-0340.md) and [finishing roadmap](Design/Chapter-03/FINISHING-ROADMAP-332-341.md).
+Current version: **0.3.41**. Earlier-chapter audio consistency complete. Creator approved Chapter 3 for development on 2026-12-14; remaining independent acceptance and distribution evidence is open. Chapter 4 scientific content remains frozen. See [release handoff](Design/RELEASE-HANDOFF.md), [context log](Design/CONTEXT-LOG.md), [audio release](Design/EARLY-AUDIO-341.md) · [acceptance register](Design/Chapter-03/ACCEPTANCE-REGISTER.md) and [finishing roadmap](Design/Chapter-03/FINISHING-ROADMAP-332-341.md).
 
 **A scientific mystery for University Physics I**
 

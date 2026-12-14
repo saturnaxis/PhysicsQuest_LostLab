@@ -1,8 +1,8 @@
 # Physics Quest: The Lost Laboratory — Chapter 3 finishing roadmap
 
-**Original planning baseline:** v0.3.31 plus wayside reference patch. **Current executable:** v0.3.40; the delivery records below supersede original planning assumptions.
+**Original planning baseline:** v0.3.31 plus wayside reference patch. **Current executable:** v0.3.41; the delivery records below supersede original planning assumptions.
 
-**Status:** Implemented through v0.3.40 acceptance candidate; actual lock deferred. Final design lock remains conditional on human evidence. This schedule supersedes the future-release sections of `Design/Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md` from v0.3.32 onward. Preserve the delivered-release history through v0.3.31. Suggested repository location: `Design/Chapter-03/FINISHING-ROADMAP-332-341.md`.
+**Status:** Implemented through v0.3.41. Creator explicitly approved Chapter 3 for development on 2026-12-14 and authorized post-lock audio; independent acceptance and public distribution evidence remain open. This schedule supersedes the future-release sections of `Design/Chapter-03/FOCUSED-PRODUCTION-ROADMAP.md` from v0.3.32 onward. Preserve the delivered-release history through v0.3.31. Suggested repository location: `Design/Chapter-03/FINISHING-ROADMAP-332-341.md`.
 
 ## Governing constraints
 
@@ -184,3 +184,7 @@ Recorder/catch/optical corrections and technical audiovisual pass implemented. 2
 
 ### v0.3.40 — Museum acceptance candidate
 Current implementation and narrative consolidated; no new historical claims or runtime changes. 251 Node tests; 130 scene and 150 apparatus viewport cases; actual prior-route and earlier-chapter browser regressions passed on identical runtime. No student/device/listening or complete rights approval. See RELEASE-0340.md and ACCEPTANCE-REGISTER.md for current acceptance evidence. Design lock deferred; no post-lock audio or Chapter 4 science until approval.
+
+### Delivery record: v0.3.41
+
+Creator approved Chapter 3 for development on 2026-12-14; remaining independent acceptance and distribution evidence is open. Earlier-chapter protected scene mixing, localized machine beds, recorded cue reuse and committed optical detents implemented. 254 automated tests, measured early peak at maximum sliders 0.199999 FS, actual reduced-media earlier campaign through Crown datum, focused optical interaction and Museum real Web Audio regression pass. Full-media Tower survey timed out; full uninterrupted paired-route campaign, human/device and distribution checks remain open. See `../EARLY-AUDIO-341.md`. Chapter 4 remains frozen until separate approval.

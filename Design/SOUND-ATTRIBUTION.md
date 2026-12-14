@@ -77,3 +77,7 @@ Original music supplied by Billy Quarles: **The Measure of Motion**, **Echoes of
 
 ### v0.3.39 — Licensing audit
 All 20 Chapter 3 runtime hashes match the recorded import ledger. Freesound listings 757207, 411981, 133099, 179348, 212181, 831394, 749880 and 864881 explicitly displayed CC0 on 2026-12-14. The remaining 8 listings were inaccessible; earlier CC0 selection is not independent confirmation. Four supplied compositions require creator/provider distribution-rights confirmation. See Chapter-03/REPOSITORY-AUDIT-339.json for each source URL and status. Retain original credits; publication approval remains open.
+
+## v0.3.41 — Earlier-chapter audio consistency
+
+No new audio assets or encodings. Existing Museum `page-turn.mp3` (Beussa, Freesound 749880) and `stone-step.mp3` (henkonen, 757207) are also routed to earlier paper/step cues. Refer to existing Museum ledger and v0.3.39 independent source-rights review; reuse does not resolve any previously open distribution permissions. All 41 bundled audio asset hashes are unchanged. Source-level measurements and mix rationale are in `EARLY-AUDIO-341-LEVELS.json` and `EARLY-AUDIO-341.md`.

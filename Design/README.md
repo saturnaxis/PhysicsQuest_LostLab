@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.3.40.** Chapter 1 and 2 scientific content remains locked. Chapter 3 Museum and railway are playable with object-driven travel and a scheduled overnight shuttle handoff to the existing Chapter 4 entrance. Chapter 4 scientific investigations remain frozen. Read the [current Chapter 3 roadmap](Chapter-03/FINISHING-ROADMAP-332-341.md). The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; Pages publishes only `dist/`.
+**Current executable: v0.3.41.** Chapter 1 and 2 scientific content remains locked. Chapter 3 Museum and railway are playable with object-driven travel and a scheduled overnight shuttle handoff to the existing Chapter 4 entrance. Chapter 4 scientific investigations remain frozen. Read the [current Chapter 3 roadmap](Chapter-03/FINISHING-ROADMAP-332-341.md). The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; Pages publishes only `dist/`.
 
 ## Document ownership
 
