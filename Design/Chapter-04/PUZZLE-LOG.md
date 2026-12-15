@@ -13,3 +13,7 @@ Course modeling connection: student identifies coordinates and known quantities,
 
 ## v0.4.00
 See PUZZLE-CONTRACTS.md for current retained numerical behavior and staged apparatus changes. No numerical changes, added compulsory investigation or ticket migration in this release.
+
+### v0.4.03 implementation note
+
+v0.4.03: optional Vale ledger records x, receiver centre and speed; no required D=.001 m field. Only descending physical impact confers progress. Original models and receipt contracts remain unchanged.

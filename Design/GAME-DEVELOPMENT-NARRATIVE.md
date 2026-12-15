@@ -283,3 +283,15 @@ The creator approved the Museum content and requested the deferred Unit 1 sound 
 
 ### v0.4.00 — Coastal Signal Station design foundation
 Chapter 4 modernization begins from the tested prototype, not a new numerical model. Fixed design topology, context-dependent measurement contracts and physical arrival/resume distinction address architectural and state continuity. Three title-based changes establish the intended pre-reveal narrative while preserving the earlier witness claims. The proposed Unit 1 climax and eastward landing remain development targets, not shipped revelations. No measured student outcome.
+
+### Delivery record — v0.4.01
+
+Coastal Navigation and Survey Office. See `Chapter-04/RELEASE-0401.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+### Delivery record — v0.4.02
+
+Flight Timer, Speed Bench and Certificate Tabulator. See `Chapter-04/RELEASE-0402.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+### Delivery record — v0.4.03
+
+Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.

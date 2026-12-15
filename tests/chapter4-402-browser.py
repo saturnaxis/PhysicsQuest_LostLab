@@ -1,0 +1,16 @@
+"""Actual calibration controls and receipt gates; reduced-media fixture, simulated storage."""
+from pathlib import Path
+exec(Path(__file__).with_name('workspace_audit.py').read_text().split('with sync_playwright() as p:')[0])
+from play_controls import set_digits
+html=html.replace('window.audit={','''window.audit={stationStart(){showGame();moLeave();ctState=null;houseState=null;openExpedition('assignment');state.approach=6;state.done[0]=true;go(2,0,'restore');},station(){return JSON.parse(JSON.stringify(state));},stationSpec(){return s;},at(){return currentLocation();},''',1).replace('0.3.07','0.4.02')
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage']);q=b.new_page(viewport={'width':1280,'height':720},reduced_motion='reduce');q.set_default_timeout(6000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.set_content(html,timeout=40000);q.evaluate('audit.stationStart()')
+ def click(sel):q.locator(sel).click();assert not errors,errors
+ def st():return q.evaluate('audit.station()')
+ def device(d):click(f'[data-device="{d}"]')
+ def layout(name):
+  for w,h in [(1280,720),(1024,768),(820,1180),(390,844),(844,390)]:
+   q.set_viewport_size({'width':w,'height':h});z=q.locator('#labDetail').evaluate('e=>({x:e.scrollWidth-e.clientWidth,y:e.scrollHeight-e.clientHeight})');assert z['x']<=2,(name,w,h,z);print(name,w,h,z,flush=True)
+  q.set_viewport_size({'width':1280,'height':720})
+ device('timer');layout('timer fresh');set_digits(q,'labPrediction','0300');click('#labRelease');assert st()['lab']['shot']['accepted']==False;assert q.locator('#takeTiming').count()==0
+ set_digits(q,'labPrediction','1110');click('#labRelease');assert st()['lab']['shot']['accepted'];assert q.locator('#takeTiming').is_enabled();layout('timer verified');click('#takeTiming');assert st()['lab']['timingTaken'];click('#closeLab');click('[data-turn="1"]');device('computer');assert q.locator('#computerTiming').is_disabled() and q.locator('#computerSpeed').is_disabled();click('#closeLab');click('[data-turn="1"]');click('[data-turn="1"]');device('bench');layout('bench awaiting timer');assert q.locator('#benchRun').is_disabled();click('[data-ticket-drag="insertTiming"]');assert st()['lab']['timingInBench'];set_digits(q,'benchSetting','050');click('#benchRun');assert not st()['lab']['bench']['accepted'];set_digits(q,'benchSetting','100');click('#benchRun');assert st()['lab']['bench']['accepted'];layout('bench verified');click('#takeSpeed');assert st()['lab']['speedTaken'];click('#closeLab');click('[data-turn="-1"]');click('[data-turn="-1"]');device('computer');layout('tabulator unseated');click('[data-ticket-drag="computerSpeed"]');assert st()['lab']['computerSpeed'];assert not st()['done'][1];assert q.locator('#computerSpeed').is_disabled();click('[data-ticket-drag="computerTiming"]');assert st()['done'][1];assert st()['lab']['report']['accepted'];layout('tabulator verified');click('#closeLab');click('#labExit');assert q.evaluate('audit.at()')['room']=='launcher-passage';assert not errors,errors;print('PASS: wrong/correct timer and speed, receipt gates, reverse reader order and passage',flush=True);b.close()

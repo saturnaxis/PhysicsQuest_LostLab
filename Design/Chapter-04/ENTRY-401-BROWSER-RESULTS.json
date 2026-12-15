@@ -1,0 +1,22 @@
+[
+  {
+    "route": "overland",
+    "priorStation": false,
+    "result": "PASS"
+  },
+  {
+    "route": "overland",
+    "priorStation": true,
+    "result": "PASS"
+  },
+  {
+    "route": "underground",
+    "priorStation": false,
+    "result": "PASS"
+  },
+  {
+    "route": "underground",
+    "priorStation": true,
+    "result": "PASS"
+  }
+]

@@ -13,3 +13,7 @@ Registry also permits direct Test Lab → Launcher and Roof deck edges; actual g
 
 ## v0.4.00
 This remains the **legacy runtime** map for compatibility, not the new architectural plan. See [CARDINAL-MAP-400.md](CARDINAL-MAP-400.md) and `station-floor-plan-400.json` for the governing target. Live route and view IDs unchanged here.
+
+### v0.4.03 implementation note
+
+v0.4.01–03 runtime activation: coastal approach, reciprocal survey/lab/roof stair, launcher passage, rear stair and departure dock connections are live. The existing approach art is reused for the successive views; full native scene registration and island landing remain pending. See CARDINAL-MAP-400.md and current release.

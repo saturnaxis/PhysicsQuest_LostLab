@@ -3,3 +3,7 @@ Weathered oak, cream plaster, olive enamel, aged brass, cool ocean light and win
 
 ## v0.4.00 current standard
 Use the governing root Style Guide, MEASUREMENT-STANDARD.md and CARDINAL-MAP-400.md. Existing prototype controls/art remain until their individual releases; keep exact live scientific graphics, independent detents and gold acquisition controls. No blanket redesign.
+
+### v0.4.03 implementation note
+
+v0.4.01–03: compact survey, timer, speed, tabulator and launcher controls; existing photo lever reused, true sample traces and explicit instrument limits. Current layouts passed targeted reduced-media checks; new art and native visual registration are deferred.

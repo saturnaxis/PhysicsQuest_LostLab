@@ -44,7 +44,7 @@ function bindSurveyRoom() {
         if (state.done[0])
             go(2);
         else
-            signalLockedDoor('surveyDoor', 'surveyRoomStatus', 'The door interlock needs a receiver signal. Try the alignment console.');
+            signalLockedDoor('surveyDoor', 'surveyRoomStatus', 'The door interlock needs a receiver signal. The receiver interlock is dark.');
     };
     $('inspect').onclick = (event) => {
         const [title, data] = observation(1);
@@ -87,13 +87,15 @@ function bindSurveyRoom() {
     bindSurvey();
 }
 const dialLimits = { dx: 50, dy: 12 };
+function stationSignedRegister(axis,label,value){return `<div class="station-register"><button type="button" id="stationSign-${axis}" aria-label="Toggle ${axis} sign">${value<0?'−':'+'}</button>${digitReels("station-"+axis,label,2,0,Math.abs(value))}<output id="read-${axis}" class="dial-readout"></output><span class="station-scale">${axis==='dx'?'−50 to +50':'−12 to +12'} m · 1 m detents</span></div>`;}
 function surveyConsole() {
-    return `<section class="survey-console" aria-label="Survey alignment apparatus"><div class="console-heading"><div><div class="eyebrow">STATION EQUIPMENT / S-04</div><h3>Receiver alignment console</h3></div><span class="signal-lamp" id="surveyLamp" role="status"></span></div><div class="survey-machine"><svg viewBox="0 0 520 220" role="img" aria-label="Schematic of the two-axis survey positioning mechanism"><defs><pattern id="survey-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#35534a" stroke-width="1"/></pattern></defs><rect x="18" y="12" width="484" height="196" rx="7" fill="#101e1b" stroke="#74816c" stroke-width="2"/><rect x="30" y="28" width="460" height="160" fill="url(#survey-grid)"/><path d="M40 115H480M253 35V181" stroke="#72846e" stroke-width="2" opacity=".6"/><path d="M40 108H480M260 35V181" stroke="#a8b49b" stroke-dasharray="4 5" stroke-width="1"/><text x="45" y="101" fill="#a7bbad" font-size="10">−x</text><text x="461" y="101" fill="#a7bbad" font-size="10">+x</text><text x="266" y="42" fill="#a7bbad" font-size="10">+y</text><text x="266" y="180" fill="#a7bbad" font-size="10">−y</text><path id="surveyBeam" d="M260 108L260 108" stroke="#f2cf85" stroke-width="2" stroke-dasharray="5 4" opacity="0"/><g id="surveyHead"><path d="M0 -13V13" stroke="#728a7c" stroke-width="4"/><path d="M-12 0H12" stroke="#b9cbb3" stroke-width="2"/><circle r="10" fill="#334e40" stroke="#e8ba71" stroke-width="2"/><circle r="3" fill="#f4d09a"/></g><circle cx="260" cy="108" r="4" fill="#d8dbcb"/><text x="250" y="124" text-anchor="end" font-size="10" fill="#d8dbcb">HOME</text><text x="30" y="201" font-size="10" fill="#a7bbad">TRAVEL FROM LAUNCHER · SCHEMATIC</text></svg></div><div class="survey-datum"><span>← −X</span><span>DATUM · X/Y</span><span>+X →</span></div><div class="survey-controls">${surveyDial('dx', 'Horizontal travel', '− left / + right')}${surveyDial('dy', 'Vertical travel', '− down / + up')}<div class="survey-lever"><div class="dial-label">Test signal</div><small>Engage receiver lock</small><button id="surveyActivate" class="lever-button" type="button" aria-label="Pull alignment lever to transmit test signal"><svg viewBox="0 0 100 110" aria-hidden="true"><rect x="22" y="12" width="56" height="88" rx="10" fill="#1d2a24" stroke="#a28b61" stroke-width="2"/><rect x="43" y="21" width="14" height="65" rx="7" fill="#111b17" stroke="#5c6958"/><g id="leverArm"><path d="M50 78V35" stroke="#c5b28a" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="32" r="15" fill="#a85039" stroke="#e09a76" stroke-width="3"/></g></svg><span>Pull lever</span></button><small>Transmit only when ready</small></div></div><p class="control-hint">${dialInstructions(1, 5, 'm')}</p><div id="feedback" class="feedback" role="status" aria-live="polite"></div></section>`;
+    const a=state.survey;
+    return `<section class="survey-console" aria-label="Survey alignment apparatus"><div class="console-heading"><div><div class="eyebrow">STATION EQUIPMENT / S-04</div><h3>Receiver alignment console</h3></div><span class="signal-lamp" id="surveyLamp" role="status"></span></div><div class="survey-machine"><svg viewBox="0 0 520 220" role="img" aria-label="Schematic of the two-axis survey positioning mechanism"><defs><pattern id="survey-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#35534a" stroke-width="1"/></pattern></defs><rect x="18" y="12" width="484" height="196" rx="7" fill="#101e1b" stroke="#74816c" stroke-width="2"/><rect x="30" y="28" width="460" height="160" fill="url(#survey-grid)"/><path d="M40 115H480M253 35V181" stroke="#72846e" stroke-width="2" opacity=".6"/><path d="M40 108H480M260 35V181" stroke="#a8b49b" stroke-dasharray="4 5" stroke-width="1"/><text x="45" y="101" fill="#a7bbad" font-size="10">−x</text><text x="461" y="101" fill="#a7bbad" font-size="10">+x</text><text x="266" y="42" fill="#a7bbad" font-size="10">+y</text><text x="266" y="180" fill="#a7bbad" font-size="10">−y</text><path id="surveyBeam" d="M260 108L260 108" stroke="#f2cf85" stroke-width="2" stroke-dasharray="5 4" opacity="0"/><g id="surveyHead"><path d="M0 -13V13" stroke="#728a7c" stroke-width="4"/><path d="M-12 0H12" stroke="#b9cbb3" stroke-width="2"/><circle r="10" fill="#334e40" stroke="#e8ba71" stroke-width="2"/><circle r="3" fill="#f4d09a"/></g><circle cx="260" cy="108" r="4" fill="#d8dbcb"/><text x="250" y="124" text-anchor="end" font-size="10" fill="#d8dbcb">HOME</text><text x="30" y="201" font-size="10" fill="#a7bbad">TRAVEL FROM LAUNCHER · SCHEMATIC</text></svg></div><div class="survey-datum"><span>← −X</span><span>DATUM · X/Y</span><span>+X →</span></div><div class="survey-controls">${stationSignedRegister('dx','Horizontal travel (m)',a.dx)}${stationSignedRegister('dy','Vertical travel (m)',a.dy)}<div class="survey-lever"><div class="dial-label">Test signal</div><button id="surveyActivate" class="lever-button" type="button" aria-label="Pull alignment lever to transmit test signal"><svg viewBox="0 0 100 110" aria-hidden="true"><rect x="22" y="12" width="56" height="88" rx="10" fill="#1d2a24" stroke="#a28b61" stroke-width="2"/><rect x="43" y="21" width="14" height="65" rx="7" fill="#111b17" stroke="#5c6958"/><g id="leverArm"><path d="M50 78V35" stroke="#c5b28a" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="32" r="15" fill="#a85039" stroke="#e09a76" stroke-width="3"/></g></svg><span>Pull lever</span></button></div></div><p class="control-hint">Independent digit cylinders · signed whole-metre settings.</p><div id="feedback" class="feedback" role="status" aria-live="polite"></div></section>`;
 }
 function updateSurvey() {
     const a = state.survey;
     for (const axis of ['dx', 'dy'])
-        updateSignedDial(axis, a[axis], dialLimits[axis]);
+        {const g=document.querySelector(`[data-digits="station-${axis}"]`);const sign=$('stationSign-'+axis);const digits=String(Math.abs(a[axis])).padStart(2,'0');g.querySelectorAll('.digit-cylinder').forEach((b,i)=>{b.textContent=digits[i];b.setAttribute('aria-valuenow',digits[i]);});$('station-'+axis).value=digits;sign.textContent=a[axis]<0||sign.dataset.negative==='true'&&a[axis]===0?'−':'+';sign.dataset.negative=String(sign.textContent==='−');$('read-'+axis).textContent=(a[axis]>=0?'+':'')+a[axis]+' m';}
     const x = 260 + a.dx * 4.25, y = 108 - a.dy * 5.9;
     $('surveyHead').setAttribute('transform', `translate(${x} ${y})`);
     const tested = a.last && a.last.dx === a.dx && a.last.dy === a.dy;
@@ -115,19 +117,11 @@ function bindSurvey() {
         updateSurvey();
         $('feedback').textContent = '';
     };
-    for (const axis of ['dx', 'dy']) {
-        const wheel = $('wheel-' + axis);
-        bindDialPointer(wheel, () => state.survey[axis], value => change(axis, value), { step: 1, span: 2 * dialLimits[axis], perPixel: .25 });
-        wheel.onkeydown = e => {
-            const v = state.survey[axis];
-            const delta = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key];
-            if (delta !== undefined || e.key === 'Home' || e.key === 'End') {
-                e.preventDefault();
-                change(axis, delta !== undefined ? v + delta : e.key === 'Home' ? -dialLimits[axis] : dialLimits[axis]);
-            }
-        };
+    for (const axis of ['dx','dy']) {
+        const backing=$('station-'+axis),sign=$('stationSign-'+axis);
+        sign.onclick=()=>{const negative=sign.dataset.negative!=='true';sign.dataset.negative=String(negative);change(axis,(negative?-1:1)*Math.abs(state.survey[axis]));};
+        backing.oninput=()=>{const next=Number(backing.value)*(sign.dataset.negative==='true'?-1:1);if(Math.abs(next)>dialLimits[axis]){updateSurvey();$('feedback').textContent='Register end stop.';return;}change(axis,next);};
     }
-    document.querySelectorAll('.dial-buttons button').forEach(b => b.onclick = () => change(b.dataset.axis, state.survey[b.dataset.axis] + Number(b.dataset.step)));
     $('surveyActivate').onclick = () => {
         stationAmbient.cue('lever');
         const button = $('surveyActivate');
@@ -137,6 +131,7 @@ function bindSurvey() {
         submit();
     };
     updateSurvey();
+    mountPhysicalLever($('surveyActivate'));
 }
 function submit() {
     const result = P.surveyAlignment(s, state.survey.dx, state.survey.dy);
@@ -157,10 +152,10 @@ function surveyMissMessage(result) {
     const horizontalAligned = result.headX === s.x1;
     const verticalAligned = result.headY === s.y1;
     if (horizontalAligned)
-        return 'No return signal. Horizontal travel is aligned. Check the vertical difference on the chart.';
+        return 'No return signal. Horizontal travel is aligned. Vertical travel is not aligned.';
     if (verticalAligned)
-        return 'No return signal. Vertical travel is aligned. Check the horizontal difference on the chart.';
-    return 'No return signal. For each dial, subtract the launcher reading from the receiver reading.';
+        return 'No return signal. Vertical travel is aligned. Horizontal travel is not aligned.';
+    return 'No return signal. Both axes are off the receiver mark.';
 }
 
 function surveyDetails() {

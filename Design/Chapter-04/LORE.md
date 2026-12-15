@@ -3,3 +3,11 @@ The playable prototype is an independent coastal investigation: locate receiver,
 
 ## v0.4.00 — Author-only identity and reveal boundary
 Director Harlan is a woman; Dr. M. Vale is a man. Earlier player-visible references to Harlan use title or surname. The three neutral wording corrections preserve every prior claim and ID; no intentional disguise. An identified portrait in a dispatch folio is proposed for v0.4.06, as are the deeper conflict of duty versus safety and the torn eastern shipment manifest. These are not newly established events. Do not reveal Harlan’s identity early, confirm either witness’s motives or blame, award a core, or introduce living staff. Current scientific success cannot certify historic causation. See PROTOTYPE-AUDIT-400.md.
+
+## v0.4.01 — Narrative boundary
+
+The author-only endgame arc is recorded in the root Story Bible. Chapter 4 still shows conflicting objectives and independent records; no survival confirmation, definitive culpability or final rescue information. Identity reveal and new dispatch records remain scheduled for v0.4.06.
+
+### v0.4.03 implementation note
+
+v0.4.01–03: author-only endgame is established in ../STORY-BIBLE.md, not in this player-facing evidence plan. No new historical claim about guilt, survival, rescue or motive; the restored capsule receiver establishes present local operation only. Portrait and competing dispatch records remain scheduled for the narrative release.

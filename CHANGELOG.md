@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.03 — Capsule Launcher and Optional Prediction Ledger
+
+Independent speed register, physical firing grip, exact model trace and receiver geometry; eliminate forced intermediate rounding, preserve descending hit model.
+
+## 0.4.02 — Flight Timer, Speed Bench and Certificate Tabulator
+
+Rebuild the measurement workspaces with scaled rail diagrams, independent speed register, physical actuator and typed receipt readers; retain seeded calibration data and quantization.
+
+## 0.4.01 — Coastal navigation and Survey Office
+
+Activate reciprocal station routes and coastal approach; signed independent registers, physical alignment lever and author-only endgame canon.
+
 ## 0.4.00 — Chapter 4 Design Foundation and Lore Continuity
 
 - Establish the fixed modernization map and measurement/puzzle contracts while retaining legacy routes and models.

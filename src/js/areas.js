@@ -142,3 +142,13 @@ validateAreas(areas);
 validateRoutes();
 if (typeof module === 'object')
     module.exports = { areas, station, validateAreas, legacyLocation, numericLocation, canEnter, forwardRoute, backLocation, expeditionKey };
+
+// Live fixed navigation. Retain forwardRoute/backLocation above for historic checkpoint validation.
+const stationLinks401 = Object.freeze({
+  '0:6':[1,0], '1:0':[2,1], '2:3':[6,0], '6:0':[5,0],
+  '2:1':[7,0], '7:0':[3,1], '3:1':[4,0]
+});
+function stationReturn401(room,view) {
+    return ({1:[0,6],2:[1,0],3:[7,0],4:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1]})[room] || null;
+}
+if(typeof module==='object') Object.assign(module.exports,{stationLinks401,stationReturn401});

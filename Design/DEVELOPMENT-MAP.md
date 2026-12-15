@@ -138,3 +138,15 @@ v0.3.37 retains the existing external phases, both travel legs, optional crossin
 ## v0.3.38 — Recorder and audiovisual refinement
 
 The Museum route and evidence boundaries are unchanged. The morning shuttle now has a moving audio bed while its checkpoint remains in morning until arrival. Next v0.3.39; Chapter 4 frozen.
+
+### Delivery record — v0.4.01
+
+Coastal Navigation and Survey Office. See `Chapter-04/RELEASE-0401.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+### Delivery record — v0.4.02
+
+Flight Timer, Speed Bench and Certificate Tabulator. See `Chapter-04/RELEASE-0402.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+### Delivery record — v0.4.03
+
+Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.

@@ -15,9 +15,9 @@ function openExpedition(mode,{intent='resume',fromMuseum=false}={}) {
 const routeMap = $('routeMapDialog');
 const blueprintLayouts = {
     'coastal-signal-station': {
-        approach:[0,0,'Entrance'], 'survey-office':[0,1,'Survey'], 'test-lab':[0,2,'Test lab'],
-        'launcher-passage':[0,3,'Passage'], launcher:[0,4,'Launcher'], ferry:[0,5,'Ferry'],
-        'roof-staircase':[1,3,'Roof stair'], 'roof-deck':[1,4,'Roof deck']
+        approach:[0,2,'Entrance'], 'survey-office':[0,1,'Survey'], 'test-lab':[1,1,'Test lab'],
+        'launcher-passage':[2,1,'Passage'], launcher:[3,1,'Launcher'], ferry:[3,2,'Ferry'],
+        'roof-staircase':[1,0,'Roof stair'], 'roof-deck':[2,0,'Roof deck']
     }
 };
 // Render the same authoritative floor coordinates that define the doors.
@@ -38,7 +38,7 @@ function drawHouseFloorPlan(rooms,current) {
 function drawBlueprint(active, rooms, current, exits) {
     if (active.id==='instrument-house') {drawHouseFloorPlan(rooms,current);return;}
     const layout = blueprintLayouts[active.id];
-    const wide = active.id === 'instrument-house';
+    const wide = active.id === 'coastal-signal-station';
     const point = id => [77 + 144 * layout[id][0], 30 + 36 * layout[id][1]];
     const continuation = exits(current).some(id => layout[id][0] === 0 && !rooms.some(room => room.id === id));
     const lines = rooms.flatMap(({id}) => exits(id).filter(to => rooms.some(room => room.id === to)).map(to => {
@@ -50,7 +50,7 @@ function drawBlueprint(active, rooms, current, exits) {
         lines.push(`<path class="map-continuation" d="M${x} ${y}v29"/>`);
     }
     const height = Math.max(...rooms.map(room => point(room.id)[1]), 30) + 43;
-    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${wide?444:300} ${height}" width="${wide?444:300}" height="${height}">
+    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${wide?616:300} ${height}" width="${wide?444:300}" height="${height}">
       <g class="map-lines">${lines.join('')}</g>
       ${rooms.map(({id}) => {
         const [x, y] = point(id);
@@ -70,7 +70,7 @@ $('routeMapButton').onclick = () => {
     const current = (houseState?.location ?? currentLocation()).room;
     const exits = id => houseState
         ? Object.values(houseExits(id,houseState,arrivalHouseActive)).filter(to=>to!=='pantheon')
-        : stationRoutes[id].next.filter(to => !['roof-staircase', 'launcher-passage'].includes(to));
+        : stationRoutes[id].next.filter(to => !(id==='test-lab'&&['roof-deck','launcher'].includes(to)));
     const rooms = active.rooms.filter(room => visited.has(room.id));
     $('routeMapTitle').textContent = houseState ? 'Instrument House floor plan' : 'Station route map';
     drawBlueprint(active, rooms, current, exits);

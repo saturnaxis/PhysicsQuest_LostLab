@@ -79,13 +79,13 @@ function clue(i) {
     if (i === 1)
         return `The survey chart uses +x toward the receiver and +y upward, with all positions measured from a common origin.${readings([['Launcher x', '' + s.x0 + ' m'], ['Launcher y', '' + s.y0 + ' m'], ['Receiver x', '' + s.x1 + ' m'], ['Receiver y', '' + s.y1 + ' m']])}`;
     if (i === 2)
-        return `<p class="equipment-stamp">T-02 · Horizontal flight test rig</p>The test rig launches a capsule horizontally from a known height. Its timer starts at release and stops automatically at impact. The test capsule speed is unknown; determine it from the measured range and time. Assume uniform gravity and negligible air resistance. Timing preset, measured time, and landing range use three significant figures. The comparison bench sets actual speed in 0.1 m/s increments without a correction factor.${readings([['Drop height (exact)', s.drop + ' m'], ['Gravity', '9.81 m/s²']])}`;
+        return `<p class="equipment-stamp">T-02 · Horizontal flight test rig</p>Horizontal release. Optical start gate; impact stop. The horizontal speed is not recorded on this plate. Uniform gravity; negligible air resistance. Preset and recorded time/range are compared at three significant figures. Comparison carriage speed detents: 0.1 m/s.${readings([['Model drop height', s.drop + ' m'], ['Gravity', '9.81 m/s²']])}`;
     if (i === 3)
-        return `<p class="equipment-stamp">L-03 · Launcher specifications</p>I copied the receiver displacement from Survey Plate S-04. That mark is on the opening’s lower edge. — M. Vale<br><br>The launcher is bolted at a fixed angle. Set its speed dial to the calculated launch speed, rounded to the nearest 0.1 m/s. The angle and surveyed distances are exact. Send the capsule into the receiver on the descending part of its path.${readings([['Angle above horizontal', s.angle + '°'], ['Travel to lower edge', `${s.dx} m right / ${s.dy} m up`], ['Opening half-height', fmt(s.targetHalfHeight, 2) + ' m'], ['Gravity', '9.81 m/s²']])}`;
+        return `<p class="equipment-stamp">L-03 · Launcher specifications</p>I copied the receiver displacement from Survey Plate S-04. That mark is on the opening’s lower edge. — M. Vale<br><br>The launcher is bolted at a fixed elevation. The register indicates actual launch speed in 0.1 m/s detents. Geometry below is the station model specification. The receiver latch responds to descending arrival inside the mouth.${readings([['Angle above horizontal', s.angle + '°'], ['Travel to lower edge', `${s.dx} m right / ${s.dy} m up`], ['Opening half-height', fmt(s.targetHalfHeight, 1) + ' m'], ['Gravity', '9.81 m/s²']])}`;
     return `<p class="equipment-stamp">F-04 · Tide and ferry instruments</p>The ferry engine runs at a fixed cruising speed relative to the water. Turn the helm into the current to reach the dock directly opposite. The heading is measured from north; west is negative. Treat both speeds as exact and round the heading to the nearest 0.1°.${readings([['Eastward current', fmt(s.current, 1) + ' m/s'], ['Channel width', s.width + ' m'], ['Engine speed (relative to water)', s.north + ' m/s']])}`;
 }
 function observation(i) {
-    return [['Station notice', 'Restore the survey, test laboratory, capsule relay and ferry.'], ['Survey chart · Plate S-04', `Launcher (${s.x0}, ${s.y0}) m; receiver (${s.x1}, ${s.y1}) m; +x toward receiver, +y up.`], ['Horizontal test rig', `Drop ${s.drop} m (exact); unknown test speed; horizontal launch; g = 9.81 m/s².`], ['Launcher plate', `Fixed angle ${s.angle}°; receiver displacement ${s.dx} m right, ${s.dy} m up (exact); receiver half-height ${fmt(s.targetHalfHeight, 2)} m; descending arrival required; g = 9.81 m/s².`], ['Ferry instruments', `Current ${s.current} m/s east; width ${s.width} m; fixed water-relative engine speed ${s.north} m/s; dock directly north.`]][i];
+    return [['Station notice', 'Restore the survey, test laboratory, capsule relay and ferry.'], ['Survey chart · Plate S-04', `Launcher (${s.x0}, ${s.y0}) m; receiver (${s.x1}, ${s.y1}) m; +x toward receiver, +y up.`], ['Horizontal test rig', `Model drop ${s.drop} m; unknown test speed; horizontal launch; g = 9.81 m/s².`], ['Launcher plate', `Fixed angle ${s.angle}°; receiver displacement ${s.dx} m right, ${s.dy} m up (model geometry); receiver half-height ${fmt(s.targetHalfHeight, 2)} m; descending arrival required; g = 9.81 m/s².`], ['Ferry instruments', `Current ${s.current} m/s east; width ${s.width} m; fixed water-relative engine speed ${s.north} m/s; dock directly north.`]][i];
 }
 function cluePanel(i, revealed) {
     return `<article class="clue evidence-reader" id="clue" ${revealed ? '' : 'hidden'}><div class="evidence-head"><h3 id="clueTitle">${observation(i)[0]}</h3><button type="button" class="evidence-close" id="closeEvidence" aria-label="Put clue away">Put away</button></div><div id="clueText">${clue(i)}</div></article>`;
@@ -177,7 +177,8 @@ function houseTicketCards(h){
  h.certified?receiptCard('Instrument service certificate · IH-S',['Clearance and timing verified','Reference instrument check accepted'],'Certified · archive copy','ih:service'):''].filter(Boolean);
 }
 function coastalMuseumHistory(){if(moState||ctState||houseState||arrivalActive||arrivalHouseActive||expeditionMode!=='campaign')return null;const b=moRead('campaign');return b?.progress.railway?.phase==='coastal-path'?b:null;}
-function activeTicketCards(){return moState?moTicketCards():ctState?towerTicketCards():houseState&&!arrivalActive?houseTicketCards(houseState):moTicketCards(coastalMuseumHistory()?.progress);}
+function stationTicketCards(){const l=state.lab;return [l.timingTaken&&l.shot?.accepted?receiptCard('Flight timer receipt · T-02',timingLines(l.shot),labReceiptStatus(l,'timer'),'ch4:timer'):'',l.speedTaken&&l.bench?.accepted?receiptCard('Speed comparison receipt · B-02',speedLines(l.bench),labReceiptStatus(l,'speed'),'ch4:speed'):''].filter(Boolean);}
+function activeTicketCards(){return moState?moTicketCards():ctState?towerTicketCards():houseState&&!arrivalActive?houseTicketCards(houseState):arrivalActive||arrivalHouseActive?[]:[...moTicketCards(coastalMuseumHistory()?.progress),...stationTicketCards()];}
 $('ticketsButton').onclick=()=>{const cards=activeTicketCards();$('ticketsBody').innerHTML=cards.length?cards.join(''):'<p>No certified tickets yet.</p>';$('ticketsDialog').showModal();};
 $('closeTickets').onclick=()=>$('ticketsDialog').close();
 const menu = $('menuDialog');
@@ -457,9 +458,9 @@ $('exportCsv').onclick = () => exportJournalCsv(journalSelection);
 
 function paintPhysicalInventory() {
     if(moState){moInventory();return;}
-    const prior=coastalMuseumHistory();if(prior){moInventory(prior.progress);return;}
+    const prior=coastalMuseumHistory();if(prior){moInventory(prior.progress);$('ticketsButton').textContent=`Tickets (${activeTicketCards().length})`;return;}
     const box = $('physicalInventory');
-    $('ticketsButton').hidden=!ctState&&(!houseState||arrivalActive);
+    $('ticketsButton').hidden=arrivalActive||arrivalHouseActive?true:!ctState&&!houseState&&!stationTicketCards().length;
     $('ticketsButton').textContent=`Tickets (${activeTicketCards().length})`;
     if(ctState){box.hidden=false;box.innerHTML='<h3>Carried objects</h3><p>Brass loupe</p>'+(ctState.valeKey?`<div class="inventory-tray"><div class="inventory-slot"><span class="inventory-art">${serviceKeyArtwork('vale-satchel')}</span><strong>Service key</strong><small>Undercroft access</small></div></div>`:'');$('ticketsButton').textContent=`Tickets (${towerTicketCards().length})`;return;}
     const h = arrivalHouseActive ? arrival?.house : !arrivalActive ? houseState : null;

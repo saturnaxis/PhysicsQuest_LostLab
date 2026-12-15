@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.00
+Last reviewed release: v0.4.03
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -583,3 +583,7 @@ Use isolated summed digital-output protection for supported completed regions; q
 
 ### v0.4.00 — Chapter 4 foundations
 Adopt the cardinal target map and existing Chapter 3 standards for staged modernization. No source artwork or apparatus layout changed yet. Baseline 30-case layout audit records oversized prototype dialogs; fix in workstation releases. Use title-based pre-reveal references to Harlan; no identity spoiler in early journals.
+
+### v0.4.03 implementation note
+
+Chapter 4 v0.4.01–03: use independent signed registers, compact measured-model plots with explicit axis units/scales, and physical controls. Do not demand intermediate guard-digit settings for a final prediction. Keep failed/successful outcomes legible; lock the physical control on verified completion.

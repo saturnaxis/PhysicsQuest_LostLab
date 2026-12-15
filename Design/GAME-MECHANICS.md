@@ -218,3 +218,7 @@ Committed changes, not raw pointer samples, trigger optical detents. Earlier roo
 
 ### v0.4.00 — Physical entry versus resume
 A physical Museum shuttle arrival begins at the coastal approach even if Chapter 4 already has progress. Preserve seed, completed investigations, evidence, visits, notes and receipts; clear only current route history/location. Title Resume and checkpoint load retain the saved view; direct assignment retains its own slot. Historical visits are not current doorway permission. The station still requires crossing its threshold. No scientific credit on arrival.
+
+### v0.4.03 implementation note
+
+Chapter 4 v0.4.01–03: reciprocal approach, roof stair, launcher passage and rear-stair connections; typed timer/speed receipts transfer to matching slots via direct click or drag, without duplicated originals. Optional launcher ledger confers no completion credit; only a verified descending receiver hit opens the rear passage.

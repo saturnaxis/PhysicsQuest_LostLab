@@ -70,7 +70,7 @@ function readCheckpoint(json) {
         saved.visitedRooms.some(id => {
             // Survey Office was already visited before re-arrival. This is history only;
             // the current doorway still requires approach === 6 via canEnter.
-            if (id === 'survey-office' && saved.room === 0 && saved.fromMuseum === true) return false;
+            if (id === 'survey-office' && saved.room === 0) return false;
             return !canEnter(station.rooms.findIndex(room => room.id === id), saved);
         })))
         throw Error('This checkpoint contains invalid discovered rooms.');
@@ -102,12 +102,13 @@ function readCheckpoint(json) {
             Math.abs(rotor.acceleration - measured.acceleration) > 1e-9)
             throw Error('The checkpoint contains invalid roof calibration data.');
     }
-    const retired = ['roof-staircase', 'launcher-passage'];
+    const newNavigation = /^0\.4\.(?:0?[1-9]|[1-9]\d)$/.test(backup.gameVersion || '');
+    const retired = newNavigation ? [] : ['roof-staircase', 'launcher-passage'];
     const visits = saved.visitedRooms?.filter(id => !retired.includes(id));
-    const migrated = saved.room === 6 ? {room:5, view:0} : saved.room === 7 ? {room:3, view:1} :
+    const migrated = newNavigation ? {} : saved.room === 6 ? {room:5, view:0} : saved.room === 7 ? {room:3, view:1} :
         saved.room === 4 && !saved.view ? {view:1} : {};
     history = history.filter(entry => !retired.includes(entry.room));
-    if (saved.room === 0 && saved.approach > 0 && saved.fromMuseum!==true) saved = {...saved, approach:5};
+    if (!newNavigation && saved.room === 0 && saved.approach > 0 && saved.fromMuseum!==true) saved = {...saved, approach:5};
     return { ...saved, ...migrated, ...(visits ? {visitedRooms:visits} : {}),
         routeHistory: history, roof: saved.roof ?? null };
 }

@@ -3,3 +3,7 @@ Existing runtime art: `src/assets/station-approach.webp`, `survey-office.webp`, 
 
 ## v0.4.00
 PROTOTYPE-AUDIT-400.md §6 inventories original environment plates and planned scene/audio work. No new art/audio or changed manifest. Retain historical masters and prior source rights caveats.
+
+### v0.4.03 implementation note
+
+v0.4.01–03: reused existing environmental plates and isolated photographic control. Mathematical plots are generated from the existing models. No new media or audio encoding; native-resolution approach plates and final audio acceptance remain pending.

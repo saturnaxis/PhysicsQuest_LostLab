@@ -14,10 +14,10 @@ function advanceApproach() {
             s = station.scenario(seed);
         }
     }
-    state.approach = state.approach === 0 ? approachSteps - 1 : approachSteps;
-    if (state.approach === approachSteps)
-        go(1);
-    else {
+    if(state.approach === approachSteps) { go(1); return; }
+    // Four distinct stops; retain every saved alias, without seven repetitive clicks.
+    state.approach = state.approach < 2 ? 2 : state.approach < 4 ? 4 : 6;
+    {
         save();
         render();
         sceneEntrance('approach');
@@ -33,8 +33,8 @@ const propInk = `<svg class="prop-ink" viewBox="0 0 100 48" aria-hidden="true">
     M57 45q5-8 11-5l-4 5 10-2 9-1" />
 </svg>`;
 function approachScene() {
-    const step = Math.min(state.approach, approachSteps - 1);
-    const scale = [1, 1.16, 1.36, 1.64, 2, 2.45][step];
+    const step = Math.min(state.approach, approachSteps);
+    const scale = [1, 1.16, 1.36, 1.64, 2, 2.45, 2.45][step];
     return `<div class="scene approach-scene" data-step="${step}" style="--approach-scale:${scale}">
     <div class="approach-view">
       <img src="assets/station-approach.webp" width="1536" height="1024" alt="A gravel path leads to the research station above the rocky coast.">
@@ -43,11 +43,13 @@ function approachScene() {
       ${step >= 3 ? '<button type="button" id="inspect" class="discovery-target station-notice" aria-label="Read station notice"></button>' : ''}
     </div>
     ${step >= 3 ? '<button type="button" class="discovery-target approach-duty route-clue" data-cursor="inspect" data-approach-evidence="duty" aria-label="Read entrance duty board"></button><button type="button" class="discovery-target approach-datum route-clue" data-cursor="inspect" data-approach-evidence="datum" aria-label="Inspect exterior survey datum"></button>' : ''}
-    <button type="button" id="begin" class="discovery-target approach-forward" aria-label="${step === approachSteps - 1 ? 'Enter Survey Office' : 'Walk toward the station'}"></button>
+    <button type="button" id="begin" class="discovery-target approach-forward" aria-label="${step === approachSteps ? 'Enter Survey Office' : 'Walk toward the station'}"></button>
+    ${step>1?'<button type="button" id="approachBack" class="lab-turn lab-left" aria-label="Walk back toward the shuttle">‹</button>':''}
   </div>`;
 }
 function bindApproach() {
     $('begin').onclick = advanceApproach;
+    if($('approachBack')) $('approachBack').onclick=()=>{state.approach=state.approach>4?4:state.approach>2?2:1;save();render();sceneEntrance('approach');stationAmbient.cue('gravel');};
     if ($('seedInput'))
         $('seedInput').onkeydown = (event) => {
             if (event.key === 'Enter')

@@ -150,3 +150,7 @@ Existing MO-P1–P4 and railway-review numerical contracts remain authoritative;
 
 ### v0.4.00 — Chapter 4 foundations
 Use Chapter-04/PUZZLE-CONTRACTS.md and MEASUREMENT-STANDARD.md for the staged modernization. Preserve existing 4A–4D science, optional roof investigations, numerical models, seed and legacy checkpoints. No new numerical answers or progression gates shipped.
+
+### v0.4.03 implementation note
+
+Chapter 4 v0.4.03: original scientific model retained; survey plus timer/speed calibration and launcher have been modernized. Optional ledger requires no intermediate D entry; computed unrounded value remains internal. Refer to Chapter-04/PUZZLE-CONTRACTS.md and RELEASE-0403.md.

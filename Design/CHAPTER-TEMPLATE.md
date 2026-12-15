@@ -61,3 +61,7 @@ Specify scene-specific beds/score, state-dependent machinery and committed event
 
 ### v0.4.00
 Establish and validate a new design map while preserving legacy runtime location aliases. Keep physical arrival intent distinct from resume/load. A new chapter may preserve previously earned investigations without bypassing the physical entrance. Introduce any precision change only through an independently verified instrument contract.
+
+### v0.4.03 implementation note
+
+Chapter 4 precedent (v0.4.03): validate direct physical register changes, wrong predictions, evidence transfer, and receiver intersection, not only fixture completion. Explicitly identify unequal plot scales and separate measured marks from calculated centres. Optional working ledgers must not replace the experiment.

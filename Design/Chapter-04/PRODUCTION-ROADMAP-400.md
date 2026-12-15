@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.00 foundation release. The plan is adopted for staged design; v0.4.01 is next. Exact deeper motives, portrait placement, instrument precision changes and future art are not shipped.
+Current v0.4.03 — Capsule Launcher and Optional Prediction Ledger. Next v0.4.04; see delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -26,3 +26,15 @@ Each release: run all baseline regression tests and independent math for actual 
 ### Delivery record — v0.4.00
 
 Chapter 4 foundation complete; map and scientific contracts established as design targets, targeted Harlan wording and compatibility adapter shipped, physical entry separated from resume/load. 258 Node tests and four fresh/prior route cases plus old Hall journal/export browser check passed. No scientific or media changes. Next v0.4.01. See Chapter-04/RELEASE-0400.md. Independent rights/device/listening/deployment/student gates remain open.
+
+### Delivery record — v0.4.01
+
+Coastal Navigation and Survey Office. See `Chapter-04/RELEASE-0401.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+### Delivery record — v0.4.02
+
+Flight Timer, Speed Bench and Certificate Tabulator. See `Chapter-04/RELEASE-0402.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+### Delivery record — v0.4.03
+
+Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.

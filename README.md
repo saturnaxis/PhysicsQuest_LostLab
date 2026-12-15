@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.4.00**. Chapter 4 design foundation and lore continuity. Chapter 3 is creator-approved; Chapter 4 modernization is underway. Physics and existing prototype apparatuses unchanged. See [Chapter 4 roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [current release](Design/Chapter-04/RELEASE-0400.md), and [handoff](Design/RELEASE-HANDOFF.md). Independent student/device/listening, deployment and distribution-rights evidence remains open.
+Current version: **0.4.03**. Coastal entrance, survey, calibration and capsule launcher modernization. Chapter 3 is creator-approved; Chapter 4 modernization is underway. Original numerical models preserved. See [Chapter 4 roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [current release](Design/Chapter-04/RELEASE-0403.md), and [handoff](Design/RELEASE-HANDOFF.md). Independent student/device/listening, deployment and distribution-rights evidence remains open.
 
 **A scientific mystery for University Physics I**
 
