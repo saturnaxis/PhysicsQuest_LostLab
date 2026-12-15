@@ -1,0 +1,14 @@
+{
+  "changed": [
+    "src/js/rooms/approach.js",
+    "src/js/rooms/lab.js",
+    "src/js/rooms/relay-controls.js",
+    "src/js/rooms/roof.js",
+    "src/js/rooms/survey.js",
+    "src/js/ui.js",
+    "src/style.css"
+  ],
+  "unchanged": 357,
+  "added": [],
+  "removed": []
+}

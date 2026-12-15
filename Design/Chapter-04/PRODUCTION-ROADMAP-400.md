@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.03 — Capsule Launcher and Optional Prediction Ledger. Next v0.4.04; see delivery records.
+Current v0.4.04 — Entrance Registration and Instrument Control Reliability. Optional roof workspaces compacted and verified; next v0.4.05 eastward crossing. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -12,7 +12,7 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 | 0.4.01 | Coastal approach, actual reciprocal station navigation, Survey Office modernization. Preserve prior arrivals, assignment seed screen, legacy aliases. |
 | 0.4.02 | Flight timer and speed bench: approve instrument resolution if changing, physical receipts, tabulator, trial lifecycle, exact model and evidence. |
 | 0.4.03 | Launcher prediction/actual test, receiver center and descent, optional notebook/ledger, photo actuator and true path. |
-| 0.4.04 | Optional roof, 3D range/rotor, final architectural registration and geographical consistency. Keep optional. |
+| 0.4.04 | Entrance and room hotspot registration, independent register reliability, optional roof and legacy helm compact layout checks. Keep roof optional; defer production art to 0.4.07 and eastward ferry to 0.4.05. |
 | 0.4.05 | Ferry world frame, boarding/helm, actual east landing, far-bank endpoint and checkpoint. Preserve legacy model compatibility. |
 | 0.4.06 | Approved narrative climax, identified Harlan portrait, red/blue/neutral records, signal acknowledgment and expedition log. Preserve reveal boundary and earlier optional evidence. |
 | 0.4.07 | Production art/scene registration, audio mix and cinematic transitions. Focused split releases if needed. |
@@ -38,3 +38,8 @@ Flight Timer, Speed Bench and Certificate Tabulator. See `Chapter-04/RELEASE-040
 ### Delivery record — v0.4.03
 
 Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+
+### Delivery record — v0.4.04
+
+Creator playtest corrections and cross-apparatus reliability audit. Registered approach/photo targets; fixed overlapping chart/memo, rig/plate and exit/turn regions; editable bounded registers; three-column receiver controls, compact optional roof and legacy helm. Actual eastward crossing and island landing remain v0.4.05; final artwork and audio remain v0.4.07. See RELEASE-0404.md.

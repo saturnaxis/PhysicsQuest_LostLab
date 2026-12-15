@@ -135,7 +135,8 @@ function bindLab() {
         const chars=fmt(l.speed,1).padStart(4,'0').replace('.','');
         document.querySelectorAll('[data-digits="benchSetting"] .digit-cylinder').forEach((n,i)=>{n.textContent=chars[i];n.setAttribute('aria-valuenow',chars[i]);});speedRegister.value=fmt(l.speed,1);
     }
-    speedRegister.oninput=()=>{if(Number(speedRegister.value)>20){updateSpeed();return;}setSpeed(Number(speedRegister.value));};
+    const validSpeedDraft=()=>Number.isFinite(speedRegister.valueAsNumber)&&speedRegister.valueAsNumber>=0&&speedRegister.valueAsNumber<=20;
+    speedRegister.oninput=()=>{if(running||!l.timingInBench||l.bench?.accepted)return;const valid=validSpeedDraft();speedRegister.closest('.digit-control').setAttribute('aria-invalid',String(!valid));$('benchRun').disabled=!valid;if(!valid){$('speedRead').textContent=fmt(speedRegister.valueAsNumber,1)+' m/s · outside 0–20';return;}setSpeed(speedRegister.valueAsNumber);};
     updateSpeed();
     function paintShot(r, f) {
         const x = 90 + r.speed * r.time * f * labScale402, y = 40 + 117 * f * f;
@@ -228,7 +229,7 @@ function bindLab() {
         }
     };
     $('benchRun').onclick = () => {
-        if (running || !l.timingInBench || l.bench?.accepted)
+        if (running || !l.timingInBench || l.bench?.accepted || !validSpeedDraft())
             return;
         const r = P.speedTest(s, l.shot.measuredTime, l.speed);
         stationAmbient.cue('lever');

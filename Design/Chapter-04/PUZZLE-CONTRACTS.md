@@ -32,3 +32,7 @@ The existing three-significant-figure optical timer/range display is preserved a
 ### v0.4.03 implementation note
 
 v0.4.03: speed setting 5–40 m/s in 0.1 m/s independent detents. Ledger is optional, unrounded intermediate D is computed internally; x and centre distinguish surveyed lower edge and 0.6 m receiver opening. Filing cannot open the passage. Record actual post-shot model trajectory and classify miss; descending hit alone completes launcher. Existing tolerance and seeded scenarios unchanged.
+
+### v0.4.04 — Instrument interaction and registration
+
+v0.4.04 presentation amendment: P1, P2b, P3 show out-of-range drafts and prevent testing until corrected. Timer continues to reject invalid time at release; roof period/distance validate at their existing checks. Roof remains optional; legacy northward helm still runs until v0.4.05. No physics or tolerances changed.

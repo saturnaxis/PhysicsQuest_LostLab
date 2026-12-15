@@ -92,9 +92,9 @@ function surveyConsole() {
     const a=state.survey;
     return `<section class="survey-console" aria-label="Survey alignment apparatus"><div class="console-heading"><div><div class="eyebrow">STATION EQUIPMENT / S-04</div><h3>Receiver alignment console</h3></div><span class="signal-lamp" id="surveyLamp" role="status"></span></div><div class="survey-machine"><svg viewBox="0 0 520 220" role="img" aria-label="Schematic of the two-axis survey positioning mechanism"><defs><pattern id="survey-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#35534a" stroke-width="1"/></pattern></defs><rect x="18" y="12" width="484" height="196" rx="7" fill="#101e1b" stroke="#74816c" stroke-width="2"/><rect x="30" y="28" width="460" height="160" fill="url(#survey-grid)"/><path d="M40 115H480M253 35V181" stroke="#72846e" stroke-width="2" opacity=".6"/><path d="M40 108H480M260 35V181" stroke="#a8b49b" stroke-dasharray="4 5" stroke-width="1"/><text x="45" y="101" fill="#a7bbad" font-size="10">−x</text><text x="461" y="101" fill="#a7bbad" font-size="10">+x</text><text x="266" y="42" fill="#a7bbad" font-size="10">+y</text><text x="266" y="180" fill="#a7bbad" font-size="10">−y</text><path id="surveyBeam" d="M260 108L260 108" stroke="#f2cf85" stroke-width="2" stroke-dasharray="5 4" opacity="0"/><g id="surveyHead"><path d="M0 -13V13" stroke="#728a7c" stroke-width="4"/><path d="M-12 0H12" stroke="#b9cbb3" stroke-width="2"/><circle r="10" fill="#334e40" stroke="#e8ba71" stroke-width="2"/><circle r="3" fill="#f4d09a"/></g><circle cx="260" cy="108" r="4" fill="#d8dbcb"/><text x="250" y="124" text-anchor="end" font-size="10" fill="#d8dbcb">HOME</text><text x="30" y="201" font-size="10" fill="#a7bbad">TRAVEL FROM LAUNCHER · SCHEMATIC</text></svg></div><div class="survey-datum"><span>← −X</span><span>DATUM · X/Y</span><span>+X →</span></div><div class="survey-controls">${stationSignedRegister('dx','Horizontal travel (m)',a.dx)}${stationSignedRegister('dy','Vertical travel (m)',a.dy)}<div class="survey-lever"><div class="dial-label">Test signal</div><button id="surveyActivate" class="lever-button" type="button" aria-label="Pull alignment lever to transmit test signal"><svg viewBox="0 0 100 110" aria-hidden="true"><rect x="22" y="12" width="56" height="88" rx="10" fill="#1d2a24" stroke="#a28b61" stroke-width="2"/><rect x="43" y="21" width="14" height="65" rx="7" fill="#111b17" stroke="#5c6958"/><g id="leverArm"><path d="M50 78V35" stroke="#c5b28a" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="32" r="15" fill="#a85039" stroke="#e09a76" stroke-width="3"/></g></svg><span>Pull lever</span></button></div></div><p class="control-hint">Independent digit cylinders · signed whole-metre settings.</p><div id="feedback" class="feedback" role="status" aria-live="polite"></div></section>`;
 }
-function updateSurvey() {
+function updateSurvey(syncRegisters = true) {
     const a = state.survey;
-    for (const axis of ['dx', 'dy'])
+    if(syncRegisters) for (const axis of ['dx', 'dy'])
         {const g=document.querySelector(`[data-digits="station-${axis}"]`);const sign=$('stationSign-'+axis);const digits=String(Math.abs(a[axis])).padStart(2,'0');g.querySelectorAll('.digit-cylinder').forEach((b,i)=>{b.textContent=digits[i];b.setAttribute('aria-valuenow',digits[i]);});$('station-'+axis).value=digits;sign.textContent=a[axis]<0||sign.dataset.negative==='true'&&a[axis]===0?'−':'+';sign.dataset.negative=String(sign.textContent==='−');$('read-'+axis).textContent=(a[axis]>=0?'+':'')+a[axis]+' m';}
     const x = 260 + a.dx * 4.25, y = 108 - a.dy * 5.9;
     $('surveyHead').setAttribute('transform', `translate(${x} ${y})`);
@@ -106,23 +106,30 @@ function updateSurvey() {
     $('surveyLamp').textContent = tested ? (a.last.success ? 'RECEIVER LOCKED' : 'NO SIGNAL') : 'STANDBY';
 }
 function bindSurvey() {
-    const change = (axis, value) => {
-        const limit = dialLimits[axis];
-        const next = Math.max(-limit, Math.min(limit, Math.round(value)));
-        if (next !== state.survey[axis])
-            stationAmbient.cue('detent');
-        state.survey[axis] = next;
-        state.survey.last = null;
-        save();
-        updateSurvey();
-        $('feedback').textContent = '';
+    const validDraft = () => ['dx','dy'].every(axis => {
+        const v=$('station-'+axis).valueAsNumber;return Number.isInteger(v)&&v>=0&&v<=dialLimits[axis];
+    });
+    const refreshDraft = () => {
+        const valid=validDraft();
+        for(const axis of ['dx','dy']){
+            const b=$('station-'+axis),sign=$('stationSign-'+axis),negative=sign.dataset.negative==='true';
+            sign.textContent=negative?'−':'+';
+            $('read-'+axis).textContent=(negative?'−':'+')+b.valueAsNumber+' m';
+            const ok=Number.isInteger(b.valueAsNumber)&&b.valueAsNumber>=0&&b.valueAsNumber<=dialLimits[axis];
+            b.closest('.digit-control').setAttribute('aria-invalid',String(!ok));
+        }
+        $('surveyActivate').disabled=!valid;
+        if(!valid){$('surveyLamp').className='signal-lamp miss';$('surveyLamp').textContent='REGISTER OUT OF RANGE';$('surveyBeam').setAttribute('opacity','0');$('feedback').textContent='Adjust the cylinders within the marked travel limits. Head remains at the last valid setting.';return;}
+        for(const axis of ['dx','dy'])state.survey[axis]=$('station-'+axis).valueAsNumber*($('stationSign-'+axis).dataset.negative==='true'?-1:1);
+        state.survey.last=null;save();updateSurvey(false);$('feedback').textContent='';
     };
     for (const axis of ['dx','dy']) {
         const backing=$('station-'+axis),sign=$('stationSign-'+axis);
-        sign.onclick=()=>{const negative=sign.dataset.negative!=='true';sign.dataset.negative=String(negative);change(axis,(negative?-1:1)*Math.abs(state.survey[axis]));};
-        backing.oninput=()=>{const next=Number(backing.value)*(sign.dataset.negative==='true'?-1:1);if(Math.abs(next)>dialLimits[axis]){updateSurvey();$('feedback').textContent='Register end stop.';return;}change(axis,next);};
+        sign.onclick=()=>{sign.dataset.negative=String(sign.dataset.negative!=='true');refreshDraft();};
+        backing.oninput=refreshDraft;
     }
     $('surveyActivate').onclick = () => {
+        if(!validDraft())return;
         stationAmbient.cue('lever');
         const button = $('surveyActivate');
         button.classList.remove('pulled');

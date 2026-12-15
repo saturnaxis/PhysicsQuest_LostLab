@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.03
+Last reviewed release: v0.4.04
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -587,3 +587,7 @@ Adopt the cardinal target map and existing Chapter 3 standards for staged modern
 ### v0.4.03 implementation note
 
 Chapter 4 v0.4.01–03: use independent signed registers, compact measured-model plots with explicit axis units/scales, and physical controls. Do not demand intermediate guard-digit settings for a final prediction. Keep failed/successful outcomes legible; lock the physical control on verified completion.
+
+### v0.4.04 — Instrument interaction and registration
+
+When a scene zooms/crops, bind object targets to the same image-space transform. Avoid transparent navigation strips that intercept visible controls; use compact edge/corner arrows when required. Test nine interior points at five viewport sizes, not merely centre clicks. For a graph and three short controls, prefer a prominent full-width plot above three aligned columns. Out-of-range intermediate cylinder combinations remain editable; interlock the trial and show the invalid range rather than reverting the digit.

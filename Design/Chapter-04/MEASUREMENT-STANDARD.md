@@ -12,3 +12,7 @@ Creator direction (2026-12-09); prospective standard for Chapter 3 and subsequen
 8. Integrate the educational lesson in the experiments, not as extra homework. Let students see that a recurring quotient can map to a modest instrument reading and that a specialized chronometer can resolve shorter intervals than a seconds-only timer.
 
 Before implementing each station: verify measurements align with ticks; independently recompute using original inputs; test display precision, units, rounding, edge cases, typed equivalent values, downstream ticket use, and analytic simulation independent of animation.
+
+### v0.4.04 — Instrument interaction and registration
+
+Distinguish an editable digit draft from a physically legal setting. Intermediate combinations may be beyond the scale, but do not commit them to the numerical model, run the experiment, or clamp/change a different digit. Show the limit and let the player finish setting independent cylinders. No new allowed physical range or precision.

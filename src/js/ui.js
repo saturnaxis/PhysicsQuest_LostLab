@@ -125,8 +125,9 @@ function bindDialPointer(wheel, read, change, { step, span, perPixel, enabled = 
         change(read() - Math.sign(event.deltaY) * step);
     };
     wheel.onpointerdown = event => {
-        if (!enabled() || event.button !== 0 || drag)
-            return;
+        if (!enabled() || event.button !== 0 || !event.isPrimary) return;
+        if (drag && event.pointerType === 'mouse' && !wheel.hasPointerCapture(drag.id)) drag = null;
+        if(drag)return;
         const bounds = wheel.getBoundingClientRect();
         const x = bounds.left + bounds.width / 2;
         const y = bounds.top + bounds.height / 2;
@@ -137,8 +138,8 @@ function bindDialPointer(wheel, read, change, { step, span, perPixel, enabled = 
             startY: event.clientY, startValue: read(), rotation: 0 };
     };
     wheel.onpointermove = event => {
-        if (drag?.id !== event.pointerId || !enabled())
-            return;
+        if (drag?.id !== event.pointerId || !enabled()) return;
+        if(event.pointerType==='mouse' && !(event.buttons&1)){drag=null;return;}
         if (!drag.rim) {
             change(drag.startValue + (drag.startY - event.clientY) * perPixel);
             return;

@@ -1,0 +1,6 @@
+survey viewport 1280 720 {'x': 0, 'y': 0}
+survey viewport 1024 768 {'x': 0, 'y': 0}
+survey viewport 820 1180 {'x': 0, 'y': 0}
+survey viewport 390 844 {'x': 0, 'y': 0}
+survey viewport 844 390 {'x': 0, 'y': 85}
+PASS: coastal steps, wrong and correct signed alignment, reciprocal roof/passage routes, retained progress

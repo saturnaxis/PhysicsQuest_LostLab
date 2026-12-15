@@ -1,3 +1,9 @@
+# Current release — v0.4.04
+
+Entrance Registration and Instrument Control Reliability. See `Design/Chapter-04/RELEASE-0404.md`, `CONTROLS-404-BROWSER-RESULTS.json`, `HOTSPOT-404-BROWSER-RESULTS.json` and `PRODUCTION-ROADMAP-400.md`. Next v0.4.05 eastward ferry and island landing. Original physics, media, checkpoint schema and author-only endgame preserved. No deletion. Actual human/device/listening and full campaign/deployment/rights acceptance still open. Earlier entries historical.
+
+---
+
 # Current release — v0.4.03
 
 Capsule Launcher and Optional Prediction Ledger. See `Design/Chapter-04/RELEASE-0403.md`, `CARDINAL-MAP-400.md`, `PUZZLE-CONTRACTS.md`, `PRODUCTION-ROADMAP-400.md` and the author-only Story Bible. Next v0.4.04. Prior chapters locked; original numerical models retained; Unit 4 endgame is author-only. See release report for actual verification and pending visual, audio, physical-device, rights and campaign acceptance. No source file deletion. Earlier entries historical.

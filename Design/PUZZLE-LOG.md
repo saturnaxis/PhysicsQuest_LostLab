@@ -154,3 +154,7 @@ Use Chapter-04/PUZZLE-CONTRACTS.md and MEASUREMENT-STANDARD.md for the staged mo
 ### v0.4.03 implementation note
 
 Chapter 4 v0.4.03: original scientific model retained; survey plus timer/speed calibration and launcher have been modernized. Optional ledger requires no intermediate D entry; computed unrounded value remains internal. Refer to Chapter-04/PUZZLE-CONTRACTS.md and RELEASE-0403.md.
+
+### v0.4.04 — Instrument interaction and registration
+
+Chapter 4 survey, timer, bench, reader, launcher, optional rotor/range and legacy helm examined; bounded draft interlocks and responsive layout revised without any model change.

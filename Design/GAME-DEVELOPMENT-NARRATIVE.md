@@ -2,7 +2,7 @@
 
 *A running account for faculty interested in designing a course-aligned scientific adventure*
 
-**Edition:** v0.4.00; Chapter 3 creator-approved development lock, earlier-chapter audio consistency delivered; Prologue and Chapter 1 playable, Chapter 2 content locked, Museum of Motion and railway implemented through the Coastal Signal Station entrance. Independent student, device, listening and rights evidence remains open; Chapter 4 modernization is authorized; its numerical models remain unchanged in the foundation release. This account records design and engineering, not measured learning gains.
+**Edition:** v0.4.04; Chapter 3 creator-approved development lock, earlier-chapter audio consistency delivered; Prologue and Chapter 1 playable, Chapter 2 content locked, Museum of Motion and railway implemented through the Coastal Signal Station entrance. Independent student, device, listening and rights evidence remains open; Chapter 4 modernization is authorized; its original numerical models remain unchanged through the instrument reliability release. This account records design and engineering, not measured learning gains.
 
 ## 1. Introduction and motivation
 
@@ -295,3 +295,7 @@ Flight Timer, Speed Bench and Certificate Tabulator. See `Chapter-04/RELEASE-040
 ### Delivery record — v0.4.03
 
 Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+### v0.4.04 — Instrument interaction and registration
+
+Creator playtesting identified misplaced targets on the zoomed station approach and cylinders that reverted illegal intermediate digit combinations. The corrective pass registered targets in the actual image space, reorganized the survey display and separated editable mechanical drafts from accepted numerical settings. Roof and helm workspaces were included in the wider audit. These are observed engineering improvements, not measured educational outcomes.

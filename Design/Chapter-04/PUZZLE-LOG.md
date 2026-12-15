@@ -17,3 +17,7 @@ See PUZZLE-CONTRACTS.md for current retained numerical behavior and staged appar
 ### v0.4.03 implementation note
 
 v0.4.03: optional Vale ledger records x, receiver centre and speed; no required D=.001 m field. Only descending physical impact confers progress. Original models and receipt contracts remain unchanged.
+
+### v0.4.04 — Instrument interaction and registration
+
+v0.4.04 targeted UI correction, all required and optional apparatuses audited. See RELEASE-0404.md and browser result ledgers. No new clue ID, model, or gate.

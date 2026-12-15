@@ -81,6 +81,7 @@ function bindRoof() {
             for (const panel of dialog.querySelectorAll('section'))
                 panel.hidden = panel.id !== button.dataset.roof;
             $('roofTitle').textContent = button.getAttribute('aria-label');
+            dialog.classList.toggle('apparatus-frame',['roofConsole','roofRange'].includes(button.dataset.roof));
             if (button.dataset.roof === 'roofConsole' && state.roof?.success) {
                 $('roofRotor').style.setProperty('--rotor-period', `${state.roof.period}s`);
             }

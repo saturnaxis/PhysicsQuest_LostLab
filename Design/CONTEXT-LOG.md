@@ -274,3 +274,7 @@ Flight Timer, Speed Bench and Certificate Tabulator. See `Chapter-04/RELEASE-040
 ### Delivery record — v0.4.03
 
 Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+### v0.4.04 — Instrument interaction and registration
+
+Creator reported approach registration, stuck survey tumblers and graph layout. v0.4.04 corrects all three, plus shared bounded speed register defects, additional overlap, optional roof and legacy helm layouts. No changes to narrative, artwork, sound or numerical models. Next v0.4.05 ferry orientation and island arrival.

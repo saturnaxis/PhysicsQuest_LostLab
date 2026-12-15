@@ -1,5 +1,5 @@
 # Chapter 4 — Coastal Signal Station
-**Status:** v0.4.03 — Capsule Launcher and Optional Prediction Ledger. [Current release](RELEASE-0403.md) · [Cardinal map](CARDINAL-MAP-400.md) · [Scientific contracts](PUZZLE-CONTRACTS.md) · [Roadmap](PRODUCTION-ROADMAP-400.md). Chapter 4 modernization remains in progress; earlier scientific contracts preserved. Art, final geography and narrative climax staged separately.
+**Status:** v0.4.04 — Entrance Registration and Instrument Control Reliability. [Current release](RELEASE-0404.md) · [Cardinal map](CARDINAL-MAP-400.md) · [Scientific contracts](PUZZLE-CONTRACTS.md) · [Roadmap](PRODUCTION-ROADMAP-400.md). Chapter 4 modernization remains in progress; earlier scientific contracts preserved. Art, final geography and narrative climax staged separately.
 
 - [Existing route map](STATION-MAP.md) and [runtime route snapshot](station-routes.json) (not a proposed replacement).
 - [Local style](CHAPTER-STYLE.md), [puzzle log](PUZZLE-LOG.md), [media and tools](MEDIA-TOOLS.md), [lore](LORE.md).

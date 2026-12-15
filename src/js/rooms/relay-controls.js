@@ -56,7 +56,8 @@ function bindAction(i) {
     update();
     paintAction(i, last(), last() ? 1 : 0);
     if (last()) feedback(i === 3 ? launchWindowMessage(last()) : ferryOutcome(last()), last().success);
-    if(i===3){$('launchSpeed403').oninput=()=>{const v=$('launchSpeed403').valueAsNumber;if(v<c.min||v>c.max){update();feedback('Speed register end stop.');return;}set(v);};}else {
+    const validLaunchDraft=()=>i!==3||(Number.isFinite($('launchSpeed403').valueAsNumber)&&$('launchSpeed403').valueAsNumber>=c.min&&$('launchSpeed403').valueAsNumber<=c.max);
+    if(i===3){$('launchSpeed403').oninput=()=>{if(running||state.lastLaunch?.result?.success&&state.done[2])return;const v=$('launchSpeed403').valueAsNumber,valid=validLaunchDraft();$('launchSpeed403').closest('.digit-control').setAttribute('aria-invalid',String(!valid));button.disabled=!valid;if(!valid){$('actionRead').textContent=fmt(v,1)+' m/s';$('actionLamp').className='signal-lamp miss';$('actionLamp').textContent='REGISTER OUT OF RANGE';paintAction(i,null);feedback('Adjust the cylinders to 5–40 m/s before firing.');return;}set(v);};}else {
     document.querySelectorAll('[data-action-step]').forEach(b => b.onclick = () => set(state[c.key] + Number(b.dataset.actionStep)));
     bindDialPointer(wheel, () => state[c.key], set, { step: c.step, span: c.max - c.min, perPixel: i === 3 ? .1 : .25, enabled: () => !running });
     wheel.onkeydown = e => {
@@ -68,7 +69,7 @@ function bindAction(i) {
     };
     }
     button.onclick = () => {
-        if (running || launchFlying || i===3&&state.lastLaunch?.result?.success&&state.done[2])
+        if (running || launchFlying || !validLaunchDraft() || i===3&&state.lastLaunch?.result?.success&&state.done[2])
             return;
         const setting = state[c.key], r = i === 3 ? P.projectile(s, setting) : P.helmCrossing(s, setting);
         running = true;

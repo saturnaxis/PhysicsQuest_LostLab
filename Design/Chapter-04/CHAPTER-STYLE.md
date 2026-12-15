@@ -7,3 +7,7 @@ Use the governing root Style Guide, MEASUREMENT-STANDARD.md and CARDINAL-MAP-400
 ### v0.4.03 implementation note
 
 v0.4.01–03: compact survey, timer, speed, tabulator and launcher controls; existing photo lever reused, true sample traces and explicit instrument limits. Current layouts passed targeted reduced-media checks; new art and native visual registration are deferred.
+
+### v0.4.04 — Instrument interaction and registration
+
+Register all zoomed approach hotspots to source-image percentages. The existing sign exposes the notice, duty entry and survey reference; do not place phantom clue boxes on the grass. The graph spans above horizontal, vertical and test columns. Roof and helm compact controls preserve model plots and optional status. Earlier photo assets retained.

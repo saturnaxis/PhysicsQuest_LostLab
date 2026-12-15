@@ -3086,3 +3086,67 @@ body {
 /* v0.4.03: fixed-scale model trace, physical firing grip, optional drafting ledger. */
 #launchControl .station-launch-403{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.45rem;padding:.5rem;align-items:start}#launchControl .station-launch-403>.console-heading{grid-column:1/-1;grid-row:auto}#launchControl .station-launch-plot{grid-column:1;min-width:0}#launchControl .station-launch-controls{grid-column:2;min-width:0;display:grid;gap:.35rem;align-content:start}#launchControl .station-launch-plot svg{width:100%;height:auto;max-height:53dvh}#launchControl .station-launch-controls .digit-control small{display:none}#launchControl .station-launch-controls .digit-cylinder{min-width:30px;min-height:42px;padding:.2rem}#launchControl .station-plate{display:grid;gap:.2rem;padding:.35rem;background:#172821;border:1px solid #9c8250;font-size:.83rem;color:#eddfc3}#launchControl .station-trace-note{font-size:.77rem;color:#e5dbc6;margin:0}#launchControl .station-launch-controls .photo-actuator-grip{width:62px;min-width:62px;height:72px}#launchControl .station-launch-controls .feedback:empty{display:none}#launchControl .station-launch-controls .feedback{margin:0;padding:.35rem;font-size:.83rem}#launchControl .lab-displays{margin:.2rem 0;gap:.25rem}#launchControl .lab-displays>div{padding:.25rem}#launchControl button:disabled:not(.digit-cylinder){opacity:1;color:#f4e6c9;background:#4b493c;border-color:#b39b73}#launchControl button.digit-cylinder:disabled{opacity:1;color:#f7e9cc;background:#263a31;border-color:#a28c60}.station-draft-403{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:.7rem}.station-draft-403 section{min-width:0}.station-draft-403 section+section{border-left:1px solid #997d51;padding-left:.65rem;display:grid;align-content:start;gap:.35rem}.station-draft-403 .digit-control small{display:none}.station-receiver-section{display:block;width:100%;height:auto;max-height:240px}.station-draft-403 h3{margin:.2rem 0}.station-draft-403 p{font-size:.88rem;margin:.35rem 0}.station-draft-403 .digit-cylinder{width:36px;min-width:29px;min-height:38px;padding:.15rem}.station-draft-403 button:disabled{opacity:1;color:#f4e6c9;background:#4b493c;border-color:#b39b73}
 @media(max-width:680px){#launchControl .station-launch-403,.station-draft-403{grid-template-columns:minmax(0,1fr)}#launchControl .station-launch-controls{grid-column:1}.station-draft-403 section+section{border-left:0;border-top:1px solid #997d51;padding-left:0;padding-top:.4rem}}
+
+/* v0.4.04 — register the entrance to the actual source image, not its zoomed viewport. */
+.approach-view .approach-forward.approach-path{--left:41%;--top:64%;--width:18%;--height:15%}
+.approach-view .approach-forward.approach-door{--left:44.6%;--top:35.4%;--width:11%;--height:27.9%}
+.approach-view .station-notice{--left:35.2%;--top:42.3%;--width:7%;--height:7.9%}
+.approach-view .approach-forward{z-index:2}
+.station-notice-leaves{display:flex;flex-wrap:wrap;gap:.4rem}
+/* One large receiver plot, then horizontal, vertical and test columns. */
+#surveyDetail.apparatus-frame{width:min(970px,calc(100% - 1rem));max-height:94dvh}
+#surveyDetail.apparatus-frame .survey-console{grid-template-columns:minmax(0,1fr);align-items:start;gap:.25rem}
+#surveyDetail.apparatus-frame .survey-console>:is(.console-heading,.survey-machine,.survey-datum,.survey-controls,.control-hint,.feedback){grid-column:1;grid-row:auto}
+#surveyDetail .survey-machine svg{height:min(34dvh,290px);width:100%;max-height:none}
+#surveyDetail .survey-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+#surveyDetail .survey-controls .station-register{grid-template-columns:36px minmax(0,1fr);align-items:end;gap:.2rem;padding:.3rem}
+#surveyDetail .station-register .digit-control{grid-column:2;min-width:0}
+#surveyDetail .station-register>button{grid-column:1;grid-row:1;min-height:38px}
+#surveyDetail .station-register>:is(output,.station-scale){grid-column:1/-1}
+#surveyDetail .survey-controls .survey-lever{grid-column:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.2rem;gap:.2rem}
+#surveyDetail .survey-controls .survey-lever .mounted-actuator{max-width:none;width:100%;display:flex;justify-content:center;gap:.3rem}
+#surveyDetail .survey-controls .survey-lever .photo-actuator-grip{height:58px;min-width:48px}
+#surveyDetail .survey-controls .survey-lever .actuator-alternative{flex:0 1 auto;min-width:0}
+#surveyDetail .control-hint{margin:0;font-size:.73rem}
+#surveyDetail .feedback:empty{display:none}
+.digit-control[aria-invalid=true] .digit-reels{outline:2px solid #db987c;outline-offset:2px;border-radius:4px}
+#surveyDetail .survey-lever button:disabled,#labDetail #benchRun:disabled,#launchControl #actionRun:disabled{opacity:1;color:#eee1ca;background:#4b493c;border-color:#b39b73}
+/* Optional roof workspaces: keep the physical display and its controls together. */
+#roofDialog.apparatus-frame{width:min(1080px,calc(100% - 1rem));max-height:94dvh}
+#roofDialog #roofRange{padding:.25rem;margin:0}#roofDialog .roof-range-console{gap:.35rem;padding:.5rem;grid-template-columns:minmax(90px,.7fr) minmax(0,2fr);align-items:center}
+#roofDialog .scope-eyepiece{width:min(100%,115px);grid-column:1;grid-row:1/3}
+#roofDialog .machine-legend{grid-column:2;margin:0;font-size:.8rem}
+#roofDialog .roof-range-dials{grid-column:2;gap:.3rem}
+#roofDialog .roof-range-dials .dial-wheel{width:min(100%,85px)}
+#roofDialog .roof-range-dials .dial-buttons button{min-height:34px}
+#roofDialog .roof-range-console>.digit-control{grid-column:1;grid-row:3}
+#roofDialog #checkRoofRange{grid-column:2;grid-row:3}
+#roofDialog .roof-range-console .digit-control small{display:none}
+#roofDialog .roof-range-console .digit-cylinder{min-width:25px;padding:.1rem}
+#roofDialog #roofRangeStatus{margin:.25rem 0}
+#roofDialog #roofConsole:not([hidden]){max-width:none;grid-template-columns:1.2fr 1fr;align-items:center;gap:.4rem;margin:.25rem 0;padding:.5rem}
+#roofDialog .roof-rotor-display{grid-column:1;grid-row:1/4}#roofDialog #roofConsole>:not(.roof-rotor-display){grid-column:2}
+#roofDialog .roof-rotor-display svg{max-height:40dvh}
+@media(max-width:680px){#surveyDetail .survey-machine svg{height:auto;max-height:36dvh}#surveyDetail .survey-controls .station-register{grid-template-columns:1fr;justify-items:center}#surveyDetail .station-register .digit-control,#surveyDetail .station-register>button{grid-column:1;grid-row:auto}#surveyDetail .station-register .digit-control>span{font-size:.75rem}#surveyDetail .station-register .digit-cylinder{min-width:26px;padding:.15rem}#surveyDetail .station-register .digit-reels{gap:.15rem}#surveyDetail .station-register>button{width:100%;min-height:32px}#surveyDetail .station-scale{font-size:.65rem}#roofDialog .roof-range-console{grid-template-columns:1fr}#roofDialog .roof-range-console>:is(.scope-eyepiece,.machine-legend,.roof-range-dials,.digit-control,#checkRoofRange){grid-column:1;grid-row:auto}#roofDialog #roofConsole:not([hidden]){grid-template-columns:1fr}#roofDialog .roof-rotor-display,#roofDialog #roofConsole>:not(.roof-rotor-display){grid-column:1;grid-row:auto}}
+/* Compact legacy helm pending the eastward crossing release. */
+#ferryHelm.apparatus-frame{width:min(1080px,calc(100% - 1rem));max-height:94dvh}
+#ferryHelm .helm-fascia{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.4rem;padding:.5rem;align-items:start}
+#ferryHelm .helm-fascia>.console-heading,#ferryHelm .helm-fascia>.feedback{grid-column:1/-1;grid-row:auto}
+#ferryHelm .helm-fascia>.action-display{grid-column:1;grid-row:2}
+#ferryHelm .helm-fascia>.survey-datum{grid-column:1;grid-row:3;font-size:.7rem}
+#ferryHelm .helm-fascia>.lab-displays{grid-column:1;grid-row:4;margin:.15rem 0}
+#ferryHelm .helm-fascia>.action-controls{grid-column:2;grid-row:2/span 3;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.3rem}
+#ferryHelm .action-controls>.survey-lever,#ferryHelm .action-controls>.survey-dial{display:flex;flex-direction:column;padding:.35rem;gap:.3rem;grid-column:auto}
+#ferryHelm .action-display svg{max-height:38dvh;width:100%;height:auto}
+#ferryHelm .dial-wheel{width:min(100%,108px)}#ferryHelm .action-controls .lever-button{width:min(100%,90px)}
+#ferryHelm .action-controls .lever-button svg{max-width:64px}#ferryHelm .action-controls .speed-buttons button{min-height:36px;padding:.25rem .35rem}
+#ferryHelm .lab-displays>div{padding:.3rem}#ferryHelm .feedback:empty{display:none}
+@media(max-width:680px){#ferryHelm .helm-fascia{grid-template-columns:minmax(0,1fr)}#ferryHelm .helm-fascia>:is(.console-heading,.action-display,.survey-datum,.lab-displays,.action-controls,.feedback){grid-column:1;grid-row:auto}}
+/* Keep neighboring clues and turn controls from intercepting apparatus hotspots. */
+.survey-scene .survey-chart{--left:2%;--top:49%;--width:14.5%;--height:24%}
+.lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="0"] .lab-equipment,.lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="2"] .lab-equipment{--left:13%;--top:31%;--width:70%;--height:23%}
+.lab-scene[data-facing="0"] .lab-rig-plate{--left:71%;--top:55.5%;--width:19%;--height:9.5%}
+.lab-scene[data-facing="2"] .lab-prop{--left:84%;--width:14%}
+#room .lab-scene .lab-turn,#room .approach-scene #approachBack{top:auto;bottom:3%;width:44px;height:44px;min-height:44px;background:#162722e6;color:#f5d59d;border:1px solid #aa9365;z-index:4}
+#room .lab-scene .lab-left,#room .approach-scene #approachBack{left:3%}
+#room .lab-scene .lab-right{right:3%}

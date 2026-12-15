@@ -222,3 +222,7 @@ A physical Museum shuttle arrival begins at the coastal approach even if Chapter
 ### v0.4.03 implementation note
 
 Chapter 4 v0.4.01–03: reciprocal approach, roof stair, launcher passage and rear-stair connections; typed timer/speed receipts transfer to matching slots via direct click or drag, without duplicated originals. Optional launcher ledger confers no completion credit; only a verified descending receiver hit opens the rear passage.
+
+### v0.4.04 — Instrument interaction and registration
+
+An independent cylinder is not a bounded number stepper: permit all its intermediate digits, with no carry/borrow. Bounded survey/bench/launcher settings commit only when valid; out-of-range drafts remain visible but do not change committed model state, and the test actuator is disabled. Return to a legal combination to re-enable the mechanism. A rebuilt room restores the last valid saved setting. Existing precision and acceptance contracts unchanged.

@@ -1,0 +1,46 @@
+"""Chapter 4 regression: exact entrance photo, invalid digit drafts, all remaining apparatuses.
+Other art is reduced and storage simulated. No new scientific fixtures alter model data.
+"""
+from pathlib import Path
+exec(Path(__file__).with_name('workspace_audit.py').read_text().split('with sync_playwright() as p:')[0])
+from play_controls import set_digits
+from math import sqrt, pi, asin, degrees
+html=html.replace(cache['assets/station-approach.webp'],'data:image/webp;base64,'+base64.b64encode((src/'assets/station-approach.webp').read_bytes()).decode())
+html=html.replace('window.audit={','''window.audit={stationStart(){showGame();moLeave();ctState=null;houseState=null;openExpedition('assignment');},station(){return JSON.parse(JSON.stringify(state));},stationSpec(){return s;},at(){return currentLocation();},jump(room,view){state.approach=6;state.done[0]=true;if(room===4)state.done[1]=state.done[2]=true;go(room,view,'restore');},roofSpecs(){return [station.roofScenario(state.seed),station.rangeScenario(state.seed)];},sceneAt(room,view){state.approach=room===0?view:6;go(room,room===0?0:view,'restore');},''',1)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage']);q=b.new_page(viewport={'width':1280,'height':720},reduced_motion='reduce',has_touch=True);q.set_default_timeout(6000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.set_content(html,timeout=40000);q.evaluate('audit.stationStart()');results=[];layouts=[];targets=[]
+ def click(sel):q.locator(sel).click();assert not errors,errors
+ def st():return q.evaluate('audit.station()')
+ def digits(k,v):set_digits(q,k,v)
+ def layout(sel,name):
+  for w,h in [(1280,720),(1024,768),(820,1180),(390,844),(844,390)]:
+   q.set_viewport_size({'width':w,'height':h});z=q.locator(sel).evaluate('e=>({x:e.scrollWidth-e.clientWidth,y:e.scrollHeight-e.clientHeight})');assert z['x']<=2 and (w<800 or h<600 or z['y']<=2),(name,w,h,z);layouts.append([name,w,h,z]);print(name,w,h,z,flush=True)
+  q.set_viewport_size({'width':1280,'height':720})
+ # Verify every approach zoom alias, centre and all nine interior hit-test samples.
+ for w,h in [(1280,720),(1024,768),(820,1180),(390,844),(844,390)]:
+  q.set_viewport_size({'width':w,'height':h})
+  for view in range(7):
+   q.evaluate('v=>audit.sceneAt(0,v)',view);info=q.evaluate('audit.info()');assert all(t['center'] and t['hit']==9 for t in info['targets']),(view,w,h,info);targets.append([view,w,h,info['targets']])
+   # object registration in image coordinates, independent of zoom factor
+   r=q.locator('#begin').evaluate('e=>{const a=e.getBoundingClientRect(),i=e.closest(".approach-view").querySelector("img").getBoundingClientRect();return [(a.x-i.x)/i.width*100,(a.y-i.y)/i.height*100,a.width/i.width*100,a.height/i.height*100]}');expected=[44.6,35.4,11,27.9] if view>=4 else [41,64,18,15];assert all(abs(x-y)<.7 for x,y in zip(r,expected)),(view,r)
+ q.set_viewport_size({'width':1280,'height':720});q.evaluate('audit.sceneAt(0,6);document.body.classList.add("show-hotspots")');q.locator('.approach-scene').screenshot(path='/mnt/data/LostLaboratory-0.4.04-entrance.png');click('#inspect');click('[data-approach-evidence="duty"]');click('[data-approach-evidence="datum"]');click('#closeNotice');click('#begin');click('#openSurvey');layout('#surveyDetail','survey initial')
+ q.locator('[data-digits="station-dy"] .digit-cylinder').nth(1).tap();assert st()['survey']['dy']==1;digits('station-dy','09');assert st()['survey']['dy']==9;digits('station-dy','19');assert st()['survey']['dy']==9;assert q.locator('#surveyActivate').is_disabled();assert q.locator('[data-digits="station-dy"] .digit-cylinder').all_inner_texts()==['1','9'];digits('station-dy','12');assert st()['survey']['dy']==12;assert q.locator('#surveyActivate').is_enabled();digits('station-dx','60');assert q.locator('#surveyActivate').is_disabled();digits('station-dx','30');digits('station-dy','03');assert st()['survey']['dx']==30 and st()['survey']['dy']==3;assert q.locator('#surveyActivate').is_enabled();q.locator('#surveyDetail').screenshot(path='/mnt/data/LostLaboratory-0.4.04-survey.png');click('#surveyActivate');assert st()['done'][0];click('#closeEvidence');results.append('Survey invalid drafts and corrected prediction')
+ click('#surveyDoor');click('[data-turn="-1"]');click('[data-device="timer"]');digits('labPrediction','9999');click('#labRelease');assert st()['lab']['shot'] is None;digits('labPrediction','1110');click('#labRelease');assert st()['lab']['shot']['accepted'];click('#takeTiming');click('#closeLab');click('[data-turn="1"]');click('[data-turn="1"]');click('[data-turn="1"]');click('[data-device="bench"]');click('[data-ticket-drag="insertTiming"]');digits('benchSetting','995');assert st()['lab']['speed']<=20 and q.locator('#benchRun').is_disabled();digits('benchSetting','100');assert st()['lab']['speed']==10 and q.locator('#benchRun').is_enabled();click('#benchRun');assert st()['lab']['bench']['accepted'];click('#takeSpeed');click('#closeLab');click('[data-turn="-1"]');click('[data-turn="-1"]');click('[data-device="computer"]');click('[data-ticket-drag="computerSpeed"]');click('[data-ticket-drag="computerTiming"]');assert st()['done'][1];click('#closeLab');results.append('Timer rejection and speed draft recovery / tabulator')
+ click('#labExit');click('#continueRoute');click('[data-launch-clue="controls"]');digits('launchSpeed403','000');assert q.locator('#actionRun').is_disabled();digits('launchSpeed403','995');assert q.locator('#actionRun').is_disabled() and 5<=st()['launchSetting']<=40;digits('launchSpeed403','185');assert st()['launchSetting']==18.5 and q.locator('#actionRun').is_enabled();click('#actionRun');assert st()['done'][2];click('#closeLaunchControl');results.append('Launcher low and high draft recovery, descending hit')
+ q.evaluate('audit.jump(5,0)');spec,rs=q.evaluate('audit.roofSpecs()');click('[data-roof="roofConsole"]');layout('#roofDialog','rotor initial');digits('roofPeriod','000');click('#runRoof');assert 'Set a period' in q.locator('#roofResult').inner_text();period=2*pi*sqrt(spec['radius']/spec['target']);digits('roofPeriod',f'{period:.2f}'.replace('.',''));click('#runRoof');assert st()['roof']['success'];layout('#roofDialog','rotor accepted');click('#closeRoof');click('[data-roof="roofRange"]');layout('#roofDialog','buoy initial');click('#checkRoofRange');assert 'Check the signs' in q.locator('#roofRangeStatus').inner_text();disp=[b-a for a,b in zip(rs['station'],rs['buoy'])]
+ for axis,value in zip('xyz',disp):
+  wheel=q.locator('#wheel-roof-'+axis);wheel.press('End');wheel.press('ArrowUp');assert int(wheel.get_attribute('aria-valuenow')) in [150,60,30];wheel.press('Home');lo=int(wheel.get_attribute('aria-valuenow'));diff=value-lo
+  for _ in range(diff//5):wheel.press('PageUp')
+  for _ in range(diff%5):wheel.press('ArrowUp')
+  assert int(wheel.get_attribute('aria-valuenow'))==value
+ digits('roofRangeDistance',f'{sqrt(sum(x*x for x in disp)):05.1f}'.replace('.',''));click('#checkRoofRange');assert 'Displacement verified' in q.locator('#roofRangeStatus').inner_text();layout('#roofDialog','buoy accepted');click('#closeRoof');assert st()['done'][3]==False;results.append('Optional roof rotor and three-axis range controls')
+ q.evaluate('audit.jump(4,2)');click('#openFerryHelm');layout('#ferryHelm','helm initial');wheel=q.locator('#actionWheel');wheel.press('Home');wheel.press('ArrowDown');assert float(wheel.get_attribute('aria-valuenow'))==-60;wheel.press('ArrowUp');assert float(wheel.get_attribute('aria-valuenow'))==-59.9;wheel.press('End');wheel.press('ArrowDown');assert float(wheel.get_attribute('aria-valuenow'))==59.9
+ # Check a drag, a cancelled pointer gesture, and subsequent keyboard adjustment.
+ box=wheel.bounding_box();q.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2);q.mouse.down();q.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2+10);q.mouse.up();wheel.evaluate('e=>e.dispatchEvent(new PointerEvent("pointercancel",{pointerId:1,pointerType:"mouse",isPrimary:true,bubbles:true}))');wheel.press('Home');assert float(wheel.get_attribute('aria-valuenow'))==-60
+ # Straight ahead should miss; existing northward model remains until 0.4.05.
+ for _ in range(12):wheel.press('PageUp')
+ assert float(wheel.get_attribute('aria-valuenow'))==0;click('#actionRun');assert not st()['lastFerry']['success'];click('#openFerryHelm');layout('#ferryHelm','helm failed');spec=q.evaluate('audit.stationSpec()');heading=round(-degrees(asin(spec['current']/spec['north'])),1);wheel=q.locator('#actionWheel');wheel.press('Home');n=round((heading+60)*10)
+ for _ in range(n//50):wheel.press('PageUp')
+ for _ in range(n%50):wheel.press('ArrowUp')
+ assert float(wheel.get_attribute('aria-valuenow'))==heading;click('#actionRun');assert st()['done'][3];click('#closeFinale');click('#openFerryHelm');layout('#ferryHelm','helm accepted');results.append('Ferry bounds, pointer recovery, missed and successful crossing')
+ assert not errors,errors;(root/'Design/Chapter-04/CONTROLS-404-BROWSER-RESULTS.json').write_text(json.dumps({'tests':results,'layout':layouts,'approach':targets},indent=2));print('PASS',len(results),'investigation groups',len(layouts),'layout cases',len(targets),'approach zoom/viewport cases',flush=True);b.close()

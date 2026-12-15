@@ -41,9 +41,8 @@ function approachScene() {
       ${step < 2 ? '<span class="coastal-mist" aria-hidden="true"></span>' : ''}
       <span class="station-ink" aria-hidden="true">${propInk}</span>
       ${step >= 3 ? '<button type="button" id="inspect" class="discovery-target station-notice" aria-label="Read station notice"></button>' : ''}
+      <button type="button" id="begin" class="discovery-target approach-forward ${step>=4?'approach-door':'approach-path'}" aria-label="${step === approachSteps ? 'Enter Survey Office' : 'Walk toward the station'}"></button>
     </div>
-    ${step >= 3 ? '<button type="button" class="discovery-target approach-duty route-clue" data-cursor="inspect" data-approach-evidence="duty" aria-label="Read entrance duty board"></button><button type="button" class="discovery-target approach-datum route-clue" data-cursor="inspect" data-approach-evidence="datum" aria-label="Inspect exterior survey datum"></button>' : ''}
-    <button type="button" id="begin" class="discovery-target approach-forward" aria-label="${step === approachSteps ? 'Enter Survey Office' : 'Walk toward the station'}"></button>
     ${step>1?'<button type="button" id="approachBack" class="lab-turn lab-left" aria-label="Walk back toward the shuttle">‹</button>':''}
   </div>`;
 }
@@ -66,9 +65,9 @@ function bindApproach() {
         heading.textContent = title;
         original.textContent = text;
         stationAmbient.cue('paper');
-        notice.showModal();
+        if (!notice.open) notice.showModal();
     };
-    trigger.onclick = () => read(0, 'Station notice', clue(0));
+    trigger.onclick = () => { read(0, 'Station notice', clue(0)); }; 
     const entries = {
         duty:['Entrance duty board', 'Survey office first. The receiver alignment has to be restored before the Test Laboratory can verify the launcher.'],
         datum:['Exterior survey datum', 'The survey datum marks the common coordinate origin. Position readings on the survey chart share that origin.']
@@ -83,6 +82,6 @@ function approachDetails() {
     return `${state.approach === 0 ? `<label for="seedInput">Investigation code</label><input id="seedInput" maxlength="32" value="${esc(state.seed)}" autocomplete="off"><div id="feedback" class="feedback" role="status"></div>` : ''}
 <dialog id="stationNotice" class="survey-detail" aria-labelledby="stationNoticeTitle">
   <div class="dialog-head"><h2 id="stationNoticeTitle">Station notice</h2><button id="closeNotice" autofocus type="button">Back to path</button></div>
-  <div class="survey-evidence"><p>${clue(0)}</p></div>
+  <div class="survey-evidence"><p>${clue(0)}</p></div><div class="dialog-actions station-notice-leaves"><button type="button" data-approach-evidence="duty" class="secondary">Duty entry</button><button type="button" data-approach-evidence="datum" class="secondary">Survey reference</button></div>
 </dialog>`;
 }

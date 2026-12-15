@@ -65,3 +65,7 @@ Establish and validate a new design map while preserving legacy runtime location
 ### v0.4.03 implementation note
 
 Chapter 4 precedent (v0.4.03): validate direct physical register changes, wrong predictions, evidence transfer, and receiver intersection, not only fixture completion. Explicitly identify unequal plot scales and separate measured marks from calculated centres. Optional working ledgers must not replace the experiment.
+
+### v0.4.04 — Instrument interaction and registration
+
+For every bounded register include intermediate illegal combinations in actual UI tests (e.g. 09→19→12), verify no trial during invalid entry, correct without changing unrelated cylinders, then complete the intended experiment. Test overlapping hotspot boundaries and wrong/complete apparatus layouts on all primary viewports.

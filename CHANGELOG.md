@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.04 — Entrance Registration and Instrument Control Reliability
+
+Register approach targets to the source artwork; allow independent intermediate digit settings while interlocking invalid combinations; reorganize receiver and optional roof controls. Preserve physics and ferry orientation.
+
 ## 0.4.03 — Capsule Launcher and Optional Prediction Ledger
 
 Independent speed register, physical firing grip, exact model trace and receiver geometry; eliminate forced intermediate rounding, preserve descending hit model.

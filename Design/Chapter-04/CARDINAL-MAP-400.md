@@ -44,3 +44,7 @@ Ferry coordinate proposal: old N → new E; old E → new S; old negative helm t
 ### v0.4.01 runtime activation
 
 Approach canonical traversal 0/1 → 2 (bluff) → 4 (yard) → 6 (threshold) → office; back reverses physical stops, legacy intermediate aliases remain accepted. Exact saved views resume for v0.4.01 onward. Lab north stair enters room 6 then roof, east interlock enters room 7 then launcher, launcher rear exit opens rear-stairs view 0. Reverse destinations use fixed topology, not route history. Existing artwork is reused; distinct approach plates and accurate door registration remain production art tasks. The player map is a room-level schematic; future per-node detail and ferry landing remain scheduled.
+
+### v0.4.04 — Instrument interaction and registration
+
+Entrance targets use the same zoom transform as station-approach.webp: path [41,64,18,15]%, door [44.6,35.4,11,27.9]%, notice [35.2,42.3,7,7.9]%. Duty and datum evidence remain on the existing notice closeup rather than unregistered separate exterior hotspots. Lab navigation uses bottom-corner arrows to avoid interception of its exit and apparatus. No topology change.
