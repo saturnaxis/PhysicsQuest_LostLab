@@ -52,40 +52,40 @@ function launchScene() {
       </g>
       ${state.done[2] ? `<circle class="station-beacon" cx="${receiverLight.x}" cy="${receiverLight.y}" r=".65" fill="#d3ffc8"/>` : ''}
     </svg>
-    ${state.done[2] ? '<button type="button" id="next" class="launch-exit" aria-label="Follow the rear passage to the ferry"><i class="ferry-release-jewel" aria-hidden="true"></i><span aria-hidden="true">›</span></button>' : ''}
+    ${state.done[2] ? '<button type="button" id="next" class="discovery-target station-direction launch-exit" data-cursor="forward" aria-label="Follow the rear passage to the ferry"><i class="ferry-release-jewel" aria-hidden="true"></i><span aria-hidden="true">›</span></button>' : ''}
     <p id="windowOutcome" class="sr" role="status">${state.lastLaunch?.result ? launchWindowMessage(state.lastLaunch.result) : ''}</p>` : ''}
     <button type="button" class="discovery-target launch-memo" data-launch-clue="parameters" aria-label="Read scribbled launch parameters" ${launchFacing === 0 ? '' : 'hidden'}></button>
-    <button type="button" class="discovery-target launch-controls" data-launch-clue="controls" aria-label="Inspect launcher console" ${launchFacing === 1 ? '' : 'hidden'}></button>
-    <button type="button" class="discovery-target launch-book" data-launch-clue="book" aria-label="Read kinematics notebook" ${launchFacing === 2 ? '' : 'hidden'}></button>
+    <button type="button" class="discovery-target launch-controls" data-cursor="operate" data-launch-clue="controls" aria-label="Inspect launcher console" ${launchFacing === 1 ? '' : 'hidden'}></button>
+    <button type="button" class="discovery-target launch-book" data-cursor="book" data-launch-clue="book" aria-label="Read kinematics notebook" ${launchFacing === 2 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-sticky" data-launch-clue="sticky" aria-label="Read substitution note" ${launchFacing === 2 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-chart" data-launch-clue="chart" aria-label="Read receiver chart" ${launchFacing === 2 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-sheet" data-launch-clue="sheet" aria-label="Open Vale’s drafting ledger" ${launchFacing === 2 ? '' : 'hidden'}></button>
-    <button type="button" class="lab-turn lab-left" data-launch-turn="-1" ${launchFacing === 0 ? 'disabled' : ''} aria-label="Turn left">‹</button>
-    <button type="button" class="lab-turn lab-right" data-launch-turn="1" ${launchFacing === 2 ? 'disabled' : ''} aria-label="Turn right">›</button>
+    <button type="button" class="discovery-target station-direction lab-turn lab-left" data-cursor="left" data-launch-turn="-1" ${launchFacing === 0 ? 'disabled' : ''} aria-label="Turn left">‹</button>
+    <button type="button" class="discovery-target station-direction lab-turn lab-right" data-cursor="right" data-launch-turn="1" ${launchFacing === 2 ? 'disabled' : ''} aria-label="Turn right">›</button>
   </div>`;
 }
 const launchClues = {
-    book: ['Kinematics notebook', `<p>I take the muzzle as origin, with right and up positive. The horizontal component remains constant while gravity changes the vertical component. — M. Vale</p>
-    <math display="block"><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>cos</mi><mi>θ</mi><mi>t</mi></math>
-    <math display="block"><mi>y</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>sin</mi><mi>θ</mi><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></math>`],
-    sticky: ['Pencilled reminder', `<p>Both components share a single flight time. At the receiver plane, the horizontal equation fixes that interval for a chosen speed. Eliminating time leaves the trajectory relation below. — M. Vale</p>
-    <math display="block"><mi>t</mi><mo>=</mo><mfrac><msub><mi>x</mi><mi>f</mi></msub><mrow><msub><mi>v</mi><mn>0</mn></msub><mi>cos</mi><mi>θ</mi></mrow></mfrac></math>
+    book: ['Kinematics notebook', `<p class="station-handwritten">I take the muzzle as origin, with right and up positive. The horizontal component remains constant while gravity changes the vertical component. — M. Vale</p>
+    <math display="block"><mi>x</mi><mo>=</mo><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi><mi>t</mi></math>
+    <math display="block"><mi>y</mi><mo>=</mo><msub><mi>v</mi><mi>o</mi></msub><mi>sin</mi><mi>θ</mi><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></math>`],
+    sticky: ['Pencilled reminder', `<p class="station-handwritten">Both components share a single flight time. At the receiver plane, the horizontal equation fixes that interval for a chosen speed. Eliminating time leaves the trajectory relation below. — M. Vale</p>
+    <math display="block"><mi>t</mi><mo>=</mo><mfrac><msub><mi>x</mi><mi>f</mi></msub><mrow><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi></mrow></mfrac></math>
     <p>The speed is positive; the vertical velocity at arrival must be negative.</p>
     <details><summary>Trajectory relation</summary>
     <math display="block"><mi>y</mi><mo>=</mo><mi>x</mi><mi>tan</mi><mi>θ</mi><mo>−</mo>
       <mfrac><mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow>
-      <mrow><mn>2</mn><msup><mrow><mo>(</mo><msub><mi>v</mi><mn>0</mn></msub><mi>cos</mi><mi>θ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac>
+      <mrow><mn>2</mn><msup><mrow><mo>(</mo><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac>
     </math></details>`],
     chart: ['Receiver cross-section', `<p>Survey Plate S-04 locates the lower edge of the opening. The receiver mouth is 0.6 m high. Its centre is the midway point. The latch is designed for descending arrival.</p>`]
 };
 function receiverDiagram403(){return `<svg class="station-receiver-section" viewBox="0 0 330 180" role="img" aria-label="Receiver cross section. Lower survey mark, opening centre and half height"><rect x="170" y="15" width="77" height="150" rx="3" fill="#8a7c59" stroke="#52412a" stroke-width="2"/><rect x="164" y="42" width="65" height="78" fill="#253d33" stroke="#d0b77d" stroke-width="2"/><path d="M45 120H164M45 81H229" stroke="#795e35" stroke-dasharray="5 4"/><circle cx="164" cy="120" r="4" fill="#88602d"/><circle cx="196" cy="81" r="4" fill="#e5c781"/><path d="M142 81V120M137 81H147M137 120H147" stroke="#5f4930" stroke-width="1.4"/><text x="135" y="103" font-size="12" text-anchor="end" fill="#523c22">0.3 m</text><text x="15" y="135" font-size="11" fill="#523c22">Survey mark (lower edge)</text><text x="15" y="71" font-size="11" fill="#523c22">Opening centre</text><text x="249" y="84" font-size="11" fill="#523c22">Receiver</text><text x="249" y="98" font-size="11" fill="#523c22">mouth</text></svg>`;}
 function launchDetails() {
     const plan = state.launchPlan?.centre !== undefined ? state.launchPlan : null;
-    return `<dialog id="launchEvidence" class="survey-detail" aria-labelledby="launchTitle"><div class="dialog-head"><h2 id="launchTitle"></h2><button type="button" id="closeLaunchEvidence" autofocus>Back to room</button></div><div class="survey-evidence" id="launchClue"></div></dialog>
-    <dialog id="launchDraft" class="survey-detail" aria-labelledby="launchDraftTitle"><div class="dialog-head"><h2 id="launchDraftTitle">Vale’s drafting ledger</h2><button type="button" id="closeLaunchDraft" autofocus>Back to room</button></div><form class="survey-evidence station-draft-403" id="launchWorksheet" novalidate>
-    <section><h3>Receiver cross-section</h3>${receiverDiagram403()}<p>Reference: muzzle origin; surveyed lower edge; fixed elevation ${s.angle}°. The receiver centre, not the surveyed lower edge, is the aiming point.</p><math display="block"><mi>y</mi><mo>=</mo><mi>x</mi><mi>tan</mi><mi>θ</mi><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mrow><mi>v</mi><mi>cos</mi><mi>θ</mi></mrow><mn>2</mn></msup></mrow></mfrac></math><p>Retain unrounded working values; only the final speed setting has 0.1 m/s detents.</p></section>
+    return `<dialog id="launchEvidence" class="survey-detail" aria-labelledby="launchTitle"><div class="dialog-head"><h2 id="launchTitle"></h2><button type="button" id="closeLaunchEvidence" autofocus>Close</button></div><div class="survey-evidence" id="launchClue"></div></dialog>
+    <dialog id="launchDraft" class="survey-detail" aria-labelledby="launchDraftTitle"><div class="dialog-head"><h2 id="launchDraftTitle">Vale’s drafting ledger</h2><button type="button" id="closeLaunchDraft" autofocus>Close</button></div><form class="survey-evidence station-draft-403" id="launchWorksheet" novalidate>
+    <section><h3>Receiver cross-section</h3>${receiverDiagram403()}<p class="station-handwritten">Reference: muzzle origin; surveyed lower edge; fixed elevation ${s.angle}°. The receiver centre, not the surveyed lower edge, is the aiming point.</p><math display="block"><mi>y</mi><mo>=</mo><mi>x</mi><mi>tan</mi><mi>θ</mi><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mrow><mo>(</mo><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></math><p class="station-handwritten">I retain unrounded working values; the speed register reads in 0.1 m/s detents. — M. Vale</p></section>
     <section><h3>Optional calculation ledger</h3>${digitReels('draftX','Horizontal displacement (m)',2,0,plan?.x??'')}${digitReels('draftCentre','Opening centre (m)',2,1,plan?.centre??'')}${digitReels('draftDial','Predicted speed (m/s)',2,1,plan?.speed??'')}<button type="button" id="saveLaunchPlan">File prediction in Journal</button><div id="draftResult" role="status"></div></section></form></dialog>
-    <dialog id="launchControl" class="survey-detail apparatus-frame" aria-labelledby="launchControlTitle"><div class="dialog-head"><h2 id="launchControlTitle">Launch console</h2><button type="button" id="closeLaunchControl" autofocus>Back to window</button></div>${actionConsole(3)}</dialog>`;
+    <dialog id="launchControl" class="survey-detail apparatus-frame" aria-labelledby="launchControlTitle"><div class="dialog-head"><h2 id="launchControlTitle">Launch console</h2><button type="button" id="closeLaunchControl" autofocus>Close</button></div>${actionConsole(3)}</dialog>`;
 }
 function bindLaunchRoom() {
     function bindView() {
@@ -98,7 +98,7 @@ function bindLaunchRoom() {
                 launchFacing += Number(button.dataset.launchTurn);
                 save();
                 document.querySelector('.launch-scene').outerHTML = launchScene();
-                bindView();
+                bindView();installStationBack();syncStationAudio();
                 sceneEntrance(Number(button.dataset.launchTurn) > 0 ? 'turn-right' : 'turn-left');
                 stationAmbient.cue('step');
                 document.querySelector(`[data-launch-turn="${button.dataset.launchTurn}"]`).focus({ preventScroll: true });
@@ -112,7 +112,7 @@ function bindLaunchRoom() {
                     return;
                 }
                 if (key === 'sheet') {
-                    $('launchDraft').showModal();
+                    stationAmbient.cue('paper');$('launchDraft').showModal();
                     return;
                 }
                 const [title, html] = key === 'parameters' ? ['Launcher specification plate', clue(3)] : launchClues[key];

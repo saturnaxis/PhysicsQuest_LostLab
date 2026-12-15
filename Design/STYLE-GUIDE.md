@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.04
+Last reviewed release: v0.4.05
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -591,3 +591,7 @@ Chapter 4 v0.4.01–03: use independent signed registers, compact measured-model
 ### v0.4.04 — Instrument interaction and registration
 
 When a scene zooms/crops, bind object targets to the same image-space transform. Avoid transparent navigation strips that intercept visible controls; use compact edge/corner arrows when required. Test nine interior points at five viewport sizes, not merely centre clicks. For a graph and three short controls, prefer a prominent full-width plot above three aligned columns. Out-of-range intermediate cylinder combinations remain editable; interlock the trial and show the invalid range rather than reverting the digit.
+
+### v0.4.05 — Station UX consistency
+
+Visually register every object target against the actual source photograph, including composite crops and each saved view. Test object existence and extent separately from hit samples; never attach a second target to blank railing/floor for a specification when one plate can present both records. Use in-scene backward/turn targets with directional cursors and touch/keyboard equivalents; no redundant room-footer Back control. Dialogs retain one clear Close action. Use grouped initial-speed expressions and proper subscripts in mathematical notes. Measure decoded audio and apply quiet protected mixes, not blanket gain.

@@ -17,16 +17,23 @@ var stationAmbient = (() => {
   // Imported, licensed field recordings are registered by scripts/import-chapter2-audio.py.
   const recordings = /* IMPORTED_AUDIO */ {"collapseSample": "assets/audio/masonry-collapse.mp3", "detentSample": "assets/audio/mechanical-detent.mp3", "drawerSample": "assets/audio/wood-drawer.mp3", "gateSample": "assets/audio/iron-gate.mp3", "hatchSample": "assets/audio/metal-hatch.mp3", "printerSample": "assets/audio/ticket-printer.mp3", "relaySample": "assets/audio/electrical-relay.mp3", "shutterSample": "assets/audio/optical-shutter.mp3", "undergroundAmbience": "assets/audio/underground-ambience.mp3", "unlockSample": "assets/audio/service-lock.mp3", "windAmbience": "assets/audio/tower-wind.mp3"};
   Object.assign(tracks, recordings);
+  // Coastal mix: distinct perspectives, existing recorded regional score.
   const rooms = [
-    {track:'coast', level:.24, cutoff:10000},
-    {track:'rain', level:.20, cutoff:4400},
-    {track:'lab', level:.19, cutoff:5500},
-    {track:'coast', level:.22, cutoff:3000},
-    {track:'river', level:.16, cutoff:2100},
-    {track:'coast', level:.26, cutoff:11000},
-    {track:'coast', level:.18, cutoff:6500},
-    {track:'coast', level:.16, cutoff:2300}
+    {track:'coast',level:.62,cutoff:10000}, // approach
+    {track:'rain',level:.42,cutoff:4000}, // survey office
+    {track:'lab',level:.48,cutoff:4800}, // test lab
+    {track:'coast',level:.32,cutoff:3200}, // launcher
+    {track:'coast',level:.60,cutoff:9000}, // dock
+    {track:'coast',level:.68,cutoff:11000}, // roof
+    {track:'coast',level:.30,cutoff:3400}, // roof stair
+    {track:'coast',level:.43,cutoff:5400} // passage
   ];
+  const coastalViews={
+    '0:4':{track:'coast',level:.50,cutoff:7600},'0:5':{track:'coast',level:.44,cutoff:6200},'0:6':{track:'coast',level:.44,cutoff:6200},
+    '2:0':{track:'lab',level:.54,cutoff:5200},'2:1':{track:'lab',level:.44,cutoff:4200},'2:2':{track:'lab',level:.52,cutoff:5000},'2:3':{track:'coast',level:.30,cutoff:3100},
+    '3:0':{track:'lab',level:.36,cutoff:3300},'3:1':{track:'coast',level:.36,cutoff:3700},'3:2':{track:'lab',level:.34,cutoff:3200},
+    '4:0':{track:'coast',level:.38,cutoff:5000},'4:1':{track:'coast',level:.60,cutoff:10000},'4:2':{track:'coast',level:.31,cutoff:3000}
+  };
   const transition = .8;
   const button = document.getElementById('ambientToggle');
   const dialog = document.getElementById('ambientDialog');
@@ -35,18 +42,18 @@ var stationAmbient = (() => {
   const gains = {};
   const channels = {ambient:10,effects:20,music:5};
   let profile = rooms[0], context, current, request = 0;
-  // Chapter 1 source trims; numeric station profiles retain their original mix.
-  const musicTrim = track => ['hallMusic','houseMusic','towerMusic','underMusic'].includes(track) ? .30 : 1;
+  // Measured regional source trims; coastal score is louder than the early scores.
+  const musicTrim = track => track==='music'?.20:['hallMusic','houseMusic','towerMusic','underMusic'].includes(track) ? .30 : 1;
   const machineLevels = {'clock-miss':.48,'clock-steady':.48, timing:.38, generator:.42, tram:.46};
   let machineWanted = null, machineCurrent, machineRoom = null;
   const machineBuffers = new Map(), localCues = new Set();
   let musicTrack = 'music', musicPending, musicSource, retiringMusic, disposed = false;
   let region = null, scene = null, cueEpoch = 0;
-  const earlyRegion = r => ['arrival-hall','pantheon','instrument-house','cartography-tower'].includes(r);
+  const coastalRegion = r => Number.isInteger(r)&&r>=0&&r<=7;
+  const earlyRegion = r => coastalRegion(r)||['arrival-hall','pantheon','instrument-house','cartography-tower'].includes(r);
   const earlyLast=new Map(), earlyRecorded=new Set();
   let earlyMaster, retiringRoom, earlyRouted=false;
-  // Same soft knee and hard digital ceiling as the Museum. The numeric coastal
-  // prototype retains its original bus routing and profiles.
+  // Same soft knee and hard digital ceiling as the Museum, including the station.
   function routeLegacy(early) {
     if(!context||earlyRouted===early)return;
     earlyRouted=early;
@@ -89,7 +96,7 @@ var stationAmbient = (() => {
     old.source.onended=()=>{if(retiringRoom===old)retiringRoom=undefined;old.source.disconnect();old.filter.disconnect();old.gain.disconnect();};
   }
   const recordedEffects = {collapse:'collapseSample',gate:'gateSample',unlock:'unlockSample',drawer:'drawerSample',detent:'detentSample',shutter:'shutterSample',relay:'relaySample',hatch:'hatchSample',printer:'printerSample'};
-  function preloadEffects() { if (earlyRegion(region)) for (const track of [...Object.values(recordedEffects),'page','step']) if (tracks[track]) getBuffer(track).catch(()=>{}); }
+  function preloadEffects() { if (earlyRegion(region)) for (const track of [...Object.values(recordedEffects),'page','step',...(coastalRegion(region)?['catch']:[])]) if (tracks[track]) getBuffer(track).catch(()=>{}); }
 
   try {
     const oldMute = localStorage.getItem('lost-laboratory-ambient-muted') === 'true';
@@ -125,7 +132,7 @@ var stationAmbient = (() => {
   }
   if (!Context) return {setRoom() {}, stopEarlyCues(){}, setHouseMachines() {}, clearRoom() {}, cue() {}, dispose() {}, setMuseumScene(){}, setMuseumDetail(){}, museumCue(){}, museumMotion(){}, leaveMuseum(){}};
 
-  // Chapter 3 owns an isolated mixer. Earlier chapters use their own protected legacy bus; Chapter 4 remains unchanged.
+  // Chapter 3 owns an isolated mixer. Other completed regions use the protected shared bus.
   const museumTracks = {
     room:'assets/audio/museum/museum-room.mp3', tick:'assets/audio/museum/clock-tick.mp3',
     gear:'assets/audio/museum/gear-turn.mp3', precision:'assets/audio/museum/precision-gear.mp3',
@@ -494,8 +501,8 @@ var stationAmbient = (() => {
       if (now-lastDetent<.06) return;
       lastDetent=now;
     }
-    // Only the Prologue, Chapter 1 and Chapter 2 are eligible for replacement cues.
-    const sample = early ? ({paper:'page',step:'step','mirror-detent':'detentSample'}[name]||recordedEffects[name]) : null;
+    // Reuse existing recorded effects across completed regions.
+    const sample = early ? ({paper:'page',step:'step','mirror-detent':'detentSample',...(coastalRegion(region)?{lever:'catch',latch:'unlockSample',hit:'relaySample'}:{})}[name]||recordedEffects[name]) : null;
     if (sample && tracks[sample]) {
       const epoch=cueEpoch;
       getBuffer(sample).then(buffer=>{
@@ -618,7 +625,7 @@ var stationAmbient = (() => {
         : {track:tracks.windAmbience?'windAmbience':exposed?'forest':'lab',level:exposed?.72:.13+floor*.085,cutoff:exposed?10000:1400+floor*950}
         : outdoors ? {track:dockStep ? 'river' : 'forest', level:dockStep ? .38 : 6.0, cutoff:10000} :
         house ? (houseProfiles[dockStep]||{track:'lab',level:.46,cutoff:4000}) : hall ? {track:'lab',level:.60,cutoff:4000} :
-        room===4 && dockStep===1 ? {track:'river', level:.28, cutoff:10000} : rooms[room];
+        coastalViews[`${room}:${dockStep}`] || rooms[room];
       if (!next) return;
       if(next.track===profile?.track&&next.level===profile.level&&next.cutoff===profile.cutoff){if(!current)syncRoom();return;}
       profile = next;

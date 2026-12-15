@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.4.04**. Coastal hotspot registration, independent register reliability and compact station apparatus layouts. Chapter 3 is creator-approved; Chapter 4 modernization is underway. Original numerical models preserved. See [Chapter 4 roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [current release](Design/Chapter-04/RELEASE-0404.md), and [handoff](Design/RELEASE-HANDOFF.md). Independent student/device/listening, deployment and distribution-rights evidence remains open.
+Current version: **0.4.05**. Full station UX audit, physical object registration, scene-only navigation, projectile notation and protected coastal audio. Chapter 3 is creator-approved; Chapter 4 modernization is underway. Original numerical models preserved. See [Chapter 4 roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [current release](Design/Chapter-04/RELEASE-0405.md), and [handoff](Design/RELEASE-HANDOFF.md). Independent student/device/listening, deployment and distribution-rights evidence remains open.
 
 **A scientific mystery for University Physics I**
 

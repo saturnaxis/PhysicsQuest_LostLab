@@ -1,0 +1,21 @@
+ledger 1280 720 {'x': 0, 'y': 0}
+ledger 1024 768 {'x': 0, 'y': 0}
+ledger 820 1180 {'x': 0, 'y': 0}
+ledger 390 844 {'x': 0, 'y': 141}
+ledger 844 390 {'x': 0, 'y': 277}
+launcher fresh 1280 720 {'x': 0, 'y': 0}
+launcher fresh 1024 768 {'x': 0, 'y': 0}
+launcher fresh 820 1180 {'x': 0, 'y': 0}
+launcher fresh 390 844 {'x': 0, 'y': 0}
+launcher fresh 844 390 {'x': 0, 'y': 47}
+short shot 1280 720 {'x': 0, 'y': 0}
+short shot 1024 768 {'x': 0, 'y': 0}
+short shot 820 1180 {'x': 0, 'y': 0}
+short shot 390 844 {'x': 0, 'y': 0}
+short shot 844 390 {'x': 0, 'y': 84}
+received 1280 720 {'x': 0, 'y': 0}
+received 1024 768 {'x': 0, 'y': 0}
+received 820 1180 {'x': 0, 'y': 0}
+received 390 844 {'x': 0, 'y': 0}
+received 844 390 {'x': 0, 'y': 84}
+PASS: optional ledger, rejected shot, verified descending delivery, true trace, physical rear stair and return

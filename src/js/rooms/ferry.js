@@ -33,7 +33,7 @@ function paintFerryWindow(result, progress) {
 }
 function stationFinale() {
     return `<dialog id="stationFinale" class="survey-detail" aria-labelledby="stationFinaleTitle">
-    <div class="dialog-head"><h2 id="stationFinaleTitle">Station restored</h2><button id="closeFinale" type="button" autofocus>Return to station</button></div>
+    <div class="dialog-head"><h2 id="stationFinaleTitle">Station restored</h2><button id="closeFinale" type="button" autofocus>Close</button></div>
     <div class="finale-view" role="img" aria-label="The receiver beacon shining through the station window"><span></span></div>
     <div class="survey-evidence">
       <p><strong>M. Vale · Station log</strong></p>
@@ -65,10 +65,10 @@ function ferryScene() {
     </svg>
     <p id="riverOutcome" class="sr" role="status">${dockStep === 2 && state.lastFerry ? ferryOutcome(state.lastFerry) : ''}</p>` : ''}
     ${dockStep === 1 ? `<button type="button" id="inspect" class="discovery-target dock-plate" aria-label="Read tide and ferry readings"></button>
-      <button type="button" class="discovery-target dock-book" data-evidence="relay-manual" aria-label="Read navigation handbook"></button>
-      <button type="button" class="discovery-target dock-note" data-evidence="relay-memo" aria-label="Read dockmaster’s note"></button><button type="button" id="openDock" class="discovery-target dock-board" aria-label="Board ferry controls"></button>` :
-        dockStep === 0 ? `<button type="button" id="openDock" class="discovery-target dock-stairs" aria-label="Walk down to departure dock"></button>` :
-            `<button type="button" id="openFerryHelm" class="discovery-target ferry-helm" aria-label="Inspect ferry helm"></button>`}
+      <button type="button" class="discovery-target dock-book" data-cursor="book" data-evidence="relay-manual" aria-label="Read navigation handbook"></button>
+      <button type="button" class="discovery-target dock-note" data-evidence="relay-memo" aria-label="Read dockmaster’s note"></button><button type="button" id="openDock" class="discovery-target dock-board" data-cursor="forward" aria-label="Board ferry controls"></button>` :
+        dockStep === 0 ? `<button type="button" id="openDock" class="discovery-target dock-stairs" data-cursor="forward" aria-label="Walk down to departure dock"></button>` :
+            `<button type="button" id="openFerryHelm" class="discovery-target ferry-helm" data-cursor="operate" aria-label="Inspect ferry helm"></button>`}
   </div>`;
 }
 function bindFerryRoom() {
@@ -95,7 +95,7 @@ function bindFerryRoom() {
 }
 
 function ferryDetails() {
-    return `<dialog id="ferryEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(4, false)}</dialog><dialog id="ferryHelm" class="survey-detail apparatus-frame" aria-label="Ferry helm"><div class="dialog-head"><h2>Ferry helm</h2><button type="button" id="closeFerryHelm" autofocus>Back to overlook</button></div>${actionConsole(4)}</dialog>`;
+    return `<dialog id="ferryEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(4, false)}</dialog><dialog id="ferryHelm" class="survey-detail apparatus-frame" aria-label="Ferry helm"><div class="dialog-head"><h2>Ferry helm</h2><button type="button" id="closeFerryHelm" autofocus>Close</button></div>${actionConsole(4)}</dialog>`;
 }
 
 function bindFerryView() {

@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.4.04 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.4.05 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -150,3 +150,7 @@ Flight Timer, Speed Bench and Certificate Tabulator. See `Chapter-04/RELEASE-040
 ### Delivery record — v0.4.03
 
 Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md` (relative to Design) for implemented scope, tests and remaining limitations. Author-only endgame remains separate from playable evidence.
+
+
+### v0.4.05
+Station UX audit completed; next v0.4.06 eastward ferry and landing, then v0.4.07 Harlan revelation, v0.4.08 production art/cinematics, v0.4.09 technical acceptance, v0.4.10 Unit 1 consolidation. Refer to the current Chapter 4 roadmap; prior scheduled versions are historical.

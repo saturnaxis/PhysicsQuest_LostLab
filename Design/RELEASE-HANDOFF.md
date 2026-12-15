@@ -1,3 +1,9 @@
+# Current release — v0.4.05
+
+Station UX, Scene Registration and Audio Consistency. Read `Design/Chapter-04/UX-AUDIT-405.md`, `RELEASE-0405.md`, `HOTSPOT-405-BROWSER-RESULTS.json`, `CONTROLS-405-BROWSER-RESULTS.json` and `PRODUCTION-ROADMAP-400.md`. Cumulative source; no manual deletion. Next v0.4.06 eastward ferry and island landing; Harlan reveal v0.4.07. Preserve original science, assets, checkpoint schema and author-only endgame. Human visual/audio/device/student, uninterrupted campaign, deployment and rights evidence remain open. Earlier entries historical.
+
+---
+
 # Current release — v0.4.04
 
 Entrance Registration and Instrument Control Reliability. See `Design/Chapter-04/RELEASE-0404.md`, `CONTROLS-404-BROWSER-RESULTS.json`, `HOTSPOT-404-BROWSER-RESULTS.json` and `PRODUCTION-ROADMAP-400.md`. Next v0.4.05 eastward ferry and island landing. Original physics, media, checkpoint schema and author-only endgame preserved. No deletion. Actual human/device/listening and full campaign/deployment/rights acceptance still open. Earlier entries historical.

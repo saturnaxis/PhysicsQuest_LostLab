@@ -69,3 +69,7 @@ Chapter 4 precedent (v0.4.03): validate direct physical register changes, wrong 
 ### v0.4.04 — Instrument interaction and registration
 
 For every bounded register include intermediate illegal combinations in actual UI tests (e.g. 09→19→12), verify no trial during invalid entry, correct without changing unrelated cylinders, then complete the intended experiment. Test overlapping hotspot boundaries and wrong/complete apparatus layouts on all primary viewports.
+
+### v0.4.05 — Station UX consistency
+
+Include a source-art visual registration audit for every scene and saved alias before hit-sampling. Validate object identity, extent, overlap and touch/keyboard route controls. No redundant room footer navigation. Verify actual mathematical typography and journal equivalent, media gain/continuity and cancellation. Distinguish technical passes from creator visual/listening approval.

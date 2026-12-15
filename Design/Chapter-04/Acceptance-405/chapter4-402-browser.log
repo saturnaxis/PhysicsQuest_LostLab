@@ -1,0 +1,31 @@
+timer fresh 1280 720 {'x': 0, 'y': 0}
+timer fresh 1024 768 {'x': 0, 'y': 0}
+timer fresh 820 1180 {'x': 0, 'y': 0}
+timer fresh 390 844 {'x': 0, 'y': 0}
+timer fresh 844 390 {'x': 0, 'y': 0}
+timer verified 1280 720 {'x': 0, 'y': 0}
+timer verified 1024 768 {'x': 0, 'y': 0}
+timer verified 820 1180 {'x': 0, 'y': 0}
+timer verified 390 844 {'x': 0, 'y': 0}
+timer verified 844 390 {'x': 0, 'y': 99}
+bench awaiting timer 1280 720 {'x': 0, 'y': 0}
+bench awaiting timer 1024 768 {'x': 0, 'y': 0}
+bench awaiting timer 820 1180 {'x': 0, 'y': 0}
+bench awaiting timer 390 844 {'x': 0, 'y': 0}
+bench awaiting timer 844 390 {'x': 0, 'y': 90}
+bench verified 1280 720 {'x': 0, 'y': 0}
+bench verified 1024 768 {'x': 0, 'y': 0}
+bench verified 820 1180 {'x': 0, 'y': 0}
+bench verified 390 844 {'x': 0, 'y': 0}
+bench verified 844 390 {'x': 0, 'y': 160}
+tabulator unseated 1280 720 {'x': 0, 'y': 0}
+tabulator unseated 1024 768 {'x': 0, 'y': 0}
+tabulator unseated 820 1180 {'x': 0, 'y': 0}
+tabulator unseated 390 844 {'x': 0, 'y': 0}
+tabulator unseated 844 390 {'x': 0, 'y': 8}
+tabulator verified 1280 720 {'x': 0, 'y': 0}
+tabulator verified 1024 768 {'x': 0, 'y': 0}
+tabulator verified 820 1180 {'x': 0, 'y': 0}
+tabulator verified 390 844 {'x': 0, 'y': 0}
+tabulator verified 844 390 {'x': 0, 'y': 0}
+PASS: wrong/correct timer and speed, receipt gates, reverse reader order and passage

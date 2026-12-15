@@ -81,3 +81,7 @@ All 20 Chapter 3 runtime hashes match the recorded import ledger. Freesound list
 ## v0.3.41 — Earlier-chapter audio consistency
 
 No new audio assets or encodings. Existing Museum `page-turn.mp3` (Beussa, Freesound 749880) and `stone-step.mp3` (henkonen, 757207) are also routed to earlier paper/step cues. Refer to existing Museum ledger and v0.3.39 independent source-rights review; reuse does not resolve any previously open distribution permissions. All 41 bundled audio asset hashes are unchanged. Source-level measurements and mix rationale are in `EARLY-AUDIO-341-LEVELS.json` and `EARLY-AUDIO-341.md`.
+
+### v0.4.05 — Station UX consistency
+
+No new sources or encodings in v0.4.05. Chapter 4 reuses existing recorded paper, step, mechanical detent, catch, unlock and relay cues. Timber and Tide remains the regional score with measured gain trim, and the existing protected summed bus is used. Prior distribution-rights limitations remain.

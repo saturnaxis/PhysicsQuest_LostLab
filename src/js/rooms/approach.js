@@ -43,7 +43,7 @@ function approachScene() {
       ${step >= 3 ? '<button type="button" id="inspect" class="discovery-target station-notice" aria-label="Read station notice"></button>' : ''}
       <button type="button" id="begin" class="discovery-target approach-forward ${step>=4?'approach-door':'approach-path'}" aria-label="${step === approachSteps ? 'Enter Survey Office' : 'Walk toward the station'}"></button>
     </div>
-    ${step>1?'<button type="button" id="approachBack" class="lab-turn lab-left" aria-label="Walk back toward the shuttle">‹</button>':''}
+    ${step>1?'<button type="button" id="approachBack" class="discovery-target station-direction approach-return" data-cursor="back" aria-label="Walk back toward the shuttle">⌄</button>':''}
   </div>`;
 }
 function bindApproach() {
@@ -81,7 +81,7 @@ function bindApproach() {
 function approachDetails() {
     return `${state.approach === 0 ? `<label for="seedInput">Investigation code</label><input id="seedInput" maxlength="32" value="${esc(state.seed)}" autocomplete="off"><div id="feedback" class="feedback" role="status"></div>` : ''}
 <dialog id="stationNotice" class="survey-detail" aria-labelledby="stationNoticeTitle">
-  <div class="dialog-head"><h2 id="stationNoticeTitle">Station notice</h2><button id="closeNotice" autofocus type="button">Back to path</button></div>
+  <div class="dialog-head"><h2 id="stationNoticeTitle">Station notice</h2><button id="closeNotice" autofocus type="button">Close</button></div>
   <div class="survey-evidence"><p>${clue(0)}</p></div><div class="dialog-actions station-notice-leaves"><button type="button" data-approach-evidence="duty" class="secondary">Duty entry</button><button type="button" data-approach-evidence="datum" class="secondary">Survey reference</button></div>
 </dialog>`;
 }

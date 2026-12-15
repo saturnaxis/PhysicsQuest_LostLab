@@ -1,0 +1,11 @@
+ledger 1280 720 {'x': 0, 'y': 0}
+ledger 1024 768 {'x': 0, 'y': 0}
+ledger 820 1180 {'x': 0, 'y': 0}
+ledger 390 844 {'x': 0, 'y': 70}
+ledger 844 390 {'x': 0, 'y': 119}
+shared plate 1280 720 {'x': 0, 'y': 0}
+shared plate 1024 768 {'x': 0, 'y': 0}
+shared plate 820 1180 {'x': 0, 'y': 0}
+shared plate 390 844 {'x': 0, 'y': 12}
+shared plate 844 390 {'x': 0, 'y': 113}
+PASS grouped formula, no footer, four roof targets, both records and keyboard backward direction

@@ -36,3 +36,7 @@ v0.4.03: speed setting 5–40 m/s in 0.1 m/s independent detents. Ledger is opti
 ### v0.4.04 — Instrument interaction and registration
 
 v0.4.04 presentation amendment: P1, P2b, P3 show out-of-range drafts and prevent testing until corrected. Timer continues to reject invalid time at release; roof period/distance validate at their existing checks. Roof remains optional; legacy northward helm still runs until v0.4.05. No physics or tolerances changed.
+
+### v0.4.05 — Station UX consistency
+
+Presentation correction only: the launcher equation is y = x tan(theta) − gx²/[2(v_o cos(theta))²]. Use letter o subscript per creator direction; numerical solver, seeds, resolution, tolerances and acceptance remain identical. Roof specification IDs are both collected from the same physical plate.

@@ -12,10 +12,10 @@ function surveyScene() {
     <span class="survey-rain" aria-hidden="true"></span><span class="receiver-beacon" aria-hidden="true"></span><span class="door-interlock" aria-hidden="true"></span></div>
     <div class="survey-hotspots">
       <button type="button" id="inspect" class="discovery-target survey-chart" aria-label="Survey chart"></button>
-      <button type="button" class="discovery-target survey-book" data-evidence="survey-manual" aria-label="Survey handbook"></button>
+      <button type="button" class="discovery-target survey-book" data-cursor="book" data-evidence="survey-manual" aria-label="Survey handbook"></button>
       <button type="button" class="discovery-target survey-memo" data-evidence="survey-memo" aria-label="Technician’s note"><span class="chart-note-prop" aria-hidden="true">${propInk}</span></button>
-      <button type="button" id="openSurvey" class="discovery-target survey-apparatus" aria-label="Alignment console"></button>
-      <button type="button" id="surveyDoor" class="discovery-target survey-door" aria-label="${restored ? 'Enter test laboratory' : 'Test lab door · locked'}"></button>
+      <button type="button" id="openSurvey" class="discovery-target survey-apparatus" data-cursor="operate" aria-label="Alignment console"></button>
+      <button type="button" id="surveyDoor" class="discovery-target survey-door" data-cursor="forward" aria-label="${restored ? 'Enter test laboratory' : 'Test lab door · locked'}"></button>
     </div>
   </div><p class="sr" id="surveyRoomStatus" role="status">${surveyStatus()}</p>`;
 }
@@ -167,7 +167,7 @@ function surveyMissMessage(result) {
 
 function surveyDetails() {
     return `<dialog id="surveyDetail" class="survey-detail" aria-labelledby="surveyDetailTitle">
-  <div class="dialog-head"><h2 id="surveyDetailTitle"></h2><button id="closeEvidence" autofocus type="button">Back to office</button></div>
+  <div class="dialog-head"><h2 id="surveyDetailTitle"></h2><button id="closeEvidence" autofocus type="button">Close</button></div>
   <article id="clue" hidden><div id="clueText"></div></article>
   <div id="surveyInstrument" hidden>${surveyConsole()}</div>
 </dialog>`;

@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.04 — Entrance Registration and Instrument Control Reliability. Optional roof workspaces compacted and verified; next v0.4.05 eastward crossing. See delivery records.
+Current v0.4.05 — Station UX, Scene Registration and Audio Consistency. Creator playtest audit inserted before the eastward ferry. Subsequent planned releases shifted by one version; next v0.4.06. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -12,12 +12,13 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 | 0.4.01 | Coastal approach, actual reciprocal station navigation, Survey Office modernization. Preserve prior arrivals, assignment seed screen, legacy aliases. |
 | 0.4.02 | Flight timer and speed bench: approve instrument resolution if changing, physical receipts, tabulator, trial lifecycle, exact model and evidence. |
 | 0.4.03 | Launcher prediction/actual test, receiver center and descent, optional notebook/ledger, photo actuator and true path. |
-| 0.4.04 | Entrance and room hotspot registration, independent register reliability, optional roof and legacy helm compact layout checks. Keep roof optional; defer production art to 0.4.07 and eastward ferry to 0.4.05. |
-| 0.4.05 | Ferry world frame, boarding/helm, actual east landing, far-bank endpoint and checkpoint. Preserve legacy model compatibility. |
-| 0.4.06 | Approved narrative climax, identified Harlan portrait, red/blue/neutral records, signal acknowledgment and expedition log. Preserve reveal boundary and earlier optional evidence. |
-| 0.4.07 | Production art/scene registration, audio mix and cinematic transitions. Focused split releases if needed. |
-| 0.4.08 | Complete interaction/readability and recovery audit, documentation reconciliation, asset/rights audit. |
-| 0.4.09 | Unit 1 acceptance candidate, full-media campaign and independent assignment, creator approval, human acceptance separate; no automatic lock from version. |
+| 0.4.04 | Entrance and room hotspot registration, independent register reliability, optional roof and legacy helm compact layout checks. Keep roof optional; original future schedule superseded below. |
+| 0.4.05 | Full UX comparison with earlier chapters, physical object registration, in-scene return/turn controls, corrected projectile notation, protected station audio. |
+| 0.4.06 | Ferry world frame, boarding/helm, actual east landing, far-bank endpoint and checkpoint. Preserve legacy model compatibility. |
+| 0.4.07 | Approved narrative climax, identified Harlan portrait, red/blue/neutral records, signal acknowledgment and expedition log. Preserve reveal boundary and earlier optional evidence. |
+| 0.4.08 | Production art/scene registration, audio mix and cinematic transitions. Focused split releases if needed. |
+| 0.4.09 | Complete interaction/readability and recovery audit, documentation reconciliation, asset/rights audit. |
+| 0.4.10 | Unit 1 acceptance candidate, full-media campaign and independent assignment, creator approval, human acceptance separate; no automatic lock from version. |
 
 ### 8. Verification and release gates
 
@@ -43,3 +44,7 @@ Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md
 ### Delivery record — v0.4.04
 
 Creator playtest corrections and cross-apparatus reliability audit. Registered approach/photo targets; fixed overlapping chart/memo, rig/plate and exit/turn regions; editable bounded registers; three-column receiver controls, compact optional roof and legacy helm. Actual eastward crossing and island landing remain v0.4.05; final artwork and audio remain v0.4.07. See RELEASE-0404.md.
+
+### Delivery record — v0.4.05
+
+Creator-directed full station UX audit and corrective pass. See `UX-AUDIT-405.md` and `RELEASE-0405.md`. No scientific or story progression changes. Earlier forecast dates above are historical. Next v0.4.06 ferry/landing; Harlan reveal v0.4.07; production art and cinematic/final audio pass v0.4.08.

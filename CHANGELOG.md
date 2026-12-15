@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.05 — Station UX, Scene Registration and Audio Consistency
+
+Audit all station views against physical props; consolidate the real roof plate, replace footer Back with scene directions, correct projectile notation, and remix the coastal soundscape with the protected mixer. Preserve science and defer eastward ferry to the next release.
+
 ## 0.4.04 — Entrance Registration and Instrument Control Reliability
 
 Register approach targets to the source artwork; allow independent intermediate digit settings while interlocking invalid combinations; reorganize receiver and optional roof controls. Preserve physics and ferry orientation.

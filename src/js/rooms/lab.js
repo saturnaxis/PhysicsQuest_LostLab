@@ -12,10 +12,10 @@ function labScene() {
     ${stairs ? '<button type="button" id="openRoof" class="discovery-target roof-route" aria-label="Climb the stairs to the roof instrument deck"></button>' : ''}
     ${labViews.map(([name, id], index) => `<button type="button" class="discovery-target lab-equipment" data-device="${id}" aria-label="Inspect ${name}" ${index === labFacing ? '' : 'hidden'}></button>`).join('')}
     <button type="button" id="inspect" class="discovery-target lab-rig-plate" aria-label="Read test rig plate" ${labFacing === 0 ? '' : 'hidden'}></button>
-    ${roomEvidence(2).map((e, index) => `<button type="button" class="discovery-target lab-prop" data-evidence="${e.id}" aria-label="Read ${e.label}" ${labFacing === index * 2 ? '' : 'hidden'}></button>`).join('')}
+    ${roomEvidence(2).map((e, index) => `<button type="button" class="discovery-target lab-prop" data-cursor="drawer" data-evidence="${e.id}" aria-label="Inspect cabinet · ${e.label}" ${labFacing === index * 2 ? '' : 'hidden'}></button>`).join('')}
     <button type="button" id="labExit" class="discovery-target lab-exit" aria-label="Door to coastal launch platform" ${labFacing === 1 ? '' : 'hidden'}></button>
-    <button type="button" class="lab-turn lab-left" data-turn="-1" ${labViewOrder.indexOf(labFacing) === 0 ? 'disabled' : ''} aria-label="Turn left">‹</button>
-    <button type="button" class="lab-turn lab-right" data-turn="1" ${labViewOrder.indexOf(labFacing) === labViewOrder.length-1 ? 'disabled' : ''} aria-label="Turn right">›</button>
+    <button type="button" class="discovery-target station-direction lab-turn lab-left" data-cursor="left" data-turn="-1" ${labViewOrder.indexOf(labFacing) === 0 ? 'disabled' : ''} aria-label="Turn left">‹</button>
+    <button type="button" class="discovery-target station-direction lab-turn lab-right" data-cursor="right" data-turn="1" ${labViewOrder.indexOf(labFacing) === labViewOrder.length-1 ? 'disabled' : ''} aria-label="Turn right">›</button>
   <p id="labRoomStatus" class="sr" role="status">${state.done[1] ? 'Launcher door unlocked.' : ''}</p></div>`;
 }
 function labReceiptStatus(lab, kind) {
@@ -47,7 +47,7 @@ function bindLabRoom() {
             const replacement = document.createElement('template');
             replacement.innerHTML = labScene();
             view.replaceWith(replacement.content.firstElementChild);
-            bindLabRoom();
+            bindLabRoom();installStationBack();syncStationAudio();
             sceneEntrance(Number(button.dataset.turn) > 0 ? 'turn-right' : 'turn-left');
             stationAmbient.cue('step');
             document.querySelector(`[data-turn="${button.dataset.turn}"]`).focus({ preventScroll: true });
@@ -297,7 +297,7 @@ function bindLab() {
 }
 
 function labDetails() {
-    return `<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(2, false)}</dialog><dialog id="labDetail" class="survey-detail apparatus-frame" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Back to lab</button></div>${labConsole()}</dialog>`;
+    return `<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(2, false)}</dialog><dialog id="labDetail" class="survey-detail apparatus-frame" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Close</button></div>${labConsole()}</dialog>`;
 }
 
 function bindLabView() {

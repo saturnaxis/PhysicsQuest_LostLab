@@ -26,7 +26,7 @@ function go(i, view, direction = 'forward') {
     launchFacing = i === 3 ? view ?? 1 : 1;
     launchFlying = false;
     dockStep = i === 4 ? Math.max(0, view ?? 1) : 0;
-    clearTimeout(labAnimation);
+    clearTimeout(labAnimation);labAnimation=0;
     state.room = i;
     save();
     render();
@@ -48,32 +48,30 @@ const roomViews = {
 };
 
 
+// Chapter 4 uses the same scene-local direction convention as the locked chapters.
+function stationSceneView(){return state.room===0?state.approach:state.room===2?labFacing:state.room===3?launchFacing:state.room===4?dockStep:0;}
+function syncStationAudio(){stationAmbient.setRoom(state.room,stationSceneView());}
+function installStationBack(){
+    const i=state.room;if(!i)return;
+    const scene=document.querySelector('#room .scene');if(!scene||scene.querySelector('#roomBack'))return;
+    const back=stationReturn401(i,dockStep);if(!back)return;
+    const b=document.createElement('button');b.type='button';b.id='roomBack';b.className='discovery-target station-direction station-back';b.dataset.cursor='back';
+    b.setAttribute('aria-label','Back · '+(i===4&&dockStep>0?['','Rear stairs','Departure dock'][dockStep]:rooms[back[0]][1]));
+    b.onclick=()=>{if(launchFlying||labAnimation)return;if(i===4&&dockStep>0)showDock(dockStep-1);else go(back[0],back[1],'back');};
+    scene.append(b);
+}
 function render() {
     if(moState){moRender();return;}
     if(ctState){renderTower();return;}
-    if (houseState) {
-        renderHouse();
-        return;
-    }
-    $('chapterNotes').hidden = false;
-    updateChrome();
-    stationAmbient.setRoom(state.room, dockStep);
-    const i = state.room;
-    const {scene, details, bind} = roomViews[currentLocation().room];
-    const back = stationReturn401(i,dockStep);
-    const destination = back ? {room:back[0],view:back[1],approach:back[0]===0?back[1]:undefined} : null;
-    $('room').innerHTML = `<div class="room-head"><div><div class="eyebrow">LOCATION ${String(i + 1).padStart(2, '0')}</div><h2>${i === 4 ? ['Rear stairs', 'Departure dock', rooms[i][1]][dockStep] : rooms[i][1]}</h2></div></div><div class="scene-frame">${scene()}</div><div class="room-content${i === 1 ? ' survey-detail-host' : ''}">${details()}<div class="next-row" id="nextRow">${i > 0 ? `<button type="button" class="secondary room-back" id="roomBack" aria-label="${i === 4 && dockStep > 0 ? (dockStep === 2 ? 'Back to departure dock' : 'Back to rear stairs') : 'Back to ' + rooms[destination.room][1]}">← Back</button>` : ''}</div>${state.done.every(Boolean) ? `<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}` : ''}</div>`;
-    bindDigitReels();
-    if ($('stationFinale'))
-        bindFinale();
-    if ($('roomBack'))
-        $('roomBack').onclick = () => {
-            if (i === 4 && dockStep > 0)
-                showDock(dockStep - 1);
-            else if (destination)
-                go(destination.room, destination.view, 'back');
-        };
-    bind();
+    if(houseState){renderHouse();return;}
+    $('chapterNotes').hidden=false;updateChrome();syncStationAudio();
+    const i=state.room;
+    const {scene,details,bind}=roomViews[currentLocation().room];
+    $('room').innerHTML=`<div class="room-head"><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1]][dockStep]:rooms[i][1]}</h2></div><div class="scene-frame">${scene()}</div><div class="room-content station-content${i===1?' survey-detail-host':''}">${details()}${state.done.every(Boolean)?`<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}`:''}</div>`;
+    bindDigitReels();if($('stationFinale'))bindFinale();bind();installStationBack();
+    // Dialogue closure stops the local effect, not the continuous environment/score.
+    // The ferry lever starts a scene-level crossing and must survive its modal close.
+    for(const d of $('room').querySelectorAll('dialog'))d.addEventListener('close',()=>{if(d.id!=='ferryHelm'||!labAnimation)stationAmbient.stopEarlyCues();});
 }
 // Request fullscreen directly in the button's tap handler.
 function setupMobileDisplay() {

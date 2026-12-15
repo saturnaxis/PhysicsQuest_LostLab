@@ -88,7 +88,7 @@ function observation(i) {
     return [['Station notice', 'Restore the survey, test laboratory, capsule relay and ferry.'], ['Survey chart · Plate S-04', `Launcher (${s.x0}, ${s.y0}) m; receiver (${s.x1}, ${s.y1}) m; +x toward receiver, +y up.`], ['Horizontal test rig', `Model drop ${s.drop} m; unknown test speed; horizontal launch; g = 9.81 m/s².`], ['Launcher plate', `Fixed angle ${s.angle}°; receiver displacement ${s.dx} m right, ${s.dy} m up (model geometry); receiver half-height ${fmt(s.targetHalfHeight, 2)} m; descending arrival required; g = 9.81 m/s².`], ['Ferry instruments', `Current ${s.current} m/s east; width ${s.width} m; fixed water-relative engine speed ${s.north} m/s; dock directly north.`]][i];
 }
 function cluePanel(i, revealed) {
-    return `<article class="clue evidence-reader" id="clue" ${revealed ? '' : 'hidden'}><div class="evidence-head"><h3 id="clueTitle">${observation(i)[0]}</h3><button type="button" class="evidence-close" id="closeEvidence" aria-label="Put clue away">Put away</button></div><div id="clueText">${clue(i)}</div></article>`;
+    return `<article class="clue evidence-reader" id="clue" ${revealed ? '' : 'hidden'}><div class="evidence-head"><h3 id="clueTitle">${observation(i)[0]}</h3><button type="button" class="evidence-close" id="closeEvidence" aria-label="Close clue">Close</button></div><div id="clueText">${clue(i)}</div></article>`;
 }
 function feedback(message, ok = false) {
     const el = $('feedback');

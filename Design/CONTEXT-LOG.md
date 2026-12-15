@@ -278,3 +278,7 @@ Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md
 ### v0.4.04 — Instrument interaction and registration
 
 Creator reported approach registration, stuck survey tumblers and graph layout. v0.4.04 corrects all three, plus shared bounded speed register defects, additional overlap, optional roof and legacy helm layouts. No changes to narrative, artwork, sound or numerical models. Next v0.4.05 ferry orientation and island arrival.
+
+### v0.4.05 — Station UX consistency
+
+v0.4.05 creator-requested full UX audit and revision inserted before planned ferry. Roof plate consolidation, photo target alignment, scene-only return/turn, single Close, grouped initial-speed equation and protected coastal audio. Physics, art, saves and story preserved. Next v0.4.06 ferry and landing; later release numbers shifted. See Chapter-04/RELEASE-0405.md.

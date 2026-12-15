@@ -226,3 +226,7 @@ Chapter 4 v0.4.01–03: reciprocal approach, roof stair, launcher passage and re
 ### v0.4.04 — Instrument interaction and registration
 
 An independent cylinder is not a bounded number stepper: permit all its intermediate digits, with no carry/borrow. Bounded survey/bench/launcher settings commit only when valid; out-of-range drafts remain visible but do not change committed model state, and the test actuator is disabled. Return to a legal combination to re-enable the mechanism. A rebuilt room restores the last valid saved setting. Existing precision and acceptance contracts unchanged.
+
+### v0.4.05 — Station UX consistency
+
+A single physical prop may reveal multiple independent evidence IDs. A visible object must justify each object hotspot; a nine-point hit pass alone does not prove artwork correspondence. In-scene directional movement preserves the existing reciprocal routes and saves. Backward navigation is held during active physical trials; Close remains available where safe. Coastal audio uses the protected summed mixer, continuous score and state/view-specific beds with bounded cues.

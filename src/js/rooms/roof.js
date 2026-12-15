@@ -2,11 +2,10 @@
 function roofScene() {
     return `<div class="scene lab-scene roof-scene">
     <div class="roof-art" role="img" aria-label="Roof deck overlooking the sea"></div>
-    <button type="button" class="discovery-target roof-plate" data-roof="roofPlate" data-cursor="inspect" aria-label="Specification plate" aria-haspopup="dialog"></button>
+    <button type="button" class="discovery-target roof-plate" data-roof="roofPlate" data-cursor="inspect" aria-label="Roof instrument specification plate" aria-haspopup="dialog"></button>
     <button type="button" class="discovery-target roof-control" data-roof="roofConsole" data-cursor="operate" aria-label="Rotor controls" aria-haspopup="dialog"></button>
-    <button type="button" class="discovery-target roof-note" data-roof="roofNotebook" data-cursor="inspect" aria-label="Vale’s roof log" aria-haspopup="dialog"></button>
-    <button type="button" class="discovery-target roof-range-plate route-clue" data-roof="roofRangePlate" data-cursor="inspect" aria-label="Buoy range plate" aria-haspopup="dialog"></button>
-    <button type="button" class="discovery-target roof-scope" data-roof="roofRange" data-cursor="inspect" aria-label="Buoy sighting scope" aria-haspopup="dialog"></button>
+    <button type="button" class="discovery-target roof-note" data-roof="roofNotebook" data-cursor="book" aria-label="Vale’s roof log" aria-haspopup="dialog"></button>
+    <button type="button" class="discovery-target roof-scope" data-roof="roofRange" data-cursor="operate" aria-label="Buoy sighting scope" aria-haspopup="dialog"></button>
     <span id="roofCalibrated" role="status" ${state.roof?.success ? '' : 'hidden'}>Calibrated</span>
   </div>`;
 }
@@ -26,7 +25,7 @@ function roofRangeDetails() {
         <path d="M53 76v8m13-8v8m28-8v8m13-8v8" stroke="#f3dc9a"/>
         <path d="M82 84v-7l4 1v6m-10 0h15l-4 3h-6z" fill="#b99458" stroke="#1c2724"/>
       </svg></div>
-      <p class="machine-legend">Specification plate · Set three signed components and enter straight-line range to 0.1 m.</p>
+      <p class="machine-legend">Range comparator · signed components · range divisions 0.1 m</p>
       <div class="roof-range-dials">
         ${roofRangeAxes.map(args => surveyDial(...args)).join('')}
       </div>
@@ -40,7 +39,7 @@ function roofDetails() {
     const { station: stationCoordinates, buoy, maxRange } = station.rangeScenario(state.seed);
     const { radius, target } = station.roofScenario(state.seed);
     return `<dialog id="roofDialog" class="survey-detail" aria-labelledby="roofTitle">
-  <div class="dialog-head"><h2 id="roofTitle"></h2><button id="closeRoof" type="button" autofocus>Back to roof deck</button></div>
+  <div class="dialog-head"><h2 id="roofTitle"></h2><button id="closeRoof" type="button" autofocus>Close</button></div>
   <section id="roofPlate" class="survey-evidence evidence-plate" hidden>
     <h3>R-05 · Rotor calibration</h3>
     ${readings([['Rotor radius (exact)', fmt(radius, 2) + ' m'], ['Target centripetal acceleration', fmt(target, 2) + ' m/s²'], ['Period resolution', '0.01 s']])}
@@ -48,11 +47,11 @@ function roofDetails() {
   <section id="roofRangePlate" class="survey-evidence evidence-plate" hidden>
     <h3>R-06 · Offshore buoy range check</h3>
     ${readings([['Station (x, y, z)', `(${stationCoordinates.join(', ')}) m`], ['Buoy (x, y, z)', `(${buoy.join(', ')}) m`], ['Optical range', `${maxRange} m`]])}
-    <p>Axes point east, north, and up. Subtract the station coordinates from the buoy coordinates and calculate the distance √(Δx² + Δy² + Δz²). Enter the results at the sighting scope above this plate.</p>
+    <p>Axes point east, north, and up. The range is the magnitude of the displacement, √(Δx² + Δy² + Δz²). The coordinates use a common datum.</p>
   </section>
   <section id="roofNotebook" class="survey-evidence" hidden>
     <h3>Vale’s roof log</h3>
-    <p>One revolution covers a circumference. The rim speed stays constant, but its direction changes continuously. Find the period that gives the target acceleration without rounding until the final dial setting.</p>
+    <p class="station-handwritten">One revolution covers a circumference. The rim speed stays constant, but its direction changes continuously. I retain the unrounded period in my working notes; the instrument accepts hundredths of a second. — M. Vale</p>
     <p><strong>v = 2πr/T</strong> &nbsp;·&nbsp; <strong>a<sub>c</sub> = v²/r</strong></p>
   </section>
   <section id="roofConsole" class="roof-instrument" aria-label="Rotor period controls" hidden>
@@ -79,7 +78,7 @@ function bindRoof() {
     for (const button of document.querySelectorAll('.roof-scene [data-roof]')) {
         button.onclick = () => {
             for (const panel of dialog.querySelectorAll('section'))
-                panel.hidden = panel.id !== button.dataset.roof;
+                panel.hidden = panel.id !== button.dataset.roof && !(button.dataset.roof==='roofPlate'&&panel.id==='roofRangePlate');
             $('roofTitle').textContent = button.getAttribute('aria-label');
             dialog.classList.toggle('apparatus-frame',['roofConsole','roofRange'].includes(button.dataset.roof));
             if (button.dataset.roof === 'roofConsole' && state.roof?.success) {
@@ -91,7 +90,7 @@ function bindRoof() {
                 const { radius, target } = station.roofScenario(state.seed);
                 record('roof-plate', 'R-05 · Rotor calibration', `Radius ${fmt(radius, 2)} m. Target ${fmt(target, 2)} m/s². Period resolution 0.01 s.`);
             }
-            if (button.dataset.roof === 'roofRangePlate') {
+            if (button.dataset.roof === 'roofPlate') {
                 const { station: stationCoordinates, buoy, maxRange } = station.rangeScenario(state.seed);
                 record('roof-range', 'R-06 · Offshore buoy range check', `Station (${stationCoordinates.join(', ')}) m. Buoy (${buoy.join(', ')}) m. Optical link limit ${maxRange} m.`);
             }

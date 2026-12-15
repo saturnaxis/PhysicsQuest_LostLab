@@ -96,6 +96,7 @@ function bindAction(i) {
         else {
             $('ferryHelm').close();
             $('openFerryHelm').disabled = true;
+            if($('roomBack'))$('roomBack').disabled=true;
             $('riverOutcome').textContent = 'Ferry underway…';
             paintFerryWindow(r, 0);
             $('room').focus({ preventScroll: true });

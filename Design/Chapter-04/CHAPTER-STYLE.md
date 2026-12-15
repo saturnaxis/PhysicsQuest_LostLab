@@ -11,3 +11,7 @@ v0.4.01–03: compact survey, timer, speed, tabulator and launcher controls; exi
 ### v0.4.04 — Instrument interaction and registration
 
 Register all zoomed approach hotspots to source-image percentages. The existing sign exposes the notice, duty entry and survey reference; do not place phantom clue boxes on the grass. The graph spans above horizontal, vertical and test columns. Roof and helm compact controls preserve model plots and optional status. Earlier photo assets retained.
+
+### v0.4.05 — Station UX consistency
+
+Physical object bounds are reviewed on the actual photograph; one roof plate exposes both specification records. All room navigation uses scene-local directions, not a footer Back button; modal Close remains. Retain prior compact apparatus layout and handwriting on Vale’s observations. Projectile denominator uses 2(v_o cos theta)^2. Use Chapter 3/0.3.41 protected audio routing and measured scene/view gains.

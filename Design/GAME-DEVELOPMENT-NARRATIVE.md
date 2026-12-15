@@ -299,3 +299,7 @@ Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md
 ### v0.4.04 — Instrument interaction and registration
 
 Creator playtesting identified misplaced targets on the zoomed station approach and cylinders that reverted illegal intermediate digit combinations. The corrective pass registered targets in the actual image space, reorganized the survey display and separated editable mechanical drafts from accepted numerical settings. Roof and helm workspaces were included in the wider audit. These are observed engineering improvements, not measured educational outcomes.
+
+### v0.4.05 — Station UX consistency
+
+The full station UX review demonstrated why mathematical hit testing does not establish visual correspondence. The roof specification targets were consolidated on the actual photographed brass plate, preserving both records. Scene-local return and turn controls, manuscript notation and a protected coastal sound mix make Chapter 4 more consistent with the earlier adventure. No new physics or historical claims were introduced; no measured learning outcome inferred.

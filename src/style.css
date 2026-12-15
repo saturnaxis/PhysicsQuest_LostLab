@@ -3150,3 +3150,63 @@ body {
 #room .lab-scene .lab-turn,#room .approach-scene #approachBack{top:auto;bottom:3%;width:44px;height:44px;min-height:44px;background:#162722e6;color:#f5d59d;border:1px solid #aa9365;z-index:4}
 #room .lab-scene .lab-left,#room .approach-scene #approachBack{left:3%}
 #room .lab-scene .lab-right{right:3%}
+
+/* v0.4.05 — photographed-object registration and cursor-only directional movement. */
+#room .station-content{padding:0;gap:0}
+#room .station-content:has(>label),#room .station-content:has(>.completion){padding:.3rem .6rem}
+#room .scene .station-direction{position:absolute;min-width:0;min-height:0;padding:0;border:0;box-shadow:none;background:transparent;color:transparent;z-index:4;filter:none}
+#room .scene .station-direction:hover,#room .scene .station-direction:active{background:transparent;filter:none}
+#room .scene .station-direction:disabled{display:none;pointer-events:none}
+#room .scene .station-direction:focus-visible{outline:3px solid #ffdc98;outline-offset:-3px}
+#room .scene .station-back{--left:34%;--top:90%;--width:32%;--height:10%;min-height:24px;top:auto;bottom:0}
+#room .survey-scene .station-back{--left:3%;--width:24%}
+#room .lab-scene .station-direction.lab-turn{top:auto;bottom:0;width:15%;height:13%;min-height:24px;background:transparent;color:transparent;border:0}
+#room .lab-scene .station-direction.lab-left{left:0}#room .lab-scene .station-direction.lab-right{right:0}
+#room .approach-scene .approach-return{--left:0%;--top:84%;--width:22%;--height:16%;top:auto;bottom:0}
+#room .launch-scene .station-direction.launch-exit{--left:89%;--top:58%;--width:11%;--height:19%;width:11%;height:19%;right:auto;min-height:24px}
+#room .station-direction .ferry-release-jewel{display:none}
+#room .station-direction::after{content:none;pointer-events:none}
+@media(hover:none),(pointer:coarse){#room .station-direction::after{content:'⌄';display:grid;place-items:center;position:absolute;inset:0;color:#ffe2a1;text-shadow:0 2px 4px #000;font-size:1.7rem;pointer-events:none}#room .station-direction[data-cursor="left"]::after{content:'‹'}#room .station-direction[data-cursor="right"]::after{content:'›'}#room .station-direction[data-cursor="forward"]::after{content:'⌃'}}
+.show-hotspots #room .station-direction:not(:disabled)::after{content:attr(data-cursor);display:grid;place-items:center;position:absolute;inset:0;color:#ffe2a1;text-shadow:0 1px 4px #000;font-size:.75rem}
+/* Coordinates from visible source props (not merely non-overlapping boxes). */
+#room .roof-plate{--left:12.2%;--top:57.3%;--width:15.6%;--height:9.5%}
+#room .roof-control{--left:38%;--top:52%;--width:24%;--height:30%}
+#room .roof-note{--left:75%;--top:63%;--width:19%;--height:11.5%}
+#room .roof-scope{--left:14.2%;--top:38.2%;--width:13.5%;--height:13.5%}
+#room .lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="0"] .lab-equipment{--left:10%;--top:32%;--width:81%;--height:28%}
+#room .lab-scene[data-facing="0"] .lab-rig-plate{--left:62%;--top:23%;--width:13%;--height:9%}
+#room .lab-scene[data-facing="0"] .lab-prop{--left:1%;--top:64%;--width:15%;--height:20%}
+#room .lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="2"] .lab-equipment{--left:7%;--top:34%;--width:90%;--height:26%}
+#room .lab-scene[data-facing="2"] .lab-prop{--left:85%;--top:64%;--width:14%;--height:20%}
+#room .lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="1"] .lab-equipment{--left:23%;--top:32%;--width:45%;--height:28%}
+#room .lab-exit{--left:73%;--top:14%;--width:25%;--height:64%}
+#room .roof-route{--left:25%;--top:4%;--width:50%;--height:81%}
+#room .launch-memo{--left:18%;--top:30%;--width:65%;--height:57%}
+#room .launch-controls{--left:14%;--top:68%;--width:73%;--height:20%}
+#room .launch-book{--left:12%;--top:32%;--width:42%;--height:26%}
+#room .launch-sticky{--left:60%;--top:30%;--width:27%;--height:15%}
+#room .launch-chart{--left:55%;--top:47%;--width:42%;--height:23%}
+#room .launch-sheet{--left:13%;--top:59%;--width:39%;--height:23%}
+#room .dock-stairs{--left:39%;--top:52%;--width:34%;--height:34%}
+#room .dock-plate{--left:20%;--top:70%;--width:35%;--height:17%}
+#room .dock-book{--left:58%;--top:71%;--width:36%;--height:16%}
+#room .dock-note{--left:4%;--top:19%;--width:13%;--height:19%}
+#room .dock-board{--left:69%;--top:25%;--width:30%;--height:37%}
+#room .ferry-helm{--left:38%;--top:51%;--width:53%;--height:37%}
+#roofDialog:has(#roofPlate:not([hidden])) .survey-evidence{margin:.4rem 0;padding:.65rem}
+#launchDraft math{font-size:1.12rem;overflow-x:auto;margin:.5rem 0}
+/* Use the established live manuscript font only for Vale's prose; math remains typeset. */
+#room .station-handwritten{font-family:ValeHand,"Segoe Print",Georgia,serif;font-weight:700;font-size:clamp(1.05rem,2.6vw,1.32rem);line-height:1.35;color:#30261b}
+#launchDraft .station-handwritten{margin:.3rem 0}
+#launchDraft .station-receiver-section{max-height:clamp(104px,24dvh,195px)}
+/* Override the legacy ID-specific boxed approach control, and use a wide working leaf. */
+#room .approach-scene #approachBack{left:0;right:auto;top:auto;bottom:0;width:22%;height:16%;min-height:24px;background:transparent;color:transparent;border:0;box-shadow:none}
+#room .roof-scene .station-back{--left:0%;--width:25%}
+#launchDraft{width:min(940px,calc(100vw - 1.5rem));max-height:90dvh;padding:.85rem}
+#launchDraft .station-draft-403{margin:.55rem .25rem .5rem;padding:clamp(.7rem,2vw,1.2rem);gap:1rem}
+#launchDraft .station-draft-403 section+section{padding-left:1rem}
+#launchDraft .station-handwritten{line-height:1.28;font-size:clamp(1.05rem,2.3vw,1.25rem)}
+@media(max-width:680px){#launchDraft .station-draft-403 section+section{padding-left:0}#launchDraft .station-draft-403{gap:.5rem}}
+
+@media(hover:hover) and (pointer:fine){#room :is(.lab-scene,.survey-scene) .discovery-target[data-cursor="drawer"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%2325201a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%208h26v12H3z%22%20fill%3D%22%23cda66c%22%2F%3E%3Cpath%20d%3D%22M3%2014h26l-3%2011H6z%22%20fill%3D%22%23ffdc98%22%2F%3E%3Cpath%20d%3D%22M12%2019h8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%201v10m-4-4%204%204%204-4%22%20fill%3D%22none%22%20stroke%3D%22%2325201a%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M16%201v10m-4-4%204%204%204-4%22%20fill%3D%22none%22%20stroke%3D%22%23ffdc98%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 16 15, zoom-in}}
+@media(hover:hover) and (pointer:fine){#room :is(.lab-scene,.survey-scene) .discovery-target[data-cursor="book"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%206q7-2%2013%203%206-5%2013-3v20q-8-2-13%203-6-5-13-3z%22%20stroke%3D%22%2325201a%22%20stroke-width%3D%222%22%20fill%3D%22%23ffdc98%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%209v20M7%2012q3%200%206%202m-6%203q3%200%206%202m6-5q3-2%206-2m-6%207q3-2%206-2%22%20stroke%3D%22%23614529%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") 16 16, zoom-in}}

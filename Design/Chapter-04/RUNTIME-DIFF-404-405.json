@@ -1,0 +1,19 @@
+{
+  "changed": [
+    "src/ambient.js",
+    "src/js/main.js",
+    "src/js/rooms/approach.js",
+    "src/js/rooms/ferry.js",
+    "src/js/rooms/lab.js",
+    "src/js/rooms/launcher.js",
+    "src/js/rooms/relay-controls.js",
+    "src/js/rooms/roof.js",
+    "src/js/rooms/survey.js",
+    "src/js/station-content.js",
+    "src/js/ui.js",
+    "src/style.css"
+  ],
+  "unchanged": 352,
+  "added": [],
+  "removed": []
+}
