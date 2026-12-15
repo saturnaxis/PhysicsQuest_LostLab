@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.3.41**. Earlier-chapter audio consistency complete. Creator approved Chapter 3 for development on 2026-12-14; remaining independent acceptance and distribution evidence is open. Chapter 4 scientific content remains frozen. See [release handoff](Design/RELEASE-HANDOFF.md), [context log](Design/CONTEXT-LOG.md), [audio release](Design/EARLY-AUDIO-341.md) · [acceptance register](Design/Chapter-03/ACCEPTANCE-REGISTER.md) and [finishing roadmap](Design/Chapter-03/FINISHING-ROADMAP-332-341.md).
+Current version: **0.4.00**. Chapter 4 design foundation and lore continuity. Chapter 3 is creator-approved; Chapter 4 modernization is underway. Physics and existing prototype apparatuses unchanged. See [Chapter 4 roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [current release](Design/Chapter-04/RELEASE-0400.md), and [handoff](Design/RELEASE-HANDOFF.md). Independent student/device/listening, deployment and distribution-rights evidence remains open.
 
 **A scientific mystery for University Physics I**
 

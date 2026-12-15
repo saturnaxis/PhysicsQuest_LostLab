@@ -32,7 +32,7 @@ function ctGroundScene(id){
 function ctDeparturePanel(){return `<div class="chapter-arrival chapter-arrival-road"><strong>${ctState.departure?'Overland departure recorded · Chapter 2 main route complete':'Museum road · departure boundary'}</strong><div class="chapter-arrival-actions"><button id="ctMenu">Chapter Select</button><button id="ctDepart">${ctState.departure?'Review departure log':'Continue along the road'}</button><button id="ctExport">Export Journal</button></div></div>`;}
 function ctFieldSummary(progress){
  const entries=[];
- if(progress.clues.groundHarlan)entries.push('<p><strong>Director Harlan:</strong> He attributed the revised survey to suspected instrumental error and ordered the old passage closed. The recorded explanation remains a claim, not a finding.</p>');
+ if(progress.clues.groundHarlan)entries.push('<p><strong>Director Harlan:</strong> The Director attributed the revised survey to suspected instrumental error and ordered the old passage closed. The recorded explanation remains a claim, not a finding.</p>');
  if(progress.clues.groundVale)entries.push('<p><strong>Dr. Vale:</strong> His note says he retained an independent earlier survey and proposed comparing it with the museum carriage register. His account remains a claim to compare with physical evidence.</p>');
  if(progress.vaultRecord)entries.push('<p><strong>Recovered record:</strong> Vale’s independent survey copy is retained.</p>');
  if(progress.collapsed)entries.push('<p><strong>Observed condition:</strong> Displaced masonry corroborates the closure warning, not the cause of the discrepancy.</p>');

@@ -1,5 +1,5 @@
 'use strict';
-function openExpedition(mode,{fromMuseum=false}={}) {
+function openExpedition(mode,{intent='resume',fromMuseum=false}={}) {
     if(mode==='campaign')try{localStorage.removeItem('lost-laboratory-tower-active');}catch{}
     menu.close();
     showGame();
@@ -7,8 +7,7 @@ function openExpedition(mode,{fromMuseum=false}={}) {
     expeditionMode = mode;
     setActiveHouse(false);
     const saved=stationProgress(mode);
-    state = saved ?? fresh('DEMO-04');
-    if(fromMuseum&&!saved){state.approach=1;state.fromMuseum=true;}
+    state = stationEntryProgress(saved ?? fresh('DEMO-04'), {intent:fromMuseum&&!saved?'entry':intent,fromMuseum});
     s = station.scenario(state.seed);
     go(state.room, savedView(state.room, undefined), 'restore');
 }

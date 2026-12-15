@@ -1,5 +1,11 @@
 'use strict';
 const checkpointFormat = 'lost-laboratory-checkpoint';
+// Physical entry is not a load. Keep all scientific and personal progress, clear only the navigation cursor.
+function stationEntryProgress(progress, {intent='resume',fromMuseum=false}={}) {
+    if (!['entry','resume','assignment'].includes(intent)) throw Error('Unknown station entry intent.');
+    if (intent !== 'entry' || !fromMuseum) return progress;
+    return {...progress,room:0,view:0,approach:1,fromMuseum:true,routeHistory:[]};
+}
 function writeCheckpoint(investigation, version) {
     const { room, view, routeHistory, ...progress } = investigation;
     return {
@@ -61,7 +67,12 @@ function readCheckpoint(json) {
         throw Error('This checkpoint route includes a locked room.');
     if (saved.visitedRooms !== undefined && (!Array.isArray(saved.visitedRooms) ||
         new Set(saved.visitedRooms).size !== saved.visitedRooms.length ||
-        saved.visitedRooms.some(id => !canEnter(station.rooms.findIndex(room => room.id === id), saved))))
+        saved.visitedRooms.some(id => {
+            // Survey Office was already visited before re-arrival. This is history only;
+            // the current doorway still requires approach === 6 via canEnter.
+            if (id === 'survey-office' && saved.room === 0 && saved.fromMuseum === true) return false;
+            return !canEnter(station.rooms.findIndex(room => room.id === id), saved);
+        })))
         throw Error('This checkpoint contains invalid discovered rooms.');
     const scalar = value => value === null || ['string', 'boolean', 'number'].includes(typeof value);
     const lab = saved.lab;

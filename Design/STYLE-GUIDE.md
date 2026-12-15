@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.3.41
+Last reviewed release: v0.4.00
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -580,3 +580,6 @@ The Chapter 3–4 planning allocation is approximately 70–80 and 40–50 minut
 ### v0.3.41 audio consistency
 
 Use isolated summed digital-output protection for supported completed regions; quiet defaults 10% ambience, 20% effects, 5% music; do not equate gain with operating-system volume. Measure individual recordings before adjusting trims (quiet forest requires compensation). Use room perspective and actual machine state; preserve regional score continuity. Trigger sound only for committed changes, throttle repetition and cap overlapping voices; cancel stale local cues when context ends. Verify real browser decoding/output as well as subjective listening; preserve existing preferences and avoid unrelated changes to frozen chapters.
+
+### v0.4.00 — Chapter 4 foundations
+Adopt the cardinal target map and existing Chapter 3 standards for staged modernization. No source artwork or apparatus layout changed yet. Baseline 30-case layout audit records oversized prototype dialogs; fix in workstation releases. Use title-based pre-reveal references to Harlan; no identity spoiler in early journals.

@@ -17,7 +17,7 @@ Use four visible evidence categories: witness claim, historical record, present 
 | Location | Source and evidence type | Suggested short text / content | Reveal limits |
 |---|---|---|---|
 | 4A/4B | Receiving manifest, historical record | 'Alignment crew: retain the original bearing alongside the amended register. Dispatch copies to the tower.' | The two records exist. No destinations named beyond museum. |
-| 4C | Datum plaque, historical record; red margin note, witness claim | Harlan: 'A reversed or shifted datum can make sound observations appear contradictory. Establish the reference before judging the correction.' | His advice is scientifically reasonable; not evidence he was right about the old instrument. |
+| 4C | Datum plaque, historical record; red margin note, witness claim | Harlan: 'A reversed or shifted datum can make sound observations appear contradictory. Establish the reference before judging the correction.' | The Director’s advice is scientifically reasonable; not evidence the Director was right about the old instrument. |
 | 4D | Optional signal alcove slip | A technician confirms that the two versions arrived separately; receipt time not preserved. | No chronology proven. |
 | 3B | Instrument log, historical record | Vale: 'Do not erase a bearing simply because the reference clock is suspect. Record the components, and retain the sign of the descent.' | Keep actual observation separate from claim. |
 | 3C | Optional map archive jacket | 'Amended trace issued under Director's order. Original to be retained pending reconciliation.' | No accusation of forgery. |
@@ -70,7 +70,7 @@ The sealed drawer preserves Vale’s original C strip. His drafting note asks th
 
 ## v0.2.12 — Ground narrative shipped
 
-Comparator proves the direction discrepancy, not culpability. Harlan’s official order explains his rationale and records the closure warning; Vale’s retained note claims an independent underground copy and accepts that the warning may have merit. Locker register and maintenance notice prepare P5, not an available key or secret route yet. Overland roadside record and logbook preserve the official route and note that the independent copy remains unexamined.
+Comparator proves the direction discrepancy, not culpability. Harlan’s official order explains the rationale and records the closure warning; Vale’s retained note claims an independent underground copy and accepts that the warning may have merit. Locker register and maintenance notice prepare P5, not an available key or secret route yet. Overland roadside record and logbook preserve the official route and note that the independent copy remains unexamined.
 
 ## v0.2.13 — scientific marginalia
 

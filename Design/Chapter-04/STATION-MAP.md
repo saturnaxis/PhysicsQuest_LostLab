@@ -10,3 +10,6 @@ Approach (road → track → bluff → path → yard → door → threshold)
                            → Ferry [rear stairs, departure dock, helm]
 ```
 Registry also permits direct Test Lab → Launcher and Roof deck edges; actual gates and displayed links follow current views and milestones. Survey office requires completed approach; lab branches require first milestone; launcher passage/launcher require lab milestone; ferry requires delivery milestone. Back uses recorded arrivals or mapped fallback, as encoded; do not reinterpret as cardinal doors. Registry includes eight rooms; numeric legacy checkpoints map to named room/view. Runtime map snapshot retains those IDs and default views exactly.
+
+## v0.4.00
+This remains the **legacy runtime** map for compatibility, not the new architectural plan. See [CARDINAL-MAP-400.md](CARDINAL-MAP-400.md) and `station-floor-plan-400.json` for the governing target. Live route and view IDs unchanged here.

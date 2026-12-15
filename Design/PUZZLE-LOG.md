@@ -147,3 +147,6 @@ P2 refinement: directly operate the brass catch after the fixed-plate discovery;
 
 ### v0.3.39 — Technical acceptance reconciliation
 Existing MO-P1–P4 and railway-review numerical contracts remain authoritative; no runtime calculation or schema changed. See Chapter-03/PUZZLE-CONTRACTS.md, MEASUREMENT-STANDARD.md and RELEASE-0339.md. The whole-centimeter wayside displacement register does not alter the rail graduations. The current-model shutter event is not historical proof.
+
+### v0.4.00 — Chapter 4 foundations
+Use Chapter-04/PUZZLE-CONTRACTS.md and MEASUREMENT-STANDARD.md for the staged modernization. Preserve existing 4A–4D science, optional roof investigations, numerical models, seed and legacy checkpoints. No new numerical answers or progression gates shipped.

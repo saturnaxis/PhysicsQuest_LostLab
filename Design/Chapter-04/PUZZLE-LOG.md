@@ -10,3 +10,6 @@ PHYS 2425 [Chapter 4](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion
 | 4O | Optional roof instruments | 3D displacement/range to buoy; a=rω² and T=2π/ω | Optional journal observations, not required gate |
 
 Course modeling connection: student identifies coordinates and known quantities, predicts using independent components, tests against physical outcome, records result and verifies. Exported trajectories can be analyzed in a notebook. No secure grading or mandatory coding lock. Read actual `physics.js` and tests before changing assumptions or tolerance.
+
+## v0.4.00
+See PUZZLE-CONTRACTS.md for current retained numerical behavior and staged apparatus changes. No numerical changes, added compulsory investigation or ticket migration in this release.

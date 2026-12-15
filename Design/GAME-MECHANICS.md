@@ -215,3 +215,6 @@ The Chapter 3–4 planning allocation is approximately 70–80 and 40–50 minut
 ### v0.3.41 — Mechanical audio
 
 Committed changes, not raw pointer samples, trigger optical detents. Earlier rooms use state-linked machinery and bounded local cues, with independent ambience/effects/music preferences and quiet output protection. Audio does not change any prerequisites, correct answers, progress or checkpoint values. Muting or failed decoding must not prevent play.
+
+### v0.4.00 — Physical entry versus resume
+A physical Museum shuttle arrival begins at the coastal approach even if Chapter 4 already has progress. Preserve seed, completed investigations, evidence, visits, notes and receipts; clear only current route history/location. Title Resume and checkpoint load retain the saved view; direct assignment retains its own slot. Historical visits are not current doorway permission. The station still requires crossing its threshold. No scientific credit on arrival.

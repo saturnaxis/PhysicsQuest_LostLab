@@ -1,0 +1,237 @@
+{
+  "status": "v0.4.00 governing modernization design; runtime remains legacy until staged navigation releases",
+  "coordinates": "floor,east,north (topological, not metres)",
+  "nodes": {
+    "shuttle-arrival": {
+      "grid": [
+        0,
+        0,
+        -3
+      ],
+      "views": [
+        "approach:road",
+        "approach:track"
+      ]
+    },
+    "coastal-bluff": {
+      "grid": [
+        0,
+        0,
+        -2
+      ],
+      "views": [
+        "approach:bluff",
+        "approach:path"
+      ]
+    },
+    "entrance-yard": {
+      "grid": [
+        0,
+        0,
+        -1
+      ],
+      "views": [
+        "approach:yard",
+        "approach:door",
+        "approach:threshold"
+      ]
+    },
+    "survey-office": {
+      "grid": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        "survey-office:office"
+      ]
+    },
+    "test-lab": {
+      "grid": [
+        0,
+        1,
+        0
+      ],
+      "views": [
+        "test-lab:rig",
+        "test-lab:apparatus",
+        "test-lab:notes",
+        "test-lab:stairs"
+      ]
+    },
+    "roof-staircase": {
+      "grid": [
+        0,
+        1,
+        1
+      ],
+      "views": [
+        "roof-staircase:climb"
+      ]
+    },
+    "roof-deck": {
+      "grid": [
+        1,
+        1,
+        0
+      ],
+      "views": [
+        "roof-deck:deck"
+      ]
+    },
+    "launcher-passage": {
+      "grid": [
+        0,
+        2,
+        0
+      ],
+      "views": [
+        "launcher-passage:passage"
+      ]
+    },
+    "launcher": {
+      "grid": [
+        0,
+        3,
+        0
+      ],
+      "views": [
+        "launcher:memo",
+        "launcher:console",
+        "launcher:worksheet"
+      ]
+    },
+    "rear-stairs": {
+      "grid": [
+        0,
+        3,
+        -1
+      ],
+      "views": [
+        "ferry:rear-stairs"
+      ]
+    },
+    "departure-dock": {
+      "grid": [
+        -1,
+        3,
+        -2
+      ],
+      "views": [
+        "ferry:departure-dock"
+      ]
+    },
+    "helm": {
+      "grid": [
+        -1,
+        4,
+        -2
+      ],
+      "views": [
+        "ferry:helm"
+      ]
+    },
+    "island-landing": {
+      "grid": [
+        -1,
+        5,
+        -2
+      ],
+      "views": [],
+      "future": true
+    }
+  },
+  "connections": [
+    {
+      "a": "shuttle-arrival",
+      "direction": "N",
+      "b": "coastal-bluff",
+      "reverse": "S",
+      "forwardGate": null
+    },
+    {
+      "a": "coastal-bluff",
+      "direction": "N",
+      "b": "entrance-yard",
+      "reverse": "S",
+      "forwardGate": null
+    },
+    {
+      "a": "entrance-yard",
+      "direction": "N",
+      "b": "survey-office",
+      "reverse": "S",
+      "forwardGate": "approach threshold"
+    },
+    {
+      "a": "survey-office",
+      "direction": "E",
+      "b": "test-lab",
+      "reverse": "W",
+      "forwardGate": "P1"
+    },
+    {
+      "a": "test-lab",
+      "direction": "N",
+      "b": "roof-staircase",
+      "reverse": "S",
+      "forwardGate": null
+    },
+    {
+      "a": "roof-staircase",
+      "direction": "U",
+      "b": "roof-deck",
+      "reverse": "D",
+      "forwardGate": null
+    },
+    {
+      "a": "test-lab",
+      "direction": "E",
+      "b": "launcher-passage",
+      "reverse": "W",
+      "forwardGate": "P2"
+    },
+    {
+      "a": "launcher-passage",
+      "direction": "E",
+      "b": "launcher",
+      "reverse": "W",
+      "forwardGate": null
+    },
+    {
+      "a": "launcher",
+      "direction": "S",
+      "b": "rear-stairs",
+      "reverse": "N",
+      "forwardGate": "P3"
+    },
+    {
+      "a": "rear-stairs",
+      "direction": "D",
+      "b": "departure-dock",
+      "reverse": "U",
+      "forwardGate": null
+    },
+    {
+      "a": "departure-dock",
+      "direction": "E",
+      "b": "helm",
+      "reverse": "W",
+      "forwardGate": "moored"
+    },
+    {
+      "a": "helm",
+      "direction": "E",
+      "b": "island-landing",
+      "reverse": "W",
+      "forwardGate": "P4 successful crossing",
+      "reverseTraversal": "not implemented; landing is Unit 1 endpoint"
+    }
+  ],
+  "worldFrame": {
+    "futureFerry": "eastbound, current south, signed angle east toward south",
+    "legacyFerry": "northbound, current east, unchanged until v0.4.05",
+    "widthMetres": "24\u201336 local tidal cut"
+  },
+  "compatibility": "Every legacy room/view belongs to exactly one planned node. Keep serialized IDs and legacy aliases; no new location available in v0.4.00. Future floor positions and hotspot registration require art review."
+}

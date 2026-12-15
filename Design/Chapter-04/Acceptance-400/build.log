@@ -1,0 +1,5 @@
+
+> physics-quest-lost-laboratory@0.4.0 build
+> node scripts/build.cjs
+
+Built standalone investigation v0.4.00 (79352609 bytes)

@@ -434,3 +434,6 @@ Current implementation and narrative consolidated; no new historical claims or r
 ### v0.3.41 — Earlier-chapter audio consistency
 
 See EARLY-AUDIO-341.md for implementation, source level measurements, targeted tests and remaining acceptance limitations. Chapter 3 development approved by creator; Chapter 4 scientific scope unchanged.
+
+### v0.4.00 — Chapter 4 design foundation
+See Chapter-04/RELEASE-0400.md. New design topology and contracts, narrow Harlan continuity edits, saved-progress-preserving physical entry. No new art or science.

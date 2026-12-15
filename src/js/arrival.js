@@ -59,7 +59,7 @@ const catastropheBooks = {
     "spreads": [
       [
         [
-          "I warned him",
+          "I warned the Director",
           "The direction needle moved after the flash. I watched the carriage: the shutter clicked before it reached the painted trigger mark. Harlan tells a different story. I wrote this before the inquiry."
         ],
         [
@@ -70,7 +70,7 @@ const catastropheBooks = {
       [
         [
           "The missing cores",
-          "I removed the three inserts to prevent another crossing before we understood what had happened. I will not write their locations here. Harlan has reasons for continuing that he has not shared with the crew."
+          "I removed the three inserts to prevent another crossing before we understood what had happened. I will not write their locations here. Harlan has reasons for continuing, but the crew has not been told what they are."
         ],
         [
           "For the next keeper",
@@ -80,6 +80,16 @@ const catastropheBooks = {
     ]
   }
 };
+// Narrow v0.4.00 continuity adapter: only matching authored Hall records, never personal notes.
+function currentHallRecord(entry) {
+    const title = entry.title?.replace(/^Archived · /, '');
+    if (title === 'I warned him' && entry.data === catastropheBooks.blue.spreads[0][0][1])
+        return {...entry,title:entry.title.replace(/I warned him$/, 'I warned the Director')};
+    const updated = catastropheBooks.blue.spreads[1][0][1];
+    const previous = updated.replace('Harlan has reasons for continuing, but the crew has not been told what they are.', 'Harlan has reasons for continuing that he has not shared with the crew.');
+    if (title === 'The missing cores' && entry.data === previous) return {...entry,data:updated};
+    return entry;
+}
 // Presentation only: keep canonical evidence strings, including historic annotations,
 // untouched for saved journals and checkpoint equality checks.
 function earlyRecordMarkup(text) {
@@ -298,11 +308,11 @@ function showTitle(chapters = false) {
         titleScreen.querySelector('[data-direct="2"]').onclick = () => openTower('assignment');
         titleScreen.querySelector('[data-direct="3"]').onclick = () => moOpen("assignment");
         if($("moResumeLinked"))$("moResumeLinked").onclick=()=>moOpen("linked");
-        titleScreen.querySelector('[data-direct="4"]').onclick = () => openExpedition('assignment');
+        titleScreen.querySelector('[data-direct="4"]').onclick = () => openExpedition('assignment',{intent:'assignment'});
     } else {
         $('newCampaign').onclick = () => arrival || legacy || museumCampaign ? $('newCampaignDialog').showModal() : startArrival();
         $('resumeCampaign').onclick = () => {
-            if (coastalCampaign) openExpedition("campaign",{fromMuseum:true});
+            if (coastalCampaign) openExpedition("campaign",{intent:"resume",fromMuseum:true});
             else if (museumCampaign) moOpen("campaign",museumCampaign);
             else if (arrival) resumeArrival();
             else if (legacy === tower) openTower('campaign');

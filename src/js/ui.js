@@ -356,6 +356,7 @@ function journalAuthor(entry){
  return '';
 }
 function renderJournal(book, initial = 'evidence') {
+    if (book.area.id === arrivalArea) book = {...book,progress:{...book.progress,entries:book.progress.entries.map(currentHallRecord)}};
     journalSelection = book;
     const {area, progress} = book;
     const isHouse = area === house;
@@ -415,7 +416,7 @@ function exportJournalMarkdown({area, progress}) {
     if(area.id==='incline-railway'){download('ch03-museum-journal.md',['# Museum of Motion','Version: '+VERSION,...progress.entries.flatMap(e=>['## '+e.kind+': '+e.title,formatData(e.data),'']),'## Working notes',progress.notes].join('\n'),'text/markdown');return;}
     if(area===tower){download('ch02-'+progress.seed+'-journal.md',[`# Chapter 2 · Cartography Tower — ${progress.seed}`,`Version: ${VERSION}`,`Datum investigation: ${progress.datumVerified?'verified':'not verified'}`,`Bearing investigation: ${progress.bearingVerified?'verified':'not verified'}`, `Traverse investigation: ${progress.traverseVerified?'verified':'not verified'}`, `Alignment comparison: ${progress.productsVerified?'verified':'not verified'}`, `Departure: ${progress.departure??'not recorded'}`, 'The recorded departure leads toward the Museum of Motion.', '', '## Field record',...progress.entries.flatMap(e=>['### '+e.kind+': '+e.title,formatData(e.data),'']), '## Working notes',progress.notes].join('\n'),'text/markdown');return;}
     if (area.id === arrivalArea) {
-        download('arrival-hall-journal.md', ['# Arrival Hall', ...progress.entries.flatMap(entry =>
+        download('arrival-hall-journal.md', ['# Arrival Hall', ...progress.entries.map(currentHallRecord).flatMap(entry =>
             ['', '## ' + (entry.kind ?? 'Observation') + ': ' + entry.title, entry.data])].join('\n'), 'text/markdown');
         return;
     }

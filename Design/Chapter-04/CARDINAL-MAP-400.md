@@ -1,0 +1,42 @@
+# Chapter 4 — governing modernization map v0.4.00
+
+The creator authorized the foundation release; adopt this topology as the design target. This is not a claim that the legacy runtime already uses these directions. v0.4.01 implements the first actual navigation changes, v0.4.05 implements the eastward ferry and landing. `station-floor-plan-400.json` is the machine-readable design. `station-routes.json` remains the runtime compatibility snapshot. Existing art may require door registration adjustments; do not move unrelated locations without documenting the change. The final landing is a forward commitment, not a promised return route.
+
+### 3. Proposed fixed map and world coordinates
+
+Recommended: east-facing station on a rocky mainland headland. An eastern island lies across a narrow tidal cut, with receiver and landing on its near western shore. The prototype's 24–36 m local channel widths and 24–36 m launch range are plausible for that cut, not the distance across an ocean. Preserve the scale, do not claim a distant island is 24 m away. The wider island may extend far east beyond the landing. Rotate the ferry's coordinate frame consistently so the player actually heads east; preserve old scalar signed heading and physical scenario numbers, with compatibility for legacy stored component labels.
+
+Proposed plan (north up, x east, y north; room grid is topological, not a survey in metres):
+
+```
+               roof deck ABOVE lab
+                     ↑ stair
+               [roof-staircase]
+                     |
+ [Survey office] — [Test lab] — [Launcher passage] — [Launcher / dispatch alcove]
+       |                                                        |
+ [Entrance yard]                                        [Rear stairs ↓]
+       |                                                        |
+ [Approach/bluff]                                      [Departure dock] → [Helm]
+       |                                                                  ⇒ E
+ [Morning shuttle arrival]                                         [Island landing]
+```
+
+| Existing logical node | Proposed grid (floor,E,N) | Directional/physical connections |
+|---|---|---|
+| approach | (0,0,-1 to -3) | Shuttle path N to bluff, yard and station door; S returns to last safe approach view. Use legacy road/track/bluff/path/yard/door/threshold aliases, not seven required clicks. |
+| survey-office | (0,0,0) | S entrance, E lab via existing right door; initial view N to chart/console. |
+| test-lab | (0,1,0) | W survey, E launcher passage after 4B, N staircase; timer, comparator and bench viewed as apparatus faces of a room. |
+| roof-staircase | (0,1,1) with U | S lab; up to roof level; reverse stair view on descent. |
+| roof-deck | (1,1,0) | Down stairs; ocean/receiver outlook E. Optional. |
+| launcher-passage | (0,2,0) | W lab, E launcher, short framed passage. |
+| launcher | (0,3,0) | W passage, S rear staircase after 4C; E sight window (not an exit). Dispatch archive occupies desk/alcove, not a new mandatory room. |
+| ferry rear-stairs | (0,3,-1) to lower level | N launcher, down to dock; physical door/hotspot, not a redundant button. |
+| ferry departure-dock | (-1,3,-2) | Up/back stairs; E boarding to moored helm. |
+| ferry helm | (-1,4,-2) | W dock while moored; E successful crossing to landing; input disabled during travel. |
+| new far-bank arrival | (-1,5,-2) | Unit 1 endpoint. Inspect near-shore marker and local field log; no Unit 2 puzzle, core or further destination. |
+
+Coordinates provisional, existing art must be reconciled with actual doors. Use reciprocal directional exits on station ground; vertical connectors and moored/underway/landed states are explicit exceptions to a planar grid. Player map contains discovered nodes only. A scenery window is not a door. Earlier Poseidon monument remains at the coastal town; do not duplicate it at this facility. Arrival morning after automatic shuttle; retain damp coastal materials and explain different light through elapsed time/weather, not another overnight gate. If a wet, overcast day is chosen, rain is local weather; no causal claim about the historical storm.
+
+Ferry coordinate proposal: old N → new E; old E → new S; old negative helm toward W → new negative helm toward N. New convention signed angle alpha measured from east toward south. Current u south, water-relative speed V. Ground E=V cos(alpha), ground S=V sin(alpha)+u; t=W/(V cos(alpha)), south drift=(V sin(alpha)+u)t. Correct alpha=−asin(u/V), quantized .1°. Equivalent right-handed world Cartesian with +E,+N: north component is negative of the stated south component. Keep old model functions and old checkpoint fields as explicit historical/local coordinates; new display model adapter and journal schema identify the frame, never reinterpret historic N/E labels. All 36 combinations must pass, including wrong sign and zero heading. If creator prefers retaining northward local crossing, it must lead to a geographically believable eastbound route, not just relabel the old north bank. Recommended eastward rotation, adopted as design direction; implementation deferred to v0.4.05.
+

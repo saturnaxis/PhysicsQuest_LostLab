@@ -258,3 +258,7 @@ Current implementation and narrative consolidated; no new historical claims or r
 ### v0.3.41 — Earlier-chapter audio consistency
 
 Creator approved Chapter 3 for development on 2026-12-14; remaining independent acceptance and distribution evidence is open. Runtime change limited to audio mixer and two earlier-chapter optical cue hooks. 254 Node tests, real early/Museum audio, earlier reduced-media campaign and focused optical browser checks pass. Full-media Tower survey timed out. Preserve original assets and physics/checkpoint contracts; use v0.3.41 for the next authorized development. Chapter 4 frozen.
+
+### Delivery record — v0.4.00
+
+Chapter 4 foundation complete; map and scientific contracts established as design targets, targeted Harlan wording and compatibility adapter shipped, physical entry separated from resume/load. 258 Node tests and four fresh/prior route cases plus old Hall journal/export browser check passed. No scientific or media changes. Next v0.4.01. See Chapter-04/RELEASE-0400.md. Independent rights/device/listening/deployment/student gates remain open.

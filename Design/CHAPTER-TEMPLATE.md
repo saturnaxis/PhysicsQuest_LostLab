@@ -58,3 +58,6 @@ The Chapter 3–4 planning allocation is approximately 70–80 and 40–50 minut
 ### Audio handoff after v0.3.41
 
 Specify scene-specific beds/score, state-dependent machinery and committed event cues. Record source mean/peak and trim rationale, reuse documented assets, preserve quiet digital ceiling and user sliders, test cancel/mute/visibility and crossfades. Do not certify human listening, device behavior or rights solely from automated tests.
+
+### v0.4.00
+Establish and validate a new design map while preserving legacy runtime location aliases. Keep physical arrival intent distinct from resume/load. A new chapter may preserve previously earned investigations without bypassing the physical entrance. Introduce any precision change only through an independently verified instrument contract.

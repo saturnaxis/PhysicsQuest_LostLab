@@ -2,7 +2,7 @@
 
 *A running account for faculty interested in designing a course-aligned scientific adventure*
 
-**Edition:** v0.3.41; Chapter 3 creator-approved development lock, earlier-chapter audio consistency delivered; Prologue and Chapter 1 playable, Chapter 2 content locked, Museum of Motion and railway implemented through the Coastal Signal Station entrance. Independent student, device, listening and rights evidence remains open; Chapter 4 scientific content is frozen. This account records design and engineering, not measured learning gains.
+**Edition:** v0.4.00; Chapter 3 creator-approved development lock, earlier-chapter audio consistency delivered; Prologue and Chapter 1 playable, Chapter 2 content locked, Museum of Motion and railway implemented through the Coastal Signal Station entrance. Independent student, device, listening and rights evidence remains open; Chapter 4 modernization is authorized; its numerical models remain unchanged in the foundation release. This account records design and engineering, not measured learning gains.
 
 ## 1. Introduction and motivation
 
@@ -280,3 +280,6 @@ Current implementation and narrative consolidated; no new historical claims or r
 ### v0.3.41 — Audio consistency across the earlier adventure
 
 The creator approved the Museum content and requested the deferred Unit 1 sound pass. The same quiet digital-output protection now governs the early rooms, while ambience differentiates the archive, workshops, roof and tram. Regional scores stay continuous within regions. Local mechanical cues follow actual machine state and changed gestures, rather than pointer sampling. Existing audio was measured and reused; no scientific puzzle or story was reopened. The intended effect is better immersion and less distraction, not a measured educational outcome. See EARLY-AUDIO-341.md for tests and independent acceptance limits. Chapter 4 remains separately gated.
+
+### v0.4.00 — Coastal Signal Station design foundation
+Chapter 4 modernization begins from the tested prototype, not a new numerical model. Fixed design topology, context-dependent measurement contracts and physical arrival/resume distinction address architectural and state continuity. Three title-based changes establish the intended pre-reveal narrative while preserving the earlier witness claims. The proposed Unit 1 climax and eastward landing remain development targets, not shipped revelations. No measured student outcome.

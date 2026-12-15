@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.00 — Chapter 4 Design Foundation and Lore Continuity
+
+- Establish the fixed modernization map and measurement/puzzle contracts while retaining legacy routes and models.
+- Correct three earlier title-based Harlan references and display exact old Hall records without mutating saved evidence.
+- Distinguish physical shuttle arrival from title Resume and checkpoint Load; preserve earned investigations, seed, journal, receipts and mode isolation.
+
 ## 0.3.41 — Earlier-Chapter Audio Consistency and Unit 1 Readiness
 
 - Extend quiet-output peak protection and room-specific mixing to the Prologue and Chapters 1–2; keep Chapter 4 routing and Museum profiles unchanged.

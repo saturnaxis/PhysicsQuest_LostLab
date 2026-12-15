@@ -1,3 +1,9 @@
+# Current release — v0.4.00
+
+Chapter 4 design foundation implemented. Read `Design/Chapter-04/RELEASE-0400.md`, `CARDINAL-MAP-400.md`, `station-floor-plan-400.json`, `PUZZLE-CONTRACTS.md`, `MEASUREMENT-STANDARD.md`, `PRODUCTION-ROADMAP-400.md` and `PROTOTYPE-AUDIT-400.md`. Canonical Harlan/Vale identity recorded; prior wording corrected with exact saved-record display compatibility. Actual shuttle entry starts at the approach without losing saved investigations; resume/load retain location. All 258 Node tests and focused entry/lore browser checks passed. Legacy runtime navigation and numerical model retained. Next v0.4.01 coastal approach, actual reciprocal navigation and Survey Office; Harlan reveal and deeper motives remain unimplemented. Earlier design-lock and independent acceptance caveats remain. No file deletion. Previous entries historical.
+
+---
+
 # Current release — v0.3.41
 
 Creator approved Chapter 3 for development on 2026-12-14; remaining independent acceptance and distribution evidence is open. Earlier-chapter audio consistency delivered. Read `Design/EARLY-AUDIO-341.md`, `Design/EARLY-AUDIO-341-LEVELS.json`, `Design/Chapter-03/ACCEPTANCE-REGISTER.md`, `Design/Chapter-03/FINISHING-ROADMAP-332-341.md` and root `RELEASE-VERIFICATION.txt`. Use v0.3.41 cumulative source; no files to delete. All scientific models, clues, artwork and checkpoint schemas retained. Chapter 4 remains frozen until separately authorized. Previous entries are historical.

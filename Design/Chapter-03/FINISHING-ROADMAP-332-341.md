@@ -188,3 +188,7 @@ Current implementation and narrative consolidated; no new historical claims or r
 ### Delivery record: v0.3.41
 
 Creator approved Chapter 3 for development on 2026-12-14; remaining independent acceptance and distribution evidence is open. Earlier-chapter protected scene mixing, localized machine beds, recorded cue reuse and committed optical detents implemented. 254 automated tests, measured early peak at maximum sliders 0.199999 FS, actual reduced-media earlier campaign through Crown datum, focused optical interaction and Museum real Web Audio regression pass. Full-media Tower survey timed out; full uninterrupted paired-route campaign, human/device and distribution checks remain open. See `../EARLY-AUDIO-341.md`. Chapter 4 remains frozen until separate approval.
+
+### Delivery record — v0.4.00
+
+Chapter 4 foundation complete; map and scientific contracts established as design targets, targeted Harlan wording and compatibility adapter shipped, physical entry separated from resume/load. 258 Node tests and four fresh/prior route cases plus old Hall journal/export browser check passed. No scientific or media changes. Next v0.4.01. See Chapter-04/RELEASE-0400.md. Independent rights/device/listening/deployment/student gates remain open.
