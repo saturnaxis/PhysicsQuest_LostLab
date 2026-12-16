@@ -1,0 +1,5 @@
+# v0.4.11 — Communications Room and Hidden Records
+
+Baseline: uploaded v0.4.10 source. Optional north branch from launcher research desk, three separately attributed records, and a carbon impression readable with the existing brass loupe. No science credit or historical causation claim. Center-bottom return preserves progress. Room uses provisional Keeper’s Office art and a directional hotspot pending dedicated photographic production. Map shows core station topology and discovered optional rooms. Physical alignment, firing and helm grips replace redundant visible action buttons; original validation callbacks remain. Equation boxes receive additional vertical space; pencilled note is expanded inline. Roof log has red binding. Linked Museum shortcut removed from chapter selection; island back returns to existing ferry views without simulating a new crossing. Dedicated Da Vinci diagram and rotor art work remains deferred.
+
+Next: v0.4.12 optional apex detector. Full browser, device, art and human acceptance remain open.

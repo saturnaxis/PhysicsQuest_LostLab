@@ -3299,3 +3299,13 @@ dialog.station-book-dialog{width:min(95vw,1120px);max-width:none;max-height:95dv
 .keeper-storage .discovery-target:focus-visible{outline:3px solid #ffe0a3;outline-offset:-3px}
 body.show-hotspots .keeper-storage .discovery-target{outline:2px solid #ffdf92;outline-offset:-2px;background:#e8ba7122}
 @media(max-width:600px){.keeper-storage{width:100%}.keeper-record{font-size:1.12rem}}
+/* 0.4.11: physical grip only; preserve named action for existing validation. */
+#surveyDetail .mounted-actuator .actuator-alternative,#launchControl .mounted-actuator .actuator-alternative,#ferryHelm .mounted-actuator .actuator-alternative{position:absolute;width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+#surveyDetail .survey-lever .photo-actuator-grip{width:80px;height:96px}
+#room .communications-door{--left:83%;--top:36%;--width:15%;--height:35%}
+.comm-slip{position:relative;width:100%;max-width:520px;margin:auto}.comm-slip svg{display:block;width:100%;height:auto}
+.station-book-leaf math,#launchDraft math{overflow:visible;min-height:2.1em;padding:.18em 0;line-height:1.5}
+#routeBlueprint svg:not(.house-floor-blueprint){width:100%;max-width:760px;height:auto}
+#room .communications-door{--left:44%;--top:0%;--width:12%;--height:12%}
+#surveyDetail .survey-controls .survey-lever .photo-actuator-grip{height:86px;width:76px}
+.station-book-spread[data-binding=vale-red]{border-color:#713e35;background:#713e35}.station-book-spread[data-binding=vale-red] .station-book-leaf p{font-family:ValeHand,Georgia,serif;font-size:1.12em;line-height:1.45}

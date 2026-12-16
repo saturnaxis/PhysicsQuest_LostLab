@@ -590,3 +590,6 @@ Current executable 0.3.29, cumulative v0.3.28. Read `Design/Chapter-03/READABILI
 
 ### v0.3.31 — Coastal shuttle and certificate readability
 See `Chapter-03/POLISH-331.md` for scope and verification. Remaining artwork/housekeeping and acceptance now v0.3.32; earlier chapter audio audit v0.3.33.
+
+## v0.4.11 handoff
+Apply changed-files ZIP to v0.4.10. Communications branch is reachable from launcher research desk after calibration. Existing scene art is provisional; dedicated art, diagram style and rotor photography remain outstanding. Next v0.4.12 apex detector. See Chapter-04/RELEASE-0411.md.

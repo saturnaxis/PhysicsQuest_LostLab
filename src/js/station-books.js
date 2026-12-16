@@ -42,7 +42,7 @@ const stationBooks=Object.freeze({
  sbLeaf('Local convention','<p>East is forward along the crossing. The helm angle θ is measured south of east, so a northward heading is negative.</p>'+sbM(sbSub('v','south,shore')+sbEq+sbSub('v','boat')+sbSin+sbPlus+sbSub('v','current'))),
  sbLeaf('No drift','<p>A straight crossing requires the southward shore-relative component to be zero. The boat must point into a southward current.</p>'+sbM(sbSub('v','south,shore')+sbEq+sbN(0))+'<p>Use water-relative engine speed, not shore-relative speed.</p>'),
  sbLeaf('Crossing check','<p>Check that the heading is on the correct side of east. Use the angle to the nearest marked degree fraction; the dock lamp verifies actual arrival.</p><p>The eastward speed is the boat’s horizontal component. Current and engine speeds are specified at the dock.</p>')]},
- 'roof-log':{title:'Vale’s roof log',binding:'field',leaves:[
+ 'roof-log':{title:'Vale’s roof log',binding:'vale-red',leaves:[
  sbLeaf('One revolution','<p>One complete revolution covers a circumference. The rotor radius r is the distance from its axis to the rim.</p>'+sbRotor),
  sbLeaf('Rim speed','<p>For period T, the distance traveled in one revolution divided by the elapsed time gives the rim speed.</p>'+sbM(sbI('v')+sbEq+sbFrac(sbN(2)+sbI('π')+sbI('r'),sbI('T')))),
  sbLeaf('Changing direction','<p>The magnitude of the velocity stays constant, but its direction changes. The acceleration points toward the centre.</p>'+sbM(sbSub('a','c')+sbEq+sbFrac(sbPow(sbI('v'),2),sbI('r')))),

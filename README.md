@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.4.10**. Keeper’s Office and Hidden Records (reconstructed). Chapter 4 modernization in progress; earlier chapter science preserved. See [roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [release](Design/Chapter-04/RELEASE-0410.md), and [handoff](Design/RELEASE-HANDOFF.md). Human, device, student, deployment and rights evidence remains open.
+Current version: **0.4.11**. Communications Room and Hidden Records. Chapter 4 modernization in progress; earlier chapter science preserved. See [roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [release](Design/Chapter-04/RELEASE-0411.md), and [handoff](Design/RELEASE-HANDOFF.md). Human, device, student, deployment and rights evidence remains open.
 
 **A scientific mystery for University Physics I**
 

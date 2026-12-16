@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.11 — Communications Room and Hidden Records
+
+Optional communications branch, relay records and loupe observation, expanded map and direct physical lever controls. Provisional reused room art; visual acceptance pending.
+
 ## 0.4.10 — Keeper’s Office and Hidden Records (reconstructed)
 
 An optional western room with three distinct records, a discoverable brass cabinet key, persistent storage, a visited-only map, and four newly generated art masters. No science milestone or reveal changes. Builds on the reconstructed 0.4.09.

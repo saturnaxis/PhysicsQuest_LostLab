@@ -297,3 +297,6 @@ Expedition Folio and Unit 1 Climax. See `Design/Chapter-04/RELEASE-0407.md` for 
 ### Delivery record — v0.4.08
 
 Production Scene and Travel Polish. See `Design/Chapter-04/RELEASE-0408.md` for implemented scope, actual tests and remaining limitations.
+
+## v0.4.11
+Restored v0.4.10 baseline; optional communications records and loupe, station map and grip-only controls, equation spacing and island back navigation. Provisional reused room art. See Chapter-04/RELEASE-0411.md. Changed-files ZIP workflow; no asset deletions.

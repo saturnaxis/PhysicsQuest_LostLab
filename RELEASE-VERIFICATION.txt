@@ -1,7 +1,4 @@
-Reconstructed v0.4.10 — Keeper’s Office and Hidden Records (2026-12-16)
-Base: reconstructed v0.4.09 from original v0.4.08. Reconstructed with surviving release handoff, roadmap and development map, not original historical bytes.
-Node regression: 272/272 passed (269 from reconstructed v0.4.09 + 3 focused tests); all application scripts parsed by build.cjs. Tests: optional route and back links, no science gate, canonical reciprocal floor-plan validation, asset registration, independent records and journal deduplication, key/cabinet interlock and checkpoint round trips including legacy .09, historical visits and physical re-entry. No physics model changes.
-Four replacement ImageGen assets: native 1254-square artwork, WebP and SHA-256 provenance; not the lost original .10 art. Visual inspection of individual assets informed manual hotspot registration.
-Browser fixture supplied and attempted, but Chromium could not launch (/usr/lib/chromium/chromium missing). No actual browser interaction, responsive layout, complete campaign, devices, listening or human acceptance claimed.
-Standalone build: 87,344,198 bytes. Source/web zip CRC, root structure and equality of web index to standalone verified during packaging.
-Next: .11 communications/loupe; .12 optional calculus apex detector; .13 full UX/recovery audit; .14 Unit 1 acceptance.
+v0.4.11 — restored v0.4.10 baseline
+Node tests: 274 passed, 0 failed (includes new route and checkpoint tests).
+Standalone build: passed.
+Browser acceptance: attempted, not confirmed. Dedicated communications artwork, visual equation layout and full device acceptance remain pending. Existing physics source and media assets unchanged.

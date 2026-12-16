@@ -1,5 +1,6 @@
 'use strict';
 const loupeMarks = {
+    'communications':{x:72,y:68,title:'Relay slip · carbon impression',text:'A faint carbon impression reads RECEIVED, not APPROVED. The acknowledgment establishes receipt of a message, not agreement with its contents.'},
     portal: {x:54, y:96, title:'Portal bezel · faint inscription',
         text:'The inscription reads “III CORES · III STATIONS EAST”. It suggests an eastward trail, but names no destination and does not establish who removed the cores.'},
     survey: {x:73, y:37, title:'Survey chart · datum hairline',
@@ -91,6 +92,7 @@ function activateLoupe(frame) {
             if(Cartography.canRecordLoupe(ctState,id)){ctState.clues[id]=true;ctLog('Observation',mark.title,mark.text);}
         }else if (portal) saveHallEvidence('loupe-portal', mark.title, mark.text);
         else if (frame.dataset.loupe === 'survey') record(id,mark.title,mark.text);
+        else if (frame.dataset.loupe === 'communications') record(id,mark.title,mark.text);
         else if(houseState&&!houseState.clues[id]){houseState.clues[id]=true;houseLog('Observation',mark.title,mark.text);}
     }
     function paint() {
@@ -122,7 +124,7 @@ function activateLoupe(frame) {
         paint();
     }
     frame.classList.add('loupe-active');
-    if(towerMark){
+    if(towerMark || frame.dataset.loupe === 'communications'){
       accessibleRead=document.createElement('button');accessibleRead.type='button';accessibleRead.className='secondary loupe-read-mark';accessibleRead.textContent='Examine fine marking with loupe';
       reading.after(accessibleRead);accessibleRead.addEventListener('click',()=>{x=mark.x;y=mark.y;scanned=true;paint();reveal();},{signal:events.signal});
     }

@@ -1,5 +1,5 @@
 {
-  "status": "v0.4.10 governing map; optional keeper office restored",
+  "status": "v0.4.11 governing map",
   "coordinates": "floor,east,north (topological, not metres)",
   "nodes": {
     "shuttle-arrival": {
@@ -152,6 +152,16 @@
       "views": [
         "keeper-office:desk"
       ]
+    },
+    "communications": {
+      "grid": [
+        0,
+        3,
+        1
+      ],
+      "views": [
+        "communications:records"
+      ]
     }
   },
   "connections": [
@@ -245,6 +255,13 @@
       "direction": "W",
       "b": "keeper-office",
       "reverse": "E",
+      "forwardGate": null
+    },
+    {
+      "a": "launcher",
+      "direction": "N",
+      "b": "communications",
+      "reverse": "S",
       "forwardGate": null
     }
   ],

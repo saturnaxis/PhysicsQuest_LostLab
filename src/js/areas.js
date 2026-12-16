@@ -42,7 +42,8 @@ const areas = [
             { id: 'roof-deck', short: 'Roof', title: 'Roof instrument deck', views: ['deck'], defaultView: 0 },
             { id: 'roof-staircase', short: 'Stairs', title: 'Roof staircase', views: ['climb'], defaultView: 0 },
             { id: 'launcher-passage', short: 'Passage', title: 'Launcher passage', views: ['passage'], defaultView: 0 },
-            { id: 'keeper-office', short: 'Keeper', title: 'Keeper’s office', views: ['desk'], defaultView: 0 }
+            { id: 'keeper-office', short: 'Keeper', title: 'Keeper’s office', views: ['desk'], defaultView: 0 },
+            { id: 'communications', short: 'Communications', title: 'Communications room', views: ['records'], defaultView: 0 }
         ]
     }
 ];
@@ -103,12 +104,13 @@ const stationRoutes = {
     approach: { next: ['survey-office'] },
     'survey-office': { next: ['test-lab','keeper-office'], back: ['approach', 'threshold'], approachComplete: true },
     'test-lab': { next: ['roof-deck', 'launcher', 'roof-staircase', 'launcher-passage'], back: ['survey-office'], milestone: 0 },
-    launcher: { next: ['ferry'], back: ['test-lab', 'apparatus'], milestone: 1 },
+    launcher: { next: ['ferry','communications'], back: ['test-lab', 'apparatus'], milestone: 1 },
     ferry: { next: [], back: ['launcher'], milestone: 2 },
     'roof-deck': { next: [], back: ['test-lab', 'stairs'], milestone: 0 },
     'roof-staircase': { next: ['roof-deck'], back: ['test-lab', 'stairs'], milestone: 0 },
     'launcher-passage': { next: ['launcher'], back: ['test-lab'], milestone: 1 },
-    'keeper-office': {next: [], back:['survey-office','keeper-door'], approachComplete:true}
+    'keeper-office': {next: [], back:['survey-office','keeper-door'], approachComplete:true},
+    communications: {next: [], back:['launcher','memo'], milestone:1}
 };
 function canEnter(room, investigation) {
     const route = stationRoutes[station.rooms[room]?.id];
@@ -148,9 +150,9 @@ if (typeof module === 'object')
 // Live fixed navigation. Retain forwardRoute/backLocation above for historic checkpoint validation.
 const stationLinks401 = Object.freeze({
   '0:6':[1,0], '1:0':[2,1], '1:1':[8,0], '2:3':[6,0], '6:0':[5,0],
-  '2:1':[7,0], '7:0':[3,1], '3:1':[4,0]
+  '2:1':[7,0], '7:0':[3,1], '3:1':[4,0], '3:0':[9,0]
 });
 function stationReturn401(room,view) {
-    return ({1:view===1?[1,0]:[0,6],2:[1,0],3:[7,0],4:view===3?null:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1],8:[1,1]})[room] || null;
+    return ({1:view===1?[1,0]:[0,6],2:[1,0],3:[7,0],4:view===3?[4,2]:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1],8:[1,1],9:[3,0]})[room] || null;
 }
 if(typeof module==='object') Object.assign(module.exports,{stationLinks401,stationReturn401});

@@ -46,19 +46,20 @@ const roomViews = {
     'roof-deck': {scene: roofScene, details: roofDetails, bind: bindRoof},
     'roof-staircase': {scene: () => transitionScene(roofClimbRoom), details: () => '', bind: () => bindTransition(roofRoomIndex)},
     'launcher-passage': {scene: () => transitionScene(launcherPassageRoom), details: () => '', bind: () => bindTransition(3)},
-    'keeper-office': {scene: keeperScene, details: keeperDetails, bind: bindKeeper}
+    'keeper-office': {scene: keeperScene, details: keeperDetails, bind: bindKeeper},
+    communications: {scene: communicationsScene, details: communicationsDetails, bind: bindCommunications}
 };
 
 
 // Chapter 4 uses the same scene-local direction convention as the locked chapters.
 function stationSceneView(){return state.room===0?state.approach:state.room===1?surveyFacing:state.room===2?labFacing:state.room===3?launchFacing:state.room===4?dockStep:0;}
-function syncStationAudio(){stationAmbient.setRoom(state.room===8?1:state.room,state.room===8?0:stationSceneView());}
+function syncStationAudio(){stationAmbient.setRoom(state.room===9?3:state.room===8?1:state.room,state.room>=8?0:stationSceneView());}
 function installStationBack(){
     const i=state.room;if(!i)return;
     const scene=document.querySelector('#room .scene');if(!scene||scene.querySelector('#roomBack'))return;
     const back=stationReturn401(i,stationSceneView());if(!back)return;
     const b=document.createElement('button');b.type='button';b.id='roomBack';b.className='discovery-target station-direction station-back';b.dataset.cursor='back';
-    b.setAttribute('aria-label','Back · '+(i===4&&dockStep>0?['','Rear stairs','Departure dock'][dockStep]:(i===8?"Keeper’s office door":rooms[back[0]][1])));
+    b.setAttribute('aria-label','Back · '+(i===4&&dockStep>0?['','Rear stairs','Departure dock','Ferry helm'][dockStep]:(i===8?"Keeper’s office door":rooms[back[0]][1])));
     b.onclick=()=>{if(launchFlying||labAnimation)return;if(i===4&&dockStep>0)showDock(dockStep-1);else go(back[0],back[1],'back');};
     scene.append(b);
 }

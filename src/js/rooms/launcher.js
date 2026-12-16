@@ -54,7 +54,7 @@ function launchScene() {
     </svg>
     ${state.done[2] ? '<button type="button" id="next" class="discovery-target station-direction launch-exit" data-cursor="forward" aria-label="Follow the rear passage to the ferry"><i class="ferry-release-jewel" aria-hidden="true"></i><span aria-hidden="true">›</span></button>' : ''}
     <p id="windowOutcome" class="sr" role="status">${state.lastLaunch?.result ? launchWindowMessage(state.lastLaunch.result) : ''}</p>` : ''}
-    ${launchFacing===0?`<button type="button" id="dispatchFolio" class="discovery-target dispatch-folio" data-cursor="book" aria-label="Inspect the closed expedition folio"></button>`:''}
+    ${launchFacing===0?`<button type="button" id="communicationsDoor" class="discovery-target station-direction communications-door" data-cursor="forward" aria-label="Enter communications room"><span aria-hidden="true">↑</span></button><button type="button" id="dispatchFolio" class="discovery-target dispatch-folio" data-cursor="book" aria-label="Inspect the closed expedition folio"></button>`:''}
     <button type="button" class="discovery-target launch-memo" data-launch-clue="parameters" aria-label="Read scribbled launch parameters" ${launchFacing === 0 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-controls" data-cursor="operate" data-launch-clue="controls" aria-label="Inspect launcher console" ${launchFacing === 1 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-book" data-cursor="book" data-launch-clue="book" aria-label="Read kinematics notebook" ${launchFacing === 2 ? '' : 'hidden'}></button>
@@ -72,11 +72,11 @@ const launchClues = {
     sticky: ['Pencilled reminder', `<p class="station-handwritten">Both components share a single flight time. At the receiver plane, the horizontal equation fixes that interval for a chosen speed. Eliminating time leaves the trajectory relation below. — M. Vale</p>
     <math display="block"><mi>t</mi><mo>=</mo><mfrac><msub><mi>x</mi><mi>f</mi></msub><mrow><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi></mrow></mfrac></math>
     <p>The speed is positive; the vertical velocity at arrival must be negative.</p>
-    <details><summary>Trajectory relation</summary>
+    <p>Trajectory relation</p>
     <math display="block"><mi>y</mi><mo>=</mo><mi>x</mi><mi>tan</mi><mi>θ</mi><mo>−</mo>
       <mfrac><mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow>
       <mrow><mn>2</mn><msup><mrow><mo>(</mo><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac>
-    </math></details>`],
+    </math>`],
     chart: ['Receiver cross-section', `<p>Survey Plate S-04 locates the lower edge of the opening. The receiver mouth is 0.6 m high. Its centre is the midway point. The latch is designed for descending arrival.</p>`]
 };
 function receiverDiagram403(){return `<svg class="station-receiver-section" viewBox="0 0 330 180" role="img" aria-label="Receiver cross section. Lower survey mark, opening centre and half height"><rect x="170" y="15" width="77" height="150" rx="3" fill="#8a7c59" stroke="#52412a" stroke-width="2"/><rect x="164" y="42" width="65" height="78" fill="#253d33" stroke="#d0b77d" stroke-width="2"/><path d="M45 120H164M45 81H229" stroke="#795e35" stroke-dasharray="5 4"/><circle cx="164" cy="120" r="4" fill="#88602d"/><circle cx="196" cy="81" r="4" fill="#e5c781"/><path d="M142 81V120M137 81H147M137 120H147" stroke="#5f4930" stroke-width="1.4"/><text x="135" y="103" font-size="12" text-anchor="end" fill="#523c22">0.3 m</text><text x="15" y="135" font-size="11" fill="#523c22">Survey mark (lower edge)</text><text x="15" y="71" font-size="11" fill="#523c22">Opening centre</text><text x="249" y="84" font-size="11" fill="#523c22">Receiver</text><text x="249" y="98" font-size="11" fill="#523c22">mouth</text></svg>`;}
@@ -101,6 +101,7 @@ function launchDetails() {
 }
 function bindLaunchRoom() {
     function bindView() {
+        if($('communicationsDoor'))$('communicationsDoor').onclick=()=>go(9,0);
         if($('dispatchFolio'))$('dispatchFolio').onclick=openCoastalFolio407;
         if ($('next'))
             $('next').onclick = () => go(4,0);

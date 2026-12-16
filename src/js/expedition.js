@@ -17,7 +17,7 @@ const blueprintLayouts = {
     'coastal-signal-station': {
         approach:[0,2,'Entrance'], 'survey-office':[0,1,'Survey'], 'test-lab':[1,1,'Test lab'],
         'launcher-passage':[2,1,'Passage'], launcher:[3,1,'Launcher'], ferry:[3,2,'Ferry'],
-        'roof-staircase':[1,0,'Roof stair'], 'roof-deck':[2,0,'Roof deck'], 'keeper-office':[-1,1,'Keeper office']
+        'roof-staircase':[1,0,'Roof stair'], 'roof-deck':[2,0,'Roof deck'], 'keeper-office':[-1,1,'Keeper office'], communications:[3,0,'Communications']
     }
 };
 // Render the same authoritative floor coordinates that define the doors.
@@ -53,12 +53,12 @@ function drawBlueprint(active, rooms, current, exits) {
     }
     const height = Math.max(...rooms.map(room => point(room.id)[1]), 30) + 43;
     if(island&&rooms.some(r=>r.id==='ferry'))lines.push(`<path stroke-dasharray="4 3" d="M${point('ferry').join(' ')}H${672+west}"/>`);
-    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${(island?750:wide?616:300)+west} ${height}" width="${wide?444:300}" height="${height}">
+    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${(island?750:wide?616:300)+west} ${height}" width="${wide?616+west:300}" height="${height}">
       <g class="map-lines">${lines.join('')}</g>
       ${rooms.map(({id}) => {
         const [x, y] = point(id);
         const stair = id.includes('stair');
-        return `<g transform="translate(${x} ${y})" class="map-mark">
+        return `<g transform="translate(${x} ${y})" class="map-mark" opacity="${state.visitedRooms.includes(id)?1:.48}">
           <rect x="-63" y="-12" width="126" height="24" rx="${stair ? 2 : 9}"/>
           ${id === current && !atIsland ? '<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>' : ''}
           <text y="4" text-anchor="middle">${stair ? '↗ ' : ''}${esc(layout[id][2])}</text>
@@ -75,11 +75,12 @@ $('routeMapButton').onclick = () => {
         ? Object.values(houseExits(id,houseState,arrivalHouseActive)).filter(to=>to!=='pantheon')
         : stationRoutes[id].next.filter(to => !(id==='test-lab'&&['roof-deck','launcher'].includes(to)));
     const rooms = active.rooms.filter(room => visited.has(room.id));
+    const mapRooms=active.id===station.id?active.rooms.filter(r=>!["keeper-office","communications"].includes(r.id)||visited.has(r.id)):rooms;
     $('routeMapTitle').textContent = houseState ? 'Instrument House floor plan' : 'Station route map';
-    drawBlueprint(active, rooms, current, exits);
-    $('routeMap').replaceChildren(...rooms.map(room => {
+    drawBlueprint(active, mapRooms, current, exits);
+    $('routeMap').replaceChildren(...mapRooms.map(room => {
         const item = document.createElement('li');
-        const names = exits(room.id).filter(id => visited.has(id)).map(id => active.rooms.find(destination => destination.id === id).title);
+        const names = exits(room.id).filter(id => mapRooms.some(r=>r.id===id)).map(id => active.rooms.find(destination => destination.id === id).title);
         item.textContent = names.length ? `${room.title} → ${names.join(', ')}` : room.title;
         if (room.id === current && !(active.id===station.id&&state.room===4&&dockStep===3)) {
             item.setAttribute('aria-current', 'location');
