@@ -28,7 +28,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-Current v0.4.14: Chapter 3 development locked; Chapter 4 modernization active. Next v0.4.15 island return; independent acceptance remains open.
+Current v0.4.15: Chapter 3 development locked; Chapter 4 modernization active. Next v0.4.16 island return; independent acceptance remains open.
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
@@ -164,8 +164,12 @@ Station UX audit completed. Original forecast: v0.4.06 eastward ferry and landin
 | 0.4.12 | Interactive levers and mechanical apparatus consistency. |
 | 0.4.13 | Delivered: launcher/communications doorway and release feedback, bound scientific reference layouts, ink diagrams and colored Vale manuscripts. Browser acceptance pending. |
 | 0.4.14 | Implemented optional projectile apex detector and photographic rotor wheel; visual acceptance pending. |
-| 0.4.15 | Eastern Island return journey and investigation persistence. |
-| 0.4.16 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
-| 0.4.17 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
+| 0.4.15 | Visual integrity and mechanical interaction: artwork hotspot registration, bound-page layout, Vale notes, native math, apex panel and all lever strokes. |
+| 0.4.16 | Eastern Island return journey and investigation persistence. |
+| 0.4.17 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
+| 0.4.18 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
 
 See [production roadmap](Chapter-04/PRODUCTION-ROADMAP-400.md) for the retained calculus contract and acceptance gates.
+
+### Delivery record — v0.4.15
+Visual Integrity and Mechanical Interaction: see Chapter-04/RELEASE-0415.md. Island return is deliberately not implemented; scheduled for v0.4.16. Visual acceptance remains separate.

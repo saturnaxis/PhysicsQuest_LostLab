@@ -1,10 +1,19 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.14
+Last reviewed release: v0.4.15
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
 Use the Instrument House (Chapter 1, v0.1.75) as the primary reference for new areas: its connected architecture, integrated photographic apparatus, cursor navigation, documentary clues, and responsive investigations. Keep the Coastal Signal Station (Chapter 4) as a reference for prediction–test investigations and precision-consistent numerical models, not as a reason to revert to its earlier artwork or interface conventions. Let each new location bring its own architecture, weather, materials, and sound. This guide is cumulative: the detailed standards below are retained deliberately to reduce rediscovery during Chapter 2. Planned work is explicitly labeled; it is not a claim that the current build already implements it.
+
+## Visual integrity acceptance gate (v0.4.15)
+
+- Register transparent targets to the final artwork, not the surrounding viewport. Test actual computed rectangles, including focus outlines, against the visible object in locked and released artwork. Explicit positional overrides must supersede legacy top/right/size declarations. No overlap between direction, apparatus and centre-bottom Back targets; no target may extend beyond the visible scene.
+- A bound book is a physical object: reserve the cover, binding/gutter and outer paper margins using the artwork's safe areas. Inspect every spread, not only the first. Use readable type and full page height; increase leaf count before shrinking text. Desktop/tablet spreads must fit without vertical scroll or clipping; use single-leaf paging on narrow/short displays. Extreme zoom may scroll for accessibility, never hide content. Use a sepia scientific sketch above the explanation on the left reference leaf; avoid empty ornamental space and redundant continuation headings.
+- Vale-authored notes, loose letters, working copies, notebooks, and personal logs use the existing ValeHand face; retain printed type for institutional records. Colored edges identify Vale's books. Mathematics remains native, upright mathematical typography: group each block with a MathML mrow, preserve fractions, superscripts, full parentheses and axis/sign conventions. Inspect the rendered expression, not only the source; it must stay within its page's safe area.
+- Apparatus layout: make the plot dominant. Group the measured values, prediction inputs and operating grip into a single compact row beneath it when the plot requires full width. Label the intended observation and the quantity the player controls. Keep results visible near the graph; no redundant textual actuator button. Narrow displays may stack.
+- For every physical lever, inspect motion before the trial, while the trial runs and at the result; motion must not wait for a receipt or accepted solution. Drag previews without changing the model; incomplete, wrong-direction and cancelled drags return to rest. Click/tap and keyboard alternatives visibly move the same grip before the existing validation. A true interlock blocks actuation; avoid duplicate events and stale pending actions when a dialog closes. Preserve focus, reduced-motion support and the original scientific contract.
+- Release gate: inspect artwork and prior-player screenshots, record each target/control and authored document, run real viewport screenshots and actual control interactions when available, plus automated puzzle/checkpoint tests. Clearly distinguish code/fixture checks from visual human acceptance. Do not mark a release visually accepted if the browser or full media was unavailable.
 
 ## Scene and route design
 

@@ -5,7 +5,10 @@ from play_controls import set_digits
 html=html.replace('window.audit={','''window.audit={stationStart(){showGame();moLeave();ctState=null;houseState=null;openExpedition('assignment');state.approach=6;state.done[0]=state.done[1]=true;go(7,0,'restore');},station(){return JSON.parse(JSON.stringify(state));},stationSpec(){return s;},at(){return currentLocation();},''',1).replace('0.3.07','0.4.03')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage']);q=b.new_page(viewport={'width':1280,'height':720},reduced_motion='reduce');q.set_default_timeout(6000);errors=[];q.on('pageerror',lambda e:errors.append(str(e)));q.set_content(html,timeout=40000);q.evaluate('audit.stationStart()')
- def click(sel):q.locator(sel).click();assert not errors,errors
+ def click(sel):
+  q.locator(sel).click()
+  if "photo-actuator-grip" in sel:q.wait_for_function("!document.querySelector('[data-actuating=true]')")
+  assert not errors,errors
  def st():return q.evaluate('audit.station()')
  def layout(sel,name):
   for w,h in [(1280,720),(1024,768),(820,1180),(390,844),(844,390)]:

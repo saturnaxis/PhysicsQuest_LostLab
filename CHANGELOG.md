@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.15 — Visual Integrity and Mechanical Interaction
+
+Artwork-registered rear stair hotspot; larger notebook safe areas and native math, consistent Vale handwriting, graph-first apex exposure and immediate physical lever strokes before validation. Updated visual acceptance rules and deferred island return to v0.4.16. No physics or checkpoint changes.
+
 ## 0.4.14 — Projectile Apex Detector and Rotor Apparatus
 
 Optional upward test with independent shutter timing, signed vertical velocity and tangent witness; existing photographic brass wheel reused for rotor. No core progression changes.

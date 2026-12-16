@@ -12,7 +12,7 @@ with sync_playwright() as p:
    q.set_viewport_size({'width':w,'height':h});q.wait_for_timeout(100)
    while q.locator('#stationBookPrev').is_enabled():q.locator('#stationBookPrev').click()
    while True:
-    assert q.locator('.station-book-leaf').count()==(1 if w<=700 or h<=520 else 2)
+    assert q.locator('.station-book-leaf').count()==(1 if w<=760 or h<=540 else 2)
     metrics=q.locator('#stationBook409').evaluate("""d=>({overX:d.scrollWidth-d.clientWidth,overY:d.scrollHeight-d.clientHeight,spreadOver:d.querySelector('.station-book-spread').scrollHeight-d.querySelector('.station-book-spread').clientHeight,leaves:[...d.querySelectorAll('.station-book-leaf')].map(l=>{const b=l.getBoundingClientRect();return [...l.children].filter(e=>{let r=e.getBoundingClientRect();return r.bottom>b.bottom+2||r.right>b.right+2||r.left<b.left-2}).map(e=>e.tagName+':'+e.textContent.slice(0,40))})})""")
     assert metrics['overX']<=2 and metrics['overY']<=2 and metrics['spreadOver']<=2 and not any(metrics['leaves']),(id,w,h,q.locator('#stationBookPage').inner_text(),metrics)
     if not q.locator('#stationBookNext').is_enabled():break

@@ -52,7 +52,7 @@ function stationBookPageRange(index,count,narrow){const size=narrow?1:2;const fi
 function stationBookDialog(){return '<dialog id="stationBook409" class="station-book-dialog" aria-labelledby="stationBookTitle"><header class="dialog-head"><h2 id="stationBookTitle"></h2><button id="stationBookClose" type="button" autofocus>Close</button></header><div class="station-book-spread" id="stationBookSpread"></div><nav class="station-book-nav" aria-label="Book pages"><button id="stationBookPrev" type="button" aria-label="Previous pages">‹ Previous</button><output id="stationBookPage" aria-live="polite"></output><button id="stationBookNext" type="button" aria-label="Next pages">Next ›</button></nav></dialog>';}
 function openStationBook(id,trigger,summary){
     const book=stationBooks[id];if(!book)return false;
-    const dialog=$('stationBook409'),spread=$('stationBookSpread'),mq=matchMedia('(max-width: 700px), (max-height: 520px)');
+    const dialog=$('stationBook409'),spread=$('stationBookSpread'),mq=matchMedia('(max-width: 760px), (max-height: 540px)');
     let index=0;const count=book.leaves.length;
     if(summary===undefined)summary=Object.values(stationEvidence).flat().find(e=>e.id===id)?.text??(id==='roof-log'?'Rotor rim speed and centripetal acceleration.':'I take the muzzle as origin, with right and up positive. The horizontal component remains constant while gravity changes the vertical component. — M. Vale; x = vₒ cos(θ)t; y = vₒ sin(θ)t − gt²/2.');
     record(id,book.title,summary);

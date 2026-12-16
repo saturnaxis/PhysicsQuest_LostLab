@@ -1,3 +1,9 @@
+# Current release — v0.4.15
+
+Visual Integrity and Mechanical Interaction. Apply the root-level changed-files ZIP over v0.4.14. See Chapter-04/RELEASE-0415.md for checks and limitations. Next v0.4.16: Eastern Island return; no route changes in this release. Earlier entries are historical.
+
+---
+
 # Current release — v0.4.14
 
 Optional apex exposure, existing photo wheel rotor. Next v0.4.15 island return. See Chapter-04/RELEASE-0414.md.

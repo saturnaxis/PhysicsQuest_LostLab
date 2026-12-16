@@ -2,60 +2,6 @@
 
 Technical reference and full implementation history, distinct from the faculty-facing [GAME-DEVELOPMENT-NARRATIVE.md](GAME-DEVELOPMENT-NARRATIVE.md). See [README.md](README.md) for documentation ownership. Paths beginning `src/`, `scripts/`, `tests/` or `.github/` are repository-root paths.
 
-## Current production policy — v0.4.10
-
-The reconstructed v0.4.10 source is the current confirmed archive baseline; Git branch/commit is not established by the archive. Historical sections below do not override this policy.
-
-> Develop the game through recoverable, narrowly scoped increments. Prefer targeted source changes and reusable automated verification over repeated whole-project packaging and analysis. Separate lightweight design and isolated fixes from coordinated integration, audiovisual production, and milestone acceptance. Preserve the established scientific correctness, instrument precision, in-world discovery, accessibility, narrative continuity, checkpoint compatibility, and locked-chapter boundaries at every stage. A smaller release artifact never justifies lower quality or missing verification. Maintain one canonical repository and current governing documents; retain full release artifacts at meaningful playable milestones or when explicitly requested. Record the baseline, scope, tests actually performed, residual limitations, and recovery path for each increment.
-
-### 2. Adopt three development modes
-
-| Mode | Use for | Expected output |
-|---|---|---|
-| **Design / lightweight (default for planning and small changes)** | Physics derivation, puzzle specifications, in-world lore, targeted JavaScript/CSS/HTML changes, test design, isolated bug fixes | Focused explanation, complete applicable Git diff or exact code replacement, affected files, test commands, and concise changelog entry |
-| **Implementation / integration** | Applying a batch of approved patches, coordinated multi-file changes, shared mechanics, state or checkpoint changes, significant new apparatus | Applied source changes, focused automated checks, regression results, dependency notes, updated version and relevant documentation |
-| **Milestone / acceptance** | New chapter completion, major playable milestones, art/audio production, end-to-end UI and gameplay audits, cross-chapter acceptance, release builds | Validated cumulative source, necessary playable/deployment artifacts, release notes, verification report, and remaining limitations |
-
-Use the lowest-cost mode appropriate to the request. A simple question or planning request should not trigger whole-project execution. A targeted implementation request should actually implement the scoped change when tools and source are available; do not silently substitute advice for implementation. If the user requests patch-only output, provide it without executing or packaging. If the requested change requires a broader integration pass, explain the reason and ask before expanding significantly beyond the requested scope.
-
-For chat-only work, favor the available Instant model for planning and small code suggestions; the user can choose a higher-reasoning model when necessary. Do not promise that a particular tool call, file operation, or model will consume a specific quantity of allowance. Scope the work rather than trying to select or bypass metering.
-
-### 3. Patch-first release policy
-
-- Retain the established three-component numeric version convention (major.milestone.patch). Each approved, implemented increment should have a recoverable Git commit; use tags for versioned states where appropriate. Keep version metadata synchronized and do not tag unverified work as an accepted milestone.
-- For small increments, prefer a unified diff, small patch ZIP containing only changed files when necessary, or a local Git commit. Include the precise baseline version/commit, changed paths, apply instructions, and acceptance checks. Binary assets require actual files, not placeholder diffs. Identify dependencies and prerequisites.
-- Do not regenerate full source ZIPs, web ZIPs, standalone HTML, screenshots, duplicated documentation or large media by default for every small increment. These should be generated for milestone/acceptance releases, when needed for a specific playtest, or when explicitly requested.
-- Keep a single canonical repository and canonical design/continuity documents; update the affected sections in place rather than creating another versioned copy of each unchanged document. Preserve the changelog's release-summary headers and history.
-- Test each targeted increment as appropriate; package fewer artifacts, not less reliable code. Maintain the existing chapter lock and acceptance gates. Distinguish planned, implemented, statically checked, browser-tested, physically device-tested, and student-piloted states.
-- Preserve completed chapter milestones within the user's existing ten-version Library retention policy. Retain unique original assets and current continuity/design records. Do not delete old archives, rewrite Git history, or push/deploy changes without specific authorization. Git tags and backups must be verified as recoverable before any separate cleanup.
-
-### 4. Automate repeatable work
-
-Inspect the existing project scripts and workflows before proposing replacements. Reuse or extend working tooling, preferably as one bounded developer-productivity task separate from gameplay features. Aim for:
-
-- Local commands for version consistency, changelog validation, syntax checks, asset/reference checks, focused tests and complete regression tests.
-- Playwright or existing browser-harness checks for monitor/tablet layouts, navigation/back hotspots, control operability, checkpoint compatibility, tickets, optional discovery, puzzle precision, audio controls, and locked-chapter regression.
-- Deterministic source/web/standalone packaging only when requested, with existing GitHub Pages deployment compatibility and clean repository contents.
-- GitHub Actions for automated validation and reproducible milestone builds. Make build and deployment separate operations; preserve user control over publication.
-- A lightweight file map and AGENTS.md (or existing equivalent) that explain architecture, test commands, release modes and frozen areas. Add these only if useful; avoid duplicating existing canonical documents.
-
-Do not claim that tests were executed merely because a test script was written. Report actual results and distinguish reduced-media or headless tests from full-media visual/audio acceptance, real devices and student pilots.
-
-### 6. Standard response for subsequent increments
-
-For an incremental request, report concisely:
-
-1. Mode selected and baseline version.
-2. Requested change and affected files.
-3. Patch or implemented changes, with dependencies.
-4. Tests performed and results (or commands for the user to run when operating in patch-only mode).
-5. Version/changelog update, unresolved issues, and whether a milestone build is warranted.
-
-For milestone requests, add the relevant full route, physics, UX, checkpoint, audio, deployment and regression evidence, and produce only the necessary cumulative release artifacts.
-
-
-Existing Pages automation deploys and packages on main pushes; until separately revised, use local commits or non-main branches for incremental work. Do not push without authorization.
-
 ## Current baseline and how to read this file
 
 **v0.1.75** is the current Chapter 1 gameplay baseline; it incorporates the final audio polish and expanded development standards. v0.2.00 now implements the first Cartography Tower datum investigation; see the current milestone appended below. Sections below preserve earlier development history, including historical descriptions of artwork and milestone targets. Those historical descriptions are not current implementation requirements. Use the final handoff sections and [STYLE-GUIDE.md](STYLE-GUIDE.md) for current standards. Historical planning and audit sections are retained; the v0.1.75 implementation record supersedes them where appropriate.
@@ -109,12 +55,12 @@ Commit the source (including `.github/workflows/pages.yml`) to `main` in the exi
 
 The workflow installs, tests, builds and deploys the exact web artifact. After successful deployment it creates a release with the matching changelog entry and a web ZIP, if that version has not already been released. It does not overwrite an existing release. No personal token is normally required; the workflow scopes its own token permissions.
 
-For each new patch, run `npm version patch --no-git-tag-version`, add the padded version heading to `CHANGELOG.md`, and run scope-appropriate checks before committing; run `npm test` and `npm run build` for integration and milestone gates. npm `0.0.8` maps to display `0.0.08` and tag `v0.0.08`. A minor milestone uses `npm version minor --no-git-tag-version` (e.g. `0.1.00`). No manual tag is necessary.
+For each new patch, run `npm version patch --no-git-tag-version`, add the padded version heading to `CHANGELOG.md`, and run `npm test` and `npm run build` before committing. npm `0.0.8` maps to display `0.0.08` and tag `v0.0.08`. A minor milestone uses `npm version minor --no-git-tag-version` (e.g. `0.1.00`). No manual tag is necessary.
 
 ## Release checklist
 
 1. Compare the release diff and changelog against [STYLE-GUIDE.md](STYLE-GUIDE.md). Add any new style conventions to the relevant sections, then set its **Last reviewed release** line to the release version. Advance the review version after checking a release with no style changes.
-2. Update package version and changelog for gameplay increments; run scope-appropriate tests. Build offline and include the guide in the root-level source ZIP when milestone packaging is warranted. Documentation-only policy adoption does not increment gameplay version.
+2. Update the package version and changelog, run the tests and offline build, and include the guide in the root-level source ZIP.
 3. Commit the guide with the release changes before deploying. The Pages workflow checks that its review version matches the release version before packaging.
 
 ## Source map
@@ -506,3 +452,7 @@ Expedition Folio and Unit 1 Climax. See `Design/Chapter-04/RELEASE-0407.md` for 
 ### Delivery record — v0.4.08
 
 Production Scene and Travel Polish. See `Design/Chapter-04/RELEASE-0408.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Visual integrity and mechanical interaction release gate (v0.4.15)
+For a corrective UI release, audit the actual screenshot and final artwork before changing source. Record each affected scene, reference spread and mechanical action; verify resolved CSS bounds, native MathML, author fonts, ordinary viewport overflow, pointer/keyboard detents, incorrect and correct trial feedback, and re-open/close behavior. Prefer existing artwork; do not silently defer a correction or mark visual acceptance when the renderer is unavailable. Apply the governing Style Guide and GAME-MECHANICS contracts; include reproducible tests and limitations in the changed-files release handoff.

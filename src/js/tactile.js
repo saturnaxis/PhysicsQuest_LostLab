@@ -100,9 +100,30 @@ function mountPhysicalLever(n){
  grip.type='button';grip.className='photo-actuator-grip';
  grip.innerHTML='<span class="actuator-slot" aria-hidden="true"></span><img class="actuator-arm" src="assets/apparatus/industrial-lever.webp" alt="" draggable="false"><span class="actuator-pivot" aria-hidden="true"></span>';
  const stationGrip=["surveyActivate","actionRun","labRelease","benchRun","runRoof","checkRoofRange","apexRun414"].includes(n.id);
- const sync=()=>{grip.disabled=n.disabled||n.hidden||Boolean(n.closest("fieldset[disabled]"));grip.setAttribute('aria-label',n.getAttribute?.('aria-label')||n.textContent.trim()||'Operate mechanism');mount.dataset.seated=String(n.disabled);};
- const operate=()=>{if(!grip.disabled&&!n.disabled&&!n.hidden&&!n.closest("fieldset[disabled]"))n.click();sync();};
- bindMechanicalStroke(grip,{direction:1,travel:()=>Math.max(24,grip.getBoundingClientRect().height*.68),activate:operate,commit:operate});
+ let pending=false,engaged=false,serial=0;
+ const blocked=()=>n.disabled||n.hidden||Boolean(n.closest("fieldset[disabled]"));
+ const sync=()=>{grip.disabled=blocked();grip.setAttribute('aria-label',n.getAttribute?.('aria-label')||n.textContent.trim()||'Operate mechanism');mount.dataset.seated=String(stationGrip?engaged&&blocked():n.disabled);};
+ const operate=()=>{
+  if(pending||grip.disabled||blocked())return;
+  if(!stationGrip){n.click();sync();return;}
+  // Stroke first, then dispatch exactly one original validation action.
+  const ticket=++serial;pending=true;engaged=true;mount.dataset.actuating='true';grip.setAttribute('aria-busy','true');
+  const dialog=n.closest('dialog');
+  const cancel=()=>{if(ticket!==serial)return;++serial;pending=false;engaged=false;mount.dataset.actuating='false';grip.setAttribute('aria-busy','false');sync();};
+  const close=()=>cancel();
+  dialog?.addEventListener('close',close,{once:true});
+  setTimeout(()=>{
+   dialog?.removeEventListener('close',close);
+   if(ticket!==serial)return;
+   if(!pending||n.isConnected===false||(dialog&&!dialog.open)||blocked()){cancel();return;}
+   try{n.click();}finally{
+    pending=false;mount.dataset.actuating='false';grip.setAttribute('aria-busy','false');sync();
+   }
+  },180);
+ };
+ bindMechanicalStroke(grip,{direction:1,travel:()=>Math.max(24,grip.getBoundingClientRect().height*.68),
+  preview:stationGrip?v=>{if(!pending&&!blocked())grip.style.setProperty('--mechanical-travel',v);}:undefined,
+  activate:operate,commit:operate});
  n.classList.add('actuator-alternative');if(stationGrip){n.tabIndex=-1;n.setAttribute("aria-hidden","true");mount.classList.add("station-grip-only");}sync();
  // Keep the physical indicator in sync if the underlying named action changes later.
  if(typeof MutationObserver==='function'){const observer=new MutationObserver(sync);observer.observe(n,{attributes:true,attributeFilter:['disabled','hidden'],childList:true,characterData:true,subtree:true});const field=n.closest("fieldset");if(field)observer.observe(field,{attributes:true,attributeFilter:["disabled"]});}

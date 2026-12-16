@@ -1,5 +1,5 @@
 # Chapter 4 — Coastal Signal Station
-**Status:** v0.4.13 — Launcher Navigation and Illustrated Scientific References. [Current release](RELEASE-0413.md) · [Cardinal map](CARDINAL-MAP-400.md) · [Scientific contracts](PUZZLE-CONTRACTS.md) · [Roadmap](PRODUCTION-ROADMAP-400.md). Chapter 4 modernization continues.
+**Status:** v0.4.15 — Visual Integrity and Mechanical Interaction. [Current release](RELEASE-0415.md) · [Cardinal map](CARDINAL-MAP-400.md) · [Scientific contracts](PUZZLE-CONTRACTS.md) · [Roadmap](PRODUCTION-ROADMAP-400.md). Chapter 4 modernization continues.
 
 - [Existing route map](STATION-MAP.md) and [runtime route snapshot](station-routes.json) (not a proposed replacement).
 - [Local style](CHAPTER-STYLE.md), [puzzle log](PUZZLE-LOG.md), [media and tools](MEDIA-TOOLS.md), [lore](LORE.md).

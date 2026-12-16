@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.14 — Projectile Apex Detector and Rotor Apparatus. Next v0.4.15. See delivery records.
+Current v0.4.15 — Visual Integrity and Mechanical Interaction. Next v0.4.16. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -23,9 +23,10 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 | 0.4.12 | Interactive levers and mechanical apparatus consistency. |
 | 0.4.13 | Delivered: handbook typography, bound edges, ink sketches and equations; launcher spatial continuity and persistent door release feedback. Browser acceptance pending. |
 | 0.4.14 | Photorealistic rotor apparatus and optional projectile apex detector. |
-| 0.4.15 | Eastern Island return journey and investigation persistence. |
-| 0.4.16 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
-| 0.4.17 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
+| 0.4.15 | Visual integrity and mechanical interaction: artwork hotspot registration, bound-page layout, Vale notes, native math, apex panel and all lever strokes. |
+| 0.4.16 | Eastern Island return journey and investigation persistence. |
+| 0.4.17 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
+| 0.4.18 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
 
 
 ### Planned v0.4.14 — Projectile Apex Detector (calculus discovery)
@@ -101,3 +102,6 @@ See RELEASE-0413.md. Next: photographic rotor controls and optional projectile a
 ### Delivery record — v0.4.14
 
 Optional apex exposure and photographic wheel. See RELEASE-0414.md.
+
+### Delivery record — v0.4.15
+Visual Integrity and Mechanical Interaction: see RELEASE-0415.md. Island return is deliberately not implemented; scheduled for v0.4.16. Visual acceptance remains separate.

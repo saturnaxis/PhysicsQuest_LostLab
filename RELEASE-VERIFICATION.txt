@@ -1,9 +1,8 @@
-Physics Quest: The Lost Laboratory v0.4.13
-Baseline: v0.4.10-source(2) + v0.4.11 and v0.4.12 changed-files overlays.
-npm test: PASS 278/278, 0 failures.
-npm run build: PASS, standalone v0.4.13, 88,974,208 bytes.
-New tests: chapter4-413.test.cjs (rendered lock/release states, fixed links and reciprocity, transient trace, media manifest, Vale authored reference identity).
-Browser: BLOCKED (Chromium executable missing: /usr/lib/chromium/chromium). Book harness launch attempted; no browser execution. Navigation harness provided for local use. Visual source art inspection performed; actual viewport, browser interaction, audio listening and device acceptance not verified.
-No physics model, checkpoint schema, earlier chapter runtime, or source deletions. No publishing.
-
-Current v0.4.14: see Design/Chapter-04/RELEASE-0414.md for actual verification and limitations.
+Physics Quest: The Lost Laboratory v0.4.15
+Baseline: v0.4.10-source(2) + v0.4.11, v0.4.12, recovered v0.4.13 and v0.4.14 changed-files overlays.
+npm test: PASS 282/282, 0 failures.
+npm run build: PASS, standalone v0.4.15, 89,056,810 bytes.
+Source screenshot/artwork review and static markup/geometry tests: PASS.
+All seven station grip IDs (eight actual lever actions): fixture tests PASS; no actual browser acceptance.
+Browser: attempted, BLOCKED (Chromium executable missing, exit 127). New and updated browser harnesses syntax checked. Visual fit, actual gestures and human/device/deployment acceptance remain pending.
+No changes to physics models, save schemas, prior route maps, audio or artwork. Island return deferred.
