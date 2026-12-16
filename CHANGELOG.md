@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.14 — Projectile Apex Detector and Rotor Apparatus
+
+Optional upward test with independent shutter timing, signed vertical velocity and tangent witness; existing photographic brass wheel reused for rotor. No core progression changes.
+
 ## 0.4.13 — Launcher Navigation and Illustrated Scientific References
 
 Photographic indoor launcher passage, distinct research-room and communications doorway, dedicated telegraph office, and a matched closed/open rear stair door with persistent green receiver feedback. Five bound, illustrated, live-math references use viewport-aware spreads; Vale leaves and drafting ledger use blue edges and handwritten ink. Maintain fixed centre-bottom Back, original science and checkpoint IDs.

@@ -99,7 +99,7 @@ function mountPhysicalLever(n){
  n.parentNode.insertBefore(mount,n);mount.append(grip,n);
  grip.type='button';grip.className='photo-actuator-grip';
  grip.innerHTML='<span class="actuator-slot" aria-hidden="true"></span><img class="actuator-arm" src="assets/apparatus/industrial-lever.webp" alt="" draggable="false"><span class="actuator-pivot" aria-hidden="true"></span>';
- const stationGrip=["surveyActivate","actionRun","labRelease","benchRun","runRoof","checkRoofRange"].includes(n.id);
+ const stationGrip=["surveyActivate","actionRun","labRelease","benchRun","runRoof","checkRoofRange","apexRun414"].includes(n.id);
  const sync=()=>{grip.disabled=n.disabled||n.hidden||Boolean(n.closest("fieldset[disabled]"));grip.setAttribute('aria-label',n.getAttribute?.('aria-label')||n.textContent.trim()||'Operate mechanism');mount.dataset.seated=String(n.disabled);};
  const operate=()=>{if(!grip.disabled&&!n.disabled&&!n.hidden&&!n.closest("fieldset[disabled]"))n.click();sync();};
  bindMechanicalStroke(grip,{direction:1,travel:()=>Math.max(24,grip.getBoundingClientRect().height*.68),activate:operate,commit:operate});

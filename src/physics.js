@@ -112,5 +112,14 @@
     const expected = round(2*Math.PI*Math.sqrt(radius/target),2);
     return {period,acceleration,success:round(period,2)===expected};
   }
-  return {eastCrossing,roofScenario,roofRotor,roofRangeScenario,roofRange,helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
+  // Independent enclosed upward test: integer speed and fixed elevation, no core interlock.
+  function apexScenario(seed) { return {speed: 6 + hash(String(seed)+'-apex') % 5, angle: 30, gravity:g}; }
+  function apexExposure({speed,angle,gravity}, time) {
+    const vy0=speed*Math.sin(radians(angle)), vx=speed*Math.cos(radians(angle));
+    const apexTime=vy0/gravity, apexHeight=vy0*vy0/(2*gravity), impactTime=2*apexTime;
+    if(!Number.isFinite(time)||time<0||time>impactTime) return {valid:false};
+    const accepted=Math.abs(time-round(apexTime,2))<1e-8;
+    return {valid:true,accepted,time,apexTime,apexHeight,impactTime,x:vx*time,y:vy0*time-gravity*time*time/2,vy:vy0-gravity*time,phase:accepted?'apex':time<apexTime?'early':'late'};
+  }
+  return {apexScenario,apexExposure,eastCrossing,roofScenario,roofRotor,roofRangeScenario,roofRange,helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
 });

@@ -3377,3 +3377,10 @@ dialog.station-book-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1
 .station-book-leaf h3{order:-2}.station-book-leaf .station-book-diagram{order:-1}
 
 #launchDraft .station-draft-403 .digit-control>span,#launchDraft .station-draft-403 .digit-reels{color:#342718}
+
+/* v0.4.14: independent optical instrument and photographic rotor. */
+#room .lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="0"] .lab-equipment{--width:51%}
+#room .apex-instrument{--left:63%;--top:33%;--width:28%;--height:27%}
+#room .apex-marginalia{--left:22%;--top:59%;--width:12%;--height:4.5%}
+.apex-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;align-items:start;padding:.7rem}.apex-layout svg{display:block;width:100%;max-height:48dvh}.apex-layout p{margin:.35rem 0}.apex-exposure{background:#14241f;padding:.65rem;border:1px solid #a58b58;color:#f0e0b7}.apex-note{padding:1.5rem;background:#e9d9af;color:#342719;font-size:1.3rem;line-height:1.45}.apex-note math{display:block;margin:.6rem auto;font-size:1.25em;overflow:visible}.apex-layout #apexCock414{margin:.4rem 0}.roof-photo-housing{position:relative;width:min(100%,20rem);aspect-ratio:1.12;background:linear-gradient(140deg,#786746,#292f28 35%,#161e1b 80%,#8d7851);border:5px ridge #a58d60;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 0 20px #0008}.roof-photo-rim{width:83%;aspect-ratio:1;border-radius:50%;background:#101a17;box-shadow:0 0 0 5px #82704e,inset 0 0 16px #000;display:grid;place-items:center}.roof-photo-rim #roofRotor{width:95%;height:95%;object-fit:contain;transform-origin:50% 50%;animation-duration:var(--rotor-period,0s)}.roof-photo-index{position:absolute;top:3%;left:47%;width:6%;height:8%;background:#dfc28b;clip-path:polygon(0 0,100% 0,50% 100%)}
+@media(max-width:680px){.apex-layout{grid-template-columns:1fr}.apex-layout svg{max-height:none}}

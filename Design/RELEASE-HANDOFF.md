@@ -1,3 +1,7 @@
+# Current release — v0.4.14
+
+Optional apex exposure, existing photo wheel rotor. Next v0.4.15 island return. See Chapter-04/RELEASE-0414.md.
+
 # Current release — v0.4.13
 
 Launcher Navigation and Illustrated Scientific References. Apply root-level changed files over v0.4.12. See Chapter-04/RELEASE-0413.md. Next v0.4.14 photographic rotor and optional projectile apex detector. Browser acceptance of new artwork/hotspots and all book spreads remains open. No manual deletions. Earlier entries are historical.

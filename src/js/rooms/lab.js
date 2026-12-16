@@ -11,6 +11,7 @@ function labScene() {
     ${labFacing === 1 && state.done[1] ? '<span class="lab-verified" role="status">VERIFIED</span>' : ''}
     ${stairs ? '<button type="button" id="openRoof" class="discovery-target roof-route" aria-label="Climb the stairs to the roof instrument deck"></button>' : ''}
     ${labViews.map(([name, id], index) => `<button type="button" class="discovery-target lab-equipment" data-device="${id}" aria-label="Inspect ${name}" ${index === labFacing ? '' : 'hidden'}></button>`).join('')}
+    ${labFacing===0?'<button type="button" id="apexInstrument" class="discovery-target apex-instrument" data-cursor="operate" aria-label="Inspect auxiliary optical exposure instrument"></button><button type="button" id="apexMarginalia" class="discovery-target apex-marginalia" data-cursor="book" aria-label="Inspect Vale’s closed laboratory notebook"></button>':''}
     <button type="button" id="inspect" class="discovery-target lab-rig-plate" aria-label="Read test rig plate" ${labFacing === 0 ? '' : 'hidden'}></button>
     ${roomEvidence(2).map((e, index) => `<button type="button" class="discovery-target lab-prop" data-cursor="drawer" data-evidence="${e.id}" aria-label="Inspect cabinet · ${e.label}" ${labFacing === index * 2 ? '' : 'hidden'}></button>`).join('')}
     <button type="button" id="labExit" class="discovery-target lab-exit" aria-label="Door to coastal launch platform" ${labFacing === 1 ? '' : 'hidden'}></button>
@@ -73,6 +74,8 @@ function bindLabRoom() {
         labDevice = null;
         document.querySelector('.lab-equipment:not([hidden])')?.focus({ preventScroll: true });
     };
+    if($('apexInstrument')) $('apexInstrument').onclick=()=>{$('apexDialog').showModal();};
+    if($('apexMarginalia')) $('apexMarginalia').onclick=()=>{record('apex-marginalia','Vale’s exposure notes','The vertical velocity is the derivative of height; a stationary height has zero vertical velocity.');$('apexNote').showModal();stationAmbient.cue('paper');};
     $('inspect').onclick = () => {
         record(2, ...observation(2));
         evidenceReader(2, observation(2)[0], clue(2));
@@ -298,7 +301,7 @@ function bindLab() {
 }
 
 function labDetails() {
-    return `<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(2, false)}</dialog><dialog id="labDetail" class="survey-detail apparatus-frame" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Close</button></div>${labConsole()}</dialog>`;
+    return `<dialog id="labEvidence" class="survey-detail" aria-labelledby="clueTitle">${cluePanel(2, false)}</dialog><dialog id="labDetail" class="survey-detail apparatus-frame" aria-labelledby="labDetailTitle"><div class="dialog-head"><h2 id="labDetailTitle"></h2><button id="closeLab" autofocus type="button">Close</button></div>${labConsole()}</dialog>${apexDetails414()}`;
 }
 
 function bindLabView() {
@@ -308,5 +311,32 @@ function bindLabView() {
     };
     bindLabRoom();
     bindLab();
+    bindApex414();
     showLabDevice();
+}
+
+// Optional exposure station. Journal entries use the existing checkpoint schema.
+function apexDetails414(){
+ const q=P.apexScenario(state.seed), complete=state.entries.some(e=>e.title==='Apex exposure'&&e.kind==='Experiment');
+ return `<dialog id="apexNote" class="survey-detail" aria-labelledby="apexNoteTitle"><div class="dialog-head"><h2 id="apexNoteTitle">Vale’s exposure notes</h2><button type="button" id="closeApexNote">Close</button></div><article class="apex-note station-handwritten"><p>I take the release point as origin and upward as positive. The height is</p><math display="block"><mi>y</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>sin</mi><mi>θ</mi><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></math><p>Its first derivative gives the vertical velocity. At the summit the tangent is horizontal; the derivative vanishes. The second derivative is negative, so this stationary point is a maximum. I shall set the shutter by the first derivative, not by eye. — M. Vale</p></article></dialog>
+ <dialog id="apexDialog" class="survey-detail apparatus-frame" aria-labelledby="apexTitle"><div class="dialog-head"><h2 id="apexTitle">Auxiliary optical exposure</h2><button type="button" id="closeApex">Close</button></div><div class="apex-layout"><div><svg id="apexTrace414" viewBox="0 0 480 290" role="img" aria-label="Enclosed upward projectile chamber with metre scale and exposure trace"><rect x="4" y="4" width="472" height="282" rx="8" fill="#14241f" stroke="#ad9567"/><path d="M48 244H448M48 244V24" stroke="#c8b78e"/><g id="apexScale414"></g><path id="apexPath414" fill="none" stroke="#d9c18b" stroke-width="2"/><g id="apexWitness414" visibility="hidden"><path id="apexTangent414" stroke="#a5d6b3" stroke-width="3"/><circle id="apexDot414" r="6" fill="#f7dc99" stroke="#fff4d2"/></g><text x="240" y="280" fill="#ded2b5" text-anchor="middle" font-size="13">Horizontal travel (m)</text><text x="17" y="135" transform="rotate(-90 17 135)" fill="#ded2b5" text-anchor="middle" font-size="13">Height (m)</text></svg><div class="apex-exposure" id="apexExposure414" role="status">${complete?'Apex exposure archived in the Journal.':'Exposure plate unexposed.'}</div></div><div><p>Enclosed test · release datum y = 0 · upward positive</p>${readings([['Launch speed',q.speed+' m/s'],['Elevation',q.angle+'°'],['Gravity',q.gravity+' m/s²'],['Shutter detent','0.01 s']])}${digitReels('apexTime414','Exposure time (s)',1,2,0)}<button type="button" id="apexCock414" aria-pressed="false">Cock shutter</button><button type="button" id="apexRun414" disabled>Release test capsule</button><p id="apexStatus414" role="status">Shutter uncocked.</p></div></div></dialog>`;
+}
+function bindApex414(){
+ const q=P.apexScenario(state.seed), dialog=$('apexDialog'), run=$('apexRun414'), cock=$('apexCock414'), status=$('apexStatus414');
+ let armed=false;
+ const sync=()=>{cock.setAttribute('aria-pressed',String(armed));cock.textContent=armed?'Shutter cocked':'Cock shutter';run.disabled=!armed;};
+ const reset=()=>{armed=false;sync();};
+ $('closeApex').onclick=()=>dialog.close();$('closeApexNote').onclick=()=>$('apexNote').close();dialog.addEventListener('close',reset);
+ cock.onclick=()=>{if(!armed){armed=true;sync();status.textContent='Shutter cocked. Release catch ready.';stationAmbient.cue('detent');}};
+ const vy=q.speed*Math.sin(q.angle*Math.PI/180), vx=q.speed*Math.cos(q.angle*Math.PI/180), duration=2*vy/q.gravity;
+ const sx=400/Math.ceil(vx*duration), sy=210/Math.ceil(vy*vy/(2*q.gravity));
+ const X=x=>48+x*sx,Y=y=>244-y*sy;
+ $('apexScale414').innerHTML=Array.from({length:Math.ceil(vx*duration)+1},(_,i)=>`<path d="M${X(i)} 244v5" stroke="#c8b78e"/><text x="${X(i)}" y="263" fill="#ded2b5" font-size="10" text-anchor="middle">${i}</text>`).join('')+Array.from({length:Math.ceil(vy*vy/(2*q.gravity))+1},(_,i)=>`<path d="M43 ${Y(i)}h5" stroke="#c8b78e"/><text x="39" y="${Y(i)+4}" fill="#ded2b5" font-size="10" text-anchor="end">${i}</text>`).join('');
+ run.onclick=()=>{if(!armed)return;const r=P.apexExposure(q,$('apexTime414').valueAsNumber);if(!r.valid){status.textContent='Exposure must occur during the enclosed flight. Adjust the timer.';return;}reset();stationAmbient.cue('shutter');
+ const points=Array.from({length:61},(_,i)=>{const t=duration*i/60;return `${i?'L':'M'}${X(vx*t)} ${Y(vy*t-q.gravity*t*t/2)}`;}).join(' ');$('apexPath414').setAttribute('d',points);
+ const x=X(r.x),y=Y(r.y), slope=-sy*r.vy/(sx*vx), dx=24/Math.hypot(1,slope);$('apexDot414').setAttribute('cx',x);$('apexDot414').setAttribute('cy',y);$('apexTangent414').setAttribute('d',`M${x-dx} ${y-dx*slope}L${x+dx} ${y+dx*slope}`);$('apexWitness414').setAttribute('visibility','visible');
+ $('apexExposure414').textContent=`Exposure ${fmt(r.time,2)} s · height ${fmt(r.y,2)} m · vertical velocity ${r.vy>=0?'+':''}${fmt(r.vy,2)} m/s`;
+ status.textContent=r.accepted?'Summit captured within the shutter detent.':r.phase==='early'?'Capsule still rising at exposure.':'Capsule descending at exposure.';
+ if(r.accepted&&!state.entries.some(e=>e.kind==='Experiment'&&e.title==='Apex exposure'))log('Experiment','Apex exposure',`Optical plate A-07 · ${fmt(r.time,2)} s · height ${fmt(r.y,2)} m · signed vertical velocity ${fmt(r.vy,2)} m/s.`);
+ };mountPhysicalLever(run);sync();
 }

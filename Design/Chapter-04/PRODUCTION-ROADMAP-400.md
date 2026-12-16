@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.13 — Launcher Navigation and Illustrated Scientific References. Next v0.4.14. See delivery records.
+Current v0.4.14 — Projectile Apex Detector and Rotor Apparatus. Next v0.4.15. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -30,7 +30,7 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 
 ### Planned v0.4.14 — Projectile Apex Detector (calculus discovery)
 
-**Status:** approved for development, not implemented. Place in the existing Test Laboratory, reachable through a physical instrument hotspot; no new room, mandatory prerequisite, or alteration to the horizontal test-shot timer, speed bench, launcher, assignment milestones or existing certificate interlocks.
+**Status:** implemented with limitations documented in RELEASE-0414.md. Place in the existing Test Laboratory, reachable through a physical instrument hotspot; no new room, mandatory prerequisite, or alteration to the horizontal test-shot timer, speed bench, launcher, assignment milestones or existing certificate interlocks.
 
 - **Apparatus:** small enclosed inclined test-shot demonstrator, vertical observation scale and antique camera/shutter. The existing horizontal release has its apex at release, so use an independently seeded upward launch with a positive vertical velocity and an unobstructed apex before impact. Display the launch speed, elevation and gravitational acceleration with the coordinate convention, units and instrument precision needed for a prediction.
 - **Calculus:** use $y(t)=y_0+v_0\sin\theta\,t-\tfrac12 gt^2$, obtain $v_y(t)=dy/dt=v_0\sin\theta-gt$, and locate the maximum from $v_y(t_*)=0$, giving $t_*=v_0\sin\theta/g$. Confirm it is a maximum because $d^2y/dt^2=-g<0$. A second optional check is $y_{\max}-y_0=(v_0\sin\theta)^2/(2g)$. Make the slope-zero relationship visible through a trajectory/velocity trace and the shutter image rather than requiring a typed symbolic derivative.
@@ -97,3 +97,7 @@ Rebuilt v0.4.09 and v0.4.10 sequentially from v0.4.08 using retained release han
 ### Delivery record — v0.4.13
 
 See RELEASE-0413.md. Next: photographic rotor controls and optional projectile apex detector (existing calculus contract); island return still 0.4.15. No changes to scientific models.
+
+### Delivery record — v0.4.14
+
+Optional apex exposure and photographic wheel. See RELEASE-0414.md.

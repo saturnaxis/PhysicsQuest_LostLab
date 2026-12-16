@@ -56,16 +56,7 @@ function roofDetails() {
   </section>
   <section id="roofConsole" class="roof-instrument" aria-label="Rotor period controls" hidden>
     <div class="roof-rotor-display" aria-hidden="true">
-      <svg viewBox="0 0 240 130">
-        <path d="M40 120h160l-12-12H52z" fill="#9c8457" stroke="#dec288"/>
-        <circle cx="120" cy="62" r="52" fill="#202d27" stroke="#8c7956" stroke-width="6"/>
-        <g id="roofRotor"><circle cx="120" cy="62" r="43" fill="#1a2823" stroke="#d5b875" stroke-width="5"/>
-          <path d="M120 19v86M82 40l76 44m0-44L82 84" stroke="#bf9b55" stroke-width="5"/>
-          <path d="M120 62H158" stroke="#f4d88b" stroke-width="2"/>
-          <circle cx="120" cy="62" r="9" fill="#806941" stroke="#dfc487"/></g>
-        <path d="M65 53V27l15-17h80l15 17v26" fill="none" stroke="#b39c71" stroke-width="4"/>
-        <path d="M111 5h18l-9 10z" fill="#f5d393"/>
-      </svg></div>
+      <div class="roof-photo-housing"><div class="roof-photo-rim"><img id="roofRotor" src="assets/ferry-wheel-408.webp" alt="" draggable="false"></div><span class="roof-photo-index"></span></div></div>
     ${digitReels('roofPeriod', 'Period setting (s)', 1, 2, state.roof?.period ?? '')}
     <button id="runRoof" type="button">Run rotor calibration</button>
     <p id="roofResult" role="status">${state.roof?.success ? 'Rotor calibrated. Result recorded in your journal.' : ''}</p>
@@ -149,7 +140,7 @@ function bindRoof() {
         }
         const measured = P.roofRotor(station.roofScenario(state.seed), period);
         stationAmbient.cue('lever');
-        $('roofRotor').style.setProperty('--rotor-period', `${Math.max(.5, period)}s`);
+        $('roofRotor').style.setProperty('--rotor-period', `${period}s`);
         result.textContent = measured.success
             ? `Rotor calibrated at ${fmt(period, 2)} s. Rim acceleration: ${fmt(measured.acceleration, 2)} m/s².`
             : `Rim acceleration: ${fmt(measured.acceleration, 2)} m/s². Adjust the period to reach the target.`;
