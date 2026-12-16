@@ -1,10 +1,10 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.08 — Production Scene and Travel Polish. Next v0.4.09. See delivery records.
+Current v0.4.10 — Keeper’s Office and Hidden Records. Next v0.4.11. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
-Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launcher 10, narrative discovery 5, ferry/arrival 7 = 45 min expected design budget, not measured. Optional roof 5–10 min beyond core. No mandatory extra review or relay maze unless demonstrated pacing/discovery need; existing two receipt interlocks already provide satisfying physical work. Preserve productive reasoning and free exploration, no enforced clock.
+Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launcher 10, narrative discovery 5, ferry/arrival 7 = 45 min expected design budget, not measured. Optional roof 5–10 min beyond core; allow an additional 5–8 minutes (unmeasured design estimate) for the optional projectile apex detector. No mandatory extra review or relay maze unless demonstrated pacing/discovery need; existing two receipt interlocks already provide satisfying physical work. Preserve productive reasoning and free exploration, no enforced clock.
 
 | Version | Focus / exit criteria |
 |---|---|
@@ -17,8 +17,24 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 | 0.4.06 | Ferry world frame, boarding/helm, actual east landing, far-bank endpoint and checkpoint. Preserve legacy model compatibility. |
 | 0.4.07 | Approved narrative climax, identified Harlan portrait, red/blue/neutral records, signal acknowledgment and expedition log. Preserve reveal boundary and earlier optional evidence. |
 | 0.4.08 | Production art/scene registration, audio mix and cinematic transitions. Focused split releases if needed. |
-| 0.4.09 | Complete interaction/readability and recovery audit, documentation reconciliation, asset/rights audit. |
-| 0.4.10 | Unit 1 acceptance candidate, full-media campaign and independent assignment, creator approval, human acceptance separate; no automatic lock from version. |
+| 0.4.09 | Five authored, multi-spread scientific books; large live text, diagrams and typeset equations. |
+| 0.4.10 | Optional Keeper’s Office, hidden records and independently attributable lore. |
+| 0.4.11 | Communications records and meaningful optional brass-loupe discoveries. |
+| 0.4.12 | Optional Projectile Apex Detector in the Test Laboratory: differentiate vertical position, predict the apex time and operate a synchronized photographic shutter. Independent optional evidence; retain existing flight timer and core progression. |
+| 0.4.13 | Complete interaction/readability, recovery and asset/rights audit, including the apex detector. |
+| 0.4.14 | Unit 1 acceptance candidate, full-media campaign and independent assignment; human acceptance separate. |
+
+
+### Planned v0.4.12 — Projectile Apex Detector (calculus discovery)
+
+**Status:** approved for development, not implemented. Place in the existing Test Laboratory, reachable through a physical instrument hotspot; no new room, mandatory prerequisite, or alteration to the horizontal test-shot timer, speed bench, launcher, assignment milestones or existing certificate interlocks.
+
+- **Apparatus:** small enclosed inclined test-shot demonstrator, vertical observation scale and antique camera/shutter. The existing horizontal release has its apex at release, so use an independently seeded upward launch with a positive vertical velocity and an unobstructed apex before impact. Display the launch speed, elevation and gravitational acceleration with the coordinate convention, units and instrument precision needed for a prediction.
+- **Calculus:** use $y(t)=y_0+v_0\sin\theta\,t-\tfrac12 gt^2$, obtain $v_y(t)=dy/dt=v_0\sin\theta-gt$, and locate the maximum from $v_y(t_*)=0$, giving $t_*=v_0\sin\theta/g$. Confirm it is a maximum because $d^2y/dt^2=-g<0$. A second optional check is $y_{\max}-y_0=(v_0\sin\theta)^2/(2g)$. Make the slope-zero relationship visible through a trajectory/velocity trace and the shutter image rather than requiring a typed symbolic derivative.
+- **Discovery loop:** inspect a concealed Vale notebook annotation explaining how to differentiate and identify the apex; optional brass-loupe detail may reveal the original scientific marginalia but must not be necessary to obtain essential numerical data. Set a timer dial to the predicted time; cock the shutter and operate the launch lever. Show the actual recorded exposure, capsule height and signed vertical velocity at the selected time. Early and late shots give distinguishable physical feedback and allow immediate retry without time pressure. Accept the correctly quantized prediction, within an explicitly documented instrument tolerance, and reveal an optional archived capsule marking or photographic record. Do not use a scripted image as a substitute for the modeled capture, and do not disclose the planned endgame.
+- **Implementation gates:** independent analytic test of $t_*$ and apex height for every supported scenario, checks for early/late/in-range and invalid settings, consistent timer resolution, shot lifecycle and reset, one-time optional evidence/journal persistence, checkpoint migration and export, accessible controls, mobile layout, reduced-motion handling, real scene hotspot registration and optical/photo feedback. Verify core science and route progression are unaffected if the instrument is skipped.
+
+This is a distinct planned feature release before the full UX and asset audit. The previous future v0.4.12 and v0.4.13 gates move to v0.4.13 and v0.4.14 respectively; shipped history is unchanged.
 
 ### 8. Verification and release gates
 
@@ -63,3 +79,14 @@ Expedition Folio and Unit 1 Climax. See `Design/Chapter-04/RELEASE-0407.md` for 
 ### Delivery record — v0.4.08
 
 Production Scene and Travel Polish. See `Design/Chapter-04/RELEASE-0408.md` for implemented scope, actual tests and remaining limitations.
+
+### Delivery record — v0.4.09
+
+Five references now contain 24 authored leaves with native MathML, diagrams, mobile single-page browsing and unchanged evidence IDs. See RELEASE-0409.md. Browser acceptance remains open.
+
+### Delivery record — v0.4.10
+
+Optional western branch, three separate provenance records, physical drawer inspection and key-based cabinet access. See RELEASE-0410.md. Next release: communications and brass loupe.
+
+### Reconstruction record (2026-12-16)
+Rebuilt v0.4.09 and v0.4.10 sequentially from v0.4.08 using retained release handoffs. Original v0.4.09/10 source and original 0.4.10 art are unavailable. See RELEASE-0409.md and RELEASE-0410.md for exact reconstructed scope. The next numbered releases remain as planned: .11 communications/loupe, .12 optional apex detector, .13 UX audit, .14 Unit 1 acceptance.

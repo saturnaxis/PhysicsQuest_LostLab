@@ -26,3 +26,6 @@ v0.4.07: optional folio at actual closed research-desk book. `coastal-portrait-4
 ### v0.4.08 — Production and travel polish
 
 v0.4.08: no new story facts. The terminal landing remains a one-way Unit 1 endpoint with no new core or Unit 2 activity.
+
+### v0.4.10 reconstructed — Keeper’s Office
+Optional ledger (Harlan’s direction), folded letter (Vale’s request to preserve original readings), and dispatch receipt jacket (Okafor’s separate-receipt observation). Each is independently logged by source, not proof of culpability. Cabinet key is a physical clue only. No new science award or endgame disclosure. Wording reconstructed rather than archival verbatim.

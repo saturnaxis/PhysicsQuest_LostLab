@@ -20,3 +20,6 @@ Physical object bounds are reviewed on the actual photograph; one roof plate exp
 ### v0.4.08 — Production and travel polish
 
 The ferry is a first-person travel scene, with masked motion, model clock and a single skip action. Skip and reduced motion produce identical verified outcomes; interruption cancels uncommitted travel. Back remains centered and absent at one-way landing.
+
+### v0.4.09–0.4.10 reconstructed
+Large live scientific text on separate leaves, native mathematics and diagrams; one leaf on narrow screens, two on wide. Keeper’s Office and storage use registered photographic masters, scene-local cursor targets, centered Back, and existing station gold interaction styling. Replacement art is not original 0.4.10.

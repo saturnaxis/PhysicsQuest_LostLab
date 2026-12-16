@@ -21,3 +21,6 @@ v0.4.03: optional Vale ledger records x, receiver centre and speed; no required 
 ### v0.4.04 — Instrument interaction and registration
 
 v0.4.04 targeted UI correction, all required and optional apparatuses audited. See RELEASE-0404.md and browser result ledgers. No new clue ID, model, or gate.
+
+### v0.4.10 — Optional Keeper discovery
+Read ledger, inspect desk drawer, retrieve key, unlock cabinet, read receipt. The letter is separately readable in drawer. Collection and unlock persist; the three readings are separate lore observations. No numerical model, certificate, or core progression depends on this room.

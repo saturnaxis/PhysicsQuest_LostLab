@@ -21,6 +21,7 @@ function go(i, view, direction = 'forward') {
             state.approach = destination.approach;
     }
     view = destination.view;
+    surveyFacing = i === 1 ? view ?? 0 : 0;
     labFacing = i === 2 ? view ?? 1 : 1;
     labDevice = null;
     launchFacing = i === 3 ? view ?? 1 : 1;
@@ -44,19 +45,20 @@ const roomViews = {
     'ferry': {scene: ferryScene, details: ferryDetails, bind: bindFerryView},
     'roof-deck': {scene: roofScene, details: roofDetails, bind: bindRoof},
     'roof-staircase': {scene: () => transitionScene(roofClimbRoom), details: () => '', bind: () => bindTransition(roofRoomIndex)},
-    'launcher-passage': {scene: () => transitionScene(launcherPassageRoom), details: () => '', bind: () => bindTransition(3)}
+    'launcher-passage': {scene: () => transitionScene(launcherPassageRoom), details: () => '', bind: () => bindTransition(3)},
+    'keeper-office': {scene: keeperScene, details: keeperDetails, bind: bindKeeper}
 };
 
 
 // Chapter 4 uses the same scene-local direction convention as the locked chapters.
-function stationSceneView(){return state.room===0?state.approach:state.room===2?labFacing:state.room===3?launchFacing:state.room===4?dockStep:0;}
-function syncStationAudio(){stationAmbient.setRoom(state.room,stationSceneView());}
+function stationSceneView(){return state.room===0?state.approach:state.room===1?surveyFacing:state.room===2?labFacing:state.room===3?launchFacing:state.room===4?dockStep:0;}
+function syncStationAudio(){stationAmbient.setRoom(state.room===8?1:state.room,state.room===8?0:stationSceneView());}
 function installStationBack(){
     const i=state.room;if(!i)return;
     const scene=document.querySelector('#room .scene');if(!scene||scene.querySelector('#roomBack'))return;
-    const back=stationReturn401(i,dockStep);if(!back)return;
+    const back=stationReturn401(i,stationSceneView());if(!back)return;
     const b=document.createElement('button');b.type='button';b.id='roomBack';b.className='discovery-target station-direction station-back';b.dataset.cursor='back';
-    b.setAttribute('aria-label','Back · '+(i===4&&dockStep>0?['','Rear stairs','Departure dock'][dockStep]:rooms[back[0]][1]));
+    b.setAttribute('aria-label','Back · '+(i===4&&dockStep>0?['','Rear stairs','Departure dock'][dockStep]:(i===8?"Keeper’s office door":rooms[back[0]][1])));
     b.onclick=()=>{if(launchFlying||labAnimation)return;if(i===4&&dockStep>0)showDock(dockStep-1);else go(back[0],back[1],'back');};
     scene.append(b);
 }
@@ -67,7 +69,7 @@ function render() {
     $('chapterNotes').hidden=false;updateChrome();syncStationAudio();
     const i=state.room;
     const {scene,details,bind}=roomViews[currentLocation().room];
-    $('room').innerHTML=`<div class="room-head"><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1],'Eastern island · landing'][dockStep]:rooms[i][1]}</h2></div><div class="scene-frame">${scene()}</div><div class="room-content station-content${i===1?' survey-detail-host':''}">${details()}${state.done.every(Boolean)?`${i===4&&dockStep===3?'':'<div class="completion"><button id="completeJournal">Expedition record</button></div>'}${stationFinale()}`:''}</div>`;
+    $('room').innerHTML=`<div class="room-head"><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1],'Eastern island · landing'][dockStep]:rooms[i][1]}</h2></div><div class="scene-frame">${scene()}</div><div class="room-content station-content${i===1?' survey-detail-host':''}">${details()}${stationBookDialog()}${state.done.every(Boolean)?`${i===4&&dockStep===3?'':'<div class="completion"><button id="completeJournal">Expedition record</button></div>'}${stationFinale()}`:''}</div>`;
     bindDigitReels();if($('stationFinale'))bindFinale();bind();installStationBack();
     // Dialogue closure stops the local effect, not the continuous environment/score.
     // The ferry lever starts a scene-level crossing and must survive its modal close.

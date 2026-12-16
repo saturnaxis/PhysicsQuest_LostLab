@@ -1,0 +1,42 @@
+{
+  "release": "0.4.10",
+  "reconstructed": true,
+  "assets": {
+    "assets/keeper-door-410.webp": {
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "76e73ea53d4faac081ff5079899af353d9da519e497053f64b60df1b1edd4530",
+      "source": "New ImageGen reconstruction; not original v0.4.10 artwork",
+      "source_image": "exec-5547fb0a-6961-45bb-837c-cd5bdc01191a.png"
+    },
+    "assets/keeper-office-410.webp": {
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "435d8369c5cf9c98c43dcb72fc948f46356d6cb74945bc3abf55da9d9ca2c29f",
+      "source": "New ImageGen reconstruction; not original v0.4.10 artwork",
+      "source_image": "exec-c280e090-dd3f-4706-9a11-9df501d97136.png"
+    },
+    "assets/keeper-drawer-410.webp": {
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "c28922be83361d26ed6ffbb9a7cb95bd1eacaa70195a945376cc68b29d741800",
+      "source": "New ImageGen reconstruction; not original v0.4.10 artwork",
+      "source_image": "exec-25ba14f9-17a6-4ab4-8b61-ded0aa0d0857.png"
+    },
+    "assets/keeper-cabinet-410.webp": {
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "e4dae0d30f6dd26d739f2147750b635d493fbe791a3ab13bcb51b9da63f62896",
+      "source": "New ImageGen reconstruction; not original v0.4.10 artwork",
+      "source_image": "exec-61b4b216-6364-4622-83e5-d74d3e12a0a9.png"
+    }
+  }
+}

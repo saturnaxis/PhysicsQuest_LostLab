@@ -70,7 +70,7 @@ function readCheckpoint(json) {
         saved.visitedRooms.some(id => {
             // Survey Office was already visited before re-arrival. This is history only;
             // the current doorway still requires approach === 6 via canEnter.
-            if (id === 'survey-office' && saved.room === 0) return false;
+            if (['survey-office','keeper-office'].includes(id) && saved.room === 0) return false;
             return !canEnter(station.rooms.findIndex(room => room.id === id), saved);
         })))
         throw Error('This checkpoint contains invalid discovered rooms.');

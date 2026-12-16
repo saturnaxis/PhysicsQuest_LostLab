@@ -129,3 +129,6 @@ Chapter 4 foreshadowing: the archival photograph identifies Harlan separately fr
 ### v0.4.07 — Expedition folio
 
 Chapter 4 shipped reveal: an ordinary captioned personnel photograph identifies Director Harlan. Her dispatch insists on keeping the eastern connection while work remains unfinished and checking unauthorised instrument amendments. Vale’s margin acknowledges a separate consignment east, retained independently. A neutral torn register gives the Instrument House origin, eastern destination, Vale authority, unknown contents and missing receipt. These are authored historical records, not confirmation of any current survivor, cargo, motive or historical causal verdict. A present descending delivery releases the keeper; it verifies only current signal. Final Unit 4 arc remains author-only.
+
+### v0.4.10 — Keeper’s Office (reconstructed)
+Optional corroborating documents: Harlan requests a current relay record, Vale asks that original observations be retained, and Okafor records separate dispatch covers. These are attributed claims and a receipt, not a verdict. Preserve the Unit 1 reveal boundary and existing Unit 4 rescue choice; no additional ending revelation.

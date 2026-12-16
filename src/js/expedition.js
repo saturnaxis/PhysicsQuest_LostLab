@@ -17,7 +17,7 @@ const blueprintLayouts = {
     'coastal-signal-station': {
         approach:[0,2,'Entrance'], 'survey-office':[0,1,'Survey'], 'test-lab':[1,1,'Test lab'],
         'launcher-passage':[2,1,'Passage'], launcher:[3,1,'Launcher'], ferry:[3,2,'Ferry'],
-        'roof-staircase':[1,0,'Roof stair'], 'roof-deck':[2,0,'Roof deck']
+        'roof-staircase':[1,0,'Roof stair'], 'roof-deck':[2,0,'Roof deck'], 'keeper-office':[-1,1,'Keeper office']
     }
 };
 // Render the same authoritative floor coordinates that define the doors.
@@ -40,7 +40,8 @@ function drawBlueprint(active, rooms, current, exits) {
     const layout = blueprintLayouts[active.id];
     const wide = active.id === 'coastal-signal-station';
     const island=wide&&state.done[3]&&state.lastFerry?.success;const atIsland=island&&state.room===4&&dockStep===3;
-    const point = id => [77 + 144 * layout[id][0], 30 + 36 * layout[id][1]];
+    const west=rooms.some(r=>r.id==="keeper-office")?144:0;
+    const point = id => [77 + west + 144 * layout[id][0], 30 + 36 * layout[id][1]];
     const continuation = exits(current).some(id => layout[id][0] === 0 && !rooms.some(room => room.id === id));
     const lines = rooms.flatMap(({id}) => exits(id).filter(to => rooms.some(room => room.id === to)).map(to => {
         const [x, y] = point(id), [tx, ty] = point(to);
@@ -51,8 +52,8 @@ function drawBlueprint(active, rooms, current, exits) {
         lines.push(`<path class="map-continuation" d="M${x} ${y}v29"/>`);
     }
     const height = Math.max(...rooms.map(room => point(room.id)[1]), 30) + 43;
-    if(island&&rooms.some(r=>r.id==='ferry'))lines.push(`<path stroke-dasharray="4 3" d="M${point('ferry').join(' ')}H672"/>`);
-    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${island?750:wide?616:300} ${height}" width="${wide?444:300}" height="${height}">
+    if(island&&rooms.some(r=>r.id==='ferry'))lines.push(`<path stroke-dasharray="4 3" d="M${point('ferry').join(' ')}H${672+west}"/>`);
+    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${(island?750:wide?616:300)+west} ${height}" width="${wide?444:300}" height="${height}">
       <g class="map-lines">${lines.join('')}</g>
       ${rooms.map(({id}) => {
         const [x, y] = point(id);
@@ -62,7 +63,7 @@ function drawBlueprint(active, rooms, current, exits) {
           ${id === current && !atIsland ? '<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>' : ''}
           <text y="4" text-anchor="middle">${stair ? '↗ ' : ''}${esc(layout[id][2])}</text>
         </g>`;
-      }).join('')}${island&&rooms.some(r=>r.id==='ferry')?`<g transform="translate(672 ${point('ferry')[1]})" class="map-mark"><rect x="-63" y="-12" width="126" height="24" rx="9"/>${atIsland?'<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>':''}<text y="4" text-anchor="middle">Island landing</text></g>`:''}</svg>`;
+      }).join('')}${island&&rooms.some(r=>r.id==='ferry')?`<g transform="translate(${672+west} ${point('ferry')[1]})" class="map-mark"><rect x="-63" y="-12" width="126" height="24" rx="9"/>${atIsland?'<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>':''}<text y="4" text-anchor="middle">Island landing</text></g>`:''}</svg>`;
 }
 $('routeMapButton').onclick = () => {
     if(moState){moMap();return;}

@@ -53,3 +53,6 @@ Entrance targets use the same zoom transform as station-approach.webp: path [41,
 ### v0.4.06 — Eastward crossing
 
 v0.4.06: ferry:island-landing now implemented at planned endpoint; successful crossing only, no reverse travel currently available. Earlier route IDs retained.
+
+### v0.4.10 — Keeper’s Office west branch
+Survey office: left turn to the western door (survey-office:keeper-door); forward enters keeper-office:desk. Center-bottom Back returns to the door then the survey desk. Available at approach 6, prior to survey alignment; no onward dependency. Map shows only physically visited rooms; historical visits survive return to the headland.

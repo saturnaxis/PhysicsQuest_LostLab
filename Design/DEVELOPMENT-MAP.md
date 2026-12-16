@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.4.08 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.4.10 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -21,14 +21,14 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Prologue + Ch1 | Units, measurement, precision and reference systems; establish competing records and restore tram | Implemented v0.1.75 baseline; targeted standards back-propagation implemented in v0.2.19; live browser verification outstanding; student pilot outstanding |
 | Ch2 | Vectors; restore datum, bearing, traverse and comparator; branch after common evidence | [Local roadmap](Chapter-02/DEVELOPMENT-ROADMAP.md) v0.2.00 Crown pilot implemented; v0.2.01 interaction refinement; v0.2.02 three-digit registers; v0.2.03 Crown usability patch; v0.2.04 workspace and slip refinement; v0.2.05 Survey Floor implemented; v0.2.06 relay refinement implemented; v0.2.07 Drafting Floor implemented; v0.2.08 Survey refinement implemented; v0.2.09 navigation correction implemented; v0.2.10 Drafting refinement implemented; v0.2.11 drafting input reliability; v0.2.12 Ground Floor and overland route implemented; v0.2.13 three-stage Ground Floor implemented; v0.2.14 underground route and presentation implemented; v0.2.15 interactive shaft dials and clue refinement implemented; v0.2.16 principal photographic-style room art and handwriting scale completed; v0.2.17 circulation, discovery and typography implemented; v0.2.18 natural discovery close-ups and distinct cursors implemented; v0.2.19 optional loupe and earlier standards implemented; v0.2.20 complete secondary art; v0.2.21 music implemented; v0.2.22 localized effects implemented; v0.2.23 release candidate packaged; v0.2.24–0.2.33 refinement; v0.2.34 final clue consolidation and content lock; live verification pending |
 | Ch3 | Motion in one dimension; receive either entrance and reconstruct carriage event | [Museum and railway](Chapter-03/README.md); all four investigations, supporting relays, two reviews and coastal transfer implemented; acceptance pending |
-| Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation | [Existing prototype](Chapter-04/README.md); **Frozen until Chapter 3 is complete**; protect standalone saves; existing entrance connected, no investigation modernization before that gate |
+| Ch4 | 2D/3D motion; align receiver, calibration, launcher and current compensation; planned optional calculus apex detector | [Chapter 4 roadmap](Chapter-04/PRODUCTION-ROADMAP-400.md); modernization active, v0.4.10 shipped; preserve standalone saves and existing progression |
 | Ch5–8 | Course alignment pending; island and first core | Reserved, not specified |
 | Ch9–11 | Course alignment pending; eastern coast and second core | Reserved, not specified |
 | Ch12–14 | Course alignment pending; submarine/undersea city and third core | Reserved, not specified |
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-Current v0.4.00: Chapter 3 development locked; Chapter 4 design foundation implemented. Independent acceptance evidence remains open. Next v0.4.01 coastal approach/navigation and Survey Office. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
+Current v0.4.10: Chapter 3 development locked; Chapter 4 modernization active. Independent acceptance evidence remains open. Next v0.4.11 communications and brass loupe; v0.4.12 optional projectile apex detector; v0.4.13 full UX audit; v0.4.14 Unit 1 acceptance candidate. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
@@ -153,4 +153,9 @@ Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md
 
 
 ### v0.4.05
-Station UX audit completed; next v0.4.06 eastward ferry and landing, then v0.4.07 Harlan revelation, v0.4.08 production art/cinematics, v0.4.09 technical acceptance, v0.4.10 Unit 1 consolidation. Refer to the current Chapter 4 roadmap; prior scheduled versions are historical.
+Station UX audit completed. Original forecast: v0.4.06 eastward ferry and landing, v0.4.07 Harlan revelation, v0.4.08 production art/cinematics, v0.4.09 technical acceptance, v0.4.10 Unit 1 consolidation. These forecasts are historical; consult the current Chapter 4 roadmap.
+
+
+## Planned v0.4.12 — Projectile Apex Detector
+
+Chapter 4, Test Laboratory: optional inclined test-shot demonstrator and synchronized photographic shutter. Predict apex time using the zero derivative of vertical position; verify the maximum with the negative second derivative, then adjust and operate the instrument. An independently attributable archival exposure rewards discovery without altering the established horizontal test-shot calibration or any required progression. Earlier releases stay unchanged. See [detailed design and gates](Chapter-04/PRODUCTION-ROADMAP-400.md#planned-v0412--projectile-apex-detector-calculus-discovery). The UX audit and Unit 1 acceptance move to v0.4.13 and v0.4.14.

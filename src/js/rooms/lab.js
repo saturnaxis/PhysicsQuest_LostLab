@@ -79,7 +79,8 @@ function bindLabRoom() {
         $('labEvidence').showModal();
     };
     for (const evidence of roomEvidence(2)) {
-        document.querySelector(`[data-evidence="${evidence.id}"]`).onclick = () => {
+        document.querySelector(`[data-evidence="${evidence.id}"]`).onclick = (event) => {
+            if (evidence.kind === "book") return openStationBook(evidence.id,event.currentTarget);
             record(evidence.id, evidence.label, evidence.text);
             evidenceReader(2, evidence.label, clueDocument(evidence.kind,evidence.label,evidence.text));
             $('labEvidence').showModal();

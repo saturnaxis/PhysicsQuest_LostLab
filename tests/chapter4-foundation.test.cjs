@@ -11,7 +11,7 @@ test('fixed Chapter 4 design maps every legacy view exactly once, preserves cohe
  assert.deepEqual([...aliases].sort(),[...expected].sort());assert.equal(new Set(aliases).size,aliases.length);
  const exits=new Set(),opp={N:'S',S:'N',E:'W',W:'E',U:'D',D:'U'};const delta={N:[0,0,1],S:[0,0,-1],E:[0,1,0],W:[0,-1,0]};
  for(const e of map.connections){assert.ok(map.nodes[e.a]&&map.nodes[e.b]);assert.equal(e.reverse,opp[e.direction]);for(const k of [e.a+':'+e.direction,e.b+':'+e.reverse]){assert.ok(!exits.has(k));exits.add(k);}const a=map.nodes[e.a].grid,b=map.nodes[e.b].grid;if(delta[e.direction])assert.deepEqual(b.map((v,i)=>v-a[i]),delta[e.direction]);else assert.equal(Math.sign(b[0]-a[0]),e.direction==='U'?1:-1);}
- const visited=new Set(['shuttle-arrival']);for(let i=0;i<Object.keys(map.nodes).length;i++)for(const {a,b} of map.connections)if(visited.has(a))visited.add(b);assert.equal(visited.size,Object.keys(map.nodes).length);assert.equal(map.nodes['island-landing'].future,false);assert.equal(station.rooms.length,8);
+ const visited=new Set(['shuttle-arrival']);for(let i=0;i<Object.keys(map.nodes).length;i++)for(const {a,b} of map.connections)if(visited.has(a))visited.add(b);assert.equal(visited.size,Object.keys(map.nodes).length);assert.equal(map.nodes['island-landing'].future,false);assert.equal(station.rooms.length,9);
 });
 test('physical re-entry preserves legacy ferry experiment and historical visits; current approach gate remains',()=>{
  const original=readCheckpoint(JSON.stringify(fixture));original.visitedRooms=['approach','survey-office','test-lab','launcher','ferry'];const snapshot=plain(original);const entry=stationEntryProgress(original,{intent:'entry',fromMuseum:true});

@@ -1,16 +1,13 @@
 'use strict';
-const surveyFormulas = `<p>Both positions use the same origin. Subtract the launcher coordinates from the receiver coordinates.</p>
-  <div class="survey-formulas">
-    <math display="block"><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><msub><mi>x</mi><mtext>receiver</mtext></msub><mo>−</mo><msub><mi>x</mi><mtext>launcher</mtext></msub></mrow></math>
-    <math display="block"><mrow><mi>Δ</mi><mi>y</mi><mo>=</mo><msub><mi>y</mi><mtext>receiver</mtext></msub><mo>−</mo><msub><mi>y</mi><mtext>launcher</mtext></msub></mrow></math>
-  </div><p>Positive <i>x</i> points toward the receiver. Positive <i>y</i> points up.</p>`;
 // Environmental evidence is separate from apparatus and physics validation.
 function surveyScene() {
+    if(surveyFacing===1)return keeperDoorScene();
     const restored = state.done[0];
     return `<div class="scene survey-scene" data-restored="${restored}">
     <div class="survey-view"><img src="assets/survey-office.webp" width="1536" height="1024" alt="A coastal survey office with a drafting table, handbook, alignment console, receiver tower beyond the window, and a door to the test laboratory.">
     <span class="survey-rain" aria-hidden="true"></span><span class="receiver-beacon" aria-hidden="true"></span><span class="door-interlock" aria-hidden="true"></span></div>
     <div class="survey-hotspots">
+      <button type="button" id="keeperTurn" class="discovery-target station-direction keeper-turn" data-cursor="left" aria-label="Turn left"></button>
       <button type="button" id="inspect" class="discovery-target survey-chart" aria-label="Survey chart"></button>
       <button type="button" class="discovery-target survey-book" data-cursor="book" data-evidence="survey-manual" aria-label="Survey handbook"></button>
       <button type="button" class="discovery-target survey-memo" data-evidence="survey-memo" aria-label="Technician’s note"><span class="chart-note-prop" aria-hidden="true">${propInk}</span></button>
@@ -25,6 +22,8 @@ function surveyStatus() {
         : 'The receiver beacon is dark. The test lab door is locked.';
 }
 function bindSurveyRoom() {
+    if(surveyFacing===1){$("keeperDoor").onclick=()=>go(8,0);return;}
+    $("keeperTurn").onclick=()=>go(1,1,"turn");
     const dialog = $('surveyDetail');
     let opener;
     function open(trigger, title, showConsole) {
@@ -75,11 +74,9 @@ function bindSurveyRoom() {
     for (const evidence of roomEvidence(1)) {
         const button = $('room').querySelector(`[data-evidence="${evidence.id}"]`);
         button.onclick = () => {
+            if (evidence.kind === "book") return openStationBook(evidence.id,button);
             record(evidence.id, evidence.label, evidence.text);
-            if (evidence.kind === 'book')
-                $('clueText').innerHTML = documentBook(evidence.label,evidence.text) + surveyFormulas;
-            else
-                $('clueText').innerHTML = `<div class="researcher-note"><p>${esc(evidence.text)}</p><p>— M. Vale</p></div>`;
+            $('clueText').innerHTML = `<div class="researcher-note"><p>${esc(evidence.text)}</p><p>— M. Vale</p></div>`;
             $('clue').className = `survey-evidence evidence-${evidence.kind}`;
             open(button, evidence.label, false);
         };
@@ -166,6 +163,7 @@ function surveyMissMessage(result) {
 }
 
 function surveyDetails() {
+    if(surveyFacing===1)return "";
     return `<dialog id="surveyDetail" class="survey-detail" aria-labelledby="surveyDetailTitle">
   <div class="dialog-head"><h2 id="surveyDetailTitle"></h2><button id="closeEvidence" autofocus type="button">Close</button></div>
   <article id="clue" hidden><div id="clueText"></div></article>

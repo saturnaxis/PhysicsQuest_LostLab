@@ -1,0 +1,2 @@
+# v0.4.09 — Readable Scientific Books (reconstruction)
+Reconstructed 2026-12-16 from verified 0.4.08 and the surviving 0.4.09 handoff. Five reference books (4/6/6/4/4 leaves), responsive spreads, live MathML and original authored diagrams. Historical source bytes are unavailable; layouts and newly authored prose are not byte-identical. Existing evidence identifiers, scientific model, previous assets and progression are preserved. No seeded answers added. The separate optional apex detector remains scheduled for 0.4.12.

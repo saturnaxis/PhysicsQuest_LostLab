@@ -17,3 +17,6 @@ Harlan portrait is a small clean photographic crop, 169×198, no AI-generated la
 ### v0.4.08 — Production and travel polish
 
 v0.4.08 production pass: nine exact native scene plates, separate windshield and isolated brass helm. See ART-408-PROVENANCE.json and scripts/art/render-coastal-408.py. Original triptychs retained outside the manifest, no resolution inflation. Further independent high-resolution scene masters and portrait remain open.
+
+### v0.4.10 reconstructed media
+Four new native square ImageGen replacements (door, room, drawer, cabinet); see ART-410-PROVENANCE.json. No new music; uses Survey Office mix, existing paper and latch cues.

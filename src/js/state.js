@@ -71,11 +71,11 @@ if (!Number.isInteger(state.room) || !rooms[state.room] || !allowed(state.room))
 const startupStation = state;
 const startupStationMode = expeditionMode;
 function currentLocation() {
-    const view = state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
+    const view = state.room === 1 ? surveyFacing : state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
     return legacyLocation(state.room, view, state.approach);
 }
 function save() {
-    state.view = state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
+    state.view = state.room === 1 ? surveyFacing : state.room === 2 ? labFacing : state.room === 3 ? launchFacing : state.room === 4 ? dockStep : 0;
     if (!Array.isArray(state.visitedRooms))
         state.visitedRooms = [];
     const room = station.rooms[state.room].id;
@@ -113,8 +113,9 @@ function finish(i) {
 const labStairView = 3;
 const labViewOrder = [0, 1, labStairView, 2];
 function savedView(room, fallback) {
-    return state.room === room && Number.isInteger(state.view) && state.view >= 0 && state.view <= (room === 2 ? labStairView : room===4?3:2) ? state.view : fallback;
+    return state.room === room && Number.isInteger(state.view) && state.view >= 0 && state.view < (station.rooms[room]?.views.length ?? 0) ? state.view : fallback;
 }
+let surveyFacing = savedView(1,0);
 let labFacing = savedView(2, 1), labDevice = null;
 let launchFacing = savedView(3, 1);
 let launchFlying = false;

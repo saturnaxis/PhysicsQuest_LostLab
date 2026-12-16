@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.10 — Keeper’s Office and Hidden Records (reconstructed)
+
+An optional western room with three distinct records, a discoverable brass cabinet key, persistent storage, a visited-only map, and four newly generated art masters. No science milestone or reveal changes. Builds on the reconstructed 0.4.09.
+
+## 0.4.09 — Readable Scientific Books (reconstructed)
+
+Rebuilt five Chapter 4 references as 24 responsive live-text leaves with MathML, diagrams and keyboard navigation. Stable evidence IDs, original model and progression.
+
 ## 0.4.08 — Production Scene and Travel Polish
 
 Split and register individual native source panels, isolate the actual helm photograph, animate the forward view, add skippable crossing and quiet state-linked motor bed. Preserve model results and endgame reveal boundary.

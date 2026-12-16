@@ -1,3 +1,15 @@
+# Current release — v0.4.10 (reconstructed)
+
+Keeper’s Office and Hidden Records; see Chapter-04/RELEASE-0410.md. Next v0.4.11: communications room and brass loupe (not implemented). Apex detector remains planned for v0.4.12. Prior releases are historical.
+
+---
+
+# Current release — v0.4.09 (reconstructed)
+
+Readable Scientific Books. See Chapter-04/RELEASE-0409.md. Next v0.4.10. Prior releases are historical.
+
+---
+
 # Current release — v0.4.08
 
 Production Scene and Travel Polish. Read Design/Chapter-04/RELEASE-0408.md and PRODUCTION-ROADMAP-400.md. Next v0.4.09. Cumulative source; no files require manual deletion. Preserve author-only endgame, numerical contracts and predecessor history. Independent acceptance remains open. Earlier entries historical.

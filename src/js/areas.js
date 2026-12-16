@@ -35,13 +35,14 @@ const areas = [
         goals: ['Align survey receiver', 'Verify test-shot measurements', 'Deliver the signal capsule', 'Cross to the eastern island'],
         rooms: [
             { id: 'approach', short: 'Arrival', title: 'Station entrance', views: ['road', 'track', 'bluff', 'path', 'yard', 'door', 'threshold'], defaultView: 0 },
-            { id: 'survey-office', short: 'Survey', title: 'Survey office', views: ['office'], defaultView: 0 },
+            { id: 'survey-office', short: 'Survey', title: 'Survey office', views: ['office','keeper-door'], defaultView: 0 },
             { id: 'test-lab', short: 'Calibration', title: 'Test laboratory', views: ['rig', 'apparatus', 'notes', 'stairs'], defaultView: 1 },
             { id: 'launcher', short: 'Launcher', title: 'Coastal platform', views: ['memo', 'console', 'worksheet'], defaultView: 1 },
             { id: 'ferry', short: 'Relay', title: 'Ferry control', views: ['rear-stairs', 'departure-dock', 'helm', 'island-landing'], defaultView: 1 },
             { id: 'roof-deck', short: 'Roof', title: 'Roof instrument deck', views: ['deck'], defaultView: 0 },
             { id: 'roof-staircase', short: 'Stairs', title: 'Roof staircase', views: ['climb'], defaultView: 0 },
-            { id: 'launcher-passage', short: 'Passage', title: 'Launcher passage', views: ['passage'], defaultView: 0 }
+            { id: 'launcher-passage', short: 'Passage', title: 'Launcher passage', views: ['passage'], defaultView: 0 },
+            { id: 'keeper-office', short: 'Keeper', title: 'Keeper’s office', views: ['desk'], defaultView: 0 }
         ]
     }
 ];
@@ -100,13 +101,14 @@ function numericLocation(location) {
 // Directed forward routes. Back uses recorded arrivals and these legacy fallbacks.
 const stationRoutes = {
     approach: { next: ['survey-office'] },
-    'survey-office': { next: ['test-lab'], back: ['approach', 'threshold'], approachComplete: true },
+    'survey-office': { next: ['test-lab','keeper-office'], back: ['approach', 'threshold'], approachComplete: true },
     'test-lab': { next: ['roof-deck', 'launcher', 'roof-staircase', 'launcher-passage'], back: ['survey-office'], milestone: 0 },
     launcher: { next: ['ferry'], back: ['test-lab', 'apparatus'], milestone: 1 },
     ferry: { next: [], back: ['launcher'], milestone: 2 },
     'roof-deck': { next: [], back: ['test-lab', 'stairs'], milestone: 0 },
     'roof-staircase': { next: ['roof-deck'], back: ['test-lab', 'stairs'], milestone: 0 },
-    'launcher-passage': { next: ['launcher'], back: ['test-lab'], milestone: 1 }
+    'launcher-passage': { next: ['launcher'], back: ['test-lab'], milestone: 1 },
+    'keeper-office': {next: [], back:['survey-office','keeper-door'], approachComplete:true}
 };
 function canEnter(room, investigation) {
     const route = stationRoutes[station.rooms[room]?.id];
@@ -145,10 +147,10 @@ if (typeof module === 'object')
 
 // Live fixed navigation. Retain forwardRoute/backLocation above for historic checkpoint validation.
 const stationLinks401 = Object.freeze({
-  '0:6':[1,0], '1:0':[2,1], '2:3':[6,0], '6:0':[5,0],
+  '0:6':[1,0], '1:0':[2,1], '1:1':[8,0], '2:3':[6,0], '6:0':[5,0],
   '2:1':[7,0], '7:0':[3,1], '3:1':[4,0]
 });
 function stationReturn401(room,view) {
-    return ({1:[0,6],2:[1,0],3:[7,0],4:view===3?null:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1]})[room] || null;
+    return ({1:view===1?[1,0]:[0,6],2:[1,0],3:[7,0],4:view===3?null:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1],8:[1,1]})[room] || null;
 }
 if(typeof module==='object') Object.assign(module.exports,{stationLinks401,stationReturn401});

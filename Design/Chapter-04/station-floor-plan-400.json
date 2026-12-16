@@ -1,5 +1,5 @@
 {
-  "status": "v0.4.06 governing map; endpoint activated",
+  "status": "v0.4.10 governing map; optional keeper office restored",
   "coordinates": "floor,east,north (topological, not metres)",
   "nodes": {
     "shuttle-arrival": {
@@ -43,7 +43,8 @@
         0
       ],
       "views": [
-        "survey-office:office"
+        "survey-office:office",
+        "survey-office:keeper-door"
       ]
     },
     "test-lab": {
@@ -141,6 +142,16 @@
         "ferry:island-landing"
       ],
       "future": false
+    },
+    "keeper-office": {
+      "grid": [
+        0,
+        -1,
+        0
+      ],
+      "views": [
+        "keeper-office:desk"
+      ]
     }
   },
   "connections": [
@@ -228,6 +239,13 @@
       "reverse": "W",
       "forwardGate": "P4 successful crossing",
       "reverseTraversal": "not implemented; landing is Unit 1 endpoint"
+    },
+    {
+      "a": "survey-office",
+      "direction": "W",
+      "b": "keeper-office",
+      "reverse": "E",
+      "forwardGate": null
     }
   ],
   "worldFrame": {

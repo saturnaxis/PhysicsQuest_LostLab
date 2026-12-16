@@ -77,6 +77,7 @@ function bindRoof() {
     $('closeRoof').onclick = () => dialog.close();
     for (const button of document.querySelectorAll('.roof-scene [data-roof]')) {
         button.onclick = () => {
+            if(button.dataset.roof==="roofNotebook")return openStationBook("roof-log",button);
             for (const panel of dialog.querySelectorAll('section'))
                 panel.hidden = panel.id !== button.dataset.roof && !(button.dataset.roof==='roofPlate'&&panel.id==='roofRangePlate');
             $('roofTitle').textContent = button.getAttribute('aria-label');

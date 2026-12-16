@@ -120,6 +120,7 @@ function bindLaunchRoom() {
         for (const button of document.querySelectorAll('[data-launch-clue]')) {
             button.onclick = () => {
                 const key = button.dataset.launchClue;
+                if(key==="book")return openStationBook("draft-book",button);
                 if (key === 'controls') {
                     $('launchControl').showModal();
                     return;
