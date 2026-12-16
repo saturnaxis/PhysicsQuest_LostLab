@@ -1,3 +1,9 @@
+# Current release — v0.4.16
+
+Stable Apparatus Workspaces and Folio Pagination. Apply changed-files ZIP to v0.4.15. See Chapter-04/RELEASE-0416.md. Next v0.4.17 Eastern Island return; historical entries below.
+
+---
+
 # Current release — v0.4.15
 
 Visual Integrity and Mechanical Interaction. Apply the root-level changed-files ZIP over v0.4.14. See Chapter-04/RELEASE-0415.md for checks and limitations. Next v0.4.16: Eastern Island return; no route changes in this release. Earlier entries are historical.

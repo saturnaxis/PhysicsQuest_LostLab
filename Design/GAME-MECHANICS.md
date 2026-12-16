@@ -243,3 +243,6 @@ Backward navigation is always centred at bottom of the scene, not at left/right 
 ### v0.4.08 — Production and travel polish
 
 Ferry travel commits a verified result once, whether animation runs, is skipped or reduced-motion is selected. Returning to title before completion does not grant credit. Actual physical crossing is distinct from trial clock and decorative scenic movement.
+
+### Stable apparatus and document navigation (v0.4.16)
+Keep graph, input/lever and result/receipt rows reserved through all instrument trial and ticket states. No control migration, duplicate visible page-range footer or receipt-driven resizing. Folio page turns are presentation only; existing receiver gate and evidence IDs remain unchanged.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.16 — Stable Apparatus Workspaces and Folio Pagination
+
+Flight timer, speed calibration and launch console use permanent apparatus/control/result rows. Expedition folio has two navigable leaves preserving the receiver gate, and handbook navigation no longer duplicates printed page numbers. Island return moves to v0.4.17.
+
 ## 0.4.15 — Visual Integrity and Mechanical Interaction
 
 Artwork-registered rear stair hotspot; larger notebook safe areas and native math, consistent Vale handwriting, graph-first apex exposure and immediate physical lever strokes before validation. Updated visual acceptance rules and deferred island return to v0.4.16. No physics or checkpoint changes.
