@@ -56,3 +56,7 @@ v0.4.06: ferry:island-landing now implemented at planned endpoint; successful cr
 
 ### v0.4.10 — Keeper’s Office west branch
 Survey office: left turn to the western door (survey-office:keeper-door); forward enters keeper-office:desk. Center-bottom Back returns to the door then the survey desk. Available at approach 6, prior to survey alignment; no onward dependency. Map shows only physically visited rooms; historical visits survive return to the headland.
+
+### v0.4.13 — visual realization of existing launcher topology
+
+The indoor passage leads to the console view; left rotation exposes the research desk and physical communications doorway, with reciprocal Back. Right rotation exposes the drafting table. A distinct peripheral rear door unlocks only after receiver delivery, and opens onto the existing rear stairs. Existing node, alias and gate coordinates retained.

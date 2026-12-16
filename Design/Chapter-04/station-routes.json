@@ -1,5 +1,5 @@
 {
-  "status": "v0.1.75 runtime route snapshot; not cardinal coordinates",
+  "status": "v0.4.13 registry, legacy fallback routes, and fixed live navigation by viewpoint (approach uses its own controller)",
   "station": {
     "id": "coastal-signal-station",
     "chapter": 4,
@@ -10,7 +10,7 @@
       "Align survey receiver",
       "Verify test-shot measurements",
       "Deliver the signal capsule",
-      "Return the ferry safely"
+      "Cross to the eastern island"
     ],
     "rooms": [
       {
@@ -33,7 +33,8 @@
         "short": "Survey",
         "title": "Survey office",
         "views": [
-          "office"
+          "office",
+          "keeper-door"
         ],
         "defaultView": 0
       },
@@ -67,7 +68,8 @@
         "views": [
           "rear-stairs",
           "departure-dock",
-          "helm"
+          "helm",
+          "island-landing"
         ],
         "defaultView": 1
       },
@@ -97,7 +99,144 @@
           "passage"
         ],
         "defaultView": 0
+      },
+      {
+        "id": "keeper-office",
+        "short": "Keeper",
+        "title": "Keeper’s office",
+        "views": [
+          "desk"
+        ],
+        "defaultView": 0
+      },
+      {
+        "id": "communications",
+        "short": "Communications",
+        "title": "Communications room",
+        "views": [
+          "records"
+        ],
+        "defaultView": 0
       }
+    ]
+  },
+  "forwardByView": {
+    "0:6": [
+      1,
+      0
+    ],
+    "1:0": [
+      2,
+      1
+    ],
+    "1:1": [
+      8,
+      0
+    ],
+    "2:3": [
+      6,
+      0
+    ],
+    "6:0": [
+      5,
+      0
+    ],
+    "2:1": [
+      7,
+      0
+    ],
+    "7:0": [
+      3,
+      1
+    ],
+    "3:1": [
+      4,
+      0
+    ],
+    "3:0": [
+      9,
+      0
+    ]
+  },
+  "backByView": {
+    "0:0": null,
+    "0:1": null,
+    "0:2": null,
+    "0:3": null,
+    "0:4": null,
+    "0:5": null,
+    "0:6": null,
+    "1:0": [
+      0,
+      6
+    ],
+    "1:1": [
+      1,
+      0
+    ],
+    "2:0": [
+      1,
+      0
+    ],
+    "2:1": [
+      1,
+      0
+    ],
+    "2:2": [
+      1,
+      0
+    ],
+    "2:3": [
+      1,
+      0
+    ],
+    "3:0": [
+      7,
+      0
+    ],
+    "3:1": [
+      7,
+      0
+    ],
+    "3:2": [
+      7,
+      0
+    ],
+    "4:0": [
+      3,
+      1
+    ],
+    "4:1": [
+      4,
+      0
+    ],
+    "4:2": [
+      4,
+      1
+    ],
+    "4:3": [
+      4,
+      2
+    ],
+    "5:0": [
+      6,
+      0
+    ],
+    "6:0": [
+      2,
+      3
+    ],
+    "7:0": [
+      2,
+      1
+    ],
+    "8:0": [
+      1,
+      1
+    ],
+    "9:0": [
+      3,
+      0
     ]
   },
   "routes": {
@@ -108,7 +247,8 @@
     },
     "survey-office": {
       "next": [
-        "test-lab"
+        "test-lab",
+        "keeper-office"
       ],
       "back": [
         "approach",
@@ -130,7 +270,8 @@
     },
     "launcher": {
       "next": [
-        "ferry"
+        "ferry",
+        "communications"
       ],
       "back": [
         "test-lab",
@@ -169,6 +310,22 @@
       ],
       "back": [
         "test-lab"
+      ],
+      "milestone": 1
+    },
+    "keeper-office": {
+      "next": [],
+      "back": [
+        "survey-office",
+        "keeper-door"
+      ],
+      "approachComplete": true
+    },
+    "communications": {
+      "next": [],
+      "back": [
+        "launcher",
+        "memo"
       ],
       "milestone": 1
     }

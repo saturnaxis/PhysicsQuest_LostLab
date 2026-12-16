@@ -10,7 +10,7 @@ with sync_playwright() as p:
   q.locator(selector).click();assert q.locator('#stationBook409').is_visible()
   for w,h in [(1280,720),(1024,768),(820,1180),(390,844),(844,390)]:
    q.set_viewport_size({'width':w,'height':h});q.wait_for_timeout(80)
-   assert q.locator('.station-book-leaf').count()==(1 if w<=700 else 2)
+   assert q.locator('.station-book-leaf').count()==(1 if w<=700 or h<=520 else 2)
    assert q.locator('#stationBook409').evaluate('e=>e.scrollWidth-e.clientWidth')<=2
   while q.locator('#stationBookNext').is_enabled():q.locator('#stationBookNext').click()
   assert str(count)+' / '+str(count) in q.locator('#stationBookPage').inner_text()

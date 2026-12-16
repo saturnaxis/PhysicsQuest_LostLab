@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.13 — Launcher Navigation and Illustrated Scientific References
+
+Photographic indoor launcher passage, distinct research-room and communications doorway, dedicated telegraph office, and a matched closed/open rear stair door with persistent green receiver feedback. Five bound, illustrated, live-math references use viewport-aware spreads; Vale leaves and drafting ledger use blue edges and handwritten ink. Maintain fixed centre-bottom Back, original science and checkpoint IDs.
+
 ## 0.4.12 — Interactive Station Mechanisms
 
 Single physical grips for station actions, including timer, comparison bench and roof instruments; synchronized interlocks and corrected release sequence.

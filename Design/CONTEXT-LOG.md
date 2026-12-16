@@ -303,3 +303,6 @@ Restored v0.4.10 baseline; optional communications records and loupe, station ma
 
 ## v0.4.12
 Station physical grips consolidated; revised v0.4.13–17 sequence governs remaining work.
+
+## v0.4.13
+Creator-requested indoor launcher passage, separate left rotation and Back, distinct communications artwork and actual rear stair door with matched solved image. Bound scientific reference layouts use live equations, sepia sketches and Vale blue handwriting. Source baseline v0.4.10 + two cumulative changed-files overlays. Next v0.4.14 apex/rotor; v0.4.15 island return.

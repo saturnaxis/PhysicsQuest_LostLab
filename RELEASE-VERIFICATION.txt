@@ -1,6 +1,7 @@
-v0.4.12 — Interactive Station Mechanisms
-275/275 Node tests passed.
-Standalone build succeeded.
-Reduced-media Chromium survey grip visibility and duplicate hiding passed.
-Full apparatus browser walkthrough and physical device acceptance not performed.
-No physics model or media modifications intended.
+Physics Quest: The Lost Laboratory v0.4.13
+Baseline: v0.4.10-source(2) + v0.4.11 and v0.4.12 changed-files overlays.
+npm test: PASS 278/278, 0 failures.
+npm run build: PASS, standalone v0.4.13, 88,974,208 bytes.
+New tests: chapter4-413.test.cjs (rendered lock/release states, fixed links and reciprocity, transient trace, media manifest, Vale authored reference identity).
+Browser: BLOCKED (Chromium executable missing: /usr/lib/chromium/chromium). Book harness launch attempted; no browser execution. Navigation harness provided for local use. Visual source art inspection performed; actual viewport, browser interaction, audio listening and device acceptance not verified.
+No physics model, checkpoint schema, earlier chapter runtime, or source deletions. No publishing.

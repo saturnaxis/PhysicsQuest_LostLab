@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.12
+Last reviewed release: v0.4.13
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -598,3 +598,7 @@ Visually register every object target against the actual source photograph, incl
 
 ### Directional navigation (v0.4.06)
 All available backward scene navigation is bottom center; side corners are reserved for turning. No backward target at the one-way Unit 1 endpoint.
+
+
+### v0.4.13 — Physical navigation and bound reference spreads
+Use an actual photographed doorway, never a window or arbitrary upper edge, for room traversal. A successful instrument trial should leave a durable in-scene change: matched open door and lit receiver/door lamp, not a persistent simulated trajectory over real scenery. Preserve cursor-only left/right rotation and separate centre-bottom Back. For references, use the bound photographic spreads, with illustrated left leaf and live mathematical notation, colored edge and ValeHand for Vale-authored writing. Fit pages to normal laptop/tablet viewports, turn single leaves on short or narrow screens, and preserve overflow access for exceptional zoom. Never clip equations or use a second transcript beneath the book.

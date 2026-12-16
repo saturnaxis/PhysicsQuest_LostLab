@@ -162,7 +162,7 @@ Station UX audit completed. Original forecast: v0.4.06 eastward ferry and landin
 |---|---|
 | 0.4.11 | Room accessibility, checkpoint compatibility, route map, chapter menu cleanup (shipped; browser acceptance pending). |
 | 0.4.12 | Interactive levers and mechanical apparatus consistency. |
-| 0.4.13 | Handbook typography, Da Vinci-style diagrams, colored book edges and equation overflow. |
+| 0.4.13 | Delivered: launcher/communications doorway and release feedback, bound scientific reference layouts, ink diagrams and colored Vale manuscripts. Browser acceptance pending. |
 | 0.4.14 | Photorealistic rotor apparatus and optional projectile apex detector. |
 | 0.4.15 | Eastern Island return journey and investigation persistence. |
 | 0.4.16 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |

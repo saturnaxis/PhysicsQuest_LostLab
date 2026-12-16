@@ -16,7 +16,7 @@ const routeMap = $('routeMapDialog');
 const blueprintLayouts = {
     'coastal-signal-station': {
         approach:[0,2,'Entrance'], 'survey-office':[0,1,'Survey'], 'test-lab':[1,1,'Test lab'],
-        'launcher-passage':[2,1,'Passage'], launcher:[3,1,'Launcher'], ferry:[3,2,'Ferry'],
+        'launcher-passage':[2,1,'Passage'], launcher:[3,1,'Launcher / platform'], ferry:[3,2,'Ferry'],
         'roof-staircase':[1,0,'Roof stair'], 'roof-deck':[2,0,'Roof deck'], 'keeper-office':[-1,1,'Keeper office'], communications:[3,0,'Communications']
     }
 };

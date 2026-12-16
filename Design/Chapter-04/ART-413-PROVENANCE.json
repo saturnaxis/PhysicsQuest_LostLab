@@ -1,0 +1,51 @@
+{
+  "version": "0.4.13",
+  "assets": [
+    {
+      "asset": "src/assets/launcher-interior-413.webp",
+      "nativeDimensions": [
+        627,
+        627
+      ],
+      "sha256": "b3355cc938f5685dd91d00f66d20a1decb2e4cf768256120b3942d61dbdc3779",
+      "origin": "OpenAI image generation; square crop of 2\u00d72 station contact sheet"
+    },
+    {
+      "asset": "src/assets/communications-room-413.webp",
+      "nativeDimensions": [
+        627,
+        627
+      ],
+      "sha256": "8322901cc4711c636453ae7d33c55d5874585da43fdddd5bb9cc92c117d19fd3",
+      "origin": "OpenAI image generation; square crop of 2\u00d72 station contact sheet"
+    },
+    {
+      "asset": "src/assets/launcher-hall-413.webp",
+      "nativeDimensions": [
+        627,
+        627
+      ],
+      "sha256": "a21e2cb6b858dc8e3c4e29ae3bf8967b3bb9985883165ac5e1a5452a30af02f5",
+      "origin": "OpenAI image generation; square crop of 2\u00d72 station contact sheet"
+    },
+    {
+      "asset": "src/assets/launcher-console-413.webp",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "6b25150b08f5a0e58f9144b51e34d693bc2627a6c6a218e8cd1ac416437b53c1",
+      "origin": "OpenAI image generation; matched console scene; generated from preceding console photo"
+    },
+    {
+      "asset": "src/assets/launcher-console-released-413.webp",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "b554bd8e919a20e30004e28eb365a9bcac3bfb869a514f37d7e977b5dbd2bdf7",
+      "origin": "OpenAI image generation; matched console scene; generated from preceding console photo"
+    }
+  ],
+  "registration": "Manually inspected native crops; normalized hotspot regions; browser check pending."
+}

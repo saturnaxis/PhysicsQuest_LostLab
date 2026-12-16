@@ -305,6 +305,11 @@
     "assets/keeper-door-410.webp": "image/webp",
     "assets/keeper-office-410.webp": "image/webp",
     "assets/keeper-drawer-410.webp": "image/webp",
-    "assets/keeper-cabinet-410.webp": "image/webp"
+    "assets/keeper-cabinet-410.webp": "image/webp",
+    "assets/launcher-interior-413.webp": "image/webp",
+    "assets/communications-room-413.webp": "image/webp",
+    "assets/launcher-hall-413.webp": "image/webp",
+    "assets/launcher-console-413.webp": "image/webp",
+    "assets/launcher-console-released-413.webp": "image/webp"
   }
 }

@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.12 — Interactive Station Mechanisms. Next v0.4.13. See delivery records.
+Current v0.4.13 — Launcher Navigation and Illustrated Scientific References. Next v0.4.14. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -21,7 +21,7 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 | 0.4.10 | Optional Keeper’s Office, hidden records and independently attributable lore. |
 | 0.4.11 | Room accessibility, checkpoint compatibility, route map, chapter menu cleanup; communications records and optional brass-loupe discoveries. |
 | 0.4.12 | Interactive levers and mechanical apparatus consistency. |
-| 0.4.13 | Handbook typography, Da Vinci-style diagrams, colored book edges and equation overflow. |
+| 0.4.13 | Delivered: handbook typography, bound edges, ink sketches and equations; launcher spatial continuity and persistent door release feedback. Browser acceptance pending. |
 | 0.4.14 | Photorealistic rotor apparatus and optional projectile apex detector. |
 | 0.4.15 | Eastern Island return journey and investigation persistence. |
 | 0.4.16 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
@@ -93,3 +93,7 @@ Optional western branch, three separate provenance records, physical drawer insp
 
 ### Reconstruction record (2026-12-16)
 Rebuilt v0.4.09 and v0.4.10 sequentially from v0.4.08 using retained release handoffs. Original v0.4.09/10 source and original 0.4.10 art are unavailable. See RELEASE-0409.md and RELEASE-0410.md for exact reconstructed scope. The next numbered releases remain as planned: .11 communications/loupe, .12 optional apex detector, .13 UX audit, .14 Unit 1 acceptance.
+
+### Delivery record — v0.4.13
+
+See RELEASE-0413.md. Next: photographic rotor controls and optional projectile apex detector (existing calculus contract); island return still 0.4.15. No changes to scientific models.

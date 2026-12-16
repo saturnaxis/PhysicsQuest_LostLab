@@ -1,5 +1,6 @@
 'use strict';
-const launchViews = ['Research desk', 'Launch window', 'Drafting table'];
+const launchViews = ['Launcher room · research desk and communications door', 'Coastal platform · launch window', 'Drafting table'];
+function launchRelayReleased(){return Boolean(state.done[2]);}
 function launchOutcome(result) {
     if (result.success)
         return { kind: 'hit', text: 'Capsule received. The return lamp answers; the dispatch keeper releases.' };
@@ -11,12 +12,13 @@ function launchOutcome(result) {
         text: `Capsule passed ${fmt(Math.abs(result.error))} m ${result.error > 0 ? 'above' : 'below'} the opening.` };
 }
 function launchWindowMessage(result) {return launchOutcome(result).text;}
-const receiverLight = {x: 75.5, y: 24.7};
+const receiverLight = {x: 68.4, y: 24.6};
 const launcherMuzzle = {x: 52.5, y: 34};
 function paintLaunchWindow(result, progress) {
     const trace = $('windowTrace');
     if (!trace)
         return;
+    if (progress === 1) {trace.setAttribute('points','');$('windowCapsule').setAttribute('visibility','hidden');$('windowImpact').setAttribute('visibility','hidden');return;}
     const points = result.samples.slice(0, Math.floor(progress * (result.samples.length - 1)) + 1);
     const projected = points.map(sample => {
         const fraction = sample.x / s.dx;
@@ -37,10 +39,10 @@ function paintLaunchWindow(result, progress) {
     impact.setAttribute('visibility', outcome ? 'visible' : 'hidden');
 }
 function launchScene() {
-    return `<div class="scene lab-scene launch-scene" data-facing="${launchFacing}">
+    return `<div class="scene lab-scene launch-scene" data-facing="${launchFacing}" data-relay="${launchRelayReleased()?'released':'locked'}">
     <div class="lab-art" role="img" aria-label="${launchViews[launchFacing]}"></div>
     ${launchFacing === 1 ? `<svg class="launch-window-flight" viewBox="0 0 100 100" aria-hidden="true">
-      <defs><clipPath id="windowOpening"><rect x="15.4" y="12.5" width="69" height="47.6" rx="3"/></clipPath></defs>
+      <defs><clipPath id="windowOpening"><rect x="15.4" y="12.5" width="58.5" height="47.6" rx="3"/></clipPath></defs>
       <g clip-path="url(#windowOpening)">
         <polyline id="windowTrace" fill="none" stroke="#ffdc96" stroke-width=".35" stroke-dasharray="1 .7"/>
         <circle id="windowCapsule" r=".72" fill="#fff3c8" stroke="#674422" stroke-width=".25" visibility="hidden"/>
@@ -50,9 +52,10 @@ function launchScene() {
           <circle class="window-hit" r="1.2" stroke="#d3ffc8"/>
         </g>
       </g>
-      ${state.done[2] ? `<circle class="station-beacon" cx="${receiverLight.x}" cy="${receiverLight.y}" r=".65" fill="#d3ffc8"/>` : ''}
+      ${launchRelayReleased() ? `<circle class="station-beacon" cx="${receiverLight.x}" cy="${receiverLight.y}" r=".65" fill="#d3ffc8"/>` : ''}
     </svg>
-    ${state.done[2] ? '<button type="button" id="next" class="discovery-target station-direction launch-exit" data-cursor="forward" aria-label="Follow the rear passage to the ferry"><i class="ferry-release-jewel" aria-hidden="true"></i><span aria-hidden="true">›</span></button>' : ''}
+    <div class="sr launch-door-witness" role="status">${launchRelayReleased()?'Receiver signal returned. Rear stair door released.':'Rear stair door locked.'}</div>
+    ${launchRelayReleased() ? '<button type="button" id="next" class="discovery-target station-direction launch-exit" data-cursor="forward" aria-label="Enter the released rear stairway to the ferry"></button>' : ''}
     <p id="windowOutcome" class="sr" role="status">${state.lastLaunch?.result ? launchWindowMessage(state.lastLaunch.result) : ''}</p>` : ''}
     ${launchFacing===0?`<button type="button" id="communicationsDoor" class="discovery-target station-direction communications-door" data-cursor="forward" aria-label="Enter communications room"><span aria-hidden="true">↑</span></button><button type="button" id="dispatchFolio" class="discovery-target dispatch-folio" data-cursor="book" aria-label="Inspect the closed expedition folio"></button>`:''}
     <button type="button" class="discovery-target launch-memo" data-launch-clue="parameters" aria-label="Read scribbled launch parameters" ${launchFacing === 0 ? '' : 'hidden'}></button>
@@ -61,7 +64,7 @@ function launchScene() {
     <button type="button" class="discovery-target launch-sticky" data-launch-clue="sticky" aria-label="Read substitution note" ${launchFacing === 2 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-chart" data-launch-clue="chart" aria-label="Read receiver chart" ${launchFacing === 2 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-sheet" data-launch-clue="sheet" aria-label="Open Vale’s drafting ledger" ${launchFacing === 2 ? '' : 'hidden'}></button>
-    <button type="button" class="discovery-target station-direction lab-turn lab-left" data-cursor="left" data-launch-turn="-1" ${launchFacing === 0 ? 'disabled' : ''} aria-label="Turn left">‹</button>
+    <button type="button" class="discovery-target station-direction lab-turn lab-left" data-cursor="left" data-launch-turn="-1" ${launchFacing === 0 ? 'disabled' : ''} aria-label="${launchFacing===1?'Turn left into the launcher room':'Turn left to launch window'}">‹</button>
     <button type="button" class="discovery-target station-direction lab-turn lab-right" data-cursor="right" data-launch-turn="1" ${launchFacing === 2 ? 'disabled' : ''} aria-label="Turn right">›</button>
   </div>`;
 }
@@ -69,10 +72,10 @@ const launchClues = {
     book: ['Kinematics notebook', `<p class="station-handwritten">I take the muzzle as origin, with right and up positive. The horizontal component remains constant while gravity changes the vertical component. — M. Vale</p>
     <math display="block"><mi>x</mi><mo>=</mo><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi><mi>t</mi></math>
     <math display="block"><mi>y</mi><mo>=</mo><msub><mi>v</mi><mi>o</mi></msub><mi>sin</mi><mi>θ</mi><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></math>`],
-    sticky: ['Pencilled reminder', `<p class="station-handwritten">Both components share a single flight time. At the receiver plane, the horizontal equation fixes that interval for a chosen speed. Eliminating time leaves the trajectory relation below. — M. Vale</p>
+    sticky: ['Pencilled reminder', `<p class="station-handwritten">I use the same flight time in both equations. At the receiver plane the horizontal equation fixes the interval; substituting it gives the trajectory. — M. Vale</p>
     <math display="block"><mi>t</mi><mo>=</mo><mfrac><msub><mi>x</mi><mi>f</mi></msub><mrow><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi></mrow></mfrac></math>
-    <p>The speed is positive; the vertical velocity at arrival must be negative.</p>
-    <p>Trajectory relation</p>
+    <p class="station-handwritten">The speed is positive; arrival must be descending.</p>
+
     <math display="block"><mi>y</mi><mo>=</mo><mi>x</mi><mi>tan</mi><mi>θ</mi><mo>−</mo>
       <mfrac><mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow>
       <mrow><mn>2</mn><msup><mrow><mo>(</mo><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac>
@@ -105,17 +108,17 @@ function bindLaunchRoom() {
         if($('dispatchFolio'))$('dispatchFolio').onclick=openCoastalFolio407;
         if ($('next'))
             $('next').onclick = () => go(4,0);
-        if (launchFacing === 1 && state.lastLaunch?.result)
-            paintLaunchWindow(state.lastLaunch.result, 1);
+        // A settled trace stays on the console recorder, not painted across the real window.
         for (const button of document.querySelectorAll('[data-launch-turn]')) {
             button.onclick = () => {
                 launchFacing += Number(button.dataset.launchTurn);
+                document.querySelector('#room .room-head h2').textContent=['Launcher room','Coastal platform','Drafting table'][launchFacing];
                 save();
                 document.querySelector('.launch-scene').outerHTML = launchScene();
                 bindView();installStationBack();syncStationAudio();
                 sceneEntrance(Number(button.dataset.launchTurn) > 0 ? 'turn-right' : 'turn-left');
                 stationAmbient.cue('step');
-                document.querySelector(`[data-launch-turn="${button.dataset.launchTurn}"]`).focus({ preventScroll: true });
+                (document.querySelector(`[data-launch-turn="${button.dataset.launchTurn}"]:not(:disabled)`)||document.querySelector('.launch-scene button:not([hidden]):not(:disabled)'))?.focus({ preventScroll: true });
             };
         }
         for (const button of document.querySelectorAll('[data-launch-clue]')) {

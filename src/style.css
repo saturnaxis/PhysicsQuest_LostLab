@@ -3319,3 +3319,61 @@ body.show-hotspots .keeper-storage .discovery-target{outline:2px solid #ffdf92;o
 .station-grip-only .photo-actuator-grip:active .actuator-arm{transition:none}
 @media(prefers-reduced-motion:reduce){.station-grip-only .actuator-arm{transition:none}}
 #roofDialog .roof-range-console>.station-grip-only{grid-column:2;grid-row:3}
+
+/* 0.4.13 — full-height, bound scientific reference leaves, with no nested scrolling. */
+dialog.station-book-dialog{width:min(96vw,1160px);height:min(94dvh,820px);max-height:94dvh;box-sizing:border-box;padding:clamp(.45rem,1.3vw,1rem);overflow:hidden}
+dialog.station-book-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.45rem}
+.station-book-dialog .dialog-head{position:static;padding:0;margin:0}
+.station-book-spread{min-height:0;border:0;border-radius:7px;box-shadow:none;background:var(--station-book-skin,url(assets/paper/open-book.webp)) center/100% 100% no-repeat;gap:5%;padding:4% 7.5% 4.5%;overflow:hidden;box-sizing:border-box}
+.station-book-spread[data-binding=blue],.station-book-spread[data-binding=vale-blue]{--station-book-skin:url(assets/paper/open-book-blue.webp);background-color:transparent;border:0}
+.station-book-spread[data-binding=vale-red]{--station-book-skin:url(assets/paper/open-book-red.webp);background-color:transparent;border:0}
+.station-book-leaf{background:none;box-shadow:none!important;min-height:0;padding:0;overflow:visible;font:clamp(1.15rem,2vw,1.52rem)/1.32 Georgia,serif;gap:.3em;display:flex;flex-direction:column}
+.station-book-leaf h3{font-size:1.12em;line-height:1.15;margin:0 0 .15em;padding:0 0 .15em;border:0;color:#4b2d18}
+.station-book-leaf p{margin:0;line-height:1.35}
+.station-book-spread[data-author=Vale] .station-book-leaf :is(h3,p){font-family:ValeHand,Georgia,serif;font-size:1.12em;line-height:1.23}
+.station-book-leaf math{flex:none;font-size:1.16em;line-height:normal;min-height:0;max-width:100%;margin:.18em 0;padding:.12em 0;overflow:visible}
+.station-book-leaf footer{margin-top:auto;padding:.1em 0 0;font: .7em Georgia,serif}
+.station-book-diagram{height:auto;max-height:min(30dvh,220px);width:100%;margin:.25em 0;flex:none;filter:sepia(.72);color:#573922}
+.station-book-diagram .sketch-ink path{stroke-linecap:round;stroke-linejoin:round}
+.station-book-diagram text{font:italic 13px Georgia,serif;fill:#49331c}
+.station-book-nav{margin:0;gap:.35rem}
+.station-book-nav button{min-height:38px;padding:.35rem .7rem}
+.station-book-spread[data-single=true]{grid-template-columns:minmax(0,1fr);background:url(assets/paper/field-paper.webp) center/cover;border:6px solid #67492e;padding:clamp(.65rem,3vw,1.35rem);box-shadow:inset 0 0 10px #76502a66}
+.station-book-spread[data-single=true][data-binding=blue],.station-book-spread[data-single=true][data-binding=vale-blue]{border-color:#294c73}
+.station-book-spread[data-single=true][data-binding=vale-red]{border-color:#783b30}
+.station-book-spread[data-single=true] .station-book-leaf{max-width:40rem;width:100%;justify-self:center}
+@media(max-height:520px){dialog.station-book-dialog{height:96dvh;max-height:96dvh;gap:.25rem;padding:.35rem .6rem}.station-book-dialog .dialog-head h2{font-size:1.05rem}.station-book-dialog .dialog-head button{padding:.25rem .65rem;min-height:32px}.station-book-spread[data-single=true]{padding:.45rem .9rem}.station-book-leaf{font-size:1.02rem;line-height:1.2;gap:.16em}.station-book-leaf h3{margin:0}.station-book-leaf p{line-height:1.2}.station-book-leaf math{font-size:1.05em;margin:0;padding:.04em 0}.station-book-diagram{max-height:90px;margin:0}.station-book-nav button{min-height:32px;padding:.2rem .55rem}}
+@media(max-width:700px) and (min-height:521px){.station-book-leaf{font-size:1.19rem}.station-book-spread[data-single=true]{padding:1rem}.station-book-leaf math{font-size:1.07em}.station-book-dialog .dialog-head h2{font-size:1.12rem}}
+/* Expose the existing optional calculation as a single live, bound ledger. */
+#launchDraft .station-draft-403{background:url(assets/paper/open-book-blue.webp) center/100% 100% no-repeat;color:#3c2b1c;border:0;padding:5% 7%;gap:6%;box-shadow:none}
+#launchDraft .station-draft-403 section+section{border:0;padding:0}
+#launchDraft .station-draft-403 :is(h3,p){font-family:ValeHand,Georgia,serif;color:#392818;font-size:1.16rem;line-height:1.3}
+#launchDraft math{color:#332517;font-size:1.05em;min-height:0;padding:.35rem 0;margin:.5rem 0}
+#launchDraft .station-receiver-section{max-height:155px;filter:sepia(.8)}
+#launchDraft .station-draft-403 :is(.digit-label,.digit-title,.digit-control label,#draftResult){color:#362617}
+@media(max-width:680px){#launchDraft .station-draft-403{background:url(assets/paper/field-paper.webp) center/cover;border:6px solid #294c73;padding:1rem;gap:1rem}}
+#launchClue.evidence-postit math{font-size:1.18rem;min-height:0;overflow:visible;margin:.45rem 0}
+#launchClue.evidence-postit{max-width:42rem;padding:clamp(1.9rem,5vw,3rem)}
+/* Register the three distinct interior plates and the physical departure door. */
+#room .launch-scene[data-facing="0"] .lab-art{background-image:url("assets/launcher-interior-413.webp")}
+#room .launch-scene[data-facing="1"] .lab-art{background-image:url("assets/launcher-console-413.webp")}
+#room .transition-scene[data-route="launcher"] .lab-art{background-image:url("assets/launcher-hall-413.webp")}
+#room .transition-scene[data-route="launcher"] .transition-door{--left:37%;--top:18%;--width:30%;--height:56%}
+#room .launch-scene .launch-memo{--left:0%;--top:62%;--width:41%;--height:29%}
+#room .launch-scene .dispatch-folio{--left:43%;--top:70%;--width:19%;--height:17%}
+#room .launch-scene .communications-door{--left:59%;--top:12%;--width:39%;--height:60%}
+#room .launch-scene .launch-controls{--left:14%;--top:67%;--width:65%;--height:22%}
+#room .launch-scene .station-direction.launch-exit{--left:82%;--top:21%;--width:17%;--height:65%;width:17%;height:65%;right:auto}
+#room .communications-scene .keeper-ledger{--left:0%;--top:70%;--width:35%;--height:16%}
+#room .communications-scene .keeper-desk{--left:53%;--top:44%;--width:30%;--height:18%}
+#room .communications-scene .keeper-cabinet{--left:85%;--top:42%;--width:15%;--height:22%}
+.station-book-spread:not([data-single=true])[data-binding]{background-image:var(--station-book-skin,url(assets/paper/open-book.webp))}
+
+#room .launch-scene[data-facing="1"][data-relay="released"] .lab-art{background-image:url("assets/launcher-console-released-413.webp")}
+
+/* Preserve access at extreme browser zoom; ordinary supported page sizes should fit without scrolling. */
+.station-book-spread{overflow:auto;scrollbar-width:thin}
+
+.station-book-leaf h3{order:-2}.station-book-leaf .station-book-diagram{order:-1}
+
+#launchDraft .station-draft-403 .digit-control>span,#launchDraft .station-draft-403 .digit-reels{color:#342718}

@@ -24,3 +24,16 @@ v0.4.01–03 runtime activation: coastal approach, reciprocal survey/lab/roof st
 v0.4.06: landing added as view 3 of ferry; back absent at endpoint, all other return targets bottom-centre.
 
 v0.4.11: Communications room north of launcher research desk, reciprocal return to that viewpoint. Optional, available after calibration. Island landing back returns to ferry helm view with existing completion intact; this is navigation/revisit, not a newly modeled westbound crossing.
+
+### v0.4.13 — physical launcher circulation
+
+```text
+                       Communications office
+                                 ↑ doorway / ↓ Back
+  Test lab → Indoor passage → Launcher room (left) ↔ Coastal platform ↔ Drafting table (right)
+                 ↑ bottom-centre Back from each launcher view     │
+                                        unlocked rear stairs ← lit green door
+                                                                  ↓
+                                                            Ferry dock → helm
+```
+The passage threshold leads inside to the console, left turns to the research desk and actual communications room door, right turns to the drafting table. The bottom-centre hotspot returns to the passage from any launcher view. The forward rear-stair door opens only after P3. Returning from the stairs restores the platform. All existing named locations and numeric viewpoints are unchanged.

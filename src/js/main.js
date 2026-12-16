@@ -70,7 +70,7 @@ function render() {
     $('chapterNotes').hidden=false;updateChrome();syncStationAudio();
     const i=state.room;
     const {scene,details,bind}=roomViews[currentLocation().room];
-    $('room').innerHTML=`<div class="room-head"><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1],'Eastern island · landing'][dockStep]:rooms[i][1]}</h2></div><div class="scene-frame">${scene()}</div><div class="room-content station-content${i===1?' survey-detail-host':''}">${details()}${stationBookDialog()}${state.done.every(Boolean)?`${i===4&&dockStep===3?'':'<div class="completion"><button id="completeJournal">Expedition record</button></div>'}${stationFinale()}`:''}</div>`;
+    $('room').innerHTML=`<div class="room-head"><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1],'Eastern island · landing'][dockStep]:(i===3?['Launcher room','Coastal platform','Drafting table'][launchFacing]:rooms[i][1])}</h2></div><div class="scene-frame">${scene()}</div><div class="room-content station-content${i===1?' survey-detail-host':''}">${details()}${stationBookDialog()}${state.done.every(Boolean)?`${i===4&&dockStep===3?'':'<div class="completion"><button id="completeJournal">Expedition record</button></div>'}${stationFinale()}`:''}</div>`;
     bindDigitReels();if($('stationFinale'))bindFinale();bind();installStationBack();
     // Dialogue closure stops the local effect, not the continuous environment/score.
     // The ferry lever starts a scene-level crossing and must survive its modal close.
