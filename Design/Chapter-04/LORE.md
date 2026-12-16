@@ -11,3 +11,18 @@ The author-only endgame arc is recorded in the root Story Bible. Chapter 4 still
 ### v0.4.03 implementation note
 
 v0.4.01–03: author-only endgame is established in ../STORY-BIBLE.md, not in this player-facing evidence plan. No new historical claim about guilt, survival, rescue or motive; the restored capsule receiver establishes present local operation only. Portrait and competing dispatch records remain scheduled for the narrative release.
+
+
+### v0.4.06 — Eastward crossing
+
+v0.4.06: eastern island landing confirms only physical crossing. No core and no living staff; subsequent Unit 2 path remains unopened.
+
+
+### v0.4.07 — Expedition folio
+
+v0.4.07: optional folio at actual closed research-desk book. `coastal-portrait-407` and `coastal-red-407` discovered on opening; `coastal-blue-407` and `coastal-manifest-407` visible only after successful current capsule arrival. `coastal-ack-407` records observed signal only. No duplicate discoveries; landing note conditioned on found evidence. No additional scientific gate.
+
+
+### v0.4.08 — Production and travel polish
+
+v0.4.08: no new story facts. The terminal landing remains a one-way Unit 1 endpoint with no new core or Unit 2 activity.

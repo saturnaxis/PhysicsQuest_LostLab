@@ -437,3 +437,18 @@ See EARLY-AUDIO-341.md for implementation, source level measurements, targeted t
 
 ### v0.4.00 — Chapter 4 design foundation
 See Chapter-04/RELEASE-0400.md. New design topology and contracts, narrow Harlan continuity edits, saved-progress-preserving physical entry. No new art or science.
+
+
+### Delivery record — v0.4.06
+
+Eastward Ferry and Island Landing. See `Design/Chapter-04/RELEASE-0406.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Delivery record — v0.4.07
+
+Expedition Folio and Unit 1 Climax. See `Design/Chapter-04/RELEASE-0407.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Delivery record — v0.4.08
+
+Production Scene and Travel Polish. See `Design/Chapter-04/RELEASE-0408.md` for implemented scope, actual tests and remaining limitations.

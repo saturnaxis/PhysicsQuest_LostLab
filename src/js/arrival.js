@@ -270,7 +270,7 @@ function showTitle(chapters = false) {
     const museumCampaign=moRead("campaign");
     const coastalCampaign=museumCampaign?.progress.railway?.phase==='coastal-path';
     ctState=null;ctInArrival=false;
-    clearTimeout(labAnimation);
+    clearTimeout(labAnimation);labAnimation=0;launchFlying=false;
     stationAmbient.clearRoom();
     menu.close();
     arrivalActive = false;

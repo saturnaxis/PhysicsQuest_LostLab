@@ -1,0 +1,112 @@
+[
+  {
+    "asset": "assets/test-lab-timer-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "test-lab.webp",
+    "treatment": "Exact native panel 0; lossless split, not a new high-resolution master",
+    "sha256": "cafa2973fcdddad19f3e0111a2cab0b4a5140dcfd4a83ff58162fe3982e734c9"
+  },
+  {
+    "asset": "assets/test-lab-reader-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "test-lab.webp",
+    "treatment": "Exact native panel 1; lossless split, not a new high-resolution master",
+    "sha256": "9d140729de948823edb540508474a35ce0e79ae7dcf2958b08199d198ec17f80"
+  },
+  {
+    "asset": "assets/test-lab-bench-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "test-lab.webp",
+    "treatment": "Exact native panel 2; lossless split, not a new high-resolution master",
+    "sha256": "d5e3912723c47b5d1c733dd892609e972743f445a66a7a863dbe4a200e176365"
+  },
+  {
+    "asset": "assets/launcher-room-desk-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "launcher-room.webp",
+    "treatment": "Exact native panel 0; lossless split, not a new high-resolution master",
+    "sha256": "ee473cc4a58ecabe9fd29cd7b18991da6c94bcc5e8dc6030bfd6485404b4cd9e"
+  },
+  {
+    "asset": "assets/launcher-room-console-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "launcher-room.webp",
+    "treatment": "Exact native panel 1; lossless split, not a new high-resolution master",
+    "sha256": "e726793b7942801e3f7adb5de1740e820d07c628fdc1138c2a7fc53c20db709d"
+  },
+  {
+    "asset": "assets/launcher-room-draft-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "launcher-room.webp",
+    "treatment": "Exact native panel 2; lossless split, not a new high-resolution master",
+    "sha256": "204a36f1d9cb290c769499062357d0f05fdfbbafa8ef0e3c7b9ffc84eb72863e"
+  },
+  {
+    "asset": "assets/ferry-room-stairs-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "ferry-room.webp",
+    "treatment": "Exact native panel 0; lossless split, not a new high-resolution master",
+    "sha256": "66ed25b83f719d73a9c43057e799909143b74e694e5d80e51e664bc3cb5e5402"
+  },
+  {
+    "asset": "assets/ferry-room-dock-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "ferry-room.webp",
+    "treatment": "Exact native panel 1; lossless split, not a new high-resolution master",
+    "sha256": "8a2d2dac76ee25d7beaed4494e9cba14fe2b1e8335bb57785c7d6e625e61f6da"
+  },
+  {
+    "asset": "assets/ferry-room-helm-408.webp",
+    "size": [
+      724,
+      724
+    ],
+    "source": "ferry-room.webp",
+    "treatment": "Exact native panel 2; lossless split, not a new high-resolution master",
+    "sha256": "49318812b51662ed62e9cc621500d680db492488cbca15e77dc7a41c3c12dbfc"
+  },
+  {
+    "asset": "assets/ferry-window-408.webp",
+    "size": [
+      478,
+      250
+    ],
+    "source": "ferry-room-helm-408.webp",
+    "treatment": "Existing windshield view cropped for independently moving scenic layer",
+    "sha256": "32049a95485f751f9441198e6f2760b61905710219062f4a7081799ad21ca329"
+  },
+  {
+    "asset": "assets/ferry-wheel-408.webp",
+    "size": [
+      216,
+      218
+    ],
+    "source": "ferry-room-helm-408.webp",
+    "treatment": "Circular brass helm face, transparent cropped artwork; dynamic pointer remains exact SVG",
+    "sha256": "2e0463ebb2b7ae07e011e6b22983cf294f73d8436a5e315bfc017138df2c6f04"
+  }
+]

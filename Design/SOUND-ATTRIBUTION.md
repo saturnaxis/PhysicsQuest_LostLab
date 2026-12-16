@@ -85,3 +85,8 @@ No new audio assets or encodings. Existing Museum `page-turn.mp3` (Beussa, Frees
 ### v0.4.05 — Station UX consistency
 
 No new sources or encodings in v0.4.05. Chapter 4 reuses existing recorded paper, step, mechanical detent, catch, unlock and relay cues. Timber and Tide remains the regional score with measured gain trim, and the existing protected summed bus is used. Prior distribution-rights limitations remain.
+
+
+### v0.4.08 — Production and travel polish
+
+v0.4.08: no new imported audio or encodings. Procedural ferry motor bed generated in code, existing coastal surf and recorded effects reused. Protected buses and pending distribution-rights checks unchanged.

@@ -2,7 +2,7 @@
 const launchViews = ['Research desk', 'Launch window', 'Drafting table'];
 function launchOutcome(result) {
     if (result.success)
-        return { kind: 'hit', text: 'Capsule received. Relay restored.' };
+        return { kind: 'hit', text: 'Capsule received. The return lamp answers; the dispatch keeper releases.' };
     if (!result.reached)
         return { kind: 'short', text: `Capsule landed ${fmt(s.dx - result.x)} m short of the receiver.` };
     if (result.vy - P.g * result.time >= 0)
@@ -54,6 +54,7 @@ function launchScene() {
     </svg>
     ${state.done[2] ? '<button type="button" id="next" class="discovery-target station-direction launch-exit" data-cursor="forward" aria-label="Follow the rear passage to the ferry"><i class="ferry-release-jewel" aria-hidden="true"></i><span aria-hidden="true">›</span></button>' : ''}
     <p id="windowOutcome" class="sr" role="status">${state.lastLaunch?.result ? launchWindowMessage(state.lastLaunch.result) : ''}</p>` : ''}
+    ${launchFacing===0?`<button type="button" id="dispatchFolio" class="discovery-target dispatch-folio" data-cursor="book" aria-label="Inspect the closed expedition folio"></button>`:''}
     <button type="button" class="discovery-target launch-memo" data-launch-clue="parameters" aria-label="Read scribbled launch parameters" ${launchFacing === 0 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-controls" data-cursor="operate" data-launch-clue="controls" aria-label="Inspect launcher console" ${launchFacing === 1 ? '' : 'hidden'}></button>
     <button type="button" class="discovery-target launch-book" data-cursor="book" data-launch-clue="book" aria-label="Read kinematics notebook" ${launchFacing === 2 ? '' : 'hidden'}></button>
@@ -79,9 +80,20 @@ const launchClues = {
     chart: ['Receiver cross-section', `<p>Survey Plate S-04 locates the lower edge of the opening. The receiver mouth is 0.6 m high. Its centre is the midway point. The latch is designed for descending arrival.</p>`]
 };
 function receiverDiagram403(){return `<svg class="station-receiver-section" viewBox="0 0 330 180" role="img" aria-label="Receiver cross section. Lower survey mark, opening centre and half height"><rect x="170" y="15" width="77" height="150" rx="3" fill="#8a7c59" stroke="#52412a" stroke-width="2"/><rect x="164" y="42" width="65" height="78" fill="#253d33" stroke="#d0b77d" stroke-width="2"/><path d="M45 120H164M45 81H229" stroke="#795e35" stroke-dasharray="5 4"/><circle cx="164" cy="120" r="4" fill="#88602d"/><circle cx="196" cy="81" r="4" fill="#e5c781"/><path d="M142 81V120M137 81H147M137 120H147" stroke="#5f4930" stroke-width="1.4"/><text x="135" y="103" font-size="12" text-anchor="end" fill="#523c22">0.3 m</text><text x="15" y="135" font-size="11" fill="#523c22">Survey mark (lower edge)</text><text x="15" y="71" font-size="11" fill="#523c22">Opening centre</text><text x="249" y="84" font-size="11" fill="#523c22">Receiver</text><text x="249" y="98" font-size="11" fill="#523c22">mouth</text></svg>`;}
+// Author-facing endgame is deliberately absent. These are distinct contemporary records.
+const coastalDispatch407=Object.freeze({
+ portrait:{id:'coastal-portrait-407',title:'Expedition personnel photograph',text:'Director Harlan · expedition director. Coastal Signal Station archive.'},
+ directive:{id:'coastal-red-407',title:'Director’s dispatch copy',text:'The eastern station must not be cut off while the work there remains unfinished. Retain the connection if the relay can be made serviceable. Independent amendments are not to supersede the authorised record until their instruments have been checked. — Director Harlan'},
+ vale:{id:'coastal-blue-407',title:'Vale’s shipment margin',text:'I authorised a separate consignment east. I have retained the shipping copy rather than attach it to the Director’s demonstration file. The recorded disagreement over the instruments is not resolved by a successful delivery. — M. Vale'},
+ manifest:{id:'coastal-manifest-407',title:'Eastern consignment · torn register',text:'Origin: Instrument House. Destination: Eastern station. Authority: M. Vale. Contents: [paper missing]. The receipt portion of the register is absent.'},
+ ack:{id:'coastal-ack-407',title:'Current receiver acknowledgment',text:'A descending capsule reached the receiver; its lamp returned a signal. The station’s dispatch keeper released. This verifies the present relay, not the historical demonstration or the contents of the shipment.'}
+});
+function noteCoastalSignal407(){if(state.done[2]&&state.lastLaunch?.result?.success)record(coastalDispatch407.ack.id,coastalDispatch407.ack.title,coastalDispatch407.ack.text);}
+function coastalFolio407(){const d=coastalDispatch407,unsealed=state.done[2]&&state.lastLaunch?.result?.success;return `<dialog id="coastalFolio" class="survey-detail coastal-folio" aria-labelledby="coastalFolioTitle"><div class="dialog-head"><h2 id="coastalFolioTitle">Expedition folio</h2><button id="closeCoastalFolio" type="button" autofocus>Close</button></div><div class="coastal-folio-leaf"><figure class="coastal-portrait"><img src="assets/harlan-portrait-407.webp" alt="Archival portrait of a woman in formal expedition clothing"><figcaption><strong>Director Harlan</strong><br>Expedition director<br><small>Coastal Signal Station archive</small></figcaption></figure><section class="coastal-letter coastal-letter-red"><h3>${d.directive.title}</h3><p>${d.directive.text}</p></section>${unsealed?`<section class="coastal-letter coastal-letter-blue"><h3>${d.vale.title}</h3><p>${d.vale.text}</p></section><section class="coastal-letter coastal-manifest"><h3>${d.manifest.title}</h3><p>Origin: Instrument House<br>Destination: Eastern station<br>Authority: M. Vale<br>Contents: <span class="coastal-torn" role="img" aria-label="paper missing"></span></p><p class="coastal-manifest-foot">The receipt portion of the register is absent.</p></section>`:`<section class="coastal-letter coastal-sealed"><span class="coastal-seal" aria-hidden="true">◆</span><p>The inner dispatch leaves are held by the receiver keeper.</p></section>`}</div></dialog>`;}
+function openCoastalFolio407(){const d=coastalDispatch407;for(const leaf of [d.portrait,d.directive,...(state.done[2]&&state.lastLaunch?.result?.success?[d.vale,d.manifest]:[])])record(leaf.id,leaf.title,leaf.text);noteCoastalSignal407();stationAmbient.cue('paper');$('coastalFolio').showModal();}
 function launchDetails() {
     const plan = state.launchPlan?.centre !== undefined ? state.launchPlan : null;
-    return `<dialog id="launchEvidence" class="survey-detail" aria-labelledby="launchTitle"><div class="dialog-head"><h2 id="launchTitle"></h2><button type="button" id="closeLaunchEvidence" autofocus>Close</button></div><div class="survey-evidence" id="launchClue"></div></dialog>
+    return `${coastalFolio407()}<dialog id="launchEvidence" class="survey-detail" aria-labelledby="launchTitle"><div class="dialog-head"><h2 id="launchTitle"></h2><button type="button" id="closeLaunchEvidence" autofocus>Close</button></div><div class="survey-evidence" id="launchClue"></div></dialog>
     <dialog id="launchDraft" class="survey-detail" aria-labelledby="launchDraftTitle"><div class="dialog-head"><h2 id="launchDraftTitle">Vale’s drafting ledger</h2><button type="button" id="closeLaunchDraft" autofocus>Close</button></div><form class="survey-evidence station-draft-403" id="launchWorksheet" novalidate>
     <section><h3>Receiver cross-section</h3>${receiverDiagram403()}<p class="station-handwritten">Reference: muzzle origin; surveyed lower edge; fixed elevation ${s.angle}°. The receiver centre, not the surveyed lower edge, is the aiming point.</p><math display="block"><mi>y</mi><mo>=</mo><mi>x</mi><mi>tan</mi><mi>θ</mi><mo>−</mo><mfrac><mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mrow><mo>(</mo><msub><mi>v</mi><mi>o</mi></msub><mi>cos</mi><mi>θ</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></math><p class="station-handwritten">I retain unrounded working values; the speed register reads in 0.1 m/s detents. — M. Vale</p></section>
     <section><h3>Optional calculation ledger</h3>${digitReels('draftX','Horizontal displacement (m)',2,0,plan?.x??'')}${digitReels('draftCentre','Opening centre (m)',2,1,plan?.centre??'')}${digitReels('draftDial','Predicted speed (m/s)',2,1,plan?.speed??'')}<button type="button" id="saveLaunchPlan">File prediction in Journal</button><div id="draftResult" role="status"></div></section></form></dialog>
@@ -89,6 +101,7 @@ function launchDetails() {
 }
 function bindLaunchRoom() {
     function bindView() {
+        if($('dispatchFolio'))$('dispatchFolio').onclick=openCoastalFolio407;
         if ($('next'))
             $('next').onclick = () => go(4,0);
         if (launchFacing === 1 && state.lastLaunch?.result)
@@ -128,6 +141,7 @@ function bindLaunchRoom() {
         }
     }
     bindView();
+    $('closeCoastalFolio').onclick=()=> $('coastalFolio').close();
     for (const name of ['Evidence', 'Draft', 'Control'])
         $('closeLaunch' + name).onclick = () => $('launch' + name).close();
     $('launchControl').addEventListener('close',()=>{if(!launchFlying&&state.done[2])$('next')?.focus();});

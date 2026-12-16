@@ -40,3 +40,18 @@ v0.4.04 presentation amendment: P1, P2b, P3 show out-of-range drafts and prevent
 ### v0.4.05 — Station UX consistency
 
 Presentation correction only: the launcher equation is y = x tan(theta) − gx²/[2(v_o cos(theta))²]. Use letter o subscript per creator direction; numerical solver, seeds, resolution, tolerances and acceptance remain identical. Roof specification IDs are both collected from the same physical plate.
+
+
+### v0.4.06 — Eastward crossing
+
+v0.4.06 eastbound crossing rotates legacy model clockwise; positive signed heading south of east, north negative. Same magnitudes, drift tolerance and acceptance. Explicit new world components accompany historical legacy fields.
+
+
+### v0.4.07 — Expedition folio
+
+v0.4.07 folio is optional; current successful P3 adds an acknowledgment and allows access to inner documents. No change to P3/P4 dependencies or science.
+
+
+### v0.4.08 — Production and travel polish
+
+v0.4.08: scenic animation, engine bed and clock presentation do not change the eastCrossing model or drift tolerance. Travel completion commits exactly once; cancellation before completion leaves previous committed state intact.

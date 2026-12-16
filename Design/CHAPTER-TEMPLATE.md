@@ -73,3 +73,13 @@ For every bounded register include intermediate illegal combinations in actual U
 ### v0.4.05 — Station UX consistency
 
 Include a source-art visual registration audit for every scene and saved alias before hit-sampling. Validate object identity, extent, overlap and touch/keyboard route controls. No redundant room footer navigation. Verify actual mathematical typography and journal equivalent, media gain/continuity and cancellation. Distinguish technical passes from creator visual/listening approval.
+
+
+### v0.4.06 — Eastward crossing
+
+Audit Back alignment to scene center and bottom at all primary viewports; ensure object and forward targets remain unobstructed.
+
+
+### v0.4.08 — Production and travel polish
+
+Preserve source-resolution plates and document crop provenance; distinguish native source pixels from generated replacements. Test cinematics with normal/skip/reduced motion, interrupted retry and persisted arrival. Verify state-linked motion audio and no stale playback.

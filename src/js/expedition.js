@@ -39,6 +39,7 @@ function drawBlueprint(active, rooms, current, exits) {
     if (active.id==='instrument-house') {drawHouseFloorPlan(rooms,current);return;}
     const layout = blueprintLayouts[active.id];
     const wide = active.id === 'coastal-signal-station';
+    const island=wide&&state.done[3]&&state.lastFerry?.success;const atIsland=island&&state.room===4&&dockStep===3;
     const point = id => [77 + 144 * layout[id][0], 30 + 36 * layout[id][1]];
     const continuation = exits(current).some(id => layout[id][0] === 0 && !rooms.some(room => room.id === id));
     const lines = rooms.flatMap(({id}) => exits(id).filter(to => rooms.some(room => room.id === to)).map(to => {
@@ -50,17 +51,18 @@ function drawBlueprint(active, rooms, current, exits) {
         lines.push(`<path class="map-continuation" d="M${x} ${y}v29"/>`);
     }
     const height = Math.max(...rooms.map(room => point(room.id)[1]), 30) + 43;
-    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${wide?616:300} ${height}" width="${wide?444:300}" height="${height}">
+    if(island&&rooms.some(r=>r.id==='ferry'))lines.push(`<path stroke-dasharray="4 3" d="M${point('ferry').join(' ')}H672"/>`);
+    $('routeBlueprint').innerHTML = `<svg viewBox="0 0 ${island?750:wide?616:300} ${height}" width="${wide?444:300}" height="${height}">
       <g class="map-lines">${lines.join('')}</g>
       ${rooms.map(({id}) => {
         const [x, y] = point(id);
         const stair = id.includes('stair');
         return `<g transform="translate(${x} ${y})" class="map-mark">
           <rect x="-63" y="-12" width="126" height="24" rx="${stair ? 2 : 9}"/>
-          ${id === current ? '<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>' : ''}
+          ${id === current && !atIsland ? '<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>' : ''}
           <text y="4" text-anchor="middle">${stair ? '↗ ' : ''}${esc(layout[id][2])}</text>
         </g>`;
-      }).join('')}</svg>`;
+      }).join('')}${island&&rooms.some(r=>r.id==='ferry')?`<g transform="translate(672 ${point('ferry')[1]})" class="map-mark"><rect x="-63" y="-12" width="126" height="24" rx="9"/>${atIsland?'<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>':''}<text y="4" text-anchor="middle">Island landing</text></g>`:''}</svg>`;
 }
 $('routeMapButton').onclick = () => {
     if(moState){moMap();return;}
@@ -78,12 +80,13 @@ $('routeMapButton').onclick = () => {
         const item = document.createElement('li');
         const names = exits(room.id).filter(id => visited.has(id)).map(id => active.rooms.find(destination => destination.id === id).title);
         item.textContent = names.length ? `${room.title} → ${names.join(', ')}` : room.title;
-        if (room.id === current) {
+        if (room.id === current && !(active.id===station.id&&state.room===4&&dockStep===3)) {
             item.setAttribute('aria-current', 'location');
             item.append(' (current location)');
         }
         return item;
     }));
+    if(active.id===station.id&&state.done[3]&&state.lastFerry?.success){const item=document.createElement('li');item.textContent='Eastern island landing'+(state.room===4&&dockStep===3?' (current location)':'');$('routeMap').append(item);}
     routeMap.showModal();
 };
 $('closeRouteMap').onclick = () => routeMap.close();

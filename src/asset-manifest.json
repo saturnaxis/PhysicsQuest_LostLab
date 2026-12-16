@@ -1,15 +1,12 @@
 {
   "version": 1,
   "assets": {
-    "assets/ferry-room.webp": "image/webp",
     "assets/lab-staircase.webp": "image/webp",
     "assets/launcher-passage.webp": "image/webp",
-    "assets/launcher-room.webp": "image/webp",
     "assets/roof-climb.webp": "image/webp",
     "assets/roof-deck.webp": "image/webp",
     "assets/station-approach.webp": "image/webp",
     "assets/survey-office.webp": "image/webp",
-    "assets/test-lab.webp": "image/webp",
     "assets/audio/coastal-surf.mp3": "audio/mpeg",
     "assets/audio/lab-room-tone.mp3": "audio/mpeg",
     "assets/audio/river-flow.mp3": "audio/mpeg",
@@ -291,6 +288,19 @@
     "assets/museum/recorder-base-338.webp": "image/webp",
     "assets/museum/recorder-closed-base-338.webp": "image/webp",
     "assets/museum/recorder-crank-338.webp": "image/webp",
-    "assets/museum/recorder-strip-338.webp": "image/webp"
+    "assets/museum/recorder-strip-338.webp": "image/webp",
+    "assets/island-landing-406.webp": "image/webp",
+    "assets/harlan-portrait-407.webp": "image/webp",
+    "assets/test-lab-timer-408.webp": "image/webp",
+    "assets/test-lab-reader-408.webp": "image/webp",
+    "assets/test-lab-bench-408.webp": "image/webp",
+    "assets/launcher-room-desk-408.webp": "image/webp",
+    "assets/launcher-room-console-408.webp": "image/webp",
+    "assets/launcher-room-draft-408.webp": "image/webp",
+    "assets/ferry-room-stairs-408.webp": "image/webp",
+    "assets/ferry-room-dock-408.webp": "image/webp",
+    "assets/ferry-room-helm-408.webp": "image/webp",
+    "assets/ferry-window-408.webp": "image/webp",
+    "assets/ferry-wheel-408.webp": "image/webp"
   }
 }

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.08 — Production Scene and Travel Polish
+
+Split and register individual native source panels, isolate the actual helm photograph, animate the forward view, add skippable crossing and quiet state-linked motor bed. Preserve model results and endgame reveal boundary.
+
+## 0.4.07 — Expedition Folio and Unit 1 Climax
+
+Add a physical archival folio with Director Harlan’s identified portrait and distinct contemporary dispatches. Current signal acknowledgment releases Vale’s eastern shipment records; no final-unit spoilers or new scientific gate.
+
+## 0.4.06 — Eastward Ferry and Island Landing
+
+Center every station Back target, rotate ferry reference frame without changing accepted heading settings, and persist the actual far-bank landing.
+
 ## 0.4.05 — Station UX, Scene Registration and Audio Consistency
 
 Audit all station views against physical props; consolidate the real roof plate, replace footer Back with scene directions, correct projectile notation, and remix the coastal soundscape with the protected mixer. Preserve science and defer eastward ferry to the next release.

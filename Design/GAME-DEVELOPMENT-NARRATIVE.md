@@ -303,3 +303,18 @@ Creator playtesting identified misplaced targets on the zoomed station approach 
 ### v0.4.05 — Station UX consistency
 
 The full station UX review demonstrated why mathematical hit testing does not establish visual correspondence. The roof specification targets were consolidated on the actual photographed brass plate, preserving both records. Scene-local return and turn controls, manuscript notation and a protected coastal sound mix make Chapter 4 more consistent with the earlier adventure. No new physics or historical claims were introduced; no measured learning outcome inferred.
+
+
+### Delivery record — v0.4.06
+
+Eastward Ferry and Island Landing. See `Design/Chapter-04/RELEASE-0406.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Delivery record — v0.4.07
+
+Expedition Folio and Unit 1 Climax. See `Design/Chapter-04/RELEASE-0407.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Delivery record — v0.4.08
+
+Production Scene and Travel Polish. See `Design/Chapter-04/RELEASE-0408.md` for implemented scope, actual tests and remaining limitations.

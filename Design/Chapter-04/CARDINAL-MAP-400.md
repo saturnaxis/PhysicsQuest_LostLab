@@ -48,3 +48,8 @@ Approach canonical traversal 0/1 → 2 (bluff) → 4 (yard) → 6 (threshold) �
 ### v0.4.04 — Instrument interaction and registration
 
 Entrance targets use the same zoom transform as station-approach.webp: path [41,64,18,15]%, door [44.6,35.4,11,27.9]%, notice [35.2,42.3,7,7.9]%. Duty and datum evidence remain on the existing notice closeup rather than unregistered separate exterior hotspots. Lab navigation uses bottom-corner arrows to avoid interception of its exit and apparatus. No topology change.
+
+
+### v0.4.06 — Eastward crossing
+
+v0.4.06: ferry:island-landing now implemented at planned endpoint; successful crossing only, no reverse travel currently available. Earlier route IDs retained.

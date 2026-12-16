@@ -15,3 +15,8 @@ Register all zoomed approach hotspots to source-image percentages. The existing 
 ### v0.4.05 — Station UX consistency
 
 Physical object bounds are reviewed on the actual photograph; one roof plate exposes both specification records. All room navigation uses scene-local directions, not a footer Back button; modal Close remains. Retain prior compact apparatus layout and handwriting on Vale’s observations. Projectile denominator uses 2(v_o cos theta)^2. Use Chapter 3/0.3.41 protected audio routing and measured scene/view gains.
+
+
+### v0.4.08 — Production and travel polish
+
+The ferry is a first-person travel scene, with masked motion, model clock and a single skip action. Skip and reduced motion produce identical verified outcomes; interruption cancels uncommitted travel. Back remains centered and absent at one-way landing.

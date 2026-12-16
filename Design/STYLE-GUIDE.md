@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.05
+Last reviewed release: v0.4.08
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -595,3 +595,6 @@ When a scene zooms/crops, bind object targets to the same image-space transform.
 ### v0.4.05 — Station UX consistency
 
 Visually register every object target against the actual source photograph, including composite crops and each saved view. Test object existence and extent separately from hit samples; never attach a second target to blank railing/floor for a specification when one plate can present both records. Use in-scene backward/turn targets with directional cursors and touch/keyboard equivalents; no redundant room-footer Back control. Dialogs retain one clear Close action. Use grouped initial-speed expressions and proper subscripts in mathematical notes. Measure decoded audio and apply quiet protected mixes, not blanket gain.
+
+### Directional navigation (v0.4.06)
+All available backward scene navigation is bottom center; side corners are reserved for turning. No backward target at the one-way Unit 1 endpoint.

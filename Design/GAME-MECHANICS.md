@@ -230,3 +230,13 @@ An independent cylinder is not a bounded number stepper: permit all its intermed
 ### v0.4.05 — Station UX consistency
 
 A single physical prop may reveal multiple independent evidence IDs. A visible object must justify each object hotspot; a nine-point hit pass alone does not prove artwork correspondence. In-scene directional movement preserves the existing reciprocal routes and saves. Backward navigation is held during active physical trials; Close remains available where safe. Coastal audio uses the protected summed mixer, continuous score and state/view-specific beds with bounded cues.
+
+
+### v0.4.06 — Eastward crossing
+
+Backward navigation is always centred at bottom of the scene, not at left/right corners. One-way endpoint has no false return path.
+
+
+### v0.4.08 — Production and travel polish
+
+Ferry travel commits a verified result once, whether animation runs, is skipped or reduced-motion is selected. Returning to title before completion does not grant credit. Actual physical crossing is distinct from trial clock and decorative scenic movement.

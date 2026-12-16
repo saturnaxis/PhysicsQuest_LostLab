@@ -1,0 +1,5322 @@
+[
+  {
+    "room": 0,
+    "view": 0,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          40.999423963133644,
+          63.94934384619538,
+          17.999351958525345,
+          14.945725549495059
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 1,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.55826092363648,
+          66.34738961503646,
+          20.879700089297366,
+          17.34296060759896
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 2,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          37.757959545031966,
+          69.33778196408474,
+          24.479646623010176,
+          20.333123593237758
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 3,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          25.72579592901879,
+          38.04730410071194,
+          11.47775032823917,
+          12.911673871226206
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          35.23753888920603,
+          73.52433316411411,
+          29.519570495987736,
+          16.346233241180215
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 4,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          20.397312108559497,
+          35.64236663282282,
+          13.997259916492693,
+          15.745950971277583
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.19950417536535,
+          21.88790169178451,
+          21.998956158663884,
+          55.62460243675687
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 5,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.73670096188348,
+          32.63619599256251,
+          17.146648494585072,
+          19.288793762538532
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          36.76938751794102,
+          15.786978351152323,
+          26.94872893968554,
+          68.14014180775065
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 6,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.73670096188348,
+          32.63619599256251,
+          17.146648494585072,
+          19.288793762538532
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Enter Survey Office",
+        "rect": [
+          36.76938751794102,
+          15.786978351152323,
+          26.94872893968554,
+          68.14014180775065
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 1,
+    "view": 0,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Survey chart",
+        "rect": [
+          1.999608559498956,
+          49.00181044184567,
+          14.499608559498956,
+          23.924744336252875
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Survey handbook",
+        "label": "Survey handbook",
+        "rect": [
+          4.999021398747391,
+          13.113470665949015,
+          9.999673799582464,
+          19.936879189704946
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Technician\u2019s note",
+        "label": "Technician\u2019s note",
+        "rect": [
+          16.999934759916492,
+          48.006067426726034,
+          10.999478079331942,
+          16.944757058276654
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openSurvey",
+        "label": "Alignment console",
+        "rect": [
+          32.99843423799583,
+          50.99574301511963,
+          35.99947807933194,
+          38.87556882125557
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "surveyDoor",
+        "label": "Enter test laboratory",
+        "rect": [
+          76.99960855949895,
+          14.111660224103343,
+          20.999151878914404,
+          67.7863678622107
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Station entrance",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 0,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "Inspect Flight timer",
+        "label": "Inspect Flight timer",
+        "rect": [
+          9.99878360296801,
+          32.054494587033204,
+          80.99987836029679,
+          27.911446296071034
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "inspect",
+        "label": "Read test rig plate",
+        "rect": [
+          61.9997567205936,
+          23.082350079065808,
+          12.998418683858413,
+          8.969711713903418
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Motion handbook",
+        "label": "Inspect cabinet \u00b7 Motion handbook",
+        "rect": [
+          0.999878360296801,
+          63.95572314803552,
+          14.998175404452013,
+          19.936747354336458
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00182459554799,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 1,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "Inspect Certificate tabulator",
+        "label": "Inspect Certificate tabulator",
+        "rect": [
+          22.9996350808904,
+          32.054494587033204,
+          44.99939180148401,
+          27.911446296071034
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "labExit",
+        "label": "Door to coastal launch platform",
+        "rect": [
+          72.99841868385842,
+          14.110205571098405,
+          24.999391801484006,
+          63.80002432794064
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00182459554799,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 2,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "Inspect Speed calibration bench",
+        "label": "Inspect Speed calibration bench",
+        "rect": [
+          6.999148522077606,
+          34.049385719498844,
+          89.99878360296802,
+          25.91898795766938
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "label": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "rect": [
+          84.99939180148401,
+          63.95572314803552,
+          13.998297044155212,
+          19.936747354336458
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 3,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "openRoof",
+        "label": "Climb the stairs to the roof instrument deck",
+        "rect": [
+          24.999391801484006,
+          4.14304829096217,
+          49.99878360296801,
+          80.74686777764263
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00182459554799,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 0,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "dispatchFolio",
+        "label": "Inspect the closed expedition folio",
+        "rect": [
+          0.999878360296801,
+          34.049385719498844,
+          20.9998783602968,
+          28.908891862303854
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read scribbled launch parameters",
+        "label": "Read scribbled launch parameters",
+        "rect": [
+          23.999513441187204,
+          30.06203624863155,
+          58.99768884563922,
+          56.820338158374895
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00182459554799,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 1,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "next",
+        "label": "Follow the rear passage to the ferry",
+        "rect": [
+          88.99890524267121,
+          61.96083201556988,
+          10.998661963264809,
+          18.939301788103638
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect launcher console",
+        "label": "Inspect launcher console",
+        "rect": [
+          13.998297044155212,
+          67.94307261890282,
+          72.99841868385842,
+          19.936747354336458
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00182459554799,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 2,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "Read kinematics notebook",
+        "label": "Read kinematics notebook",
+        "rect": [
+          11.99854032356161,
+          32.054494587033204,
+          41.9997567205936,
+          25.91898795766938
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read substitution note",
+        "label": "Read substitution note",
+        "rect": [
+          60,
+          30.06203624863155,
+          26.999148522077604,
+          14.951952317236348
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read receiver chart",
+        "label": "Read receiver chart",
+        "rect": [
+          54.99817540445201,
+          47.00887969833353,
+          41.9997567205936,
+          22.926651258970928
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Open Vale\u2019s drafting ledger",
+        "label": "Open Vale\u2019s drafting ledger",
+        "rect": [
+          12.998418683858413,
+          58.970928110935404,
+          38.99768884563922,
+          22.926651258970928
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.88480720107043,
+          14.998175404452013,
+          12.95949397883469
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 0,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "openDock",
+        "label": "Walk down to departure dock",
+        "rect": [
+          38.99768884563922,
+          51.99367473543365,
+          33.998297044155215,
+          33.89368689940396
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Coastal platform",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 1,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read tide and ferry readings",
+        "rect": [
+          20,
+          69.93553095730447,
+          34.99817540445201,
+          16.94684344970198
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read navigation handbook",
+        "label": "Read navigation handbook",
+        "rect": [
+          57.99781048534241,
+          70.93297652353728,
+          35.99805376474882,
+          15.949397883469164
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read dockmaster\u2019s note",
+        "label": "Read dockmaster\u2019s note",
+        "rect": [
+          3.999513441187204,
+          19.095000608198514,
+          12.998418683858413,
+          18.939301788103638
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openDock",
+        "label": "Board ferry controls",
+        "rect": [
+          68.9989052426712,
+          25.077241211531444,
+          29.99878360296801,
+          36.88359080403844
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Rear stairs",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 2,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "openFerryHelm",
+        "label": "Inspect ferry helm",
+        "rect": [
+          37.99781048534241,
+          50.996229169200824,
+          52.998418683858404,
+          36.88359080403844
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Departure dock",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 3,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "landingLog",
+        "label": "Inspect the landing record",
+        "rect": [
+          77.99781048534241,
+          65.94818148643718,
+          20,
+          23.924096825203748
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 5,
+    "view": 0,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "Roof instrument specification plate",
+        "label": "Roof instrument specification plate",
+        "rect": [
+          12.198029436808175,
+          57.275270648339614,
+          15.599075538255686,
+          9.468434497019826
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Rotor controls",
+        "label": "Rotor controls",
+        "rect": [
+          37.99781048534241,
+          51.99367473543365,
+          23.999513441187204,
+          29.906337428536673
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Vale\u2019s roof log",
+        "label": "Vale\u2019s roof log",
+        "rect": [
+          74.99817540445201,
+          62.958277581802705,
+          18.997688845639217,
+          11.463325629485464
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Buoy sighting scope",
+        "label": "Buoy sighting scope",
+        "rect": [
+          14.197786157401776,
+          38.2362243036127,
+          13.499574261038802,
+          13.45578396788712
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Roof staircase",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 6,
+    "view": 0,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue up to the roof deck",
+        "rect": [
+          32.99841868385841,
+          8.13039776182946,
+          33.998297044155215,
+          54.827879819973234
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 7,
+    "view": 0,
+    "w": 1280,
+    "h": 720,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue to the launcher",
+        "rect": [
+          32.99841868385841,
+          21.08989174066415,
+          33.998297044155215,
+          54.827879819973234
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.99768884563922,
+          91.86960223817053,
+          21.999756720593602,
+          7.974698941734582
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 0,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          40.999002659574465,
+          63.953024485114454,
+          17.99867021276596,
+          14.950381489054006
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 1,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.558264109187434,
+          66.34738961503646,
+          20.87969690374641,
+          17.34296060759896
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 2,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          37.757959545031966,
+          69.33778196408474,
+          24.479646623010176,
+          20.333123593237758
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 3,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          25.72579592901879,
+          38.04730410071194,
+          11.47775032823917,
+          12.911673871226206
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          35.23753888920603,
+          73.52433316411411,
+          29.519570495987736,
+          16.346233241180215
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 4,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          20.397312108559497,
+          35.64236663282282,
+          13.997259916492693,
+          15.745950971277583
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.19950417536535,
+          21.88790169178451,
+          21.998956158663884,
+          55.62460243675687
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 5,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.73670096188348,
+          32.63619599256251,
+          17.146648494585072,
+          19.288793762538532
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          36.76938751794102,
+          15.786978351152323,
+          26.94872893968554,
+          68.14014180775065
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 6,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.73670096188348,
+          32.63619599256251,
+          17.146648494585072,
+          19.288793762538532
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Enter Survey Office",
+        "rect": [
+          36.76938751794102,
+          15.786978351152323,
+          26.94872893968554,
+          68.14014180775065
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 1,
+    "view": 0,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Survey chart",
+        "rect": [
+          1.999608559498956,
+          49.00181044184567,
+          14.499608559498956,
+          23.924744336252875
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Survey handbook",
+        "label": "Survey handbook",
+        "rect": [
+          4.999021398747391,
+          13.113470665949015,
+          9.999673799582464,
+          19.936879189704946
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Technician\u2019s note",
+        "label": "Technician\u2019s note",
+        "rect": [
+          16.999934759916492,
+          48.006067426726034,
+          10.999478079331942,
+          16.944757058276654
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openSurvey",
+        "label": "Alignment console",
+        "rect": [
+          32.99843423799583,
+          50.99574301511963,
+          35.99947807933194,
+          38.87556882125557
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "surveyDoor",
+        "label": "Enter test laboratory",
+        "rect": [
+          76.99960855949895,
+          14.111660224103343,
+          20.999151878914404,
+          67.7863678622107
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Station entrance",
+        "rect": [
+          38.99889091858037,
+          91.87013749571855,
+          21.998956158663884,
+          7.973283750061164
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 0,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "Inspect Flight timer",
+        "label": "Inspect Flight timer",
+        "rect": [
+          9.998415465061004,
+          32.050614573194196,
+          80.99916246010366,
+          27.917242003757615
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "inspect",
+        "label": "Read test rig plate",
+        "rect": [
+          61.998324920207345,
+          23.07761957579736,
+          12.999977363786586,
+          8.972994997396835
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Motion handbook",
+        "label": "Inspect cabinet \u00b7 Motion handbook",
+        "rect": [
+          0.998257011567105,
+          63.958621001878804,
+          14.998755008262219,
+          19.940240396586457
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00124499173778,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 1,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "Inspect Certificate tabulator",
+        "label": "Inspect Certificate tabulator",
+        "rect": [
+          22.998392828847592,
+          32.050614573194196,
+          44.99852864612808,
+          27.917242003757615
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "labExit",
+        "label": "Door to coastal launch platform",
+        "rect": [
+          72.9995246395183,
+          14.102360957059105,
+          24.999434094664643,
+          63.813749236027796
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00124499173778,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 2,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "Inspect Speed calibration bench",
+        "label": "Inspect Speed calibration bench",
+        "rect": [
+          6.999117187676846,
+          34.044864974986986,
+          89.99932091359757,
+          25.922991601964824
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "label": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "rect": [
+          84.99898137039636,
+          63.958621001878804,
+          13.998234375353691,
+          19.940240396586457
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 3,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "openRoof",
+        "label": "Climb the stairs to the roof instrument deck",
+        "rect": [
+          24.999434094664643,
+          4.131108948095163,
+          49.998868189329286,
+          80.76374584059577
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00124499173778,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 0,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "dispatchFolio",
+        "label": "Inspect the closed expedition folio",
+        "rect": [
+          0.998257011567105,
+          34.044864974986986,
+          20.999615184371958,
+          28.915499015324713
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read scribbled launch parameters",
+        "label": "Read scribbled launch parameters",
+        "rect": [
+          23.998913461756118,
+          30.056364171401405,
+          58.999026642823196,
+          56.832741019082334
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00124499173778,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 1,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "next",
+        "label": "Follow the rear passage to the ferry",
+        "rect": [
+          88.99880028068905,
+          61.96437060008601,
+          10.998936097969532,
+          18.944247006360776
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect launcher console",
+        "label": "Inspect launcher console",
+        "rect": [
+          13.998234375353691,
+          67.94712180546438,
+          72.9995246395183,
+          19.940240396586457
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00124499173778,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 2,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "Read kinematics notebook",
+        "label": "Read kinematics notebook",
+        "rect": [
+          11.999456730878059,
+          32.050614573194196,
+          41.999230368743916,
+          25.922991601964824
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read substitution note",
+        "label": "Read substitution note",
+        "rect": [
+          59.999547275731715,
+          30.056364171401405,
+          26.998211739140277,
+          14.955746202775199
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read receiver chart",
+        "label": "Read receiver chart",
+        "rect": [
+          54.9992077325305,
+          47.00862439731082,
+          41.999230368743916,
+          22.932747809946353
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Open Vale\u2019s drafting ledger",
+        "label": "Open Vale\u2019s drafting ledger",
+        "rect": [
+          12.999977363786586,
+          58.971863186726125,
+          38.99993209135976,
+          22.932747809946353
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.89363243316657,
+          14.998755008262219,
+          12.961495800982412
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 0,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "openDock",
+        "label": "Walk down to departure dock",
+        "rect": [
+          38.99993209135976,
+          51.99311859112208,
+          33.99959254815854,
+          33.89999320913598
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Coastal platform",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 1,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read tide and ferry readings",
+        "rect": [
+          19.999094551463433,
+          69.94137220725717,
+          34.997849559725644,
+          16.94999660456799
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read navigation handbook",
+        "label": "Read navigation handbook",
+        "rect": [
+          57.998506009914664,
+          70.93736559748285,
+          35.99837019263418,
+          15.951739593000882
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read dockmaster\u2019s note",
+        "label": "Read dockmaster\u2019s note",
+        "rect": [
+          3.9998189102926864,
+          19.089118772211787,
+          12.999977363786586,
+          18.944247006360776
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openDock",
+        "label": "Board ferry controls",
+        "rect": [
+          68.99970572922561,
+          25.07186997759015,
+          29.999773637865857,
+          36.89250062249587
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Rear stairs",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 2,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "openFerryHelm",
+        "label": "Inspect ferry helm",
+        "rect": [
+          37.999411458451235,
+          50.99486157955497,
+          52.99816646671345,
+          36.89250062249587
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Departure dock",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 3,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "landingLog",
+        "label": "Inspect the landing record",
+        "rect": [
+          77.99986418271952,
+          65.9528714036716,
+          19.999094551463433,
+          23.928741200172034
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 5,
+    "view": 0,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "Roof instrument specification plate",
+        "label": "Roof instrument specification plate",
+        "rect": [
+          12.198655408923194,
+          57.278674423342466,
+          15.598614663739049,
+          9.470991692509676
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Rotor controls",
+        "label": "Rotor controls",
+        "rect": [
+          37.999411458451235,
+          51.99311859112208,
+          23.998913461756118,
+          29.911492405550398
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Vale\u2019s roof log",
+        "label": "Vale\u2019s roof log",
+        "rect": [
+          74.99830228399394,
+          62.9603639903117,
+          18.998573918554904,
+          11.465242094302464
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Buoy sighting scope",
+        "label": "Buoy sighting scope",
+        "rect": [
+          14.19969667474025,
+          38.232564456617695,
+          13.497974058899429,
+          13.459492496095255
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Roof staircase",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 6,
+    "view": 0,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue up to the roof deck",
+        "rect": [
+          32.99907191525001,
+          8.119609751680738,
+          33.99959254815854,
+          54.83849061728954
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 7,
+    "view": 0,
+    "w": 1024,
+    "h": 768,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue to the launcher",
+        "rect": [
+          32.99907191525001,
+          21.083369174004574,
+          33.99959254815854,
+          54.83849061728954
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.99993209135976,
+          91.88039024831926,
+          21.997872195939063,
+          7.97473798582973
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 0,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          40.99922839506173,
+          63.94675925925925,
+          17.999614197530864,
+          14.94212962962963
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 1,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.55910388334298,
+          66.33764196325231,
+          20.87955050998264,
+          17.33287669994213
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 2,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          37.75895106939622,
+          69.3262622974537,
+          24.479479377652392,
+          20.321293583622683
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.998842592592595,
+          91.84606481481481,
+          21.99845679012346,
+          7.968749999999999
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 3,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          25.725847409095294,
+          38.05291069878472,
+          11.47746898509838,
+          12.907398365162038
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          35.23873034818673,
+          73.5103126808449,
+          29.51936698254244,
+          16.33830882884838
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.998842592592595,
+          91.84606481481481,
+          21.99845679012346,
+          7.968749999999999
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 4,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          20.397376543209877,
+          35.649074978298614,
+          13.996913580246915,
+          15.74074074074074
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.19753086419753,
+          21.89907497829861,
+          21.99845679012346,
+          55.59027777777777
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.998842592592595,
+          91.84606481481481,
+          21.99845679012346,
+          7.968749999999999
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 5,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.736790786554783,
+          32.64428032769097,
+          17.146214614679785,
+          19.282407407407405
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          36.766975308641975,
+          15.800526936848957,
+          26.948106553819446,
+          68.0980936686198
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.998842592592595,
+          91.84606481481481,
+          21.99845679012346,
+          7.968749999999999
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 6,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.736790786554783,
+          32.64428032769097,
+          17.146214614679785,
+          19.282407407407405
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Enter Survey Office",
+        "rect": [
+          36.766975308641975,
+          15.800526936848957,
+          26.948106553819446,
+          68.0980936686198
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.998842592592595,
+          91.84606481481481,
+          21.99845679012346,
+          7.968749999999999
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 1,
+    "view": 0,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Survey chart",
+        "rect": [
+          1.998456790123457,
+          49.00173611111111,
+          14.498456790123457,
+          23.90914351851852
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Survey handbook",
+        "label": "Survey handbook",
+        "rect": [
+          5,
+          13.136574074074073,
+          10,
+          19.92476851851852
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Technician\u2019s note",
+        "label": "Technician\u2019s note",
+        "rect": [
+          16.998456790123456,
+          48.00636574074074,
+          10.99922839506173,
+          16.93576388888889
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openSurvey",
+        "label": "Alignment console",
+        "rect": [
+          32.99961419753086,
+          50.995370370370374,
+          35.99922839506173,
+          38.854166666666664
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "surveyDoor",
+        "label": "Enter test laboratory",
+        "rect": [
+          76.99845679012346,
+          14.131944444444445,
+          20.999228395061728,
+          67.74594907407408
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Station entrance",
+        "rect": [
+          38.998842592592595,
+          91.84606481481481,
+          21.99845679012346,
+          7.968749999999999
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 0,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "Inspect Flight timer",
+        "label": "Inspect Flight timer",
+        "rect": [
+          10,
+          32.04282407407407,
+          80.99922839506173,
+          27.93016975308642
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "inspect",
+        "label": "Read test rig plate",
+        "rect": [
+          61.998456790123456,
+          23.065200617283953,
+          12.999614197530866,
+          8.977623456790123
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Motion handbook",
+        "label": "Inspect cabinet \u00b7 Motion handbook",
+        "rect": [
+          0.9992283950617284,
+          63.96412037037037,
+          15,
+          19.949845679012345
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 1,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "Inspect Certificate tabulator",
+        "label": "Inspect Certificate tabulator",
+        "rect": [
+          22.999614197530864,
+          32.04282407407407,
+          45,
+          27.93016975308642
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "labExit",
+        "label": "Door to coastal launch platform",
+        "rect": [
+          72.99961419753086,
+          14.087577160493828,
+          25,
+          63.84066358024691
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 2,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "Inspect Speed calibration bench",
+        "label": "Inspect Speed calibration bench",
+        "rect": [
+          6.998456790123457,
+          34.03935185185185,
+          90,
+          25.935570987654323
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "label": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "rect": [
+          85,
+          63.96412037037037,
+          13.998842592592592,
+          19.949845679012345
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 3,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "openRoof",
+        "label": "Climb the stairs to the roof instrument deck",
+        "rect": [
+          25,
+          4.112654320987654,
+          50,
+          80.79861111111111
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 0,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "dispatchFolio",
+        "label": "Inspect the closed expedition folio",
+        "rect": [
+          0.9992283950617284,
+          34.03935185185185,
+          20.999228395061728,
+          28.92746913580247
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read scribbled launch parameters",
+        "label": "Read scribbled launch parameters",
+        "rect": [
+          23.99884259259259,
+          30.048225308641975,
+          58.998842592592595,
+          56.857638888888886
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 1,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "next",
+        "label": "Follow the rear passage to the ferry",
+        "rect": [
+          88.9988425925926,
+          61.96952160493827,
+          10.99922839506173,
+          18.952546296296298
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect launcher console",
+        "label": "Inspect launcher console",
+        "rect": [
+          13.998842592592592,
+          67.95524691358025,
+          72.99961419753086,
+          19.949845679012345
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 2,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "Read kinematics notebook",
+        "label": "Read kinematics notebook",
+        "rect": [
+          11.998456790123457,
+          32.04282407407407,
+          41.998456790123456,
+          25.935570987654323
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read substitution note",
+        "label": "Read substitution note",
+        "rect": [
+          60,
+          30.048225308641975,
+          26.99845679012346,
+          14.96141975308642
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read receiver chart",
+        "label": "Read receiver chart",
+        "rect": [
+          55.00000000000001,
+          47.00617283950617,
+          41.998456790123456,
+          22.941743827160494
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Open Vale\u2019s drafting ledger",
+        "label": "Open Vale\u2019s drafting ledger",
+        "rect": [
+          12.999614197530866,
+          58.97762345679012,
+          38.998842592592595,
+          22.941743827160494
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.90972222222221,
+          15,
+          12.966820987654321
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 0,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "openDock",
+        "label": "Walk down to departure dock",
+        "rect": [
+          38.998842592592595,
+          51.9945987654321,
+          33.998842592592595,
+          33.9158950617284
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Coastal platform",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 1,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read tide and ferry readings",
+        "rect": [
+          20,
+          69.94984567901234,
+          35,
+          16.9579475308642
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read navigation handbook",
+        "label": "Read navigation handbook",
+        "rect": [
+          57.99961419753087,
+          70.9471450617284,
+          35.99922839506173,
+          15.958719135802468
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read dockmaster\u2019s note",
+        "label": "Read dockmaster\u2019s note",
+        "rect": [
+          3.9988425925925926,
+          19.076003086419753,
+          12.999614197530866,
+          18.952546296296298
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openDock",
+        "label": "Board ferry controls",
+        "rect": [
+          68.9988425925926,
+          25.061728395061728,
+          30,
+          36.907793209876544
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Rear stairs",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 2,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "openFerryHelm",
+        "label": "Inspect ferry helm",
+        "rect": [
+          37.99961419753086,
+          50.99729938271606,
+          52.99961419753087,
+          36.907793209876544
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Departure dock",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 3,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "landingLog",
+        "label": "Inspect the landing record",
+        "rect": [
+          77.99961419753086,
+          65.95871913580247,
+          20,
+          23.939043209876544
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 5,
+    "view": 0,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "Roof instrument specification plate",
+        "label": "Roof instrument specification plate",
+        "rect": [
+          12.199074074074074,
+          57.28009259259259,
+          15.599922839506172,
+          9.475308641975309
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Rotor controls",
+        "label": "Rotor controls",
+        "rect": [
+          37.99961419753086,
+          51.9945987654321,
+          23.99884259259259,
+          29.92476851851852
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Vale\u2019s roof log",
+        "label": "Vale\u2019s roof log",
+        "rect": [
+          75,
+          62.96682098765432,
+          18.998842592592595,
+          11.469907407407408
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Buoy sighting scope",
+        "label": "Buoy sighting scope",
+        "rect": [
+          14.19945987654321,
+          38.22723765432099,
+          13.49922839506173,
+          13.466435185185185
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Roof staircase",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 6,
+    "view": 0,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue up to the roof deck",
+        "rect": [
+          32.99961419753086,
+          8.101851851851851,
+          33.998842592592595,
+          54.863040123456784
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 7,
+    "view": 0,
+    "w": 820,
+    "h": 1180,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue to the launcher",
+        "rect": [
+          32.99961419753086,
+          21.07060185185185,
+          33.998842592592595,
+          54.863040123456784
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.998842592592595,
+          91.89814814814815,
+          21.99845679012346,
+          7.978395061728396
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 0,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          40.999177631578945,
+          63.88700425584407,
+          17.997532894736842,
+          14.876950595201382
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 1,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.55904508891859,
+          66.26766522235243,
+          20.877139442845394,
+          17.257274255227287
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 2,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          37.75888543379934,
+          69.24347938382779,
+          24.476639597039473,
+          20.232654736939494
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.996710526315795,
+          90.13137605625116,
+          21.998355263157894,
+          9.47387898599889
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 3,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          25.723680195055508,
+          38.096984287300316,
+          11.477303755910773,
+          12.846486037439092
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          35.2386474609375,
+          73.4096481218775,
+          29.51595908717105,
+          16.265448636896316
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.996710526315795,
+          90.13137605625116,
+          21.998355263157894,
+          9.47387898599889
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 4,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          20.394736842105264,
+          35.70190346866712,
+          13.99671052631579,
+          15.666440510701287
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.194078947368425,
+          22.021523526645286,
+          21.998355263157894,
+          55.35065659116142
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.996710526315795,
+          90.13137605625116,
+          21.998355263157894,
+          9.47387898599889
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 5,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.733552631578947,
+          32.70805545704064,
+          17.145972000925163,
+          19.19138962560908
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          36.76275152909128,
+          15.949585209399864,
+          26.947977166426814,
+          67.80455402300622
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.996710526315795,
+          90.13137605625116,
+          21.998355263157894,
+          9.47387898599889
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 6,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.733552631578947,
+          32.70805545704064,
+          17.145972000925163,
+          19.19138962560908
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Enter Survey Office",
+        "rect": [
+          36.76275152909128,
+          15.949585209399864,
+          26.947977166426814,
+          67.80455402300622
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.996710526315795,
+          90.13137605625116,
+          21.998355263157894,
+          9.47387898599889
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 1,
+    "view": 0,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Survey chart",
+        "rect": [
+          1.9983552631578947,
+          49.003885770677854,
+          14.498355263157894,
+          23.808055264294083
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Survey handbook",
+        "label": "Survey handbook",
+        "rect": [
+          5,
+          13.291802874236724,
+          10,
+          19.842102016900018
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Technician\u2019s note",
+        "label": "Technician\u2019s note",
+        "rect": [
+          16.998355263157894,
+          48.01085548633812,
+          10.999177631578947,
+          16.863011163880838
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openSurvey",
+        "label": "Alignment console",
+        "rect": [
+          32.99753289473684,
+          50.9899463393573,
+          35.99917763157895,
+          38.69117374946031
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "surveyDoor",
+        "label": "Enter test laboratory",
+        "rect": [
+          76.99835526315789,
+          14.278665268611606,
+          20.999177631578945,
+          67.45821254548818
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Station entrance",
+        "rect": [
+          38.996710526315795,
+          90.13137605625116,
+          21.998355263157894,
+          9.47387898599889
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 0,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "Inspect Flight timer",
+        "label": "Inspect Flight timer",
+        "rect": [
+          10,
+          32.09292763157895,
+          80.99917763157895,
+          27.84950657894737
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "inspect",
+        "label": "Read test rig plate",
+        "rect": [
+          61.99835526315789,
+          23.141447368421055,
+          12.997532894736844,
+          8.951480263157894
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Motion handbook",
+        "label": "Inspect cabinet \u00b7 Motion handbook",
+        "rect": [
+          0.9991776315789473,
+          63.922697368421055,
+          15,
+          19.893092105263158
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 1,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "Inspect Certificate tabulator",
+        "label": "Inspect Certificate tabulator",
+        "rect": [
+          22.997532894736842,
+          32.09292763157895,
+          45,
+          27.84950657894737
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "labExit",
+        "label": "Door to coastal launch platform",
+        "rect": [
+          72.99753289473684,
+          14.185855263157896,
+          25,
+          63.65953947368421
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 2,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "Inspect Speed calibration bench",
+        "label": "Inspect Speed calibration bench",
+        "rect": [
+          6.998355263157895,
+          34.083059210526315,
+          90,
+          25.859375
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "label": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "rect": [
+          85,
+          63.922697368421055,
+          13.99671052631579,
+          19.893092105263158
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 3,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "openRoof",
+        "label": "Climb the stairs to the roof instrument deck",
+        "rect": [
+          25,
+          4.239309210526316,
+          50,
+          80.57154605263158
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 0,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "dispatchFolio",
+        "label": "Inspect the closed expedition folio",
+        "rect": [
+          0.9991776315789473,
+          34.083059210526315,
+          20.999177631578945,
+          28.84457236842105
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read scribbled launch parameters",
+        "label": "Read scribbled launch parameters",
+        "rect": [
+          23.99671052631579,
+          30.102796052631582,
+          58.99671052631579,
+          56.69819078947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 1,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "next",
+        "label": "Follow the rear passage to the ferry",
+        "rect": [
+          88.9967105263158,
+          61.93667763157895,
+          10.999177631578947,
+          18.898026315789473
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect launcher console",
+        "label": "Inspect launcher console",
+        "rect": [
+          13.99671052631579,
+          67.9029605263158,
+          72.99753289473684,
+          19.893092105263158
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 2,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "Read kinematics notebook",
+        "label": "Read kinematics notebook",
+        "rect": [
+          11.998355263157896,
+          32.09292763157895,
+          41.99835526315789,
+          25.859375
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read substitution note",
+        "label": "Read substitution note",
+        "rect": [
+          60,
+          30.102796052631582,
+          26.998355263157897,
+          14.917763157894736
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read receiver chart",
+        "label": "Read receiver chart",
+        "rect": [
+          55.00000000000001,
+          47.014802631578945,
+          41.99835526315789,
+          22.87828947368421
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Open Vale\u2019s drafting ledger",
+        "label": "Open Vale\u2019s drafting ledger",
+        "rect": [
+          12.997532894736844,
+          58.9514802631579,
+          38.996710526315795,
+          22.87828947368421
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.8092105263158,
+          15,
+          12.927631578947368
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 0,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "openDock",
+        "label": "Walk down to departure dock",
+        "rect": [
+          38.996710526315795,
+          51.9860197368421,
+          33.99671052631579,
+          33.81990131578947
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Coastal platform",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 1,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read tide and ferry readings",
+        "rect": [
+          20,
+          69.89309210526315,
+          35,
+          16.907894736842106
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read navigation handbook",
+        "label": "Read navigation handbook",
+        "rect": [
+          57.99753289473685,
+          70.88815789473685,
+          35.99917763157895,
+          15.912828947368421
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read dockmaster\u2019s note",
+        "label": "Read dockmaster\u2019s note",
+        "rect": [
+          3.9967105263157894,
+          19.161184210526315,
+          12.997532894736844,
+          18.898026315789473
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openDock",
+        "label": "Board ferry controls",
+        "rect": [
+          68.99671052631578,
+          25.13157894736842,
+          30,
+          36.80509868421053
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Rear stairs",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 2,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "openFerryHelm",
+        "label": "Inspect ferry helm",
+        "rect": [
+          37.99753289473684,
+          50.990953947368425,
+          52.99753289473684,
+          36.80509868421053
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Departure dock",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 3,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "landingLog",
+        "label": "Inspect the landing record",
+        "rect": [
+          77.99753289473685,
+          65.91282894736842,
+          20,
+          23.873355263157894
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 5,
+    "view": 0,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "Roof instrument specification plate",
+        "label": "Roof instrument specification plate",
+        "rect": [
+          12.19983552631579,
+          57.26151315789474,
+          15.596217105263158,
+          9.449013157894736
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Rotor controls",
+        "label": "Rotor controls",
+        "rect": [
+          37.99753289473684,
+          51.9860197368421,
+          23.99671052631579,
+          29.839638157894736
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Vale\u2019s roof log",
+        "label": "Vale\u2019s roof log",
+        "rect": [
+          75,
+          62.92763157894738,
+          18.996710526315788,
+          11.439144736842104
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Buoy sighting scope",
+        "label": "Buoy sighting scope",
+        "rect": [
+          14.198190789473683,
+          38.260690789473685,
+          13.499177631578949,
+          13.425164473684212
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Roof staircase",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 6,
+    "view": 0,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue up to the roof deck",
+        "rect": [
+          32.99753289473684,
+          8.219572368421051,
+          33.99671052631579,
+          54.708059210526315
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 7,
+    "view": 0,
+    "w": 390,
+    "h": 844,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue to the launcher",
+        "rect": [
+          32.99753289473684,
+          21.151315789473685,
+          33.99671052631579,
+          54.708059210526315
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.996710526315795,
+          91.78042763157895,
+          21.998355263157894,
+          7.956414473684211
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 0,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          40.99782171581769,
+          63.88714339575217,
+          17.99597855227882,
+          14.873696116626869
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 1,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.55778857540781,
+          66.29008284752803,
+          20.876676024535477,
+          17.286231328813052
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 2,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          37.757417405427496,
+          69.27002539531625,
+          24.47609573589752,
+          20.266603908126502
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99989992327451,
+          91.7333867093675,
+          21.996864262601328,
+          7.946357085668534
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 3,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          25.72305434166194,
+          38.088063224016715,
+          11.477862194349001,
+          12.867891969825862
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          35.236878221219605,
+          73.44194691690853,
+          29.515297665710378,
+          16.290024206865493
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99989992327451,
+          91.7333867093675,
+          21.996864262601328,
+          7.946357085668534
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 4,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          20.39396870934383,
+          35.691350932308346,
+          13.99739800513727,
+          15.692554043234589
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          39.195049537979116,
+          21.980382157288332,
+          21.996864262601328,
+          55.43434259126051
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99989992327451,
+          91.7333867093675,
+          21.996864262601328,
+          7.946357085668534
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 5,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.732618184358008,
+          32.695467897755705,
+          17.146811253210796,
+          19.22337674827362
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Walk toward the station",
+        "rect": [
+          36.76394089635387,
+          15.899531148356186,
+          26.946153509357174,
+          67.9070844566278
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99989992327451,
+          91.7333867093675,
+          21.996864262601328,
+          7.946357085668534
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 0,
+    "view": 6,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read station notice",
+        "rect": [
+          13.732618184358008,
+          32.695467897755705,
+          17.146811253210796,
+          19.22337674827362
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "begin",
+        "label": "Enter Survey Office",
+        "rect": [
+          36.76394089635387,
+          15.899531148356186,
+          26.946153509357174,
+          67.9070844566278
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "approachBack",
+        "label": "Walk back toward the shuttle",
+        "rect": [
+          38.99989992327451,
+          91.7333867093675,
+          21.996864262601328,
+          7.946357085668534
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 1,
+    "view": 0,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Survey chart",
+        "rect": [
+          1.9981986189411882,
+          49.00420336269015,
+          14.497781632584983,
+          23.844075260208168
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Survey handbook",
+        "label": "Survey handbook",
+        "rect": [
+          4.997164492777796,
+          13.235588470776621,
+          9.997664876405244,
+          19.8708967173739
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Technician\u2019s note",
+        "label": "Technician\u2019s note",
+        "rect": [
+          16.999699769823533,
+          48.008406725380304,
+          10.998432131300664,
+          16.888510808646917
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openSurvey",
+        "label": "Alignment console",
+        "rect": [
+          32.99863228475164,
+          50.99079263410729,
+          35.997598158588254,
+          38.74599679743795
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "surveyDoor",
+        "label": "Enter test laboratory",
+        "rect": [
+          76.9990325916536,
+          14.226381104883906,
+          20.999432898555558,
+          67.5640512409928
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Station entrance",
+        "rect": [
+          38.99989992327451,
+          91.7333867093675,
+          21.996864262601328,
+          7.946357085668534
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 0,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "Inspect Flight timer",
+        "label": "Inspect Flight timer",
+        "rect": [
+          9.997498123592695,
+          32.11408556417313,
+          80.99574681010758,
+          27.815861896422316
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "inspect",
+        "label": "Read test rig plate",
+        "rect": [
+          61.99649737302977,
+          23.17237928446335,
+          12.999749812359267,
+          8.941706279709782
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Motion handbook",
+        "label": "Inspect cabinet \u00b7 Motion handbook",
+        "rect": [
+          0.9957468101075806,
+          63.90793094821115,
+          14.996247185389041,
+          19.869902426820115
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00375281461096,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 1,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "Inspect Certificate tabulator",
+        "label": "Inspect Certificate tabulator",
+        "rect": [
+          22.997247935951965,
+          32.11408556417313,
+          44.998749061796346,
+          27.815861896422316
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "labExit",
+        "label": "Door to coastal launch platform",
+        "rect": [
+          72.99974981235927,
+          14.225669251938955,
+          24.998749061796346,
+          63.58769076807606
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00375281461096,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 2,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "Inspect Speed calibration bench",
+        "label": "Inspect Speed calibration bench",
+        "rect": [
+          6.995246434826119,
+          34.10057543157368,
+          89.99749812359269,
+          25.82937202902177
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "label": "Inspect cabinet \u00b7 Technician\u2019s shift note",
+        "rect": [
+          84.99874906179635,
+          63.90793094821115,
+          13.995496622466849,
+          19.869902426820115
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 2,
+    "view": 3,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "openRoof",
+        "label": "Climb the stairs to the roof instrument deck",
+        "rect": [
+          24.998749061796346,
+          4.293219914936202,
+          49.99749812359269,
+          80.48036027020265
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00375281461096,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Survey office",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 0,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "dispatchFolio",
+        "label": "Inspect the closed expedition folio",
+        "rect": [
+          0.9957468101075806,
+          34.10057543157368,
+          20.99574681010758,
+          28.811608706529896
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read scribbled launch parameters",
+        "label": "Read scribbled launch parameters",
+        "rect": [
+          23.997998498874157,
+          30.12759569677258,
+          58.99924943707781,
+          56.632474355766824
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00375281461096,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 1,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "next",
+        "label": "Follow the rear passage to the ferry",
+        "rect": [
+          88.99674756067051,
+          61.92144108081061,
+          10.998248686514886,
+          18.874155616712535
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Inspect launcher console",
+        "label": "Inspect launcher console",
+        "rect": [
+          13.995496622466849,
+          67.88091068301226,
+          72.99974981235927,
+          19.869902426820115
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn right",
+        "label": "Turn right",
+        "rect": [
+          85.00375281461096,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 3,
+    "view": 2,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "Read kinematics notebook",
+        "label": "Read kinematics notebook",
+        "rect": [
+          11.998999249437079,
+          32.11408556417313,
+          41.996497373029776,
+          25.82937202902177
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read substitution note",
+        "label": "Read substitution note",
+        "rect": [
+          60,
+          30.12759569677258,
+          26.99524643482612,
+          14.901175881911433
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read receiver chart",
+        "label": "Read receiver chart",
+        "rect": [
+          54.996247185389045,
+          47.01526144608456,
+          41.996497373029776,
+          22.852139104328245
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Open Vale\u2019s drafting ledger",
+        "label": "Open Vale\u2019s drafting ledger",
+        "rect": [
+          12.999749812359267,
+          58.93920440330248,
+          38.99924943707781,
+          22.852139104328245
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Turn left",
+        "label": "Turn left",
+        "rect": [
+          0,
+          86.76507380535402,
+          14.996247185389041,
+          12.914686014510885
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Launcher passage",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 0,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "openDock",
+        "label": "Walk down to departure dock",
+        "rect": [
+          38.99924943707781,
+          51.98398799099324,
+          33.995496622466845,
+          33.78033525143858
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Coastal platform",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 1,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "inspect",
+        "label": "Read tide and ferry readings",
+        "rect": [
+          20,
+          69.86740055041281,
+          34.99624718538904,
+          16.887665749311985
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read navigation handbook",
+        "label": "Read navigation handbook",
+        "rect": [
+          57.998498874155615,
+          70.8631473605204,
+          35.99699774831123,
+          15.896922692019015
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Read dockmaster\u2019s note",
+        "label": "Read dockmaster\u2019s note",
+        "rect": [
+          3.9979984988741557,
+          19.194395796847637,
+          12.999749812359267,
+          18.874155616712535
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "openDock",
+        "label": "Board ferry controls",
+        "rect": [
+          68.9967475606705,
+          25.1588691518639,
+          29.997498123592692,
+          36.762571928946706
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Rear stairs",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 2,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "openFerryHelm",
+        "label": "Inspect ferry helm",
+        "rect": [
+          37.998498874155615,
+          50.993244933700275,
+          52.99974981235926,
+          36.762571928946706
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Departure dock",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 4,
+    "view": 3,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "landingLog",
+        "label": "Inspect the landing record",
+        "rect": [
+          77.99849887415562,
+          65.89442081561171,
+          20,
+          23.842882161621215
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 5,
+    "view": 0,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "Roof instrument specification plate",
+        "label": "Roof instrument specification plate",
+        "rect": [
+          12.199149362021517,
+          57.25293970477858,
+          15.596697523142355,
+          9.437077808356268
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Rotor controls",
+        "label": "Rotor controls",
+        "rect": [
+          37.998498874155615,
+          51.98398799099324,
+          23.997998498874157,
+          29.80735551663748
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Vale\u2019s roof log",
+        "label": "Vale\u2019s roof log",
+        "rect": [
+          74.99624718538904,
+          62.91218413810358,
+          18.999249437077808,
+          11.423567675756818
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "Buoy sighting scope",
+        "label": "Buoy sighting scope",
+        "rect": [
+          14.195646735051287,
+          38.27370527895922,
+          13.495121341005753,
+          13.41005754315737
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Roof staircase",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 6,
+    "view": 0,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue up to the roof deck",
+        "rect": [
+          32.99974981235927,
+          8.266199649737302,
+          33.995496622466845,
+          54.645984488366274
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  },
+  {
+    "room": 7,
+    "view": 0,
+    "w": 844,
+    "h": 390,
+    "targets": [
+      {
+        "id": "continueRoute",
+        "label": "Continue to the launcher",
+        "rect": [
+          32.99974981235927,
+          21.180885664248187,
+          33.995496622466845,
+          54.645984488366274
+        ],
+        "hit": 9,
+        "center": true
+      },
+      {
+        "id": "roomBack",
+        "label": "Back \u00b7 Test laboratory",
+        "rect": [
+          38.99924943707781,
+          91.7338003502627,
+          21.996497373029772,
+          7.945959469602201
+        ],
+        "hit": 9,
+        "center": true
+      }
+    ]
+  }
+]

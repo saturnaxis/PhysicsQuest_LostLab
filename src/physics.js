@@ -79,6 +79,12 @@
     const groundEast=east+s.current,time=s.width/north,drift=groundEast*time;
     return {heading,speed,east,north,groundEast,time,drift,success:near(drift,0,.3)};
   }
+  // Rotate the legacy northbound frame clockwise into the eastbound channel.
+  // Positive heading is south of east, negative heading is north of east.
+  function eastCrossing(s,heading) {
+    const r=helmCrossing(s,heading);
+    return {...r,frame:'eastbound',waterEast:r.north,waterNorth:-r.east,shoreEast:r.north,shoreNorth:-r.groundEast,driftSouth:r.drift};
+  }
   function roofScenario(seed) {
     const n = hash(seed);
     return {radius:[1.20,1.50,1.80][n%3], target:[3.00,4.50,6.00][Math.floor(n/3)%3]};
@@ -106,5 +112,5 @@
     const expected = round(2*Math.PI*Math.sqrt(radius/target),2);
     return {period,acceleration,success:round(period,2)===expected};
   }
-  return {roofScenario,roofRotor,roofRangeScenario,roofRange,helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
+  return {eastCrossing,roofScenario,roofRotor,roofRangeScenario,roofRange,helmCrossing,g,near,round,sig,matchesSigFigs,scenario,surveyAlignment,calibration,horizontalTest,speedTest,calibrationReport,receiverCentre,launchDrop,requiredSpeed,projectile,ferry};
 });

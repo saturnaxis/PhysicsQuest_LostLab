@@ -1,3 +1,21 @@
+# Current release — v0.4.08
+
+Production Scene and Travel Polish. Read Design/Chapter-04/RELEASE-0408.md and PRODUCTION-ROADMAP-400.md. Next v0.4.09. Cumulative source; no files require manual deletion. Preserve author-only endgame, numerical contracts and predecessor history. Independent acceptance remains open. Earlier entries historical.
+
+---
+
+# Current release — v0.4.07
+
+Expedition Folio and Unit 1 Climax. Read Design/Chapter-04/RELEASE-0407.md and PRODUCTION-ROADMAP-400.md. Next v0.4.08. Cumulative source; no files require manual deletion. Preserve author-only endgame, numerical contracts and predecessor history. Independent acceptance remains open. Earlier entries historical.
+
+---
+
+# Current release — v0.4.06
+
+Eastward Ferry and Island Landing. Read Design/Chapter-04/RELEASE-0406.md and PRODUCTION-ROADMAP-400.md. Next v0.4.07. Cumulative source; no files require manual deletion. Preserve author-only endgame, numerical contracts and predecessor history. Independent acceptance remains open. Earlier entries historical.
+
+---
+
 # Current release — v0.4.05
 
 Station UX, Scene Registration and Audio Consistency. Read `Design/Chapter-04/UX-AUDIT-405.md`, `RELEASE-0405.md`, `HOTSPOT-405-BROWSER-RESULTS.json`, `CONTROLS-405-BROWSER-RESULTS.json` and `PRODUCTION-ROADMAP-400.md`. Cumulative source; no manual deletion. Next v0.4.06 eastward ferry and island landing; Harlan reveal v0.4.07. Preserve original science, assets, checkpoint schema and author-only endgame. Human visual/audio/device/student, uninterrupted campaign, deployment and rights evidence remain open. Earlier entries historical.

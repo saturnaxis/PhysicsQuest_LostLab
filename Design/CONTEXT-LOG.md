@@ -282,3 +282,18 @@ Creator reported approach registration, stuck survey tumblers and graph layout. 
 ### v0.4.05 — Station UX consistency
 
 v0.4.05 creator-requested full UX audit and revision inserted before planned ferry. Roof plate consolidation, photo target alignment, scene-only return/turn, single Close, grouped initial-speed equation and protected coastal audio. Physics, art, saves and story preserved. Next v0.4.06 ferry and landing; later release numbers shifted. See Chapter-04/RELEASE-0405.md.
+
+
+### Delivery record — v0.4.06
+
+Eastward Ferry and Island Landing. See `Design/Chapter-04/RELEASE-0406.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Delivery record — v0.4.07
+
+Expedition Folio and Unit 1 Climax. See `Design/Chapter-04/RELEASE-0407.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Delivery record — v0.4.08
+
+Production Scene and Travel Polish. See `Design/Chapter-04/RELEASE-0408.md` for implemented scope, actual tests and remaining limitations.

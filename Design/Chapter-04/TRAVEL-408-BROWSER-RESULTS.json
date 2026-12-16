@@ -1,0 +1,22 @@
+[
+  [
+    "normal",
+    "PASS"
+  ],
+  [
+    "fresh import",
+    "PASS"
+  ],
+  [
+    "skip",
+    "PASS"
+  ],
+  [
+    "reduced",
+    "PASS"
+  ],
+  [
+    "interrupted",
+    "PASS"
+  ]
+]

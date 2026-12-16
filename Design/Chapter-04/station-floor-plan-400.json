@@ -1,5 +1,5 @@
 {
-  "status": "v0.4.00 governing modernization design; runtime remains legacy until staged navigation releases",
+  "status": "v0.4.06 governing map; endpoint activated",
   "coordinates": "floor,east,north (topological, not metres)",
   "nodes": {
     "shuttle-arrival": {
@@ -137,8 +137,10 @@
         5,
         -2
       ],
-      "views": [],
-      "future": true
+      "views": [
+        "ferry:island-landing"
+      ],
+      "future": false
     }
   },
   "connections": [
@@ -229,7 +231,7 @@
     }
   ],
   "worldFrame": {
-    "futureFerry": "eastbound, current south, signed angle east toward south",
+    "futureFerry": "eastbound, current south, signed angle east toward south (implemented v0.4.06)",
     "legacyFerry": "northbound, current east, unchanged until v0.4.05",
     "widthMetres": "24\u201336 local tidal cut"
   },

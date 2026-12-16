@@ -149,7 +149,7 @@
 }
 
 .scene.lab-scene { aspect-ratio: 1; }
-.lab-art { position: absolute; inset: 0; background: url("assets/test-lab.webp") 50% center / 300% 100% no-repeat; }
+.lab-art { position: absolute; inset: 0; background: url("assets/test-lab-reader-408.webp") 50% center / 100% 100% no-repeat; }
 .lab-scene[data-facing="0"] .lab-art { background-position: left; }
 .lab-scene[data-facing="2"] .lab-art { background-position: right; }
 .lab-scene [hidden], [data-lab-panel][hidden] { display: none !important; }
@@ -179,7 +179,7 @@
 }
 .lab-terminal button + button { margin-top: .5rem; }
 
-:root { --launcher-art: url("assets/launcher-room.webp"); }
+:root { --launcher-art: url("assets/launcher-room-console-408.webp"); }
 .launch-scene .lab-art { background-image: var(--launcher-art); }
 .launch-memo { --left: 22%; --top: 32%; --width: 60%; --height: 54%; }
 .launch-controls { --left: 14%; --top: 67%; --width: 73%; --height: 28%; }
@@ -200,7 +200,7 @@
 .survey-evidence summary { color: #282819; background: #e3d4aa; }
 
 .room-back { font-size: 1.3rem; min-width: 44px; }
-.ferry-scene .lab-art { background-image: url("assets/ferry-room.webp"); }
+.ferry-scene .lab-art { background-image: url("assets/ferry-room-dock-408.webp"); }
 .ferry-helm { --left: 34%; --top: 49%; --width: 52%; --height: 39%; }
 .dock-stairs { --left: 37%; --top: 54%; --width: 38%; --height: 40%; }
 .dock-note { --left: 4%; --top: 18%; --width: 14%; --height: 21%; }
@@ -298,7 +298,7 @@ main { width: 100%; flex: 1; min-height: 0; margin: 0 auto; padding: .25rem; dis
 .finale-view {
   position: relative;
   aspect-ratio: 2;
-  background: var(--launcher-art) 50% 23% / 300% auto no-repeat;
+  background: var(--launcher-art) 50% 23% / 100% auto no-repeat;
 }
 .finale-view span {
   position: absolute; left: 75.5%; top: 26.4%; width: .55rem; height: .55rem;
@@ -3210,3 +3210,46 @@ body {
 
 @media(hover:hover) and (pointer:fine){#room :is(.lab-scene,.survey-scene) .discovery-target[data-cursor="drawer"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%2325201a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%208h26v12H3z%22%20fill%3D%22%23cda66c%22%2F%3E%3Cpath%20d%3D%22M3%2014h26l-3%2011H6z%22%20fill%3D%22%23ffdc98%22%2F%3E%3Cpath%20d%3D%22M12%2019h8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%201v10m-4-4%204%204%204-4%22%20fill%3D%22none%22%20stroke%3D%22%2325201a%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M16%201v10m-4-4%204%204%204-4%22%20fill%3D%22none%22%20stroke%3D%22%23ffdc98%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 16 15, zoom-in}}
 @media(hover:hover) and (pointer:fine){#room :is(.lab-scene,.survey-scene) .discovery-target[data-cursor="book"]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M3%206q7-2%2013%203%206-5%2013-3v20q-8-2-13%203-6-5-13-3z%22%20stroke%3D%22%2325201a%22%20stroke-width%3D%222%22%20fill%3D%22%23ffdc98%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%209v20M7%2012q3%200%206%202m-6%203q3%200%206%202m6-5q3-2%206-2m-6%207q3-2%206-2%22%20stroke%3D%22%23614529%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") 16 16, zoom-in}}
+
+/* One shared bottom-centre back region. Object geometry never overrides it. */
+#room .scene .station-back,#room .survey-scene .station-back,#room .roof-scene .station-back,#room .approach-scene #approachBack{--left:39%;--width:22%;--top:92%;--height:8%;left:39%;right:auto;width:22%;height:8%;top:auto;bottom:0;min-height:24px;z-index:6}
+#room .island-landing-scene .lab-art{background-image:url("assets/island-landing-406.webp");background-size:cover;background-position:center}
+#room .landing-log{--left:78%;--top:66%;--width:20%;--height:24%}
+#room .landing-forward{--left:20%;--top:20%;--width:48%;--height:29%}
+.station-landing-scene .lab-art{background-size:cover}
+/* In the zoomed path view, leave the bottom-centre retreat strip clear. */
+#room .approach-scene[data-step="3"] .approach-forward.approach-path{--height:10%}
+
+#stationFinale .finale-view{background:url("assets/island-landing-406.webp") center 51%/cover no-repeat}#stationFinale .finale-view span{display:none}
+
+/* Dispatch folio on the actual closed book at the left of the research desk. */
+#room .launch-memo{--left:24%;--width:59%}
+#room .dispatch-folio{--left:1%;--top:34%;--width:21%;--height:29%}
+#coastalFolio{width:min(940px,calc(100vw - 1.5rem));max-height:92dvh;padding:.8rem}
+.coastal-folio-leaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:.6rem;padding:.65rem;background:url("assets/paper/field-paper.webp") center/100% 100%;color:#34271b;align-items:start}
+.coastal-portrait{margin:0;display:grid;justify-items:center;gap:.4rem;padding:.55rem;background:#d4c3a1;border:1px solid #a39069;box-shadow:0 2px 4px #65513c55}
+.coastal-portrait img{display:block;width:min(100%,170px);height:auto;max-height:32dvh;object-fit:contain;filter:sepia(.06);border:5px solid #eee0c1;box-shadow:0 1px 4px #48352288}
+.coastal-portrait figcaption{text-align:center;font:1rem/1.35 Georgia,serif;color:#423222}
+.coastal-letter{margin:0;padding:.65rem;border:1px solid #aa9670;background:#efe1bd;color:#35271b;line-height:1.35;font-family:Georgia,serif;font-size:clamp(.88rem,1.5vw,1.05rem)}
+.coastal-letter h3{font-size:1rem;margin:0 0 .35rem;color:#473522}.coastal-letter p{margin:.25rem 0}
+.coastal-letter-red{border-top:4px solid #864841}.coastal-letter-blue{border-top:4px solid #3f657e;font-family:ValeHand,Georgia,serif;font-size:clamp(1rem,2vw,1.2rem);font-weight:700}
+.coastal-letter-blue h3{font-family:Georgia,serif}.coastal-manifest{border-top:4px solid #8b7d5d}.coastal-torn{display:inline-block;width:4.5em;height:1em;background:#544335;clip-path:polygon(0 25%,16% 8%,32% 27%,50% 0,66% 17%,100% 6%,94% 83%,71% 91%,54% 75%,32% 100%,12% 78%);vertical-align:middle}.coastal-manifest-foot{font-style:italic}.coastal-sealed{grid-column:1/-1;text-align:center;color:#59402d}.coastal-seal{color:#864841}
+@media(max-width:680px){.coastal-folio-leaf{grid-template-columns:1fr}.coastal-portrait img{max-height:28dvh}.coastal-letter{font-size:1rem}}
+.coastal-portrait figcaption small{color:#5c482e;font-size:.78rem}
+
+/* Independent, exactly registered native-resolution plates; no composite seam. */
+#room .lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="0"] .lab-art{background-image:url("assets/test-lab-timer-408.webp")}
+#room .lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="1"] .lab-art{background-image:url("assets/test-lab-reader-408.webp")}
+#room .lab-scene:not(.launch-scene):not(.ferry-scene)[data-facing="2"] .lab-art{background-image:url("assets/test-lab-bench-408.webp")}
+#room .launch-scene[data-facing="0"] .lab-art{background-image:url("assets/launcher-room-desk-408.webp")}
+#room .launch-scene[data-facing="1"] .lab-art{background-image:url("assets/launcher-room-console-408.webp")}
+#room .launch-scene[data-facing="2"] .lab-art{background-image:url("assets/launcher-room-draft-408.webp")}
+#room .ferry-scene[data-facing="0"] .lab-art{background-image:url("assets/ferry-room-stairs-408.webp")}
+#room .ferry-scene[data-facing="1"] .lab-art{background-image:url("assets/ferry-room-dock-408.webp")}
+#room .ferry-scene[data-facing="2"] .lab-art{background-image:url("assets/ferry-room-helm-408.webp")}
+#room :is(.launch-scene,.ferry-scene,.lab-scene[data-facing="0"],.lab-scene[data-facing="1"],.lab-scene[data-facing="2"]) .lab-art{background-size:100% 100%;background-position:center}
+#room .ferry-travel-panel{position:absolute;z-index:8;left:50%;top:3%;transform:translateX(-50%);width:min(94%,430px);display:grid;gap:.25rem;padding:.45rem .6rem;background:#152823e8;border:1px solid #a99367;border-radius:.4rem;color:#f1e1bd;box-shadow:0 2px 8px #0008}
+.ferry-travel-panel .ferry-travel-line{display:flex;justify-content:space-between;gap:.45rem;align-items:center;font-size:.84rem}.ferry-travel-panel output{font-variant-numeric:tabular-nums}.ferry-travel-panel progress{width:100%;height:.35rem}.ferry-travel-panel button{font-size:.8rem;padding:.25rem .55rem;min-height:32px;background:#263b32;color:#f4dfb2}
+#room .ferry-travel-panel[hidden]{display:none}
+#room .ferry-miss-report{position:absolute;left:12%;right:12%;top:3%;z-index:3;text-align:center;background:#152823e3;border:1px solid #a99367;color:#f1ddbd;padding:.35rem .5rem;font-size:.8rem;border-radius:.3rem;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.scene-arrival.island-landing-scene .lab-art{animation:island-land-408 .75s ease-out both}@keyframes island-land-408{from{opacity:.25;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}}

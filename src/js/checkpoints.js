@@ -91,6 +91,7 @@ function readCheckpoint(json) {
     if (shot && (!object(shot.result) || !Array.isArray(shot.result.samples) || shot.result.samples.length === 0 ||
         shot.result.samples.some(point => !object(point) || ['t', 'x', 'y', 'vx', 'vy'].some(key => !Number.isFinite(point[key])))))
         throw Error('The checkpoint contains invalid launch data.');
+    if(saved.room===4&&saved.view===3&&(!saved.done[3]||saved.lastFerry?.success!==true))throw Error('The island landing requires a verified crossing.');
     if (saved.lastFerry && !Number.isFinite(saved.lastFerry.drift))
         throw Error('The checkpoint contains invalid ferry data.');
     if (saved.roof != null) {

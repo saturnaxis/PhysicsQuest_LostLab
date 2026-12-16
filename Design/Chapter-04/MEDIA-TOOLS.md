@@ -7,3 +7,13 @@ PROTOTYPE-AUDIT-400.md §6 inventories original environment plates and planned s
 ### v0.4.03 implementation note
 
 v0.4.01–03: reused existing environmental plates and isolated photographic control. Mathematical plots are generated from the existing models. No new media or audio encoding; native-resolution approach plates and final audio acceptance remain pending.
+
+
+### v0.4.07 — Expedition folio
+
+Harlan portrait is a small clean photographic crop, 169×198, no AI-generated labels or release graphic text. Caption is live text; native independent portrait remains a potential polish item.
+
+
+### v0.4.08 — Production and travel polish
+
+v0.4.08 production pass: nine exact native scene plates, separate windshield and isolated brass helm. See ART-408-PROVENANCE.json and scripts/art/render-coastal-408.py. Original triptychs retained outside the manifest, no resolution inflation. Further independent high-resolution scene masters and portrait remain open.

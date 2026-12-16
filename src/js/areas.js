@@ -32,13 +32,13 @@ const areas = [
     {
         id: 'coastal-signal-station', chapter: 4, title: 'Coastal Signal Station',
         scenarioVersion: 1, exportPrefix: 'ch04',
-        goals: ['Align survey receiver', 'Verify test-shot measurements', 'Deliver the signal capsule', 'Return the ferry safely'],
+        goals: ['Align survey receiver', 'Verify test-shot measurements', 'Deliver the signal capsule', 'Cross to the eastern island'],
         rooms: [
             { id: 'approach', short: 'Arrival', title: 'Station entrance', views: ['road', 'track', 'bluff', 'path', 'yard', 'door', 'threshold'], defaultView: 0 },
             { id: 'survey-office', short: 'Survey', title: 'Survey office', views: ['office'], defaultView: 0 },
             { id: 'test-lab', short: 'Calibration', title: 'Test laboratory', views: ['rig', 'apparatus', 'notes', 'stairs'], defaultView: 1 },
             { id: 'launcher', short: 'Launcher', title: 'Coastal platform', views: ['memo', 'console', 'worksheet'], defaultView: 1 },
-            { id: 'ferry', short: 'Relay', title: 'Ferry control', views: ['rear-stairs', 'departure-dock', 'helm'], defaultView: 1 },
+            { id: 'ferry', short: 'Relay', title: 'Ferry control', views: ['rear-stairs', 'departure-dock', 'helm', 'island-landing'], defaultView: 1 },
             { id: 'roof-deck', short: 'Roof', title: 'Roof instrument deck', views: ['deck'], defaultView: 0 },
             { id: 'roof-staircase', short: 'Stairs', title: 'Roof staircase', views: ['climb'], defaultView: 0 },
             { id: 'launcher-passage', short: 'Passage', title: 'Launcher passage', views: ['passage'], defaultView: 0 }
@@ -149,6 +149,6 @@ const stationLinks401 = Object.freeze({
   '2:1':[7,0], '7:0':[3,1], '3:1':[4,0]
 });
 function stationReturn401(room,view) {
-    return ({1:[0,6],2:[1,0],3:[7,0],4:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1]})[room] || null;
+    return ({1:[0,6],2:[1,0],3:[7,0],4:view===3?null:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1]})[room] || null;
 }
 if(typeof module==='object') Object.assign(module.exports,{stationLinks401,stationReturn401});

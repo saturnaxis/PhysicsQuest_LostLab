@@ -17,3 +17,8 @@ This remains the **legacy runtime** map for compatibility, not the new architect
 ### v0.4.03 implementation note
 
 v0.4.01–03 runtime activation: coastal approach, reciprocal survey/lab/roof stair, launcher passage, rear stair and departure dock connections are live. The existing approach art is reused for the successive views; full native scene registration and island landing remain pending. See CARDINAL-MAP-400.md and current release.
+
+
+### v0.4.06 — Eastward crossing
+
+v0.4.06: landing added as view 3 of ferry; back absent at endpoint, all other return targets bottom-centre.

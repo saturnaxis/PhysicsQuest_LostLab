@@ -1,3 +1,21 @@
+# Current release — v0.4.08
+
+Production Scene and Travel Polish. Read Design/Chapter-04/RELEASE-0408.md and PRODUCTION-ROADMAP-400.md. Next v0.4.09. Cumulative source; no files require manual deletion. Preserve author-only endgame, numerical contracts and predecessor history. Independent acceptance remains open. Earlier entries historical.
+
+---
+
+# Current release — v0.4.07
+
+Expedition Folio and Unit 1 Climax. Read Design/Chapter-04/RELEASE-0407.md and PRODUCTION-ROADMAP-400.md. Next v0.4.08. Cumulative source; no files require manual deletion. Preserve author-only endgame, numerical contracts and predecessor history. Independent acceptance remains open. Earlier entries historical.
+
+---
+
+# Current release — v0.4.06
+
+Eastward Ferry and Island Landing. Read Design/Chapter-04/RELEASE-0406.md and PRODUCTION-ROADMAP-400.md. Next v0.4.07. Cumulative source; no files require manual deletion. Preserve author-only endgame, numerical contracts and predecessor history. Independent acceptance remains open. Earlier entries historical.
+
+---
+
 # Current release — v0.4.04
 
 Entrance Registration and Instrument Control Reliability. See `Design/Chapter-04/RELEASE-0404.md`, `CONTROLS-404-BROWSER-RESULTS.json`, `HOTSPOT-404-BROWSER-RESULTS.json` and `PRODUCTION-ROADMAP-400.md`. Next v0.4.05 eastward ferry and island landing. Original physics, media, checkpoint schema and author-only endgame preserved. No deletion. Actual human/device/listening and full campaign/deployment/rights acceptance still open. Earlier entries historical.

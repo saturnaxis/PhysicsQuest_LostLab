@@ -1,0 +1,1533 @@
+{
+  "tests": [
+    "Survey invalid drafts and corrected prediction",
+    "Timer rejection and speed draft recovery / tabulator",
+    "Launcher low and high draft recovery, descending hit",
+    "Optional roof rotor and three-axis range controls",
+    "Ferry bounds, pointer recovery, missed and successful crossing"
+  ],
+  "layout": [
+    [
+      "survey initial",
+      1280,
+      720,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "survey initial",
+      1024,
+      768,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "survey initial",
+      820,
+      1180,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "survey initial",
+      390,
+      844,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "survey initial",
+      844,
+      390,
+      {
+        "x": 0,
+        "y": 85
+      }
+    ],
+    [
+      "rotor initial",
+      1280,
+      720,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor initial",
+      1024,
+      768,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor initial",
+      820,
+      1180,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor initial",
+      390,
+      844,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor initial",
+      844,
+      390,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor accepted",
+      1280,
+      720,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor accepted",
+      1024,
+      768,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor accepted",
+      820,
+      1180,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor accepted",
+      390,
+      844,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "rotor accepted",
+      844,
+      390,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy initial",
+      1280,
+      720,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy initial",
+      1024,
+      768,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy initial",
+      820,
+      1180,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy initial",
+      390,
+      844,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy initial",
+      844,
+      390,
+      {
+        "x": 0,
+        "y": 134
+      }
+    ],
+    [
+      "buoy accepted",
+      1280,
+      720,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy accepted",
+      1024,
+      768,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy accepted",
+      820,
+      1180,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy accepted",
+      390,
+      844,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "buoy accepted",
+      844,
+      390,
+      {
+        "x": 0,
+        "y": 164
+      }
+    ],
+    [
+      "helm initial",
+      1280,
+      720,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "helm initial",
+      1024,
+      768,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "helm initial",
+      820,
+      1180,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "helm initial",
+      390,
+      844,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "helm initial",
+      844,
+      390,
+      {
+        "x": 0,
+        "y": 54
+      }
+    ],
+    [
+      "helm failed",
+      1280,
+      720,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "helm failed",
+      1024,
+      768,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "helm failed",
+      820,
+      1180,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "helm failed",
+      390,
+      844,
+      {
+        "x": 0,
+        "y": 0
+      }
+    ],
+    [
+      "helm failed",
+      844,
+      390,
+      {
+        "x": 0,
+        "y": 101
+      }
+    ]
+  ],
+  "approach": [
+    [
+      0,
+      1280,
+      720,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            40.99976577139288,
+            63.94565790244188,
+            17.998516552154904,
+            14.941148913743632
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      1,
+      1280,
+      720,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.55965661353053,
+            66.34374836490163,
+            20.878663373999338,
+            17.340514549105272
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      2,
+      1280,
+      720,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            37.75959458988088,
+            69.33346441371913,
+            24.478439968955474,
+            20.330261256017163
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99925004796205,
+            91.86113436584344,
+            21.99975582956904,
+            7.97143156132273
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      3,
+      1280,
+      720,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            25.726216273959224,
+            38.04953612259314,
+            11.478312978530443,
+            12.910108218985455
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            35.23951593212062,
+            73.51909140853914,
+            29.518106763520933,
+            16.3425016023964
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99925004796205,
+            91.86113436584344,
+            21.99975582956904,
+            7.97143156132273
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      4,
+      1280,
+      720,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            20.397823395015436,
+            35.645042218239844,
+            13.997941992081902,
+            15.744035161155296
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.198946578997855,
+            21.889286671986184,
+            21.99975582956904,
+            55.60904143993303
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99925004796205,
+            91.86113436584344,
+            21.99975582956904,
+            7.97143156132273
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      5,
+      1280,
+      720,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.7373322963357,
+            32.639424837798245,
+            17.147474852625706,
+            19.286445116288196
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            36.76870819671416,
+            15.788622249764545,
+            26.949704978896698,
+            68.12107985166388
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99925004796205,
+            91.86113436584344,
+            21.99975582956904,
+            7.97143156132273
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      6,
+      1280,
+      720,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.7373322963357,
+            32.639424837798245,
+            17.147474852625706,
+            19.286445116288196
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Enter Survey Office",
+          "rect": [
+            36.76870819671416,
+            15.788622249764545,
+            26.949704978896698,
+            68.12107985166388
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99925004796205,
+            91.86113436584344,
+            21.99975582956904,
+            7.97143156132273
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      0,
+      1024,
+      768,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            40.999283667621775,
+            63.94992747004782,
+            17.99964183381089,
+            14.946542738945897
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      1,
+      1024,
+      768,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.558264109187434,
+            66.34738961503646,
+            20.87969690374641,
+            17.34296060759896
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      2,
+      1024,
+      768,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            37.757959545031966,
+            69.33778196408474,
+            24.479646623010176,
+            20.333123593237758
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99889091858037,
+            91.87013749571855,
+            21.998956158663884,
+            7.973283750061164
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      3,
+      1024,
+      768,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            25.72579592901879,
+            38.04730410071194,
+            11.47775032823917,
+            12.911673871226206
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            35.23753888920603,
+            73.52433316411411,
+            29.519570495987736,
+            16.346233241180215
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99889091858037,
+            91.87013749571855,
+            21.998956158663884,
+            7.973283750061164
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      4,
+      1024,
+      768,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            20.397312108559497,
+            35.64236663282282,
+            13.997259916492693,
+            15.745950971277583
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.19950417536535,
+            21.88790169178451,
+            21.998956158663884,
+            55.62460243675687
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99889091858037,
+            91.87013749571855,
+            21.998956158663884,
+            7.973283750061164
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      5,
+      1024,
+      768,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.73670096188348,
+            32.63619599256251,
+            17.146648494585072,
+            19.288793762538532
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            36.76938751794102,
+            15.786978351152323,
+            26.94872893968554,
+            68.14014180775065
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99889091858037,
+            91.87013749571855,
+            21.998956158663884,
+            7.973283750061164
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      6,
+      1024,
+      768,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.73670096188348,
+            32.63619599256251,
+            17.146648494585072,
+            19.288793762538532
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Enter Survey Office",
+          "rect": [
+            36.76938751794102,
+            15.786978351152323,
+            26.94872893968554,
+            68.14014180775065
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.99889091858037,
+            91.87013749571855,
+            21.998956158663884,
+            7.973283750061164
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      0,
+      820,
+      1180,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            40.99922839506173,
+            63.94675925925925,
+            17.999614197530864,
+            14.94212962962963
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      1,
+      820,
+      1180,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.55910388334298,
+            66.33764196325231,
+            20.87955050998264,
+            17.33287669994213
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      2,
+      820,
+      1180,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            37.75895106939622,
+            69.3262622974537,
+            24.479479377652392,
+            20.321293583622683
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.998842592592595,
+            91.84606481481481,
+            21.99845679012346,
+            7.968749999999999
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      3,
+      820,
+      1180,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            25.725847409095294,
+            38.05291069878472,
+            11.47746898509838,
+            12.907398365162038
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            35.23873034818673,
+            73.5103126808449,
+            29.51936698254244,
+            16.33830882884838
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.998842592592595,
+            91.84606481481481,
+            21.99845679012346,
+            7.968749999999999
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      4,
+      820,
+      1180,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            20.397376543209877,
+            35.649074978298614,
+            13.996913580246915,
+            15.74074074074074
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.19753086419753,
+            21.89907497829861,
+            21.99845679012346,
+            55.59027777777777
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.998842592592595,
+            91.84606481481481,
+            21.99845679012346,
+            7.968749999999999
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      5,
+      820,
+      1180,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.736790786554783,
+            32.64428032769097,
+            17.146214614679785,
+            19.282407407407405
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            36.766975308641975,
+            15.800526936848957,
+            26.948106553819446,
+            68.0980936686198
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.998842592592595,
+            91.84606481481481,
+            21.99845679012346,
+            7.968749999999999
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      6,
+      820,
+      1180,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.736790786554783,
+            32.64428032769097,
+            17.146214614679785,
+            19.282407407407405
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Enter Survey Office",
+          "rect": [
+            36.766975308641975,
+            15.800526936848957,
+            26.948106553819446,
+            68.0980936686198
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.998842592592595,
+            91.84606481481481,
+            21.99845679012346,
+            7.968749999999999
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      0,
+      390,
+      844,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            40.999177631578945,
+            63.88700425584407,
+            17.997532894736842,
+            14.876950595201382
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      1,
+      390,
+      844,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.55904508891859,
+            66.26766522235243,
+            20.877139442845394,
+            17.257274255227287
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      2,
+      390,
+      844,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            37.75888543379934,
+            69.24347938382779,
+            24.476639597039473,
+            20.232654736939494
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.996710526315795,
+            90.13137605625116,
+            21.998355263157894,
+            9.47387898599889
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      3,
+      390,
+      844,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            25.723680195055508,
+            38.096984287300316,
+            11.477303755910773,
+            12.846486037439092
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            35.2386474609375,
+            73.4096481218775,
+            29.51595908717105,
+            16.265448636896316
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.996710526315795,
+            90.13137605625116,
+            21.998355263157894,
+            9.47387898599889
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      4,
+      390,
+      844,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            20.394736842105264,
+            35.70190346866712,
+            13.99671052631579,
+            15.666452557361376
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.194078947368425,
+            22.021523526645286,
+            21.998355263157894,
+            55.35065659116142
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.996710526315795,
+            90.13137605625116,
+            21.998355263157894,
+            9.47387898599889
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      5,
+      390,
+      844,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.733552631578947,
+            32.70805545704064,
+            17.145972000925163,
+            19.19138962560908
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            36.76275152909128,
+            15.949585209399864,
+            26.947977166426814,
+            67.80455402300622
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.996710526315795,
+            90.13137605625116,
+            21.998355263157894,
+            9.47387898599889
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      6,
+      390,
+      844,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.733552631578947,
+            32.70805545704064,
+            17.145972000925163,
+            19.19138962560908
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Enter Survey Office",
+          "rect": [
+            36.76275152909128,
+            15.949585209399864,
+            26.947977166426814,
+            67.80455402300622
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.996710526315795,
+            90.13137605625116,
+            21.998355263157894,
+            9.47387898599889
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      0,
+      844,
+      390,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            40.99560037569825,
+            63.866231647634585,
+            17.998912452419795,
+            14.852439566958328
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      1,
+      844,
+      390,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.555861718690664,
+            66.27435064935064,
+            20.879465472393104,
+            17.27181723840852
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      2,
+      844,
+      390,
+      [
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            37.75514336266803,
+            69.25143113465482,
+            24.479381752202475,
+            20.249720982142858
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.999012683223214,
+            90.88630667578036,
+            21.998177261335154,
+            8.749145591250855
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      3,
+      844,
+      390,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            25.724467418546364,
+            38.09899282118649,
+            11.477631697615251,
+            12.853951061958874
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            35.23414804767601,
+            73.41934381408065,
+            29.51925119379889,
+            16.272948884996584
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.999012683223214,
+            90.88630667578036,
+            21.998177261335154,
+            8.749145591250855
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      4,
+      844,
+      390,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            20.39568618515987,
+            35.704490051478125,
+            13.997113997113997,
+            15.675552517657781
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            39.19267866636288,
+            21.999773715182844,
+            21.99437988911673,
+            55.38847674050182
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.999012683223214,
+            90.88630667578036,
+            21.998177261335154,
+            8.749145591250855
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      5,
+      844,
+      390,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.734717060169363,
+            32.711356026785715,
+            17.146463163116124,
+            19.202547384085214
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Walk toward the station",
+          "rect": [
+            36.76103284964305,
+            15.923080739846776,
+            26.943112397470948,
+            67.85087385544828
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.999012683223214,
+            90.88630667578036,
+            21.998177261335154,
+            8.749145591250855
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ],
+    [
+      6,
+      844,
+      390,
+      [
+        {
+          "id": "inspect",
+          "label": "Read station notice",
+          "rect": [
+            13.734717060169363,
+            32.711356026785715,
+            17.146463163116124,
+            19.202547384085214
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "begin",
+          "label": "Enter Survey Office",
+          "rect": [
+            36.76103284964305,
+            15.923080739846776,
+            26.943112397470948,
+            67.85087385544828
+          ],
+          "hit": 9,
+          "center": true
+        },
+        {
+          "id": "approachBack",
+          "label": "Walk back toward the shuttle",
+          "rect": [
+            38.999012683223214,
+            90.88630667578036,
+            21.998177261335154,
+            8.749145591250855
+          ],
+          "hit": 9,
+          "center": true
+        }
+      ]
+    ]
+  ]
+}

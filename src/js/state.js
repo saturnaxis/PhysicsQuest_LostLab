@@ -65,6 +65,7 @@ const allowed = i => canEnter(i, state);
 state.roof ??= null;
 if (!Array.isArray(state.routeHistory) || !state.routeHistory.every(entry => numericLocation(entry)))
     state.routeHistory = [];
+if(state.room===4&&state.view===3&&!state.done[3])state.view=2;
 if (!Number.isInteger(state.room) || !rooms[state.room] || !allowed(state.room))
     state.room = 0;
 const startupStation = state;
@@ -112,7 +113,7 @@ function finish(i) {
 const labStairView = 3;
 const labViewOrder = [0, 1, labStairView, 2];
 function savedView(room, fallback) {
-    return state.room === room && Number.isInteger(state.view) && state.view >= 0 && state.view <= (room === 2 ? labStairView : 2) ? state.view : fallback;
+    return state.room === room && Number.isInteger(state.view) && state.view >= 0 && state.view <= (room === 2 ? labStairView : room===4?3:2) ? state.view : fallback;
 }
 let labFacing = savedView(2, 1), labDevice = null;
 let launchFacing = savedView(3, 1);

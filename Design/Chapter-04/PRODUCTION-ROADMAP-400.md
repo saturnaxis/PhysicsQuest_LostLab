@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.05 — Station UX, Scene Registration and Audio Consistency. Creator playtest audit inserted before the eastward ferry. Subsequent planned releases shifted by one version; next v0.4.06. See delivery records.
+Current v0.4.08 — Production Scene and Travel Polish. Next v0.4.09. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -48,3 +48,18 @@ Creator playtest corrections and cross-apparatus reliability audit. Registered a
 ### Delivery record — v0.4.05
 
 Creator-directed full station UX audit and corrective pass. See `UX-AUDIT-405.md` and `RELEASE-0405.md`. No scientific or story progression changes. Earlier forecast dates above are historical. Next v0.4.06 ferry/landing; Harlan reveal v0.4.07; production art and cinematic/final audio pass v0.4.08.
+
+
+### Delivery record — v0.4.06
+
+Eastward Ferry and Island Landing. See `Design/Chapter-04/RELEASE-0406.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Delivery record — v0.4.07
+
+Expedition Folio and Unit 1 Climax. See `Design/Chapter-04/RELEASE-0407.md` for implemented scope, actual tests and remaining limitations.
+
+
+### Delivery record — v0.4.08
+
+Production Scene and Travel Polish. See `Design/Chapter-04/RELEASE-0408.md` for implemented scope, actual tests and remaining limitations.

@@ -8,7 +8,7 @@ function go(i, view, direction = 'forward') {
     const destination = numericLocation(to);
     const current = numericLocation(from);
     const link = current && stationLinks401[`${current.room}:${current.room===0?current.approach:current.view}`];
-    if (!destination || !allowed(i) || (direction === 'forward' && (!link || link[0]!==i || link[1]!==destination.view)))
+    if (!destination || !allowed(i) || (i===4&&destination.view===3&&(!state.done[3]||state.lastFerry?.success!==true)) || (direction === 'forward' && (!link || link[0]!==i || link[1]!==destination.view)))
         return;
     if (direction === 'forward')
         state.routeHistory = []; // fixed topology, no ambiguous arrival stack
@@ -67,7 +67,7 @@ function render() {
     $('chapterNotes').hidden=false;updateChrome();syncStationAudio();
     const i=state.room;
     const {scene,details,bind}=roomViews[currentLocation().room];
-    $('room').innerHTML=`<div class="room-head"><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1]][dockStep]:rooms[i][1]}</h2></div><div class="scene-frame">${scene()}</div><div class="room-content station-content${i===1?' survey-detail-host':''}">${details()}${state.done.every(Boolean)?`<div class="completion"><button id="completeJournal">Station restored</button></div>${stationFinale()}`:''}</div>`;
+    $('room').innerHTML=`<div class="room-head"><h2>${i===4?['Rear stairs','Departure dock',rooms[i][1],'Eastern island · landing'][dockStep]:rooms[i][1]}</h2></div><div class="scene-frame">${scene()}</div><div class="room-content station-content${i===1?' survey-detail-host':''}">${details()}${state.done.every(Boolean)?`${i===4&&dockStep===3?'':'<div class="completion"><button id="completeJournal">Expedition record</button></div>'}${stationFinale()}`:''}</div>`;
     bindDigitReels();if($('stationFinale'))bindFinale();bind();installStationBack();
     // Dialogue closure stops the local effect, not the continuous environment/score.
     // The ferry lever starts a scene-level crossing and must survive its modal close.

@@ -32,7 +32,7 @@ var stationAmbient = (() => {
     '0:4':{track:'coast',level:.50,cutoff:7600},'0:5':{track:'coast',level:.44,cutoff:6200},'0:6':{track:'coast',level:.44,cutoff:6200},
     '2:0':{track:'lab',level:.54,cutoff:5200},'2:1':{track:'lab',level:.44,cutoff:4200},'2:2':{track:'lab',level:.52,cutoff:5000},'2:3':{track:'coast',level:.30,cutoff:3100},
     '3:0':{track:'lab',level:.36,cutoff:3300},'3:1':{track:'coast',level:.36,cutoff:3700},'3:2':{track:'lab',level:.34,cutoff:3200},
-    '4:0':{track:'coast',level:.38,cutoff:5000},'4:1':{track:'coast',level:.60,cutoff:10000},'4:2':{track:'coast',level:.31,cutoff:3000}
+    '4:0':{track:'coast',level:.38,cutoff:5000},'4:1':{track:'coast',level:.60,cutoff:10000},'4:2':{track:'coast',level:.31,cutoff:3000},'4:3':{track:'coast',level:.54,cutoff:8500}
   };
   const transition = .8;
   const button = document.getElementById('ambientToggle');
@@ -44,7 +44,7 @@ var stationAmbient = (() => {
   let profile = rooms[0], context, current, request = 0;
   // Measured regional source trims; coastal score is louder than the early scores.
   const musicTrim = track => track==='music'?.20:['hallMusic','houseMusic','towerMusic','underMusic'].includes(track) ? .30 : 1;
-  const machineLevels = {'clock-miss':.48,'clock-steady':.48, timing:.38, generator:.42, tram:.46};
+  const machineLevels = {'clock-miss':.48,'clock-steady':.48, timing:.38, generator:.42, tram:.46, 'ferry-engine':.28};
   let machineWanted = null, machineCurrent, machineRoom = null;
   const machineBuffers = new Map(), localCues = new Set();
   let musicTrack = 'music', musicPending, musicSource, retiringMusic, disposed = false;
@@ -130,7 +130,7 @@ var stationAmbient = (() => {
       if(name==='effects'&&!channels.effects&&earlyRegion(region))stopLocalCues();
     };
   }
-  if (!Context) return {setRoom() {}, stopEarlyCues(){}, setHouseMachines() {}, clearRoom() {}, cue() {}, dispose() {}, setMuseumScene(){}, setMuseumDetail(){}, museumCue(){}, museumMotion(){}, leaveMuseum(){}};
+  if (!Context) return {setRoom() {}, setCoastalMotion(){}, stopEarlyCues(){}, setHouseMachines() {}, clearRoom() {}, cue() {}, dispose() {}, setMuseumScene(){}, setMuseumDetail(){}, museumCue(){}, museumMotion(){}, leaveMuseum(){}};
 
   // Chapter 3 owns an isolated mixer. Other completed regions use the protected shared bus.
   const museumTracks = {
@@ -406,6 +406,7 @@ var stationAmbient = (() => {
         // Integer-cycle periodic harmonics; noise fades at the seam.
         const seam=Math.min(1,t/.05,(duration-t)/.05);
         if(kind==='generator') data[i]=.055*wave(48,t)+.032*wave(96,t)+.015*wave(144,t)+.035*smooth*seam;
+        else if(kind==='ferry-engine')data[i]=(.048*wave(31,t)+.026*wave(62,t)+.012*wave(93,t)+.038*smooth*seam)*(.85+.15*wave(2,t));
         else if(kind==='timing') data[i]=(.027*wave(76,t)+.045*r*seam)*(.38+.32*wave(3,t)+.22*wave(6,t));
         else data[i]=.04*wave(37,t)+.02*wave(74,t)+(.10*smooth+.035*r)*seam*(.60+.30*wave(2.5,t)+.08*wave(5,t));
       }
@@ -572,6 +573,7 @@ var stationAmbient = (() => {
 
   return {
     cue,
+    setCoastalMotion(active){if(region!==4||scene!==2)return;setMachine(active?'ferry-engine':null);profile=active?{track:'coast',level:.42,cutoff:4400}:coastalViews['4:2'];syncRoom();},
     stopEarlyCues(){if(earlyRegion(region)&&!museumScene)stopLocalCues();},
     setMuseumScene:museumSetScene,setMuseumDetail:museumSetDetail,museumCue,museumMotion:museumSetMotion,museumTravelProgress,leaveMuseum:museumLeave,
     setHouseMachines(room, state) {
