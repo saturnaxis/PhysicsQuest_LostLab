@@ -3309,3 +3309,13 @@ body.show-hotspots .keeper-storage .discovery-target{outline:2px solid #ffdf92;o
 #room .communications-door{--left:44%;--top:0%;--width:12%;--height:12%}
 #surveyDetail .survey-controls .survey-lever .photo-actuator-grip{height:86px;width:76px}
 .station-book-spread[data-binding=vale-red]{border-color:#713e35;background:#713e35}.station-book-spread[data-binding=vale-red] .station-book-leaf p{font-family:ValeHand,Georgia,serif;font-size:1.12em;line-height:1.45}
+
+/* 0.4.12: one visible, keyboard-operable physical control per station action. */
+.station-grip-only{position:relative;justify-content:center;align-items:center}
+.station-grip-only .actuator-alternative{display:none!important}
+.station-grip-only .photo-actuator-grip{width:76px;min-width:48px;height:76px;min-height:48px}
+.station-grip-only .photo-actuator-grip:disabled{cursor:default;opacity:.75}
+.station-grip-only .actuator-arm{transition:transform .12s ease-out}
+.station-grip-only .photo-actuator-grip:active .actuator-arm{transition:none}
+@media(prefers-reduced-motion:reduce){.station-grip-only .actuator-arm{transition:none}}
+#roofDialog .roof-range-console>.station-grip-only{grid-column:2;grid-row:3}

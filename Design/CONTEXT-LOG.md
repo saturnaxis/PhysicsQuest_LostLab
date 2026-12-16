@@ -300,3 +300,6 @@ Production Scene and Travel Polish. See `Design/Chapter-04/RELEASE-0408.md` for 
 
 ## v0.4.11
 Restored v0.4.10 baseline; optional communications records and loupe, station map and grip-only controls, equation spacing and island back navigation. Provisional reused room art. See Chapter-04/RELEASE-0411.md. Changed-files ZIP workflow; no asset deletions.
+
+## v0.4.12
+Station physical grips consolidated; revised v0.4.13–17 sequence governs remaining work.

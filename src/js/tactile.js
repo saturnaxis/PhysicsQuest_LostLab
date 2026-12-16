@@ -99,10 +99,11 @@ function mountPhysicalLever(n){
  n.parentNode.insertBefore(mount,n);mount.append(grip,n);
  grip.type='button';grip.className='photo-actuator-grip';
  grip.innerHTML='<span class="actuator-slot" aria-hidden="true"></span><img class="actuator-arm" src="assets/apparatus/industrial-lever.webp" alt="" draggable="false"><span class="actuator-pivot" aria-hidden="true"></span>';
- const sync=()=>{grip.disabled=n.disabled||n.hidden;grip.setAttribute('aria-label',n.getAttribute?.('aria-label')||n.textContent.trim()||'Operate mechanism');mount.dataset.seated=String(n.disabled);};
- const operate=()=>{if(!n.disabled&&!n.hidden)n.click();sync();};
+ const stationGrip=["surveyActivate","actionRun","labRelease","benchRun","runRoof","checkRoofRange"].includes(n.id);
+ const sync=()=>{grip.disabled=n.disabled||n.hidden||Boolean(n.closest("fieldset[disabled]"));grip.setAttribute('aria-label',n.getAttribute?.('aria-label')||n.textContent.trim()||'Operate mechanism');mount.dataset.seated=String(n.disabled);};
+ const operate=()=>{if(!grip.disabled&&!n.disabled&&!n.hidden&&!n.closest("fieldset[disabled]"))n.click();sync();};
  bindMechanicalStroke(grip,{direction:1,travel:()=>Math.max(24,grip.getBoundingClientRect().height*.68),activate:operate,commit:operate});
- n.classList.add('actuator-alternative');if(['surveyActivate','actionRun'].includes(n.id))n.tabIndex=-1;sync();
+ n.classList.add('actuator-alternative');if(stationGrip){n.tabIndex=-1;n.setAttribute("aria-hidden","true");mount.classList.add("station-grip-only");}sync();
  // Keep the physical indicator in sync if the underlying named action changes later.
- if(typeof MutationObserver==='function'){const observer=new MutationObserver(sync);observer.observe(n,{attributes:true,attributeFilter:['disabled','hidden'],childList:true,characterData:true,subtree:true});}
+ if(typeof MutationObserver==='function'){const observer=new MutationObserver(sync);observer.observe(n,{attributes:true,attributeFilter:['disabled','hidden'],childList:true,characterData:true,subtree:true});const field=n.closest("fieldset");if(field)observer.observe(field,{attributes:true,attributeFilter:["disabled"]});}
 }

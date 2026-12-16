@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.11 — Communications Room and Hidden Records (provisional art). Next v0.4.12. See delivery records.
+Current v0.4.12 — Interactive Station Mechanisms. Next v0.4.13. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -19,13 +19,16 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 | 0.4.08 | Production art/scene registration, audio mix and cinematic transitions. Focused split releases if needed. |
 | 0.4.09 | Five authored, multi-spread scientific books; large live text, diagrams and typeset equations. |
 | 0.4.10 | Optional Keeper’s Office, hidden records and independently attributable lore. |
-| 0.4.11 | Communications records and meaningful optional brass-loupe discoveries. |
-| 0.4.12 | Optional Projectile Apex Detector in the Test Laboratory: differentiate vertical position, predict the apex time and operate a synchronized photographic shutter. Independent optional evidence; retain existing flight timer and core progression. |
-| 0.4.13 | Complete interaction/readability, recovery and asset/rights audit, including the apex detector. |
-| 0.4.14 | Unit 1 acceptance candidate, full-media campaign and independent assignment; human acceptance separate. |
+| 0.4.11 | Room accessibility, checkpoint compatibility, route map, chapter menu cleanup; communications records and optional brass-loupe discoveries. |
+| 0.4.12 | Interactive levers and mechanical apparatus consistency. |
+| 0.4.13 | Handbook typography, Da Vinci-style diagrams, colored book edges and equation overflow. |
+| 0.4.14 | Photorealistic rotor apparatus and optional projectile apex detector. |
+| 0.4.15 | Eastern Island return journey and investigation persistence. |
+| 0.4.16 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
+| 0.4.17 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
 
 
-### Planned v0.4.12 — Projectile Apex Detector (calculus discovery)
+### Planned v0.4.14 — Projectile Apex Detector (calculus discovery)
 
 **Status:** approved for development, not implemented. Place in the existing Test Laboratory, reachable through a physical instrument hotspot; no new room, mandatory prerequisite, or alteration to the horizontal test-shot timer, speed bench, launcher, assignment milestones or existing certificate interlocks.
 
@@ -34,7 +37,7 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 - **Discovery loop:** inspect a concealed Vale notebook annotation explaining how to differentiate and identify the apex; optional brass-loupe detail may reveal the original scientific marginalia but must not be necessary to obtain essential numerical data. Set a timer dial to the predicted time; cock the shutter and operate the launch lever. Show the actual recorded exposure, capsule height and signed vertical velocity at the selected time. Early and late shots give distinguishable physical feedback and allow immediate retry without time pressure. Accept the correctly quantized prediction, within an explicitly documented instrument tolerance, and reveal an optional archived capsule marking or photographic record. Do not use a scripted image as a substitute for the modeled capture, and do not disclose the planned endgame.
 - **Implementation gates:** independent analytic test of $t_*$ and apex height for every supported scenario, checks for early/late/in-range and invalid settings, consistent timer resolution, shot lifecycle and reset, one-time optional evidence/journal persistence, checkpoint migration and export, accessible controls, mobile layout, reduced-motion handling, real scene hotspot registration and optical/photo feedback. Verify core science and route progression are unaffected if the instrument is skipped.
 
-This is a distinct planned feature release before the full UX and asset audit. The previous future v0.4.12 and v0.4.13 gates move to v0.4.13 and v0.4.14 respectively; shipped history is unchanged.
+The revised sequence above supersedes earlier forecasts.
 
 ### 8. Verification and release gates
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.12 — Interactive Station Mechanisms
+
+Single physical grips for station actions, including timer, comparison bench and roof instruments; synchronized interlocks and corrected release sequence.
+
 ## 0.4.11 — Communications Room and Hidden Records
 
 Optional communications branch, relay records and loupe observation, expanded map and direct physical lever controls. Provisional reused room art; visual acceptance pending.

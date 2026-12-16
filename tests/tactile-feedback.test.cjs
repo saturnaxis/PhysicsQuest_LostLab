@@ -26,3 +26,9 @@ test('live survey folio draws exact H vector from data with a single equal-axis 
  assert.match(h,/data-survey-vector="H" d="M125 117L160 33"/);assert.match(h,/1 square = 1 m/);assert.match(h,/Δz = 0\.00 m/);
  const c=vm.runInContext('ctSurveyFolio([9.34,-6.98,1.5],"C")',ctx);assert.match(c,/data-survey-vector="C" d="M125 117L190\.38 165\.86"/);assert.match(c,/Δz = 1\.50 m/);
 });
+test('station grip delegates once and honors disabled fieldset and original action',()=>{
+ const attrs=new Map();let calls=0,locked=false;const field={};const grip={setPointerCapture(){},getBoundingClientRect(){return {height:76}},classList:{add(){}},style:{setProperty(){},removeProperty(){}},setAttribute(k,v){attrs.set(k,v)}};const mount={dataset:{},classList:{add(){}},append(){}};
+ const n={id:'benchRun',disabled:false,hidden:false,textContent:'Run comparison',ownerDocument:{createElement:t=>t==='div'?mount:grip},parentNode:{insertBefore(){}},closest:s=>s==='fieldset'?field:s==='fieldset[disabled]'&&locked?field:null,getAttribute(){return null},setAttribute(){},classList:{add(){}},click(){calls++}};
+ let sync;const ctx=vm.createContext({n,MutationObserver:class{constructor(cb){sync=cb}observe(){}}});vm.runInContext(tactile+'\nmountPhysicalLever(n)',ctx);
+ assert.equal(n.tabIndex,-1);assert.equal(attrs.get('aria-label'),'Run comparison');grip.onclick({detail:0});assert.equal(calls,1);locked=true;sync();assert.equal(grip.disabled,true);grip.onclick({detail:0});assert.equal(calls,1);locked=false;sync();n.disabled=true;sync();assert.equal(grip.disabled,true);n.disabled=false;sync();grip.onclick({detail:0});assert.equal(calls,2);
+});

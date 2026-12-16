@@ -28,7 +28,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-Current v0.4.11: Chapter 3 development locked; Chapter 4 modernization active. Independent acceptance evidence remains open. Next v0.4.12 optional projectile apex detector; v0.4.13 full UX audit; v0.4.14 Unit 1 acceptance candidate. See [standards audit and loupe plan](BACK-PROPAGATION-AUDIT.md).
+Current v0.4.12: Chapter 3 development locked; Chapter 4 modernization active. Next v0.4.13 handbook polish; independent acceptance remains open.
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
@@ -156,6 +156,16 @@ Capsule Launcher and Optional Prediction Ledger. See `Chapter-04/RELEASE-0403.md
 Station UX audit completed. Original forecast: v0.4.06 eastward ferry and landing, v0.4.07 Harlan revelation, v0.4.08 production art/cinematics, v0.4.09 technical acceptance, v0.4.10 Unit 1 consolidation. These forecasts are historical; consult the current Chapter 4 roadmap.
 
 
-## Planned v0.4.12 — Projectile Apex Detector
+## Revised Chapter 4 release sequence
 
-Chapter 4, Test Laboratory: optional inclined test-shot demonstrator and synchronized photographic shutter. Predict apex time using the zero derivative of vertical position; verify the maximum with the negative second derivative, then adjust and operate the instrument. An independently attributable archival exposure rewards discovery without altering the established horizontal test-shot calibration or any required progression. Earlier releases stay unchanged. See [detailed design and gates](Chapter-04/PRODUCTION-ROADMAP-400.md#planned-v0412--projectile-apex-detector-calculus-discovery). The UX audit and Unit 1 acceptance move to v0.4.13 and v0.4.14.
+| Version | Focus |
+|---|---|
+| 0.4.11 | Room accessibility, checkpoint compatibility, route map, chapter menu cleanup (shipped; browser acceptance pending). |
+| 0.4.12 | Interactive levers and mechanical apparatus consistency. |
+| 0.4.13 | Handbook typography, Da Vinci-style diagrams, colored book edges and equation overflow. |
+| 0.4.14 | Photorealistic rotor apparatus and optional projectile apex detector. |
+| 0.4.15 | Eastern Island return journey and investigation persistence. |
+| 0.4.16 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
+| 0.4.17 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
+
+See [production roadmap](Chapter-04/PRODUCTION-ROADMAP-400.md) for the retained calculus contract and acceptance gates.

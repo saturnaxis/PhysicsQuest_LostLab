@@ -1,6 +1,12 @@
+# Current release — v0.4.12
+
+Interactive Station Mechanisms. Next v0.4.13 handbook polish; apex detector and photographic rotor remain v0.4.14. Eastern Island return v0.4.15. See the revised development map. Earlier entries below are historical.
+
+---
+
 # Current release — v0.4.10 (reconstructed)
 
-Keeper’s Office and Hidden Records; see Chapter-04/RELEASE-0410.md. Next v0.4.11: communications room and brass loupe (not implemented). Apex detector remains planned for v0.4.12. Prior releases are historical.
+Keeper’s Office and Hidden Records; see Chapter-04/RELEASE-0410.md. Next v0.4.11: communications room and brass loupe (not implemented). Original apex forecast superseded by v0.4.14. Prior releases are historical.
 
 ---
 
@@ -592,4 +598,4 @@ Current executable 0.3.29, cumulative v0.3.28. Read `Design/Chapter-03/READABILI
 See `Chapter-03/POLISH-331.md` for scope and verification. Remaining artwork/housekeeping and acceptance now v0.3.32; earlier chapter audio audit v0.3.33.
 
 ## v0.4.11 handoff
-Apply changed-files ZIP to v0.4.10. Communications branch is reachable from launcher research desk after calibration. Existing scene art is provisional; dedicated art, diagram style and rotor photography remain outstanding. Next v0.4.12 apex detector. See Chapter-04/RELEASE-0411.md.
+Apply changed-files ZIP to v0.4.10. Communications branch is reachable from launcher research desk after calibration. Existing scene art is provisional; dedicated art, diagram style and rotor photography remain outstanding. Original forecast superseded: apex detector now v0.4.14. See Chapter-04/RELEASE-0411.md.

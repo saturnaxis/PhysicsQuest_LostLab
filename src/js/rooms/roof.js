@@ -159,4 +159,6 @@ function bindRoof() {
             log('Experiment', 'Roof rotor calibration', `Period ${fmt(period, 2)} s. Centripetal acceleration ${fmt(measured.acceleration, 2)} m/s².`);
         }
     };
+    mountPhysicalLever($('runRoof'));
+    mountPhysicalLever($('checkRoofRange'));
 }

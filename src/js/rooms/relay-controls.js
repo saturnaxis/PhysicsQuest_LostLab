@@ -92,7 +92,7 @@ function bindAction(i) {
             document.querySelectorAll('[data-launch-turn], [data-launch-clue="controls"]').forEach(control => control.disabled = true);
             $('windowOutcome').textContent = 'Capsule in flight…';
             paintLaunchWindow(r, 0);
-            $('actionRun').focus({preventScroll:true});
+            $('closeLaunchControl').closest('dialog').focus({preventScroll:true});
         }
         else {
             $('ferryHelm').close();

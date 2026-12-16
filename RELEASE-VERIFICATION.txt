@@ -1,4 +1,6 @@
-v0.4.11 — restored v0.4.10 baseline
-Node tests: 274 passed, 0 failed (includes new route and checkpoint tests).
-Standalone build: passed.
-Browser acceptance: attempted, not confirmed. Dedicated communications artwork, visual equation layout and full device acceptance remain pending. Existing physics source and media assets unchanged.
+v0.4.12 — Interactive Station Mechanisms
+275/275 Node tests passed.
+Standalone build succeeded.
+Reduced-media Chromium survey grip visibility and duplicate hiding passed.
+Full apparatus browser walkthrough and physical device acceptance not performed.
+No physics model or media modifications intended.
