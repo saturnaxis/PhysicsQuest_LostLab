@@ -1,6 +1,6 @@
 # Lost Laboratory — design library
 
-**Current executable: v0.4.08.** Chapter 1 and 2 scientific content remains locked. Chapter 3 Museum and railway are playable with object-driven travel and a scheduled overnight shuttle handoff to the existing Chapter 4 entrance. Chapter 4 modernization is authorized; its prototype numerical models remain unchanged. See [Chapter 4 governing design](Chapter-04/README.md). Read the [current Chapter 3 roadmap](Chapter-03/FINISHING-ROADMAP-332-341.md). The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; Pages publishes only `dist/`.
+**Current confirmed source: reconstructed v0.4.10.** Chapter 1 and 2 scientific content remains locked. Chapter 3 Museum and railway are playable with object-driven travel and a scheduled overnight shuttle handoff to the existing Chapter 4 entrance. Chapter 4 modernization is authorized; its prototype numerical models remain unchanged. See [Chapter 4 governing design](Chapter-04/README.md). Read the [current Chapter 3 roadmap](Chapter-03/FINISHING-ROADMAP-332-341.md). The `Design/` folder is developer/faculty-facing, with spoilers and answer contracts; Pages publishes only `dist/`.
 
 ## Document ownership
 
@@ -12,7 +12,7 @@
 | [STORY-BIBLE.md](STORY-BIBLE.md) | Canonical story facts, reveal boundaries, witness claims and unresolved questions | On narrative decision or changed shipped evidence |
 | [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) | Campaign structure, dependencies, area status and release order | At milestone changes |
 | [GAME-DEVELOPMENT-NARRATIVE.md](GAME-DEVELOPMENT-NARRATIVE.md) | Running faculty-facing account of how and why the game is made, connected to the course | After each completed chapter; revise introduction and section overview |
-| [DEVELOPMENT.md](DEVELOPMENT.md) | Full technical history, commands, source map and regression guidance | At each implementation release |
+| [DEVELOPMENT.md](DEVELOPMENT.md) | Canonical production policy, technical history, commands, source map and regression guidance | At each implementation release |
 | [SOUND-ATTRIBUTION.md](SOUND-ATTRIBUTION.md) | Actual asset credits and edit provenance | When recording, encoding or attribution changes |
 
 ## Chapter folders
@@ -22,7 +22,7 @@
 | [01](Chapter-01/README.md) | Arrival Hall, Pantheon Walk, Instrument House and tram boundary | Implemented v0.1.75 |
 | [02](Chapter-02/README.md) | Cartography Tower and alternative exits | Four common investigations and both route boundaries locked at v0.2.34 |
 | [03](Chapter-03/README.md) | Museum of Motion | v0.3.40 acceptance candidate; design lock pending |
-| [04](Chapter-04/README.md) | Coastal Signal Station | Existing standalone prototype; frozen until Chapter 3 complete |
+| [04](Chapter-04/README.md) | Coastal Signal Station | Active modernization; v0.4.10 reconstructed, browser acceptance pending |
 | [05](Chapter-05/README.md)–[08](Chapter-08/README.md) | Unit 2 | Reserved |
 | [09](Chapter-09/README.md)–[11](Chapter-11/README.md) | Unit 3 | Reserved |
 | [12](Chapter-12/README.md)–[14](Chapter-14/README.md) | Unit 4 | Reserved |

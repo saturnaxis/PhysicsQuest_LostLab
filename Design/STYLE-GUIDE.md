@@ -266,7 +266,7 @@ Use small cumulative releases to reduce risk and rework. Begin v0.2.00 only afte
 
 Each new area should reuse working architecture: stable registry and scenario version; separate pure model and persistent state; scene/actions/target definitions; existing UI and evidence helpers; deterministic tests. Inspect and extend mode-specific save/load, journal and map dispatch deliberately instead of assuming that merely registering a new area makes it playable. Do not copy Chapter 1's historical `houseStage` progression gating into a new chapter. Preserve older checkpoints and Chapter 4. Document the actual file removals, verified asset dimensions and known outstanding work. Use `STYLE-GUIDE.md`, `DEVELOPMENT.md`, the local map and the story bible as persistent references, not disposable summaries.
 
-Before each release: validate physics and routes, inspect all new artwork in the actual game, exercise the blocked and completed states, test optional discoveries and saved progress, verify mobile reflow and exports, and run the exact Pages shell gates. Check both a clean source and an upgrade from the preceding archive. Review the style guide without losing prior lessons. Keep the source ZIP at repository root and provide a playable offline HTML and web package for actual releases. Never substitute a promotional graphic for a tested deliverable.
+Before each release: validate physics and routes, inspect all new artwork in the actual game, exercise the blocked and completed states, test optional discoveries and saved progress, verify mobile reflow and exports, and run the exact Pages shell gates. Check both a clean source and an upgrade from the preceding archive. Review the style guide without losing prior lessons. For milestone or explicitly requested packages, keep repository contents at the source ZIP root and provide necessary playable offline HTML and web artifacts. Targeted increments follow the scope-appropriate checks in DEVELOPMENT.md; comprehensive acceptance remains required at milestone gates. Never substitute a promotional graphic for a tested deliverable.
 
 
 ### 9. Reusable audio implementation (v0.1.75)
@@ -598,3 +598,8 @@ Visually register every object target against the actual source photograph, incl
 
 ### Directional navigation (v0.4.06)
 All available backward scene navigation is bottom center; side corners are reserved for turning. No backward target at the one-way Unit 1 endpoint.
+
+
+## Incremental production cross-reference
+
+> Apply the Efficient, Incremental Production principle in the global design or production standards. Targeted changes must preserve established scene navigation, hotspot placement, control conventions, legibility on monitor and tablet, audio behavior, and scientific/puzzle contracts. Perform scope-appropriate checks for every increment and comprehensive visual, audio, and gameplay acceptance at milestone gates. See the project release workflow for packaging requirements.
