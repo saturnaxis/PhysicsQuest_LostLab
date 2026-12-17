@@ -153,6 +153,6 @@ const stationLinks401 = Object.freeze({
   '2:1':[7,0], '7:0':[3,1], '3:1':[4,0], '3:0':[9,0]
 });
 function stationReturn401(room,view) {
-    return ({1:view===1?[1,0]:[0,6],2:[1,0],3:[7,0],4:view===3?[4,2]:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1],8:[1,1],9:[3,0]})[room] || null;
+    return ({1:view===1?[1,0]:[0,6],2:[1,0],3:[7,0],4:view===3?[4,1]:view===0?[3,1]:[4,view-1],5:[6,0],6:[2,3],7:[2,1],8:[1,1],9:[3,0]})[room] || null;
 }
 if(typeof module==='object') Object.assign(module.exports,{stationLinks401,stationReturn401});

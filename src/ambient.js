@@ -573,7 +573,7 @@ var stationAmbient = (() => {
 
   return {
     cue,
-    setCoastalMotion(active){if(region!==4||scene!==2)return;setMachine(active?'ferry-engine':null);profile=active?{track:'coast',level:.42,cutoff:4400}:coastalViews['4:2'];syncRoom();},
+    setCoastalMotion(active){if(region!==4||![2,3].includes(scene))return;setMachine(active?'ferry-engine':null);profile=active?{track:'coast',level:.42,cutoff:4400}:coastalViews[`4:${scene}`];syncRoom();},
     stopEarlyCues(){if(earlyRegion(region)&&!museumScene)stopLocalCues();},
     setMuseumScene:museumSetScene,setMuseumDetail:museumSetDetail,museumCue,museumMotion:museumSetMotion,museumTravelProgress,leaveMuseum:museumLeave,
     setHouseMachines(room, state) {

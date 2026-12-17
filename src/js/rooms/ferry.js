@@ -1,6 +1,6 @@
 'use strict';
 function showDock(value) {
-    if(labAnimation||value<0||value>3||(value===3&&(!state.done[3]||state.lastFerry?.success!==true)))return;
+    if(labAnimation||dockStep===3||value<0||value>2||Math.abs(value-dockStep)!==1)return;
     dockStep = value;
     save();
     render();
@@ -8,9 +8,64 @@ function showDock(value) {
     stationAmbient.cue('step');
     $('room').focus();
 }
+// A verified crossing opens a transport service, not a repeatable scientific award.
+function verifiedFerryTransfer419(progress,view) {
+    if(progress.room!==4||!progress.done[3]||progress.lastFerry?.success!==true||![2,3].includes(view))return null;
+    return {from:view,to:view===3?1:3,direction:view===3?'west':'east',time:progress.lastFerry.time};
+}
+let activeFerryTransfer419=null;
+function cancelFerryTransfer419(){
+    if(!activeFerryTransfer419)return;
+    activeFerryTransfer419=null;
+    clearTimeout(labAnimation);labAnimation=0;
+    stationAmbient.setCoastalMotion(false);
+}
+function ferryTravelPanel419(direction){
+    return `<div id="ferryTravelPanel" class="ferry-travel-panel" hidden><div class="ferry-travel-line"><span>Crossing ${direction} · model clock</span><output id="ferryTravelClock">0.00 s</output><button id="skipFerryTravel" type="button">Skip animation</button></div><progress id="ferryTravelProgress" max="1" value="0" aria-label="Crossing progress"></progress></div>`;
+}
+function startFerryTransfer419(){
+    const route=verifiedFerryTransfer419(state,dockStep);
+    if(!route||labAnimation||activeFerryTransfer419)return false;
+    const panel=$('ferryTravelPanel'),origin=state,scene=panel?.closest('.scene');
+    if(!scene)return false;
+    // Reverse the across-channel component; same speed, width and northward
+    // correction mean the same crossing time. Never overwrite the eastbound trial.
+    const time=Number.isFinite(route.time)&&route.time>0?route.time:s.width/(s.north*Math.cos(Math.asin(s.current/s.north)));
+    const token={};activeFerryTransfer419=token;
+    const controls=[...scene.querySelectorAll('button.discovery-target')];
+    for(const control of controls)control.disabled=true;
+    panel.hidden=false;scene.dataset.transfer=route.direction;
+    stationAmbient.setCoastalMotion(true);stationAmbient.cue('horn');
+    const started=performance.now(),duration=Math.min(3500,Math.max(650,time*1000));
+    const valid=()=>activeFerryTransfer419===token&&state===origin&&state.room===4&&dockStep===route.from&&scene.isConnected;
+    function paint(f){
+        if(route.direction==='east')paintFerryWindow({...origin.lastFerry,time},f);
+        else scene.style.setProperty('--return-progress',String(f));
+        $('ferryTravelClock').textContent=fmt(time*f,2)+' s';
+        $('ferryTravelProgress').value=f;
+    }
+    function finishTransfer(){
+        if(!valid())return;
+        paint(1);cancelFerryTransfer419();
+        dockStep=route.to;save();render();sceneEntrance();
+        stationAmbient.cue('horn');$('room').focus({preventScroll:true});
+    }
+    function tick(){
+        if(!valid()){if(activeFerryTransfer419===token)cancelFerryTransfer419();return;}
+        const f=Math.min(1,(performance.now()-started)/duration);
+        paint(f);
+        if(f===1)finishTransfer();else labAnimation=setTimeout(tick,16);
+    }
+    $('skipFerryTravel').onclick=finishTransfer;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){finishTransfer();return true;}
+    $('skipFerryTravel').focus({preventScroll:true});paint(0);
+    labAnimation=setTimeout(tick,16);
+    return true;
+}
+if(typeof module==='object')module.exports={verifiedFerryTransfer419};
 function ferryOutcome(result) {
     if (result.success)
-        return 'Ferry docked at the eastern island.';
+        return 'Recorded crossing to the eastern island verified.';
     return `Ferry landed ${fmt(Math.abs(result.drift))} m ${result.drift > 0 ? 'south' : 'north'} of the dock. The trial has returned to the departure position.`;
 }
 const ferryLandmarks = {
@@ -38,7 +93,7 @@ function stationFinale() {
     <div class="finale-view" role="img" aria-label="The far-bank landing"><span></span></div>
     <div class="survey-evidence">
       <p><strong>Expedition log · current crossing</strong></p>
-      <p>The relay has answered, and the ferry has reached the eastern landing. The island path continues beyond this investigation. No core has been recovered.</p>${state.clues['coastal-manifest-407']?'<p>The torn consignment register identifies Vale’s authority, but not what was sent east. The surviving dispatches do not resolve the dispute.</p>':''}
+      <p>The relay has answered, and the ferry has reached the eastern landing. The island path continues beyond this investigation. No core has been recovered.</p><p>The ferry service remains available for return to the station and further investigation.</p>${state.clues['coastal-manifest-407']?'<p>The torn consignment register identifies Vale’s authority, but not what was sent east. The surviving dispatches do not resolve the dispute.</p>':''}
       <div class="dialog-actions"><button type="button" id="finaleJournal">Export journal</button><button type="button" id="finaleTrajectory" ${state.lastLaunch ? '' : 'disabled'}>Export trajectory</button></div>
     </div>
   </dialog>`;
@@ -50,7 +105,7 @@ function bindFinale() {
     $('finaleTrajectory').onclick = () => exportJournalCsv({area: station, progress: state});
 }
 function ferryScene() {
-    if(dockStep===3)return `<div class="scene lab-scene island-landing-scene"><div class="lab-art" role="img" aria-label="A weathered east-bank jetty and an unexplored island path"></div><button id="landingLog" type="button" class="discovery-target landing-log" data-cursor="book" aria-label="Inspect the landing record"></button></div>`;
+    if(dockStep===3)return `<div class="scene lab-scene island-landing-scene"><div class="lab-art" role="img" aria-label="A weathered east-bank jetty and an unexplored island path"></div><button id="landingLog" type="button" class="discovery-target landing-log" data-cursor="book" aria-label="Inspect the landing record"></button>${ferryTravelPanel419('west')}</div>`;
     const landmarks = ferryLandmarks[dockStep];
     return `<div class="scene lab-scene ferry-scene" data-facing="${[0, 1, 2][dockStep]}"><div class="lab-art" role="img" aria-label="${['Stairs down to the river', 'Departure dock looking across the river', 'Rear ferry control overlooking the river'][dockStep]}"></div>
     ${dockStep > 0 ? `<svg class="launch-window-flight" viewBox="0 0 100 100" aria-hidden="true">
@@ -67,17 +122,16 @@ function ferryScene() {
       </g>
     </svg>
     <p id="riverOutcome" class="sr" role="status">${dockStep === 2 && state.lastFerry ? ferryOutcome(state.lastFerry) : ''}</p>` : ''}
-    ${dockStep===2?`<div id="ferryTravelPanel" class="ferry-travel-panel" hidden><div class="ferry-travel-line"><span>Crossing east · model clock</span><output id="ferryTravelClock">0.00 s</output><button id="skipFerryTravel" type="button">Skip animation</button></div><progress id="ferryTravelProgress" max="1" value="0" aria-label="Crossing progress"></progress></div>${state.lastFerry&&!state.lastFerry.success?`<div class="ferry-miss-report" role="status">${esc(ferryOutcome(state.lastFerry))}</div>`:''}`:''}
+    ${dockStep===2?`${ferryTravelPanel419('east')}${state.lastFerry&&!state.lastFerry.success?`<div class="ferry-miss-report" role="status">${esc(ferryOutcome(state.lastFerry))}</div>`:''}`:''}
     ${dockStep === 1 ? `<button type="button" id="inspect" class="discovery-target dock-plate" aria-label="Read tide and ferry readings"></button>
       <button type="button" class="discovery-target dock-book" data-cursor="book" data-evidence="relay-manual" aria-label="Read navigation handbook"></button>
       <button type="button" class="discovery-target dock-note" data-evidence="relay-memo" aria-label="Read dockmaster’s note"></button><button type="button" id="openDock" class="discovery-target dock-board" data-cursor="forward" aria-label="Board ferry controls"></button>` :
         dockStep === 0 ? `<button type="button" id="openDock" class="discovery-target dock-stairs" data-cursor="forward" aria-label="Walk down to departure dock"></button>` :
-            `<button type="button" id="openFerryHelm" class="discovery-target ferry-helm" data-cursor="operate" aria-label="Inspect ferry helm"></button>${state.done[3]&&state.lastFerry?.success?'<button id="stepAshore" class="discovery-target landing-forward" data-cursor="forward" aria-label="Step ashore on the eastern island"></button>':''}`}
+            `<button type="button" id="openFerryHelm" class="discovery-target ferry-helm" data-cursor="operate" aria-label="Inspect ferry helm"></button>`}
   </div>`;
 }
 function bindFerryRoom() {
     if(dockStep===3){$('landingLog').onclick=()=>{record('east-landing-406','Eastern island landing','Verified crossing of the tidal channel; the island path continues beyond the station investigation.');$('stationFinale').showModal();stationAmbient.cue('paper');};return;}
-    if($('stepAshore'))$('stepAshore').onclick=()=>showDock(3);
     if ($('openDock'))
         $('openDock').onclick = () => showDock(dockStep + 1);
     if ($('openFerryHelm'))
@@ -96,7 +150,7 @@ function bindFerryRoom() {
             document.querySelector(`[data-evidence="${evidence.id}"]`).onclick = event => evidence.kind === "book" ? openStationBook(evidence.id,event.currentTarget) : read(evidence.id, evidence.label, clueDocument(evidence.kind,evidence.label,evidence.text), evidence.text);
         }
     }
-    if (state.lastFerry && dockStep > 0)
+    if (state.lastFerry && !state.lastFerry.success && dockStep > 0)
         paintFerryWindow(state.lastFerry, 1);
 }
 

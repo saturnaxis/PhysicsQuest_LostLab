@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.19 — Eastern Island Return and Persistent Investigation
+
+The verified ferry route is now repeatable in both directions. Return from the island jetty to the station dock, revisit all available areas, then use the helm lever to cross east again without repeating the science trial. Checkpoints commit only at landings; evidence and milestones are retained.
+
+## 0.4.18 — Bound Archival Records
+
+Outgoing transmission and Keeper’s duty ledger now open as bound book entries. Loose correspondence and receipts retain their paper presentation; evidence IDs, text and progression remain unchanged. Island return moves to v0.4.19.
+
 ## 0.4.17 — Full Book Frames and Compact Apparatus
 
 Restore full book artwork using the roof log’s sizing, including bottom and side edges, and combine ticket/input/lever and persistent result columns beneath each apparatus. No physics or save changes. Island return moves to v0.4.18.

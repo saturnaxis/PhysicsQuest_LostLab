@@ -1,6 +1,6 @@
 # Chapter 4 — governing modernization map v0.4.00
 
-The creator authorized the foundation release; adopt this topology as the design target. This is not a claim that the legacy runtime already uses these directions. v0.4.01 implements the first actual navigation changes, v0.4.05 implements the eastward ferry and landing. `station-floor-plan-400.json` is the machine-readable design. `station-routes.json` remains the runtime compatibility snapshot. Existing art may require door registration adjustments; do not move unrelated locations without documenting the change. The final landing is a forward commitment, not a promised return route.
+The creator authorized the foundation release; adopt this topology as the design target. This is not a claim that the legacy runtime already uses these directions. v0.4.01 implements the first actual navigation changes, v0.4.05 implements the eastward ferry and landing. `station-floor-plan-400.json` is the machine-readable design. `station-routes.json` remains the runtime compatibility snapshot. Existing art may require door registration adjustments; do not move unrelated locations without documenting the change. The original one-way landing is superseded by the v0.4.19 verified return service below.
 
 ### 3. Proposed fixed map and world coordinates
 
@@ -34,7 +34,7 @@ Proposed plan (north up, x east, y north; room grid is topological, not a survey
 | ferry rear-stairs | (0,3,-1) to lower level | N launcher, down to dock; physical door/hotspot, not a redundant button. |
 | ferry departure-dock | (-1,3,-2) | Up/back stairs; E boarding to moored helm. |
 | ferry helm | (-1,4,-2) | W dock while moored; E successful crossing to landing; input disabled during travel. |
-| new far-bank arrival | (-1,5,-2) | Unit 1 endpoint. Inspect near-shore marker and local field log; no Unit 2 puzzle, core or further destination. |
+| new far-bank arrival | (-1,5,-2) | Unit 1 endpoint. Inspect near-shore marker and local field log; no Unit 2 puzzle, core or further destination. Verified ferry service returns west to the departure dock. |
 
 Coordinates provisional, existing art must be reconciled with actual doors. Use reciprocal directional exits on station ground; vertical connectors and moored/underway/landed states are explicit exceptions to a planar grid. Player map contains discovered nodes only. A scenery window is not a door. Earlier Poseidon monument remains at the coastal town; do not duplicate it at this facility. Arrival morning after automatic shuttle; retain damp coastal materials and explain different light through elapsed time/weather, not another overnight gate. If a wet, overcast day is chosen, rain is local weather; no causal claim about the historical storm.
 
@@ -60,3 +60,7 @@ Survey office: left turn to the western door (survey-office:keeper-door); forwar
 ### v0.4.13 — visual realization of existing launcher topology
 
 The indoor passage leads to the console view; left rotation exposes the research desk and physical communications doorway, with reciprocal Back. Right rotation exposes the drafting table. A distinct peripheral rear door unlocks only after receiver delivery, and opens onto the existing rear stairs. Existing node, alias and gate coordinates retained.
+
+### v0.4.19 — Verified ferry service
+
+Island landing Back (center-bottom) boards the westbound ferry, with arrival at departure-dock (view 1). Return via rear stairs to the launcher/platform or board the helm and engage the lever for a repeat eastbound crossing. The initial P4 success gate applies before any service travel. Transit is atomic at arrival; skip and reduced motion commit exactly the same view. Interruption retains the origin. The map labels the reciprocal service, not a new room or shortcut.

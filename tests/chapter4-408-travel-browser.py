@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as td,sync_playwright() as p:
  def state(q):return q.evaluate('audit.station()')
  def start(q):click(q,'#actionRun')
  def count(q):return sum(e['title']=='Ferry crossing' for e in state(q)['entries'])
- def landing(q):expect(q.locator('#room .room-head h2')).to_have_text('Eastern island · landing',timeout=10000);assert state(q)['done'][3] and state(q)['view']==3 and count(q)==1;assert q.locator('#roomBack,#completeJournal').count()==0;click(q,'#satchelButton');click(q,'#routeMapButton');expect(q.locator('#routeMap')).to_contain_text('Eastern island landing (current location)');click(q,'#closeRouteMap');click(q,'#closeSatchel');click(q,'#landingLog');expect(q.locator('#stationFinale')).to_be_visible();click(q,'#closeFinale')
+ def landing(q):expect(q.locator('#room .room-head h2')).to_have_text('Eastern island · landing',timeout=10000);assert state(q)['done'][3] and state(q)['view']==3 and count(q)==1;assert q.locator('#roomBack').is_visible() and q.locator('#completeJournal').count()==0;click(q,'#satchelButton');click(q,'#routeMapButton');expect(q.locator('#routeMap')).to_contain_text('Eastern island landing (current location)');click(q,'#closeRouteMap');click(q,'#closeSatchel');click(q,'#landingLog');expect(q.locator('#stationFinale')).to_be_visible();click(q,'#closeFinale')
  for mode in ['normal','skip','reduced','interrupted']:
   q,errors=new('reduce' if mode=='reduced' else 'no-preference');prepare(q);start(q)
   if mode!='reduced':

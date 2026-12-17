@@ -55,3 +55,7 @@ v0.4.07 folio is optional; current successful P3 adds an acknowledgment and allo
 ### v0.4.08 — Production and travel polish
 
 v0.4.08: scenic animation, engine bed and clock presentation do not change the eastCrossing model or drift tolerance. Travel completion commits exactly once; cancellation before completion leaves previous committed state intact.
+
+### Verified transport (v0.4.19)
+
+P4 is unchanged. After the successful eastbound trial, service travel reverses the across-channel component for return while keeping the northward current correction, speed, width and crossing duration. The return is transport, not a new trial: no new numerical entry, award, change to the original eastbound record, or reset. A return consumes no clue or ticket. The current view remains the origin until the trip finishes; skip/reduced motion commit the same destination.

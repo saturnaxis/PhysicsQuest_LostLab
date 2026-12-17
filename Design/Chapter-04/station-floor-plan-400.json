@@ -1,5 +1,5 @@
 {
-  "status": "v0.4.13 governing map",
+  "status": "v0.4.19 governing map",
   "coordinates": "floor,east,north (topological, not metres)",
   "nodes": {
     "shuttle-arrival": {
@@ -248,7 +248,7 @@
       "b": "island-landing",
       "reverse": "W",
       "forwardGate": "P4 successful crossing",
-      "reverseTraversal": "not implemented; landing is Unit 1 endpoint"
+      "reverseTraversal": "verified westbound ferry returns to departure-dock; re-board helm for repeat eastbound service"
     },
     {
       "a": "survey-office",

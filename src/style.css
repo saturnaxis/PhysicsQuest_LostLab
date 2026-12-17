@@ -3551,3 +3551,20 @@ dialog.station-book-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1
 .station-book-nav button:first-child{grid-column:1}
 .station-book-nav button:last-child{grid-column:2}
 #coastalFolio .station-handwritten h3{font-family:ValeHand,Georgia,serif}
+
+/* v0.4.18 — a single archival entry in its physical bound volume.
+   Leave the facing leaf unmarked; do not create a second fictional record. */
+.station-book-dialog[data-record-book=true][open]{grid-template-rows:auto minmax(0,1fr)}
+.station-book-dialog[data-record-book=true] .station-book-nav{display:none}
+.station-book-spread[data-binding=archive] .station-record-signature{margin-top:.65em;text-align:right}
+.station-book-dialog[data-record-book=true] .station-book-spread[data-single=true]{overflow:auto}
+
+/* v0.4.19 — return from the island jetty using the existing scene and transport overlay.
+   No east-facing window masquerades as the westbound approach. */
+#room .island-landing-scene[data-transfer=west] .lab-art{
+  opacity:calc(1 - var(--return-progress,0) * .88);
+  transform:scale(calc(1 + var(--return-progress,0) * .035));
+}
+@media(prefers-reduced-motion:reduce){
+  #room .island-landing-scene[data-transfer=west] .lab-art{transform:none}
+}

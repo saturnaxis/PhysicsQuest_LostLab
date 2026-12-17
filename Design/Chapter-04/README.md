@@ -1,5 +1,5 @@
 # Chapter 4 — Coastal Signal Station
-**Status:** v0.4.17 — Full Book Frames and Compact Apparatus. [Current release](RELEASE-0417.md) · [Cardinal map](CARDINAL-MAP-400.md) · [Scientific contracts](PUZZLE-CONTRACTS.md) · [Roadmap](PRODUCTION-ROADMAP-400.md). Chapter 4 modernization continues.
+**Status:** v0.4.19 — Eastern Island Return and Persistent Investigation. [Current release](RELEASE-0419.md) · [Cardinal map](CARDINAL-MAP-400.md) · [Scientific contracts](PUZZLE-CONTRACTS.md) · [Roadmap](PRODUCTION-ROADMAP-400.md). Chapter 4 modernization continues.
 
 - [Existing route map](STATION-MAP.md) and [runtime route snapshot](station-routes.json) (not a proposed replacement).
 - [Local style](CHAPTER-STYLE.md), [puzzle log](PUZZLE-LOG.md), [media and tools](MEDIA-TOOLS.md), [lore](LORE.md).

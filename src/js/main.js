@@ -20,6 +20,7 @@ function go(i, view, direction = 'forward') {
         if (destination.approach !== undefined)
             state.approach = destination.approach;
     }
+    cancelFerryTransfer419();
     view = destination.view;
     surveyFacing = i === 1 ? view ?? 0 : 0;
     labFacing = i === 2 ? view ?? 1 : 1;
@@ -59,6 +60,10 @@ function installStationBack(){
     const scene=document.querySelector('#room .scene');if(!scene||scene.querySelector('#roomBack'))return;
     const back=stationReturn401(i,stationSceneView());if(!back)return;
     const b=document.createElement('button');b.type='button';b.id='roomBack';b.className='discovery-target station-direction station-back';b.dataset.cursor='back';
+    if(i===4&&dockStep===3){
+        b.setAttribute('aria-label','Return by ferry to the station dock');b.title='Return by ferry to the station dock';
+        b.onclick=startFerryTransfer419;scene.append(b);return;
+    }
     b.setAttribute('aria-label','Back · '+(i===4&&dockStep>0?['','Rear stairs','Departure dock','Ferry helm'][dockStep]:(i===8?"Keeper’s office door":rooms[back[0]][1])));
     b.onclick=()=>{if(launchFlying||labAnimation)return;if(i===4&&dockStep>0)showDock(dockStep-1);else go(back[0],back[1],'back');};
     scene.append(b);

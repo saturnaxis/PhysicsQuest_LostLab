@@ -28,7 +28,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-Current v0.4.17: Chapter 3 development locked; Chapter 4 modernization active. Next v0.4.18 island return; independent acceptance remains open.
+Current v0.4.19: Chapter 3 development locked; Chapter 4 modernization active. Next v0.4.20 comprehensive audit; independent acceptance remains open.
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
@@ -167,9 +167,10 @@ Station UX audit completed. Original forecast: v0.4.06 eastward ferry and landin
 | 0.4.15 | Visual integrity and mechanical interaction: artwork hotspot registration, bound-page layout, Vale notes, native math, apex panel and all lever strokes. |
 | 0.4.16 | Stable apparatus workspaces and folio pagination; handbook navigation outside the artwork. |
 | 0.4.17 | Full book frames and two-row apparatus workspaces. |
-| 0.4.18 | Eastern Island return journey and investigation persistence. |
-| 0.4.19 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
-| 0.4.20 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
+| 0.4.18 | Bound archival records: transmission and duty ledger. |
+| 0.4.19 | Eastern Island return journey and investigation persistence. |
+| 0.4.20 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
+| 0.4.21 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
 
 See [production roadmap](Chapter-04/PRODUCTION-ROADMAP-400.md) for the retained calculus contract and acceptance gates.
 
@@ -180,4 +181,10 @@ Visual Integrity and Mechanical Interaction: see Chapter-04/RELEASE-0415.md. Isl
 Three permanent apparatus rows for timer, bench and launcher; two single-leaf folio pages; no duplicate visible handbook page range. Island return moves to v0.4.17. See Chapter-04/RELEASE-0416.md.
 
 ### Delivery record — v0.4.17
-Full book frames and two-row apparatus workspaces. Island return now v0.4.18. See Chapter-04/RELEASE-0417.md.
+Full book frames and two-row apparatus workspaces. Island return was scheduled for v0.4.18 at this release; superseded below. See Chapter-04/RELEASE-0417.md.
+
+### Delivery record — v0.4.18
+Bound transmission and duty ledger use the shared book reader. Island return was scheduled for v0.4.19 and is delivered below. See RELEASE-0418.md in Chapter-04.
+
+### Delivery record — v0.4.19
+The verified ferry route enables westward return from the island jetty to the departure dock and repeat eastward transit by the helm lever. No reset or repeated milestone, no new destination beyond the island. Next comprehensive audit v0.4.20. See Chapter-04/RELEASE-0419.md.

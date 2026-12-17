@@ -246,3 +246,11 @@ Ferry travel commits a verified result once, whether animation runs, is skipped 
 
 ### Stable apparatus and document navigation (v0.4.17)
 Keep the graph row and combined input/lever/result/receipt row reserved through all instrument trial and ticket states. Keep the complete bound-book image visible, using the roof log as reference. No control migration, duplicate visible page-range footer or receipt-driven resizing. Folio page turns are presentation only; existing receiver gate and evidence IDs remain unchanged.
+
+### v0.4.18 — Physical archival records
+
+Bound props open in the shared book reader. The outgoing transmission and duty ledger are single archival entries with no page-turn controls; retain loose working copies, letters and relay/dispatch slips as paper. Preserve original attribution, evidence and loupe behavior.
+
+### Verified ferry transport (v0.4.19)
+
+The island is the Chapter 4 endpoint, not a one-way trap. Verified ferry service needs no repeated calculation or credit. Westbound return lands at the station dock; reboarding the helm permits eastbound transit. Skip and reduced motion are identical at arrival, and interruption leaves the origin checkpoint unchanged. Do not alter the original trial, other awards, notes or evidence.

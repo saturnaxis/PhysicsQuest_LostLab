@@ -238,6 +238,7 @@ function setGameScreen(show) {
     $('skipRoom').hidden = !show;
 }
 function showGame(inArrival = false, inCampaignHouse = false) {
+    cancelFerryTransfer419();
     moLeave();
     ctState=null;ctInArrival=false;
     $('chapterNotes').href='https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html';
@@ -270,6 +271,7 @@ function showTitle(chapters = false) {
     const museumCampaign=moRead("campaign");
     const coastalCampaign=museumCampaign?.progress.railway?.phase==='coastal-path';
     ctState=null;ctInArrival=false;
+    cancelFerryTransfer419();
     clearTimeout(labAnimation);labAnimation=0;launchFlying=false;
     stationAmbient.clearRoom();
     menu.close();

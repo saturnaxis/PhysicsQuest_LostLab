@@ -27,3 +27,11 @@ Large live scientific text on separate leaves, native mathematics and diagrams; 
 ### v0.4.17 — Full book and two-row consoles
 
 The blue and red book bindings use the roof log’s complete cover and paper frame. Navigation is separate. Timer, calibration bench and launcher have a full-width instrument above a single reserved control/result row; narrow displays stack cells without removing controls.
+
+### v0.4.18 — Physical archival records
+
+Bound props open in the shared book reader. The outgoing transmission and duty ledger are single archival entries with no page-turn controls; retain loose working copies, letters and relay/dispatch slips as paper. Preserve original attribution, evidence and loupe behavior.
+
+### v0.4.19 — Return service
+
+The earlier one-way landing is superseded. A centered Back hotspot at the island jetty operates the return ferry; the original helm lever operates subsequent eastbound travel. Keep the physical landmarks and route map aligned. Reuse the eastbound window only for eastbound motion. The westbound transfer uses a fade from the jetty and existing dock artwork rather than falsely depicting an east-facing scene as westbound.

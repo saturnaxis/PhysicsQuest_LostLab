@@ -1,4 +1,12 @@
-# Current release — v0.4.17
+# Current release — v0.4.19
+
+Eastern Island Return and Persistent Investigation. Apply changed-files ZIP to v0.4.18. See Chapter-04/RELEASE-0419.md. Next v0.4.20 comprehensive Chapter 4 audit; prior entries are historical.
+
+# Previous release — v0.4.18
+
+Bound Archival Records. Apply changed-files ZIP to v0.4.17. See Chapter-04/RELEASE-0418.md. Next v0.4.19 Eastern Island return; prior entries are historical.
+
+# Previous release — v0.4.17
 
 Full Book Frames and Compact Apparatus. Apply changed-files ZIP to v0.4.16. See Chapter-04/RELEASE-0417.md. Next v0.4.18 Eastern Island return; prior entries are historical.
 

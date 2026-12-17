@@ -63,7 +63,7 @@ function drawBlueprint(active, rooms, current, exits) {
           ${id === current && !atIsland ? '<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>' : ''}
           <text y="4" text-anchor="middle">${stair ? '↗ ' : ''}${esc(layout[id][2])}</text>
         </g>`;
-      }).join('')}${island&&rooms.some(r=>r.id==='ferry')?`<g transform="translate(${672+west} ${point('ferry')[1]})" class="map-mark"><rect x="-63" y="-12" width="126" height="24" rx="9"/>${atIsland?'<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>':''}<text y="4" text-anchor="middle">Island landing</text></g>`:''}</svg>`;
+      }).join('')}${island&&rooms.some(r=>r.id==='ferry')?`<g transform="translate(${672+west} ${point('ferry')[1]})" class="map-mark"><rect x="-63" y="-12" width="126" height="24" rx="9"/>${atIsland?'<rect class="map-current" x="-67" y="-16" width="134" height="32" rx="10"/>':''}<text y="4" text-anchor="middle">Island landing</text><text y="26" text-anchor="middle" font-size="10">↔ Ferry service</text></g>`:''}</svg>`;
 }
 $('routeMapButton').onclick = () => {
     if(moState){moMap();return;}
@@ -88,7 +88,7 @@ $('routeMapButton').onclick = () => {
         }
         return item;
     }));
-    if(active.id===station.id&&state.done[3]&&state.lastFerry?.success){const item=document.createElement('li');item.textContent='Eastern island landing'+(state.room===4&&dockStep===3?' (current location)':'');$('routeMap').append(item);}
+    if(active.id===station.id&&state.done[3]&&state.lastFerry?.success){const item=document.createElement('li');item.textContent='Eastern island landing'+(state.room===4&&dockStep===3?' (current location)':'')+' · ferry service ↔ station dock';if(state.room===4&&dockStep===3)item.setAttribute('aria-current','location');$('routeMap').append(item);}
     routeMap.showModal();
 };
 $('closeRouteMap').onclick = () => routeMap.close();

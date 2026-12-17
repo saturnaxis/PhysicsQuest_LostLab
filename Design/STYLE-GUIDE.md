@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.17
+Last reviewed release: v0.4.19
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -20,6 +20,10 @@ Use the Instrument House (Chapter 1, v0.1.75) as the primary reference for new a
 - Reserve two permanent rows when opening a graph-based instrument: wide apparatus and readouts above; ticket entry, numeric setting, physical lever, and receipt/result/collection columns together below. Reserve the receipt column in the initial, locked, invalid, successful and collected states. No modal resizing or moving of the controls when a receipt prints or is removed. On narrow displays, stack cells within the same reserved rows, allowing accessibility scrolling instead of clipping.
 - A document's page-turn controls live outside the artwork. If the physical sheets carry page numbers, omit any visible duplicate page-range footer; announce the page range to assistive technology only. Keep both turn controls in stable positions, with unavailable directions disabled. All bindings must share the full-frame sizing of Vale’s roof log (including all four edges); color-only variants must never reset image size or position through a background shorthand. Inspect computed background geometry and every page, including blue printed handbooks and red Vale notebooks.
 - Multi-part archival documents may use one leaf at a time with Previous/Next and arrow keys. Preserve sealed evidence, author identity, all existing clues and discovery gates; do not reveal hidden contents through page turning.
+
+## Physical document fidelity (v0.4.18)
+
+- Match the inspection presentation to the photographed prop: a ledger or bound transmission register opens as a real book with visible cover, gutter and paper edges; a loose letter, slip or receipt stays a loose sheet. Reuse the shared book reader and existing artwork. A single authored entry requires no page-turn controls or invented content on the facing leaf. Preserve the original author, evidence text and clue identity.
 
 ## Scene and route design
 
@@ -617,3 +621,7 @@ All available backward scene navigation is bottom center; side corners are reser
 
 ### v0.4.13 — Physical navigation and bound reference spreads
 Use an actual photographed doorway, never a window or arbitrary upper edge, for room traversal. A successful instrument trial should leave a durable in-scene change: matched open door and lit receiver/door lamp, not a persistent simulated trajectory over real scenery. Preserve cursor-only left/right rotation and separate centre-bottom Back. For references, use the bound photographic spreads, with illustrated left leaf and live mathematical notation, colored edge and ValeHand for Vale-authored writing. Fit pages to normal laptop/tablet viewports, turn single leaves on short or narrow screens, and preserve overflow access for exceptional zoom. Never clip equations or use a second transcript beneath the book.
+
+### Verified transport continuity (v0.4.19)
+
+After solving a travel mechanism, enable repeatable physical transit where the story permits. Keep the established scene-local Back and physical operating grip; distinguish the recorded experiment from present location. Use truthful direction-specific art and commit saved location only on arrival, including skip/reduced motion. Preserve all evidence and unlocks on return.
