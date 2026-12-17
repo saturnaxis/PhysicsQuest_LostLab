@@ -1,95 +1,66 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.4.21**. Unit 1 Acceptance Candidate. Prologue through Chapter 4 feature scope retained; human acceptance pending. See [roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [release](Design/Chapter-04/RELEASE-0421.md), and [handoff](Design/RELEASE-HANDOFF.md). Human, device, student, deployment and rights evidence remains open.
+**A scientific mystery. A forgotten expedition. A world of physics to rediscover.**
 
-**A scientific mystery for University Physics I**
+[**Play Physics Quest in your browser**](https://saturnaxis.github.io/PhysicsQuest_LostLab/)
 
-You awaken in an unfamiliar hall before a silent bronze ring. Its three missing pieces are the key to reopening it. Explore abandoned laboratories, restore their scientific instruments, and investigate the conflicting accounts left behind.
+You awaken in an unfamiliar hall before a silent bronze ring. Its three missing pieces hold the key to reopening it. Beyond the hall lie abandoned laboratories, unusual instruments and the conflicting records of a forgotten expedition.
 
-*The Lost Laboratory* is a first-person, point-and-click adventure for students learning classical mechanics. Explore the station, inspect clues, make predictions, operate scientific equipment and observe the results. You do not need quick reflexes, and unsuccessful experiments carry no penalty.
+*Physics Quest: The Lost Laboratory* is a first-person, point-and-click adventure that brings the concepts of University Physics I to life. Explore, recover evidence, make predictions and restore scientific equipment. Every experiment is an opportunity to learn; unsuccessful attempts carry no penalty, and quick reflexes are not required.
 
-Choose **New Campaign** to enter the Arrival Hall. Investigate the hall, examine its furniture and instruments, and discover a way through the rear door. **Resume Campaign** reopens the last campaign location, including each walk viewpoint, Instrument House, Cartography Tower, Museum, railway and coastal arrival. Choose **Select Chapter** to play the Instrument House, Cartography Tower, Museum of Motion or Coastal Signal Station directly, with independent saves. **Menu → Main Menu** takes you back to the title screen. **Save Checkpoint** exports the current location and progress. Chapter 4 checkpoints from v0.0.43 still open.
+## Begin your investigation
 
-## Play
+- **New Campaign** — Start at the Arrival Hall and experience the story in order.
+- **Resume Campaign** — Continue your saved adventure.
+- **Select Chapter** — Jump directly to an investigation for practice or a course assignment. Chapter saves are independent of campaign progress.
+- **Load Checkpoint** — Restore a previously downloaded save file.
 
-In the Instrument House, move the pointer over doors, stairs and the scene edges to discover directional movement cursors. Click or tap the scene to travel; the four arrow keys also move when the room has focus. If using touch or needing help, enable Highlight interactive objects in the Field Satchel.
+If prompted for an investigation code, use the code supplied by your instructor. For independent exploration, `DEMO-01` and `DEMO-04` are available in Chapters 1 and 4, respectively.
 
-Open the [online game](https://saturnaxis.github.io/PhysicsQuest_LostLab/) once the repository's Pages site is published, or download the web ZIP from [Releases](https://github.com/saturnaxis/PhysicsQuest_LostLab/releases), extract it, and open `index.html` in a modern browser. The downloadable game works offline.
+You can also download an available web edition from [GitHub Releases](https://github.com/saturnaxis/PhysicsQuest_LostLab/releases), extract the ZIP and open `index.html` in a modern browser. No account is needed.
 
-Enter the investigation code supplied by your instructor, or use `DEMO-04` to explore independently. Click or tap the path to reach the station threshold, then enter the Survey Office. Inspect objects as you find them. Operate dials with the mouse, touch, keyboard arrow keys, or adjustment buttons. In the Survey Office, open the chart, handbook and technician’s note to plan your alignment. Inspect the console to set the dials and pull the lever. Optionally turn left in the Survey Office to enter the keeper’s office and inspect the ledger and storage. When the receiver beacon lights, use the office door to enter the Test Laboratory. In the Test Laboratory, turn left for the flight timer. Turn right for the roof staircase, then right again for the speed bench. Click the stairs to reach the roof. Take the printed receipts and feed both into the station computer to unlock the launcher door. Take the laboratory door to the launcher. There, inspect the desk and drafting table for the launch parameters and trajectory clues. An optional drafting plan can help predict the launch speed. You can also test-fire and observe the result before drafting. Follow the room exits to advance and use the back arrow to retrace your route. Turn to inspect equipment and use the digit cylinders to enter predictions and drafting calculations. Follow the rear passage to the departure dock. Inspect the ferry clues, then select the wheelhouse to board. Open Working Notes from the Field Satchel and press Enter to save each note.
+## Explore the world
 
-## Chapter 1 — The Instrument House
-
-Choose **Select Chapter → Chapter 1 · Instrument House**. Enter your investigation code at the approach, or use `DEMO-01`.
-
-Explore the clock hall, workshops and archive to restore the Instrument House. Inspect machinery, collect parts and records, and use the Field Satchel to see what you are carrying. The building’s instruments depend on one another; if a machine is idle, investigate its supply or input. Look left and right for alternate routes through the building; optional discoveries reveal more of its history. The rooftop tram connects to the next district.
-
-Click objects in each scene, use Tab to focus them, or open **Room objects and doors** for named buttons. **Field Satchel → Research journal** keeps evidence, trials, notes and discovered formulas. The field book selector switches between available chapters in the current mode. Instrument House exports include a Markdown journal and a CSV of apparatus trials.
-
-## Chapter 2 — Cartography Tower (both-route demo)
-
-Choose **Select Chapter → Chapter 2 · Cartography Tower**, or enter the tower after completing Chapter 1. Follow the receiving hall into the Crown Rotunda. Read the local records, align the datum plate, arrange the calibrated rails and operate the sight arm and clamp. The route map shows visited rooms. The stair opens only after verification. Continue through the Survey Floor and the connected Drafting Floor rooms, inspecting records and restoring mechanisms. Continue forward from the Ground Floor North Landing into the rotunda. Compare the two surveys using the linked projection, angle and area instruments. After certification, the road and optional service route provide two distinct completion boundaries. Explore the records to choose your path; Chapter 3 is playable as the level-track functional pilot; its other investigations remain uncommissioned. Independent progress, journal exports and downloadable checkpoints are supported. See [PHYS 2425 Chapter 2: Vectors](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html) for course context. Provisional artwork is intentional.
-
-## Chapter 4: The Coastal Signal Station
-
-The investigation accompanies [Motion in 2D and 3D](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html) in the Introductory Physics JupyterBook (PHYS 2425).
-
-| Location | Your mission |
+| Adventure | Physics and discovery |
 | --- | --- |
-| Survey office | Restore the receiver alignment. |
-| Test laboratory | Conduct a timed experiment and verify the results. |
-| Coastal platform | Deliver a signal capsule to the receiver. |
-| Ferry control | Bring the service ferry safely to the opposite dock. |
+| **Prologue — Arrival Hall** | Discover the mystery, search for clues and learn to interact with the environment. |
+| **Chapter 1 — The Instrument House** | Measurement, units, dimensional analysis and precision. Restore a building of interconnected scientific instruments. |
+| **Chapter 2 — Cartography Tower** | Vectors, components, projections and spatial reasoning. Reconcile surveys and uncover alternate routes. |
+| **Chapter 3 — Museum of Motion** | One-dimensional kinematics, motion graphs and experimental timing. Investigate the museum and journey toward the coast. |
+| **Chapter 4 — Coastal Signal Station** | Motion in two and three dimensions, projectile motion, relative velocity and optional investigations in circular motion and derivatives. Restore the station’s connection to the east. |
 
-Look for handbooks, handwritten procedures, charts and equipment plates. Each room contains the physical information and relationships you need. Use the instrument's stated precision when setting a dial or entering a prediction.
+*Current edition: v0.4.21 · Unit 1 preview, including the prologue and Chapters 1–4. Classroom playtesting and further development are ongoing.*
 
-## Your research journal
+## How to play
 
-Open the journal at any time to revisit evidence, experimental results and milestones. Add your own working notes as you explore. At the end, export the journal as Markdown and the latest launcher trajectory as CSV for analysis in a Jupyter notebook. The CSV represents your latest launch, even if that launch was unsuccessful.
+- **Explore:** Move the pointer over objects, doors and scene edges. Click or tap to inspect, operate or travel. Directional cursors indicate available routes.
+- **Investigate:** Find handbooks, maps, instrument plates and handwritten records. Look for evidence that explains how equipment works.
+- **Experiment:** Use the interactive dials, levers and instruments to enter predictions and test your reasoning. Pay attention to units, precision and the observed results.
+- **Keep records:** Open the **Field Satchel** for your research journal, working notes, objectives and collected items. Use the route map, brass loupe and other tools where available.
+- **Need a hint?** Enable **Highlight interactive objects** in the Field Satchel, or consult Vale’s margin notes where available.
 
-Progress is stored in your browser when local storage is available. It stays on that device; it is not synchronized or submitted to your instructor automatically. Export your work before resetting or switching devices. For reliable offline progress, serve the game over a local web server rather than opening a file URL.
+The game is designed for a desktop or tablet. On a phone, landscape orientation and fullscreen mode provide more room. Keyboard navigation is supported in many views. Adjust ambient sound, effects and music independently under **Menu → Sound**.
 
-## For instructors
+## Save your investigation
 
-Investigation codes produce repeatable physical parameters, allowing students to work through the same concepts with different numerical data. The journal and exported trajectory can support a written analysis using the Problem, Model, Math, Conclusion and Verification framework. The game does not send grades or collect telemetry. Client-side records are not secure assessment evidence on their own.
+The game normally saves progress in your browser when local storage is available. To keep a portable backup, choose **Menu → Save Checkpoint → Download checkpoint**.
 
-This is an early classroom prototype; circular motion, fully three-dimensional investigations and immersive artwork for the remaining rooms are still to come. Feedback about puzzle clarity, accessibility and scientific accuracy is welcome through [Issues](https://github.com/saturnaxis/PhysicsQuest-LostLaboratory/issues).
+Use **Load Checkpoint** to restore the downloaded JSON file on another device or when switching game versions. Save a checkpoint before clearing browser data, beginning a new campaign or updating the game.
 
-## Running the source locally
+Your journal and available experiment exports can be downloaded for later analysis. Progress is not synchronized between devices or automatically submitted to an instructor.
 
-With Node.js 22 or newer and Python installed:
+## For students and instructors
 
-```sh
-npm ci
-npm test
-npm run build
-npm start
-```
+The adventure accompanies [Introductory Physics (PHYS 2425)](https://saturnaxis.github.io/IntroPhysics/), an open course in classical mechanics. It can be used for independent exploration, classroom activities or chapter-specific assignments.
 
-Visit http://localhost:8000. You can also open the generated `dist/index.html` directly. See [technical development reference](Design/DEVELOPMENT.md) for repository deployment, releases and contributor guidance, and [CHANGELOG.md](CHANGELOG.md) for version history.
+Investigation codes allow repeatable experimental scenarios. Students can use their recorded observations, calculations and available data exports to support a scientific analysis using **Problem → Model → Math → Conclusion → Verification**. The game does not collect telemetry or submit grades; locally saved records are learning aids, not independently authenticated assessment evidence.
 
-Watch the capsule from the launcher window after firing. A successful shot lights the receiver beacon and opens the marked rear exit.
+## About the project
 
-Ambient sound starts after interaction. Ambient defaults to 10%, Effects to 20%, and Music to 5%. Choose **Menu → Sound** to adjust Ambient, Effects, and Music independently. Set a channel to 0% to silence it. See [sound credits](Design/SOUND-ATTRIBUTION.md) for the CC0 recordings and loop edits.
+Created by Billy Quarles as an interactive approach to learning physics through exploration, experimentation and storytelling.
 
-Watch the ferry from the river-helm window. A successful crossing lights the opposite dock and opens the closing station log with export buttons.
+Feedback on gameplay, accessibility, scientific accuracy and puzzle clarity is welcome through [GitHub Issues](https://github.com/saturnaxis/PhysicsQuest_LostLab/issues).
 
-Open **Vale’s margin notes** in the journal for optional concept, equation, and substitution hints. Enable **Highlight interactive objects** in the **Field Satchel** to mark inspectable objects.
+The software is released under the [MIT License](LICENSE). See the [sound credits](Design/SOUND-ATTRIBUTION.md) for audio attribution.
 
-Before opening a newer standalone build, choose **Menu → Save Checkpoint → Download checkpoint**. In the new build, choose **Menu → Load Checkpoint** and select the JSON file. The current room and view, puzzle progress, readings, and journal resume from that file.
-
-Quiet instrument and movement cues follow the Sound settings. Doors and turns use short transitions that respect reduced-motion preferences.
-
-The laboratory opens onto the optional **Roof instrument deck**. Use the specification plate and notebook to calculate the period for uniform circular motion. The journal separates Evidence, Experiments, and My Notes.
-
-### Playing on a phone
-
-Rotate your phone for the landscape layout. Tap **Play full screen** when available, or use **Menu → Display options** to reopen the prompt. You can dismiss it and continue in portrait, or leave fullscreen from the in-game menu.
-
-### Inspector’s reference case
-
-At the certification press, choose a reference instrument that meets the stated measurement uncertainty. The optional clearance calculation is independent of the main fitting experiment. The intended first Chapter 1 playthrough is approximately 45–60 minutes; side discoveries are optional, and there is no enforced timer.
-
-## Design and faculty development documentation
-
-[Design library](Design/README.md) · [Game development narrative for faculty](Design/GAME-DEVELOPMENT-NARRATIVE.md) · [Chapter 2 design package](Design/Chapter-02/README.md). This developer-facing material contains puzzle answers and narrative spoilers. It is not part of the deployed student game.
+For contributors: [Change history](CHANGELOG.md) · [Development guide](Design/DEVELOPMENT.md) · [Design library](Design/README.md) *(may contain spoilers).*
