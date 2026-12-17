@@ -23,3 +23,7 @@ The ferry is a first-person travel scene, with masked motion, model clock and a 
 
 ### v0.4.09–0.4.10 reconstructed
 Large live scientific text on separate leaves, native mathematics and diagrams; one leaf on narrow screens, two on wide. Keeper’s Office and storage use registered photographic masters, scene-local cursor targets, centered Back, and existing station gold interaction styling. Replacement art is not original 0.4.10.
+
+### v0.4.17 — Full book and two-row consoles
+
+The blue and red book bindings use the roof log’s complete cover and paper frame. Navigation is separate. Timer, calibration bench and launcher have a full-width instrument above a single reserved control/result row; narrow displays stack cells without removing controls.

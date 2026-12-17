@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.16
+Last reviewed release: v0.4.17
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -15,10 +15,10 @@ Use the Instrument House (Chapter 1, v0.1.75) as the primary reference for new a
 - For every physical lever, inspect motion before the trial, while the trial runs and at the result; motion must not wait for a receipt or accepted solution. Drag previews without changing the model; incomplete, wrong-direction and cancelled drags return to rest. Click/tap and keyboard alternatives visibly move the same grip before the existing validation. A true interlock blocks actuation; avoid duplicate events and stale pending actions when a dialog closes. Preserve focus, reduced-motion support and the original scientific contract.
 - Release gate: inspect artwork and prior-player screenshots, record each target/control and authored document, run real viewport screenshots and actual control interactions when available, plus automated puzzle/checkpoint tests. Clearly distinguish code/fixture checks from visual human acceptance. Do not mark a release visually accepted if the browser or full media was unavailable.
 
-## Fixed apparatus workspaces and page-turn navigation (v0.4.16)
+## Fixed apparatus workspaces and page-turn navigation (v0.4.17)
 
-- Reserve three permanent rows when opening a graph-based instrument: wide apparatus and readouts; ticket entry, numeric setting and physical lever; receipt/result and collection action. Reserve the full third row in the initial, locked, invalid, successful and collected states. No modal resizing or moving of the controls when a receipt prints or is removed. On narrow displays, stack cells within the same reserved rows, allowing accessibility scrolling instead of clipping.
-- A document's page-turn controls live outside the artwork. If the physical sheets carry page numbers, omit any visible duplicate page-range footer; announce the page range to assistive technology only. Keep both turn controls in stable positions, with unavailable directions disabled.
+- Reserve two permanent rows when opening a graph-based instrument: wide apparatus and readouts above; ticket entry, numeric setting, physical lever, and receipt/result/collection columns together below. Reserve the receipt column in the initial, locked, invalid, successful and collected states. No modal resizing or moving of the controls when a receipt prints or is removed. On narrow displays, stack cells within the same reserved rows, allowing accessibility scrolling instead of clipping.
+- A document's page-turn controls live outside the artwork. If the physical sheets carry page numbers, omit any visible duplicate page-range footer; announce the page range to assistive technology only. Keep both turn controls in stable positions, with unavailable directions disabled. All bindings must share the full-frame sizing of Vale’s roof log (including all four edges); color-only variants must never reset image size or position through a background shorthand. Inspect computed background geometry and every page, including blue printed handbooks and red Vale notebooks.
 - Multi-part archival documents may use one leaf at a time with Previous/Next and arrow keys. Preserve sealed evidence, author identity, all existing clues and discovery gates; do not reveal hidden contents through page turning.
 
 ## Scene and route design

@@ -1,3 +1,9 @@
+# Current release — v0.4.17
+
+Full Book Frames and Compact Apparatus. Apply changed-files ZIP to v0.4.16. See Chapter-04/RELEASE-0417.md. Next v0.4.18 Eastern Island return; prior entries are historical.
+
+---
+
 # Current release — v0.4.16
 
 Stable Apparatus Workspaces and Folio Pagination. Apply changed-files ZIP to v0.4.15. See Chapter-04/RELEASE-0416.md. Next v0.4.17 Eastern Island return; historical entries below.

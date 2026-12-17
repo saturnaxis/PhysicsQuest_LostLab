@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.17 — Full Book Frames and Compact Apparatus
+
+Restore full book artwork using the roof log’s sizing, including bottom and side edges, and combine ticket/input/lever and persistent result columns beneath each apparatus. No physics or save changes. Island return moves to v0.4.18.
+
 ## 0.4.16 — Stable Apparatus Workspaces and Folio Pagination
 
 Flight timer, speed calibration and launch console use permanent apparatus/control/result rows. Expedition folio has two navigable leaves preserving the receiver gate, and handbook navigation no longer duplicates printed page numbers. Island return moves to v0.4.17.

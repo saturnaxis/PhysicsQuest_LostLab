@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.16 — Stable Apparatus Workspaces and Folio Pagination. Next v0.4.17. See delivery records.
+Current v0.4.17 — Full Book Frames and Compact Apparatus. Next v0.4.18. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -25,9 +25,10 @@ Planning allocation: approach 4 min, survey 7, timer/bench/tabulator 12, launche
 | 0.4.14 | Photorealistic rotor apparatus and optional projectile apex detector. |
 | 0.4.15 | Visual integrity and mechanical interaction: artwork hotspot registration, bound-page layout, Vale notes, native math, apex panel and all lever strokes. |
 | 0.4.16 | Stable apparatus workspaces and folio pagination; handbook navigation outside the artwork. |
-| 0.4.17 | Eastern Island return journey and investigation persistence. |
-| 0.4.18 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
-| 0.4.19 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
+| 0.4.17 | Full book frames and two-row apparatus workspaces. |
+| 0.4.18 | Eastern Island return journey and investigation persistence. |
+| 0.4.19 | Comprehensive Chapter 4 UX, artwork, audio and gameplay audit. |
+| 0.4.20 | Unit 1 acceptance candidate and cross-chapter regression testing; human acceptance separate. |
 
 
 ### Planned v0.4.14 — Projectile Apex Detector (calculus discovery)
@@ -109,3 +110,6 @@ Visual Integrity and Mechanical Interaction: see RELEASE-0415.md. Island return 
 
 ### Delivery record — v0.4.16
 Three permanent apparatus rows for timer, bench and launcher; two single-leaf folio pages; no duplicate visible handbook page range. Island return moves to v0.4.17. See RELEASE-0416.md.
+
+### Delivery record — v0.4.17
+Full book frames and two-row apparatus workspaces. Island return now v0.4.18. See RELEASE-0417.md.

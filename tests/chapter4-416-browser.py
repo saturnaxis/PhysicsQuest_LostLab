@@ -10,8 +10,9 @@ with sync_playwright() as p:
   loc=q.locator(panel);assert loc.is_visible()
   g=loc.locator(plot).bounding_box();c=loc.locator('.station-control-row').bounding_box();r=loc.locator('.station-result-row').bounding_box();d=q.locator(dialog).bounding_box()
   assert all(x is not None for x in [g,c,r,d])
-  assert abs(g['x']-c['x'])<2 and abs(c['x']-r['x'])<2 and abs(g['width']-c['width'])<2 and abs(c['width']-r['width'])<2,(g,c,r)
-  assert g['y']+g['height']<=c['y']+.5 and c['y']+c['height']<=r['y']+.5,(g,c,r)
+  assert abs(g['x']-c['x'])<2 and abs(g['width']-c['width'])<2,(g,c,r)
+  assert g['y']+g['height']<=c['y']+.5 and c['y']<=r['y']+.5 and r['y']+r['height']<=c['y']+c['height']+.5,(g,c,r)
+  assert loc.locator('.station-control-row > .station-result-row').count()==1
   assert loc.evaluate('e=>e.scrollWidth-e.clientWidth')<=2
   return tuple(round(x,1) for box in [g,c,r,d] for x in [box['width'],box['height']])
  def same(first,other):assert all(abs(a-b)<=1 for a,b in zip(first,other)),(first,other)
@@ -29,7 +30,7 @@ with sync_playwright() as p:
   first=None
   for mode in ['initial','miss','hit']:
    q.evaluate('mode=>audit.launch416(mode)',mode);q.evaluate('audit.jump416(3,1)');q.locator('[data-launch-clue="controls"]').click()
-   geom=measure('#launchControl .station-three-row','.station-launch-plot','#launchControl')
+   geom=measure('#launchControl .station-two-row','.station-launch-plot','#launchControl')
    if first is None:first=geom
    else:same(first,geom)
    q.screenshot(path=str(out/f'launch-{mode}-{w}x{h}.png'));q.locator('#closeLaunchControl').click()
@@ -42,10 +43,13 @@ with sync_playwright() as p:
    while True:
     spread=q.locator('#stationBookSpread').bounding_box();nav=q.locator('.station-book-dialog .station-book-nav').bounding_box()
     assert spread['y']+spread['height']<=nav['y']+.5,(name,spread,nav)
+    if w>760:
+     style=q.locator('#stationBookSpread').evaluate("e=>({size:getComputedStyle(e).backgroundSize,repeat:getComputedStyle(e).backgroundRepeat,position:getComputedStyle(e).backgroundPosition})")
+     assert style=={'size':'100% 100%','repeat':'no-repeat','position':'50% 50%'},(name,style)
     assert q.locator('#stationBookPage').evaluate('e=>e.getBoundingClientRect().height<=1')
     next=q.locator('#stationBookNext')
     if next.is_disabled():break
     next.click()
    q.locator('#stationBookClose').click()
  assert not errors,errors
- b.close();print('PASS three stable apparatus rows, single-leaf folio, no overlapping handbook navigation')
+ b.close();print('PASS two stable apparatus rows and full bound-book frame, single-leaf folio, no overlapping handbook navigation')
