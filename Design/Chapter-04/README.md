@@ -1,5 +1,5 @@
 # Chapter 4 — Coastal Signal Station
-**Status:** v0.4.20 — Chapter 4 Integrity Audit. [Current release](RELEASE-0420.md) · [Cardinal map](CARDINAL-MAP-400.md) · [Scientific contracts](PUZZLE-CONTRACTS.md) · [Roadmap](PRODUCTION-ROADMAP-400.md). Chapter 4 modernization continues.
+**Status:** v0.4.21 — Unit 1 Acceptance Candidate. [Current release](RELEASE-0421.md) · [Cardinal map](CARDINAL-MAP-400.md) · [Scientific contracts](PUZZLE-CONTRACTS.md) · [Roadmap](PRODUCTION-ROADMAP-400.md). Feature scope is complete for the candidate; live visual and independent acceptance remain pending.
 
 - [Existing route map](STATION-MAP.md) and [runtime route snapshot](station-routes.json) (not a proposed replacement).
 - [Local style](CHAPTER-STYLE.md), [puzzle log](PUZZLE-LOG.md), [media and tools](MEDIA-TOOLS.md), [lore](LORE.md).

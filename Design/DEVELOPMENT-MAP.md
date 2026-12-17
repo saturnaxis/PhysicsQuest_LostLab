@@ -28,7 +28,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-Current v0.4.20: Chapter 3 development locked; Chapter 4 integrity audit delivered. Next v0.4.21 Unit 1 acceptance candidate and cross-chapter regression; visual and independent acceptance remain open.
+Current v0.4.21: Unit 1 acceptance candidate delivered. Chapters 1–4 feature scope retained; live visual, human, device and deployment acceptance remain open. Next: targeted candidate corrections from playtesting, then Unit 1 sign-off.
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
@@ -191,3 +191,6 @@ The verified ferry route enables westward return from the island jetty to the de
 
 ### Delivery record — v0.4.20
 Chapter 4 integrity audit and scene lifecycle, audio routing, route perspective and archive wording corrections. See Chapter-04/RELEASE-0420.md; next v0.4.21 acceptance candidate.
+
+### Delivery record — v0.4.21
+Unit 1 acceptance candidate: cross-chapter checkpoint replacement, mode isolation and joined coastal continuity regressions. See Chapter-04/RELEASE-0421.md and UNIT-1-ACCEPTANCE-421.md. Further releases address demonstrated acceptance issues; Unit 2 is not started here.

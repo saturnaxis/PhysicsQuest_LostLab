@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.20
+Last reviewed release: v0.4.21
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -631,3 +631,7 @@ After solving a travel mechanism, enable repeatable physical transit where the s
 A delayed apparatus stroke or trial frame belongs to its originating scene and investigation. Leaving, resetting or restoring must invalidate queued work; stale Skip handlers must never certify a new visit. Give each room its own audio routing identity even when it reuses an existing ambience. Audit actual registered artwork, physical grip targets, book edges, fixed result space and route feedback together; source inspection is not equivalent to rendered or human acceptance.
 
 Travel overlays display the direction and a Skip animation control only. Keep timing values in the scientific instrument and journal, not as a clock or progress bar covering the first-person scenery.
+
+### Campaign replacement (v0.4.21)
+
+A campaign checkpoint must resume the chapter it records, not a superseded downstream visit. Explain replacement scope before confirmation; cancellation must preserve every save. Independent chapter assignments and linked Museum visits are not campaign replacement targets. A standalone checkpoint conflict must use the same destination mode as the restore.

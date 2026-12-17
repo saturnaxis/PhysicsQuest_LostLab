@@ -335,10 +335,25 @@ function resumeArrival() {
     else if (arrival.room === 'house') enterCampaignHouse();
     else renderArrival();
 }
-function startArrival() {
-    if(moRead("campaign")?.progress.railway?.phase==="coastal-path"){const key=expeditionKey("campaign",station.id);sessionExpeditions.delete(key);try{localStorage.removeItem(key);}catch{storageOK=false;}}
+// Campaign snapshots are replacements, not merges. Independent chapter
+// assignments and the linked Museum visit have separate storage identities.
+function clearCoastalCampaign421() {
+    const key=expeditionKey('campaign',station.id);
+    sessionExpeditions.delete(key);
+    try{localStorage.removeItem(key);}catch{storageOK=false;}
+}
+function clearCampaignContinuation421() {
+    clearCoastalCampaign421();
     moClearCampaign();
-    try{localStorage.removeItem('lost-laboratory-tower-active');}catch{}
+    const houseCampaign=houseKey('campaign'), towerCampaign=ctKey('campaign');
+    houseSessions.delete(houseCampaign);
+    ctSessions.delete('campaign');
+    for(const key of [houseCampaign,towerCampaign,ctCampaignKey,activeHouseKey]){
+        try{localStorage.removeItem(key);}catch{storageOK=false;}
+    }
+}
+function startArrival() {
+    clearCampaignContinuation421();
     arrival = {room:'hall', view:'desk', reserveCoverOpen:false, unlocked:false, circuit:'lamps', shortCleared:false, portalCores:[], discoveries:{}};
     saveArrival();
     renderArrival();

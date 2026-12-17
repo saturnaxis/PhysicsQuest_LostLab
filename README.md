@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.4.20**. Chapter 4 Integrity Audit. Chapter 4 modernization in progress; earlier chapter science preserved. See [roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [release](Design/Chapter-04/RELEASE-0420.md), and [handoff](Design/RELEASE-HANDOFF.md). Human, device, student, deployment and rights evidence remains open.
+Current version: **0.4.21**. Unit 1 Acceptance Candidate. Prologue through Chapter 4 feature scope retained; human acceptance pending. See [roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [release](Design/Chapter-04/RELEASE-0421.md), and [handoff](Design/RELEASE-HANDOFF.md). Human, device, student, deployment and rights evidence remains open.
 
 **A scientific mystery for University Physics I**
 

@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.20 — Chapter 4 Integrity Audit. Next v0.4.21 acceptance candidate. See delivery records.
+Current v0.4.21 — Unit 1 Acceptance Candidate. Next: playtest corrections and sign-off. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -124,3 +124,7 @@ The verified ferry route enables westward return from the island jetty to the de
 ### Delivery record — v0.4.20
 
 Chapter 4 Integrity Audit: stale trial cancellation, optional-room audio identity, current perspective on the route map, completed crossing wording. Existing art and science retained. Next v0.4.21 Unit 1 acceptance candidate; rendered and human checks remain open unless separately verified. See RELEASE-0420.md.
+
+### Delivery record — v0.4.21
+
+Unit 1 acceptance candidate delivered with campaign snapshot replacement and cross-chapter mode isolation. See RELEASE-0421.md and ../UNIT-1-ACCEPTANCE-421.md. Remaining gates are live rendered campaign testing, learner acceptance and deployment; no new Unit 2 gameplay.

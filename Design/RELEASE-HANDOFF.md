@@ -1,3 +1,7 @@
+# Current release — v0.4.21
+
+Unit 1 Acceptance Candidate. Apply changed-files ZIP over v0.4.20. See Chapter-04/RELEASE-0421.md and UNIT-1-ACCEPTANCE-421.md. Human/device acceptance remains open; previous entries are historical.
+
 # Current release — v0.4.20
 
 Chapter 4 Integrity Audit. Apply changed-files ZIP to v0.4.19. See Chapter-04/RELEASE-0420.md. Next v0.4.21 Unit 1 acceptance candidate; prior entries historical.

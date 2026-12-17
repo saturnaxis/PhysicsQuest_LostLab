@@ -1,9 +1,8 @@
-Physics Quest: The Lost Laboratory v0.4.20
-Baseline: 28/28 v0.4.19 overlay files byte-identical.
-npm test: PASS 297/297.
-npm run build: PASS, standalone v0.4.20, 89,074,357 bytes.
-Asset verification: 38 registered WebP files decoded, contact sheet inspected, build validates referenced assets.
-Audio: FFmpeg full decode of coastal-surf, window-rain, lab-room-tone and timber-and-tide passed; simulated audio regressions passed.
-Browser: BLOCKED: /usr/lib/chromium/chromium missing (exit 127). No rendered gameplay, live hotspot alignment, actual drag behavior or audible acceptance claimed.
-Ferry animation shows direction and Skip only. Physics and crossing records unchanged.
-See Design/Chapter-04/RELEASE-0420.md for the audit register.
+Physics Quest: The Lost Laboratory v0.4.21 — Unit 1 Acceptance Candidate
+Baseline: 23/23 v0.4.20 overlay entries byte-identical.
+npm test: PASS 302/302.
+npm run build: PASS standalone v0.4.21 (89,075,516 bytes).
+New acceptance regression: actual checkpoint handler logic with mocked UI/storage; campaign replacement, cancel, assignment/linked isolation, separate checkpoint routing, joined coastal history.
+Python browser harness syntax check: PASS. Actual browser: BLOCKED, Chromium executable missing (exit 127). No live campaign, visual, gestures or audio listening acceptance claimed.
+No scientific model, checkpoint schema, artwork, or new story changes.
+See Design/UNIT-1-ACCEPTANCE-421.md and Design/Chapter-04/RELEASE-0421.md.

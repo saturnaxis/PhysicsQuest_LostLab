@@ -147,13 +147,20 @@ function clearPendingCheckpoint() {
     pendingCheckpoint = null;
     loadConfirmation.hidden = true;
 }
+// Use the same destination for conflict detection and the actual restore.
+// Standalone files carry no campaign lineage. From title/linked chapters,
+// restore into the independent assignment slot rather than an unrelated campaign.
+function checkpointMode421() {
+    return moState || arrivalActive || arrivalHouseActive || ctInArrival || !titleScreen.hidden || coastalMuseumHistory() ? 'assignment' : expeditionMode;
+}
 function restoreCheckpoint(restored) {
     if(restored?.coastalCampaign){const b=restored.museumHistory;moSessions.set("campaign",b);try{localStorage.setItem(moKey("campaign"),JSON.stringify(b));}catch{storageOK=false;}showGame();expeditionMode="campaign";houseState=null;setActiveHouse(false);state=restored.station;s=station.scenario(state.seed);loadDialog.close();menu.close();go(state.room,savedView(state.room,undefined),"restore");return;}
     if(restored?.version===6&&restored.activeArea===museumArea.id){moRestore(restored);return;}
     if (restored.location?.area === "cartography-tower") {
-        const mode=ctState&&!ctInArrival?expeditionMode:"assignment";loadDialog.close();menu.close();openTower(mode,false,restored);return;
+        const mode=checkpointMode421();loadDialog.close();menu.close();openTower(mode,false,restored);return;
     }
     if (restored.activeArea === arrivalArea) {
+        clearCampaignContinuation421();
         arrival = restored.progress;
         saveArrival();
         loadDialog.close();
@@ -161,7 +168,7 @@ function restoreCheckpoint(restored) {
         resumeArrival();
         return;
     }
-    if (arrivalActive || arrivalHouseActive || ctInArrival || !titleScreen.hidden) expeditionMode = 'assignment';
+    expeditionMode = checkpointMode421();
     showGame();
     if (restored.location?.area === house.id) {
         houseState = restored;
@@ -215,17 +222,17 @@ $('importCheckpoint').onchange = async (event) => {
         if (read !== checkpointRead || !loadDialog.open)
             return;
         const backup = JSON.parse(contents);
-        if(backup?.version===6){const b=MuseumModel.parseCheckpoint(backup,Cartography.validate,validArrival);if(moRead(b.mode)){pendingCheckpoint=b;loadStatus.textContent="Replace the saved Museum visit in this mode?";loadConfirmation.hidden=false;$("cancelLoad").focus();}else moRestore(b);return;}
+        if(backup?.version===6){const b=MuseumModel.parseCheckpoint(backup,Cartography.validate,validArrival);if(moRead(b.mode)||(b.mode==="campaign"&&stationProgress("campaign"))){pendingCheckpoint=b;loadStatus.textContent=b.mode==="campaign"?"Restore this Museum campaign checkpoint? Later coastal campaign progress will be replaced.":"Replace the saved Museum visit in this mode?";loadConfirmation.hidden=false;$("cancelLoad").focus();}else moRestore(b);return;}
         const restored = backup?.version === 5 ? parseTowerCheckpoint(backup) : backup?.version === 4 ? readArrivalCheckpoint(backup) :
             backup?.version === 3 ? parseHouseCheckpoint(backup) : readCheckpoint(contents);
         if(backup?.version===2&&backup.activeArea===station.id&&backup.museumHistory!==undefined){const history=MuseumModel.parseCheckpoint(backup.museumHistory,Cartography.validate,validArrival);if(history.mode!=="campaign"||history.progress.railway?.phase!=="coastal-path")throw Error("Invalid coastal campaign history.");const joined={coastalCampaign:true,museumHistory:history,station:restored};if(moRead("campaign")||stationProgress("campaign")){pendingCheckpoint=joined;loadStatus.textContent="Replace the saved campaign with this coastal checkpoint?";loadConfirmation.hidden=false;$("cancelLoad").focus();}else restoreCheckpoint(joined);return;}
         const hallFile = restored.activeArea === arrivalArea;
-        const mode = arrivalActive || arrivalHouseActive || ctInArrival || !titleScreen.hidden ? 'assignment' : expeditionMode;
+        const mode = checkpointMode421();
         const destination = hallFile ? null : restored.location?.area === "cartography-tower" ? loadTower(mode) : restored.location?.area === house.id ? loadHouse(mode) : stationProgress(mode);
-        if ((hallFile && arrival) || destination?.entries.length || destination?.notes || destination?.approach > 0 ||
+        if ((hallFile && (arrival || moRead("campaign") || legacyCampaign())) || destination?.entries?.length || destination?.notes || destination?.approach > 0 ||
             destination?.visitedRooms?.length > 1) {
             pendingCheckpoint = restored;
-            loadStatus.textContent = hallFile ? 'Replace the current Arrival Hall checkpoint?' :
+            loadStatus.textContent = hallFile ? 'Restore this campaign checkpoint? Later campaign progress will be replaced; chapter assignments are kept.' :
                 `Replace the ${restored.location?.area === "cartography-tower" ? tower.title : restored.location?.area === house.id ? house.title : station.title} investigation in this mode with the checkpoint for ${restored.seed}?`;
             loadConfirmation.hidden = false;
             $('cancelLoad').focus();

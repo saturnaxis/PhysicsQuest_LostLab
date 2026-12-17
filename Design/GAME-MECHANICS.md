@@ -258,3 +258,7 @@ The island is the Chapter 4 endpoint, not a one-way trap. Verified ferry service
 ### Scene-owned trials and unobtrusive travel (v0.4.20)
 
 Invalidate any unfinished launch or ferry trial when leaving its scene or investigation. Only the originating live scene may commit a result. The ferry animation shows direction and Skip only; the science model, recorded time and certified return service remain unchanged.
+
+### Unit 1 checkpoint continuity (v0.4.21)
+
+New campaign and confirmed earlier campaign checkpoint replacement invalidate superseded continuation saves, including in-memory mirrors. Do not merge later milestones into earlier snapshots. Joined coastal checkpoints retain their Museum predecessor; assignment and linked Museum saves remain isolated. Ordinary island return is not a checkpoint replacement and must not clear investigation progress.

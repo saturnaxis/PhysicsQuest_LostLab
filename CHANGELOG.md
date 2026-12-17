@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.21 — Unit 1 Acceptance Candidate
+
+Restore campaign checkpoints consistently across the Arrival Hall, Instrument House, Cartography Tower, Museum and Coastal Signal Station. A confirmed earlier campaign replacement invalidates superseded continuation saves only; chapter assignments and linked Museum visits stay independent. Standalone checkpoint conflicts are checked in the same mode that receives the file. Add acceptance tests and a milestone runbook; no new story or science.
+
 ## 0.4.20 — Chapter 4 Integrity Audit
 
 Cancel scene-owned flight and ferry trials when leaving the scene; prevent stale Skip and lever dispatch, preserve local cue isolation in optional offices, identify the current instrument perspective on the route map, and clarify the completed crossing record. Simplify the ferry travel overlay to direction and Skip only; retain measured crossing time in the investigation. Retain all existing art, puzzles and progression.
