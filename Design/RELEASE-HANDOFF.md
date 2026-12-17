@@ -1,3 +1,7 @@
+# Current release — v0.4.20
+
+Chapter 4 Integrity Audit. Apply changed-files ZIP to v0.4.19. See Chapter-04/RELEASE-0420.md. Next v0.4.21 Unit 1 acceptance candidate; prior entries historical.
+
 # Current release — v0.4.19
 
 Eastern Island Return and Persistent Investigation. Apply changed-files ZIP to v0.4.18. See Chapter-04/RELEASE-0419.md. Next v0.4.20 comprehensive Chapter 4 audit; prior entries are historical.

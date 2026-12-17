@@ -1,4 +1,16 @@
 'use strict';
+// Scene-owned launcher/ferry trials: neither a queued frame nor a retained Skip
+// handler may certify an experiment after the player leaves its scene.
+let activeStationTrial420=null;
+function cancelStationTrial420(){
+    if(!activeStationTrial420)return;
+    const trial=activeStationTrial420;activeStationTrial420=null;
+    clearTimeout(labAnimation);labAnimation=0;launchFlying=false;
+    if(trial.room===4)stationAmbient.setCoastalMotion(false);
+}
+function stationTrialCurrent420(trial,progress,view){
+    return activeStationTrial420===trial&&trial.progress===progress&&progress.room===trial.room&&trial.view===view&&trial.button.isConnected;
+}
 function actionSpec(i) {
     return i === 3 ? { key: 'launchSetting', min: 5, max: 40, step: .1, coarse: 1, unit: 'm/s', digits: 1, title: 'Launch speed', middle: '22.5', button: 'Pull firing lever' } : { key: 'helmSetting', min: -60, max: 60, step: .1, coarse: 5, unit: '°', digits: 1, title: 'Helm heading from east', middle: 'E', button: 'Engage engine' };
 }
@@ -78,6 +90,8 @@ function bindAction(i) {
             return;
         const setting = state[c.key], r = i === 3 ? P.projectile(s, setting) : P.eastCrossing(s, setting);
         running = true;
+        const trial={progress:state,room:i,view:stationSceneView(),button};activeStationTrial420=trial;
+        const valid=()=>stationTrialCurrent420(trial,state,stationSceneView());
         stationAmbient.cue(i === 3 ? 'launch' : 'lever');
         button.disabled = true;
         document.querySelectorAll('[data-action-step]').forEach(b => b.disabled = true);
@@ -104,14 +118,14 @@ function bindAction(i) {
             if($('roomBack'))$('roomBack').disabled=true;
             $('riverOutcome').textContent = 'Ferry underway…';
             $('ferryTravelPanel').hidden=false;document.querySelector('.ferry-miss-report')?.remove();
-            stationAmbient.setCoastalMotion(true);$('skipFerryTravel').onclick=()=>{if(running){paintAction(i,r,1);paintFerryWindow(r,1);done();}};
+            stationAmbient.setCoastalMotion(true);$('skipFerryTravel').onclick=()=>{if(running&&valid()){paintAction(i,r,1);paintFerryWindow(r,1);done();}};
             $('skipFerryTravel').focus({preventScroll:true});
             paintFerryWindow(r, 0);
             if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('room').focus({preventScroll:true});
         }
         const start = performance.now(), duration = Math.min(3500, Math.max(650, r.time * 1000));
         function done() {
-            if(!running)return;running = false;
+            if(!running||!valid())return;running = false;activeStationTrial420=null;
             clearTimeout(labAnimation);labAnimation = 0;
             if(i===4)stationAmbient.setCoastalMotion(false);
             const firstSignal = i === 3 && r.success && !state.done[2];
@@ -158,6 +172,7 @@ function bindAction(i) {
             }
         }
         function tick() {
+            if(!valid()){if(activeStationTrial420===trial)cancelStationTrial420();return;}
             const f = Math.min(1, (performance.now() - start) / duration);
             paintAction(i, r, f);
             if (i === 3)

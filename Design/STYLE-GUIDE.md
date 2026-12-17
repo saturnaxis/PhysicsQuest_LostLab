@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.19
+Last reviewed release: v0.4.20
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -625,3 +625,9 @@ Use an actual photographed doorway, never a window or arbitrary upper edge, for 
 ### Verified transport continuity (v0.4.19)
 
 After solving a travel mechanism, enable repeatable physical transit where the story permits. Keep the established scene-local Back and physical operating grip; distinguish the recorded experiment from present location. Use truthful direction-specific art and commit saved location only on arrival, including skip/reduced motion. Preserve all evidence and unlocks on return.
+
+### Scene ownership and audit evidence (v0.4.20)
+
+A delayed apparatus stroke or trial frame belongs to its originating scene and investigation. Leaving, resetting or restoring must invalidate queued work; stale Skip handlers must never certify a new visit. Give each room its own audio routing identity even when it reuses an existing ambience. Audit actual registered artwork, physical grip targets, book edges, fixed result space and route feedback together; source inspection is not equivalent to rendered or human acceptance.
+
+Travel overlays display the direction and a Skip animation control only. Keep timing values in the scientific instrument and journal, not as a clock or progress bar covering the first-person scenery.

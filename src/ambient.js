@@ -26,7 +26,9 @@ var stationAmbient = (() => {
     {track:'coast',level:.60,cutoff:9000}, // dock
     {track:'coast',level:.68,cutoff:11000}, // roof
     {track:'coast',level:.30,cutoff:3400}, // roof stair
-    {track:'coast',level:.43,cutoff:5400} // passage
+    {track:'coast',level:.43,cutoff:5400}, // passage
+    {track:'rain',level:.42,cutoff:4000}, // keeper office
+    {track:'lab',level:.36,cutoff:3300} // communications
   ];
   const coastalViews={
     '0:4':{track:'coast',level:.50,cutoff:7600},'0:5':{track:'coast',level:.44,cutoff:6200},'0:6':{track:'coast',level:.44,cutoff:6200},
@@ -49,7 +51,7 @@ var stationAmbient = (() => {
   const machineBuffers = new Map(), localCues = new Set();
   let musicTrack = 'music', musicPending, musicSource, retiringMusic, disposed = false;
   let region = null, scene = null, cueEpoch = 0;
-  const coastalRegion = r => Number.isInteger(r)&&r>=0&&r<=7;
+  const coastalRegion = r => Number.isInteger(r)&&r>=0&&r<=9;
   const earlyRegion = r => coastalRegion(r)||['arrival-hall','pantheon','instrument-house','cartography-tower'].includes(r);
   const earlyLast=new Map(), earlyRecorded=new Set();
   let earlyMaster, retiringRoom, earlyRouted=false;

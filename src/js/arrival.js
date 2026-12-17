@@ -238,6 +238,7 @@ function setGameScreen(show) {
     $('skipRoom').hidden = !show;
 }
 function showGame(inArrival = false, inCampaignHouse = false) {
+    cancelStationTrial420();
     cancelFerryTransfer419();
     moLeave();
     ctState=null;ctInArrival=false;
@@ -271,6 +272,7 @@ function showTitle(chapters = false) {
     const museumCampaign=moRead("campaign");
     const coastalCampaign=museumCampaign?.progress.railway?.phase==='coastal-path';
     ctState=null;ctInArrival=false;
+    cancelStationTrial420();
     cancelFerryTransfer419();
     clearTimeout(labAnimation);labAnimation=0;launchFlying=false;
     stationAmbient.clearRoom();

@@ -1,6 +1,6 @@
 # Chapter 4 — production roadmap
 
-Current v0.4.19 — Eastern Island Return and Persistent Investigation. Next v0.4.20. See delivery records.
+Current v0.4.20 — Chapter 4 Integrity Audit. Next v0.4.21 acceptance candidate. See delivery records.
 
 ### 7. Pacing and incremental roadmap
 
@@ -120,3 +120,7 @@ Bound transmission and duty ledger use the shared book reader. Island return was
 
 ### Delivery record — v0.4.19
 The verified ferry route enables westward return from the island jetty to the departure dock and repeat eastward transit by the helm lever. No reset or repeated milestone, no new destination beyond the island. Next comprehensive audit v0.4.20. See Chapter-04/RELEASE-0419.md.
+
+### Delivery record — v0.4.20
+
+Chapter 4 Integrity Audit: stale trial cancellation, optional-room audio identity, current perspective on the route map, completed crossing wording. Existing art and science retained. Next v0.4.21 Unit 1 acceptance candidate; rendered and human checks remain open unless separately verified. See RELEASE-0420.md.

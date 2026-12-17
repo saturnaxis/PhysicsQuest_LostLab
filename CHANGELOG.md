@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.20 — Chapter 4 Integrity Audit
+
+Cancel scene-owned flight and ferry trials when leaving the scene; prevent stale Skip and lever dispatch, preserve local cue isolation in optional offices, identify the current instrument perspective on the route map, and clarify the completed crossing record. Simplify the ferry travel overlay to direction and Skip only; retain measured crossing time in the investigation. Retain all existing art, puzzles and progression.
+
 ## 0.4.19 — Eastern Island Return and Persistent Investigation
 
 The verified ferry route is now repeatable in both directions. Return from the island jetty to the station dock, revisit all available areas, then use the helm lever to cross east again without repeating the science trial. Checkpoints commit only at landings; evidence and milestones are retained.

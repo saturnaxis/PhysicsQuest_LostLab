@@ -254,3 +254,7 @@ Bound props open in the shared book reader. The outgoing transmission and duty l
 ### Verified ferry transport (v0.4.19)
 
 The island is the Chapter 4 endpoint, not a one-way trap. Verified ferry service needs no repeated calculation or credit. Westbound return lands at the station dock; reboarding the helm permits eastbound transit. Skip and reduced motion are identical at arrival, and interruption leaves the origin checkpoint unchanged. Do not alter the original trial, other awards, notes or evidence.
+
+### Scene-owned trials and unobtrusive travel (v0.4.20)
+
+Invalidate any unfinished launch or ferry trial when leaving its scene or investigation. Only the originating live scene may commit a result. The ferry animation shows direction and Skip only; the science model, recorded time and certified return service remain unchanged.

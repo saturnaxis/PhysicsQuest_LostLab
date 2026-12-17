@@ -1,8 +1,9 @@
-Physics Quest: The Lost Laboratory v0.4.15
-Baseline: v0.4.10-source(2) + v0.4.11, v0.4.12, recovered v0.4.13 and v0.4.14 changed-files overlays.
-npm test: PASS 282/282, 0 failures.
-npm run build: PASS, standalone v0.4.15, 89,056,810 bytes.
-Source screenshot/artwork review and static markup/geometry tests: PASS.
-All seven station grip IDs (eight actual lever actions): fixture tests PASS; no actual browser acceptance.
-Browser: attempted, BLOCKED (Chromium executable missing, exit 127). New and updated browser harnesses syntax checked. Visual fit, actual gestures and human/device/deployment acceptance remain pending.
-No changes to physics models, save schemas, prior route maps, audio or artwork. Island return deferred.
+Physics Quest: The Lost Laboratory v0.4.20
+Baseline: 28/28 v0.4.19 overlay files byte-identical.
+npm test: PASS 297/297.
+npm run build: PASS, standalone v0.4.20, 89,074,357 bytes.
+Asset verification: 38 registered WebP files decoded, contact sheet inspected, build validates referenced assets.
+Audio: FFmpeg full decode of coastal-surf, window-rain, lab-room-tone and timber-and-tide passed; simulated audio regressions passed.
+Browser: BLOCKED: /usr/lib/chromium/chromium missing (exit 127). No rendered gameplay, live hotspot alignment, actual drag behavior or audible acceptance claimed.
+Ferry animation shows direction and Skip only. Physics and crossing records unchanged.
+See Design/Chapter-04/RELEASE-0420.md for the audit register.

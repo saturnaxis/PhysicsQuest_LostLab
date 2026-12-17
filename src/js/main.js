@@ -20,6 +20,7 @@ function go(i, view, direction = 'forward') {
         if (destination.approach !== undefined)
             state.approach = destination.approach;
     }
+    cancelStationTrial420();
     cancelFerryTransfer419();
     view = destination.view;
     surveyFacing = i === 1 ? view ?? 0 : 0;
@@ -54,7 +55,7 @@ const roomViews = {
 
 // Chapter 4 uses the same scene-local direction convention as the locked chapters.
 function stationSceneView(){return state.room===0?state.approach:state.room===1?surveyFacing:state.room===2?labFacing:state.room===3?launchFacing:state.room===4?dockStep:0;}
-function syncStationAudio(){stationAmbient.setRoom(state.room===9?3:state.room===8?1:state.room,state.room>=8?0:stationSceneView());}
+function syncStationAudio(){stationAmbient.setRoom(state.room,stationSceneView());}
 function installStationBack(){
     const i=state.room;if(!i)return;
     const scene=document.querySelector('#room .scene');if(!scene||scene.querySelector('#roomBack'))return;

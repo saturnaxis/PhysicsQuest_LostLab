@@ -84,7 +84,8 @@ $('routeMapButton').onclick = () => {
         item.textContent = names.length ? `${room.title} → ${names.join(', ')}` : room.title;
         if (room.id === current && !(active.id===station.id&&state.room===4&&dockStep===3)) {
             item.setAttribute('aria-current', 'location');
-            item.append(' (current location)');
+            const perspective=active.id===station.id?({2:['Flight timer','Certificate tabulator','Speed calibration bench','Roof staircase'],3:['Launcher room','Coastal platform','Drafting table'],4:['Rear stairs','Departure dock','Ferry helm']}[state.room]?.[stationSceneView()]):null;
+            item.append(perspective?' (current location: '+perspective+')':' (current location)');
         }
         return item;
     }));

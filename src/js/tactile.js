@@ -101,7 +101,7 @@ function mountPhysicalLever(n){
  grip.innerHTML='<span class="actuator-slot" aria-hidden="true"></span><img class="actuator-arm" src="assets/apparatus/industrial-lever.webp" alt="" draggable="false"><span class="actuator-pivot" aria-hidden="true"></span>';
  const stationGrip=["surveyActivate","actionRun","labRelease","benchRun","runRoof","checkRoofRange","apexRun414"].includes(n.id);
  let pending=false,engaged=false,serial=0;
- const blocked=()=>n.disabled||n.hidden||Boolean(n.closest("fieldset[disabled]"));
+ const blocked=()=>n.disabled||n.hidden||Boolean(n.closest("fieldset[disabled]"))||Boolean(stationGrip&&n.closest('#gameWorkspace[hidden]'));
  const sync=()=>{grip.disabled=blocked();grip.setAttribute('aria-label',n.getAttribute?.('aria-label')||n.textContent.trim()||'Operate mechanism');mount.dataset.seated=String(stationGrip?engaged&&blocked():n.disabled);};
  const operate=()=>{
   if(pending||grip.disabled||blocked())return;

@@ -35,3 +35,7 @@ Bound props open in the shared book reader. The outgoing transmission and duty l
 ### v0.4.19 — Return service
 
 The earlier one-way landing is superseded. A centered Back hotspot at the island jetty operates the return ferry; the original helm lever operates subsequent eastbound travel. Keep the physical landmarks and route map aligned. Reuse the eastbound window only for eastbound motion. The westbound transfer uses a fade from the jetty and existing dock artwork rather than falsely depicting an east-facing scene as westbound.
+
+### v0.4.20 — Integrity audit
+
+Crossing overlay is reduced to direction and Skip animation; the model time stays in the scientific records. Scene-owned trials are invalidated when leaving. Keep the existing room photographs and distinct audio room identity.

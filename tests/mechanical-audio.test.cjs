@@ -133,3 +133,13 @@ test('early optical cue is debounced, muted effects stop and changed region canc
 });
 
 test('coastal scene perspectives share one trimmed score and cancel local effects on exit',async()=>{const f=fixture({},null);f.api.setRoom(0,6);f.unlock();await f.settle();const score=f.recorded().find(n=>n.buffer.track.endsWith('timber-and-tide.mp3'));assert.equal(score.destination.gain.value,.20);f.api.setRoom(2,0);await f.settle();const bed=f.recorded().find(n=>n.playing&&n.buffer.track.endsWith('lab-room-tone.mp3'));assert.equal(bed.destination.destination.gain.value,.54);f.api.setRoom(2,2);await f.settle();assert.equal(bed.destination.destination.gain.value,.52);assert.equal(f.recorded().filter(n=>n.buffer.track.endsWith('timber-and-tide.mp3')).length,1);f.api.cue('paper');await f.settle();const paper=f.nodes.find(n=>n.started&&n.buffer?.track?.endsWith('page-turn.mp3'));assert.ok(paper);f.api.setRoom(5,0);await f.settle();assert.ok(paper.stopped);f.hide(true);await f.settle();assert.ok(score.stopped);f.hide(false);await f.settle();assert.equal(f.recorded().filter(n=>n.playing&&n.buffer.track.endsWith('timber-and-tide.mp3')).length,1);f.api.dispose();});
+
+test('communications and keeper office have independent cue ownership with reused ambience',async()=>{
+ const f=fixture({},null);f.api.setRoom(3,0);f.unlock();await f.settle();
+ f.api.cue('paper');await f.settle();
+ const first=f.nodes.find(n=>n.started&&n.buffer?.track?.endsWith('page-turn.mp3'));assert.ok(first);
+ f.api.setRoom(9,0);await f.settle();assert.ok(first.stopped);
+ const score=f.recorded().filter(n=>n.playing&&n.buffer.track.endsWith('timber-and-tide.mp3'));assert.equal(score.length,1);
+ f.api.setRoom(8,0);await f.settle();assert.ok(f.recorded().some(n=>n.playing&&n.buffer.track.endsWith('window-rain.mp3')));
+ f.api.dispose();
+});

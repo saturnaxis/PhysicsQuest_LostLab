@@ -21,7 +21,7 @@ function cancelFerryTransfer419(){
     stationAmbient.setCoastalMotion(false);
 }
 function ferryTravelPanel419(direction){
-    return `<div id="ferryTravelPanel" class="ferry-travel-panel" hidden><div class="ferry-travel-line"><span>Crossing ${direction} · model clock</span><output id="ferryTravelClock">0.00 s</output><button id="skipFerryTravel" type="button">Skip animation</button></div><progress id="ferryTravelProgress" max="1" value="0" aria-label="Crossing progress"></progress></div>`;
+    return `<div id="ferryTravelPanel" class="ferry-travel-panel" hidden><div class="ferry-travel-line"><span role="status">Crossing ${direction}</span><button id="skipFerryTravel" type="button">Skip animation</button></div></div>`;
 }
 function startFerryTransfer419(){
     const route=verifiedFerryTransfer419(state,dockStep);
@@ -41,8 +41,6 @@ function startFerryTransfer419(){
     function paint(f){
         if(route.direction==='east')paintFerryWindow({...origin.lastFerry,time},f);
         else scene.style.setProperty('--return-progress',String(f));
-        $('ferryTravelClock').textContent=fmt(time*f,2)+' s';
-        $('ferryTravelProgress').value=f;
     }
     function finishTransfer(){
         if(!valid())return;
@@ -73,7 +71,7 @@ const ferryLandmarks = {
     2: {startX: 72, startY: 51, dockX: 53, dockY: 39}
 };
 function paintFerryWindow(result, progress) {
-    if(dockStep===2){const view=$('ferryMovingWindow');if(!view)return;const moving=progress<1&&progress>0;view.setAttribute('visibility',moving?'visible':'hidden');const zoom=1+.26*progress,shift=-3*Math.tanh(result.drift/s.width)*progress;view.setAttribute('transform',`translate(${52.5+shift} 34) scale(${zoom}) translate(-52.5 -34)`);if($('ferryTravelClock')){$('ferryTravelClock').textContent=fmt(result.time*progress,2)+' s';$('ferryTravelProgress').value=progress;}return;}
+    if(dockStep===2){const view=$('ferryMovingWindow');if(!view)return;const moving=progress<1&&progress>0;view.setAttribute('visibility',moving?'visible':'hidden');const zoom=1+.26*progress,shift=-3*Math.tanh(result.drift/s.width)*progress;view.setAttribute('transform',`translate(${52.5+shift} 34) scale(${zoom}) translate(-52.5 -34)`);return;}
     const ferry = $('riverFerry');
     if (!ferry)return;
     const {startX, startY, dockX, dockY} = ferryLandmarks[dockStep];
@@ -92,7 +90,7 @@ function stationFinale() {
     <div class="dialog-head"><h2 id="stationFinaleTitle">Eastern island · expedition record</h2><button id="closeFinale" type="button" autofocus>Close</button></div>
     <div class="finale-view" role="img" aria-label="The far-bank landing"><span></span></div>
     <div class="survey-evidence">
-      <p><strong>Expedition log · current crossing</strong></p>
+      <p><strong>Expedition log · recorded crossing</strong></p>
       <p>The relay has answered, and the ferry has reached the eastern landing. The island path continues beyond this investigation. No core has been recovered.</p><p>The ferry service remains available for return to the station and further investigation.</p>${state.clues['coastal-manifest-407']?'<p>The torn consignment register identifies Vale’s authority, but not what was sent east. The surviving dispatches do not resolve the dispute.</p>':''}
       <div class="dialog-actions"><button type="button" id="finaleJournal">Export journal</button><button type="button" id="finaleTrajectory" ${state.lastLaunch ? '' : 'disabled'}>Export trajectory</button></div>
     </div>

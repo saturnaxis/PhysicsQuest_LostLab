@@ -1,6 +1,6 @@
 # Physics Quest: The Lost Laboratory
 
-Current version: **0.4.19**. Eastern Island Return and Persistent Investigation. Chapter 4 modernization in progress; earlier chapter science preserved. See [roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [release](Design/Chapter-04/RELEASE-0419.md), and [handoff](Design/RELEASE-HANDOFF.md). Human, device, student, deployment and rights evidence remains open.
+Current version: **0.4.20**. Chapter 4 Integrity Audit. Chapter 4 modernization in progress; earlier chapter science preserved. See [roadmap](Design/Chapter-04/PRODUCTION-ROADMAP-400.md), [release](Design/Chapter-04/RELEASE-0420.md), and [handoff](Design/RELEASE-HANDOFF.md). Human, device, student, deployment and rights evidence remains open.
 
 **A scientific mystery for University Physics I**
 
