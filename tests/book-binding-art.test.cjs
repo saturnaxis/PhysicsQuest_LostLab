@@ -5,5 +5,7 @@ test('narrative book bindings have separate textured artwork; neutral manuals re
  assert.ok(!images[0].equals(images[1]));assert.ok(!images[0].equals(images[2]));assert.ok(!images[1].equals(images[2]));
  for(const binding of ['red','blue'])assert.match(css,new RegExp(`\\.open-book\\[data-binding="${binding}"\\]\\{--doc-book:url\\('assets/paper/open-book-${binding}\\.webp'\\)`));
  assert.match(css,/--doc-book:url\('assets\/paper\/open-book\.webp'\)/);assert.match(css,/var\(--book-ribbon\)/);
- assert.match(read('src/js/arrival.js'),/bookSpread\(pages\.map\(\(page, index\) => \[\.\.\.page, 2 \* spread \+ index \+ 1\]\), binding\)/);
+ const arrival=read('src/js/arrival.js');
+ assert.match(arrival,/pages\.push\(\[title,text,n\+1\]\)/);
+ assert.match(arrival,/bookSpread\(pages,binding\)/);
 });

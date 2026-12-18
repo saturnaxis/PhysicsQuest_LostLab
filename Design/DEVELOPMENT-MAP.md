@@ -1,5 +1,5 @@
 # Campaign development map and release sequence
-Current demo v0.4.11 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
+Current demo v0.4.24 (Chapter 1 baseline v0.1.75); this is the global dependency map, not a floor plan. Four unit arcs follow the current PHYS 2425 campaign concept. Chapter count/locations below 5–14 are reserved slots, not approved lesson mappings or titles. Use actual course chapter notes before setting their puzzles.
 
 ```text
 Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
@@ -28,7 +28,7 @@ Arrival Hall → Pantheon Walk → Instrument House (Ch1) → sky tram
 | Closure | Return with physical cores, evidence-based narrative resolution | Planned, no mechanism specified |
 
 ## Next release gate
-Current v0.4.21: Unit 1 acceptance candidate delivered. Chapters 1–4 feature scope retained; live visual, human, device and deployment acceptance remain open. Next: targeted candidate corrections from playtesting, then Unit 1 sign-off.
+Current v0.4.24: phone apparatus, reference and scene accessibility candidate delivered. Chapters 1–4 feature scope retained; live visual, human, device and deployment acceptance remain open. Next: targeted candidate corrections from playtesting, then Unit 1 sign-off.
 - v0.2.19: targeted Prologue/Chapter 1 standards back-propagation and optional Chapter 2 loupe interactions implemented; browser verification pending.
 - v0.2.20: secondary/stair/tunnel art implemented (42 registered views); v0.2.21: regional music and localized cue integration; nine supplied localized sources shipped in v0.2.22; v0.2.23: two ambient recordings integrated and Chapter 2 release candidate packaged; browser listening and real-route checks remain open.
 - v0.3.x: Chapter 3 Museum of Motion design, implementation, validation and completion.
@@ -194,3 +194,14 @@ Chapter 4 integrity audit and scene lifecycle, audio routing, route perspective 
 
 ### Delivery record — v0.4.21
 Unit 1 acceptance candidate: cross-chapter checkpoint replacement, mode isolation and joined coastal continuity regressions. See Chapter-04/RELEASE-0421.md and UNIT-1-ACCEPTANCE-421.md. Further releases address demonstrated acceptance issues; Unit 2 is not started here.
+
+### Mobile acceptance sequence
+- v0.4.22: contextual loupe and touch discovery.
+- v0.4.23: responsive apparatus, digit cylinders, handles and tickets.
+- v0.4.24: mobile books, scene target sizing and physical phone acceptance.
+
+### Delivery record — v0.4.23
+Responsive timer, comparison and launcher; shared signed swipes and touch detent alternatives. v0.4.24 book and scene usability next; real-device sign-off remains open.
+
+### Delivery record — v0.4.24
+Mobile single-leaf reading, earlier reference reflow, scene object list and all ten loupe examination alternatives implemented. Physical iOS/Android and full visual/route acceptance still required. Unit 2 remains gated.

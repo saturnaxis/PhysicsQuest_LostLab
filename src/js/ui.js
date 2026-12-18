@@ -43,7 +43,7 @@ function digitReels(id, label, whole, decimals, value = '', locked = false) {
         const name = power < 0 ? ['Tenths', 'Hundredths', 'Thousandths'][-power - 1] : ['Ones', 'Tens', 'Hundreds'][power];
         return `<button type="button" class="digit-cylinder" role="spinbutton" aria-label="${name} digit" aria-valuemin="0" aria-valuemax="9" aria-valuenow="${char}" ${locked ? 'disabled' : ''}>${char}</button>`;
     }).join('')}</div>
-    <small>Tap a cylinder to advance one digit. Use ↑ or ↓ to adjust it by one.</small>
+    <small>Tap to advance a digit; swipe up or down to adjust it.</small>
     <input type="number" step="any" id="${id}" hidden value="${chars}">
   </div>`;
 }
@@ -56,14 +56,23 @@ function bindDigitReels() {
         const cylinders = [...group.querySelectorAll('.digit-cylinder')];
         const backing = $(group.dataset.digits);
         function step(cylinder, delta) {
+            if (cylinder.matches(':disabled')) return;
             stationAmbient.cue('detent');
-            cylinder.textContent = (Number(cylinder.textContent) + delta + 10) % 10;
+            cylinder.textContent = ((Number(cylinder.textContent) + delta) % 10 + 10) % 10;
             cylinder.setAttribute('aria-valuenow', cylinder.textContent);
             backing.value = [...group.querySelector('.digit-reels').children].map(node => node.textContent).join('');
             backing.dispatchEvent(new Event('input'));
         }
         cylinders.forEach(cylinder => {
-            cylinder.onclick = () => step(cylinder, 1);
+            // Shared registers use the same detent behavior as the custom chapter registers.
+            bindTactileDrag(cylinder, {
+                preview: () => {}, clear: () => {},
+                drop: (_, dx, dy) => {
+                    if (!cylinder.matches(':disabled') && Math.abs(dy) >= 18 && Math.abs(dy) > Math.abs(dx))
+                        step(cylinder, Math.trunc(-dy / 18));
+                },
+                activate: () => { if (!cylinder.matches(':disabled')) step(cylinder, 1); }
+            });
             cylinder.onkeydown = event => {
                 if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')
                     return;
@@ -194,7 +203,11 @@ catch {
 }
 function updateHotspotHighlight() {
     document.body.classList.toggle('show-hotspots', hotspotToggle.checked);
+    $('touchFind').setAttribute('aria-pressed', String(hotspotToggle.checked));
+    $('touchFind').textContent = hotspotToggle.checked ? 'Hide outlines' : 'Find objects';
+    $('touchObjectList').hidden = !hotspotToggle.checked;
 }
+$('touchFind').onclick = () => { hotspotToggle.checked = !hotspotToggle.checked; hotspotToggle.onchange(); };
 hotspotToggle.onchange = () => {
     updateHotspotHighlight();
     try {
@@ -204,6 +217,39 @@ hotspotToggle.onchange = () => {
     }
 };
 updateHotspotHighlight();
+
+// Keep tiny hotspots precisely registered to the scene art. An optional list
+// proxies only currently presented controls, using their original actions.
+function touchSceneTargetLabel(target) {
+    if (!target.isConnected || target.matches(':disabled,[aria-disabled=true]') ||
+        target.closest('[hidden],[aria-hidden=true]') || !target.getClientRects().length ||
+        getComputedStyle(target).visibility !== 'visible') return '';
+    return (target.getAttribute('aria-label') || target.getAttribute('title') || target.textContent).trim();
+}
+function touchSceneTargets(room) {
+    return [...room.querySelectorAll('button.discovery-target,button.hotspot')].filter(t=>touchSceneTargetLabel(t));
+}
+$('touchObjectList').onclick = () => {
+    const dlg=$('touchSceneDialog'), host=$('touchSceneItems'), room=$('room');
+    host.replaceChildren();
+    const targets=touchSceneTargets(room);
+    for (const target of targets) {
+        const item=document.createElement('button');
+        item.type='button';item.className='secondary';item.textContent=touchSceneTargetLabel(target);
+        item.onclick=()=>{
+            dlg.close();
+            // Recheck availability in case an animation changed the room.
+            if(room.contains(target)&&touchSceneTargetLabel(target))target.click();
+        };
+        host.append(item);
+    }
+    if (!targets.length) {
+        const msg=document.createElement('p');msg.textContent='No available objects in this view.';host.append(msg);
+    }
+    dlg.showModal();
+};
+$('closeTouchScene').onclick=()=>$('touchSceneDialog').close();
+
 function marginNotes() {
     const { radius, target } = station.roofScenario(state.seed);
     return [

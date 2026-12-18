@@ -125,26 +125,39 @@ function saveHallEvidence(id, title, data) {
 }
 function openCatastropheBook(binding) {
     const book = catastropheBooks[binding];
-    let spread = 0;
+    let index = 0;
+    const mq = matchMedia('(max-width: 760px), (max-height: 540px)');
+    const count = book.spreads.flat().length;
+    const range = () => { const size=mq.matches?1:2, first=Math.floor(index/size)*size; return [first,Math.min(count,first+size)]; };
     const paint = () => {
-        const pages = book.spreads[spread];
-        for (const [index, [title, text]] of pages.entries())
-            saveHallEvidence(`${binding}-${spread}-${index}`, title, text);
-        $('bookLeaves').innerHTML = bookSpread(pages.map((page, index) => [...page, 2 * spread + index + 1]), binding);
-        $('bookPrevious').disabled = spread === 0;
-        $('bookNext').disabled = spread === book.spreads.length - 1;
+        const [first,end]=range(),pages=[];
+        for(let n=first;n<end;n++){
+            const spread=Math.floor(n/2), leaf=n%2, [title,text]=book.spreads[spread][leaf];
+            saveHallEvidence(`${binding}-${spread}-${leaf}`, title, text);
+            pages.push([title,text,n+1]);
+        }
+        $('bookLeaves').innerHTML=bookSpread(pages,binding);
+        $('bookLeaves').dataset.single=String(mq.matches);
+        $('bookPrevious').disabled=first===0;
+        $('bookNext').disabled=end===count;
+        $('arrivalNote').scrollTop=0;
     };
     $('arrivalNoteTitle').textContent = book.title;
     $('arrivalNoteBody').innerHTML = `<div id="bookLeaves" aria-live="polite"></div><nav class="book-navigation" aria-label="Book pages">
-      <button id="bookPrevious" type="button">Previous pages</button><button id="bookNext" type="button">Next pages</button></nav>`;
+      <button id="bookPrevious" type="button">Previous</button><button id="bookNext" type="button">Next</button></nav>`;
     const turn = offset => {
-        spread += offset;
+        const [first,end]=range(), next=offset>0?end:first-(mq.matches?1:2);
+        if(next<0||next>=count)return;
+        index=next;
         stationAmbient.cue('paper');
         paint();
-        (offset > 0 ? $('bookPrevious') : $('bookNext')).focus();
+        const preferred=offset>0?$('bookNext'):$('bookPrevious');
+        (preferred.disabled?(offset>0?$('bookPrevious'):$('bookNext')):preferred).focus({preventScroll:true});
     };
     $('bookPrevious').onclick = () => turn(-1);
     $('bookNext').onclick = () => turn(1);
+    mq.addEventListener('change',paint);
+    $('arrivalNote').addEventListener('close',()=>mq.removeEventListener('change',paint),{once:true});
     paint();
     stationAmbient.cue('paper');
     $('arrivalNote').showModal();

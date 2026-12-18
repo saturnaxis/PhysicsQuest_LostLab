@@ -262,3 +262,12 @@ Invalidate any unfinished launch or ferry trial when leaving its scene or invest
 ### Unit 1 checkpoint continuity (v0.4.21)
 
 New campaign and confirmed earlier campaign checkpoint replacement invalidate superseded continuation saves, including in-memory mirrors. Do not merge later milestones into earlier snapshots. Joined coastal checkpoints retain their Museum predecessor; assignment and linked Museum saves remain isolated. Ordinary island return is not a checkpoint replacement and must not clear investigation progress.
+
+## Touch discovery and optical tools (v0.4.22)
+The satchel and compatible inspection both toggle the same loupe state. A contextual control must be available even when the tool is put away. Touch scanning uses pointer capture, an upward offset during dragging and exact tap placement; cancelling a gesture cancels its pending observation. Preserve optional evidence IDs, discovery gates and journal deduplication. Find objects is optional, uses the existing highlight preference and does not change progression.
+
+### Phone apparatus (v0.4.23)
+Shared digit cylinders register one signed detent per 18px swipe at release, or advance by tap. On a touch display the outlined cylinder is the target of the header −/+ controls. Custom chapter reels retain their existing swipe/keyboard validation. Locked or detached controls reject the alternative; no change to precision or saves.
+
+### Phone discovery and reading (v0.4.24)
+The Find objects toggle reveals the optional Object list of current actionable scene hotspots. The list performs the original target action; no route or evidence bypass. All ten equipped loupe surfaces offer an explicit examination action using the existing record/deduplication path. Prologue single-leaf pagination retains original evidence IDs.

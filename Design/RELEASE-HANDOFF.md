@@ -1,3 +1,7 @@
+# Current release — v0.4.22
+
+Touch Discovery and Brass Loupe. Apply over v0.4.21. Next v0.4.23 responsive apparatus and touch controls; v0.4.24 mobile books and physical device acceptance.
+
 # Current release — v0.4.21
 
 Unit 1 Acceptance Candidate. Apply changed-files ZIP over v0.4.20. See Chapter-04/RELEASE-0421.md and UNIT-1-ACCEPTANCE-421.md. Human/device acceptance remains open; previous entries are historical.
@@ -643,3 +647,9 @@ See `Chapter-03/POLISH-331.md` for scope and verification. Remaining artwork/hou
 
 ## v0.4.11 handoff
 Apply changed-files ZIP to v0.4.10. Communications branch is reachable from launcher research desk after calibration. Existing scene art is provisional; dedicated art, diagram style and rotor photography remain outstanding. Original forecast superseded: apex detector now v0.4.14. See Chapter-04/RELEASE-0411.md.
+
+## v0.4.23
+Mobile apparatus changes: responsive timer/bench/launcher, shared tap/swipe detents and contextual touch −/+ controls. No artwork or save schema changes. Next v0.4.24: readable books and scene discovery fallback.
+
+## v0.4.24
+Phone reference and scene usability implemented; original art, state and science unchanged. Prologue page IDs remain stable; no hidden hotspot is exposed by the list. Physical-device and visual acceptance are not complete. Next: run the acceptance matrix and address demonstrated issues; no Unit 2 content yet.

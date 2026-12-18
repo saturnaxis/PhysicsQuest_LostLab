@@ -50,13 +50,20 @@ const stationBooks=Object.freeze({
 });
 function stationBookPageRange(index,count,narrow){const size=narrow?1:2;const first=Math.min(count-1,Math.max(0,Math.floor(index/size)*size));return [first,Math.min(count,first+size)];}
 function stationBookDialog(){return '<dialog id="stationBook409" class="station-book-dialog" aria-labelledby="stationBookTitle"><header class="dialog-head"><h2 id="stationBookTitle"></h2><button id="stationBookClose" type="button" autofocus>Close</button></header><div class="station-book-spread" id="stationBookSpread"></div><nav class="station-book-nav" aria-label="Book pages"><button id="stationBookPrev" type="button" aria-label="Previous pages">‹ Previous</button><output id="stationBookPage" class="sr" aria-live="polite"></output><button id="stationBookNext" type="button" aria-label="Next pages">Next ›</button></nav></dialog>';}
-function openStationBook(id,trigger,summary){
-    const book=stationBooks[id];if(!book)return false;
+// The original archival record remains authoritative; only its physical presentation changes.
+function openStationRecordBook(entry,trigger){
+    const separator=entry.text.lastIndexOf(' — ');
+    const body=separator<0?entry.text:entry.text.slice(0,separator);
+    const signature=separator<0?'':'<p class="station-record-signature">'+esc(entry.text.slice(separator+1))+'</p>';
+    return openStationBook(entry.id,trigger,entry.text,{title:entry.title,binding:'archive',leaves:[sbLeaf(esc(entry.title),'<p>'+esc(body)+'</p>'+signature)]});
+}
+function openStationBook(id,trigger,summary,book=stationBooks[id]){
+    if(!book)return false;
     const dialog=$('stationBook409'),spread=$('stationBookSpread'),mq=matchMedia('(max-width: 760px), (max-height: 540px)');
-    let index=0;const count=book.leaves.length;
+    let index=0;const count=book.leaves.length;dialog.dataset.recordBook=String(count===1);
     if(summary===undefined)summary=Object.values(stationEvidence).flat().find(e=>e.id===id)?.text??(id==='roof-log'?'Rotor rim speed and centripetal acceleration.':'I take the muzzle as origin, with right and up positive. The horizontal component remains constant while gravity changes the vertical component. — M. Vale; x = vₒ cos(θ)t; y = vₒ sin(θ)t − gt²/2.');
     record(id,book.title,summary);
-    function paint(){const [first,end]=stationBookPageRange(index,count,mq.matches);spread.dataset.binding=book.binding;spread.dataset.author=book.author||'manual';spread.dataset.single=String(mq.matches);spread.innerHTML=book.leaves.slice(first,end).map((leaf,i)=>'<article class="station-book-leaf"><h3>'+leaf.heading+'</h3>'+leaf.html+'<footer>'+String(first+i+1)+'</footer></article>').join('');$('stationBookPage').textContent=(first+1)+(end-first>1?'–'+end:'')+' / '+count;$('stationBookPrev').disabled=first===0;$('stationBookNext').disabled=end===count;const focused=document.activeElement;if(focused?.disabled)($('stationBookNext').disabled?$('stationBookPrev'):$('stationBookNext')).focus();}
+    function paint(){const [first,end]=stationBookPageRange(index,count,mq.matches);spread.dataset.binding=book.binding;spread.dataset.author=book.author||'manual';spread.dataset.single=String(mq.matches);spread.innerHTML=book.leaves.slice(first,end).map((leaf,i)=>'<article class="station-book-leaf"><h3>'+leaf.heading+'</h3>'+leaf.html+'<footer>'+String(first+i+1)+'</footer></article>').join('');$('stationBookPage').textContent=(first+1)+(end-first>1?'–'+end:'')+' / '+count;spread.scrollTop=0;$('stationBookPrev').disabled=first===0;$('stationBookNext').disabled=end===count;const focused=document.activeElement;if(count>1&&focused?.disabled)($('stationBookNext').disabled?$('stationBookPrev'):$('stationBookNext')).focus();}
     function turn(delta){const [first,end]=stationBookPageRange(index,count,mq.matches);const next=delta>0?end:first-(mq.matches?1:2);if(next<0||next>=count)return;index=next;paint();stationAmbient.cue('paper');}
     const key=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1);}};
     function close(){mq.removeEventListener('change',paint);dialog.removeEventListener('keydown',key);trigger?.focus({preventScroll:true});}

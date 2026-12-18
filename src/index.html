@@ -6,6 +6,8 @@
   <h1>Physics Quest <span>The Lost Laboratory</span></h1>
   <div class="header-actions" id="gameActions" hidden>
     <button type="button" id="satchelButton" title="Field Satchel (I in Cartography Tower)" class="secondary" aria-haspopup="dialog" aria-controls="satchelDialog">Field Satchel</button>
+    <button type="button" id="touchFind" class="secondary" aria-pressed="false">Find objects</button>
+    <button type="button" id="touchObjectList" class="secondary" aria-haspopup="dialog" aria-controls="touchSceneDialog" hidden>Object list</button>
     <button type="button" id="menuButton" class="secondary" aria-haspopup="dialog" aria-controls="menuDialog">Menu</button>
   </div>
 </header>
@@ -18,6 +20,7 @@
 <section id="titleScreen" class="title-screen" aria-labelledby="titleHeading"></section>
 <div class="workspace" id="gameWorkspace" hidden><section id="room" tabindex="-1" aria-label="Current room"></section></div>
 </main>
+<dialog id="touchSceneDialog" class="survey-detail" aria-labelledby="touchSceneTitle"><div class="dialog-head"><h2 id="touchSceneTitle">Visible objects</h2><button type="button" id="closeTouchScene" autofocus>Close</button></div><div id="touchSceneItems"></div></dialog>
 <dialog id="satchelDialog" class="survey-detail" aria-labelledby="satchelTitle">
   <div class="dialog-head">
     <h2 id="satchelTitle">Field Satchel</h2>

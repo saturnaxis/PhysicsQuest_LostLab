@@ -128,3 +128,9 @@ Chapter 4 Integrity Audit: stale trial cancellation, optional-room audio identit
 ### Delivery record — v0.4.21
 
 Unit 1 acceptance candidate delivered with campaign snapshot replacement and cross-chapter mode isolation. See RELEASE-0421.md and ../UNIT-1-ACCEPTANCE-421.md. Remaining gates are live rendered campaign testing, learner acceptance and deployment; no new Unit 2 gameplay.
+
+### v0.4.23 — Phone apparatus
+Implemented portrait and short-landscape reflow for flight timer, speed calibration and launcher, shared touch register alternatives and touch target height for handles and tickets. Browser/physical phone acceptance remains open.
+
+### v0.4.24 — Phone reading and scene accessibility
+Single-leaf reference frame, 44px page turns, optional current scene target list, explicit loupe examination across all ten surfaces. No new geography; complete actual iOS/Android acceptance before chapter expansion.

@@ -1,6 +1,6 @@
 # The Lost Laboratory area style guide
 
-Last reviewed release: v0.4.21
+Last reviewed release: v0.4.24
 
 **Scope:** whole-game standards. Read [GAME-MECHANICS.md](GAME-MECHANICS.md) for shared behavior, [DEVELOPMENT-MAP.md](DEVELOPMENT-MAP.md) for sequence, and each chapter’s local style sheet for departures from these defaults. Chapter 1 and 4 examples below are intentionally retained as detailed reference implementations. Chapter-specific decisions do not override accessibility, numerical accuracy or saved-state invariants.
 
@@ -635,3 +635,12 @@ Travel overlays display the direction and a Skip animation control only. Keep ti
 ### Campaign replacement (v0.4.21)
 
 A campaign checkpoint must resume the chapter it records, not a superseded downstream visit. Explain replacement scope before confirmation; cancellation must preserve every save. Independent chapter assignments and linked Museum visits are not campaign replacement targets. A standalone checkpoint conflict must use the same destination mode as the restore.
+
+## Phone interaction standard (v0.4.22)
+Required actions must work without hover or a keyboard. Show direction arrows on touch devices and provide optional Find objects outlines without altering registered hotspot geometry. Aim for 44 × 44 CSS pixel touch targets; where artwork prevents that, provide a non-overlapping alternative. Compatible inspections expose the brass loupe and its equipped state; drag with the lens above the finger or tap the exact point. Suppress scrolling only on the active scan surface. Keep hidden markings undisclosed until examined. Test portrait and short landscape, rotation, cancellation and keyboard parity. Do not certify physical phone acceptance from source tests alone.
+
+## Phone apparatus standard (v0.4.23)
+Keep the two-row desktop instrument. In portrait allow natural height with reserved receipt space, and on short landscape put the graph beside the controls. Prefer vertical scroll to clipping or unreadable graph labels. Touch selections need visible feedback; signed digit swipes and explicit −/+ detents must use the same model path as keyboard controls, with no carry. Preserve 44px target height where possible, tap alternatives for levers and tickets, and ordinary scrolling outside control surfaces.
+
+## Phone reference and navigation standard (v0.4.24)
+Use a readable single-leaf layout on narrow/short screens with a genuine colored edge. Keep navigation and Close outside the paper; maintain the anchored leaf through rotation. Permit natural vertical overflow in small viewports or large text, but never clip math or bury content behind navigation. Earlier legacy books reflow with live diagrams and text. Do not enlarge overlapping art hotspots indiscriminately; an opt-in list must invoke the live named scene target, omit hidden/disabled targets and reject stale targets. Every compatible loupe surface offers an explicit examination alternative while equipped; reveal only on deliberate action.

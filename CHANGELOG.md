@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.24 — Phone Reference and Scene Accessibility
+
+Prologue books turn one leaf at a time on phones; Chapter 4 reference leaves retain colored edges, readable math and navigation outside the paper. Earlier books reflow in narrow and short screens. The optional scene-object list proxies presented hotspots without changing registrations; all ten loupe inspections expose an explicit examination alternative. No new puzzles or save changes. Real-device acceptance remains open.
+
+## 0.4.23 — Responsive Apparatus and Touch Detents
+
+Phone portrait uses flexible apparatus, controls and results; short landscape places the graph beside the controls. Shared reels accept signed swipes and touchscreen detent buttons route through existing register handlers. Touch levers and tickets retain their existing tap paths. Desktop two-row layout, physics, artwork and saves are unchanged.
+
+## 0.4.22 — Touch Discovery and Brass Loupe
+
+Add contextual loupe controls, equipped-state feedback, offset touch scanning and exact tap inspection. Add touch-only Find objects assistance and direction arrows. Preserve existing optional evidence and scientific progression.
+
 ## 0.4.21 — Unit 1 Acceptance Candidate
 
 Restore campaign checkpoints consistently across the Arrival Hall, Instrument House, Cartography Tower, Museum and Coastal Signal Station. A confirmed earlier campaign replacement invalidates superseded continuation saves only; chapter assignments and linked Museum visits stay independent. Standalone checkpoint conflicts are checked in the same mode that receives the file. Add acceptance tests and a milestone runbook; no new story or science.

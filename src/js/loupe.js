@@ -17,6 +17,26 @@ const loupeMarks = {
 };
 let loupeEnabled = false;
 let loupeCleanup;
+let loupeContextCleanup;
+function loupePoint(event, box, offset = 0) {
+    const clamp = n => Math.max(0, Math.min(100, n));
+    return [clamp(100 * (event.clientX - box.left) / Math.max(1, box.width)),
+        clamp(100 * (event.clientY - box.top - offset) / Math.max(1, box.height))];
+}
+function mountLoupeContext(frame) {
+    const dialog = frame.closest('dialog');
+    const head = dialog.querySelector('.dialog-head') || dialog;
+    const tools = document.createElement('div'); tools.className = 'loupe-context';
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'secondary';
+    button.textContent = loupeEnabled ? 'Put away loupe' : 'Brass loupe';
+    button.setAttribute('aria-pressed', String(loupeEnabled));
+    const hint = document.createElement('small'); hint.textContent = loupeEnabled ? 'Drag or tap the surface to examine fine markings.' : 'Examine fine details with the brass loupe.';
+    tools.append(button, hint); head.after(tools);
+    button.onclick = () => { setLoupe(!loupeEnabled); dialog.querySelector('.loupe-context button')?.focus(); };
+    const close = () => setLoupe(loupeEnabled);
+    dialog.addEventListener('close', close, {once:true});
+    loupeContextCleanup = () => { tools.remove(); dialog.removeEventListener('close', close); };
+}
 function loupeFrame(id) {
     const {x, y} = loupeMarks[id];
     if(id !== 'survey') throw Error('Instrument loupe must use live artwork');
@@ -36,7 +56,12 @@ function setLoupe(enabled) {
     const frame = document.querySelector('dialog:modal [data-loupe]:not([inert] *)');
     loupeCleanup?.();
     loupeCleanup = undefined;
-    if (enabled && frame && !frame.closest('[data-open="false"]')) activateLoupe(frame);
+    loupeContextCleanup?.(); loupeContextCleanup = undefined;
+    $('satchelButton').textContent = enabled ? 'Field Satchel · Loupe out' : 'Field Satchel';
+    if (frame && !frame.closest('[data-open="false"], [hidden]')) {
+        mountLoupeContext(frame);
+        if (enabled) activateLoupe(frame);
+    }
 }
 function activateLoupe(frame) {
     const mark = loupeMarks[frame.dataset.loupe];
@@ -116,29 +141,50 @@ function activateLoupe(frame) {
             }, towerMark?0:400);
         }
     }
-    function move(event) {
+    let touch = null;
+    function move(event, offset = 0) {
         scanned = true;
-        const box = frame.getBoundingClientRect();
-        x = Math.max(0, Math.min(100, 100 * (event.clientX - box.left) / box.width));
-        y = Math.max(0, Math.min(100, 100 * (event.clientY - box.top) / box.height));
+        [x,y] = loupePoint(event, frame.getBoundingClientRect(), offset);
         paint();
     }
     frame.classList.add('loupe-active');
-    if(towerMark || frame.dataset.loupe === 'communications'){
+    if(mark && reading){
       accessibleRead=document.createElement('button');accessibleRead.type='button';accessibleRead.className='secondary loupe-read-mark';accessibleRead.textContent='Examine fine marking with loupe';
-      reading.after(accessibleRead);accessibleRead.addEventListener('click',()=>{x=mark.x;y=mark.y;scanned=true;paint();reveal();},{signal:events.signal});
+      reading.after(accessibleRead);accessibleRead.addEventListener('click',()=>{
+          if(!available())return;
+          const box=frame.getBoundingClientRect(), art=source?.getBoundingClientRect();
+          x=art?100*(art.left-box.left-frame.clientLeft+art.width*mark.x/100)/Math.max(1,frame.clientWidth):mark.x;
+          y=art?100*(art.top-box.top-frame.clientTop+art.height*mark.y/100)/Math.max(1,frame.clientHeight):mark.y;
+          scanned=true;paint();stopDwell();reveal();
+      },{signal:events.signal});
     }
     const oldTab=frame.getAttribute('tabindex'), oldLabel=frame.getAttribute('aria-label');
     frame.tabIndex = 0;
     frame.setAttribute('aria-label', 'Brass loupe. Use arrow keys to scan the faint marks.');
-    frame.addEventListener('pointermove', move, options);
+    frame.addEventListener('pointermove', event => {
+        if (event.pointerType === 'mouse') move(event);
+        else if (touch?.id === event.pointerId) {
+            touch.moved ||= Math.hypot(event.clientX-touch.x,event.clientY-touch.y)>8;
+            move(event, touch.moved ? 42 : 0);
+        }
+    }, options);
     frame.addEventListener('pointerdown', event => {
-        if ((!integrated || portal && !event.target.closest('button')) && event.pointerType !== 'mouse') frame.setPointerCapture(event.pointerId);
+        if (event.target.closest('button,input,a')) return;
+        if (event.pointerType !== 'mouse') {
+            if (touch) return;
+            touch = {id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
+            frame.setPointerCapture(event.pointerId);
+        }
         move(event);
     }, options);
-    frame.addEventListener('pointerleave', stopDwell, options);
-    frame.addEventListener('pointercancel', stopDwell, options);
-    if (portal) frame.addEventListener('pointerup', event=>{if(event.pointerType!=='mouse')stopDwell();},options);
+    frame.addEventListener('pointerleave', () => {if (!touch) stopDwell();}, options);
+    frame.addEventListener('pointercancel', () => {touch=null;stopDwell();}, options);
+    frame.addEventListener('pointerup', event => {
+        if (touch?.id !== event.pointerId) return;
+        // A tap examines the exact selected point; a drag leaves the lens above the finger.
+        if (!touch.moved) move(event);
+        touch=null;
+    }, options);
     frame.addEventListener('keydown', event => {
         const delta = {ArrowLeft:[-6,0], ArrowRight:[6,0], ArrowUp:[0,-6], ArrowDown:[0,6]}[event.key];
         if (!delta) return;
@@ -150,7 +196,6 @@ function activateLoupe(frame) {
     }, options);
     const resize = new ResizeObserver(()=>{surface?._sync?.();paint();});
     resize.observe(frame);
-    dialog.addEventListener('close', () => setLoupe(loupeEnabled), options);
     loupeCleanup = () => {
         stopDwell();
         events.abort();
